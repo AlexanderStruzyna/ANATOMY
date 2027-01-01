@@ -489,7 +489,7 @@ S.push({id: 'hisbridge', sim: 'heart', lv: 'Organ', title: 'The only bridge: the
     for (let k = Math.ceil(t0 / pd); k * pd <= G.t; k++) { const t = k * pd;
       if (live) B.push({t: t + (pace ? .16 : n === 1 ? .2 : .16), p: 1, wide: n >= 1 ? 1 : 0, spike: pace ? 1 : 0}); else B.push({t, only: 1}); }
     if (allDead && !pace) for (let k = Math.ceil(t0 / ed); k * ed <= G.t; k++) { const t = k * ed; const act = n === 4 ? ((t - D.at) % 9.5) >= 7 : (n === 2 ? t - D.at > 3 : true); if (act) B.push({t, wide: 1}); }
-    G.ecg(620, 44, 356, 180, B, n === 0 ? 'EKG: narrow beat' : n === 1 ? 'EKG: wide beat' : n === 5 ? 'EKG: spike, wide beat' : 'EKG: P waves alone');
+    G.ecg(620, 44, 356, 180, B, n === 0 ? 'EKG: narrow beat' : n === 1 ? 'EKG: wide beat' : n === 5 ? 'EKG: spike, wide beat' : n === 3 ? 'EKG: P waves, wide spare beats' : n === 4 ? 'EKG: P waves, then a long pause' : 'EKG: P waves alone');
     const rows = n === 0 ? [['Atria 82, ventricles 82', g1], ['Waits 0.16 s in the AV node', wt], ['Narrow beat: the wires did the work', g1]]
       : n === 1 ? [['Right branch gone: beat 0.13 s wide', am], ['Calcium grows into the wiring', wt], ['He feels nothing yet', wt]]
       : n === 2 ? [['Not one wave gets through', rd], ['Atria 82, ventricles: whatever is left', am], ['P and QRS have no relation', wt]]
@@ -718,5 +718,154 @@ S.push({id: 'sinusnode', sim: 'heart', lv: 'Tissue', title: 'The sinus node: the
       : n === 3 ? [['Pause 5.8 seconds', rd], ['Over 3 s awake counts, 6 s and most faint', rd], ['Caught only by days of monitoring', wt]]
       : n === 4 ? [['Back at about 44, then 70 between spells', am], ['112/68, cardiac index 2.5', wt], ['No drug speeds a worn node', wt]]
       : [['Never below 60 a minute', g1], ['118/70, cardiac index 2.8', g1], ['Box on the right, away from the violin', wt]];
+    G.readout(620, 262, 356, rows, 15); }});
+// heart:tavrchb, 84 years: the new valve frame and the wiring that runs under it
+S.push({id: 'tavrframe', sim: 'heart', lv: 'Organ', title: 'The new valve frame and the wiring under it', zin: 'myo-ap', zout: 'conduct',
+  kw: /TAVR|TAVI|aortic valve replacement|membranous septum|bundle of His|new left bundle|pacemaker after|aortic stenosis/i,
+  src: [['Conduction disturbances after TAVR, update 2024', P('39603774')],
+    ['Management of conduction disturbances with TAVR, JACC 2019', P('31439219')],
+    ['Membranous septum length predicts conduction disturbance, 2022', P('32891451')],
+    ['The clinical anatomy of the atrioventricular conduction axis, 2024', P('38364795')],
+    ['ACC/AHA/HRS bradycardia and conduction delay guideline, 2018', P('30412709')]],
+  steps: [
+    {t: 'Her valve and her wiring the day before', d: '<b>What you see:</b> the way out of the left ventricle, opened like a book. At the top is the aortic valve, its leaflets thickened and studded with calcium so that only a narrow slot opens. The wall facing you is the septum. Just under the valve ring there is a thin pale place about <b>5 mm</b> across with no muscle in it: the membranous septum. The size here is an example; on a real patient it is measured on the CT before the procedure.<br><b>The wire underneath:</b> the bundle of His runs along the lower edge of that thin place, and about <b>3 mm</b> below the edge of the leaflets it divides. The left branch fans out over the surface you are looking at; the right branch dives through the wall to the far side.<br><b>Why she is not an ordinary case:</b> her right branch has been blocked for years, drawn grey here. Everything she beats with already depends on the left branch alone, and that branch lies directly under the place where a valve frame has to sit.<br><b>Her numbers now:</b> 88 a minute, a P wave before every beat, and every beat wide because one of the two branches is already gone.<br><b>Why the valve is being replaced:</b> the leaflets have stiffened with calcium over years. Every beat the ventricle has to push through a slot, which thickens the muscle and, once symptoms start, is what makes people faint and breathless.'},
+    {t: 'Yesterday: the frame opens', d: '<b>What you see:</b> a metal frame, squeezed thin on the end of a tube, comes up from the artery in her groin, sits across the old valve and opens. It presses the old calcified leaflets flat against the wall of the aortic root, where they stay for good, and three new thin leaflets inside the frame take over the opening and closing.<br><b>The part that matters:</b> the lower end of the frame finishes about <b>6 mm</b> below the valve ring (an example depth), and that is exactly where the membranous septum and the start of the left branch lie. Metal now rests on them.<br><b>The rule operators use:</b> compare how deep the frame sits with how long that thin pale place is. When the frame goes deeper than the membranous septum is long, the conduction axis is under the metal and the chance of block rises sharply. Hers is a self-expanding valve, which keeps pushing outward for days instead of only at the moment it is placed.<br><b>Straight afterwards:</b> still 88 a minute, the beat no wider than it already was, the ECG unchanged. Nothing yet says anything has happened.<br><b>Why it looked like a success:</b> the new valve works immediately. The pressure the ventricle has to make falls at once, which is why she felt better the same evening.'},
+    {t: 'Last evening: the temporary wire comes out', d: '<b>What you see:</b> the thin pacing wire that sat in her right ventricle through the procedure is pulled out, because her ECG had not changed all day. At the same time, around the lower rim of the frame, the tissue begins to swell. Pressure from metal does not cut anything: it squeezes small vessels, and the tissue answers with fluid over hours.<br><b>Where the swelling sits:</b> in the thin pale place and along the first few millimetres of the left branch, the part that is already carrying everything she has.<br><b>Her numbers:</b> still 88 a minute, still the same wide beat. That is what makes this evening dangerous: the monitor lags behind what is happening in the tissue.<br><b>Why she stays on telemetry:</b> block after this operation often appears a day or two later, not on the table. With a right bundle branch block to begin with she is in the group watched for at least 24 to 48 hours, and anyone whose ECG changes is watched longer.<br><b>What would have warned:</b> a PR interval that stretches from one strip to the next, or a new left bundle branch block, is the last step before the wave stops altogether.'},
+    {t: 'This morning: nothing gets through', d: '<b>What you see:</b> the swelling is at its worst and the left branch has gone grey. Her atria carry on exactly as before, <b>88</b> a minute, every P wave in its place, and not one of them reaches the ventricle. Both branches are out now: the right for years, the left since this morning. That is complete heart block.<br><b>What keeps her alive:</b> one place low in the septum starts firing on its own at <b>36</b> a minute. It is slow, it is not reliable, and because it starts outside the wiring the beat is wide and the two ventricles squeeze one after the other.<br><b>Her numbers:</b> 84/48, pale and dizzy when she sits up for breakfast, with cannon A waves in her neck each time an atrium squeezes against a shut tricuspid valve.<br><b>Why atropine is not the answer:</b> atropine lifts the AV node by taking the brake of the vagus nerve off it. Her block is below the node, in the branches, where the vagus has no say. It may speed her atria and do nothing at all for the beat.<br><b>What she needs instead:</b> pacing. Pads on her chest if she deteriorates in the next minutes, then a wire inside.'},
+    {t: 'Now: a wire in each chamber', d: '<b>What you see:</b> two wires on the far side of this wall, in her right heart: one hooked into the right atrium, one resting against the floor of the right ventricle. The atrial wire listens for her own P wave, and 0.16 s later the ventricular wire sends a small spike, which the ventricle answers.<br><b>Her numbers:</b> her own atria have settled to about <b>70</b> now that her blood pressure is back, and every P wave is followed by a spike and a beat. <b>118/66</b>, and the dizziness is gone.<br><b>Why the beat is still wide:</b> the wire starts the beat in one spot in the right ventricle instead of handing it to the branches, so the two sides still squeeze one after the other. That is the price of a rate you can rely on, and for most people it is a fair trade.<br><b>The valve itself:</b> untouched by any of this. The new leaflets open and close cleanly on every beat at the top of the picture, and the murmur she has now is the soft flow murmur of a valve that works.<br><b>Will the block recover?</b> some blocks settle as the swelling goes down over days. With a right bundle branch block before the procedure and a frame this deep it usually does not, which is why about 10 to 20 in 100 people with a self-expanding valve go home with a permanent pacemaker.'}],
+  draw(G) { const c = G.ctx, T = G.TAU, D = this.D = this.D || {step: -1, at: 0};
+    if (D.step !== G.step) { D.step = G.step; D.at = G.t; } const since = G.t - D.at, n = G.step,
+      cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), RING = 196, MM = 10,
+      frame = n >= 1, op = n === 1 ? cl((since - 1.6) / 2.4) : frame ? 1 : 0,
+      swell = n === 2 ? cl(since / 7) * .5 : n >= 3 ? 1 : 0, lbDead = n >= 3, pace = n === 4,
+      rate = n === 3 ? 36 : n === 4 ? 70 : 88;
+    G.bg('#180f12', '#040205');
+    // the cavity of the ventricle on the near side, then the wall of the septum facing us
+    c.save(); c.fillStyle = '#3d0f17'; c.beginPath(); c.moveTo(0, 120); c.lineTo(152, 134); c.bezierCurveTo(112, 286, 74, 444, 48, 602); c.lineTo(0, 602); c.fill(); c.restore();
+    c.save(); const mg = c.createLinearGradient(140, 140, 600, 600); mg.addColorStop(0, '#8e3c39'); mg.addColorStop(1, '#4d1b1f'); c.fillStyle = mg;
+    c.beginPath(); c.moveTo(152, 134); c.lineTo(614, 134); c.lineTo(614, 604); c.lineTo(48, 604); c.bezierCurveTo(74, 444, 112, 286, 152, 134); c.fill();
+    c.save(); c.clip(); c.strokeStyle = 'rgba(255,200,176,.11)'; c.lineWidth = 7;
+    for (let i = 0; i < 8; i++) { const y = 180 + i * 56; c.beginPath(); c.moveTo(60, y + 30); c.bezierCurveTo(240, y - 14, 400, y + 26, 616, y - 6); c.stroke(); }
+    const fgr = c.createLinearGradient(420, 0, 616, 0); fgr.addColorStop(0, 'rgba(18,6,10,0)'); fgr.addColorStop(1, 'rgba(18,6,10,.62)'); c.fillStyle = fgr; c.fillRect(420, 130, 200, 476); c.restore(); c.restore();
+    // the aortic root above the ring
+    c.save(); c.beginPath(); c.moveTo(198, 8); c.bezierCurveTo(168, 64, 176, 128, 198, RING); c.lineTo(420, RING); c.bezierCurveTo(444, 128, 452, 64, 422, 8); c.closePath();
+    const rl = c.createLinearGradient(0, 0, 0, RING); rl.addColorStop(0, '#742430'); rl.addColorStop(1, '#4a1420'); c.fillStyle = rl; c.fill(); c.restore();
+    c.save(); c.strokeStyle = '#c7a294'; c.lineWidth = 13; c.lineCap = 'round';
+    c.beginPath(); c.moveTo(198, 4); c.bezierCurveTo(168, 64, 176, 128, 198, RING + 4); c.stroke();
+    c.beginPath(); c.moveTo(422, 4); c.bezierCurveTo(452, 64, 444, 128, 420, RING + 4); c.stroke();
+    c.strokeStyle = 'rgba(236,206,190,.45)'; c.lineWidth = 4; c.beginPath(); c.moveTo(192, RING); c.lineTo(428, RING); c.stroke(); c.restore();
+    G.label(310, 26, 'To the aorta', 126, 24, {fs: 15, col: '#ffc9bb'});
+    // the wiring on the wall: the His bundle, then the two branches
+    const HIS = [[410, 222], [376, 227], [348, 230], [322, 234]],
+      LBA = [[322, 234], [288, 268], [248, 340], [214, 428]], LBM = [[322, 234], [300, 286], [284, 370], [276, 456]],
+      LBP = [[322, 234], [328, 284], [338, 374], [352, 464]], RB = [[322, 234], [372, 258], [400, 318], [416, 396], [424, 464]],
+      ECC = [288, 490];
+    const curve = pts => { c.beginPath(); c.moveTo(pts[0][0], pts[0][1]); for (let i = 1; i < pts.length - 1; i++) c.quadraticCurveTo(pts[i][0], pts[i][1], (pts[i][0] + pts[i + 1][0]) / 2, (pts[i][1] + pts[i + 1][1]) / 2); c.lineTo(pts[pts.length - 1][0], pts[pts.length - 1][1]); };
+    const cord = (pts, dead, w) => { c.save(); c.lineCap = 'round'; c.lineJoin = 'round'; c.strokeStyle = 'rgba(30,14,10,.45)'; c.lineWidth = w + 5; curve(pts); c.stroke();
+      c.strokeStyle = dead ? '#9c968d' : '#f2e3bb'; c.lineWidth = w; curve(pts); c.stroke();
+      if (!dead) { c.strokeStyle = 'rgba(255,250,224,.55)'; c.lineWidth = Math.max(1, w - 4); curve(pts); c.stroke(); } c.restore(); };
+    // the thin pale place under the valve
+    c.save(); c.fillStyle = 'rgba(238,230,212,.55)'; c.beginPath(); c.ellipse(318, 212, 28, 17, -.1, 0, T); c.fill();
+    c.strokeStyle = 'rgba(242,234,216,.9)'; c.lineWidth = 2.5; c.stroke();
+    c.lineWidth = 2; for (const s of [-1, 1]) { c.beginPath(); c.moveTo(318 + s * 28, 204); c.lineTo(318 + s * 28, 220); c.stroke(); } c.restore();
+    G.label(318, 206, 'Membranous septum: about 5 mm (example)', 30, 112, {fs: 14, col: '#f0e6cc'});
+    c.save(); c.globalAlpha *= .5; cord(RB, true, 7);
+    cord([[466, 186], [446, 196], [428, 208], [410, 222]], false, 8);
+    c.fillStyle = '#ead9ab'; c.strokeStyle = 'rgba(40,28,16,.5)'; c.lineWidth = 3; c.beginPath(); c.ellipse(480, 180, 22, 14, -.45, 0, T); c.fill(); c.stroke(); c.restore();
+    if (n === 0) G.label(480, 180, 'AV node, behind this wall', 424, 96, {fs: 14, col: '#e6dcc0'}); cord(HIS, false, 9); cord(LBA, lbDead, 7); cord(LBM, lbDead, 7); cord(LBP, lbDead, 7);
+    c.save(); c.lineCap = 'round'; c.strokeStyle = lbDead ? 'rgba(156,150,141,.8)' : 'rgba(242,227,187,.8)'; c.lineWidth = 3;
+    for (const L of [LBA, LBM, LBP]) for (let i = 0; i < 4; i++) { const p = G.along(L, .62 + i * .11), d = (i % 2 ? 1 : -1) * (16 + i * 5);
+      c.beginPath(); c.moveTo(p[0], p[1]); c.quadraticCurveTo(p[0] + d, p[1] + 16, p[0] + d * 1.3, p[1] + 34); c.stroke(); } c.restore();
+    G.label(404, 330, 'Right branch: blocked for years, behind this wall', 424, 546, {fs: 14, col: '#c8c2b6'});
+    G.label(376, 228, 'Bundle of His, along its lower edge', 30, 152, {fs: 14, col: '#ffe9a0'});
+    G.label(284, 330, lbDead ? 'Left branch: swollen and silent' : 'Left branch: everything she beats with', 26, 424, {fs: 14, col: lbDead ? '#c8c2b6' : '#ffe9a0'});
+    // the old leaflets, then the frame that flattens them
+    const beatU = G.turn('tv_b', rate / 60) % 1, sys = beatU < .34, oq = cl(beatU / .12) * cl((.34 - beatU) / .08);
+    if (!frame) { c.save(); c.fillStyle = '#e8dcc0'; c.strokeStyle = '#b8a078'; c.lineWidth = 3;
+      for (const s of [-1, 1]) { const hx = 310 + s * 106, tx = 310 + s * (20 + oq * 10), ty = 74;
+        c.beginPath(); c.moveTo(hx, RING); c.bezierCurveTo(hx + s * 2, 132, tx + s * 28, 84, tx, ty);
+        c.bezierCurveTo(tx + s * 20, ty + 82, hx - s * 52, RING + 14, hx, RING); c.closePath(); c.fill(); c.stroke();
+        c.save(); c.strokeStyle = '#fffbe8'; c.lineWidth = 6; c.lineCap = 'round'; c.beginPath(); c.moveTo(tx, ty + 2); c.quadraticCurveTo(tx + s * 22, ty + 76, hx - s * 44, RING + 10); c.stroke(); c.restore(); }
+      for (let i = 0; i < 18; i++) { const s = i % 2 ? 1 : -1, u = hash(i) * .78 + .12; G.dot(310 + s * (26 + hash(i + 3) * 70), 86 + u * 96, 4 + hash(i + 7) * 3.5, '#fffbe8', 3, .92); } c.restore();
+      G.label(310, 104, 'Stiff leaflets, calcium, a narrow slot', 180, 56, {fs: 14, col: '#ffe9c0'}); }
+    if (frame) { const w0 = 22 + op * 82, top = 56 - (1 - op) * 26, bot = RING + 6 * MM - (1 - op) * 42, H = bot - top,
+        wAt = y => w0 * (1 - .26 * Math.sin(Math.PI * cl((y - top) / H)));
+      c.save();
+      if (op < .98) { c.strokeStyle = '#9fb0bd'; c.lineWidth = 9; c.lineCap = 'round'; c.beginPath(); c.moveTo(310, -20); c.lineTo(310, top + 6); c.stroke(); }
+      if (op > .05) { c.save(); c.globalAlpha *= .9 * op; c.fillStyle = '#e4ded0'; c.strokeStyle = '#b9a98c'; c.lineWidth = 2;
+        for (const s2 of [-1, 1]) { c.beginPath(); c.moveTo(310 + s2 * 108, RING); c.bezierCurveTo(310 + s2 * 114, 150, 310 + s2 * 106, 110, 310 + s2 * 96, 88);
+          c.lineTo(310 + s2 * 114, 84); c.bezierCurveTo(310 + s2 * 126, 124, 310 + s2 * 124, 164, 310 + s2 * 118, RING); c.closePath(); c.fill(); c.stroke(); } c.restore(); }
+      c.globalAlpha *= .86; c.lineCap = 'round';
+      c.strokeStyle = '#dbe5ed'; c.lineWidth = 4;
+      for (const s2 of [-1, 1]) { c.beginPath(); for (let i = 0; i <= 20; i++) { const y = top + H * i / 20, x = 310 + s2 * wAt(y); i ? c.lineTo(x, y) : c.moveTo(x, y); } c.stroke(); }
+      c.lineWidth = 2.8; c.strokeStyle = '#aebbc8';
+      for (let r = 0; r < 4; r++) { const y0 = top + H * r / 4, y1 = top + H * (r + 1) / 4, wa = wAt(y0), wb = wAt(y1);
+        for (let k = 0; k < 5; k++) { const xa0 = 310 - wa + 2 * wa * k / 5, xb0 = xa0 + 2 * wa / 5, xa1 = 310 - wb + 2 * wb * k / 5, xb1 = xa1 + 2 * wb / 5;
+          c.beginPath(); c.moveTo(xa0, y0); c.lineTo(xb1, y1); c.moveTo(xb0, y0); c.lineTo(xa1, y1); c.stroke(); } }
+      c.strokeStyle = '#f2f8ff'; c.lineWidth = 5; c.globalAlpha = 1; c.beginPath(); c.moveTo(310 - wAt(bot), bot); c.lineTo(310 + wAt(bot), bot); c.stroke();
+      if (op > .5) { c.save(); c.globalAlpha *= op; c.fillStyle = 'rgba(246,241,222,.95)'; c.strokeStyle = '#bfb28c'; c.lineWidth = 2.2; const wl = wAt(140);
+        for (const s2 of [-1, 1]) { const hx = 310 + s2 * (wl - 4), tx = 310 + s2 * (sys ? wl - 30 : 11), ty = 92;
+          c.beginPath(); c.moveTo(hx, 172); c.bezierCurveTo(hx + s2 * 2, 136, tx + s2 * 20, 106, tx, ty);
+          c.bezierCurveTo(tx + s2 * 16, ty + 54, hx - s2 * 34, 184, hx, 172); c.closePath(); c.fill(); c.stroke(); } c.restore(); }
+      c.restore();
+      if (op > .9 && n <= 2) { c.save(); c.strokeStyle = '#9fe0ff'; c.lineWidth = 2.5; c.setLineDash([6, 5]); c.beginPath(); c.moveTo(430, RING); c.lineTo(500, RING); c.moveTo(430, RING + 6 * MM); c.lineTo(500, RING + 6 * MM); c.stroke(); c.restore();
+        G.arrow(486, RING + 3, 486, RING + 6 * MM - 3, '#9fe0ff', 3); G.arrow(486, RING + 6 * MM - 3, 486, RING + 3, '#9fe0ff', 3);
+        G.label(486, RING + 30, 'The frame ends about 6 mm below the ring (example)', 396, 498, {fs: 14, col: '#9fe0ff'}); }
+      if (op > .3 && n === 1) G.label(310, 120, 'New leaflets inside the frame', 160, 56, {fs: 14, col: '#eaf3ff'}); }
+    // the swelling around the lower rim of the frame
+    if (swell > 0) { c.save(); const pulse = .84 + .16 * Math.sin(G.t * 1.6);
+      for (const s of [-1, 1]) { const x = 310 + s * 94, y = RING + 6 * MM, r = 54 * swell * pulse + 16;
+        const gd = c.createRadialGradient(x, y, 4, x, y, r); gd.addColorStop(0, G.rgba('#ffb03a', .5 * swell)); gd.addColorStop(1, 'rgba(255,176,58,0)');
+        c.fillStyle = gd; c.beginPath(); c.arc(x, y, r, 0, T); c.fill(); }
+      const r2 = 88 * swell + 20, gd2 = c.createRadialGradient(320, 204, 6, 320, 204, r2);
+      gd2.addColorStop(0, G.rgba('#ffb03a', .4 * swell)); gd2.addColorStop(1, 'rgba(255,176,58,0)');
+      c.fillStyle = gd2; c.beginPath(); c.arc(320, 204, r2, 0, T); c.fill(); c.restore();
+      G.label(364, 240, swell < .9 ? 'Swelling starts where the metal presses' : 'Swelling at its worst', 420, 292, {fs: 14, col: '#ffc46a'}); }
+    // blood on its way out through the valve
+    const FLOW = [[88, 566], [152, 462], [226, 352], [290, 262], [306, 150], [310, 14]];
+    if (sys) { c.save(); c.globalAlpha *= .8;
+      for (let i = 0; i < 9; i++) { const u = (G.t * (frame ? .55 : .8) + i / 9) % 1, pt = G.along(FLOW, u);
+        G.dot(pt[0], pt[1], frame ? 7 : 5, '#ff8a7a', 4, .85 - u * .4); } c.restore(); }
+    // the wave: down the His bundle, then the left branch, unless it is blocked
+    const front = cl(beatU / .3);
+    if (n <= 2) { const hq = cl(front / .34), bq = cl((front - .34) / .66);
+      if (hq > 0 && hq < 1) { const p = G.along(HIS, hq); G.glow(p[0], p[1], 26, '#ffe88a', .8); G.dot(p[0], p[1], 9, '#fffbe0', 12); }
+      if (bq > 0 && bq < 1) for (const L of [LBA, LBM, LBP]) { const p = G.along(L, bq); G.glow(p[0], p[1], 24, '#ffe88a', .7); G.dot(p[0], p[1], 8, '#fffbe0', 10); }
+      if (bq > .2) { c.save(); c.globalAlpha *= .3 * (1 - bq); c.beginPath(); c.arc(322, 234, bq * 300, 0, T); c.strokeStyle = '#ffd37a'; c.lineWidth = 6; c.stroke(); c.restore(); } }
+    if (n >= 3) { const pq = cl((G.turn('tv_p', 88 / 60) % 1) / .22);
+      if (pq < 1) { const p = G.along(HIS, pq); G.glow(p[0], p[1], 24, '#ffe88a', .8); G.dot(p[0], p[1], 9, '#fffbe0', 12); }
+      else { c.save(); c.strokeStyle = '#ff6a5a'; c.lineWidth = 7; c.lineCap = 'round'; const x = 322, y = 240, s = 17;
+        c.beginPath(); c.moveTo(x - s, y - s); c.lineTo(x + s, y + s); c.moveTo(x + s, y - s); c.lineTo(x - s, y + s); c.stroke(); c.restore(); }
+      G.label(322, 254, 'Every wave stops here', 140, 552, {fs: 14, col: '#ff9a8a'}); }
+    if (n === 3) { const eq = cl(beatU / .34);
+      G.dot(ECC[0], ECC[1], 11, eq < .5 ? '#fff0b0' : '#d8c08a', eq < .5 ? 18 : 4);
+      if (eq < 1) { c.save(); c.globalAlpha *= .45 * (1 - eq); c.strokeStyle = '#ffd37a'; c.lineWidth = 6;
+        for (let i = 0; i < 3; i++) { c.beginPath(); c.arc(ECC[0], ECC[1], Math.max(1, eq * 260 - i * 26), 0, T); c.stroke(); } c.restore(); }
+      G.label(ECC[0], ECC[1], 'One cell low in the septum: 36 a minute', 200, 584, {fs: 14, col: '#ffcf8a'}); }
+    // the two wires, on the far side of the septum
+    if (pace) { c.save(); c.globalAlpha *= .5; c.setLineDash([7, 6]); c.strokeStyle = '#e0bcbc'; c.lineWidth = 2;
+      c.beginPath(); c.ellipse(548, 150, 62, 48, 0, 0, T); c.stroke(); c.beginPath(); c.ellipse(546, 436, 64, 96, 0, 0, T); c.stroke(); c.restore();
+      const AL = [[614, 36], [592, 62], [570, 102], [552, 138], [528, 160], [546, 178]],
+        VL = [[614, 24], [588, 68], [562, 150], [550, 272], [544, 390], [538, 494]];
+      G.duct(AL, 3.5, {wall: '#c2ced8', lum: '#66707a', wt: 2}); G.duct(VL, 3.5, {wall: '#c2ced8', lum: '#66707a', wt: 2});
+      const sen = beatU < .08, spk = beatU > .18 && beatU < .26;
+      G.dot(546, 178, 8, sen ? '#7fe8ff' : '#9fb3c2', sen ? 14 : 3); G.dot(538, 494, 9, spk ? '#ffffff' : '#9fb3c2', spk ? 16 : 4);
+      if (spk) { c.save(); c.globalAlpha *= .5; c.strokeStyle = '#eaf6ff'; c.lineWidth = 5; c.beginPath(); c.arc(538, 494, 20 + (beatU - .18) * 1600, 0, T); c.stroke(); c.restore(); }
+      G.label(548, 134, 'Two wires in her right heart, behind this wall', 150, 56, {fs: 14, col: '#a9e4f6'});
+      G.label(538, 494, 'Tip in the right ventricle: the spike starts the beat here', 262, 584, {fs: 14, col: '#a9e4f6'}); }
+    // her strip
+    const B = [], t0 = G.t - 5;
+    if (n === 4) { const pd = 60 / 70; for (let k = Math.ceil(t0 / pd); k * pd <= G.t; k++) B.push({t: k * pd, p: 1, spike: 1, wide: 1}); }
+    else if (n === 3) { const pd = 60 / 88, vd = 60 / 36;
+      for (let k = Math.ceil(t0 / pd); k * pd <= G.t; k++) B.push({t: k * pd, only: 1});
+      for (let k = Math.ceil(t0 / vd); k * vd <= G.t; k++) B.push({t: k * vd, wide: 1}); }
+    else { const pd = 60 / 88; for (let k = Math.ceil(t0 / pd); k * pd <= G.t; k++) B.push({t: k * pd, p: 1, wide: 1}); }
+    G.ecg(620, 44, 356, 180, B.filter(b => b.t > t0 - 1 && b.t <= G.t).sort((a, b) => a.t - b.t),
+      n === 3 ? 'EKG: P waves and beats apart' : n === 4 ? 'EKG: P, spike, wide beat' : 'EKG: a P before every wide beat', 0);
+    const rows = n === 0 ? [['88 a minute, a P before every beat', g1], ['Right branch gone for years: every beat wide', am], ['The old valve is stiff with calcium', am]]
+      : n === 1 ? [['The frame ends 6 mm below the ring (example)', am], ['New leaflets open and close well', g1], ['Still 88 a minute, the beat no wider', g1]]
+      : n === 2 ? [['Temporary wire out in the evening', wt], ['Still 88 a minute, ECG unchanged', g1], ['Swelling starts where the metal presses', am]]
+      : n === 3 ? [['P waves 88, beats 36, no relation', rd], ['84/48, pale and dizzy at breakfast', rd], ['One cell low in the septum keeps her going', am], ['Atropine works above this level, not here', wt]]
+      : [['Every P followed 0.16 s later by a beat, 70', g1], ['118/66, the dizziness gone', g1], ['Wide beat: it starts in one spot', wt], ['10 to 20 in 100 need this with this valve', wt]];
     G.readout(620, 262, 356, rows, 15); }});
 })();
