@@ -54,6 +54,9 @@ like: elexacaftor | modulator | triple => Its two partners in the same tablet, e
 
 # ---------------------------------------------------------------- steroids
 
+= gr-3~night | A steroid in its pocket | You look into the receptor that waits in almost every cell. The steroid lies deep inside it.
+see: This protein waits in almost every cell of the body, in white blood cells as well. The steroid (in the picture dexamethasone) has slipped into its pocket. Together they move to the genes and turn down those that call more white blood cells. What was built before has to be used up first, so the effect comes after hours. Nothing in this picture fights a virus, and this is one reason why not everybody with an inflamed heart receives a steroid.
+
 = gr-2 | The steroid at work | The steroid lies in the pocket, and the protein closes over it like a lid.
 see: This protein floats inside almost every cell of the body and waits for a steroid. The steroid (in the picture dexamethasone) lies down in its pocket, and the protein closes over it like a lid. Together they move to the genes and turn many of them down, above all those that keep an inflammation going. The proteins that are already made have to be used up first, so a steroid helps after hours, not after minutes.
 on: dexamethasone | methylprednisolone | prednisone | prednisolone | hydrocortisone | steroids?\b(?!-) | budesonide | deflazacort | betamethasone | triamcinolone | fluticasone | clobetasol
@@ -658,6 +661,9 @@ like: protein | albumin | nephr | diabet | kidney | glomerulo | alport => In the
 like: heart failure | EF | cardiomyopathy | infarct => In heart failure this messenger is far too high for months, and the heart grows larger and stiffer. The medicine slows that down.
 like: scleroderma => In a kidney crisis of scleroderma the small arteries of the kidney are clamped shut by this messenger. The ACE inhibitor is the treatment, even when the creatinine rises.
 
+= at1r-2~swimmer | Valsartan in the lock | A relative of valsartan fills the place of angiotensin II. The order to tighten and to build scars does not arrive.
+see: This lock sits in the wall of small arteries and in the cells that build scars in the heart. Its key is the hormone angiotensin II. The medicine in the picture is olmesartan, a close relative of valsartan, and it fills the place of the key. The arteries stay wider, so a healing heart has less to push against, and fewer scar fibers are laid between its cells. The pressure may fall, and the potassium may rise, so both are checked after one to two weeks.
+
 = at1r-2 | An ARB at work | Olmesartan fills the place of angiotensin II. The order to tighten does not arrive.
 see: Angiotensin II is one of the strongest orders to tighten the vessels and to keep salt. It has to lie down in this blue <b>receptor</b> in the wall of the cell. In the picture, olmesartan already fills the place. Losartan and valsartan do the same. The vessels widen, and the blood pressure falls. In contrast to an ACE inhibitor there is no cough.
 on: \bARBs?\b | losartan | valsartan | olmesartan | candesartan
@@ -757,6 +763,9 @@ see: A vessel widens when its muscle cells hold much of the messenger cGMP (the 
 on: sildenafil | tadalafil | \bPDE5\b
 like: erect | peyron => The nerve still has to give the signal first. Without arousal the tablet does nothing.
 like: pulmonary => In the lung this protein is very active when the pressure is high, so the arteries of the lung answer best.
+
+= b1ar-3~dobutamine | Dobutamine in a heart cell | Dobutamine knocks on the blue receptors. The messenger cAMP (yellow) lets more calcium (white) in.
+see: You look at one heart muscle cell from far away. Dobutamine sits on the receptors in its wall (β1 receptor), which are made for norepinephrine. Each of them orders the messenger cAMP, the yellow balls. It opens the gates for calcium, the white balls, and with more calcium the fibers pull harder and faster. They also burn more oxygen and fire more easily by themselves, and this is why an inflamed cell should hear the order only softly and only for a short time.
 
 = b1ar-3~milrinone | Milrinone and the messenger cAMP | cAMP (yellow) is the order "squeeze harder". Milrinone blocks the protein that breaks it down, so the order lasts.
 see: The picture shows a heart muscle cell from far away. The labels name the receptors for epinephrine in its wall (β1 receptor), and the yellow balls are the messenger cAMP that these receptors order. cAMP lets more calcium (the white balls) into the cell, and more calcium means a harder squeeze. A protein inside the cell, phosphodiesterase 3 (PDE3), breaks cAMP down again. It is not drawn in this picture. Milrinone blocks PDE3, so cAMP stays longer. In the heart that means "squeeze harder", in the walls of the vessels "let go". The heart pumps more, and it has less to push against. Milrinone does not need the receptors for epinephrine, so it also works in patients who take a beta blocker. It leaves through the kidneys, slowly, and the pressure can fall.
