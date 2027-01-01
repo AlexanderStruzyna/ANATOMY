@@ -12898,4 +12898,321 @@ S.push({id: 'caughtsail', sim: 'heart', lv: 'Organ', title: 'The caught sail: a 
   }
 });
 
+S.push({id: 'ridgewall', sim: 'heart', lv: 'Organ', title: 'The ridged wall: the ridges are the sign, the muscle is the illness',
+  zin: 'myo-ap', zout: 'organ',
+  kw: /noncompaction|non-compaction|trabecul|spongy|LVNC|ridges/i,
+  src: [['Excessive trabeculation of the left ventricle: what the evidence does and does not support (JACC: Cardiovascular Imaging expert panel, 2023)', P('36764891')],
+    ['Ridges in a weak heart: the ejection fraction carries the outlook, not the ridges (Circulation 2026)', P('42546101')],
+    ['Where the ratio of 2.3 comes from: the MRI study (JACC 2005)', P('15992642')],
+    ['Ridges that appeared in pregnancy and went away again (Circulation 2014)', P('25006201')],
+  ],
+  steps: [{t: 'Every heart has ridges', d: '<b>What you see:</b> a healthy left ventricle cut open. The inner surface is not smooth: it carries <b>ridges</b> of muscle, more towards the tip, with shallow grooves between them. Blood runs over them and washes them clean with every beat.<br><b>Why it matters:</b> ridges are normal. Counting them is not what makes a diagnosis, which is the mistake that this whole illness was built on.<br><b>Numbers:</b> in a usual heart the spongy layer is thin beside the solid wall; the solid wall here is 8 mm.'},
+    {t: 'Her wall: many ridges, and deep', d: '<b>What you see:</b> the same cut in a 34-year-old woman. At the <b>tip</b> and along the <b>side wall</b> the ridges are many and deep, and the grooves between them reach almost to the outer layer. Blood that goes into those pockets does not come straight out: watch it turn over in there while the rest of the chamber empties.<br><b>Why it matters:</b> two things follow from this picture, and only one of them is the ridges. Blood that stands still can clot. Muscle that cannot squeeze is the reason she is breathless.<br><b>Numbers:</b> ejection fraction 32%, 44 mL leaves with each beat, pulse 88, 108/68.'},
+    {t: 'The measurement, and what it is worth', d: '<b>What you see:</b> a slice across her heart on MRI, at rest. The spongy inner layer measures <b>15.5 mm</b> and the solid outer layer <b>5 mm</b>, a ratio of <b>3.1</b>, where the line often drawn is 2.3.<br><b>Why it matters:</b> the ratio tells you the ridges are unusual. It does not tell you she is ill, and it does not tell you what will happen. About one adult in ten meets a criterion like this on a good scan, and almost all of them are well.<br><b>Numbers:</b> spongy 15.5 mm, solid 5 mm, ratio 3.1; the usual line is 2.3 on MRI in diastole, 2 on echo in systole.'},
+    {t: 'Two hearts with the same ridges', d: '<b>What you see:</b> her heart beside that of a long-distance runner with the same deep ridges on his scan. His ejection fraction is <b>60%</b>, hers is <b>32%</b>. Ridges like his also appear during pregnancy and go away again afterwards.<br><b>Why it matters:</b> this is the whole point. The ridges are a shape the inside of a ventricle can take; what decides the outlook is whether the muscle works. Calling a well person with ridges "ill" costs them insurance, sport and peace of mind for nothing.<br><b>Numbers:</b> the same appearance, 60% against 32%.'},
+    {t: 'A tired muscle', d: '<b>What you see:</b> why she is short of breath. The chamber holds <b>137 mL</b> when it is full. Only <b>44 mL</b> leaves with each beat, so <b>93 mL</b> stays behind, and the wall at the tip barely moves at all.<br><b>Why it matters:</b> this is ordinary heart failure with an ordinary cause: weak muscle. It is treated like any other weak heart, with the same four groups of drugs, and about a third to a half get better.<br><b>Numbers:</b> 137 mL in, 44 mL out, 93 mL left behind; wedge pressure 19 mmHg, output 3.9 L/min.'},
+    {t: 'A thread in a quiet pocket', d: '<b>What you see:</b> one deep groove, close up. The blood in it hardly moves, so the clotting proteins that the flow would normally sweep away stay where they are made. A mesh of <b>fibrin</b> builds across the mouth of the pocket, catches platelets and red cells, and then a piece of it lets go into the chamber.<br><b>Why it matters:</b> still blood clots, wherever it stands still. That is the same reason a fibrillating atrium and a weak, slow ventricle make clots.<br><b>Numbers:</b> the wall at the tip moves less than 3 mm with each beat.'},
+    {t: 'Twenty minutes without words', d: '<b>What you see:</b> where the piece went. It left with the blood, up the <b>left carotid artery</b>, and lodged in a small branch over the left side of the brain, above the ear, in the part that turns thought into speech. For twenty minutes she could not find her words. Then the body\'s own enzymes dissolved it, the blood came back and the words returned.<br><b>Why it matters:</b> a short stroke that clears on its own is still a stroke: the scan afterwards showed a small spot where the brain had died. It is the warning shot.<br><b>Numbers:</b> 20 minutes of lost speech, a small spot left on the scan.'},
+    {t: 'A thinner blood', d: '<b>What you see:</b> the same pocket with an anticoagulant in the blood. The clotting chain still begins, but the drug blocks one step of it, so no mesh can build. The blood still lingers; it simply no longer sets.<br><b>Why it matters:</b> she is anticoagulated because she has had a stroke, not because her ridges are deep. A low ejection fraction on its own, without a stroke, a clot or atrial fibrillation, is not a reason to start.<br><b>Numbers:</b> started once the brain scan showed no bleeding and the dead spot was small.'},
+    {t: 'Months later', d: '<b>What you see:</b> her heart after months on the four heart failure drugs. The chamber is smaller, the walls move better, and <b>58 mL</b> leaves with each beat instead of 44. The ridges are exactly as they were.<br><b>Why it matters:</b> the thing that got better is the only thing that mattered. At three months the ejection fraction is measured again, and that number, not the ridges, decides whether she is offered an implanted defibrillator.<br><b>Numbers:</b> pulse 70, 106/66, ejection fraction 44%, 58 mL a beat, chamber 131 mL, wedge 12 mmHg, output 4.0 L/min.'},
+    {t: 'What is actually inherited', d: '<b>What you see:</b> one heart muscle cell, and the three parts that the genes in these families build. <b>Titin</b> is a molecular spring that sets how stiff the cell is; <b>myosin</b> heads do the pulling; and a net of <b>lamin</b> holds the nucleus together. A fault in any of them makes weak muscle, and a weak ventricle often grows extra ridges.<br><b>Why it matters:</b> this is what runs in her family, and it is why her father and brother also have weak hearts. The same genes cause dilated and hypertrophic cardiomyopathy, which is another sign that the ridges are not a separate illness.<br><b>Numbers:</b> parents, brothers, sisters and children are offered an echo and an EKG.'},
+  ],
+  draw(G) { const c = G.ctx, T = G.TAU, D = this.D = this.D || {step: -1, at: 0};
+    if (D.step !== G.step) { D.step = G.step; D.at = G.t; }
+    const since = G.t - D.at, n = G.step, sh = (a, b) => G.narrow ? b : a,
+      cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lp = (a, b, u) => a + (b - a) * u,
+      hs = i => { const v = Math.sin(i * 127.1 + 11.7) * 43758.5; return v - Math.floor(v); },
+      ease = u => { const x = cl(u); return x * x * (3 - 2 * x); };
+    G.bg('#121520', '#04060a');
+    const LB = (x, y, t, lx, ly, o = {}) => G.label(x, y, t, lx, ly, G.clean ? Object.assign({}, o, {fs: (o.fs || 15) * 1.32}) : o);
+    const wt = '#e8eef4', g1 = '#5fe08a', rd = '#ff7a6a', am = '#ffd9a0', bl = '#9fd8ff', vi = '#c9a1e8',
+      MUS = '#a8303d', SPG = '#7d1c28', FIB = '#e6dccd';
+    const panel = (x, y, w, lines, ttl, col) => { const h = 22 + lines.length * 22 + (ttl ? 16 : 0);
+      c.fillStyle = 'rgba(8,10,18,.92)'; c.beginPath(); c.roundRect(x, y, w, h, 10); c.fill(); G.taken(x, y, w, h);
+      c.strokeStyle = G.rgba(col, .5); c.lineWidth = 1.5; c.stroke();
+      if (ttl) G.text(x + 12, y + 22, ttl, {al: 'left', fs: 12, col: col, raw: 1});
+      lines.forEach(([s, cc], i) => G.text(x + 12, y + (ttl ? 48 : 26) + i * 22, s, {al: 'left', fs: 13, col: cc || wt, raw: 1})); };
+    const tagt = (px, py, t, col, al, fs) => { const f = fs || 12,
+      bw = t.length * f * (G.clean ? .76 : .56) + 14, bh = f * (G.clean ? 1.5 : 1.25) + 8,
+      bx = al === 'right' ? px - bw + 7 : al === 'left' ? px - 7 : px - bw / 2;
+      c.fillStyle = 'rgba(6,8,16,.9)'; c.beginPath(); c.roundRect(bx, py - bh + 6, bw, bh, 6); c.fill();
+      G.text(px, py, t, {al: al, fs: f, col: col, raw: 1}); };
+    const arw = (x1, y1, x2, y2, col, w = 3) => { const a = Math.atan2(y2 - y1, x2 - x1), h = 7 + w;
+      c.strokeStyle = col; c.lineWidth = w; c.lineCap = 'round'; c.beginPath(); c.moveTo(x1, y1);
+      c.lineTo(x2 - Math.cos(a) * h * .6, y2 - Math.sin(a) * h * .6); c.stroke();
+      c.fillStyle = col; c.beginPath(); c.moveTo(x2, y2);
+      c.lineTo(x2 - Math.cos(a - .42) * h, y2 - Math.sin(a - .42) * h);
+      c.lineTo(x2 - Math.cos(a + .42) * h, y2 - Math.sin(a + .42) * h); c.closePath(); c.fill(); };
+    const caliper = (x1, y1, x2, y2, txt, col, side) => { const a = Math.atan2(y2 - y1, x2 - x1);
+      c.strokeStyle = col; c.lineWidth = 2; c.setLineDash([5, 4]);
+      c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke(); c.setLineDash([]);
+      [[x1, y1], [x2, y2]].forEach(([px, py]) => { c.beginPath();
+        c.moveTo(px - Math.sin(a) * 7, py + Math.cos(a) * 7); c.lineTo(px + Math.sin(a) * 7, py - Math.cos(a) * 7); c.stroke(); });
+      tagt((x1 + x2) / 2 + (side === 'left' ? -12 : 12), (y1 + y2) / 2 + 5, txt, col, side === 'left' ? 'right' : 'left', 12); };
+
+    const hr = [72, 88, 88, 88, 88, 88, 88, 86, 70, 70][n], per = 60 / hr, ph = (G.t - D.at) % per,
+      sysT = Math.min(.3, per * .42), inSys = ph < sysT, sq = inSys ? Math.sin(cl(ph / sysT) * Math.PI) : 0;
+
+    // ---- a left ventricle cut open, with ridges on the inside -------------------
+    const lv = (cx, cy, s, o) => {
+      const k = s * 2.3, ef = o.ef ?? .6, trab = o.trab ?? .15, sqq = sq * ef,
+        yB = cy - 40 * k, yA = cy + 50 * k, WB = 24 * k * (o.fill ?? 1) * (1 - .34 * sqq),
+        Y = u => lp(yB, yA, u), X = u => cx,
+        W = u => WB * Math.pow(Math.max(0, 1 - Math.pow(u, 3.2)), .36),
+        CW = u => (o.cw ?? 8) * k * (1 + .2 * sqq),                                   // the solid layer outside
+        deep = u => trab * (.25 + .75 * ease(cl((u - .15) / .55))),                    // deeper towards the tip
+        SP = u => deep(u) * 34 * k,
+        OL = u => X(u) - W(u) - CW(u), OR = u => X(u) + W(u) + CW(u);
+      const N = 30;
+      c.beginPath(); c.moveTo(OL(0), yB);
+      for (let i = 1; i <= N; i++) c.lineTo(OL(i / N), Y(i / N));
+      c.quadraticCurveTo(cx, yA + 9 * k, OR(1), yA);
+      for (let i = N; i >= 0; i--) c.lineTo(OR(i / N), Y(i / N));
+      c.closePath();
+      const mg = c.createLinearGradient(cx - 46 * k, 0, cx + 46 * k, 0);
+      mg.addColorStop(0, '#9c2a36'); mg.addColorStop(.5, '#b6414b'); mg.addColorStop(1, '#8a2430');
+      c.fillStyle = mg; c.fill();
+      c.strokeStyle = 'rgba(250,190,180,.28)'; c.lineWidth = 1.6; c.stroke();
+      // the inner surface: a saw of ridges, deepest at the tip and the side wall
+      const RN = 54, edge = (i, sg) => { const u = i / RN, amp = Math.min(SP(u) * (sg > 0 ? 1 : .6), W(u) * .46),
+        wig = Math.pow(Math.sin(i * 2.4 + sg * 1.3) * .5 + .5, 1.6) * (.72 + .28 * Math.sin(i * .7 + sg));
+        return [X(u) + sg * (W(u) - amp * wig), Y(u)]; };
+      c.beginPath(); c.moveTo(...edge(0, -1));
+      for (let i = 1; i <= RN; i++) c.lineTo(...edge(i, -1));
+      c.lineTo(cx, yA - 2 * k);
+      for (let i = RN; i >= 0; i--) c.lineTo(...edge(i, 1));
+      c.closePath();
+      const cg = c.createRadialGradient(cx, cy - 8 * k, 3, cx, cy, 56 * k);
+      cg.addColorStop(0, '#540d17'); cg.addColorStop(1, '#1e0409'); c.fillStyle = cg; c.fill();
+      c.strokeStyle = 'rgba(255,214,200,.5)'; c.lineWidth = .9 * k; c.stroke();
+      // blood: quick in the middle, turning over in the pockets
+      for (let i = 0; i < 16; i++) { const u = (G.t * .35 + hs(i)) % 1, yy = lp(yA - 6 * k, yB + 6 * k, u);
+        G.rbc(cx + (hs(i + 5) - .5) * W(cl(1 - u, .05, .95)) * 1.1, yy, 3 * k, i, '#e8302e'); }
+      if (trab > .3) for (let i = 0; i < 10; i++) { const u = .35 + hs(i) * .6, sg = hs(i + 3) > .45 ? 1 : -1,
+        a = G.t * .6 + i, px = X(u) + sg * (W(u) - SP(u) * .5) + Math.cos(a) * SP(u) * .25,
+        py = Y(u) + Math.sin(a) * SP(u) * .25;
+        G.rbc(px, py, 2.6 * k, i + 9, '#8e3a34'); }
+      if (o.slow) { const u = .78, px = X(u), py = Y(u);
+        c.strokeStyle = G.rgba(am, .5 + .3 * Math.sin(G.t * 3)); c.lineWidth = 2.4; c.setLineDash([5, 4]);
+        c.beginPath(); c.arc(px, py, 20 * k, 0, T); c.stroke(); c.setLineDash([]); }
+      return {cx, cy, k, yB, yA, W, X, Y, OL, OR, SP, top: yB, apex: [cx, yA + 15 * k], mid: [cx, cy]}; };
+
+    // ---- a slice across the wall, as the scan shows it --------------------------
+    const slice = (x, y, R, o) => {
+      c.fillStyle = '#05070a'; c.beginPath(); c.arc(x, y, R * 1.5, 0, T); c.fill();
+      c.fillStyle = '#c9d6e0'; c.beginPath(); c.arc(x, y, R, 0, T); c.fill();             // the solid layer
+      c.save(); c.beginPath(); c.arc(x, y, R, 0, T); c.clip();
+      for (let i = 0; i < 90; i++) { const a = hs(i) * T, rr = R * Math.sqrt(hs(i + 7));
+        G.dot(x + Math.cos(a) * rr, y + Math.sin(a) * rr, 1.4 + 1.4 * hs(i + 3), 'rgba(255,255,255,' + (.16 + .34 * hs(i + 11)).toFixed(2) + ')'); }
+      c.restore();
+      const RI = R * (1 - o.cw), RS = RI * (1 - o.sp);                                     // spongy layer, then the room
+      c.fillStyle = '#6d7a86'; c.beginPath(); c.arc(x, y, RI, 0, T); c.fill();
+      c.fillStyle = '#05070a'; c.beginPath();                                              // the room, with a ridged edge
+      for (let i = 0; i <= 72; i++) { const a = i / 72 * T, rr = RS + (RI - RS) * .34 * Math.pow(.5 + .5 * Math.sin(i * .92), 1.5);
+        i ? c.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr) : c.moveTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); }
+      c.closePath(); c.fill();
+      c.strokeStyle = 'rgba(255,255,255,.45)'; c.lineWidth = 1.6; c.stroke();
+      c.strokeStyle = 'rgba(180,200,220,.4)'; c.lineWidth = 1.4;
+      c.beginPath(); c.arc(x, y, R * 1.5, 0, T); c.stroke(); G.taken(x - R * 1.5, y - R * 1.5, R * 3, R * 3);
+      return {x, y, R, RI, RS}; };
+    // ---- one deep groove, and what grows in it ---------------------------------
+    const pocket = (x, y, w, h, o) => {
+      c.save(); c.beginPath(); c.roundRect(x, y, w, h, 10); c.clip();
+      c.fillStyle = '#25080f'; c.fillRect(x, y, w, h);
+      const wallw = w * .24;
+      [[x, 1], [x + w - wallw, -1]].forEach(([wx, sg]) => {                               // two ridges, facing each other
+        const gmm = c.createLinearGradient(wx, 0, wx + wallw, 0);
+        gmm.addColorStop(sg > 0 ? 0 : 1, '#b6414b'); gmm.addColorStop(sg > 0 ? 1 : 0, '#6d1822');
+        c.fillStyle = gmm; c.beginPath();
+        c.moveTo(wx + (sg > 0 ? 0 : wallw), y); c.lineTo(wx + (sg > 0 ? 0 : wallw), y + h);
+        for (let i = 10; i >= 0; i--) { const u = i / 10;
+          c.lineTo(wx + (sg > 0 ? wallw : 0) + sg * Math.sin(u * 3.4) * 7, y + u * h); }
+        c.closePath(); c.fill();
+        c.strokeStyle = 'rgba(255,214,200,.4)'; c.lineWidth = 2; c.stroke(); });
+      for (let i = 0; i < 9; i++) { const a = G.t * (o.thin ? .6 : .25) + i * .9,           // blood that hardly moves
+        px = x + w * .5 + Math.cos(a) * w * .18, py = y + h * (.25 + .5 * hs(i)) + Math.sin(a) * 12;
+        G.rbc(px, py, 7, i, '#9b3c36'); }
+      const gr = o.thin ? 0 : ease(cl((since - .6) / 2)), go = o.thin ? 0 : cl((since - 3.6) / 1.6);
+      if (gr > 0) { c.strokeStyle = G.rgba(FIB, .8 * gr * (1 - .4 * go));                   // a mesh of fibrin
+        c.lineWidth = 2; for (let i = 0; i < 30; i++) { const x1 = x + w * (.2 + .6 * hs(i)), y1 = y + h * (.2 + .6 * hs(i + 5)),
+          x2 = x + w * (.2 + .6 * hs(i + 11)), y2 = y + h * (.2 + .6 * hs(i + 17));
+          c.beginPath(); c.moveTo(x1, y1); c.lineTo(lp(x1, x2, gr), lp(y1, y2, gr)); c.stroke(); }
+        for (let i = 0; i < 7; i++) G.dot(x + w * (.26 + .5 * hs(i + 3)), y + h * (.24 + .5 * hs(i + 9)), 5, G.rgba('#f0d27a', .85 * gr * (1 - .4 * go))); }
+      if (go > 0) { const px = x + w * .5 + go * w * .7, py = y + h * .34 - go * h * .2;    // and a piece lets go
+        c.fillStyle = G.rgba(FIB, .8); c.beginPath(); c.ellipse(px, py, 19, 14, .3, 0, T); c.fill();
+        for (let i = 0; i < 5; i++) G.dot(px + (hs(i) - .5) * 20, py + (hs(i + 4) - .5) * 14, 4.4, '#c9442f'); }
+      if (o.thin) { c.strokeStyle = G.rgba(bl, .5); c.lineWidth = 2; c.setLineDash([6, 5]);
+        for (let i = 0; i < 8; i++) { const x1 = x + w * (.24 + .52 * hs(i)), y1 = y + h * (.22 + .56 * hs(i + 5));
+          c.beginPath(); c.moveTo(x1, y1); c.lineTo(x1 + 12, y1 + 8); c.stroke(); } c.setLineDash([]); }
+      c.restore(); c.strokeStyle = G.rgba(o.thin ? bl : FIB, .45); c.lineWidth = 1.6;
+      c.beginPath(); c.roundRect(x, y, w, h, 10); c.stroke(); G.taken(x, y, w, h); };
+
+    // ---- head and neck: where the piece went -----------------------------------
+    const head = (x, y, s, o) => {
+      c.fillStyle = 'rgba(188,208,226,.3)'; c.strokeStyle = 'rgba(214,232,248,.7)'; c.lineWidth = 2.4;
+      c.beginPath(); c.moveTo(x - 58 * s, y + 10 * s);
+      c.bezierCurveTo(x - 72 * s, y - 62 * s, x + 24 * s, y - 96 * s, x + 54 * s, y - 40 * s);
+      c.bezierCurveTo(x + 66 * s, y - 8 * s, x + 44 * s, y + 30 * s, x + 16 * s, y + 36 * s);
+      c.lineTo(x - 30 * s, y + 40 * s); c.closePath(); c.fill(); c.stroke();
+      c.fillStyle = 'rgba(214,178,214,.45)'; c.beginPath();                                  // the brain inside
+      c.ellipse(x - 6 * s, y - 34 * s, 46 * s, 36 * s, -.1, 0, T); c.fill();
+      c.strokeStyle = 'rgba(226,196,226,.8)'; c.lineWidth = 2.4;
+      for (let i = 0; i < 4; i++) { c.beginPath(); c.arc(x - 20 * s + i * 14 * s, y - 36 * s, 11 * s, .3, 3.4); c.stroke(); }
+      const u = cl((since - .6) / 1.8), gone = cl((since - 3.2) / 1.4);                      // up the neck and into a branch
+      const PATH = [[x - 26 * s, y + 96 * s], [x - 24 * s, y + 46 * s], [x - 18 * s, y + 6 * s], [x - 26 * s, y - 20 * s], [x - 36 * s, y - 34 * s]];
+      c.strokeStyle = '#b4535c'; c.lineWidth = 11 * s; c.lineCap = 'round'; c.beginPath();
+      c.moveTo(PATH[0][0], PATH[0][1]); for (let i = 1; i < PATH.length; i++) c.lineTo(PATH[i][0], PATH[i][1]); c.stroke();
+      c.strokeStyle = '#8d2330'; c.lineWidth = 5.4 * s; c.stroke();
+      c.strokeStyle = '#b4535c'; c.lineWidth = 6 * s;                                        // the branch over the ear
+      c.beginPath(); c.moveTo(x - 36 * s, y - 34 * s); c.quadraticCurveTo(x - 12 * s, y - 46 * s, x + 6 * s, y - 34 * s); c.stroke();
+      const q = G.along(PATH.concat([[x - 16 * s, y - 42 * s], [x - 2 * s, y - 34 * s]]), Math.min(1, u));
+      if (gone < 1) { c.fillStyle = G.rgba(FIB, .9 * (1 - gone)); c.beginPath(); c.ellipse(q[0], q[1], 9 * s, 7 * s, .3, 0, T); c.fill(); }
+      const spot = cl((since - 3.6) / 1.2);
+      if (spot > 0) { c.fillStyle = G.rgba('#d86a9a', .5 * spot); c.beginPath(); c.ellipse(x + 2 * s, y - 36 * s, 10 * s, 8 * s, 0, 0, T); c.fill(); }
+      tagt(x - 26 * s, y + 112 * s, 'left carotid', bl, 'center', 12);
+      return {x, y, s, speech: [x + 2 * s, y - 36 * s], clot: q}; };
+
+    // ---- one muscle cell, and the three parts the genes build -------------------
+    const cell3 = (x, y, w, h) => {
+      c.fillStyle = '#7c1f29'; c.beginPath(); c.roundRect(x, y, w, h, 26); c.fill();
+      c.strokeStyle = 'rgba(250,190,180,.35)'; c.lineWidth = 2; c.stroke();
+      c.save(); c.beginPath(); c.roundRect(x, y, w, h, 26); c.clip();
+      const my = y + h * .32;                                                                // myosin, with its heads
+      c.fillStyle = '#5b86c4'; c.beginPath(); c.roundRect(x + w * .18, my - 7, w * .5, 14, 7); c.fill();
+      for (let i = 0; i < 9; i++) { const px = x + w * .2 + i * w * .055, sg = i % 2 ? 1 : -1,
+        a = sg * (.6 + .5 * Math.sin(G.t * 4 + i));
+        c.strokeStyle = '#8fc9ff'; c.lineWidth = 3.4; c.lineCap = 'round';
+        const hx = px + Math.cos(a - Math.PI / 2) * 14, hy = my + sg * Math.abs(Math.sin(a)) * 14;
+        c.beginPath(); c.moveTo(px, my + sg * 5); c.lineTo(hx, hy); c.stroke(); G.dot(hx, hy, 4.4, '#bfe2ff'); }
+      c.strokeStyle = '#c8d2dc'; c.lineWidth = 4.4; c.lineCap = 'round';
+      [[-1], [1]].forEach(([sg]) => { c.beginPath(); c.moveTo(x + w * .14, my + sg * 22); c.lineTo(x + w * .76, my + sg * 22); c.stroke(); });
+      const ty = y + h * .66, st = .5 + .5 * Math.sin(G.t * 2.4);                            // titin, a spring
+      c.strokeStyle = '#ffd166'; c.lineWidth = 3.6; c.beginPath();
+      for (let i = 0; i <= 90; i++) { const u = i / 90, xx = x + w * .16 + u * w * .5,
+        yy = ty + Math.sin(u * (34 - 10 * st)) * 11; i ? c.lineTo(xx, yy) : c.moveTo(xx, yy); } c.stroke();
+      c.strokeStyle = '#8d6fc0'; c.lineWidth = 4;
+      [[x + w * .14], [x + w * .68]].forEach(([zx]) => { c.beginPath(); c.moveTo(zx, ty - 20); c.lineTo(zx, ty + 20); c.stroke(); });
+      const nx = x + w * .84, ny = y + h * .5;                                               // the nucleus in its net
+      c.fillStyle = '#4a2a63'; c.beginPath(); c.ellipse(nx, ny, w * .1, h * .22, 0, 0, T); c.fill();
+      c.strokeStyle = '#c9a1e8'; c.lineWidth = 2.6; c.beginPath(); c.ellipse(nx, ny, w * .115, h * .25, 0, 0, T); c.stroke();
+      for (let i = 0; i < 12; i++) { const a = i / 12 * T;
+        c.beginPath(); c.moveTo(nx + Math.cos(a) * w * .115, ny + Math.sin(a) * h * .25);
+        c.lineTo(nx + Math.cos(a + .5) * w * .115, ny + Math.sin(a + .5) * h * .25); c.stroke(); }
+      c.restore(); G.taken(x, y, w, h);
+      return {my: [x + w * .42, my], ti: [x + w * .42, ty], nu: [nx, ny]}; };
+    const vial = (x, y, s, name, col) => {
+      c.fillStyle = 'rgba(210,225,240,.18)'; c.strokeStyle = G.rgba(col, .8); c.lineWidth = 2;
+      c.beginPath(); c.roundRect(x - 15 * s, y - 26 * s, 30 * s, 52 * s, 5 * s); c.fill(); c.stroke();
+      c.fillStyle = G.rgba(col, .55); c.beginPath(); c.roundRect(x - 13 * s, y - 4 * s, 26 * s, 28 * s, 4 * s); c.fill();
+      c.fillStyle = G.rgba(col, .9); c.beginPath(); c.roundRect(x - 9 * s, y - 34 * s, 18 * s, 10 * s, 3 * s); c.fill();
+      tagt(x, y + 52 * s, name, col, 'center', 12); };
+    // ---- the step ---------------------------------------------------------------
+    let H = null, A2 = null;
+    if (n === 0) {
+      H = lv(sh(250, 290), sh(300, 316), sh(1.5, 1.95), {trab: .16, ef: .62, cw: 8});
+      panel(sh(414, 624), sh(180, 272), sh(190, 352), [['Ridges are normal', g1], [sh('More of them at the tip', 'More at the tip'), wt],
+        ['Solid wall 8 mm', wt], [sh('Blood washes them clean', 'Washed clean each beat'), g1]], null, g1);
+      LB(H.cx, H.apex[1] - 50, sh('Shallow grooves, washed out with every beat', 'Shallow grooves'), sh(30, 22), sh(96, 104), {col: g1, fs: 14});
+    }
+    if (n === 1) {
+      H = lv(sh(250, 290), sh(300, 316), sh(1.5, 1.95), {trab: .92, ef: .32, cw: 5, slow: 1});
+      panel(sh(414, 624), sh(160, 272), sh(190, 352), [['Ejection fraction 32%', rd], ['44 mL a beat', rd],
+        ['Pulse 88, 108/68', am], [sh('Blood turns over in the pockets', 'Blood stands in the pockets'), am]], null, rd);
+      LB(H.cx - H.W(.72) * .8, H.Y(.72), sh('Deep ridges at the tip and the side wall', 'Deep ridges at the tip'), sh(30, 22), sh(96, 104), {col: am, fs: 14});
+      LB(H.cx, H.cy - 20, sh('The muscle is what is wrong', 'The muscle is what is wrong'), sh(34, 636), sh(520, 470), {col: rd, fs: 14});
+    }
+    if (n === 2) {
+      const S = slice(sh(200, 260), sh(290, 310), sh(130, 168), {cw: .18, sp: .56});
+      caliper(S.x - S.R, S.y + 16, S.x - S.RI, S.y + 16, '5 mm solid', g1);
+      caliper(S.x, S.y - S.RS, S.x, S.y - S.RI, '15.5 mm spongy', am);
+      panel(sh(382, 624), sh(180, 272), sh(222, 352), [['Ratio 3.1', rd], [sh('The usual line is 2.3', 'The line is 2.3'), wt],
+        [sh('About 1 adult in 10 meets it', '1 adult in 10 meets it'), am], [sh('Almost all of them are well', 'Almost all are well'), g1]], null, am);
+      LB(S.x, S.y + S.R * .7, sh('It says the ridges are unusual, not that she is ill', 'Unusual, not ill'), sh(30, 22), sh(96, 104), {col: am, fs: 14});
+    }
+    if (n === 3) {
+      H = lv(sh(150, 180), sh(300, 316), sh(1.05, 1.3), {trab: .92, ef: .32, cw: 5});
+      A2 = lv(sh(430, 490), sh(300, 316), sh(1.05, 1.3), {trab: .92, ef: .62, cw: 7});
+      tagt(H.cx, sh(462, 508), G.clean ? 'her: 32%' : 'her heart: ejection fraction 32%', rd, 'center', 13);
+      tagt(A2.cx, sh(462, 508), G.clean ? 'a runner: 60%' : 'a long-distance runner: 60%', g1, 'center', 13);
+      panel(sh(24, 624), sh(500, 272), sh(562, 352), [[sh('The same ridges on both scans', 'The same ridges'), wt],
+        [sh('Ridges also come with pregnancy, and go again', 'They come in pregnancy, and go'), bl],
+        [sh('What decides the outlook is the muscle', 'The muscle decides'), g1]], null, wt);
+      tagt(sh(305, 300), sh(116, 112), G.clean ? 'same ridges, two hearts' : 'the same ridges, two different hearts', wt, 'center', 13);
+    }
+    if (n === 4) {
+      H = lv(sh(214, 266), sh(300, 316), sh(1.45, 1.85), {trab: .92, ef: .32, cw: 5, slow: 1});
+      const full = 137, out = 44, bw = sh(40, 52), bx = sh(392, 624), by = sh(150, 252), bh = sh(250, 166);
+      c.fillStyle = 'rgba(8,12,20,.8)'; c.beginPath(); c.roundRect(bx, by, bw, bh, 6); c.fill();
+      c.fillStyle = G.rgba(am, .35); c.beginPath(); c.roundRect(bx, by + bh * (out / full), bw, bh * (1 - out / full), 6); c.fill();
+      c.fillStyle = G.rgba(g1, .7); c.beginPath(); c.roundRect(bx, by, bw, bh * (out / full), 6); c.fill();
+      c.strokeStyle = 'rgba(255,255,255,.4)'; c.lineWidth = 1.4; c.beginPath(); c.roundRect(bx, by, bw, bh, 6); c.stroke();
+      tagt(bx + bw + 8, by + bh * (out / full) * .6, '44 mL out', g1, 'left', 12);
+      tagt(bx + bw + 8, by + bh * .66, '93 mL stays', am, 'left', 12);
+      tagt(bx + bw / 2, by - 10, '137 mL full', wt, 'center', 12);
+      panel(sh(24, 624), sh(470, 448), sh(340, 352), [['Wedge pressure 19 mmHg', am], ['Output 3.9 L/min', am],
+        [sh('The same four drugs as any weak heart', 'The same four drugs'), g1]], null, am);
+      LB(H.cx, H.apex[1] - 40, sh('The tip barely moves', 'The tip barely moves'), sh(30, 22), sh(96, 104), {col: rd, fs: 14});
+    }
+    if (n === 5) {
+      pocket(sh(40, 40), sh(150, 160), sh(330, 400), sh(300, 330), {});
+      panel(sh(396, 624), sh(180, 272), sh(206, 352), [[sh('The flow does not wash it out', 'Nothing washes it out'), am],
+        ['Fibrin builds a mesh', FIB], [sh('Platelets and red cells are caught', 'Platelets are caught'), FIB],
+        [sh('A piece lets go into the chamber', 'A piece lets go'), rd]], null, FIB);
+      LB(sh(205, 240), sh(300, 330), sh('Blood that stands still sets', 'Still blood sets'), sh(30, 22), sh(96, 104), {col: FIB, fs: 14});
+    }
+    if (n === 6) {
+      const Hd = head(sh(230, 280), sh(270, 290), sh(1.5, 1.85), {});
+      tagt(Hd.speech[0], Hd.speech[1] - sh(34, 42), G.clean ? 'words' : 'where words are made', vi, 'center', 12);
+      panel(sh(400, 624), sh(180, 272), sh(202, 352), [['20 minutes without words', rd], [sh('Then it dissolves on its own', 'Then it dissolves'), g1],
+        [sh('A small spot stays on the scan', 'A small spot stays'), am], [sh('A warning shot', 'A warning shot'), wt]], null, rd);
+      LB(Hd.clot[0], Hd.clot[1], sh('The piece, carried up the neck', 'Carried up the neck'), sh(30, 22), sh(96, 104), {col: FIB, fs: 14});
+    }
+    if (n === 7) {
+      pocket(sh(40, 40), sh(150, 160), sh(330, 400), sh(300, 330), {thin: 1});
+      vial(sh(470, 520), sh(250, 470), sh(1.25, 1.5), 'anticoagulant', bl);
+      panel(sh(380, 624), sh(366, 272), sh(222, 352), [[sh('One step of the chain is blocked', 'One step is blocked'), bl],
+        [sh('The blood still lingers, it does not set', 'It lingers, it does not set'), g1],
+        [sh('Started because of the stroke', 'Started for the stroke'), wt], [sh('Not because the ridges are deep', 'Not for the ridges'), am]], null, bl);
+      LB(sh(205, 240), sh(300, 330), sh('No mesh can build', 'No mesh can build'), sh(30, 22), sh(96, 104), {col: bl, fs: 14});
+    }
+    if (n === 8) {
+      H = lv(sh(160, 190), sh(300, 316), sh(1.1, 1.35), {trab: .92, ef: .3, cw: 5, fill: 1.06});
+      A2 = lv(sh(430, 500), sh(300, 316), sh(1.1, 1.35), {trab: .92, ef: .52, cw: 6.5, fill: .88});
+      tagt(H.cx, sh(470, 512), 'on arrival', am, 'center', 13);
+      tagt(A2.cx, sh(470, 512), G.clean ? 'months later' : 'months on the four drugs', g1, 'center', 13);
+      panel(sh(24, 624), sh(506, 272), sh(270, 352), [['32% to 44%', g1], ['44 to 58 mL a beat', g1], ['Wedge 19 to 12', g1]], null, g1);
+      panel(sh(320, 624), sh(506, 380), sh(266, 352), [['Pulse 70, 106/66', g1], ['Chamber 131 mL', g1], [sh('The ridges are unchanged', 'Ridges unchanged'), wt]], null, wt);
+      tagt(sh(305, 300), sh(116, 112), G.clean ? 'the ridges did not change' : 'the muscle changed, the ridges did not', wt, 'center', 13);
+    }
+    if (n === 9) {
+      const C = cell3(sh(24, 30), sh(150, 170), sh(384, 560), sh(260, 300));
+      tagt(C.my[0], C.my[1] - sh(46, 52), G.clean ? 'myosin: the pulling' : 'myosin heads: they do the pulling', bl, 'center', 12);
+      tagt(C.ti[0], C.ti[1] + sh(44, 50), G.clean ? 'titin: the spring' : 'titin: the spring that sets the stiffness', am, 'center', 12);
+      tagt(C.nu[0], C.nu[1] - sh(78, 92), G.clean ? 'lamin: the net' : 'lamin: the net round the nucleus', vi, 'center', 12);
+      panel(sh(24, 624), sh(452, 272), sh(562, 352), [[sh('A fault in any of them makes weak muscle', 'Any fault makes weak muscle'), rd],
+        [sh('A weak ventricle often grows extra ridges', 'A weak heart grows ridges'), am],
+        [sh('Her father and a brother have weak hearts too', 'Her father and brother too'), wt]], null, vi);
+    }
+
+    // ---- her strip ---------------------------------------------------------------
+    const beats = [], m = Math.floor((G.t - D.at) / per);
+    for (let k = 0; k < 28; k++) { const tt = D.at + (m - k) * per;
+      if (tt > 0) beats.push({t: tt, p: 1, tw: n >= 1 && n <= 7 ? -.8 : .7, sm: .9}); }
+    G.ecg(620, 44, 356, 180, beats, ['A healthy heart at 72', 'Sinus 88, T waves turned over on the side',
+      'Sinus 88', 'Sinus 88', 'Sinus 88', 'Sinus 88', 'Sinus 88', 'Sinus 86 on the thinner',
+      'Sinus 70, months later', 'Sinus 70'][n]);
+    const rows = [[['Ridges are normal in every heart', g1], ['More of them towards the tip', wt], ['Solid wall 8 mm', wt], ['The flow washes the grooves clean', g1]],
+      [['Many deep ridges, tip and side wall', am], ['Ejection fraction 32%, 44 mL a beat', rd], ['Pulse 88, 108/68', rd], ['Blood turns over in the pockets', am]],
+      [['Spongy 15.5 mm, solid 5 mm', am], ['Ratio 3.1, the usual line is 2.3', am], ['About 1 adult in 10 meets it', wt], ['Almost all of them are well', g1]],
+      [['A runner with the same ridges: 60%', g1], ['Her: 32%', rd], ['Ridges come in pregnancy, and go', bl], ['The muscle decides the outlook', wt]],
+      [['137 mL when full', wt], ['44 mL leaves, 93 mL stays', rd], ['The tip barely moves', rd], ['Wedge 19, output 3.9 L/min', am]],
+      [['The pocket hardly moves', am], ['Fibrin builds a mesh', FIB], ['A piece lets go', rd], ['Still blood sets, wherever it stands', wt]],
+      [['Up the left carotid', bl], ['A branch above the ear', vi], ['20 minutes without words', rd], ['A small spot stays on the scan', am]],
+      [['One step of the chain is blocked', bl], ['It lingers, it does not set', g1], ['Started because of the stroke', wt], ['Not because the ridges are deep', am]],
+      [['Ejection fraction 32% to 44%', g1], ['44 to 58 mL a beat', g1], ['Chamber 131 mL, wedge 12', g1], ['The ridges are exactly as they were', wt]],
+      [['Titin: the spring', am], ['Myosin heads: the pulling', bl], ['Lamin: the net round the nucleus', vi], ['The same genes as the other weak hearts', wt]]][n];
+    G.readout(620, 262, 356, G.clean ? rows.slice(0, 3) : rows, 15);
+  }
+});
+
 })();
