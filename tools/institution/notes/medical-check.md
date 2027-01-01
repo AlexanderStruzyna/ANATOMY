@@ -430,3 +430,16 @@ No clinician has reviewed these pages. Points without a source that was read:
 - A snack before bed and little water in the evening: review of 2026.
 - "Help him to sit up" at 184/98 in bed without complaints: judgment. The panel of 2017 treats above 180 with short-acting tablets in the evening in chosen people.
 - The look-alike table is general knowledge.
+
+## heart:pots (barista, 22, pulse races on standing), PR 698, 2027-01-01
+- Height, weight and body surface (1.6 m²) were chosen for this case. Blood volumes in liters and milliliters follow from them (2.3 × 1.6 = 3.7 L/min, 30 mL a beat at 124).
+- Salt: "up to 10 to 12 grams a day" and 2 to 3 liters of water are the usual advice (simulator, review of 2026). The study of 2021 gave 300 mEq of sodium (about 17 g) for 6 days. Please check the wording for a US reader.
+- Iron for a ferritin of 28 ng/mL without anemia: judgment.
+- "The heart grows smaller within weeks of lying": teaching, no source on the page.
+- Nerves to the legs pull too weakly, nerves to the heart are healthy: one of several explanations. The lesson says that researchers are still arguing.
+- Training: 71 of 103 who finished (251 had started). The randomized trial after COVID-19 (2026, 60 people) found no better quality of life. Both are shown.
+- Propranolol 10 mg and ivabradine are off label. The label of ivabradine warns of harm to an unborn child.
+- "It does not shorten her life": general statement of reviews, no number.
+- Breathing out slowly against the fog follows from the carbon dioxide study of 2026 (15 women). It was not tested as a treatment.
+- Employers and a stool: general remark on US law (reasonable accommodation), no legal source.
+- The look-alike table is general knowledge. "Above 90 on average over the day" belongs to the usual definition of an inappropriate sinus tachycardia.
