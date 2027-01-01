@@ -334,3 +334,27 @@ No clinician has reviewed these pages. Points without a source that was read:
 - Driving after two faints: "until the clinic has checked the new wire, and ask about the rule in your state".
 - That a sudden stop of pacing is followed by some seconds without a spare beat is general knowledge.
 - The look-alike table is general knowledge.
+
+## heart:undersense (retired historian, 70, pacemaker that hears too little), PR 687, 2027-01-01
+- His own beats (11 mV, then 4 mV, now 2.4 mV), the border (2.8 mV, later 1.0 mV), threshold 0.9 V, 540 ohms, muscle noise 0.5 mV and 3 of 100 beats paced before the attack were chosen for this case. Is such a fall two weeks after a heart attack realistic? Sources: one report of two people from 1980 and one of 2026.
+- How many of the 60 spikes fall into a beat, shortly after it or later (24, 24, 12) was counted in the simulator, where a spike captures from 0.4 seconds after a beat.
+- The danger of a spike on the T wave is described as small in any hour and possibly deadly. No number exists for a man like him. Please check the tone.
+- Pads on the chest at once, monitor until the next day: judgment, not a rule that was read.
+- "Set the border to less than half of the smallest own beat" is the usual margin, without a source on the page.
+- A magnet makes his problem worse: from the guide on magnets (asynchronous pacing).
+- Watches: no disturbance in 684 tests on people; the back of a watch closed the switch in 36 of 120 tests with devices in a pig's chest. The advice for the night is my wording.
+- Aspirin and clopidogrel go on without a gap two weeks after a heart attack. The story names no stent.
+- Defibrillator after 40 days: 2017 guideline. It also names a pacing indication as one of the cases in which an earlier device may be chosen. The lesson does not say this.
+- One wire or two: in SAVE PACe everybody had two wires. Said on the page.
+- The look-alike table is general knowledge.
+
+## heart:leadperf (retired librarian, 83, pacing wire through the heart wall), PR 687, 2027-01-01
+- Height 5 feet, 105 lb, body surface 1.43 m² and hemoglobin 12.1 to 10.4 g/dL were chosen for this case. Blood volumes in liters follow from them.
+- Output turned down until the twitching stops, pads and the patient's own rhythm as a bridge: judgment, no source that was read.
+- Clotting factor concentrate (PCC) before the drain: a series of 8 people without a comparison, and a review of bleeding at all places. The lesson leaves the decision to the team. Please check whether waiting deserves more weight when the pressure still holds.
+- "Less than about 50 mL in a day, then the tube is pulled": usual practice, without a source on the page.
+- "Never a water tablet, give fluid": general teaching for a pressed heart.
+- Steroid cover for the operation: the 2024 guideline, no dose is named on the page.
+- An old wire found by accident beyond the wall is left alone: one CT study (15 of 100), no guideline was read on this.
+- Without a wire or with one: Medicare data up to 6 months. Newer devices may do better.
+- The look-alike table and the answers to her questions are general knowledge.
