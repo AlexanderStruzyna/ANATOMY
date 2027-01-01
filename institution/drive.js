@@ -91,7 +91,8 @@ window.GuideDrive = (() => {
   // Step by step (casewalk.js): heart, lungs, kidneys, brain, nerves, blood, hormones, digestive, bones
   const walk = {
     stageKeep: '#labels,#lay,#cv,#s3l,#s3key,#s3in,#s3lay,#slbox,.lbl,.s3tag',
-    ready: w => !!w.CaseWalk && !!w.CellView,
+    // angio.js loads last and adds a step to some cases: before it is there, every picture behind that step would be one off
+    ready: w => !!w.CaseWalk && !!w.CellView && (!!w.Angio?.addStep || w.document.readyState === 'complete'),
     async open(w, id) {
       try { w.localStorage.setItem('cw:follow', '1'); } catch { /* private window */ }
       for (let i = 0; i < 60; i++) { try { w.CaseWalk.open(id); } catch { /* the simulator is still building its page */ } if (w.CaseWalk.cur?.steps?.length && (w.CaseWalk.cur.id === undefined || w.CaseWalk.cur.id === id)) break; await wait(300); }
