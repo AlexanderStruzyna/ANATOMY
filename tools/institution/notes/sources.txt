@@ -1211,3 +1211,54 @@ metotab26 | Metoprolol tartrate tablets, US label (DailyMed) | https://dailymed.
 timoeye26 | Timolol eye drops, US label (DailyMed) | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6c9f3971-8c07-4d3a-915d-76438baa2a0b
 memslow09 | Hernandez, medicines for memory and a slow pulse, 11,328 people (J Am Geriatr Soc 2009) | https://pubmed.ncbi.nlm.nih.gov/19793162/
 nodeage15 | Monfredi, the sick sinus node in older people (J Mol Cell Cardiol 2015) | https://pubmed.ncbi.nlm.nih.gov/25668431/
+asfill92 | How the stiff heart fills in aortic stenosis, 17 people (JACC 1992) | https://pubmed.ncbi.nlm.nih.gov/1388182/
+rbbbmayo25 | Block after TAVR by the EKG before, 1,069 people (JSCAI 2025) | https://pubmed.ncbi.nlm.nih.gov/40933097/
+evolow19 | Evolut Low Risk trial, new valve through the groin or surgery (NEJM 2019) | https://pubmed.ncbi.nlm.nih.gov/30883053/
+msanat25 | The membranous septum and the wiring in TAVR (JACC Case Rep 2025) | https://pmc.ncbi.nlm.nih.gov/articles/PMC12789789/
+msdepth24 | Depth of the frame and the membranous septum, 70 people (2024) | https://pubmed.ncbi.nlm.nih.gov/38548225/
+wirehole23 | Tamponade from the temporary wire in TAVR, 810 people (Int J Cardiol 2023) | https://pubmed.ncbi.nlm.nih.gov/36640966/
+rbbbask24 | Right bundle branch block before TAVR, a comment (Struct Heart 2025) | https://pmc.ncbi.nlm.nih.gov/articles/PMC11633038/
+accpath20 | 2020 ACC decision pathway on conduction problems after TAVR | https://pubmed.ncbi.nlm.nih.gov/33190683/
+tavrmech26 | How block arises after TAVR, 409 people (JAMA Cardiol 2026) | https://pubmed.ncbi.nlm.nih.gov/41370050/
+asystav26 | 71 seconds of asystole at home after TAVR, one patient (2026) | https://pubmed.ncbi.nlm.nih.gov/42730733/
+coroobs13 | Blocked coronary artery after TAVR, 6,688 people (JACC 2013) | https://pubmed.ncbi.nlm.nih.gov/23954337/
+neckwire26 | Temporary pacing wires, neck or groin, 2,267 people (2026) | https://pubmed.ncbi.nlm.nih.gov/42132883/
+screwwire26 | Screw-in or stiff temporary wire after TAVR, 544 people (2026) | https://pubmed.ncbi.nlm.nih.gov/42948212/
+tavback19 | Who still needs the pacemaker after TAVR, 67 people (PACE 2019) | https://pubmed.ncbi.nlm.nih.gov/30548869/
+tavback26 | Recovery of the wiring after TAVR, 33 pacemakers (2026) | https://pubmed.ncbi.nlm.nih.gov/42162911/
+tavdep21 | Dependence on the pacemaker after TAVR, 112 people (2021) | https://pubmed.ncbi.nlm.nih.gov/33306415/
+waitwire27 | Standstill when the wire was removed after TAVR, one patient (2027) | https://pubmed.ncbi.nlm.nih.gov/42994718/
+capsule26 | Pacemakers without wires after TAVR, 10,809 people (PACE 2026) | https://pubmed.ncbi.nlm.nih.gov/42873559/
+leftwire26 | Pacing the wiring itself after TAVR, 675 people (PACE 2026) | https://pubmed.ncbi.nlm.nih.gov/42717187/
+rvbeats23 | Share of paced beats and heart failure after TAVR, 110 people (Europace 2023) | https://pubmed.ncbi.nlm.nih.gov/36794441/
+oneasp20 | POPular TAVI, aspirin with or without clopidogrel (NEJM 2020) | https://pubmed.ncbi.nlm.nih.gov/32865376/
+valve20 | 2020 ACC/AHA guideline on valve disease | https://pubmed.ncbi.nlm.nih.gov/33332150/
+valveinf20 | Infection of the new valve after TAVR, 134,717 people (2020) | https://pubmed.ncbi.nlm.nih.gov/32912457/
+kidform21 | CKD-EPI 2021, the formula for kidney function (NEJM 2021) | https://pubmed.ncbi.nlm.nih.gov/34554658/
+valvekid24 | Kidney damage after TAVR in Denmark, 4,091 procedures (2024) | https://pubmed.ncbi.nlm.nih.gov/38156458/
+valvedel23 | Delirium after TAVR, 47,379 people (2023) | https://pubmed.ncbi.nlm.nih.gov/37663694/
+lymegl20 | IDSA, AAN and ACR guideline on Lyme disease, 2020 (Clin Infect Dis 2021) | https://pubmed.ncbi.nlm.nih.gov/33417672/
+lymecdc26 | CDC, clinical care of Lyme carditis | https://www.cdc.gov/lyme/hcp/clinical-care/lyme-carditis.html
+lymerash26 | CDC, Lyme disease rashes | https://www.cdc.gov/lyme/signs-symptoms/lyme-disease-rashes.html
+lymesilc18 | Besant, the SILC score, 88 cases with heart block (Clin Cardiol 2018) | https://pubmed.ncbi.nlm.nih.gov/30350436/
+lymerev26 | Su, Lyme carditis, a review (Pathogens 2026) | https://pubmed.ncbi.nlm.nih.gov/43093123/
+lymeaut16 | Muehlenbachs, five hearts under the microscope (Am J Pathol 2016) | https://pubmed.ncbi.nlm.nih.gov/26968341/
+lymecar14 | CDC, 1,876 cases of Lyme carditis (MMWR 2014) | https://pubmed.ncbi.nlm.nih.gov/25356607/
+lymesud13 | CDC, three sudden deaths (MMWR 2013) | https://pubmed.ncbi.nlm.nih.gov/24336130/
+lymeahb14 | Forrester, 45 people with a complete block (Clin Infect Dis 2014) | https://pubmed.ncbi.nlm.nih.gov/24879781/
+lymehos26 | Montepara, 62 people in the hospital (Ann Pharmacother 2026) | https://pubmed.ncbi.nlm.nih.gov/42439227/
+lymekid19 | Bolourchi, 12 teenagers with a severe block (Pediatr Cardiol 2019) | https://pubmed.ncbi.nlm.nih.gov/30377753/
+lymelong22 | Wang, how 7 people did later (Curr Probl Cardiol 2022) | https://pubmed.ncbi.nlm.nih.gov/34417033/
+lymeny26 | Beeson, 82 people in New York State (Public Health Rep 2026) | https://pubmed.ncbi.nlm.nih.gov/41592709/
+lymeface21 | Avellan, steroids for the face, 57 people (Clin Infect Dis 2021) | https://pubmed.ncbi.nlm.nih.gov/33905494/
+lymepm23 | Messner, a pacemaker taken out again (Eur Heart J Case Rep 2023) | https://pubmed.ncbi.nlm.nih.gov/38444881/
+lymeafib19 | Shabbir, a 23-year-old and metoprolol (BMJ Case Rep 2019) | https://pubmed.ncbi.nlm.nih.gov/31167768/
+tickwear20 | Mitchell, treated clothes, 82 outdoor workers (J Med Entomol 2020) | https://pubmed.ncbi.nlm.nih.gov/32277701/
+tickwash09 | Connally, 349 people and their neighbors (Am J Prev Med 2009) | https://pubmed.ncbi.nlm.nih.gov/19595558/
+tickdose21 | Zhou, one dose after a bite, 3,766 people (BMC Infect Dis 2021) | https://pubmed.ncbi.nlm.nih.gov/34749665/
+tickhour17 | Dolan, how long a tick must feed (J Med Entomol 2017) | https://pubmed.ncbi.nlm.nih.gov/28874016/
+lymetwo12 | Nadelman, a second infection or the old one? (N Engl J Med 2012) | https://pubmed.ncbi.nlm.nih.gov/23150958/
+ceftlab26 | Ceftriaxone injection, US label (Hospira), 2026 | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=36c07ebf-b091-483e-b2c4-f0fc0c2b4186
+doxylab26 | Doxycycline tablets, US label (Epic), 2026 | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2b402587-8ecc-4fea-83ad-8071345b6356
+ceftbile23 | Matsumi, gallbladder sludge, 523 people (Digestion 2023) | https://pubmed.ncbi.nlm.nih.gov/36907172/
+lymejhr26 | Taylor, a hard first day on ceftriaxone (Case Rep Infect Dis 2026) | https://pubmed.ncbi.nlm.nih.gov/41743628/

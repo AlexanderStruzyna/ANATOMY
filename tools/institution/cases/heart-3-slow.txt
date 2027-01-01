@@ -924,3 +924,530 @@ Now a pacemaker fills the silence. It sits on the right side, because on the lef
 - Go on, because a shock restarts the sinus node as well || The shock only ends the run. Then the heart depends on the node, and in her the node does not answer.
 - Give her metoprolol instead, so that the run ends gently || It hardly ever ends a run. It would slow the node further, and the next pause could be longer.
 - Write it down for the cardiologist who sees her next week || The danger comes in a few minutes, when the run stops. The sentence has to change what happens now.
+
+=== heart:tavrchb | 36
+# Gray at breakfast
+@patient
+
+## The valve is fine, and she is not | x:leads/tavrchb-II-V1=Her 12 leads
+Until yesterday her trouble was a valve that hardly opened. Now the new one opens well, and the numbers of this morning have another reason. Those from inside her heart come from the simulator.
+table: Number | In her, and what is usual | What it tells you
+row: P waves | 88 a minute. Usual: 60 to 100 | Her sinus node works, and it asks for a quick beat
+row: Pulse | 36 a minute, regular. Usual: 60 to 100 | None of these orders arrives. A spare cell in the ventricles beats in its own slow time
+row: Blood pressure and mean arterial pressure (MAP) | 84/48 mmHg, MAP 60. Usual MAP: 70 to 105 | Just bearable while she lies, and too little for a head that is held upright
+row: Cardiac index | 1.7 L/min/m². Usual: 2.5 to 4 | A third less than the least that is usual
+row: Oxygen that is left in the returning blood (SvO2) | 55%. Usual: 65 to 75 | Less blood comes by, so the organs take more out of it
+row: Central venous pressure (CVP), in the right atrium | 10 mmHg. Usual: 2 to 6 | Blood waits in front of the heart. She is not empty, as she would be after a bleeding
+row: Hemoglobin | 10.2 g/dL. Usual in women: 12 to 16 | Each drop carries less oxygen than it should
+row: Creatinine | 1.3 mg/dL. Usual in women: 0.6 to 1.1 | It looks almost normal. At 84 it is not, and a later page shows why
+row: Potassium | 4.3 mEq/L. Usual: 3.5 to 5 | No salt explains the slow pulse
+
+## Less blood, and less in it | blood/o2/4=Full seats, few red cells
+Two things meet in her this morning. Her heart sends out too little blood, and this blood carries too little oxygen. Each of them alone would be easier to bear. Oxygen travels on hemoglobin, and one gram of it can hold 1.34 mL. Her oxygen saturation (SpO2) is 98%, so almost every seat is taken. But there are fewer seats.
+sum: Oxygen in one liter of her blood | 1.34 × 102 × 0.98 = 134 mL | 102 grams of hemoglobin are in a liter. With 130 grams it would be 171 mL
+sum: What her heart delivers now | 1.7 × 134 = 228 mL a minute | This is for each square meter of her body
+sum: What her organs take out of it | 228 × (98 − 55) ÷ 98 = 100 mL a minute | That is 44 of every 100. At rest about 25 of 100 are usual, so nearly half of her reserve is in use while she lies still
+sum: What a pulse of 70 will deliver | 2.6 × 134 = 348 mL a minute | The blood is the same, and yet it is half as much again
+So the pale face has two reasons, and only one of them can be removed within minutes. She does not need blood first. She needs beats.
+
+## A thick heart lives on the last push | heart/as-valve/2=A wall grown thick (example)
+Another woman with a pulse of 36 might still walk to the bathroom. Why is it so much worse in her? For years her left ventricle had to press blood through a narrow valve, and like any muscle with heavy work it grew thicker. The picture shows such a heart before the operation. Since yesterday the narrow place is gone, but the thick wall is still there, and it takes months to become thinner.
+A thick wall is stiff. It lets blood in slowly, and it cannot stretch to take in much more, so a slow heart of this kind cannot make up for the missing beats with larger ones. And there is a second loss. In people with a narrow aortic valve whose heart still pumps well, the ventricle fills mostly at the very end, when the atria squeeze [asfill92]. In a healthy young heart this last push is only a small addition.
+This morning her atria squeeze 88 times a minute, but at the wrong moments, and often against a closed valve. She has lost the push that she needs more than others.
+
+? A 79-year-old woman had a very narrow aortic valve for years and received a new one last week. Today her heart suddenly beats irregularly at 130 a minute, without any P waves. She is short of breath and her pressure is 86/60 mmHg. A young man with the same rhythm walked into the clinic on his own. Why does it hit her so much harder? | The same rhythm, two hearts | g2=Her kind of heart
++ Her stiff ventricle needs the squeeze of the atria, and it is gone || Without P waves the atria only quiver. A thick wall then fills far too little, above all when the beats come quickly. This is why a normal rhythm is worth more to her than to him.
+- Her new valve is too small for a rate of 130 || A new valve opens more widely than the old one did. It does not limit her at any rate that an old heart can reach.
+- Older people always feel an irregular pulse more strongly || Many people of her age do not notice it at all. What counts is the state of the ventricle, and not the year of birth.
+- The new valve sends blood back into the atria with each beat || The aortic valve lies between ventricle and aorta. It has no contact with the filling from the atria.
+
+# A tight space
+## Long ago, the right branch stopped | x:leads/r_rbbb-V1-V6=Right branch block (example)
+Below the AV node the wiring divides into a right and a left branch. In her the right one had stopped working before anybody thought of a new valve. The EKG showed it as a wide beat, and she felt nothing, because every wave still found its way through the left branch. The leads in the picture are an example from another person.
+For most people such a finding is a note in the chart. Before this procedure it is a warning, because the new valve will come to lie beside the branch that is left.
+num: 18 of 100, against 2 of 100 | had a severe block after a new valve: with a right bundle branch block before, and with a normal EKG | 107 and 825 people from one hospital, whose EKG had not changed at first. In the first group 11 of 100 had it within 24 hours, and 6 or 7 of 100 later | rbbbmayo25
+
+## Yesterday, a valve opened inside the old one | heart/tavrframe/0=Before the new valve
+The team reached her heart through an artery in the groin. The new valve lay folded in a thin tube, sewn into a frame of metal, and it was let go inside the old valve. This kind opens by itself and presses the stiff old leaflets against the wall. During the procedure a thin wire lay in her right ventricle, so that the heart could be paced at any moment.
+Her chest stayed closed, and this has great advantages. It also has a price, and the price is paid by the wiring.
+num: 17 of 100, against 6 of 100 | needed a pacemaker within 30 days: with a valve that opens by itself, and after open surgery | About 1,400 people of 74 years on average were drawn by lot. With the new way fewer of them had a serious bleeding (2 against 8 of 100) or atrial fibrillation (8 against 35 of 100) | evolow19
+
+## The frame reached down to the last branch | heart/tavrframe/1=The frame and the wiring
+Just below the aortic valve the wall between the ventricles has a small thin place without any muscle, the <b>membranous septum</b>. The bundle of His runs along its lower edge and divides there. Where the left branch begins, it lies on average only 3.3 mm below the edge of a leaflet, and in some people less than half a millimeter [msanat25].
+The frame needs a hold, so its lower end stands a few millimeters deep in the ventricle. About 3 mm is a common goal. In her it stands deeper. How many millimeters these are is not in her record, so the sums use an example with a thin place that is 5 mm long.
+sum: The frame stands 3 mm deep | 3 ÷ 5 = 60 of 100 | It ends above the wiring
+sum: The frame stands 6 mm deep | 6 ÷ 5 = 120 of 100 | It covers the whole thin place and presses on the branch below
+num: More than 70 of 100 | of this thin place covered by the frame: from here on a problem of the wiring became much more likely | 70 people, measured with a CT scan before and a picture after the procedure | msdepth24
+
+## In the evening, the spare wire was taken out | heart/tavrframe/2=The first evening
+When the valve was in place, her heart beat by itself. So the temporary wire was removed at the end, as in most people. Was this wrong? Look at both sides.
+num: 12 of 566 | people had a hole in the heart from such a stiff wire, and blood collected around it | In 244 others with a softer wire it did not happen once. So a wire is no harmless precaution | wirehole23
+num: 24 hours | is the least for which the way for a wire should stay open in people with an old right bundle branch block, even if the new EKG looks the same | This is the advice of American specialists from 2020, as a later article reports it. It was made for people like her | rbbbask24
+So in her the wire should have stayed until this morning. You will not change that now. But you can ask the question at the next handover of such a patient: which EKG did she have before, and where is the wire?
+
+## Overnight, the left branch gave way | heart/tavrframe/3=The last branch stops
+Why did it not happen at once? The frame goes on pressing, and the tissue around it swells, as it does around every fresh injury. In the evening the left branch still passed each wave. In the morning nothing passed any more, and with the right branch gone there was no other way.
+This delay is typical. And it makes a good first evening worth very little.
+num: 25 of 40 | severe blocks began only after the procedure, and 20 of these 25 came and went at first | 409 people in Boston were followed with great care. So a normal strip at 8 p.m. does not speak for 8 a.m. | tavrmech26
+num: 5 days | after the procedure the heart of a woman of 71 stood still for 71 seconds. She was already at home, and a small monitor on her chest raised the alarm | Her EKG had even looked better after the new valve than before it. She had fainted, and she received a pacemaker | asystav26
+
+>> Put the way to this morning in the right order | How it came about | g1=Her heart, 3D
+
+? A 70-year-old man will receive a new aortic valve through the groin. His EKG is normal. On his CT scan the thin place above the wiring is 9 mm long, and the team plans to place the frame 3 mm deep. His wife has read that "everybody needs a pacemaker afterward". What can you tell her? | Measured before | g0=His kind of heart
++ That he has room below the frame and a normal EKG, so his risk is low || 3 of 9 mm is a third, far below the border of 70 of 100. And both of his branches work. It can still happen, so he is watched, but most people like him go home without a device.
+- That the frame will cover the wiring in him too, because every frame does || It would have to stand more than 9 mm deep to do so. The plan is 3 mm.
+- That only the age counts, and that 70 is still young enough || Age plays a small part. The space below the valve and the old EKG tell much more.
+- That she is right, and that the pacemaker is best placed before the valve || Only a minority needs one, even with the kind of valve that opens by itself. A device that is never used brings only its risks.
+
+? A 77-year-old woman with a right bundle branch block comes for a new aortic valve tomorrow. What is the most useful thing to settle today? | The evening before | g3=Her kind of heart
++ That the pacing wire can stay in for at least a day, and that she knows why || Her last branch will lie beside the frame. If the wire is still there when it stops, nobody has to search for a vein in a hurry. And a woman who has heard the word pacemaker today is not frightened by it tomorrow.
+- That she receives atropine before the valve is opened || Atropine works on the AV node. The danger in her lies below it, in the branches.
+- That the team chooses a larger valve, so that it holds without pressing || A larger frame presses more strongly on everything around it.
+- That her EKG is repeated in four weeks, when the tissue has healed || Most blocks come within the first days. In four weeks it would be far too late.
+
+# Why is she gray?
+## What you check before you blame the wiring | x:ekg/chb-pulse=P waves and pulse;g2=Her heart
+find: The pulse at her wrist | 36 a minute, even and strong | After this procedure everybody thinks of bleeding first. But a woman who bleeds has a fast and thin pulse. This one finding turns the search around
+find: Her groin | Clean and dry | The large artery there was opened yesterday. A dry groin is a good sign and no proof, because blood can also run backward behind the belly, where nobody sees it
+find: The veins of her neck | They jump now and then, and between the jumps they look ordinary | The atria squeeze against a closed valve and throw blood back. With blood around the heart the veins would be full all the time
+find: The sound over the new valve | A soft murmur while the heart pumps | Blood passes a frame and three new leaflets, so a soft sound is normal. A new blowing sound after the second heart sound would mean that blood falls back through or beside the valve
+find: Ultrasound of her heart | The valve sits firmly, a small leak beside it, no fluid around the heart | One picture at the bedside clears three suspects: a valve that slipped, a large leak, and a hole made by a wire
+find: Her EKG | 88 P waves, 36 wide beats, and no fixed distance between them | This is a complete block. In such a strip you look for a partner for each P wave, and you find none
+find: Troponin | Raised as it usually is after this procedure | The frame bruises the muscle around it, so this value is raised in most people today. It says little. New ST changes or chest pain would say more
+
+@alike What else turns people gray on the day after? | g5=Her heart, 3D
+dx: ! Bleeding behind the belly | A fast pulse, pain in the back or the flank, and a hemoglobin that falls from one sample to the next | The artery in the groin was opened with a wide tube. Blood can collect in the space behind the bowels while the skin stays dry
+dx: ! Blood around the heart | A fast pulse, neck veins that stay full, and a dark rim around the heart on the ultrasound | A stiff wire can make a small hole in the thin wall of the right ventricle
+dx: ! A blocked artery of the heart | Chest pain or a sudden fall in pressure, and new ST changes | The new valve has pushed an old leaflet in front of the opening. It is rare, 44 of 6,688 people, but 4 of 10 died within a month [coroobs13]
+dx: ! A stroke | One side of the face or one arm is weak, or the words come out wrong, while pulse and pressure are steady | Small pieces of the old valve can break off and travel to the brain
+dx: A fall in pressure on standing up | The pressure falls in the first minutes on the feet, the pulse climbs or stays the same, and lying down helps at once | Two days in bed, little to drink and the old pressure tablets are enough for it
+dx: A large leak beside the valve | Short breath, a low lower pressure, and a new blowing sound after the second heart sound | If the frame does not fit tightly, blood falls back into the ventricle with each beat
+settle: The pulse sorts these suspects within ten seconds. With five of them it is fast or ordinary. Only a broken wiring gives 36 beats below 88 P waves, and then the ultrasound makes sure that nothing else has happened at the same time.
+trap: She sat up, and she turned gray. It is tempting to call this weak circulation and to offer her a glass of water. Sitting up only uncovered it, since the head was then higher than the heart. Put your fingers on the wrist before you reach for the glass.
+
+? An 81-year-old man received a new aortic valve through the right groin three hours ago. Now he is pale and sweaty, his pulse is 118, and his pressure is 78/50 mmHg. His groin is dry, but his back hurts on the right side. What is the most likely reason? | A dry groin | g4=His kind of heart
++ Blood is running into the space behind his belly || The fast pulse says that his heart is trying to make up for a loss. The pain shows you where the blood has gone. He needs the vascular team, blood, and a CT scan only if he is steady enough for it.
+- The last branch of his wiring has stopped || Then his pulse would be slow. At 118 his wiring does everything that is asked of it.
+- His back hurts from the hard table, and he is afraid || The table may hurt, but it does not lower the pressure to 78. Fear does not do so either.
+- The dry groin rules out a bleeding, so his new valve must leak || The artery runs upward behind the belly. If it bleeds on its back side, the skin stays dry for hours.
+
+? A 79-year-old woman still has a pacing wire in her heart six hours after a new aortic valve. Her pressure falls to 76/62 mmHg, her pulse is 114, and the veins of her neck stay full although she is half sitting. Her lungs are clear. Which step comes first? | Full veins, clear lungs | g1=Her kind of heart
++ An ultrasound of the heart at the bedside, now || Full veins, a low pressure and only 14 mmHg between its two numbers fit blood around the heart. The wire may have made a hole. The ultrasound shows it within a minute, and the team can drain it at once.
+- A liter of fluid, because her pressure is low || Her veins are already full. Some fluid may help for a few minutes, but the heart stays squeezed until the blood around it is out.
+- A higher rate on the pacing box || Her heart already beats 114 times a minute. What it lacks is room, and not speed.
+- A water tablet, because full veins mean too much fluid || The blood waits in the veins because the heart cannot open. Less fluid would make the pressure fall even further.
+
+# Pacing again
+## The first ten minutes | x:ekg/tcp-heart=Pacing through the skin (example)
+how: Lay her flat and call the heart team. Lying down brings the head back to the level of the heart ; Put the pads on, one in front and one on the back. She is awake, so tell her what is coming ; Atropine 1 mg into a vein may be tried while you prepare. It works on the AV node, and her damage lies below it, so nobody waits for it [als25] ; If her pressure stays low or she becomes drowsy, pace through the skin. Raise the current until every spike is followed by a wide beat with a T wave ; Give a small dose against the pain as soon as her pressure allows it ; If pacing does not work at once, dopamine or epinephrine through a vein can hurry the spare cell until the wire is in
+num: 19 of 23 | people seemed to be paced through the skin, and in truth were not. Each of them had "a pulse that can be felt" on the record | The pads make the muscles of the chest and the neck twitch, and a finger takes this for a pulse. So look at the strip first: spike, wide beat, T wave | falsecap24
+In her, one place for feeling the pulse is already taken, because the punctured groin needs rest. Use the other side. The wave of the oxygen clip helps, but alone it is not reliable either [capture26].
+
+## The new wire goes in at the neck | c:ijpace/4=The wire on its way, 3D
+Pads are a bridge for minutes. As soon as the team is there, a wire goes through a vein into the right ventricle. This time it will stay for a day or two, so the way in and the kind of wire deserve a thought.
+num: A quarter of the infections | with a wire through the neck, compared with one through the groin | 528 people in four studies. Her groin also has a fresh wound from yesterday | neckwire26
+table: 544 people with her old EKG | Stiff wire | Wire with a small screw
+row: Needed intensive care | 99 of 100 | 23 of 100
+row: The wire slipped | 3.3 of 100 | 0.8 of 100
+row: Days in the hospital | 7.4 | 5.2
+row: Received a pacemaker in the end | 46 of 100 | 50 of 100
+These people were not drawn by lot, so the wire alone may not explain everything [screwwire26]. But one line matters very much for her. With a stiff wire she has to lie still, because each turn in bed can pull it out. With the screw she can sit at the table and walk to the bathroom. At 84, with brittle bones, every day in bed costs strength that comes back slowly.
+
+## Will it come back by itself? | x:ekg/vpace-heart=Each beat comes from the wire
+The swelling around the frame goes down within days or weeks, and in some people the wiring then works again. So is a pacemaker too much? This is a fair question, and there are numbers for it.
+num: 40 of 100, then 22 of 100 | still could not do without the pacemaker: at the first check, and after one year | 67 people had received one within ten days after the new valve. In the others the own wiring had taken over again | tavback19
+What do these people have in common who go on needing it? Hold the signs against her.
+table: A sign that the block will last | In the studies | In her
+row: The kind of valve | One that opens by itself: 77 of 100 needed the device, against 32 of 100 | It is this kind
+row: The block on the day of the decision | Still complete: 63 of 100, against 7 of 100 | Still complete this morning
+row: The old EKG | The beats had been wider before the valve. 7 of 14 people recovered, and mostly those with narrow beats [tavback26] | Wide for a long time
+All three signs point the same way. American specialists go further: with an old right bundle branch block even a complete block that passes is a reason for a pacemaker in nearly everybody [accpath20]. So nobody waits a week to see. She will receive hers today or tomorrow, through a calm and planned operation.
+
+## Mistakes that are made with a woman like her | g4=The frame in her heart, 3D
+err: Looking for a bleeding for half an hour while she is gray | Everybody expects it after this procedure, and the CT scan is far from the pads | Count the pulse first. If it is 36, put the pads on, and let the ultrasound look for the rest at her bed
+err: Giving fluid because the pressure is low | Her veins are full, and a stiff heart passes extra fluid on to the lungs | Raise the rate. The pressure follows within a few beats
+err: Taking the wire out again because the strip looks good after breakfast | In a woman of 71 all waves had come through again within 12 hours. When her wire was removed, the ventricles stood still [waitwire27] | The wire stays until the pacemaker works
+err: Saying in front of her that the valve has "failed" | It works very well. The block is a neighbor's damage, and she will lie awake over such a word | Tell her: "The valve is good. It sits close to the wiring of your heart, and the wiring needs help"
+
+? A 76-year-old man has a complete block after a new aortic valve. The pads are on, and the box is set to 70 beats and 60 milliamperes. The screen shows a spike 70 times a minute. After most spikes the line returns to flat, and a wide beat comes only 38 times a minute. The helper says that she can feel a pulse of 70 at the neck. What do you do? | Spikes and beats | g3=His kind of heart
++ Raise the current until every spike has its wide beat || A T wave has to follow as well. Most spikes do nothing. What the helper feels is the twitching of his muscles. Look at the strip again after each step of the current.
+- Leave it, because a pulse of 70 was felt at his neck || A finger at the neck is easily deceived while the pads make the muscles jump. The strip shows 38 beats.
+- Raise the rate on the box to 100 || More spikes of the same weak kind would still not reach the heart.
+- Take the pads off and give him atropine instead || The pads are right, they are only too weak. And atropine hardly reaches a block below the AV node.
+
+? An 80-year-old man had a complete block on the evening after a new aortic valve. He has a pacing wire. Now, two days later, every P wave has its beat again, and the beats are narrow, as they were before the valve. He had no block for 40 hours. What speaks against an operation today? | Two days later | g5=His kind of heart
++ Narrow beats and a wiring that has worked for 40 hours || He has the signs of a man who recovers. He is watched a little longer, and a small monitor goes home with him. If the block returns, the decision is easy.
+- His age, because he is too old for a pacemaker || He is not. The operation is small, and people of 90 have it. In him it is simply not clear that he needs it.
+- Nothing, because one block after a new valve always means a pacemaker || This is nearly true for people with an old right bundle branch block. His beats were narrow before, and they are narrow again.
+- The new valve, because no wire may pass it || The wire of a pacemaker lies in the right side of the heart. The new valve is in the left side.
+
+# Two new parts
+## Which pacemaker fits her? | x:ins/ppm-3=Two wires in the heart, 3D
+She needs a device that makes nearly every beat of her life from now on. That is different from a person who needs help for a pause now and then, and it changes the choice.
+table: Kind | What speaks for it | What speaks against it, in her
+row: Two wires, atrium and right ventricle | The ventricles follow each P wave, and the atria give their last push at the right moment. Her stiff heart needs exactly this | The beat starts at one spot of the right ventricle and crosses slowly to the left
+row: A small capsule inside the right ventricle, without any wire | No pocket and no cut. In 10 studies with 10,809 people after a new aortic valve, survival was the same as with wires [capsule26] | Most of these capsules pace only the ventricle. Some listen for the atria, but less exactly than a wire does
+row: The second wire placed at the wiring of the left side | The wave uses the healthy wires below the damage, so both sides squeeze together. In six small studies about half as many people had to return to the hospital with heart failure [leftwire26] | It succeeds a little less often, and not every team does it
+num: From 30 of 100 beats on | that come from the usual place in the right ventricle, people returned more often with heart failure | 110 people with a pacemaker after such a valve. In her it will be nearly 100 of 100 beats. So it is worth asking whether the team can place the wire at the left side | rvbeats23
+Her record only says that she receives a pacemaker. In the simulator it stands at 70 beats.
+
+## What the beats give back | g5p=Before and after
+Nothing else has changed between the two columns. It is the same heart, the same valve and the same pale blood.
+table: Number | At breakfast | With the pacemaker
+row: Pulse | 36 | 70
+row: Blood pressure and mean arterial pressure (MAP) | 84/48 mmHg, MAP 60 | 118/66 mmHg, MAP 83
+row: Cardiac index | 1.7 L/min/m² | 2.6 L/min/m²
+row: Oxygen left in the returning blood (SvO2) | 55% | 67%
+sum: More blood each minute | (2.6 − 1.7) ÷ 1.7 = 53% | Half as much again, and only the rate has changed
+sum: What one beat carries | 1,700 ÷ 36 = 47 mL, and then 2,600 ÷ 70 = 37 mL | Each beat is smaller than before, and the minute is still better. The ventricle no longer has to stretch for it
+The oxygen that is left rises from 55 to 67, because the organs no longer have to take the last bit. You can read from this one number that the treatment has arrived where it is needed.
+
+## One small aspirin, and clean teeth | x:mol/cox2-3~aspirin=Where aspirin works
+Her heart now holds two things that do not belong to her body. On both of them platelets can settle, and bacteria too.
+num: 15 of 100, against 27 of 100 | had a bleeding within a year: with aspirin alone, and with aspirin and clopidogrel for three months | 665 people with this kind of valve were drawn by lot. Strokes and heart attacks were equally rare. So one tablet is enough, and the second one only brings bruises, also in the fresh pocket of her pacemaker | oneasp20
+The American guideline names 75 to 100 mg of aspirin a day as reasonable, if nothing else calls for a blood thinner [valve20].
+num: 9 of 1,000 a year | had an infection of the new valve, two thirds of them within the first year | 134,717 older people in the United States. Nearly half of those with an infection died within a year, so every fever without a clear reason needs blood cultures before the first antibiotic | valveinf20
+Many of these bacteria live on the skin and in the mouth. So she brushes her teeth carefully, sees the dentist twice a year, and takes one dose of an antibiotic before the dentist works on her gums [teethie21].
+
+## Kidneys, bones and a clear head | musculoskeletal/bone-remodel/3=Thin bone (example)
+Her new valve is one day old. Her kidneys and her bones are 84, and the next days can harm them more than the valve ever will.
+sum: What her kidneys can do | Creatinine 1.3, woman, 84 years: about 41 mL a minute | This is the usual formula [kidform21]. 90 or more is normal in young people. In a man of 30 the same creatinine would mean about 75
+num: 193 of 4,091 | had damaged kidneys within three weeks after such a valve. In 74 of 100 survivors they recovered fully within half a year | The dye for the X-ray pictures and every hour of low pressure add up. So creatinine is measured again tomorrow, and painkillers such as ibuprofen stay away | valvekid24
+num: 9 of 100 | became confused in the hospital after a valve through the groin | An old brain needs its glasses, its hearing aids, daylight and sleep at night. It does not need a sleeping tablet | valvedel23
+Her brittle bones break in a fall from standing height. This morning she nearly had one. So the first steps after the operation are taken with somebody at her side, and the old question comes back before she goes home: does she take something for her bones, and does anybody check it?
+
+## What she asks before she goes home | g6=The frame from outside, 3D
+table: Her question | The answer | Why
+row: Will it happen again? | No. If her own wiring stops, the device makes the beat before she notices | It waits no longer than one second
+row: Will I need it forever? | Probably yes. At each check somebody looks how often it has really worked | In about half of the people the wiring comes back [tavdep21]. In her three signs speak against it
+row: May I lift my arm? | Yes, up to the shoulder in the first weeks. Above it only when the team says so | The wires are held by small screws and grow in. A stiff shoulder is the more common trouble
+row: May I kneel? | Yes, as soon as the groin is healed, and with something to hold on to when she gets up | The groin bends, and standing up is the risky moment
+row: What do I tell a new doctor? | "I have an artificial valve and a pacemaker", with both cards in her purse | It changes what is done before the dentist, before a scan and with a fever
+row: When must I come at once? | Fever, a red or wet wound, a growing lump in the groin, a faint, or sudden weakness of the face or one arm: 911 for the last two | Infection, bleeding, a wire that slipped, a stroke
+
+## What you hand over | g0=Inside her heart, 3D
+- <b>Who she is.</b> An 84-year-old retired nun with chronic kidney disease and osteoporosis.
+- <b>What happened.</b> A new aortic valve through the groin yesterday, of the kind that opens by itself. This morning dizzy and gray while sitting up.
+- <b>What was found.</b> A complete block: P waves 88, pulse 36, 84/48 mmHg. An old right bundle branch block. Ultrasound: the valve sits well, a small leak, no fluid.
+- <b>What was done.</b> Pads, a new wire, then a permanent pacemaker. Now 70 a minute, 118/66 mmHg.
+- <b>What is watched.</b> Hemoglobin 10.2 and creatinine 1.3, both again tomorrow. The groin, the new pocket, her temperature, and whether she knows where she is.
+- <b>What must not happen.</b> No second blood thinner "to be safe", no ibuprofen, no getting up alone.
+- <b>What comes next.</b> A chest X-ray for the wires, the first check of the device, an ultrasound of the valve in about a month, and the talk about her bones.
+
+? An 82-year-old man has had a new aortic valve for five months and a pacemaker since the day after. He has had a temperature of 100.9 °F for three days, and he feels weak. He has no cough and no trouble with his urine. His urgent care center wants to give him amoxicillin tablets. What is missing? | Three days of fever | g0=His kind of heart
++ Blood cultures first, because the new valve may be infected || In the first year this happens most often, and a few tablets can hide the bacteria without killing them. Then nobody knows which antibiotic is right. He needs cultures, an ultrasound and a hospital.
+- A higher dose, because he carries two artificial parts || The dose is not the question. First somebody has to find out where the bacteria are and what they are called.
+- An X-ray of his lungs, and the tablets if it is clear || He has no sign of a lung disease. A clear picture would only give false comfort.
+- Nothing, since a low fever for three days is usually a virus || In most people this is true. With an artificial valve it is a dangerous guess.
+
+? A 78-year-old woman received a new aortic valve yesterday. She has no other reason for a blood thinner. Her son is worried about a stroke and asks whether she should take aspirin and clopidogrel together. What is the best answer? | One tablet or two? | g1=Her kind of heart
++ Aspirin alone, because the second tablet adds only bleeding || In the trial strokes and heart attacks were equally rare with one and with two. Bleeding was not.
+- Both for three months, because a new valve is a foreign body || This was done for years, and then somebody tested it. The second tablet did not help.
+- Neither, since a valve from animal tissue needs no protection || The tissue is well tolerated, but platelets still settle on the frame. A small dose of aspirin is reasonable.
+- Apixaban, because it is stronger than both || Without atrial fibrillation or a clot she has no reason for it. Stronger means more bleeding here.
+
+# Remember
+## Her case in one minute | heart/tavrframe/4=Two parts that work
+A right bundle branch block was there for a long time, and nobody felt it. Yesterday a new valve opened in her heart, and its frame came to lie beside the last working branch. The wire for emergencies was taken out in the evening. During the night the tissue swelled, and at breakfast the last branch stopped: 88 P waves, 36 beats, 84/48 mmHg.
+It hit her hard, because a heart that is thick from years of hard work needs every beat and every push of the atria, and because her blood carries less oxygen than it should. Pads, a wire through the neck and a pacemaker gave her back half as much blood again.
+
+## What to take with you | g2=Her heart, 3D
+- <b>Look at the old EKG before the new valve.</b> With a right bundle branch block the way for a pacing wire stays open for at least a day.
+- <b>Gray after a procedure: count first.</b> Fast means blood or fluid in the wrong place. Slow means the wiring.
+- <b>A good evening proves little.</b> Most of these blocks begin after the procedure, and they come and go at first.
+- <b>A spike is not a beat.</b> You need a wide beat and a T wave after it.
+- <b>A thick heart needs its atria.</b> That speaks for a device that listens to the P waves.
+- <b>One small aspirin, clean teeth, and blood cultures with every unclear fever.</b>
+
+? An 86-year-old man had a new aortic valve yesterday. His EKG has shown a right bundle branch block for years. The pacing wire is still in, set as a guard at 40 beats. During the night it stepped in for 20 seconds, while the P waves went on alone. Now every P wave has its beat again, and he feels well. What do you expect the heart team to decide? | Twenty seconds at night | g3=His kind of heart
++ A pacemaker before he goes home, although the block has passed || His last branch has shown that it can stop, and there is no other one. With an old right bundle branch block even a short complete block is enough for this decision. Next time he may be alone in his kitchen.
+- Take the wire out and repeat the EKG in a week || The week in between is the most dangerous one. Twenty seconds without the wire would have been a faint or worse.
+- Keep the wire for two more weeks, in case it happens again || A wire through the neck is a bridge for days. It brings infections, and it keeps him in the hospital.
+- Atropine tablets, so that the last branch works better || Atropine does not reach the branches. It would only make his atria faster and his mouth dry.
+
+=== heart:lyme | 36
+# A ranger at 52
+@patient
+
+## The ranger in numbers | x:leads/lyme-II-V1=His 12 leads
+He works outdoors all year, and a slow pulse would not surprise anybody in such a man. But three lines in this table do not fit a healthy heart, and none of them has to do with training.
+table: Number | In him, and what is usual | What it tells you
+row: P waves | 69 a minute, evenly spaced. Usual: 60 to 100 | His sinus node gives its orders in peace
+row: Pulse | 52 a minute, with gaps. Usual: 60 to 100 | One order in four does not arrive. This is the first line that does not fit
+row: Time from the P wave to the beat (PR interval) | 0.32 seconds when he came. Usual: 0.12 to 0.20 | Even the orders that arrive are late. This is the second line
+row: Blood pressure | 112/68 mmHg. Usual: about 120/80 | Good, as long as he lies still
+row: Cardiac index (CI) | 2.4 L/min/m². Usual: 2.5 to 4 | A little less blood than he needs, which explains why he is light-headed
+row: C-reactive protein (CRP) | 22 mg/L. Usual: below 5 | Something in his body is inflamed. This is the third line
+row: Lyme antibodies | Both tests are positive. Usual: negative | His immune system has met the bacteria of Lyme disease
+row: Sodium, potassium, calcium and magnesium | Normal | No salt is holding back his beats
+
+## One node, and three blocks within an hour | g1p=The same node, three blocks
+When he came in, every P wave was followed by a beat, only late. Soon afterward single beats were missing, in the groups that are called Wenckebach. Thirty minutes later not one P wave got through, and the ventricles beat on their own. And then the block went back to where it had begun.
+The picture plays this hour in a few seconds. Watch the strip and the glowing spot between the atria and the ventricles. It is always the same spot. What changes is only how many orders it lets pass.
+sum: His first PR interval on the paper | 0.32 ÷ 0.04 = 8 small boxes | Usual are 3 to 5 boxes
+sum: His pulse while every fourth wave is lost | 69 ÷ 4 × 3 = 52 a minute | This is the number that you feel at his wrist
+num: More than 0.30 seconds | is the PR interval from which the guideline wants people with Lyme disease in the hospital, on a monitor | In several groups of patients the block became severe without warning once the PR was longer than this. His is 0.32, and half an hour later it happened | lymegl20
+So a single EKG does not describe him. It describes one minute of him.
+
+## A trained heart, or a sick one? | x:ekg/avb1-heart=Late, but none is lost (example)
+"He hikes for weeks, of course his pulse is slow." This sentence will be said at his bed, and it sounds reasonable. Four questions show why it is wrong.
+table: The question | A trained heart | His heart
+row: Are there fewer P waves? | Yes. The sinus node itself rests | No. There are 69, and some of them lead to nothing
+row: How long is the PR? | Normal or a little long | 0.32 seconds and growing
+row: What happens when he climbs the stairs? | The pulse rises quickly, and every wave has its beat | Nobody knows. He should not try it without a monitor
+row: How does he feel? | Well. Others notice the slow pulse | Tired for weeks, light-headed, with a heart that stumbles
+A trained heart is slow because it is strong. His is slow because orders are lost.
+
+? A 34-year-old woman, a gardener from Vermont, had a spreading red patch on her back three weeks ago. Now she is tired. Her pulse is 66, every P wave has its beat, and the PR interval is 0.34 seconds. Where should she be treated? | A late beat and no lost one | x:ekg/avb1-hide=Late beats (example)
++ In the hospital, on a monitor || No beat is missing yet. But with a PR above 0.30 seconds the next step can come suddenly, and at home nobody would be there to see it. She stays until the PR is clearly shorter.
+- At home with tablets, since no beat is missing || This is the right place when the PR is shorter than 0.30 seconds and she feels well. Hers is longer.
+- At home with a watch that counts her pulse || Such a watch reports a pulse of 30 after it has happened. It cannot pace her.
+- In the operating room, for a permanent pacemaker || Nothing in her is broken for good. An infection is at work, and it can be treated.
+
+# From skin to heart
+## A tick bites, and nobody notices | heart/lymenode/0=A tick in the skin
+In early summer the young ticks wait on grass and low leaves. They are about as big as a poppy seed, and their bite does not hurt. So it is not strange that he never saw one.
+The bacteria live in the gut of the tick. They are long, thin spirals, and their name is <i>Borrelia burgdorferi</i>. When the tick begins to drink, they wake up, move to its saliva and ride with it into the skin. This takes time, and the time is his chance.
+num: More than 24 hours | a tick usually has to drink before these bacteria reach the person | This was worked out with ticks on mice. It is the reason why ten minutes of looking in the evening protect a man who was bitten at noon | tickhour17
+
+## A ring grows on his thigh | heart/lymenode/1=The ring grows
+photo: heart/img/lyme.jpg | A red ring around a red spot on pale skin | The ring of another person, on an arm. Photo: James Gathany, CDC, public domain | https://commons.wikimedia.org/wiki/File:Bullseye_rash_linked_to_Lyme_disease.jpg
+The spirals do not stay where they land. They crawl through the skin in all directions, and where they arrive the immune system answers with redness. In the middle, where they were first, the skin may already be calm again. This is how a ring can form, and it grows from day to day.
+num: More than 70 of 100 | people with Lyme disease have such a spreading rash. It can also be evenly red, without any ring | So do not wait for a target. A red patch that grows after days outdoors is enough to think of it | lymerash26
+num: 42 of 100 | had this rash among people whose heart was ill from Lyme disease | In more than half of them nobody reported one. He is one of the lucky ones, because his skin gave a clue | lymecar14
+Then the ring faded, and he forgot it. It fades with and without treatment. What he took for healing was only the moment when the bacteria left the skin.
+
+## The bacteria travel with the blood | heart/lymenode/2=Out of the vessel
+Some of the spirals reached a small blood vessel. From then on they could go anywhere, and weeks later they came to light in three places at once: in the nerve of his face, in his left knee and in his heart.
+Why there? They cannot swim against the stream forever. They hold on to the fibers of collagen, the white ropes that give tissue its strength, and to a small protein on these ropes called <b>decorin</b>. In hearts under the microscope they lay exactly along these fibers [lymeaut16]. Joints and the wall of the heart are full of them.
+num: 3 to 10 weeks | after the bite the heart is usually affected | His rash was a month ago. It fits, and it also explains why hardly anybody thinks of the forest when the heart begins to stumble | lymerev26
+
+## White cells swell the AV node | heart/lymenode/3=The node swells
+The immune system sends white cells after the bacteria. They press between the muscle cells of the heart, fluid follows them, and the tissue swells. Most of the heart hardly notices it. But the AV node is a narrow place. Every order has to pass through this small bundle of slow cells, and when they are pushed apart and bathed in inflammation, they hand the order on later and later.
+num: 5 of 5 | hearts showed white cells in all layers, and hardly any dead muscle cells | These were people who had died suddenly. It sounds dark, but it holds the best news of this lesson: the cells are held up, not destroyed | lymeaut16
+A scar stays. A swelling goes down. This is why his block can heal completely, and the block of an old man with calcium in his wiring cannot.
+
+## The gate opens and closes within an hour | x:ekg/mob1-lad=Later, later, lost (example)
+Now his node works right at its limit. At the limit, small things decide. When he falls asleep, the vagus nerve slows the node a little more. When he stands up quickly, the atria beat faster, and the orders come too close together. A bit more swelling, a bit less, and the block jumps from one degree to the next.
+In a heart with a scar, nothing like this happens: it is the same this morning as last night. So the change itself is a clue. When a young person has three kinds of block within a day, think of an inflamed node before you think of a broken wire.
+watch: Look at the clock as well as at the strip. Write the time and the PR interval on each EKG, and lay them side by side. In him the row tells more than any single sheet.
+
+>> Put the way from the tick to the lost beats in the right order | From skin to heart | g2=His heart, 3D
+
+? A 33-year-old woman has a complete block from Lyme disease. Her father has a complete block too, from calcium around his wiring. Why can hers disappear without a device, and his cannot? | Swollen or scarred | g3=Her kind of heart
++ Her cells are held up by swelling, and they are still alive || White cells and fluid lie between them. When the bacteria are gone, both leave, and the cells work again. Scar and calcium do not leave.
+- She is young, and young hearts grow new wiring || No heart grows its wiring again, at any age. It has to be still there.
+- Her block lies in the sinus node, which recovers easily || The sinus node gives its orders in both of them. They are lost on the way down.
+- Antibiotics strengthen the signal of the heart || They act on bacteria only. A healthy heart would not change with them at all.
+
+? A 45-year-old man from Wisconsin went fishing ten days ago. Since yesterday he has a red patch on his calf, 7 inches (18 cm) wide and evenly red, without a ring. He feels well. What is the best next step? | A red patch without a ring | g6=His kind of heart
++ Treat him now for Lyme disease, without waiting for a blood test || A growing patch after days outdoors in such a state is enough for the diagnosis. At this stage the antibodies are often not there yet, so a negative test would only mislead.
+- Send him home, because a ring is missing || Many of these patches are evenly red. The ring is famous, but it is not needed.
+- Wait for the antibodies, and treat him only if they are positive || In the first weeks they are often still negative. He would lose the time in which the illness is easiest to cure.
+- An EKG every week, and nothing else || This would look for the damage and let the bacteria travel on.
+
+# Is it Lyme?
+## Look at him from head to knee | g5=His heart, 3D;g3@nervous-system:lyme=Nerves of the face (example)
+find: The left side of his face | The corner of the mouth hangs, and the eye does not close completely | The nerve of the face runs through a narrow canal of bone. When it swells there, it is squeezed. Ask him to raise his eyebrows: with a sick nerve the forehead stays smooth, and with a stroke it usually still moves
+find: His left knee | Swollen | Bacteria and white cells have reached the joint. Most people with this illness of the joints have it in the knee
+find: The skin of his thigh | Nothing to see today | The ring has been gone for weeks. Only he can tell you about it, so somebody has to ask
+find: His heart | A pulse of 52 that drops beats | The ultrasound is usually normal in this illness, because the muscle keeps its strength. It is done all the same, since an inflamed muscle would change the plan
+find: Headache and a stiff neck | Nobody has written anything about it, so ask | The bacteria can reach the lining of the brain. Then the nerve doctors join the team
+find: The people who were with him | A group of hikers, and perhaps a dog | If one of them has a rash or is tired for weeks, he needs the same questions
+
+## Add up the points at the bedside | g3=His heart, 3D
+Skin, nerve, joint and heart: one by one these are four small complaints. Together they are one illness. Specialists have turned this thought into a sum that takes a minute and needs no blood. It is called the <b>SILC score</b>, and it was made for people with an unexplained heart block [lymesilc18].
+table: The clue | Points | In him
+row: Tired, feverish or aching all over | 2 | 2
+row: Outdoors a lot, or from a region with Lyme disease | 1 | 1
+row: A man | 1 | 1
+row: A tick was seen | 3 | 0, he never saw one
+row: Younger than 50 | 1 | 1
+row: A spreading rash | 4 | 4
+sum: His points | 2 + 1 + 1 + 0 + 1 + 4 = 9 | From 7 points on the suspicion is high, from 3 to 6 it is medium
+num: 82 of 88 | people with a severe block from Lyme disease had at least 3 points | So the sum hardly overlooks anybody. But it was never tried on people with other blocks. A high number tells you to treat and to test. It is not the proof | lymesilc18
+
+## What the blood test can say | blood/sample/0=Blood for the antibodies
+The laboratory does not look for the bacteria. There are far too few of them in the blood. It looks for the answer of the immune system, the <b>antibodies</b>, in two steps: a sensitive test first, and a second one to confirm it. In him both are positive.
+table: The result | What it means | What it does not mean
+row: Positive, as in him | He has met these bacteria at some time | That they are the cause of every complaint he will ever have
+row: Negative in the first weeks | The body has not made enough antibodies yet | That he is healthy. Test again after some weeks
+row: Still positive after the treatment | The memory of the immune system, often for many years | That the bacteria have survived
+num: 84 of 100 | people with an inflamed heart from Lyme disease had both tests positive | 82 people in New York State were studied. When the heart is ill, the antibodies have usually had time to form. Still, about one in six was missed | lymeny26
+tip: The result may take days. With a story like his, the first dose of the antibiotic does not wait for it [lymerev26].
+
+## One EKG can be the whole difference | x:leads/lyme-V1=His 12 leads
+Between November 2012 and July 2013 three people from the northeastern United States died suddenly. The youngest was 26, like him, and the oldest was 38. Nobody knew that they had Lyme disease. It was found afterward, in their hearts [lymesud13].
+One of them had been tired for two weeks, with aching joints. Another had been short of breath and anxious for a week, had seen a doctor the day before, and had gone home with a tablet against anxiety. An EKG was not done.
+num: 2 of 121,894 | people with Lyme disease were suspected to have died of an inflamed heart, in the records of seven states | It is very rare, and with treatment it is rarer still. You do not have to be afraid of the illness. You only have to think of it | lymecar14
+A strip costs a minute. Anyone with Lyme disease who feels the heart stumble, is light-headed, short of breath or has fainted receives one on the same day.
+
+@alike What else slows a young heart? | g1=His heart, 3D
+dx: ! Sarcoidosis of the heart | A block in somebody under 60, often with fast beats from the ventricles too, and enlarged lymph nodes in the chest | Small knots of immune cells settle in the heart and leave scars. Here a device is often needed
+dx: ! Giant cell myocarditis | The heart grows weaker from day to day, and no treatment seems to help | White cells destroy the muscle itself. Only a small piece of the heart under the microscope proves it, and it is urgent
+dx: ! Tablets that belong to somebody else | The P waves are slow as well, and the pressure is low | A beta blocker or diltiazem from the cabinet of a parent slows both nodes at once
+dx: A virus in the heart muscle | Chest pain and a clearly raised troponin, a week or two after a cold | The muscle suffers more than the wiring
+dx: A block from birth | The slow pulse has been known since childhood, and it is the same every year | The gate never formed. The heart has grown up with its spare beat
+dx: Rheumatic fever | A sore throat two or three weeks earlier, and a pain that jumps from joint to joint | The immune system attacks the throat bacteria and hits the heart as well. Mostly in school-age children
+settle: The company that the block keeps. A drooping face, a fat knee, a ring in the memory and a summer outdoors: nothing else on this list brings all four.
+trap: Being content with the first answer. If the antibodies are negative twice, or if the block is still there after two weeks of the right antibiotic, go through this list again.
+
+? A 72-year-old man from Connecticut has a complete block with wide beats. He feels no aches and had no rash, and he spends his days indoors. His Lyme antibodies are positive. Nine years ago he was treated for Lyme disease. What does the result mean? | An old trace | g7=His kind of heart
++ It is the trace of the old infection || Antibodies can stay for many years, and his block most likely has another cause. Nothing else in him fits Lyme disease, and wide beats in a man of his age point to worn wires below the node.
+- The bacteria have been hiding in his heart for nine years || He was treated, and nothing in his story speaks for it. The test cannot tell old from new.
+- The laboratory has made a mistake || The result is correct. It only answers another question: has he ever met these bacteria?
+- He needs no pacemaker, because Lyme blocks heal || This holds for a fresh inflammation of the node. His wires are worn, and they will not recover.
+
+? A 31-year-old woman works as a forester in New Hampshire. For a week she has been anxious and short of breath. She says: "It is surely only stress." Her pulse is 48, with pauses. What comes first? | It is surely only stress | x:ekg/mob1-hide=Her strip
++ A 12-lead EKG within minutes || Anxiety makes the heart fast. A slow pulse with pauses needs an explanation before anybody speaks of stress, and a strip takes one minute.
+- A tablet against anxiety and a visit next week || One of the three people from 2012 and 2013 went home this way. The slow pulse says that something else is going on.
+- A blood test for the thyroid || It is useful later. It takes hours, and it does not show whether the next beat will come.
+- Breathing exercises, and then count the pulse again || They do no harm. But the pauses are there now, and nobody knows what lies behind them.
+
+# At the monitor
+## The plan for his first day | g1=Sinus node and AV node, 3D
+The plan has two halves. One half kills the bacteria, and the other half keeps him safe until the node has noticed it. Each line has a reason in him.
+table: What is done | Why in him
+row: A bed with a monitor, day and night | Within one hour he had three kinds of block. The next one may come while he sleeps
+row: Ceftriaxone 2 g into a vein, once a day | It reaches the bacteria in the heart, the joint and the nerve. With a PR above 0.30 seconds the treatment begins in the vein [lymecdc26]
+row: Pads that can pace, beside the bed, and a good line in his arm | If the gate shuts, nobody has to run for them
+row: An EKG in the morning, in the evening and with every complaint | The PR interval shows whether the node gets better before he can feel it
+row: No metoprolol, no diltiazem, no verapamil, no digoxin | All of them slow the AV node, and his has no reserve left
+row: A call to the specialists for infections and for the heart rhythm | They decide together how long he is treated, and they prevent a device that he does not need
+warn: He walks to the bathroom only with somebody beside him, as long as beats are missing.
+
+## Ceftriaxone breaks the wall of the spirals | heart/lymenode/4=The walls break
+Bacteria live under high pressure, and only a firm wall keeps them from bursting. They have to repair it all the time. Ceftriaxone blocks the tool for these repairs. Our own cells have no such wall, so the medicine leaves them alone.
+It is given over 30 minutes. After that the body needs about 6 to 9 hours to clear half of it, which is long for an antibiotic, and this is why one dose a day is enough [ceftlab26].
+sum: What is left before the next dose | 24 ÷ 8 = 3 halvings, so 1/8 of it | This is still enough to stop the bacteria
+num: 2 to 5 days | until the severe block was gone in all of 12 teenagers | None of them needed a pacemaker for life. For grown-ups the guideline speaks of three to seven days. The PR interval itself can stay long for weeks | lymekid19
+warn: Never mix it with fluids that contain calcium, such as Ringer's solution. Both together form fine crystals.
+tip: Ask about allergies first, above all about a bad reaction to penicillin or a similar antibiotic.
+
+## Why he may feel worse before he feels better | g6=His heart from outside, 3D
+When many spirals burst at once, their pieces flood the blood, and the immune system answers all at once. A few hours after the first dose some people have chills, fever, aching muscles and a falling pressure. It is called the <b>Jarisch-Herxheimer reaction</b>.
+A woman of 32 with a complete block from Lyme disease went through it within hours of her first ceftriaxone. She needed a medicine to hold up her pressure for a day. After 24 hours it was over, and after 72 hours her heart conducted normally [lymejhr26].
+table: After the first dose | The pieces of the bacteria | An allergy
+row: When? | Mostly some hours later | Mostly within minutes
+row: The skin | The old rash may glow again | Itching, welts, swollen lips
+row: The breath | Free, perhaps faster with the fever | Wheezing, a tight throat
+row: What helps? | Fluids, something against the fever, patience, and the next dose as planned | Stop the infusion at once. Epinephrine into the muscle of the thigh
+The two are mixed up easily, and it matters. Whoever stops the antibiotic by mistake takes away the one thing that opens his gate.
+
+## If the gate stays shut | c:ijpace/3=A wire for some days
+Now no order arrives, and everything depends on the spare beat. In a healthy young heart it usually comes, 40 or 50 times a minute. But an inflamed heart can keep it waiting. The plan for this minute has to stand before it is needed.
+how: Lay him flat, raise his legs, and call the team for emergencies ; Give atropine 1 mg into a vein. It takes the vagus nerve away from the node, and this may be all that a node at its limit needs [als25] ; If he stays pale and confused, pace him through the pads on his chest, and give him something against the pain ; If he needs it for longer, the heart team places a thin wire through a vein. It stays for days, not for years ; Go on with the antibiotic all the while
+num: 18 of 62 | people in the hospital with Lyme disease of the heart needed such a pacing for a time | So about one in three. Most of them never need it, and nobody can tell in the morning who will | lymehos26
+
+## Why no pacemaker for life? | g7=The right side of his heart, 3D
+A pacemaker would work in him. It would give him a beat for each P wave from today on. That is exactly why it is tempting, and for him it would still be the wrong gift.
+sum: How long he would carry it | 80 − 26 = 54 years | If he grows as old as 80
+sum: How often the battery would have to be changed | 54 ÷ 10 = about 5 more operations | If each battery lasts ten years, and each operation can bring bacteria to the wires
+num: 6 of 11 | people who had received a pacemaker for Lyme disease lost their block with the antibiotic | They now carried a device with nothing to do | lymesilc18
+One of these devices was even taken out again. Two months after the antibiotic it had made fewer than one of 1,000 beats [lymepm23]. The guideline therefore wants a wire for some days, and not a device for life [lymegl20].
+There are exceptions. In one large group of hospitals 10 of 62 people did leave with a permanent pacemaker [lymehos26]. If the block stays in spite of the right treatment, this is the right way. But nobody knows a fixed number of days after which the waiting has to end [lymerev26], and so the specialists decide it from strip to strip.
+
+## An eye that does not close, and a fat knee | g2@nervous-system:bell=The swollen nerve (example)
+Everybody looks at the monitor. Meanwhile his left eye dries out. He cannot blink it properly, and without tears the clear window of the eye becomes cloudy and sore. This damage can stay, long after the nerve has recovered.
+how: By day, artificial tears every hour or two, and glasses against wind and sun ; At night, a thick eye ointment and a strip of tape that keeps the lid closed ; If the eye hurts, turns red or sees less, an eye specialist looks at it on the same day
+For a drooping face without an infection, people receive a steroid. In him it is different. The same antibiotic treats the nerve, and steroids brought nothing measurable: 2 of 27 people with them and 6 of 30 without them kept a weakness, which can be chance [lymeface21]. The guideline leaves this question open.
+His knee changes the calendar. For the heart 14 to 21 days of antibiotics are enough, and for a swollen joint the guideline asks for 28 [lymegl20]. So the joint may decide when he takes the last tablet. Let the infection specialist write this date down.
+
+## Mistakes that are made with a man like him | g3=His heart, 3D
+err: Giving metoprolol because the heart stumbles | It closes a gate that is already half shut. A 23-year-old with Lyme disease received it for atrial fibrillation, went home, and came back a few days later with a complete block [lymeafib19] | Find out first what lies behind the stumbling
+err: Taking him off the monitor because the noon strip looks good | In him a good strip and a complete block lay half an hour apart | Wait until the PR has stayed below 0.30 seconds for a day or longer
+err: Stopping ceftriaxone because of fever on the first evening | This can be the sign that the bacteria are bursting | Look at skin, breath and pressure. Without signs of an allergy the next dose follows as planned
+err: Planning a permanent pacemaker on the first morning | The block may be gone before the week is over | Pace for a time if he needs it, and give the antibiotic its days
+err: Treating the heart and forgetting the eye | The heart will recover. A dried eye may not | Write the drops and the tape on the same list as the antibiotic
+
+? A 38-year-old woman with Lyme disease has received her first dose of ceftriaxone. An hour later no P wave gets through. Her pulse is 31, her pressure is 72/40 mmHg, and she is gray and confused. Atropine has not helped. What now? | The gate is shut | g4=Her kind of heart
++ Pace her through the pads on her chest || The antibiotic needs days, and her brain needs blood within minutes. Pacing covers exactly the time between the two. Meanwhile a wire for some days is prepared.
+- A second dose of ceftriaxone, to speed it up || The bacteria do not die faster with it, and the swelling takes its time in any case.
+- A permanent pacemaker tonight || She needs help now, and she will very likely not need it in two weeks.
+- A steroid in a high dose, to take the swelling away || No study has shown that it opens the gate sooner. It would take hours at best, and she does not have them.
+
+? A 25-year-old man has received ceftriaxone for Lyme disease of the heart for four days. Every P wave has its beat, and the PR is 0.26 seconds since yesterday. His partner asks: "When is the pacemaker coming?" What is the best answer? | When is the pacemaker coming? | g5=His kind of heart
++ Not at all, if it goes on like this || The severe block is gone, and the PR is below 0.30 seconds. He will change to tablets, and an EKG after some weeks will show whether the rest has healed.
+- Tomorrow, before the block returns || With the infection under control it seldom does. A device would stay in him for fifty years to guard against a few days.
+- As soon as the antibodies are negative || They can stay positive for years, and this does not say anything about his heart.
+- In four weeks, when the heart has become used to it || A heart does not have to get used to a pacemaker, and this one has lost the reason for it.
+
+# Back to the trail
+## When may he leave the monitor? | g5p=Before and after
+Let us say that on the fifth day every P wave has its beat again. Then three things are checked before he packs his backpack.
+table: The step | What has to be seen | Why
+row: The strip at rest | No severe block any more, and a PR below 0.30 seconds [lymecdc26] | From here on tablets are enough
+row: A walk on the treadmill with the EKG running | Each wave still has its beat above 120 a minute | The node shows whether it has reserve, and not only rest. If beats are lost below 90, he stays [lymerev26]
+row: The plan for the tablets | Name, dose, last day, and the date of the next EKG in four to six weeks | The illness is treated, but the treatment is not over
+sum: His calendar, if the heart decides | 21 − 5 = 16 days of doxycycline at home | If the knee decides, it is 28 − 5 = 23 days
+num: 7 of 7 | people who were treated and tested this way were well about 20 months later | No complaints, no block, no pacemaker. It is a small group, but the best view of his future that we have | lymelong22
+The numbers of the walking test come from specialists and not from a large study. They help to decide. They do not decide alone.
+
+## A tablet that does not like the sun | g4=Both ventricles, cut, 3D
+At home he takes <b>doxycycline</b>, 100 mg in the morning and 100 mg in the evening. It is a good choice for the heart, the face and the knee. But it was not made for a man who lives outdoors, so he has to know its habits.
+table: What he does | Why
+row: Long sleeves, a hat and sunscreen, and shade at noon | The medicine makes the skin burn faster. If it turns red, he calls [doxylab26]
+row: A full glass of water with each tablet, and half an hour upright afterward | A tablet that sticks on its way can burn a sore into the gullet
+row: No tablets against heartburn and no iron at the same time | Calcium, magnesium, aluminum and iron hold the medicine back in the bowel
+row: With food, if it upsets his stomach | Food and milk hardly change it
+row: To the last day, even when he feels well | The heart is well before the bacteria are gone
+A permanent mark on his map: until the EKG in four to six weeks he does not hike alone, and he does not climb. If he faints, his heart stumbles again or he has to stop for breath, he calls 911.
+
+## The next tick is already waiting | g7=His heart, 3D
+He will go back to the same forest, and he should. Ticks will be there too. What has really been shown to help?
+table: What he does | What it changed
+row: Work clothes that are treated with permethrin | 58 of 100 bites less, over two years, in 82 outdoor workers from New England [tickwear20]
+row: A shower within two hours of coming in | Less than half the odds of Lyme disease, in gardens in Connecticut [tickwash09]
+row: A look at the whole skin within 36 hours | About half the odds, in the same study. Look behind the knees, in the groin, in the armpits and on the scalp
+row: Fine tweezers, close to the skin, straight up | The tick comes out with its head. Oil, heat and nail polish only waste time
+row: One dose of doxycycline, 200 mg, within 72 hours | For a dangerous bite only: the right kind of tick, a region with Lyme disease, and at least 36 hours on the skin [lymegl20]
+sum: What the single dose does for 1,000 people with a bite | 22 become ill without it, and 4 with it | In six studies with 3,766 people [tickdose21]
+tip: He sends a photo of the tick and of the place to his doctor, and looks at the spot every few days for a month.
+
+## Can he catch it a second time? | g8=His heart, 3D
+Yes, and a ranger should know it. The antibodies in his blood do not protect him against the next infection, because the bacteria exist in many kinds. Researchers looked at people who had the ring twice or more.
+num: 22 of 22 | second rings came from another kind of the bacteria than the first one | So it was a new bite each time, and not an old infection that woke up. A new ring is treated like the first one | lymetwo12
+Something else happens more often. He may be tired for weeks or even months, although the bacteria are gone. This is hard to bear, and it is real. But more antibiotics do not help against it, and the guideline advises against them as long as no joint, no nerve and no strip shows a new infection [lymegl20]. Sleep, slow training and an open ear help more.
+And the blood test? It is not repeated to prove that he is cured. It would stay positive and only frighten him.
+
+## What you hand over | g2=His heart, 3D
+- <b>Who he is.</b> A 26-year-old park ranger from New Hampshire, healthy before, without medicines.
+- <b>What happened.</b> A ring on his thigh a month ago. Now light-headed, with a stumbling heart, a weak left side of the face and a swollen left knee.
+- <b>What was found.</b> PR 0.32 seconds, then Wenckebach, then a complete block for a short time, and back again. Narrow beats. Both antibody tests are positive, and the CRP is 22 mg/L.
+- <b>What is done.</b> Monitor, pads beside the bed, ceftriaxone 2 g once a day. Drops by day and tape at night for the left eye.
+- <b>What is left out.</b> Everything that slows the AV node, and a permanent pacemaker.
+- <b>When you have to act.</b> Light-headed, pale, pulse below 40 or no beat after the P waves: lay him flat, atropine 1 mg, pace through the pads.
+- <b>What is still open.</b> The ultrasound of his heart, the questions about headache and a stiff neck, and the last day of the antibiotic, which may depend on his knee.
+
+? A 41-year-old woman from Pennsylvania pulls a tick from her knee. It is flat, and she is sure that it was not there this morning, three hours ago. She asks for an antibiotic. What do you advise? | Three hours on the knee | g2=Her kind of heart
++ No antibiotic, and a look at the spot for a month || These bacteria usually need more than a day to get from the tick into the skin. After three hours the danger is very small, and a growing patch would be treated at once.
+- One dose of doxycycline, because every bite is dangerous || The single dose is meant for bites of 36 hours or more. For hers it has side effects to offer, and hardly any protection.
+- Three weeks of doxycycline, to be safe || This is the treatment of an illness that she does not have.
+- A blood test for antibodies today || It would be negative even with an infection, because the body needs weeks to make them.
+
+? A 29-year-old woman, a trail builder, was treated for Lyme disease two summers ago. Now she has a new ring on her shoulder, and she feels well. She says: "I can't have it again, I have antibodies." What is the best answer? | A second ring | g6=Her kind of heart
++ It is a new infection, and it is treated like the first one || The bacteria exist in many kinds, and her antibodies do not know the new one. In people with a second ring it was another kind each time.
+- She is right, and the ring is an allergy to the bite || An allergy to a bite itches and is gone after some days. A ring that grows is something else.
+- The old infection has woken up, so she needs a longer treatment || Nobody in the study had the same kind of bacteria twice in a row. A short treatment works again.
+- First the antibodies, and then a decision || They are still there from the first time. The result could not tell you anything about this ring.
+
+# Remember
+## His case in one minute | g1p=Late, lost, and back
+A tick that he never saw gave him bacteria, a ring on the thigh gave him a clue, and both were forgotten. Weeks later white cells were fighting the spirals in his face, in his knee and in the small node between the atria and the ventricles. The node swelled, and within one hour it passed his heartbeats on late, then only some of them, then none, and then all of them again.
+It looks like the heart of an old man, but it is the opposite. Nothing in it is broken for good. So he receives a monitor instead of a device, ceftriaxone instead of a wire for life, and some days of patience.
+And since no one should win back his heart and lose an eye, somebody closes his left lid with tape every evening.
+
+## What to take with you | g5=His heart, 3D
+- <b>Young, slow and light-headed: ask about the summer.</b> The forest, the dog, the patch on the skin, the friends who came along.
+- <b>A block that changes within hours</b> speaks for an inflamed node. A scar does not change its mind.
+- <b>0.30 seconds</b> is the border. Above it the bed has a monitor, even if no beat is missing.
+- <b>Every stumbling heart deserves a strip</b> before the word "stress" is spoken.
+- <b>A wire for days, not a device for years.</b>
+- <b>Worse on the first evening</b> can mean that the medicine works. Look at skin and breath to tell it from an allergy.
+- <b>Antibodies remember.</b> They prove that he met the bacteria. They do not prove a cure, and they do not protect him from the next tick.
+
+? A 47-year-old man from Pennsylvania faints while he paints his fence in August. All of his P waves are lost, and his narrow beats come at 38 a minute. He has no rash, no aches, and he never saw a tick. Troponin and potassium are normal. What should be added today? | No rash, no tick | x:ekg/chbn-hide=His strip
++ A test for antibodies against Lyme disease || More than half of the people with this illness of the heart report no rash, and most never saw the tick. His age, his region and his sex already give him three points, so he is tested, and ceftriaxone begins as soon as the suspicion holds.
+- Nothing, because Lyme disease needs a rash || The rash is a gift and not a condition. It is missing or overlooked in more than half of these people.
+- A date for a permanent pacemaker tomorrow || It may be needed in the end. But a cause that could heal has not been looked for yet.
+- A test of the stool for bacteria || The bacteria of Lyme disease come through the skin. They do not live in the bowel.
