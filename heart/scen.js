@@ -298,11 +298,12 @@ export const SCEN = [
       {label:'Surgical patch closure', set:{hr:96, vis:{vsd:0}, dev:[], vit:{hr:96, rr:16, sbp:106, dbp:64, spo2:96, cvp:9, pas:32, pad:14, paop:12, co:4.5, ci:2.5, svr:1230, svo2:66}}, note:'The shunt is closed.'}]},
 
 {id:'takotsubo', g:'Pericardium, valves and muscle', title:'Takotsubo (stress) cardiomyopathy', rhythm:'stach', hr:108,
- vit:V({rr:20, hr:108, sbp:96, dbp:62, cvp:9, paop:18, ci:2.2, svo2:60}), lead:'V3', st:'tako', mods:{},
+ vit:V({rr:20, hr:108, sbp:96, dbp:62, cvp:9, paop:18, ci:2.2, co:3.56, svo2:60}), lead:'V3', st:'tako', mods:{},
  vis:{kin:{lad:0.05, lcx:0.6, rca:0.6}, dil:[0, 0, 0, 0.12], inf:{lad:0.25}}, view:'4ch',
  sum:'Emotional or physical stress stuns the apex. It balloons while the base contracts hard. Coronaries are open.',
  find:['Mimics anterior STEMI: ST elevation, troponin rise', 'Apical ballooning with hyperkinetic base; LVOT obstruction possible', 'Usually postmenopausal women after a stressor'],
- mgmt:['Angiography to exclude coronary occlusion', 'Supportive care; avoid inotropes if LVOT obstruction; beta-blocker when stable', 'Function usually recovers within weeks'], watch:['Cardiogenic shock, LV thrombus, QT prolongation and torsades']},
+ mgmt:['Angiography to exclude coronary occlusion', 'Supportive care; avoid inotropes if LVOT obstruction; beta-blocker when stable', 'Function usually recovers within weeks'], watch:['Cardiogenic shock, LV thrombus, QT prolongation and torsades'],
+ tx:[{label:'Fluid and a short-acting beta blocker (esmolol)', set:{hr:88, vit:{rr:16, hr:88, sbp:108, dbp:66, cvp:8, paop:15, ci:2.8, co:4.54, svo2:66}}, note:'Filling the small chamber and slowing the hard base widens the way out: the gradient falls from 40 to about 15 mmHg. Dobutamine and nitroglycerin would narrow it further.'}]},
 
 {id:'lvad', g:'Cardiac surgery and devices', title:'LVAD patient (continuous-flow pump)', rhythm:'nsr', hr:84,
  vit:V({hr:84, sbp:88, dbp:76, spo2:97, cvp:8, paop:10, ci:2.5, svo2:66}), lead:'II', mods:{vad:true}, dev:['lvad'], vis:{dil:[0, 0.05, 0.05, 0.12], kin:{lad:0.3, lcx:0.3, rca:0.4}}, view:'front',
