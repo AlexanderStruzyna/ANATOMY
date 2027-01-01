@@ -865,3 +865,16 @@ No clinician has reviewed these pages. Points without a source that was read:
 - Follow-up: ejection fraction again after 40 days, the weight rule of 3 pounds in a day or 5 in a week, head raised and legs kept level while the pump lies in the groin. Please check.
 - Ticagrelor crushed through a tube or cangrelor while he cannot swallow: is this the usual choice?
 
+
+## heart:dressler (64-year-old woman, retired Army nurse, an inflamed heart sac three weeks after a heart attack), PR 748, 2027-01-01
+- Height, weight and body surface (5 ft 4 in, 141 lb, 1.70 m²) are ours. Because she weighs less than 70 kg, the lesson gives colchicine 0.6 mg ONCE a day.
+- Aspirin 650 mg three times a day is our choice inside the range of the 2025 US guideline (500 to 1,000 mg every 6 to 8 hours). The small daily aspirin pauses during this time and comes back afterward. Is this how you would do it beside prasugrel?
+- Omeprazole for as long as the high dose lasts, and hemoglobin after one and two weeks.
+- The taper (one tablet less each day, for one week, CRP before each step) is a usual way and not taken from one guideline.
+- Troponin "falls for two weeks or longer after a large heart attack" has no source of its own.
+- Atorvastatin and colchicine stay together, with a question about weak legs once a week.
+- Rheumatoid arthritis can inflame the same sac. The lesson says that the treatment of the first weeks is nearly the same and that a joint specialist should be asked.
+- Rest for at least one month with a pulse below 100: does this fit her program after the heart attack?
+- Limits in the handover (pulse above 110, systolic pressure below 100) are ours.
+- In the story there is no oxygen treatment and no swelling of the legs. The lesson tells students to look at the calf and at the place of the catheter, without giving a result.
+
