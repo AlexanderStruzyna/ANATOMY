@@ -271,3 +271,16 @@ No clinician has reviewed these pages. Points without a source that was read:
 - Tiredness for months after Lyme disease: the text does not promise a cause or a treatment.
 - The pages of CDC and IDSA could be read only through a web search, not directly.
 - The look-alike clues are general knowledge.
+
+## heart:sarcoid (school principal, 45, sarcoidosis of the heart), PR 677, 2027-01-01
+- Usual ranges in the first table are general knowledge, above all the limit of the angiotensin-converting enzyme (laboratories differ, "between 50 and 85").
+- Cardiac index, SvO2 and the numbers after the shock come from the simulator.
+- The MRI before the pacemaker and the PET scan stand in the story of the case. That nobody laid the two files side by side is my reading of "nobody found out why".
+- The AHA statement of 2024 and the HRS consensus of 2014 could be read only as abstracts. What they recommend is taken from the review of 2026 (Imazio) and from the abstract of Lehtonen and Birnie 2026.
+- Pads at least 3 inches (8 cm) away from the device, the check of the device within the hour, 100 J for the first shock: common practice and the 2025 guideline, not checked for this case by a clinician.
+- The steps of the circle (one strand tired, the other awake) are the general picture of a re-entry, not a measurement in her.
+- Prednisone 30 to 60 mg and the time of the steps come from the review. Which dose she receives is left open.
+- Afternoon blood sugar, potassium after one week, a mask in a full classroom, going back to school after some weeks, what to do after one or two shocks: general advice without a source.
+- The look-alike table (giant cell myocarditis, Lyme, ARVC, lamin gene, old heart attack) is general knowledge.
+- Race: the number 3.8 comes from a study of US women. The text says that it proves nothing in her. Please check the tone.
+- The question about methotrexate taken daily says that there is an antidote (a special form of folic acid) and that he goes to the hospital now.
