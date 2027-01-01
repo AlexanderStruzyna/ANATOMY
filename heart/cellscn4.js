@@ -3008,4 +3008,232 @@ S.push({id: 'simplefaint', sim: 'heart', lv: 'Organ', title: 'A simple faint, fr
       : [['Flat, with her legs on the chair', g1], ['The blood in her legs runs back', g1], ['72 a minute, 112/68', g1], ['Cardiac index 2.8, and the EEG is normal', g1]];
     G.readout(620, 262, 356, G.clean ? rows.slice(0, 3) : rows, 15); }});
 
+S.push({id: 'neckgauge', sim: 'heart', lv: 'Organ', title: 'The gauge in his neck, and the razor', zin: 'conduct', zout: 'body',
+  kw: /carotid sinus|shav|neck.{0,20}(press|turn)|syncope.{0,20}neck/i,
+  src: [['Pacing for reflex syncope, including carotid sinus syndrome (Circulation 2017)', P('28280230')],
+    ['Should we ever pace for carotid sinus syndrome? (2020)', P('32391383')],
+    ['Complications of carotid sinus massage in older patients (2000)', P('11108413')],
+    ['Baroreceptor endings in the adventitia of the carotid sinus (2003)', P('12676743')]],
+  steps: [{t: 'A gauge where the artery forks', d: '<b>What you see:</b> the right carotid artery cut open where it forks, just below the corner of his jaw. The wall of the first part of the internal branch bulges slightly: that bulge is the <b>carotid sinus</b>.<br><b>What is in the wall:</b> fine nerve endings spread through its outer coat. They do not measure pressure. They measure <b>stretch</b>. Every beat stretches the wall a little, each ending fires a short burst, and the bursts travel up a thin nerve to the brainstem.<br><b>What the brain does with that:</b> it reads the bursts as the blood pressure and keeps them steady, slowing the heart and relaxing the vessels when the bursts come thick and fast. At <b>64 a minute and 134/74</b> the traffic is ordinary and nothing happens.'},
+    {t: 'A wall that has gone stiff', d: '<b>What you see:</b> the same wall, closer. Seventy-four years, high blood pressure and a little plaque have made it thick and stiff. His carotid ultrasound shows mild plaque and no tight narrowing.<br><b>Why stiffness matters:</b> a soft wall spreads a push out over its whole curve. A stiff one does not give, so a push from outside goes almost straight through to the nerve endings underneath. The sensors themselves also become erratic with age, firing more for the same stretch.<br><b>What lies on top:</b> the strap muscle of the neck and a few millimetres of skin and fat. Nothing stands between a razor and the gauge.'},
+    {t: 'The razor', d: '<b>What you see:</b> the neck cut across. The razor presses skin, muscle and artery back against the bone behind, and the wall of the sinus is squashed.<br><b>What the nerve reports:</b> a dense volley, far more traffic than any beat has ever produced.<br><b>What is actually true at that moment:</b> the pressure inside the artery is exactly what it was, <b>134/74</b>. Nothing in his circulation has changed. The wall has been deformed from outside and the sensors cannot tell the difference. The whole event is a <b>false alarm</b>, and everything that follows is the brain correctly obeying a wrong reading.'},
+    {t: 'The brainstem answers', d: '<b>What you see:</b> the volley arriving in the brainstem, and the answer going back out along the <b>vagus</b> nerve to the heart.<br><b>At the sinus node:</b> acetylcholine floods its receptors and the node simply stops putting out beats. Nothing below it takes over quickly enough, so the strip goes flat: a pause of <b>5.2 seconds</b>, the same pause that was reproduced in the clinic when his right carotid sinus was pressed for 8 seconds and he said "this is it".<br><b>Why he gets no warning:</b> a faint that begins with blood pooling takes a minute and gives him time to feel sick and sit down. This one takes three seconds from the razor to the floor, which is how he broke his wrist.'},
+    {t: 'The second answer', d: '<b>What you see:</b> the other half of the reflex, which is easy to miss because it is quiet. Along with the message to the heart, the brain cuts the traffic in the sympathetic nerves that hold the body\'s small arteries slightly tightened. They open.<br><b>Why it matters:</b> the heart starts again after a few seconds, but the vessels do not close again with it. His pressure is <b>78/46</b> with a heart that is beating perfectly well, and it creeps back up over a minute or two.<br><b>Reading his test:</b> this is why a pause and a pressure fall are measured separately. Some people have only the slow heart, some only the open vessels, and many have both.'},
+    {t: 'With a pacemaker', d: '<b>What you see:</b> a dual-chamber pacemaker under his left collarbone, one lead in the right atrium and one in the right ventricle, and the same razor on his neck.<br><b>What changes:</b> when his own node goes silent the device paces. The longest gap is now about <b>1 second</b>, and you can see the small spike before each beat on the strip. <b>104/60</b> right after the press, then <b>128/72</b>.<br><b>What does not change:</b> the vessels still open a little, so he may still feel light-headed for a moment even though he no longer falls. Pacing is aimed at the pause, not at the vessels, and a device that paces on sensing a sudden drop in rate is the usual choice.'}],
+  draw(G) { const c = G.ctx, T = G.TAU, D = this.D = this.D || {step: -1, at: 0};
+    if (D.step !== G.step) { D.step = G.step; D.at = G.t; } const since = G.t - D.at, n = G.step, el = since,
+      cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lp = (a, b, u) => a + (b - a) * u, beats = [],
+      sh = (a, b) => G.narrow ? b : a, NRV = '#f0e2b4', ADV = '#e8dcc4', MED = '#c06a70', LUM = '#5a0e16';
+    G.bg('#141a24', '#05060a');
+    const pulse = Math.max(0, Math.sin(G.t * T * 64 / 60));
+
+    if (n === 0) {   // ---- the fork, cut open, with the gauge in its wall
+      c.fillStyle = '#e4d8c0'; c.beginPath();   // the angle of the jaw, for orientation
+      c.moveTo(30, 12); c.lineTo(66, 10); c.quadraticCurveTo(84, 92, 150, 116); c.lineTo(268, 134); c.lineTo(262, 168);
+      c.lineTo(136, 148); c.quadraticCurveTo(48, 116, 30, 12); c.closePath(); c.fill();
+      c.strokeStyle = 'rgba(120,108,88,.55)'; c.lineWidth = 2; c.stroke();
+      G.text(176, 112, 'Angle of the jaw', {fs: 13, col: '#9c9280', raw: 1});
+      const CC = [[214, 600], [212, 470], [210, 386]], IN = [[210, 386], [176, 300], [150, 208], [144, 120]], EX = [[210, 386], [268, 306], [296, 214], [300, 126]];
+      for (const P2 of [CC, EX, IN]) { G.duct(P2, 56, {wall: ADV, lum: MED, wt: 6}); G.duct(P2, 40, {wall: '#d8949a', lum: LUM, wt: 7}); }
+      for (let i = 0; i < 7; i++) { const u = (G.t * .14 + i / 7) % 1, Pp = G.along(CC.concat(IN.slice(1)), u); G.rbc(Pp[0], Pp[1], 11, i, '#8e1a22', .9); }
+      for (let i = 0; i < 4; i++) { const u = (G.t * .14 + i / 4) % 1, Pp = G.along(EX, u); G.rbc(Pp[0], Pp[1], 10, i + 4, '#8e1a22', .85); }
+      { const gr = 1 + pulse * .07; c.save(); c.translate(182, 322); c.rotate(-.42); c.scale(gr, 1);   // the bulge
+        c.fillStyle = ADV; c.beginPath(); c.ellipse(0, 0, 52, 62, 0, 0, T); c.fill();
+        c.fillStyle = MED; c.beginPath(); c.ellipse(0, 0, 45, 55, 0, 0, T); c.fill();
+        c.fillStyle = LUM; c.beginPath(); c.ellipse(0, 0, 32, 44, 0, 0, T); c.fill(); c.restore();
+        c.strokeStyle = NRV; c.lineWidth = 3; c.lineCap = 'round';   // the endings, spread through the outer coat
+        for (let i = 0; i < 9; i++) { const a = -2.5 + i * .34, x0 = 182 + Math.cos(a) * 46 * gr, y0 = 322 + Math.sin(a) * 56;
+          c.beginPath(); c.moveTo(x0, y0); c.lineTo(x0 + Math.cos(a) * 16, y0 + Math.sin(a) * 16);
+          for (const d of [-.5, .5]) { c.moveTo(x0 + Math.cos(a) * 16, y0 + Math.sin(a) * 16); c.lineTo(x0 + Math.cos(a + d) * 28, y0 + Math.sin(a + d) * 28); } c.stroke(); } }
+      { const NV = [[150, 286], [206, 226], [286, 160], [360, 60]];
+        c.strokeStyle = NRV; c.lineWidth = 9; c.lineCap = 'round'; c.beginPath();
+        for (let i = 0; i <= 24; i++) { const Pp = G.along(NV, i / 24); c.lineTo(Pp[0], Pp[1]); } c.stroke();
+        const fire = (G.t * 64 / 60) % 1;
+        if (fire < .38) for (let i = 0; i < 3; i++) { const u = cl(fire / .38 - i * .18); if (u > 0) { const Pp = G.along(NV, u); G.dot(Pp[0], Pp[1], 7, '#ffd76a', 8, 1 - u * .3); } }
+        G.text(360, 36, 'to the brainstem', {fs: 13, col: NRV, raw: 1}); }
+      { const X = 352, Y = 560, W = 242, H = 120;
+        c.fillStyle = 'rgba(4,10,12,.92)'; c.fillRect(X, Y - H, W, H); G.taken(X - 4, Y - H - 26, W + 8, H + 32);
+        c.strokeStyle = 'rgba(159,179,194,.35)'; c.lineWidth = 1.2; c.strokeRect(X, Y - H, W, H);
+        G.text(X + 9, Y - H + 16, 'TRAFFIC UP THE NERVE', {fs: 13, col: '#a8f0c0', al: 'left', raw: 1});
+        c.strokeStyle = '#8fe0a0'; c.lineWidth = 2.2; c.beginPath(); c.moveTo(X + 4, Y - 16);
+        for (let i = 0; i < 230; i++) { const u = i / 230, tt = G.t - (1 - u) * 3.4, ph = (tt * 64 / 60) % 1;
+          const hit = ph < .2 && i % 3 === 0 && hash(i) < .6;
+          c.lineTo(X + 6 + u * (W - 12), Y - 16 - (hit ? 16 + hash(i + 2) * 30 : 0)); c.lineTo(X + 7.6 + u * (W - 12), Y - 16); } c.stroke();
+        G.text(X + W / 2, Y - H + 40, 'A short burst with every beat', {fs: 13, col: '#cfdbe4', raw: 1}); }
+      G.label(182, 322, sh('The carotid sinus: a bulge where the artery forks', 'The carotid sinus'), 250, 178, {fs: 14, col: ADV});
+      G.label2(214, 500, 'Common carotid', 90, 560, {fs: 13, col: '#ffb8b0'});
+      G.label2(296, 214, 'External branch', 420, 230, {fs: 13, col: '#ffb8b0'});
+    } else if (n === 1) {   // ---- the same wall, thick and stiff
+      c.fillStyle = '#9c4a54'; c.beginPath(); c.roundRect(24, 92, 560, 76, 18); c.fill();   // the strap muscle over it
+      for (let i = 0; i < 34; i++) { c.strokeStyle = 'rgba(40,14,18,.3)'; c.lineWidth = 2; c.beginPath(); c.moveTo(34 + i * 16, 96); c.lineTo(30 + i * 16, 164); c.stroke(); }
+      G.text(300, 134, 'THE STRAP MUSCLE OF THE NECK', {fs: 13, col: '#ffd0c4', w: 420});
+      c.fillStyle = '#d8c8a8'; c.fillRect(24, 182, 560, 14);
+      c.fillStyle = ADV; c.fillRect(24, 196, 560, 58);   // outer coat
+      for (let i = 0; i < 46; i++) { c.strokeStyle = 'rgba(150,134,102,.5)'; c.lineWidth = 1.6; c.beginPath();
+        c.arc(40 + i * 12, 196 + hash(i) * 52, 7, 0, Math.PI); c.stroke(); }
+      c.fillStyle = MED; c.fillRect(24, 254, 560, 86);   // muscle layer
+      for (let i = 0; i < 26; i++) { c.fillStyle = 'rgba(80,28,34,.3)'; c.beginPath(); c.ellipse(46 + i * 21, 276 + (i % 3) * 26, 9, 4, 0, 0, T); c.fill(); }
+      c.fillStyle = '#e8b0a8'; c.fillRect(24, 340, 560, 10);
+      c.fillStyle = '#f0d8d0'; c.fillRect(24, 350, 560, 8);   // lining
+      { c.fillStyle = '#e0c878'; c.beginPath(); c.ellipse(270, 372, 140, 34, 0, Math.PI, 0); c.fill();   // the plaque
+        c.fillStyle = '#f4ecd8'; c.beginPath(); c.ellipse(270, 356, 144, 16, 0, Math.PI, 0); c.fill();
+        for (let i = 0; i < 9; i++) { c.fillStyle = '#ffffff'; c.beginPath(); c.arc(180 + i * 22, 372 + hash(i) * 14, 4, 0, T); c.fill(); }
+      }
+      c.fillStyle = LUM; c.fillRect(24, 390, 560, 90);
+      for (let i = 0; i < 8; i++) { const u = (G.t * .16 + i / 8) % 1; G.rbc(24 + u * 560, 420 + (i % 3) * 22, 11, i, '#8e1a22', .9); }
+      c.fillStyle = 'rgba(8,12,18,.78)'; c.beginPath(); c.roundRect(138, 432, 300, 32, 9); c.fill();
+      G.text(288, 454, 'Plaque: mild, with no tight narrowing', {fs: 14, col: '#e8d08a', raw: 1});
+      c.strokeStyle = NRV; c.lineWidth = 3; c.lineCap = 'round';
+      for (let i = 0; i < 7; i++) { const x = 60 + i * 82; c.beginPath(); c.moveTo(x, 252); c.lineTo(x, 214);
+        for (const d of [-18, 18]) { c.moveTo(x, 214); c.lineTo(x + d, 200); } c.stroke();
+        G.dot(x, 214, 5, NRV, 4, .9); }
+      G.label(300, 222, sh('The stretch sensors, in the outer coat', 'The stretch sensors'), 300, 520, {fs: 14, col: NRV});
+      G.label2(300, 296, 'A thick, stiff muscle layer: it no longer gives', 300, 566, {fs: 13, col: '#ffd0c4'});
+    } else if (n === 2) {   // ---- the razor, and a false alarm
+      const pr = cl((since - .6) / 1.6);
+      c.fillStyle = '#3a4250'; c.beginPath(); c.arc(300, 330, 214, 0, T); c.fill();   // the neck, cut across
+      c.fillStyle = '#d8b898'; c.beginPath(); c.arc(300, 330, 214, 0, T); c.fill();
+      c.fillStyle = '#e8d0a8'; c.beginPath(); c.arc(300, 330, 200, 0, T); c.fill();
+      c.fillStyle = '#b4807c'; c.beginPath(); c.arc(300, 330, 186, 0, T); c.fill();
+      c.fillStyle = '#e4dcc8'; c.beginPath(); c.ellipse(300, 430, 74, 56, 0, 0, T); c.fill();   // the bone behind
+      c.fillStyle = '#c8bca0'; c.beginPath(); c.ellipse(300, 430, 52, 36, 0, 0, T); c.fill();
+      G.text(300, 498, 'Bone behind', {fs: 13, col: '#9c9280', w: 200});
+      c.fillStyle = '#8e3a44'; c.beginPath(); c.ellipse(196, 292, 62, 46, -.5, 0, T); c.fill();   // the strap muscle
+      for (let i = 0; i < 16; i++) { c.fillStyle = 'rgba(40,14,18,.35)'; c.beginPath(); c.arc(170 + (i % 4) * 18, 272 + Math.floor(i / 4) * 14, 5, 0, T); c.fill(); }
+      c.fillStyle = '#3a5a8a'; c.beginPath(); c.ellipse(362, 322, 46, 34 - pr * 6, .2, 0, T); c.fill();   // the jugular vein
+      G.text(404, 268, 'Vein', {fs: 13, col: '#8fb8e8', raw: 1});
+      { const sx = 1 - pr * .34; c.save(); c.translate(290, 314);   // the artery, squashed
+        c.fillStyle = ADV; c.beginPath(); c.ellipse(0, 0, 62 * sx, 62, 0, 0, T); c.fill();
+        c.fillStyle = MED; c.beginPath(); c.ellipse(0, 0, 52 * sx, 52, 0, 0, T); c.fill();
+        c.fillStyle = LUM; c.beginPath(); c.ellipse(0, 0, 36 * sx, 36, 0, 0, T); c.fill();
+        for (let i = 0; i < 5; i++) { const a = G.t * .7 + i * 1.3; G.rbc(Math.cos(a) * 20 * sx, Math.sin(a) * 20, 10, i, '#8e1a22', .9); }
+        c.strokeStyle = NRV; c.lineWidth = 3;
+        for (let i = 0; i < 10; i++) { const a = i / 10 * T; c.beginPath();
+          c.moveTo(Math.cos(a) * 52 * sx, Math.sin(a) * 52); c.lineTo(Math.cos(a) * 66 * sx, Math.sin(a) * 66); c.stroke();
+          G.dot(Math.cos(a) * 66 * sx, Math.sin(a) * 66, 4 + pr * 3, pr > .5 ? '#ff7a6a' : NRV, pr * 7, .9); } c.restore(); }
+      { c.save(); c.translate(lp(30, 160, pr), 300); c.rotate(.1);   // the razor
+        c.fillStyle = '#cfdbe4'; c.beginPath(); c.roundRect(-150, -26, 150, 52, 10); c.fill();
+        c.fillStyle = '#8a94a0'; c.beginPath(); c.roundRect(-18, -20, 36, 40, 6); c.fill();
+        c.fillStyle = '#eef4fa'; c.beginPath(); c.moveTo(18, -14); c.lineTo(46, -4); c.lineTo(46, 6); c.lineTo(18, 16); c.closePath(); c.fill(); c.restore(); }
+      { const X = 352, Y = 586, W = 244, H = 104;
+        c.fillStyle = 'rgba(4,10,12,.92)'; c.fillRect(X, Y - H, W, H); G.taken(X - 4, Y - H - 26, W + 8, H + 30);
+        c.strokeStyle = 'rgba(255,122,106,.5)'; c.lineWidth = 1.4; c.strokeRect(X, Y - H, W, H);
+        G.text(X + 9, Y - H + 16, 'TRAFFIC UP THE NERVE', {fs: 13, col: '#ff9a8a', al: 'left', raw: 1});
+        c.strokeStyle = '#ff9a8a'; c.lineWidth = 2; c.beginPath(); c.moveTo(X + 4, Y - 14);
+        for (let i = 0; i < 236; i++) { const u = i / 236, dens = u < .4 ? .2 : .9 * pr + .2 * (1 - pr);
+          const hit = i % 2 === 0 && hash(i) < dens;
+          c.lineTo(X + 6 + u * (W - 12), Y - 14 - (hit ? 14 + hash(i + 3) * 36 : 0)); c.lineTo(X + 7 + u * (W - 12), Y - 14); } c.stroke(); }
+      { c.fillStyle = 'rgba(10,14,20,.85)'; c.beginPath(); c.roundRect(24, 500, 272, 86, 12); c.fill();
+        c.strokeStyle = 'rgba(159,179,194,.4)'; c.lineWidth = 1.4; c.stroke(); G.taken(18, 494, 284, 98);
+        G.text(160, 528, 'PRESSURE INSIDE THE ARTERY', {fs: 12, col: '#9fb3c2', raw: 1});
+        G.text(160, 566, '134/74, unchanged', {fs: 18, col: '#cfdbe4', raw: 1}); }
+      G.label(290, 314, pr > .5 ? sh('A dense volley, although nothing inside has changed', 'A dense volley: a false alarm') : sh('Skin, muscle and artery pressed back against the bone', 'Pressed back against the bone'), 300, 72, {fs: 14, col: pr > .5 ? '#ff7a6a' : '#cfdbe4'});
+    } else if (n === 3) {   // ---- the answer comes back down the vagus
+      c.fillStyle = '#c8a890'; c.beginPath(); c.ellipse(130, 150, 76, 58, -.16, 0, T); c.fill();
+      c.fillStyle = '#b89480'; c.beginPath(); c.roundRect(98, 182, 54, 110, 20); c.fill();
+      c.strokeStyle = 'rgba(90,60,46,.4)'; c.lineWidth = 2.5;
+      for (let i = 0; i < 4; i++) { c.beginPath(); c.arc(130, 150, 22 + i * 13, Math.PI * 1.1, Math.PI * 1.9); c.stroke(); }
+      c.fillStyle = '#ffd76a'; c.beginPath(); c.ellipse(152, 166, 17, 13, 0, 0, T); c.fill();
+      G.glow(152, 166, 48, '#ffd76a', .22);
+      G.text(130, 74, 'BRAINSTEM', {fs: 12, col: '#9fb3c2', w: 200});
+      { const IN2 = [[14, 300], [66, 236], [110, 192]];
+        c.strokeStyle = NRV; c.lineWidth = 9; c.lineCap = 'round'; c.beginPath();
+        for (let i = 0; i <= 16; i++) { const Pp = G.along(IN2, i / 16); c.lineTo(Pp[0], Pp[1]); } c.stroke();
+        for (let i = 0; i < 5; i++) { const u = (G.t * .9 + i / 5) % 1, Pp = G.along(IN2, u); G.dot(Pp[0], Pp[1], 6, '#ffd76a', 7, .9); }
+        G.text(44, 336, 'The volley arrives', {fs: 13, col: NRV, w: 220}); }
+      { const VG = [[150, 210], [196, 306], [252, 374], [310, 400]];
+        c.strokeStyle = NRV; c.lineWidth = 12; c.lineCap = 'round'; c.beginPath();
+        for (let i = 0; i <= 24; i++) { const Pp = G.along(VG, i / 24); c.lineTo(Pp[0], Pp[1]); } c.stroke();
+        for (let i = 0; i < 4; i++) { const u = ((G.t * .5 + i / 4) % 1), Pp = G.along(VG, u); G.dot(Pp[0], Pp[1], 7, '#c8a0ff', 7, .9); }
+        G.text(182, 296, 'Vagus', {fs: 14, col: NRV, raw: 1}); }
+      { const HX = 388, HY = 444; c.save(); c.translate(HX, HY); c.rotate(.16);
+        c.fillStyle = '#7a1c28'; c.beginPath();
+        c.moveTo(-62, -30); c.bezierCurveTo(-92, 44, -38, 112, 8, 92); c.bezierCurveTo(62, 70, 78, -8, 52, -42); c.closePath(); c.fill();
+        c.fillStyle = '#6e1a24'; c.beginPath(); c.ellipse(-30, -56, 40, 30, -.2, 0, T); c.fill();
+        c.beginPath(); c.ellipse(36, -54, 33, 27, .2, 0, T); c.fill();
+        c.strokeStyle = 'rgba(240,170,158,.25)'; c.lineWidth = 3; c.stroke(); c.restore();
+        c.fillStyle = '#4a4a50'; c.beginPath(); c.arc(354, 390, 15, 0, T); c.fill();
+        c.strokeStyle = '#8a8a94'; c.lineWidth = 2.5; c.stroke();
+        G.text(388, 572, 'The sinus node: silent', {fs: 14, col: '#9fb3c2', w: 260}); }
+      { const X = 330, Y = 226, W = 266, H = 106, run = (el % 8) / 8;
+        c.fillStyle = 'rgba(4,10,12,.92)'; c.fillRect(X, Y - H, W, H); G.taken(X - 4, Y - H - 26, W + 8, H + 62);
+        c.strokeStyle = 'rgba(255,122,106,.5)'; c.lineWidth = 1.4; c.strokeRect(X, Y - H, W, H);
+        G.text(X + 9, Y - H + 16, 'THE PAUSE', {fs: 13, col: '#ff9a8a', al: 'left', raw: 1});
+        c.fillStyle = 'rgba(255,122,106,.25)'; c.fillRect(X + 8, Y - 64, (W - 16) * cl((run - .47) / .53 * 1.02), 26);
+        c.strokeStyle = 'rgba(255,122,106,.6)'; c.lineWidth = 1.4; c.strokeRect(X + 8, Y - 64, W - 16, 26);
+        G.text(X + W / 2, Y - 14, '5.2 seconds', {fs: 20, col: '#ff7a6a', raw: 1}); }
+      G.label2(152, 166, 'The reading is taken as true', 230, 92, {fs: 13, col: '#ffd76a'});
+    } else if (n === 4) {   // ---- the vessels open, and stay open
+      const open = cl((since - .4) / 3.4);
+      for (let i = 0; i < 3; i++) G.artery(112 + i * 182, 208, 78, lp(.46, .05, open), {seed: 3 + i * 2});
+      G.text(294, 318, sh('The small arteries of the body, letting go', 'The small arteries let go'), {fs: 15, col: '#ff9a8a', w: 520});
+      { const HX = 140, HY = 450, bt = Math.abs(Math.sin(G.t * T * 64 / 120)); c.save(); c.translate(HX, HY); c.scale(.72, .72); c.rotate(.16);
+        c.fillStyle = G.mix('#8e2430', '#c05060', bt); c.beginPath();
+        c.moveTo(-62, -30); c.bezierCurveTo(-92, 44, -38, 112, 8, 92); c.bezierCurveTo(62, 70, 78, -8, 52, -42); c.closePath(); c.fill();
+        c.fillStyle = G.mix('#7a1c28', '#a03a46', bt); c.beginPath(); c.ellipse(-30, -56, 40, 30, -.2, 0, T); c.fill();
+        c.beginPath(); c.ellipse(36, -54, 33, 27, .2, 0, T); c.fill(); c.restore();
+        c.fillStyle = '#ffd76a'; c.beginPath(); c.arc(114, 418, 11, 0, T); c.fill(); G.glow(114, 418, 36, '#ffd76a', .18 + bt * .2);
+        G.text(140, 548, sh('Beating again, and beating well', 'Beating again'), {fs: 14, col: g1, w: 230}); }
+      { const X = 248, Y = 556, W = 348, H = 132;
+        c.fillStyle = 'rgba(4,10,12,.92)'; c.fillRect(X, Y - H, W, H); G.taken(X - 4, Y - H - 26, W + 8, H + 30);
+        c.strokeStyle = 'rgba(159,179,194,.35)'; c.lineWidth = 1.2; c.strokeRect(X, Y - H, W, H);
+        G.text(X + 9, Y - H + 16, 'THE PRESSURE AFTERWARDS', {fs: 13, col: '#ff9a8a', al: 'left', raw: 1});
+        c.strokeStyle = '#ff9ab0'; c.lineWidth = 2.6; c.beginPath();
+        for (let i = 0; i <= 300; i++) { const u = i / 300, lowp = u < .16 ? lp(1, .22, u / .16) : .22 + (u - .16) * .2;
+          c.lineTo(X + 8 + u * (W - 16), Y - 22 - lowp * 56 - Math.max(0, Math.sin(u * 150)) * 16 * (.4 + lowp)); } c.stroke();
+        G.text(X + 92, Y - 16, '78/46', {fs: 16, col: rd, raw: 1});
+        G.text(X + W - 16, Y - 74, 'creeping up', {fs: 14, col: am, al: 'right', raw: 1}); }
+      G.label2(294, 208, 'No traffic in the nerves that hold them tight', 300, 80, {fs: 13, col: NRV});
+    } else {   // ---- the pacemaker, and what it does and does not fix
+      c.fillStyle = '#c8a890'; c.beginPath();   // the chest, with the device under the collarbone
+      c.moveTo(20, 158); c.quadraticCurveTo(230, 104, 432, 158); c.lineTo(432, 566); c.lineTo(20, 566); c.closePath(); c.fill();
+      c.fillStyle = '#e4d8c0'; c.beginPath(); c.roundRect(48, 176, 268, 24, 12); c.fill();
+      G.text(120, 162, 'Collarbone', {fs: 13, col: '#7a6f5e', raw: 1});
+      c.fillStyle = '#cfd6de'; c.beginPath(); c.roundRect(74, 212, 98, 68, 14); c.fill();
+      c.strokeStyle = '#8a94a0'; c.lineWidth = 3; c.stroke();
+      c.fillStyle = '#8a94a0'; c.beginPath(); c.roundRect(160, 226, 22, 40, 7); c.fill();
+      { const RA = [[180, 242], [252, 290], [296, 344], [288, 384]], RV = [[180, 254], [262, 316], [310, 392], [292, 452]];
+        for (const P2 of [RA, RV]) G.duct(P2, 9, {wall: '#dfe6ec', lum: '#8c939b', wt: 2});
+        c.save(); c.translate(340, 392); c.rotate(.16); c.scale(.86, .86);
+        c.fillStyle = '#9c2a36'; c.beginPath();
+        c.moveTo(-62, -30); c.bezierCurveTo(-92, 44, -38, 112, 8, 92); c.bezierCurveTo(62, 70, 78, -8, 52, -42); c.closePath(); c.fill();
+        c.fillStyle = '#8e2430'; c.beginPath(); c.ellipse(-30, -56, 40, 30, -.2, 0, T); c.fill();
+        c.beginPath(); c.ellipse(36, -54, 33, 27, .2, 0, T); c.fill();
+        c.strokeStyle = 'rgba(240,170,158,.3)'; c.lineWidth = 3; c.stroke(); c.restore();
+        const ph = (el * .6) % 1;
+        if (ph < .1) G.glow(288, 384, 44, '#7fd8ff', .55);
+        if (ph > .14 && ph < .24) G.glow(292, 452, 44, '#7fd8ff', .55); }
+      { c.save(); c.translate(392, 128); c.rotate(-.5);   // the razor again
+        c.fillStyle = '#cfdbe4'; c.beginPath(); c.roundRect(0, -20, 110, 40, 10); c.fill();
+        c.fillStyle = '#eef4fa'; c.beginPath(); c.moveTo(-6, -11); c.lineTo(-32, -4); c.lineTo(-32, 5); c.lineTo(-6, 13); c.closePath(); c.fill(); c.restore();
+        G.text(300, 76, 'The same press on his neck', {fs: 13, col: '#cfdbe4', w: 260}); }
+      { c.fillStyle = 'rgba(8,14,20,.9)'; c.beginPath(); c.roundRect(444, 200, 152, 182, 12); c.fill();
+        c.strokeStyle = 'rgba(159,179,194,.4)'; c.lineWidth = 1.4; c.stroke(); G.taken(438, 194, 164, 194);
+        G.artery(520, 286, 54, .2, {seed: 5});
+        G.text(520, 366, sh('The vessels still open a little', 'Still a little open'), {fs: 13, col: am, raw: 1}); }
+      { c.fillStyle = 'rgba(10,14,20,.85)'; c.beginPath(); c.roundRect(444, 396, 152, 140, 12); c.fill();
+        c.strokeStyle = 'rgba(95,224,138,.5)'; c.lineWidth = 1.4; c.stroke(); G.taken(438, 390, 164, 152);
+        G.text(520, 428, 'Longest gap 1 s', {fs: 14, col: g1, raw: 1});
+        G.text(520, 470, '104/60', {fs: 18, col: am, raw: 1}); G.text(520, 508, 'then 128/72', {fs: 16, col: g1, raw: 1}); }
+      G.label(123, 246, sh('A dual chamber pacemaker, under the collarbone', 'Dual chamber pacemaker'), 150, 596 - 26, {fs: 14, col: '#e8eef4'});
+      G.label2(262, 316, 'Two leads: right atrium and right ventricle', 300, 562 - 26, {fs: 13, col: '#7fd8ff'});
+    }
+    // ---------------------------------------------------------------- the strip
+    { const per = 60 / 64;
+      if (n === 3) { for (let cyc = -2; cyc <= 0; cyc++) { const base = D.at + (Math.floor(el / 8) + cyc) * 8;
+          for (let i = 0; i < 4; i++) { const tt = base + i * per; if (tt > 0 && tt <= G.t) beats.push({t: tt, p: 1}); } } }
+      else if (n === 5) { for (let cyc = -2; cyc <= 0; cyc++) { const base = D.at + (Math.floor(el / 8) + cyc) * 8;
+          for (let i = 0; i < 4; i++) { const tt = base + i * per; if (tt > 0 && tt <= G.t) beats.push({t: tt, p: 1}); }
+          for (let i = 0; i < 5; i++) { const tt = base + 3.75 + 1 + i; if (tt > 0 && tt <= G.t) beats.push({t: tt, spike: 1, wide: 1, p: 1}); } } }
+      else { for (let k = 0; k < 12; k++) { const tt = D.at + (Math.floor(el / per) - k) * per; if (tt > 0) beats.push({t: tt, p: 1}); } }
+      G.ecg(620, 44, 356, 180, beats, ['EKG: 64 a minute, PR 0.19 s', 'EKG: 64 a minute, PR 0.19 s', 'EKG: 64 a minute, for one more second',
+        'EKG: the heart stops for 5.2 seconds', 'EKG: beating again at 64, with the pressure still low', 'EKG: paced beats, the longest gap 1 second'][n]); }
+    const rows = n === 0 ? [['64 a minute, 134/74', wt], ['A bulge where the artery forks', wt], ['Stretch sensors in its outer coat', am], ['A short burst up the nerve with every beat', wt]]
+      : n === 1 ? [['64 a minute, 134/74', wt], ['Seventy-four years of wear: a stiff wall', am], ['Mild plaque, no tight narrowing', wt], ['Skin, fat and one muscle lie over it', wt]]
+      : n === 2 ? [['The razor presses it back against the bone', am], ['A dense volley up the nerve', rd], ['134/74: nothing inside has changed', rd], ['A false alarm', rd]]
+      : n === 3 ? [['The brainstem answers along the vagus', rd], ['The sinus node goes silent', rd], ['A pause of 5.2 seconds', rd], ['Three seconds from the razor to the floor', am]]
+      : n === 4 ? [['The second answer: the vessels open', am], ['They stay open after the heart restarts', rd], ['78/46, then creeping up', rd], ['Measured apart from the pause on his test', wt]]
+      : [['A dual chamber pacemaker', g1], ['The same press: longest gap 1 second', g1], ['The vessels still open a little', am], ['104/60, then 128/72', g1]];
+    G.readout(620, 262, 356, G.clean ? rows.slice(0, 3) : rows, 15); }});
+
 })();
