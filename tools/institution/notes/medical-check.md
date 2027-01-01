@@ -761,7 +761,7 @@ No clinician has reviewed these pages. Points without a source that was read:
 - Gout after surgery: 52 people in one hospital. The short course of a cortisone-like medicine is clinical practice, and its effect on healing and blood sugar is not discussed.
 - The words for the family, the team table and the handover are our own.
 
-## heart:lmain (retired bus driver, 67, narrowed left main artery), PR 731, 2027-01-01
+## heart:lmain (retired bus driver, 67, narrowed left main artery), PR 732, 2027-01-01
 - Body surface 2.07 m² from 173 cm and 89 kg. From it 4.1 liters a minute, 38 mL a beat, later 5.6 liters and 65 mL are calculated.
 - "An opening of 0.45 mm and 1% of the area" is arithmetic with the average width of 4.5 mm. Dye pictures give a rough percentage only, and very tight narrowings are often overestimated.
 - "What pushes the blood" is the diastolic pressure in the cuff minus PAOP (39, 50 and 57 mmHg). In a real coronary artery the pressure behind the narrowing counts. The comparison value (75 minus 8) is an example of a healthy person.

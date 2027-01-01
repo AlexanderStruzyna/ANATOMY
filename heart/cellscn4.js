@@ -8144,14 +8144,14 @@ S.push({id: 'tornstring', sim: 'heart', lv: 'Organ', title: 'The string that tor
   zin: 'myo-ap', zout: 'organ',
   kw: /papillary|mitral regurg|flail|chordae|acute mr|v wave|balloon pump|iabp|mitral valve replace/i,
   src: [['The back papillary muscle lives on one artery in 63 of 100 people, the front one in only 29 of 100 (Circulation 1995)', P('7882478')],
-    ['A balloon in the aorta during acute mitral leak: 31% more output, and the leak 7.5% smaller (sheep)', P('12688544')],
+    ['A balloon in the aorta during acute mitral leak: 31% more output, and the leak 7.5% smaller (eight calves)', P('12688544')],
     ['What the giant V wave means, and why the murmur can be soft when the leak is huge (StatPearls)', M('PMC5448736')],
   ],
   steps: [{t: 'Day 0: one artery for the back muscle', d: '<b>What you see:</b> his left heart cut open. Two muscles inside the ventricle hold the mitral valve down by its strings. The <b>front</b> one is fed by two arteries; the <b>back</b> one, in 63 of every 100 people, is fed by only one, and that one is the artery that has now been closed for 18 hours. The back muscle turns pale while the front stays pink.<br><b>What to do:</b> this is why a small inferior heart attack can end in a catastrophic valve. The supply, not the size of the infarct, decides it. The valve still shuts at this point and the murmur is nothing yet.'},
     {t: 'Day 4, the minute before it goes', d: '<b>What you see:</b> the pale muscle is now soft. White cells have moved in to clear the dead fibers, and in doing so they eat through what is holding it together. Only a few strands of the head still carry the load, and days 3 to 5 are when those strands give way.<br><b>What to do:</b> nothing on the monitor says this is coming. The valve is still tight, the pressure is still fair, and the only warning is the calendar and the artery that was opened late.'},
     {t: 'It tears', d: '<b>What you see:</b> the head of the muscle lets go and flies up on its strings, and the back leaflet has nothing holding it: with the next squeeze it flips back into the <b>left atrium</b>, and the valve has a hole that the ventricle drives into with its full force. He goes to <b>124</b> a minute and <b>82/52</b> within minutes.<br><b>What to do:</b> a new murmur, a drowning lung and a falling pressure days after an inferior MI is this until an echo says otherwise. The murmur can be soft or absent, because the pressure in the two chambers equalizes so quickly there is little left to make a noise with.'},
     {t: 'Two doors open at the same time', d: '<b>What you see:</b> the ventricle squeezes 60 mL, and the blood takes both doors: only <b>24 mL</b> leaves through the aorta, and <b>36 mL</b> goes backward. The left atrium has had no time to stretch, so that volume makes a wall of pressure: a <b>V wave of 60</b> with a mean of 30, which the lungs feel directly. His oxygen falls to <b>84%</b>.<br><b>What to do:</b> this is forward failure and backward flooding at once, and the usual shock tools pull against each other. Anything that raises the pressure he pumps against sends more of the 60 mL backward.'},
-    {t: 'A balloon in the aorta', d: '<b>What you see:</b> a balloon sitting in his aorta. It empties in the instant before each beat, so the ventricle opens into a half-empty aorta and more of each beat goes forward; it fills again between beats, which holds the pressure up for his own coronary arteries. In sheep with this exact injury it raised the output by <b>31%</b> and cut the leak by <b>7.5%</b>: here <b>24 mL a beat becomes 31</b>.<br><b>What to do:</b> this is a bridge, not a treatment. It buys the hours it takes to get him to an operating room, and it fails if the rhythm is fast and irregular, because the timing is everything.'},
+    {t: 'A balloon in the aorta', d: '<b>What you see:</b> a balloon sitting in his aorta. It empties in the instant before each beat, so the ventricle opens into a half-empty aorta and more of each beat goes forward; it fills again between beats, which holds the pressure up for his own coronary arteries. In eight calves with a leaking mitral valve it raised the output by <b>31%</b> and cut the leak by <b>7.5%</b>: here <b>24 mL a beat becomes 31</b>.<br><b>What to do:</b> this is a bridge, not a treatment. It buys the hours it takes to get him to an operating room, and it fails if the rhythm is fast and irregular, because the timing is everything.'},
     {t: 'A new valve', d: '<b>What you see:</b> the torn muscle and its leaflet are gone and a <b>tissue valve</b> sits in their place. With no door open backward the whole beat goes forward: <b>46 mL</b>, <b>4.5 L/min</b>, index 2.4, and the giant V wave is a normal small one again. <b>98</b> a minute, <b>104/62</b>, wedge 16, oxygen 96%.<br><b>What to do:</b> repair is better than replacement when the tissue allows it, but dead muscle does not hold stitches, so a torn papillary head almost always means a new valve. The operation is high risk and is still far better than waiting.'},
   ],
   draw(G) { const c = G.ctx, T = G.TAU, D = this.D = this.D || {step: -1, at: 0};
@@ -8390,7 +8390,7 @@ S.push({id: 'tornstring', sim: 'heart', lv: 'Organ', title: 'The string that tor
         c.fillStyle = 'rgba(255,255,255,.07)'; c.fillRect(bx + 12, yy, bw - 24, 22);
         c.fillStyle = col; c.fillRect(bx + 12, yy, (bw - 24) * v / 40, 22);
         G.text(bx + 16, yy + 17, t2 + ': ' + v + ' mL', {al: 'left', fs: 12, col: '#0d151c', raw: 1}); });
-      G.text(bx + 12, by + 140, G.clean ? 'sheep: 31% more, leak 7.5% less' : 'in sheep: 31% more output, leak 7.5% less', {al: 'left', fs: 12, col: '#9fb3c2', raw: 1});
+      G.text(bx + 12, by + 140, G.clean ? 'calves: 31% more, leak 7.5% less' : 'in eight calves: 31% more output, leak 7.5% less', {al: 'left', fs: 12, col: '#9fb3c2', raw: 1});
       if (!G.clean) panel(sh(312, 306), sh(262, 256), sh(286, 292), [['Empties just before the beat', g1],
         ['Fills between beats: his own arteries', g1], ['A bridge to the operating room', am],
         ['Timing fails if the rhythm is irregular', rd]], 'THE BALLOON', '#8fd8ff');
@@ -8420,8 +8420,262 @@ S.push({id: 'tornstring', sim: 'heart', lv: 'Organ', title: 'The string that tor
       [['Day 4: the head is soft', am], ['White cells are clearing the dead fibers'], ['Days 3 to 5 are when it goes', rd], ['Still no warning on the monitor', '#9fb3c2']],
       [['Pulse 124, BP 82/52', rd], ['The head is off, the leaflet flails', rd], ['The murmur can be soft or absent', am], ['Oxygen falling fast', '#9fb3c2']],
       [['Of 60 mL a beat: 24 forward, 36 back', rd], ['V wave 60, mean 30', rd], ['Output 3.0 L/min, index 1.6', am], ['Oxygen 84%', '#9fb3c2']],
-      [['Forward 24 mL becomes 31', g1], ['In sheep: 31% more, leak 7.5% less', g1], ['It holds his own artery pressure up', g1], ['A bridge, not a treatment', am]],
+      [['Forward 24 mL becomes 31', g1], ['In calves: 31% more, leak 7.5% less', g1], ['It holds his own artery pressure up', g1], ['A bridge, not a treatment', am]],
       [['Pulse 98, BP 104/62', g1], ['46 mL a beat, 4.5 L/min, index 2.4', g1], ['Wedge 16, V wave normal again', g1], ['Oxygen 96%', '#9fb3c2']]][n];
+      G.readout(620, 262, 356, G.clean ? rows.slice(0, 3) : rows, 15); }
+  }
+});
+
+S.push({id: 'onetrunk', sim: 'heart', lv: 'Organ', title: 'One trunk for the left side: a narrowing in the left main',
+  zin: 'myo-ap', zout: 'organ',
+  kw: /left main|lmca|avr|subendocard|bypass|lima|mammary|stent the trunk|three vessel/i,
+  src: [['The trunk is about 5 mm wide: 5.4 plus or minus 0.7 mm in men, 5.0 in women, measured in 201 hearts with no disease', P('29452689')],
+    ['ST up in aVR with depression in the other leads: five times the odds of a left main narrowing (52,175 patients)', P('36539835')],
+    ['The inner layer is fed last and suffers first when a narrowing lowers the pressure that drives flow in diastole', P('18273659')],
+    ['Mammary artery grafts stay open better than vein grafts: 5,065 grafts followed with angiography', P('8772748')],
+  ],
+  steps: [{t: 'One trunk for the left side', d: '<b>What you see:</b> the <b>left main</b> artery, a trunk about <b>5 mm</b> wide and two centimeters long, leaving the aorta and splitting into the artery down the front (the LAD) and the one around the side (the circumflex). Everything the left ventricle does depends on what passes through this one short pipe.<br><b>What to do:</b> it fills <b>between</b> beats, not during them. While the muscle squeezes it presses its own vessels shut, so the left side of the heart is fed in diastole, by the diastolic pressure in the aorta minus the pressure inside the ventricle.'},
+    {t: 'On the way to the mailbox', d: '<b>What you see:</b> a plaque at the far end of the trunk, leaving a channel <b>90%</b> narrower than it was. Sitting still, the small vessels beyond it open wide and just enough blood gets through. When he walks, the muscle asks for three or four times as much, there is nothing left to open, and the <b>inner third</b> of the wall goes short first: it is squeezed hardest and fed last.<br><b>What to do:</b> a month of stopping twice on the way to the mailbox is the warning. It is the same lesion that is now hurting him at rest.'},
+    {t: 'Pressure pushes the blood through', d: '<b>What you see:</b> what actually drives blood past the narrowing is the <b>diastolic pressure</b> in his aorta minus the pressure inside his ventricle: <b>62 - 23 = 39 mmHg</b>, where a healthy heart has about <b>75 - 8 = 67</b>. The two nitroglycerin tablets in the ambulance took the top number down and made it worse.<br><b>What to do:</b> this is why the target is a mean pressure of 65 or more, with norepinephrine if needed, and why nitroglycerin is dangerous here. Anything that drops the diastolic pressure or raises the filling pressure closes this gap.'},
+    {t: 'The spiral', d: '<b>What you see:</b> less flow makes the front, the side and the septum squeeze weakly (ejection fraction <b>35%</b>), a weak squeeze makes a lower pressure, and a lower pressure drives even less blood past the narrowing. His EKG shows the inner layer of the whole left ventricle going short at once: <b>2 mm down</b> in eight leads and <b>1.5 mm up in aVR</b>.<br><b>What to do:</b> that pattern carries about five times the odds of a left main or three-vessel lesion. It is not a wall that is dying, it is a whole ventricle being starved, and the only way out of the spiral is to open the trunk.'},
+    {t: 'A stent in the trunk', d: '<b>What you see:</b> a catheter with an ultrasound probe inside the trunk, and a stent pushed out to the full width of the artery with the circumflex still open beside it. The driving pressure is now <b>72 - 15 = 57 mmHg</b>, output <b>5.6 L/min</b>.<br><b>What to do:</b> a left main stent must be fully opened and checked from inside with ultrasound or optical imaging: an under-expanded stent here is not a small problem. This is the route when he is too unstable for an operation.'},
+    {t: 'Two detours', d: '<b>What you see:</b> an artery taken from behind his breastbone sewn to the LAD below the narrowing, and a piece of leg vein from the aorta to the circumflex. The narrow trunk is left alone: the blood simply goes around it. Output <b>5.4 L/min</b>.<br><b>What to do:</b> for a man with diabetes and complex disease this lasts longer. The mammary artery graft stays open far better than a vein graft, which is why it is given to the LAD, the artery that matters most.'},
+  ],
+  draw(G) { const c = G.ctx, T = G.TAU, D = this.D = this.D || {step: -1, at: 0};
+    if (D.step !== G.step) { D.step = G.step; D.at = G.t; }
+    const since = G.t - D.at, n = G.step, sh = (a, b) => G.narrow ? b : a,
+      cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lp = (a, b, u) => a + (b - a) * u;
+    G.bg('#151b24', '#070b10');
+    const LB = (x, y, t, lx, ly, o = {}) => G.label(x, y, t, lx, ly, G.clean ? Object.assign({}, o, {fs: (o.fs || 15) * 1.32}) : o);
+    const AO = '#b8434c', LUM = '#5b0d14', WALL = '#8a2733', PLQ = '#d8c79a', STN = '#cfd9e2',
+      MUS = '#8a2733', IN1 = '#6b1a22', PALEI = '#c8b2ae', VEIN = '#6f7fae';
+    const panel = (x, y, w, lines, ttl, col) => { const h = 22 + lines.length * 22 + (ttl ? 16 : 0);
+      c.fillStyle = 'rgba(8,16,22,.92)'; c.beginPath(); c.roundRect(x, y, w, h, 10); c.fill(); G.taken(x, y, w, h);
+      c.strokeStyle = G.rgba(col, .5); c.lineWidth = 1.5; c.stroke();
+      if (ttl) G.text(x + 12, y + 22, ttl, {al: 'left', fs: 12, col: col, raw: 1});
+      lines.forEach(([s, cc], i) => G.text(x + 12, y + (ttl ? 48 : 26) + i * 22, s, {al: 'left', fs: 13, col: cc || wt, raw: 1}));
+      return h; };
+    const hr = n >= 4 ? (n === 4 ? 86 : 88) : 108, cyc = (G.t * hr / 60) % 1, sys = cyc < .34,
+      dia = sys ? 0 : (cyc - .34) / .66;
+    // the trunk, the fork, and what it feeds
+    const tree = (cx, cy, s, o = {}) => {
+      const PT = (x, y) => [cx + x * s, cy + y * s],
+        cv = (pts, close) => { const q = pts.map(p => PT(p[0], p[1])), N = q.length,
+            gp = i => q[close ? (i + N) % N : Math.max(0, Math.min(N - 1, i))];
+          c.beginPath(); c.moveTo(q[0][0], q[0][1]);
+          for (let i = 0; i < (close ? N : N - 1); i++) { const p0 = gp(i - 1), p1 = gp(i), p2 = gp(i + 1), p3 = gp(i + 2);
+            c.bezierCurveTo(p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6,
+              p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6, p2[0], p2[1]); }
+          if (close) c.closePath(); };
+      const ROOT = [[-118, -128], [-118, -30], [-112, 30], [-118, 96]],      // the aorta, cut open
+        TRUNK = [[-104, -16], [-62, -4], [-16, 8]], FORK = [-16, 8],
+        LADP = [FORK, [18, 52], [34, 112], [30, 168]], CXP = [FORK, [44, -16], [96, -34], [136, -26]];
+      c.lineCap = 'round'; c.lineJoin = 'round';
+      if (!o.nosil) { c.fillStyle = '#3a151a'; cv([[-86, -54], [10, -76], [104, -34], [132, 58], [74, 156], [-6, 196], [-72, 116], [-96, 16]], 1); c.fill();
+        c.strokeStyle = 'rgba(255,190,180,.16)'; c.lineWidth = 2; c.stroke();
+        c.save(); cv([[-86, -54], [10, -76], [104, -34], [132, 58], [74, 156], [-6, 196], [-72, 116], [-96, 16]], 1); c.clip();
+        c.strokeStyle = 'rgba(255,190,180,.07)'; c.lineWidth = 2.4;
+        for (let i = 0; i < 12; i++) { const yy = -70 + i * 24; c.beginPath();
+          c.moveTo(PT(-96, yy)[0], PT(-96, yy)[1]); c.lineTo(PT(134, yy + 14)[0], PT(134, yy + 14)[1]); c.stroke(); }
+        c.restore(); }
+      c.strokeStyle = AO; c.lineWidth = 56 * s; cv(ROOT, 0); c.stroke();            // the aorta
+      c.strokeStyle = LUM; c.lineWidth = 38 * s; cv(ROOT, 0); c.stroke();
+      const pipe = (pts, w) => { c.strokeStyle = WALL; c.lineWidth = w * s; cv(pts, 0); c.stroke();
+        c.strokeStyle = LUM; c.lineWidth = (w - 8) * s; cv(pts, 0); c.stroke(); };
+      pipe(TRUNK, 30); pipe(LADP, 21); pipe(CXP, 19);
+      if (o.graft) { c.strokeStyle = '#ff9a6a'; c.lineWidth = 17 * s;                // the artery from behind the breastbone
+        cv([[-150, -120], [-80, -66], [-10, 30], [24, 96]], 0); c.stroke();
+        c.strokeStyle = LUM; c.lineWidth = 8 * s; cv([[-150, -120], [-80, -66], [-10, 30], [24, 96]], 0); c.stroke();
+        c.strokeStyle = VEIN; c.lineWidth = 17 * s;                                  // a piece of leg vein
+        cv([[-112, -108], [-20, -108], [72, -70], [110, -30]], 0); c.stroke();
+        c.strokeStyle = '#2b3350'; c.lineWidth = 9 * s; cv([[-112, -108], [-20, -108], [72, -70], [110, -30]], 0); c.stroke(); }
+      if (o.plq) { const k = o.stent ? .18 : .86;                                     // the plaque at the end of the trunk
+        c.save(); c.strokeStyle = LUM; c.lineWidth = 22 * s; cv(TRUNK, 0); c.stroke();
+        c.fillStyle = PLQ; for (const sg of [-1, 1]) { c.beginPath();
+          c.ellipse(cx - 26 * s, cy + (2 + sg * 9) * s, 26 * s, 9 * k * s, .14, 0, T); c.fill();
+          c.strokeStyle = '#a8966c'; c.lineWidth = 1.6; c.stroke(); }
+        c.restore();
+        if (!o.stent) { c.fillStyle = G.rgba('#f4d57a', .2); c.beginPath();
+          c.ellipse(cx - 26 * s, cy + 2 * s, 30 * s, 16 * s, 0, 0, T); c.fill(); } }
+      if (o.stent) { c.strokeStyle = STN; c.lineWidth = 3.4;                          // the stent, open to the wall
+        for (let i = 0; i < 9; i++) { const u = i / 8, p = PT(lp(-58, 2, u), lp(-5, 9, u));
+          c.beginPath(); c.moveTo(p[0], p[1] - 13 * s); c.lineTo(p[0], p[1] + 13 * s); c.stroke(); }
+        c.beginPath(); for (let i = 0; i <= 16; i++) { const u = i / 16, p = PT(lp(-58, 2, u), lp(-5, 9, u));
+          c.lineTo(p[0], p[1] + (i % 2 ? 12 : -12) * s); } c.stroke(); }
+      if (o.probe) { const px = lp(.2, .62, cl(since / 3)), p = PT(lp(-58, 2, px), lp(-5, 9, px));
+        c.strokeStyle = '#dfe9f0'; c.lineWidth = 5 * s; c.beginPath();                // the ultrasound catheter
+        c.moveTo(PT(-104, -16)[0], PT(-104, -16)[1]); c.lineTo(p[0], p[1]); c.stroke();
+        c.fillStyle = '#8fd8ff'; c.beginPath(); c.arc(p[0], p[1], 7 * s, 0, T); c.fill();
+        c.strokeStyle = G.rgba('#8fd8ff', .5); c.lineWidth = 2;
+        for (let i = 1; i <= 3; i++) { c.beginPath(); c.arc(p[0], p[1], (7 + i * 7 + (G.t * 14) % 7) * s, 0, T); c.stroke(); } }
+      const dots = (pts, k, col) => { for (let i = 0; i < k; i++) { const u = ((dia * .9 + i / k) % 1),
+          q = pts.map(p => PT(p[0], p[1])), f = u * (q.length - 1), j = Math.max(0, Math.min(q.length - 2, Math.floor(f))), t2 = f - j;
+        G.rbc(lp(q[j][0], q[j + 1][0], t2), lp(q[j][1], q[j + 1][1], t2), 9, i, col || '#d2232c', .95); } };
+      if (o.flow) { dots(TRUNK, o.flow === 2 ? 2 : 5); dots(LADP, o.flow === 2 ? 2 : 4); dots(CXP, o.flow === 2 ? 2 : 4); }
+      if (o.graft) { dots([[-150, -120], [-80, -66], [-10, 30], [24, 96]], 4); dots([[-112, -108], [-20, -108], [72, -70], [110, -30]], 4, '#9fb0d8'); }
+      return {cx, cy, s, ao: PT(-118, -70), trunk: PT(-60, -6), fork: PT(-16, 8), lad: PT(30, 120), cx2: PT(110, -32),
+        graft: PT(-70, -56), vein: PT(40, -92)}; };
+    // a cut through the wall of the ventricle: outer layer on top, inner layer against the cavity
+    const wall = (x, y, w, h, pale, ttl) => {
+      c.save(); c.beginPath(); c.roundRect(x, y, w, h, 12); c.clip();
+      c.fillStyle = '#120a0c'; c.fillRect(x, y, w, h);
+      const top = y + 24, bot = y + h - 30, mh = bot - top;                            // the wall itself
+      c.fillStyle = MUS; c.fillRect(x, top, w, mh);
+      const g = c.createLinearGradient(0, top, 0, bot);
+      g.addColorStop(0, G.rgba(MUS, 0)); g.addColorStop(.52, G.rgba(IN1, .3));
+      g.addColorStop(.66, G.rgba(pale ? PALEI : IN1, .3 + .5 * pale));
+      g.addColorStop(1, G.rgba(pale ? PALEI : IN1, .5 + .5 * pale));
+      c.fillStyle = g; c.fillRect(x, top, w, mh);
+      c.strokeStyle = 'rgba(255,210,200,.12)'; c.lineWidth = 2;                         // muscle fibers
+      for (let i = 0; i < 10; i++) { const yy = top + 6 + i * (mh - 10) / 9;
+        c.beginPath(); c.moveTo(x + 3, yy); c.lineTo(x + w - 3, yy + 3); c.stroke(); }
+      c.strokeStyle = G.rgba('#e07a74', .95); c.lineWidth = 8;                          // the artery lies on the outside
+      c.beginPath(); c.moveTo(x, top - 7); c.lineTo(x + w, top - 9); c.stroke();
+      c.strokeStyle = G.rgba('#e07a74', .55); c.lineWidth = 3.2;                        // branches dive in, thinning
+      for (let i = 0; i < 7; i++) { const bx = x + 24 + i * (w - 48) / 6;
+        c.beginPath(); c.moveTo(bx, top - 7); c.quadraticCurveTo(bx + 8, top + mh * .55, bx + 2, bot - 4); c.stroke(); }
+      c.fillStyle = '#1a0609'; c.fillRect(x, bot, w, y + h - bot);                      // the cavity under it
+      c.strokeStyle = G.rgba(pale ? PALEI : '#c06a64', .8); c.lineWidth = 2;
+      c.beginPath(); c.moveTo(x, bot); c.lineTo(x + w, bot); c.stroke();
+      c.restore();
+      c.strokeStyle = G.rgba('#9fb3c2', .5); c.lineWidth = 1.5; c.beginPath(); c.roundRect(x, y, w, h, 12); c.stroke();
+      G.taken(x, y, w, h);
+      G.text(x + 10, y + 17, ttl, {al: 'left', fs: 12, col: '#cfdbe4', raw: 1});
+      if (!G.clean) G.text(x + w - 8, top + 22, 'outer third', {al: 'right', fs: 11, col: '#e0b0aa', raw: 1});
+      G.text(x + w - 8, bot - 8, 'inner third', {al: 'right', fs: 12, col: pale ? PALEI : '#e0b0aa', raw: 1});
+      if (!G.clean) G.text(x + 10, y + h - 9, 'the cavity', {al: 'left', fs: 11, col: '#9fb3c2', raw: 1}); };
+    // what drives blood past the narrowing
+    const gauge = (x, y, w, rows, ttl) => { const h = 58 + rows.length * 54;
+      c.fillStyle = 'rgba(8,16,22,.92)'; c.beginPath(); c.roundRect(x, y, w, h, 10); c.fill(); G.taken(x, y, w, h);
+      c.strokeStyle = G.rgba('#8fd8ff', .5); c.lineWidth = 1.5; c.stroke();
+      G.text(x + 12, y + 22, ttl, {al: 'left', fs: 12, col: '#8fd8ff', raw: 1});
+      rows.forEach(([name, dbp, lv, col], i) => { const yy = y + 44 + i * 54, bw = w - 24, gap = dbp - lv;
+        c.fillStyle = 'rgba(255,255,255,.07)'; c.fillRect(x + 12, yy, bw, 20);
+        c.fillStyle = G.rgba(col, .85); c.fillRect(x + 12, yy, bw * dbp / 90, 20);
+        c.fillStyle = '#10181f'; c.fillRect(x + 12, yy, bw * lv / 90, 20);
+        c.strokeStyle = col; c.lineWidth = 2; c.strokeRect(x + 12, yy, bw * lv / 90, 20);
+        G.text(x + 12, yy + 38, name + ': ' + dbp + ' - ' + lv + ' = ' + gap + ' mmHg',
+          {al: 'left', fs: 13, col: col, raw: 1}); }); };
+    const TX = sh(196, 192), TY = sh(196, 190);
+
+    if (n === 0) {
+      const H = tree(TX, TY, sh(1.12, 1.16), {flow: 1});
+      LB(H.trunk[0], H.trunk[1], sh('The left main: one trunk, about 5 mm wide', 'The left main, about 5 mm'),
+        sh(30, 30), sh(74, 70), {col: '#ffd9a0', fs: 14});
+      LB(H.lad[0], H.lad[1], sh('Down the front: the LAD', 'Down the front: the LAD'), sh(30, 30), sh(520, 520), {col: wt, fs: 14});
+      LB(H.cx2[0], H.cx2[1], sh('Around the side: the circumflex', 'Around the side: the circumflex'),
+        sh(330, 300), sh(560, 560), {col: wt, fs: 14});
+      if (!G.clean) panel(sh(336, 330), sh(300, 294), sh(264, 270), [['The front, the side, the septum', wt],
+        ['Two thirds of the left heart', wt], ['It fills between beats, not during them', g1],
+        ['5.4 mm in men, 5.0 in women', '#9fb3c2']], 'ONE SHORT PIPE', '#8fd8ff');
+    }
+    else if (n === 1) {
+      const walking = (since % 7) > 3.4;
+      const H = tree(TX, sh(170, 164), sh(1.02, 1.06), {flow: walking ? 2 : 1, plq: 1});
+      wall(sh(40, 36), sh(378, 372), sh(286, 292), sh(166, 166), walking ? cl((since % 7 - 3.4) / 1.4) : 0,
+        walking ? sh('WALKING: the inner third goes short', 'WALKING: inner third short')
+          : sh('SITTING STILL: just enough gets through', 'STILL: just enough'));
+      LB(H.trunk[0] + 30, H.trunk[1], sh('A plaque at the far end: 90% narrower', '90% narrower'),
+        sh(30, 30), sh(74, 70), {col: PLQ, fs: 14});
+      if (!G.clean) panel(sh(336, 330), sh(196, 190), sh(264, 270), [['At rest the small vessels open wide', g1],
+        ['Walking asks three to four times as much', am], ['Nothing is left to open with', rd],
+        ['A month of stopping on the way', '#9fb3c2']], 'ON THE WAY TO THE MAILBOX', am);
+    }
+    else if (n === 2) {
+      const H = tree(sh(166, 162), sh(160, 154), sh(.92, .96), {flow: 2, plq: 1});
+      gauge(sh(312, 306), sh(300, 294), sh(286, 292), [['His heart now', 62, 23, rd], ['A healthy heart', 75, 8, g1]],
+        'WHAT PUSHES BLOOD PAST THE NARROWING');
+      if (!G.clean) panel(sh(312, 306), sh(74, 70), sh(286, 292), [['Diastolic pressure in the aorta', wt],
+        ['minus the pressure inside the ventricle', wt], ['Nitroglycerin took the top number down', rd]],
+        'THE DRIVING PRESSURE', '#8fd8ff');
+      LB(H.trunk[0] + 20, H.trunk[1], sh('Only 39 mmHg drives blood through here', 'Only 39 mmHg drives it'),
+        sh(30, 30), sh(520, 520), {col: rd, fs: 14});
+    }
+    else if (n === 3) {
+      const H = tree(sh(160, 156), sh(150, 144), sh(.86, .9), {flow: 2, plq: 1});
+      wall(sh(36, 32), sh(346, 340), sh(268, 274), sh(150, 150), .85, sh('The inner third, all the way round', 'Inner third, all the way round'));
+      const sx = sh(318, 312), sy = sh(70, 66), sw = sh(280, 286), sr = 78;          // the spiral
+      c.fillStyle = 'rgba(8,16,22,.92)'; c.beginPath(); c.roundRect(sx, sy, sw, 210, 10); c.fill(); G.taken(sx, sy, sw, 210);
+      c.strokeStyle = G.rgba(rd, .5); c.lineWidth = 1.5; c.stroke();
+      G.text(sx + 12, sy + 22, 'THE SPIRAL', {al: 'left', fs: 12, col: rd, raw: 1});
+      const mx = sx + sw / 2, my = sy + 118;
+      const chip = (px, py, t2, col) => { const bw = t2.length * (G.clean ? 11 : 7.2) + 18, bh = G.clean ? 32 : 24;
+        c.fillStyle = '#10181f'; c.beginPath(); c.roundRect(px - bw / 2, py - bh / 2, bw, bh, 7); c.fill();
+        c.strokeStyle = G.rgba(rd, .6); c.lineWidth = 1.2; c.stroke();
+        G.text(px, py + (G.clean ? 6 : 5), t2, {fs: 13, col: col, raw: 1}); };
+      if (G.clean) { ['Less flow', 'Weaker squeeze', 'Lower pressure'].forEach((t2, i) => {
+          const py = sy + 58 + i * 52; chip(mx, py, t2, i === 1 ? am : wt);
+          if (i < 2) { c.strokeStyle = G.rgba(rd, .8); c.lineWidth = 2.4; c.beginPath();
+            c.moveTo(mx, py + 18); c.lineTo(mx, py + 32); c.stroke();
+            c.fillStyle = rd; c.beginPath(); c.moveTo(mx, py + 36); c.lineTo(mx - 6, py + 27); c.lineTo(mx + 6, py + 27); c.closePath(); c.fill(); } });
+        c.strokeStyle = G.rgba(rd, .7); c.lineWidth = 2; c.beginPath();
+        c.moveTo(mx + 96, sy + 162); c.lineTo(mx + 120, sy + 162); c.lineTo(mx + 120, sy + 58); c.lineTo(mx + 98, sy + 58); c.stroke();
+        c.fillStyle = rd; c.beginPath(); c.moveTo(mx + 92, sy + 58); c.lineTo(mx + 101, sy + 52); c.lineTo(mx + 101, sy + 64); c.closePath(); c.fill(); }
+      else { c.strokeStyle = G.rgba(rd, .8); c.lineWidth = 2.4;
+        for (let i = 0; i < 3; i++) { const a0 = i / 3 * T - 1.57 + .42, a1 = a0 + T / 3 - .84;
+          c.beginPath(); c.arc(mx, my, sr, a0, a1); c.stroke();
+          const ax = mx + Math.cos(a1) * sr, ay = my + Math.sin(a1) * sr;
+          c.beginPath(); c.moveTo(ax, ay); c.lineTo(ax + Math.cos(a1 - 2.4) * 9, ay + Math.sin(a1 - 2.4) * 9);
+          c.lineTo(ax + Math.cos(a1 + 2.4) * 9, ay + Math.sin(a1 + 2.4) * 9); c.closePath(); c.fillStyle = rd; c.fill(); }
+        [['Less flow', -1.57], ['Weaker squeeze', .52], ['Lower pressure', 2.62]].forEach(([t2, a], i) =>
+          chip(mx + Math.cos(a) * sr, my + Math.sin(a) * sr, t2, i === 1 ? am : wt)); }
+      G.text(sx + sw / 2, sy + 202, 'Ejection fraction 35%', {fs: 13, col: am, raw: 1});
+      if (!G.clean) panel(sh(318, 312), sh(294, 288), sh(280, 286), [['2 mm down in eight leads', rd],
+        ['1.5 mm up in aVR', rd], ['Five times the odds of a left main', am],
+        ['Not one wall: a whole ventricle', wt]], 'WHAT THE EKG SAYS', rd);
+    }
+    else if (n === 4) {
+      const H = tree(sh(166, 162), sh(170, 164), sh(1.0, 1.04), {flow: 1, plq: 1, stent: 1, probe: 1});
+      gauge(sh(312, 306), sh(316, 310), sh(286, 292), [['After the stent', 72, 15, g1]],
+        'WHAT PUSHES BLOOD PAST IT NOW');
+      { const ux = sh(138, 134), uy = sh(408, 402), ur = sh(74, 76);                 // what the probe sees inside
+        c.fillStyle = '#0a1016'; c.beginPath(); c.arc(ux, uy, ur, 0, T); c.fill();
+        c.strokeStyle = G.rgba('#8fd8ff', .6); c.lineWidth = 2; c.stroke();
+        c.strokeStyle = G.rgba('#8fd8ff', .14); c.lineWidth = 1;
+        for (let i = 0; i < 12; i++) { const a = i / 12 * T; c.beginPath(); c.moveTo(ux, uy);
+          c.lineTo(ux + Math.cos(a) * ur, uy + Math.sin(a) * ur); c.stroke(); }
+        c.fillStyle = '#4a1219'; c.beginPath(); c.arc(ux, uy, ur * .78, 0, T); c.fill();
+        c.fillStyle = PLQ; c.beginPath(); c.arc(ux, uy, ur * .66, 0, T); c.fill();
+        c.fillStyle = '#1a0609'; c.beginPath(); c.arc(ux, uy, ur * .56, 0, T); c.fill();
+        c.fillStyle = STN; for (let i = 0; i < 12; i++) { const a = i / 12 * T + G.t * .2;
+          c.beginPath(); c.arc(ux + Math.cos(a) * ur * .56, uy + Math.sin(a) * ur * .56, 4, 0, T); c.fill(); }
+        G.taken(ux - ur, uy - ur, ur * 2, ur * 2);
+        G.text(ux, uy + ur + 18, 'what the probe sees: open to the wall', {fs: 12, col: '#8fd8ff', raw: 1}); }
+      if (!G.clean) panel(sh(312, 306), sh(120, 116), sh(286, 292), [['The stent is out to the full width', g1],
+        ['The circumflex stays open beside it', g1], ['Checked from inside with ultrasound', wt],
+        ['Output 5.6 L/min, index 2.7', g1]], 'A STENT IN THE TRUNK', '#8fd8ff');
+      LB(H.trunk[0], H.trunk[1] - 20, sh('An ultrasound probe checks it from inside', 'Checked from inside'),
+        sh(30, 30), sh(74, 70), {col: '#8fd8ff', fs: 14});
+    }
+    else {
+      const H = tree(sh(196, 192), sh(210, 204), sh(1.04, 1.08), {flow: 2, plq: 1, graft: 1});
+      LB(H.graft[0], H.graft[1], sh('Artery from behind the breastbone, onto the LAD', 'Mammary artery to the LAD'),
+        sh(30, 30), sh(74, 70), {col: '#ffb9b0', fs: 14});
+      LB(H.vein[0], H.vein[1], sh('A piece of leg vein, onto the circumflex', 'Leg vein to the circumflex'),
+        sh(330, 300), sh(560, 560), {col: '#b9c6ea', fs: 14});
+      if (!G.clean) panel(sh(336, 330), sh(300, 294), sh(264, 270), [['The narrow trunk is left alone', wt],
+        ['Blood goes around it', g1], ['The mammary graft outlasts a vein graft', g1],
+        ['Output 5.4 L/min, index 2.6', g1]], 'TWO DETOURS', g1);
+    }
+    { const per = 60 / hr, beats = [];
+      for (let k = 0; k < 18; k++) { const tt = D.at + (Math.floor((G.t - D.at) / per) - k) * per;
+        if (tt > 0) beats.push({t: tt, p: 1, st: n >= 4 ? -.01 : -.111}); }
+      G.ecg(620, 44, 356, 180, beats, G.narrow ? 'EKG V5, ' + hr + '/min'
+        : ['EKG (V5): his own, 2 mm down', 'EKG (V5): 2 mm down, worse when he walks',
+          'EKG (V5): 2 mm down, and 1.5 mm up in aVR', 'EKG (V5): eight leads down, aVR up',
+          'EKG (V5): after the stent, the line is back', 'EKG (V5): after the operation'][n]); }
+    { const rows = [[['The trunk is about 5 mm wide', wt], ['It feeds two thirds of the left heart', wt],
+        ['It fills between beats, not during them', g1], ['Pulse 108, BP 94/62', '#9fb3c2']],
+      [['90% narrow at the end of the trunk', rd], ['At rest, just enough gets through', am],
+        ['Walking: the inner third goes short first', rd], ['He stopped twice on the way to the mailbox', '#9fb3c2']],
+      [['62 - 23 = 39 mmHg drives the flow', rd], ['A healthy heart: 75 - 8 = 67', g1],
+        ['Nitroglycerin made it worse', rd], ['Keep the mean pressure 65 or above', am]],
+      [['Ejection fraction 35%', rd], ['Output 4.1 L/min, 38 mL a beat', am],
+        ['2 mm down in eight leads, 1.5 mm up in aVR', rd], ['Five times the odds of a left main lesion', '#9fb3c2']],
+      [['72 - 15 = 57 mmHg drives the flow', g1], ['Output 5.6 L/min, index 2.7', g1],
+        ['The circumflex stays open', g1], ['Pulse 86, BP 118/72', '#9fb3c2']],
+      [['Mammary artery onto the LAD', g1], ['Leg vein onto the circumflex', g1],
+        ['Output 5.4 L/min, index 2.6', g1], ['Pulse 88, BP 112/66', '#9fb3c2']]][n];
       G.readout(620, 262, 356, G.clean ? rows.slice(0, 3) : rows, 15); }
   }
 });

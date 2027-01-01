@@ -2769,7 +2769,7 @@ Compare him with two others. <a href="case.html?guide=heart:nstemi" target="_bla
 # A truck on his chest
 @patient
 
-## The month before today | g6=His heart, 3D
+## The month before today | g1p=Just enough at rest
 For a whole month he has had to stand still twice on every walk to the mailbox, and he mentioned it to nobody. Most people find a harmless reason for something like that: too little sleep, too much weight, the hill, their age. He drove a bus for a living, and a bus that loses power on every small climb would have gone to the workshop after the second day.
 His heart had been telling the same story. As long as he sat, just enough blood came through a narrow artery. When he walked, his heart needed more, and more could not get through. So he had to stop until demand and supply were equal again. Today the supply became so small that it is no longer enough even for sitting still, and that is the moment when a tight artery turns into an emergency.
 tip: Do not ask "Do you have chest pain when you walk?" Many people say no, because they call it pressure, or tiredness, or "I was out of breath". Ask instead: "What could you do two months ago that you cannot do now?"
@@ -2813,20 +2813,20 @@ watch: Count the leads in which the line sinks. Six or more, together with a rai
 - "Let us first give her a tablet for her stomach, because so many leads cannot all come from the heart" || They can, when the artery that supplies both sides is narrow. A tablet for the stomach would only cost time.
 
 # One trunk
-## A trunk that carries the left side | g0=His heart, 3D
+## A trunk that carries the left side | heart/onetrunk/0=One trunk, healthy
 Two arteries leave the aorta to supply the heart. The right one goes its own way. The left one begins with a short trunk and then splits into two large branches, one for the front and the septum (the LAD) and one for the side (the circumflex). This trunk is called the <b>left main artery</b>.
 num: About 10 mm long and 4.5 mm wide | is the trunk in men, on average | In women it is about 4 mm wide. Its length differs a lot from person to person | trunkimg23
 num: Up to 80 of 100 | parts of the blood for the left ventricle go through it | In people whose back wall is supplied by the right artery, and most people are built like that | trunkimg23
 Think of a neighborhood with one single road in. If one of the side streets is closed, some houses have a problem. If the road in is blocked, all of them do, and it makes no difference how good the side streets are.
 
-## Plaque narrows it by ninety percent | g1p=Just enough at rest
+## Plaque narrows it by ninety percent | heart/onetrunk/1=On the way to the mailbox
 Plaque likes to grow where an artery splits, because there the blood swirls and rubs less evenly along the wall. In him it sits exactly at the end of the trunk, before the fork. The picture from the heart laboratory says: narrowed by 90%. That sounds like one tenth of the blood is left. The truth is worse.
 sum: The opening that is left | 4.5 mm × 0.1 = 0.45 mm | As wide as the lead of a thin mechanical pencil
 sum: The open area | 0.1 × 0.1 = 1% of what it was | Because width counts twice, in both directions
 That any blood gets through at all is thanks to the small arteries behind the narrow place. They open wide and pull in what they can. At rest this kept him going for weeks. But arteries that are already wide open cannot open any further, so for the walk to the mailbox nothing was left.
 why: This is why a tight trunk can stay silent for so long and then fail within an hour. The reserve is used up without a sign, and the first small change, a little less pressure or a little clot on the plaque, is enough.
 
-## Less push between two beats | g5=Push;g2p=Inner layer
+## Less push between two beats | heart/onetrunk/2=Push;g2p=Inner layer
 Most organs receive their blood while the heart squeezes. The heart muscle itself cannot, because in that moment it presses its own vessels shut. The left ventricle is supplied during the pause, when it is soft. So the pressure that counts here is the diastolic one (62 mmHg in him), and not the systolic one (94 mmHg).
 Against it works the pressure inside the ventricle. It presses from within on the inner layer of the wall. In him it is measured through the lungs as the pulmonary artery occlusion pressure (PAOP), and it is 23 mmHg, where 6 to 12 would be usual.
 sum: What pushes his blood through the wall | 62 − 23 = 39 mmHg | Diastolic pressure minus filling pressure
@@ -2839,7 +2839,7 @@ Nitroglycerin widens the veins first. Less blood comes back to the heart, the ve
 err: A third spray, because the pain is still there | The pain comes from too little blood, and with a lower pressure even less gets through | No nitroglycerin with a systolic pressure below 90 mmHg, or when it has fallen by 30 or more. In him stop already now, because it fell after the second one
 err: "The pain is better, so the medicine is working" | Less pain can also mean that the muscle has given up | Look at the pressure, the skin and the EKG, and only then at the number that he gives his pain
 
-## The circle turns faster and faster | g2=His heart, 3D
+## The circle turns faster and faster | heart/onetrunk/3=The circle
 Now put the pieces together. Less blood reaches the muscle, so it squeezes less. Because it squeezes less, the blood pressure falls and the blood backs up in front of the ventricle. Because the pressure falls in front and rises inside, even less blood reaches the muscle. Each round makes the next one worse.
 In the ultrasound the front, the side and the septum move only weakly, and the ejection fraction (EF) is 35%. That means that 35 of 100 parts of the blood leave the ventricle with each beat, and 55 to 70 would be usual. Only the back wall, which the right artery supplies, still works well.
 sum: What his heart moves in a minute | 2.0 × 2.07 m² = 4.1 liters | Cardiac index (CI) times body surface. He is 5 feet 8 inches tall (173 cm) and weighs 196 pounds (89 kg)
@@ -2936,7 +2936,7 @@ The wrist is chosen for a reason, above all in people who receive heparin. When 
 Now everybody in the room knows what is wrong. But nobody knows yet what is to be done, because there are two good ways, and the choice has to be made within minutes.
 how: While they look, you watch him. Dye can lower the pressure for a moment, and then the trunk has even less push ; Call out every systolic pressure below 90 mmHg, even if nobody has asked ; Look at the ST line in V5 on the monitor. If it sinks further, say so
 
-## Two ways past the narrow place | g12p=The detours
+## Two ways past the narrow place | heart/onetrunk/4=Stent;heart/onetrunk/5=Detours
 A <b>stent</b> opens the trunk itself. Through the tube in his wrist a wire is pushed past the narrow place, a balloon presses the plaque against the wall, and a fine metal tube stays there to hold it open. That takes less than an hour, and his chest stays closed.
 A <b>bypass operation</b> leaves the trunk as it is and builds detours around it. The surgeon takes an artery from the inside of the chest wall and sews its end to the large front branch. A vein from the leg is sewn from the aorta to the side branch.
 table: What counts | Stent in the trunk | Bypass operation
@@ -3008,7 +3008,7 @@ find: His urine | At least half a milliliter for each kilogram and hour. At 89 k
 Since the stent was placed he takes aspirin and a second platelet tablet. They now belong to him like the metal itself. What happens when somebody stops this tablet too early is shown in <a href="case.html?guide=heart:stentthromb" target="_blank" rel="noopener">the lesson on the clotted stent</a>.
 how: Before he goes home, he has the second tablet in his hand, not only a prescription ; Ask him to say in his own words why he takes it ; Ask what it costs him, and whether he can pay it ; Write the date on a card until which he must not stop it on his own
 
-## If it had been the operation | x:dev/cabg=The detours, 3D
+## If it had been the operation | g12p=The detours
 Suppose that the surgeon had said: "I take him upstairs." Then his first weeks would look different. You should know both ways, because in the next patient it may be the other one.
 num: 85 of 100, against 61 | detours were still open after ten years: the artery from the chest wall, and the vein from the leg | US hospitals for veterans. The artery is used to high pressure, the vein is not | graftten04
 num: 23 of 100 | people had atrial fibrillation in the hospital after the operation | 1,483 people in Japan. It usually passes, but in the years after, strokes were more frequent in them | cabgaf25
