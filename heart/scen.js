@@ -37,14 +37,14 @@ export const SCEN = [
    note:'Flow is restored. The muscle is stunned and recovers over days to weeks; the pale area shows the part that may not recover.'}]},
 
 {id:'infstemi', g:'Acute coronary syndromes', title:'Inferior STEMI with RV infarct (proximal RCA)', rhythm:'sbrady', hr:48,
- vit:V({hr:48, sbp:84, dbp:52, spo2:96, cvp:16, pas:22, pad:10, paop:8, co:3.2, ci:1.7, svr:1300, svo2:58, rr:18}), st:'rca', lead:'III',
+ vit:V({hr:48, sbp:84, dbp:52, spo2:96, cvp:16, pas:22, pad:10, paop:8, co:3.1, ci:1.7, svr:1200, svo2:58, rr:18}), st:'rca', lead:'III',
  vis:{inf:{rca:1}, kin:{rca:0.15}, clot:['rca'], rvd:0.25, dil:[0.05, 0.12, 0, 0]}, view:'below',
  sum:'The right coronary artery is blocked before its RV branches. The inferior LV wall and the right ventricle fail, and the AV node loses blood supply.',
  find:['ST elevation II, III, aVF with III greater than II; reciprocal depression in I and aVL', 'ST elevation in V4R (right-sided leads) means RV infarct', 'Hypotension with clear lungs and raised JVP/CVP', 'Bradycardia and AV block (the RCA supplies the AV node in most people)'],
  mgmt:['Primary PCI', 'Keep preload: IV fluid bolus, avoid nitrates, morphine and diuretics', 'Atropine or pacing for symptomatic bradycardia or high-grade AV block', 'Inotrope (dobutamine) if still hypotensive after volume'],
  watch:['Nitroglycerin can cause sudden severe hypotension', 'Complete heart block; papillary muscle rupture (posteromedial, single RCA supply) with acute MR'],
- tx:[{label:'IV fluid bolus', set:{vit:{rr:18, sbp:96, dbp:58, cvp:18, ci:2.0}}, note:'The failing RV depends on preload. Pressure improves; watch for rising CVP without benefit.'},
-     {label:'Primary PCI with stent', set:{rhythm:'nsr', hr:72, st:null, vit:{rr:16, hr:72, sbp:110, dbp:68, cvp:10, ci:2.6, svo2:68}, vis:{inf:{rca:0.4}, kin:{rca:0.6}, clot:[], stent:['rca'], rvd:0.05, dil:[0,0.03,0,0]}}, note:'Flow restored; AV conduction and RV function usually recover.'}]},
+ tx:[{label:'IV fluid bolus', set:{vit:{rr:18, sbp:96, dbp:58, cvp:18, co:3.7, ci:2.0, svr:1140}}, note:'The failing RV depends on preload. Pressure improves; watch for rising CVP without benefit.'},
+     {label:'Primary PCI with stent', set:{rhythm:'nsr', hr:72, st:null, vit:{rr:16, hr:72, sbp:110, dbp:68, cvp:10, co:4.8, ci:2.6, svr:1200, svo2:68}, vis:{inf:{rca:0.4}, kin:{rca:0.6}, clot:[], stent:['rca'], rvd:0.05, dil:[0,0.03,0,0]}}, note:'Flow restored; AV conduction and RV function usually recover.'}]},
 
 {id:'latstemi', g:'Acute coronary syndromes', title:'Lateral and posterior STEMI (circumflex)', rhythm:'nsr', hr:92,
  vit:V({rr:18, hr:92, sbp:124, dbp:76, spo2:95, cvp:7, paop:15, ci:2.6, svo2:65}), st:'lcx', lead:'aVL',
