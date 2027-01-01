@@ -1577,3 +1577,11 @@ pcskacute19 | Evolocumab begun in the hospital, 308 people (J Am Coll Cardiol 20
 ldlctt10 | Lower LDL, fewer attacks, 170,000 people in 26 studies (Lancet 2010) | https://pubmed.ncbi.nlm.nih.gov/21067804/
 statadh19 | Missed statin tablets, 347,104 veterans (JAMA Cardiol 2019) | https://pubmed.ncbi.nlm.nih.gov/30758506/
 lpadan08 | Lipoprotein(a) and heart attacks in Copenhagen (Circulation 2008) | https://pubmed.ncbi.nlm.nih.gov/18086931/
+septgusto00 | A hole in the septum, 84 of 41,021 heart attacks (Circulation 2000) | https://pubmed.ncbi.nlm.nih.gov/10618300/
+septsts12 | 2,876 operations for a hole after a heart attack (Ann Thorac Surg 2012) | https://pubmed.ncbi.nlm.nih.gov/22626761/
+septuk22 | Umbrella or operation, 362 people in Britain (Eur Heart J 2022) | https://pubmed.ncbi.nlm.nih.gov/36124729/
+septcaut21 | 475 operations in several countries (JAMA Netw Open 2021) | https://pubmed.ncbi.nlm.nih.gov/34668946/
+mechus19 | Torn hearts in 3.9 million hospital stays (JACC Cardiovasc Interv 2019) | https://pubmed.ncbi.nlm.nih.gov/31537282/
+septecmo26 | A heart-lung machine before the repair, 370 people (ASAIO J 2026) | https://pubmed.ncbi.nlm.nih.gov/41975568/
+septday26 | When to operate, 138 people (Cardiovasc Diagn Ther 2026) | https://pubmed.ncbi.nlm.nih.gov/42718915/
+septva25 | 79 repairs in Virginia (Am J Cardiol 2025) | https://pubmed.ncbi.nlm.nih.gov/39743025/
