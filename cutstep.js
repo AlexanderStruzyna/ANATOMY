@@ -68,10 +68,12 @@
     if (window.WalkGen) window.WalkGen.anims.cut3d = anim; if (window.CaseWalk) window.CaseWalk.anims.cut3d = anim; var at = steps.findIndex(function (s) { return s.sy && s.sy.k === 'cause'; }); if (at < 0) return;
     steps.splice(at + 1, 0, {t: 'Cut through at the problem', lv: 'Gross anatomy', anim: 'cut3d', p: {id: id, title: o.title || 'The body cut open at the problem'}, d: o.d + ' ' + key(o.key), three: 'A real cut through the body', sy: {k: 'cut'}});
   }
+  // the body map, the level list and the clock would lie under the names: they step aside during this step
+  function clear(on) { if (on && !document.getElementById('cutonc')) { var s = document.createElement('style'); s.id = 'cutonc'; s.textContent = 'body.cuton :is(#bmap,#rail,#clock,#trav){visibility:hidden!important}'; document.head.appendChild(s); } document.body.classList.toggle('cuton', !!on); }
   window.CutStep = {add: add, key: key, paint: paint, anim: anim, names: names, state: function () { return cur; }, picture: function () { return cur && cur.ok ? pic : null; }, on: function () { return !!cur; },
-    show: function (o) { if (o.p.toArray) o.p = o.p.toArray(); cur = o; n = 0; if (!o.nopic) hook(X().renderer);      // nopic: a player without a picture of its own (reproductive)
+    show: function (o) { if (o.p.toArray) o.p = o.p.toArray(); cur = o; n = 0; clear(1); if (!o.nopic) hook(X().renderer);      // nopic: a player without a picture of its own (reproductive)
       if (X().redraw) X().redraw(); },
     renew: function () { if (cur) { cur.labs = null; if (cur.onnames) cur.onnames(); if (window.WalkAct && window.WalkAct.relabel) window.WalkAct.relabel('cut'); if (X().redraw) X().redraw(); } },   // parts came later (cutmuscle.js): name them too
-    off: function () { var was = !!cur; cur = null; return was; },
+    off: function () { var was = !!cur; cur = null; clear(0); return was; },
     labels: function () { return names().map(function (o) { var v = new (X().THREE.Vector3)().fromArray(o.p); return {name: o.t, say: '', col: o.c, at: function () { return v; }}; }); }};
 })();
