@@ -206,3 +206,16 @@ No clinician has reviewed these pages. Points without a source that was read:
 - Hiccups in step with the pulse as a sign of a moved tip, and 911 for new faintness.
 - Medicines of the family of beta blockers in eye drops can slow the AV node.
 
+
+## heart:mob2 (retired church deacon, 77, Mobitz II), PR 664, 2027-01-01
+No clinician has reviewed these pages. Points without a source that was read:
+- All pressures, the cardiac index before and with the wire, and all usual ranges. The pressures come from the simulator.
+- That three waves in a row were lost in the shower (the page says that nobody recorded it), and that warm water lowered his pressure.
+- The ratios at 110 and 120 P waves a minute are examples of what a sick wire does. In him nobody has tried it (said on the page).
+- The sodium and calcium explanation for "all or nothing" below the AV node.
+- The order of the steps when the block becomes complete: compressions first if he has no pulse, a second person paces. The doses are from the 2025 life support guideline.
+- Pads switched on and tested for a few beats in a man who is awake. Chlorthalidone stopped on the same day.
+- The stool, the grab bar and the temperature of the shower, a pulse count once a week, an EKG for his children at a regular check, and that a beta blocker for the tremor is possible after the pacemaker.
+- That a wire through a vein is placed before the pacemaker in a man with a pulse of 56 and a good state of mind. Many teams would go straight to the pacemaker.
+- The study of two dead wires is from 1982 and the survival study from 1985. Neither drew lots. The 2018 guideline was read in its short official version only.
+- PRESS and SPRITELY were read as abstracts.

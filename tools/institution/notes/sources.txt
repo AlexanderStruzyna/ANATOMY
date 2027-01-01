@@ -1168,3 +1168,15 @@ pmarm19 | Early gentle arm exercise after a new device (J Interv Card Electrophy
 pmgolf26 | Cleveland Clinic, recovery after a pacemaker | https://my.clevelandclinic.org/departments/heart/patient-education/recovery-care/arrhythmias-procedures-devices/device-recovery
 pmphone22 | Phones, watches and pacemakers, a review (Curr Cardiol Rep 2022) | https://pubmed.ncbi.nlm.nih.gov/35084671/
 pmlife18 | How long pacemakers last (Clin Cardiol 2018) | https://pubmed.ncbi.nlm.nih.gov/29934948/
+bifas82 | McAnulty, two blocked wires, 554 people (N Engl J Med 1982) | https://pubmed.ncbi.nlm.nih.gov/7088050/
+mobtwo24 | Barold, Mobitz II is often overdiagnosed (Front Cardiovasc Med 2024) | https://pubmed.ncbi.nlm.nih.gov/39267806/
+presync26 | Suh, almost fainting against fainting, 1,263 people (Ann Emerg Med 2026) | https://pubmed.ncbi.nlm.nih.gov/40990887/
+thiafall21 | Ravioli, water tablets, salts and falls (Am J Med 2021) | https://pubmed.ncbi.nlm.nih.gov/33974908/
+tremor11 | AAN guideline, medicines for essential tremor (Neurology 2011) | https://pubmed.ncbi.nlm.nih.gov/22013182/
+tremart26 | Haiy, a tremor that looked like a fast rhythm (JACC Case Rep 2026) | https://pubmed.ncbi.nlm.nih.gov/42240252/
+atromob22 | Armour, a standstill after atropine (Br Paramed J 2022) | https://pubmed.ncbi.nlm.nih.gov/36451706/
+bifasex26 | Maximiliano-Nieva, a block on the treadmill (JACC Case Rep 2026) | https://pubmed.ncbi.nlm.nih.gov/42165472/
+sprite22 | SPRITELY trial, pacemaker or recorder, 115 people (JACC Clin Electrophysiol 2022) | https://pubmed.ncbi.nlm.nih.gov/35210082/
+press13 | PRESS trial, pacing with two blocked wires, 101 people (Circ Arrhythm Electrophysiol 2013) | https://pubmed.ncbi.nlm.nih.gov/23390123/
+avbsurv85 | Shaw, survival with a second-degree block, 214 people (Br Heart J 1985) | https://pubmed.ncbi.nlm.nih.gov/4005079/
+pmwound10 | Bavnbek, wound care after a pacemaker (Eur J Cardiovasc Nurs 2010) | https://pubmed.ncbi.nlm.nih.gov/20075006/
