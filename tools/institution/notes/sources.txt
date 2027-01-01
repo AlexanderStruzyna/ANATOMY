@@ -1296,3 +1296,43 @@ csimm26 | Immune cells in sarcoidosis, a review (Arterioscler Thromb Vasc Biol 2
 langhans12 | How giant cells form in the dish (Int Immunol 2012) | https://pubmed.ncbi.nlm.nih.gov/22058328/
 csmri19 | MRI of the chest with an older pacemaker, 120 people (Heart Rhythm 2019) | https://pubmed.ncbi.nlm.nih.gov/31150818/
 csuk26 | Ahmed, 275 people with sarcoidosis of the heart and a device (Curr Probl Cardiol 2026) | https://pubmed.ncbi.nlm.nih.gov/42727898/
+breathct23 | Counting in one breath, six studies (J Clin Neurosci 2023) | https://pubmed.ncbi.nlm.nih.gov/37094510/
+neckct16 | Counting, neck strength and breath in 31 people (Muscle Nerve 2016) | https://pubmed.ncbi.nlm.nih.gov/26437790/
+melten25 | Ten years after nivolumab and ipilimumab (N Engl J Med 2025) | https://pubmed.ncbi.nlm.nih.gov/39282897/
+icidk26 | Everybody treated in the south of Denmark, 2,893 people (ESMO RWD 2026) | https://pubmed.ncbi.nlm.nih.gov/43105153/
+icimah18 | Mahmood, heart inflammation after immunotherapy (J Am Coll Cardiol 2018) | https://pubmed.ncbi.nlm.nih.gov/29567210/
+icimyos22 | T cells against α-myosin (Nature 2022) | https://pubmed.ncbi.nlm.nih.gov/36385524/
+iciblum24 | T cells from heart, blood and tumor, 28 patients (Nature 2024) | https://pubmed.ncbi.nlm.nih.gov/39506125/
+icipow21 | EKGs of 147 people with this illness (Circulation 2021) | https://pubmed.ncbi.nlm.nih.gov/34723640/
+icilehm23 | Troponin T, troponin I and CK in 60 people (Circulation 2023) | https://pubmed.ncbi.nlm.nih.gov/37317858/
+icidis26 | Troponin T and I before immunotherapy, 433 people (JACC CardioOncol 2026) | https://pubmed.ncbi.nlm.nih.gov/42904625/
+icigls20 | Strain of the heart muscle in 101 people (J Am Coll Cardiol 2020) | https://pubmed.ncbi.nlm.nih.gov/32029128/
+icimri21 | MRI in 136 people with this illness (J Am Coll Cardiol 2021) | https://pubmed.ncbi.nlm.nih.gov/33766256/
+nivolab26 | Nivolumab label, when to stop (DailyMed 2026) | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f570b9c4-6846-4de2-abfa-4d0a4ae4e394
+gbsvent01 | Lawn, who needs a ventilator, 114 people (Arch Neurol 2001) | https://pubmed.ncbi.nlm.nih.gov/11405803/
+ciprolab26 | Ciprofloxacin label, boxed warning (DailyMed 2026) | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1cb05412-372e-4b49-92e1-532caa05f38f
+iciste20 | First steroid dose and the heart, 126 people (Circulation 2020) | https://pubmed.ncbi.nlm.nih.gov/32539614/
+iciaba23 | Abatacept, ruxolitinib and a watch on the breath, 40 people (Cancer Discov 2023) | https://pubmed.ncbi.nlm.nih.gov/36815259/
+icimet26 | Abatacept and ruxolitinib, 28 published patients (J Oncol Pharm Pract 2026) | https://pubmed.ncbi.nlm.nih.gov/43242513/
+icimga19 | Drooping lids after immunotherapy, 65 people (J Immunother Cancer 2019) | https://pubmed.ncbi.nlm.nih.gov/31753014/
+iciinf20 | Infliximab and heart deaths, 60 people (J Immunother Cancer 2020) | https://pubmed.ncbi.nlm.nih.gov/33298621/
+meldisc17 | Melanoma after an early stop of both infusions (J Clin Oncol 2017) | https://pubmed.ncbi.nlm.nih.gov/28841387/
+icasco21 | ASCO guideline on side effects of immunotherapy (J Clin Oncol 2021) | https://pubmed.ncbi.nlm.nih.gov/34724392/
+iciinfe22 | Infections under steroids after immunotherapy (J Natl Compr Canc Netw 2022) | https://pubmed.ncbi.nlm.nih.gov/35830888/
+iciendo24 | Glands hit by immunotherapy, 69 trials (J Clin Endocrinol Metab 2024) | https://pubmed.ncbi.nlm.nih.gov/37967245/
+brash25 | BRASH syndrome, a review of 131 patients, World J Emerg Med 2025 | https://pubmed.ncbi.nlm.nih.gov/41246542/
+brash23 | BRASH syndrome, a review of all reported cases, Curr Probl Cardiol 2023 | https://pubmed.ncbi.nlm.nih.gov/36842470/
+khyper26 | Ford, acute high potassium: evidence, practice and pitfalls (Aust Prescr 2026) | https://pubmed.ncbi.nlm.nih.gov/42935704/
+kekg17 | EKG and danger in severe high potassium, 188 people (West J Emerg Med 2017) | https://pubmed.ncbi.nlm.nih.gov/28874951/
+kemerg26 | Insulin, albuterol or both for high potassium, 398 people (JAMA Intern Med 2026) | https://pubmed.ncbi.nlm.nih.gov/43185201/
+cagl22 | Calcium gluconate and the EKG in high potassium, 111 people (Turk J Emerg Med 2022) | https://pubmed.ncbi.nlm.nih.gov/35529029/
+kdex24 | Ibarra, a slow sugar drip after insulin, 200 people (Am J Emerg Med 2024) | https://pubmed.ncbi.nlm.nih.gov/39111100/
+lrkid05 | Ringer's or salt water during a kidney transplant, 51 people (Anesth Analg 2005) | https://pubmed.ncbi.nlm.nih.gov/15845718/
+epibb86 | Reid, epinephrine, beta blockers and potassium, 9 volunteers (Am J Cardiol 1986) | https://pubmed.ncbi.nlm.nih.gov/3010693/
+kpace14 | Barold, high potassium and pacemakers (Europace 2014) | https://pubmed.ncbi.nlm.nih.gov/24465006/
+ralesk04 | Juurlink, high potassium after the RALES trial, Ontario (N Engl J Med 2004) | https://pubmed.ncbi.nlm.nih.gov/15295047/
+raas25 | Feldman, tablets stopped after kidney failure, 512 people (Am J Cardiol 2025) | https://pubmed.ncbi.nlm.nih.gov/41022248/
+sickday26 | Medicines on days of illness, for and against (Am J Kidney Dis 2026) | https://pubmed.ncbi.nlm.nih.gov/42320577/
+tmpk11 | Antoniou, an antibiotic with spironolactone and high potassium (BMJ 2011) | https://pubmed.ncbi.nlm.nih.gov/21911446/
+ckdepi21 | Inker, the 2021 formula for kidney function (N Engl J Med 2021) | https://pubmed.ncbi.nlm.nih.gov/34554658/
+atenlab26 | Atenolol tablets, US label (DailyMed) | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d9cdc2ed-99bf-0d6a-e053-2a95a90a0262

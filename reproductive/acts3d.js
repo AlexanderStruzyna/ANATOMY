@@ -7,9 +7,9 @@
 //      model is never still. The caption at the bottom (#actcap) says the sentence; what to do at this stage (todo)
 //      stands in the step bar (timeline.js) and, in a lesson, in the text beside the model.
 // A new act: add it to FX.B below ({tick(t, u), done()}, t in seconds since the scene began). New words: add a line to RULES.
-import * as C from './core.js?v=1110';
-import * as FX from './stepfx.js?v=1110';
-import {TX} from './tx.js?v=1110';
+import * as C from './core.js?v=1111';
+import * as FX from './stepfx.js?v=1111';
+import {TX} from './tx.js?v=1111';
 const {S, THREE} = C, B = FX.B, {put, bmat, objFor, sizeOf, drop, lab, placeLab, where} = FX;
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), ease = u => (u = clamp(u), u * u * (3 - 2 * u));
 const esc = s => String(s ?? '').replace(/[&<>"]/g, ch => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'})[ch]);
