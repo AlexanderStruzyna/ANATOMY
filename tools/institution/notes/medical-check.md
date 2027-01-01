@@ -493,3 +493,19 @@ No clinician has reviewed these pages. Points without a source that was read:
 - "The right ventricle needs less oxygen, and its arteries carry blood during the beat as well": textbook statement with one review as source.
 - V4R "can sink again within hours": general knowledge.
 - The look-alike table is general knowledge.
+
+## heart:latstemi (software engineer and cyclist, 49, closed circumflex artery, back wall), PR 705, 2027-01-01
+- Height 178 cm and weight 73 kg were chosen (the story had none). BMI 23, body surface 1.9 m². The output of 4.9 liters a minute is calculated with it.
+- "A cyclist who trains like him usually has a pulse of 50 to 60": general knowledge.
+- V7 to V9: half a millimeter as the limit, 1 mm in men under 40, from the fifth universal definition (August 2026) as read in abstracts and search results, not in the full text.
+- "Hold the paper against a window, turned over and upside down": a known trick at the bedside, no source on the page.
+- Prasugrel before the angiogram: see antstemi.
+- No beta blocker until an ultrasound has shown the mitral valve: cautious advice for him. Please check.
+- Tenecteplase for a back wall attack when the way is longer than 120 minutes: follows from the guideline, which puts this attack in the same class as one with a raised line. Please check.
+- LDL sums (half with a strong statin, 25 and 60 of 100 parts less with ezetimibe and a PCSK9 injection) use mean values of studies. One person can differ a lot.
+- "LDL times years" is a picture. No limit for a single person follows from it.
+- Children of the family: test from the age of two when the illness is known. Statin paused before a pregnancy. Usual recommendations, no source on the page. Please check.
+- Back on the bike: the weeks are our suggestion for a talk with his cardiologist. The 2025 statement asks for an exercise test and a shared decision.
+- "Measure the pressure in both arms, more than 20 mmHg apart": usual sign, and it is missing in many people with a torn aorta.
+- The look-alike table is general knowledge.
+- The drawn 12 leads show about 1 mm in I, half a millimeter in aVL, 1 mm in V7 to V9 and up to 2 mm down in V1 to V3. The story said "1 to 2 mm" in I and aVL before, and the introduction now says "about 1 mm".
