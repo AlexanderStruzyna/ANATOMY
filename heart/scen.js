@@ -3,7 +3,7 @@ import {SCEN3} from './scen3.js?v=1197';
 import {SCEN4} from './scen4.js?v=1191';
 import {SCEN5} from './scen5.js?v=1191';
 import {SCEN6} from './scen6.js?v=1191';
-import {SCEN7} from './scen7.js?v=1211';
+import {SCEN7} from './scen7.js?v=1213';
 import {deepen} from './scen-deep.js?v=1191';
 // ICU cardiac scenarios. Each sets the rhythm, vital signs and haemodynamics, what happens to the 3D heart,
 // and the key findings, management and pitfalls. Study aid only: check your local protocols and current guidelines.
@@ -759,7 +759,8 @@ export function balance(v, from) {
   if (from ? o.svo2 === from.svo2 && o.ci !== from.ci : o.svo2 === N.svo2 && o.ci < 2.5)
     o.svo2 = Math.round(Math.max(20, Math.min(78, o.spo2 - 120 / o.co)));
   if (o.paop > o.pad) { o.pad = o.paop + 2; o.pas = Math.max(o.pas, o.pad + 12); }
-  o.svr = Math.max(0, Math.round(((o.sbp + 2 * o.dbp) / 3 - o.cvp) * 8 / o.co) * 10);
+  // a case can leave resistance blank on purpose (a baby, where the adult normal range means nothing): keep it blank
+  o.svr = v.svr === '' ? '' : Math.max(0, Math.round(((o.sbp + 2 * o.dbp) / 3 - o.cvp) * 8 / o.co) * 10);
   return o;
 }
 for (const s of SCEN) {

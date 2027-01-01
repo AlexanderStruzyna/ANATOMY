@@ -170,7 +170,13 @@
       box(c, 625, 80, 357, 210); G.text(803, 100, 'Inside one muscle cell', {fs: 14, w: 700}); const side = k === 'thick' || k === 'rv' || k === 'stiff', add = k === 'recover' ? 1 - f : f, nx = side ? 4 : Math.round(3 + 4 * add), ny = side ? Math.round(2 + 4 * add) : k === 'shrink' ? Math.max(1, 3 - Math.round(2 * f)) : 3, sw = 46 * (1 - .14 * sys * kin);
       for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { const x = 803 - nx * sw / 2 + i * sw, y = 200 - ny * 12 + j * 24, nw = side ? j >= 2 : i >= 3; c.fillStyle = nw ? '#f0a050' : '#c4595a'; c.fillRect(x + 1, y, sw - 2, 18); c.fillStyle = 'rgba(40,8,14,.6)'; c.fillRect(x + sw * .3, y + 3, sw * .4, 12); c.fillStyle = '#f4e4d0'; c.fillRect(x, y - 1, 2.5, 20); }
       G.text(803, 274, side ? 'New units added side by side: thicker wall' : k === 'recover' ? 'Extra units are taken away again' : k === 'shrink' ? 'Units are lost: muscle wastes' : 'New units added end to end: longer cell', {fs: 13, col: '#ffcf8a'});
-      const wall = Math.round(lvw / 36 * 9), dia = Math.round(lvr / 72 * 48); G.readout(625, 306, 357, k === 'rv' || k === 'rvfail' ? [['Right ventricle: ' + (k === 'rv' ? 'wall ' + (3 + 5 * f).toFixed(0) + ' mm (normal 3 to 5)' : 'wide, squeezes poorly'), YEL], ['Septum is pushed toward the left side', PALE]] : [[`Left wall about ${wall} mm (normal 6 to 11)`, wall > 11 ? BAD : PALE], [`Chamber about ${dia} mm wide in diastole`, dia > 58 ? BAD : PALE], [`Ejection fraction about ${Math.round(k === 'dilate' ? lerp(60, 28, f) : k === 'recover' ? lerp(28, 55, f) : 62)}%`, kin < .6 ? BAD : OK]], 14);
+      const wall = Math.round(lvw / 36 * 9), dia = Math.round(lvr / 72 * 48), yng = p.age === 'inf' || p.age === 'child',
+        ef = Math.round(p.ef ? lerp(p.ef[0], p.ef[1], f) : k === 'dilate' ? lerp(60, 28, f) : k === 'recover' ? lerp(28, 55, f) : 62);
+      G.readout(625, 306, 357, k === 'rv' || k === 'rvfail' ? [['Right ventricle: ' + (k === 'rv' ? yng ? 'wall thicker than the left' : 'wall ' + (3 + 5 * f).toFixed(0) + ' mm (normal 3 to 5)' : 'wide, squeezes poorly'), YEL], ['Septum is pushed toward the left side', PALE]]
+        : yng ? [[lvw < T[1] - 2 ? 'Wall stretched thin' : lvw > T[1] + 2 ? 'Wall thicker than it was' : 'Wall as it was', lvw < T[1] - 2 ? BAD : PALE],
+          [lvr > T[0] + 8 ? 'Chamber wide and round' : lvr < T[0] - 8 ? 'Chamber smaller than it was' : 'Chamber close to its own size', lvr > T[0] + 8 ? BAD : PALE],
+          [`Ejection fraction about ${ef}% (usual above 55%)`, ef < 50 ? BAD : OK]]
+        : [[`Left wall about ${wall} mm (normal 6 to 11)`, wall > 11 ? BAD : PALE], [`Chamber about ${dia} mm wide in diastole`, dia > 58 ? BAD : PALE], [`Ejection fraction about ${ef}%`, kin < .6 ? BAD : OK]], 14);
       vit(G, p, 625, 462, 357); G.title(p.title);
     };
 

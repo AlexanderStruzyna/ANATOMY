@@ -113,7 +113,7 @@
     aefistula: [fib('scar', {l1: 'Heat damage goes through the thin wall', list: ['Left atrial wall: 2 to 4 mm', 'The esophagus lies right behind it']}), bio('gut', {off: 1}), ['embol8', {k: 'all'}]],
     protamine: [art('clamp', {lung: 1, say: 'Thromboxane squeezes the lung arteries'}), ['sept8', {k: 'pe', say: 'Sudden resistance: the right ventricle swells'}], level([[0, .3], [.08, .98], [.35, .7], [.7, .35], [1, .28]], [[0, '0'], [.5, '15 min'], [1, '30 min']], {y: 'Pressure in the lung arteries (sketch)', beads: 0, zone: .65, zn: 'Right heart fails', hr: 118, weak: .6, say: 'Settles in 10 to 30 minutes'})],
     fontan: [organs(.85, {}), lad('flutfon'), out(['Now', '20 years', '40 years'], ['Liver and rhythm checks for life', 'Some need a new heart'], {y: 'Exercise reserve (sketch)', good: [.75, .5], bad: [.75, .12], gn: 'Good rhythm, close checks', bn: 'Fast rhythms left untreated', gh: 'Stable', bh: 'Failing'})],
-    alcapa: [loop('fetal', 1, 1, {hole: 'Opening between the atria'}), e('normal', 'qwave', {lead: 'aVL'}), re('dilate')],
+    alcapa: [loop('fetal', 1, 1, {hole: 'Opening between the atria'}), e('normal', 'qwave', {lead: 'aVL'}), re('dilate', {ef: [55, 25]})],
   };
   // treatments: by case and number, then by name. Returns [scene, parameters] or null to keep the scene chosen in walkheart.js
   const press = (drug, title) => ['tx_pressor', {drug, title}];
