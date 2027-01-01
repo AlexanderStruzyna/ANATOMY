@@ -5,6 +5,7 @@
 //   II V1 aVL …                   single leads are lit
 //   st                            how far each ST segment is off the line, in mm
 //   tq                            the height of the T wave and the size of the QRS of each lit lead in mm, and the one divided by the other
+//   big                           one beat of the first lit lead, enlarged, with its epsilon wave named
 // "lvaneur~after": the patient of this case after the first treatment that the case names
 import {Engine, EXTRA, RHYTHMS, LEADS, ST_SETS, leadOf} from './rhythm.js?v=990';
 import {SCEN} from './scen.js?v=990';
@@ -18,9 +19,11 @@ const wallOf = L => Object.keys(WALL).find(k => WALL[k][2].includes(L));
 
 // What an old heart attack leaves in the leads once the rhythm is normal again, as vectors on top of the engine: the dead front wall pulls no R wave toward V1 to V4 (r),
 // the T wave stays flat (t), and a part of the lifted ST segment never goes away (st: share of the first day).
-const OLD = {lvaneur:{r:[-0.6, 0.08, -0.88], t:[-0.32, 0.02, -0.17], st:0.36}};
+// arvc: the right wall full of fat and scar recovers late, so the T waves over it turn over (t), and its last strands are reached so late that they leave a small notch
+// of their own behind the QRS, the epsilon wave (e).
+const OLD = {lvaneur:{low:1, r:[-0.6, 0.08, -0.88], t:[-0.32, 0.02, -0.17], st:0.36}, arvc:{r:[0, 0, 0], t:[0.13, 0, -0.43], e:[-0.05, 0, 0.08]}};
 const hump = (x, c, w) => Math.exp(-((x - c) * (x - c)) / (2 * w * w));
-const scar = (E, t, L) => { const o = E.old; if (!o) return 0; let v = 0; for (const b of E.beats) { if (b.q == null) continue; const x = t - b.q; if (x < -0.05 || x > 0.6) continue; const q = hump(x, 0.031, 0.014), w = hump(x, E.oldT, 0.055); v += leadOf([0, 1, 2].map(i => o.r[i] * q + o.t[i] * w), L); } return v; };
+const scar = (E, t, L) => { const o = E.old; if (!o) return 0; let v = 0; for (const b of E.beats) { if (b.q == null) continue; const x = t - b.q; if (x < -0.05 || x > 0.6) continue; const q = hump(x, 0.031, 0.014), w = hump(x, E.oldT, 0.055); const n = o.e ? hump(x, 0.113, 0.0055) - 0.35 * hump(x, 0.127, 0.005) : 0; v += leadOf([0, 1, 2].map(i => o.r[i] * q + o.t[i] * w + (o.e ? o.e[i] * n : 0)), L); } return v; };
 
 const made = new Map();
 /** The engine that runs a case or a rhythm, a few seconds in. */
@@ -68,7 +71,7 @@ function draw(k) {
     const end = Math.min(te, ts + (X - x0) / (25 * mm)); for (let t = ts; t <= end; t += 0.0025) { const x = x0 + (t - ts) * 25 * mm, y = y0 - volt(E, t, L) * mv; t === ts ? c.moveTo(x, y) : c.lineTo(x, y); } c.stroke(); c.restore();
   };
   const cell = (L, x0, y, h, ts, te) => {
-    const low = E.old && /^V[1-4]$/.test(L), y0 = y + h * (low ? 0.32 : /^(aVR|V1|V2)$/.test(L) ? 0.42 : 0.6), col = WALL[wallOf(L)]?.[1] || '#5f6b76', on = lit.has(L), X = Math.max(x0, Math.min(x0 + (te - ts) * 25 * mm, k * W));
+    const low = E.old?.low && /^V[1-4]$/.test(L), y0 = y + h * (low ? 0.32 : /^(aVR|V1|V2)$/.test(L) ? 0.42 : 0.6), col = WALL[wallOf(L)]?.[1] || '#5f6b76', on = lit.has(L), X = Math.max(x0, Math.min(x0 + (te - ts) * 25 * mm, k * W));
     if (on) { c.fillStyle = col + '24'; c.fillRect(x0 + 2, y + 2, (te - ts) * 25 * mm - 4, h - 4); c.strokeStyle = col; c.lineWidth = 2; c.strokeRect(x0 + 2, y + 2, (te - ts) * 25 * mm - 4, h - 4); }
     if (X > x0) trace(L, x0, y0, ts, te, X);
     c.font = `800 ${fs}px system-ui,sans-serif`; c.textAlign = 'left'; c.textBaseline = 'middle'; const tw = c.measureText(L).width; c.fillStyle = on ? col : 'rgba(251,241,236,.88)'; c.beginPath(); c.roundRect(x0 + 6, y + 6, tw + 12, fs + 7, 6); c.fill(); c.fillStyle = on ? '#fff' : '#2b2b33'; c.fillText(L, x0 + 12, y + 6 + (fs + 7) / 2 + 0.5);
@@ -82,5 +85,20 @@ function draw(k) {
   grid.forEach((row, i) => row.forEach((L, j) => cell(L, j * cw, i * rh, rh, wide ? t0 + j * secs : t0 + j * secs, wide ? t0 + (j + 1) * secs : t0 + (j + 1) * secs)));
   if (strip) cell('II', 0, grid.length * rh, 0.86 * rh, t0, t0 + secs * cols);
   c.font = `800 ${Math.max(13, fs - 1)}px system-ui,sans-serif`; c.textBaseline = 'middle'; for (const [s, x, y, col] of tags) { const tw = c.measureText(s).width; c.fillStyle = 'rgba(255,255,255,.92)'; c.beginPath(); c.roundRect(x - 4, y - 10, tw + 8, 20, 5); c.fill(); c.fillStyle = col; c.fillText(s, x, y + 0.5); }
+  if (w.includes('big') && lit.size) enlarge([...lit][0]);
   c.fillStyle = 'rgba(251,241,236,.92)'; c.fillRect(0, H - foot, W, foot); c.fillStyle = '#4a4a54'; c.font = '600 13px system-ui,sans-serif'; c.fillText('25 mm/s · 10 mm/mV · 1 large box = 0.2 s', 8, H - foot / 2);
+
+  // one beat as under a magnifying glass, on its own piece of paper over the lower part of the sheet
+  function enlarge(L) {
+    const bw = Math.min(W - 16, wide ? W * 0.62 : W), bh = Math.min(H * 0.56, 330), x0 = 8, y0 = H - foot - bh - 8, m = Math.min(bw / 18, bh / 17), b = beats.find(b => b.q > t0 + 0.4) || beats[0]; if (!b) return;
+    const from = b.q - 0.2, X = t => x0 + (t - from) * 25 * m, Y = v => y0 + m * 4.2 - v * m * 10, end = from + bw / (25 * m) * Math.min(1, Math.max(0, k * 2 - 1)), col = WALL[wallOf(L)]?.[1] || '#5f6b76';
+    c.save(); c.shadowColor = 'rgba(0,0,0,.35)'; c.shadowBlur = 14; c.fillStyle = '#fbf1ec'; c.beginPath(); c.roundRect(x0, y0, bw, bh, 8); c.fill(); c.shadowBlur = 0; c.clip();
+    for (const [s, cc, lw] of [[1, 'rgba(226,120,108,.3)', 0.8], [5, 'rgba(214,84,74,.55)', 1.3]]) { c.strokeStyle = cc; c.lineWidth = lw; c.beginPath(); for (let x = x0; x <= x0 + bw; x += m * s) { c.moveTo(x, y0); c.lineTo(x, y0 + bh); } for (let y = y0; y <= y0 + bh; y += m * s) { c.moveTo(x0, y); c.lineTo(x0 + bw, y); } c.stroke(); }
+    c.strokeStyle = '#17171d'; c.lineWidth = 2.6; c.lineJoin = 'round'; c.beginPath(); for (let t = from; t <= end; t += 0.0015) t === from ? c.moveTo(X(t), Y(volt(E, t, L))) : c.lineTo(X(t), Y(volt(E, t, L))); c.stroke(); c.restore();
+    c.strokeStyle = col; c.lineWidth = 2.5; c.beginPath(); c.roundRect(x0, y0, bw, bh, 8); c.stroke(); const f = Math.max(13, Math.min(16, m * 0.95)); c.font = `800 ${f}px system-ui,sans-serif`; c.textAlign = 'left'; c.textBaseline = 'middle';
+    const tag = (s, x, y, cc) => { const tw = c.measureText(s).width; x = Math.min(x, x0 + bw - tw - 16); c.fillStyle = cc; c.beginPath(); c.roundRect(x, y - f * 0.75, tw + 12, f * 1.5, 6); c.fill(); c.fillStyle = '#fff'; c.fillText(s, x + 6, y + 0.5); };
+    tag(`${L}, enlarged`, x0 + bw, y0 + bh - f - 4, col); if (k < 1 || !E.old?.e) return;
+    const xe = X(b.q + 0.113), ye = Y(volt(E, b.q + 0.113, L)), xt = X(b.q + 0.27), yt = Y(volt(E, b.q + 0.27, L)); c.strokeStyle = '#c8102e'; c.fillStyle = '#c8102e'; c.lineWidth = 2; c.beginPath(); c.moveTo(xe + m * 1.9, y0 + f * 1.3); c.lineTo(xe + m * 0.35, ye - m * 0.55); c.stroke(); c.beginPath(); c.arc(xe, ye - m * 0.1, m * 0.62, 0, 7); c.stroke();
+    tag('Epsilon wave', xe + m * 1.6, y0 + f * 1.2, '#c8102e'); tag('T wave, upside down', xt + m * 1.2, yt + m * 1.1, '#2b2b33');
+  }
 }
