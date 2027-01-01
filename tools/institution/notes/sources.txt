@@ -1180,3 +1180,19 @@ sprite22 | SPRITELY trial, pacemaker or recorder, 115 people (JACC Clin Electrop
 press13 | PRESS trial, pacing with two blocked wires, 101 people (Circ Arrhythm Electrophysiol 2013) | https://pubmed.ncbi.nlm.nih.gov/23390123/
 avbsurv85 | Shaw, survival with a second-degree block, 214 people (Br Heart J 1985) | https://pubmed.ncbi.nlm.nih.gov/4005079/
 pmwound10 | Bavnbek, wound care after a pacemaker (Eur J Cardiovasc Nurs 2010) | https://pubmed.ncbi.nlm.nih.gov/20075006/
+avnart08 | Pejkovic, the arteries of the two nodes, 150 hearts (J Int Med Res 2008) | https://pubmed.ncbi.nlm.nih.gov/18652764/
+theoavb95 | Bertolet, theophylline for AV block after a heart attack (Ann Intern Med 1995) | https://pubmed.ncbi.nlm.nih.gov/7661495/
+atroinf26 | Rashed, atropine before the artery is opened, 150 people (J Saudi Heart Assoc 2026) | https://pubmed.ncbi.nlm.nih.gov/42305382/
+platopa11 | Scirica, pauses with ticagrelor, 2,908 people (J Am Coll Cardiol 2011) | https://pubmed.ncbi.nlm.nih.gov/21545948/
+ticalb26 | US label of ticagrelor | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4f9bd52a-99a7-4606-92b4-456a917aabef
+avbpci14 | Gomez-Talavera, AV block and balloon treatment, 913 people (Acute Card Care 2014) | https://pubmed.ncbi.nlm.nih.gov/24552223/
+recover26 | RECOVER-CHB, how a complete block heals, 100 people (Indian Heart J 2026) | https://pubmed.ncbi.nlm.nih.gov/42150671/
+infpace19 | Misumida, pacemakers after a lower heart attack, 66,961 people (Clin Cardiol 2019) | https://pubmed.ncbi.nlm.nih.gov/31173380/
+bbumb26 | Beta blockers after a heart attack, 7 trials, 24,191 people (EClinicalMedicine 2026) | https://pubmed.ncbi.nlm.nih.gov/42256677/
+rebstemi26 | REBOOT trial, people with a large heart attack (Rev Esp Cardiol 2026) | https://pubmed.ncbi.nlm.nih.gov/42034335/
+smokequit22 | Cochrane review, stopping smoking with heart disease (2022) | https://pubmed.ncbi.nlm.nih.gov/35938889/
+varenmi18 | EVITA trial, varenicline after a heart attack, 302 people (CMAJ 2018) | https://pubmed.ncbi.nlm.nih.gov/29581161/
+workmi22 | Return to work after a heart attack in Denmark (Eur Heart J Acute Cardiovasc Care 2022) | https://pubmed.ncbi.nlm.nih.gov/35425972/
+coffeecad23 | Coffee and tea with heart disease, 15,459 coffee drinkers (Arch Cardiovasc Dis 2023) | https://pubmed.ncbi.nlm.nih.gov/37524628/
+ticarca26 | Arora, AV block two weeks after a stent, one patient (Catheter Cardiovasc Interv 2026) | https://pubmed.ncbi.nlm.nih.gov/42473025/
+earlyhome26 | Going home within 48 hours after a heart attack, 179 people (Cureus 2026) | https://pubmed.ncbi.nlm.nih.gov/42668885/

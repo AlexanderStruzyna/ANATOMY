@@ -42,13 +42,13 @@ num: 10 of 14 | hearts with a long-standing complete block had had wide beats, a
 num: 75 years | was the average age of 31,301 people with a complete heart block in Denmark | It is above all a disease of age. People with kidney disease had it almost twice as often. His creatinine is normal | chbckd25
 It is wear, like a worn joint. Nothing that he ate or did has brought it on, and it will not heal.
 
-## The last branch fails | heart/conduct/3=No wave gets through
+## The last branch fails | heart/hisbridge/2=The last branch fails
 As long as one branch still works, each wave finds its way, only with a detour. Nobody feels such a detour. An EKG would show it as a bundle branch block, but we have no older EKG of him.
 Then the last way closes. The sinus node goes on as if nothing had happened, and the atria squeeze 82 times a minute. Below them there is silence, because nobody gives the ventricles an order any more.
 What comes next depends on a few cells that have never been needed. They have to wake up within seconds, and it takes longer until they have found a steady pace.
 num: 8 of 26 | mice died on the first day after their bridge had been destroyed in an experiment | In the others the spare rhythm became faster over four weeks. In mice that lacked one kind of calcium gate the spare cells were slower, and 19 of 31 died. So the reserve is a matter of small gates in few cells | escmice13
 
-## A spare cell takes over | heart/conduct/4=The spare beat
+## A spare cell takes over | heart/hisbridge/3=A spare cell takes over
 In the wiring of the ventricles sit cells that can fire without an order. In a healthy heart they never have the chance, because the next wave from above always arrives first. Now none arrives, and one of these cells takes the lead, 34 times a minute.
 His EKG even tells you where it sits. In lead V1 his beat points down, and in lead I it points up, so the wave runs away from the right side toward the left. It starts in the right ventricle. And because it has to creep through muscle instead of running along the wires, the beat becomes wide.
 why: This cell hardly hears the nerves and the stress hormones that hurry a sinus node. When he walks uphill, the need climbs and the beat stays at 34. That is why he has become a man who gets short of breath on the way to his car.
@@ -259,21 +259,21 @@ Then measure the PR interval before the hole and after it. It is 0.18 seconds bo
 - 90 a minute || This is the rate of her atria. A wave that does not reach the ventricles makes no pulse.
 
 # One wire left
-## Three ways down to the ventricles | g3=The wiring of his heart, 3D
+## Three ways down to the ventricles | heart/threewires/0=Three ways down
 Below the AV node the order to beat runs through one short cable, the bundle of His. Then it divides. One wire goes to the right ventricle. The other goes to the left ventricle and soon splits again, into a half that runs to the front and upward and a half that runs to the back and downward.
 So there are three ways down. Each of them is enough to make both ventricles beat, because the wave can also cross from one side to the other through the muscle. It only takes longer then, and the beat becomes wide. This is a good reserve, and it is why a person can lose one wire and even two without feeling anything.
 
-## The right wire has been dead for years | x:leads/mob2-V1-V6=His right wire is silent
-Look at V1 in its colored box. The last part of each beat points up. This is the right ventricle, which is late because its own wire is broken and the wave has to come over from the left side. In V6 the same late wave appears as a broad dip at the end.
+## The right wire has been dead for years | heart/threewires/1=The right wire;x:leads/mob2-V1-V6=His EKG
+Open the picture "His EKG" and look at V1 in its colored box. The last part of each beat points up. This is the right ventricle, which is late because its own wire is broken and the wave has to come over from the left side. In V6 the same late wave appears as a broad dip at the end.
 His chart calls it an "old right bundle branch block". By itself it needs no treatment, and many people live with it for decades. It matters for another reason: from that day on he had one reserve less.
 
-## Then half of the left wire | x:leads/mob2-I-II-III-aVF=And half of the left one
-Now look at the limb leads. In lead I the beat points up, and in II, III and aVF it points down. The wave therefore begins at the bottom of the left ventricle and runs upward to the left. It can only do this when the front half of the left wire is silent and all orders arrive through the back half. This is called a <b>left anterior fascicular block</b>.
+## Then half of the left wire | heart/threewires/2=Half left;x:leads/mob2-I-II-III-aVF=His EKG
+Open "His EKG" once more and look at the limb leads. In lead I the beat points up, and in II, III and aVF it points down. The wave therefore begins at the bottom of the left ventricle and runs upward to the left. It can only do this when the front half of the left wire is silent and all orders arrive through the back half. This is called a <b>left anterior fascicular block</b>.
 Two of three wires are gone. How likely is it that the third one fails as well?
 num: 2 of 100, against 17 of 100 | developed a heart block: people with two dead wires who had never fainted, and those who had | 554 people were followed for three and a half years. So two dead wires alone are mostly a quiet finding. A faint changes everything | bifas82
 He had no faint for years. But this week he was light-headed again and again, and with this he has moved from the first group into the second.
 
-## This week the last wire began to skip | g1p=The last branch skips
+## This week the last wire began to skip | heart/threewires/3=The last branch skips
 The third wire is sick too. It still carries two waves, and for the third one it is not ready.
 A tired AV node behaves differently. It grows slower from beat to beat before it lets one go, because its cells use calcium, and calcium gates open lazily. The wires below it use sodium. They conduct at full speed or not at all. So nothing on his strip gets longer before a beat is missing, and nothing will warn you before the day when none gets through.
 num: Every time | a true Mobitz II comes from the wires below the AV node | Two experts reviewed the evidence in 2024. They add that the name is given too often: a 2:1 block, or a hole while the sinus node slows down as well, does not count | mobtwo24
@@ -348,7 +348,7 @@ row: A monitor that is watched, and no walk to the bathroom alone | The next hol
 row: The heart team is called in the same hour | With a Mobitz II the guideline recommends a pacemaker with or without complaints, unless a cause can be removed [brady18]. In him there is none
 Chlorthalidone may not come back. In a large emergency room people on such water tablets had low potassium in 19 of 100 cases, against 11 of 100 without them, and they fell and fainted more often. Chlorthalidone carried the highest risk of its family [thiafall21].
 
-## More waves, fewer beats | g4p=Two pass, one is lost
+## More waves, fewer beats | heart/threewires/4=More waves, fewer beats
 Now comes the strangest part of his case. A healthy heart beats faster when the atria ask for more. In him it can go the other way. The sick wire needs time to recover after each wave, and the closer the waves come together, the more of them it drops.
 table: P waves a minute | What the last wire lets through | His pulse
 row: 84, as he lies in bed | two of three | 56
@@ -405,7 +405,7 @@ num: 78 of 100, against 41 of 100 | were alive after five years, with a pacemake
 This was not a trial with a lot, so a part of the difference may have other reasons. Today nobody would repeat it with a group that receives nothing.
 Is the operation done tonight? It does not have to be. The wire through the vein holds the night, and the pacemaker follows within the next days, in daylight and with a rested team.
 
-## A helper that waits | g7p=His numbers, step by step
+## A helper that waits | heart/threewires/5=The wire makes the third beat
 The device that he receives has two wires. The first listens in the right atrium. After each P wave the device waits for about a fifth of a second, the time that his own AV node takes. If his last wire passes the order on, a beat follows, and the device keeps quiet. If nothing comes, the second wire makes the beat.
 sum: How often it has to help today | 84 ÷ 3 = 28 beats a minute, one in three | The other 56 run along his own last wire
 sum: How often, if the last wire fails for good | 84 of 84 | The change takes place within one beat, and he would not feel it
@@ -463,3 +463,207 @@ He never fainted. He was only light-headed, and once he held on to the rail of t
 - Go ahead, because a single lost beat at 76 a minute is harmless || The number of lost beats says nothing about the danger. The place of the block does, and it lies below the AV node.
 - Go ahead, but give her atropine as soon as she is asleep || Atropine makes the atria faster, and a sick wire then drops more waves. During an operation this could be the moment when none gets through.
 - Repeat the EKG in three months, and cancel the knee until then || Time does not heal a wire, and for three months nobody would watch her.
+
+=== heart:wenck | 34
+# Three, then none
+@patient
+
+## The morning after | x:leads/wenck-II-III-aVF=His 12 leads
+Twelve hours ago the artery on the right side of his heart was closed, and now it is open again. Most of his numbers are those of a man on the way home. Only two lines need a second look.
+table: Number | In him, and what is usual | What it tells you
+row: P waves | 77 a minute, all gaps the same. Usual: 60 to 100 | His sinus node keeps its beat
+row: Pulse | 58 a minute, in groups of three. Usual: 60 to 100 | Every fourth wave gets lost on the way down. This is the first line to look at
+row: Time from the P wave to the beat (PR interval) | 0.20, then 0.30, then 0.36 seconds. Usual: 0.12 to 0.20 | Each wave waits longer than the one before it. This is the second line
+row: Width of the beats (QRS) | Narrow. Usual: less than 0.12 seconds | All wires below the AV node are healthy
+row: Blood pressure | 112/68 mmHg. Usual: about 120/80 | Enough for a man at rest, and he feels fine
+row: Troponin I | 42 ng/mL at its peak. Usual: almost nothing | A part of the lower wall of his heart has died. The stent has saved the rest
+row: Potassium and magnesium | 4.3 mEq/L and 2.0 mg/dL. Usual: 3.5 to 5 and 1.7 to 2.2 | No salt explains the lost beats
+
+## The wait grows, and the steps shrink | g4p=His beats, measured
+The first wave of each group waits 0.20 seconds, the second 0.30, the third 0.36. The fourth does not get through at all. Then the gate has rested, and the next group begins with 0.20 again. This pattern carries the name of a Dutch doctor, <b>Wenckebach</b>. It is also called second-degree atrioventricular (AV) block, Mobitz type I.
+Something about it confuses almost everybody. The wait becomes longer, and yet the beats move closer together before the hole. The sums show why.
+sum: From one P wave to the next | 60 ÷ 77 = 0.78 seconds | This gap never changes
+sum: From the first beat to the second | 0.78 + 0.10 = 0.88 seconds | The second wave waited 0.10 seconds longer than the first
+sum: From the second beat to the third | 0.78 + 0.06 = 0.84 seconds | The third waited only 0.06 seconds longer. So this gap is shorter, although the wait is the longest
+sum: The hole | 2 × 0.78 − 0.16 = 1.40 seconds | It is shorter than two normal gaps, because the next wave comes through without delay
+sum: His pulse | 77 ÷ 4 × 3 = 58 a minute | Three of four waves make a beat
+The picture measures his own strip in leads II and III, and you find the gaps of 0.88 and 0.84 seconds above the beats.
+You find these groups with the finger alone: three beats, a rest, three beats, a rest. How to measure them with the calipers is the subject of <a href="case.html?case=ekg-mob1" target="_blank" rel="noopener">the EKG lesson on Wenckebach</a>.
+
+? A 48-year-old woman has 80 P waves a minute. Her beats come in groups of four, and after each group one P wave stands alone. What is her pulse? | Counting the groups | g5=Her kind of heart
++ 64 a minute || Four of five waves get through. 80 divided by 5 is 16, and four times 16 is 64.
+- 60 a minute || This would be right if three of four waves got through, as in the man of this lesson. Her groups are longer.
+- 76 a minute || Only one wave in a whole minute would have to be lost for a number so close to 80. In her one of five is lost.
+- 20 a minute || That is too far down. One wave of each five is lost, and not four of them.
+
+# A tired gate
+## One small artery supplies the gate | heart/avnode/0=The node and its artery
+The AV node is a small bundle of cells at the bottom of the wall between the atria. It lives on one thin artery of its own, about 2 mm wide, which branches off at the back of the heart, where the main arteries meet.
+num: 90 of 100 | hearts had this branch on the right coronary artery. In the other 10 it came from the left side | 150 hearts were examined by hand. It is the right artery that was closed last night. So the node went hungry together with the lower wall | avnart08
+Why does the node not die with the muscle? It works little and needs little, and small side vessels keep it alive. It is stunned and swollen, but it is not lost. This is the great difference to a heart attack in the front wall, which can destroy the wires below the node for good.
+
+## Hungry muscle sends out a brake | heart/avnode/1=Adenosine from the wall
+When a muscle cell lacks oxygen, it uses up its fuel, ATP, and a small piece of this fuel leaks out: <b>adenosine</b>. It works as a messenger. It opens the arteries nearby, which makes sense, and it slows the AV node.
+You may know adenosine as a medicine. Pushed into a vein, it stops a racing heart for some seconds, because it closes the AV node. In him the same substance comes from his own heart, in small amounts and for hours.
+num: 8 of 8 | men with a severe AV block in the first hours of a lower heart attack had all their beats back within three minutes | They were given theophylline, which takes the place of adenosine at its receptor. Atropine had not helped them. So adenosine was the brake | theoavb95
+The caffeine in coffee blocks the same receptor, only more weakly.
+
+## A nerve at the bottom wall pulls as well | heart/avnode/2=The nerve pulls too
+In the lower wall of the heart end many fibers of the vagus nerve. When this wall is hurt, or when blood suddenly flows into it again, they report it to the brain, and the brain answers with the same nerve: the sinus node and the AV node slow down, and the vessels open.
+num: 49 of 100, against 17 of 100 | had a low pressure or a slow pulse with complaints at the moment the artery was opened: without atropine, and with it | 150 people with a lower heart attack were drawn by lot and given 1 mg of atropine or salt water just before. Atropine takes away the vagus, so it shows how large the part of the nerve is | atroinf26
+This storm is mostly over within hours. In him it was strongest last night.
+
+## One of his tablets presses on the same brake | x:mol/p2y12-2=The platelet receptor, 3D
+Since last night he takes ticagrelor, so that no clot forms in the new stent. It closes a receptor on the platelets. But it also keeps the cells from clearing adenosine away, so more of it stays in the blood.
+num: 5.8 of 100, against 3.6 of 100 | had a pause of at least three seconds in the first week: with ticagrelor, and with clopidogrel | 2,908 people wore a recorder. Most pauses came at night and nobody noticed them. After one month both groups were the same | platopa11
+For most people this means nothing. For a node that is hungry, swollen and under the brake already, it can be one push more. The US label names AV block among the reported effects, and people with such a block had been left out of the trials [ticalb26].
+So his lost beats have four causes that add up: the hungry node, adenosine, the nerve and the tablet. The first three fade by themselves. The fourth has to be kept in mind.
+
+>> Put the way to his lost beats in the right order | How it happens | g2=His heart, 3D
+
+? A 63-year-old man with a fresh heart attack in the lower wall has a pulse of 38. Atropine was given twice and has not changed anything. His beats are narrow. Why may theophylline help him now? | The brake that atropine cannot reach | g1=His kind of heart
++ It takes away adenosine, a second brake besides the nerve || They take two different feet off two different brakes. In small studies people in whom atropine had failed had their beats back within minutes.
+- It is a stronger form of atropine and works for a longer time || The two have nothing in common. Atropine blocks the receptor of the vagus nerve, and theophylline blocks the one for adenosine.
+- It opens the blocked artery, so that the node receives blood again || Neither of the two opens an artery. That is done with a balloon and a stent.
+- It wakes a spare cell in the ventricles, which then takes over || His beats are narrow, so they still come through the wires. The aim is to open the gate, and not to replace it.
+
+# Harmless?
+## What the nurse checks at his bed | x:ekg/mob1-pulse=Three, then a gap;g2=His heart
+find: How he feels | Fine, and he asks for breakfast | This is the finding that decides. The same strip in a man who is pale and dizzy would be treated at once
+find: The PR interval before and after the hole | 0.36 seconds before it, 0.20 after it | This one comparison is the quickest proof. In a Mobitz II both would be the same
+find: Width of the beats | Narrow | The wires below the node are healthy. If the block became complete, a spare rhythm near the node would take over, at 40 to 60 a minute
+find: Veins of the neck, and his lungs | Flat veins, clear lungs | The right coronary artery also supplies the right ventricle. Full neck veins with clear lungs and a low pressure would mean that this ventricle was hit as well
+find: Chest pain, and the ST segments | No pain, the ST segments are coming down | If the stent closed again, both would return, and the block could become worse within minutes
+find: His list of medicines | Aspirin, ticagrelor, atorvastatin. Metoprolol is on hold | A beta blocker slows the same node. It was left out on purpose, and the next team has to know this
+
+## How often it happens, and how it ends | x:ekg/mob1-step2=The wait grows
+num: 13 of 100 | people with a large heart attack had an AV block of some kind, most often in the lower wall | 913 people who were treated with a balloon. In 3 of 100 it was a second-degree block like his. Those whose block was still there on the day they went home did worse later | avbpci14
+num: 91 of 100 | people in whom even a complete block had set in recovered from it | 100 people with a lower heart attack and an open artery. Half of them needed no more than 12 hours. It took longer with wide beats, weak kidneys or a right ventricle that was hit | recover26
+num: 1 of 10 | people with a severe block after a lower heart attack was given a permanent pacemaker | This comes from 66,961 hospital stays in the US. The authors think that many of these devices were placed too early | infpace19
+His block is milder than the ones in the last two lines. So the numbers speak for patience: the node has been injured, and it is healing.
+
+@alike What else drops beats after a heart attack? | g6=The lower wall of his heart
+dx: ! Mobitz type II | The PR interval is the same before and after the hole, and the beats are often wide | The wires below the node are dying, mostly after an attack in the front wall. This needs a pacing wire
+dx: ! The stent has closed again | The pain is back, and the ST segments climb | The node and the lower wall are without blood once more. Every minute counts
+dx: ! The right ventricle was hit too | Low pressure, full neck veins, clear lungs | The right ventricle does not fill the left one. Nitroglycerin and water tablets can make it worse
+dx: A beta blocker that was given too early | A dose in the last hours, and a longer PR interval in every beat | The medicine slows the node. The next dose is left out
+dx: Early extra beats of the atria | The lonely P wave comes too soon and sits in the T wave | The node was still resting when the wave arrived. This is harmless
+dx: Too much potassium | Kidney failure or certain blood pressure tablets, tall pointed T waves | The salt slows all cells. Calcium helps at once
+settle: The PR interval before the hole is longer than the one after it, the beats are narrow, and he has no pain. Then it is a Wenckebach block that may be watched.
+trap: Reading "second-degree block after a heart attack" and calling for a pacing wire. The same words stand for two very different things.
+
+? A 71-year-old woman had a heart attack in the front wall yesterday. Now single beats are missing. The PR interval is 0.17 seconds in every beat, also after the hole, and since this morning her beats are wide. What is the best next step? | Same words, another block | g3=Her kind of heart
++ Put pads on her chest and call the heart team now || Equal PR intervals and new wide beats show that the wires below the node are failing. Such a block can become complete from one beat to the next.
+- Watch her, as in the man of this lesson, because such a block heals by itself || His block sits in the node and was caused by a lower heart attack. Hers sits in the wires, which the front wall attack has destroyed.
+- Give her theophylline, because adenosine has closed her node || In a tired node the PR interval grows before a beat is lost. Hers never changes.
+- Stop ticagrelor today, because it can cause such a block || The tablet acts on the node and not on the wires. And a new stent without it may close.
+
+? A 60-year-old man has Wenckebach groups on the day after a lower heart attack. Suddenly he has the same chest pain as yesterday, and his pressure falls to 88/50 mmHg. What is most urgent? | When the pain returns | g0=His kind of heart
++ A new 12-lead EKG and a call to the catheter team || Pain and a falling pressure together suggest that the stent has closed. The block is only a witness. The artery has to be opened again.
+- A dose of atropine, and then wait for an hour to see whether it has worked || It may raise the pulse, but the cause would go on for an hour, and with it heart muscle would die.
+- A tablet of nitroglycerin under the tongue for the pain || At 88/50 mmHg it could take away the rest of his pressure, above all if his right ventricle was hit as well.
+- An ultrasound of the heart tomorrow morning, when the specialist is there || The finding would come many hours too late.
+
+# Watch and wait
+## The stent was the treatment | g5p=The stent in his artery
+Nothing else helps his AV node as much as blood, and blood has been flowing again since last night. The rest is time. So the work of today consists of watching the right things, and of leaving out what would disturb him.
+table: What is done now | Why in him
+row: The monitor stays on, with an alarm for pauses and for a slow pulse | In the first days the block can still become deeper for some hours
+row: Metoprolol stays on hold | It slows the same node
+row: Aspirin and ticagrelor are given on time | They keep the stent open. A closed stent would be a far greater danger than a few lost beats
+row: Atropine lies ready, and pads are within reach | If he becomes dizzy or pale, atropine 1 mg into a vein is the first medicine. In a block of the node it usually works
+row: An EKG in the morning, and at once if he has pain | It shows whether the PR interval becomes shorter and whether the ST segments come down
+row: He may get up, with somebody beside him the first time | His pressure is good, and lying still for days only makes him weak
+Nobody needs to hurry him back to a rate of 77. A pulse of 58 carries 112/68 mmHg, and a rested heart needs less oxygen than a fast one.
+
+## When watching is no longer enough | heart/avnode/4=Two brakes taken off
+The plan has to say in advance at which point it ends. In him it ends with the first sign that too little blood arrives: he feels faint, he is pale and sweaty, he becomes confused, or the systolic pressure falls below 90 mmHg.
+how: Lay him flat and raise his legs, and have somebody call the heart team ; Record 12 leads at once, to see whether the stent has closed ; Give atropine 1 mg into a vein. It may be repeated every 3 to 5 minutes, up to 3 mg [als25] ; If atropine does not help, think of adenosine: the team can give theophylline or aminophylline slowly into a vein, as in the small studies after a lower heart attack ; If this fails as well, pads and a drip with dopamine or epinephrine bridge the time until a wire lies in the heart
+Notice the difference to a man with a sick wire below the node. There atropine can make things worse, and the pacing wire comes first. In him the order is the other way around.
+
+## If the beats are still missing next week | x:ekg/avb21-still=Every second wave (example)
+Most blocks like his are gone within days. If his stays, or comes back later, look at the tablets again.
+In 2026 doctors described a woman of 68 who had received a stent in the same artery. Two weeks later she was dizzy and short of breath, and only every second wave came through, at 40 beats a minute. The stent was open. Ticagrelor was replaced by clopidogrel, and her rhythm became normal [ticarca26]. She did not need a pacemaker.
+It is rare, and a single story proves little. But it shows the right order: first look for a cause that can be taken away, then think about a device.
+warn: Nobody stops ticagrelor alone and without a replacement. The US label warns that stopping it makes a new heart attack, a stroke and death more likely [ticalb26]. The heart team changes it to another medicine on the same day.
+
+## Mistakes that are made with a man like him | x:ekg/mob1-heart=Where the wave stops
+err: Giving metoprolol in the morning, because every heart attack patient receives it | It slows the node that is just recovering, and a few lost beats can turn into many | Ask at the morning round each day. It can be decided later, in peace
+err: Giving atropine because the strip looks ugly | He has no complaints. A faster heart uses more oxygen, and his muscle has just been starved | Treat the man and not the strip
+err: Placing a pacing wire "to be safe" | A wire in a fresh heart attack can poke a hole or start a dangerous rhythm, and it takes his freedom to move | Pads within reach are enough, as long as he is well
+err: Calling his sudden short breath anxiety or heart failure without looking further | In the trials about 14 of 100 people became short of breath from ticagrelor itself [ticalb26]. His lungs would be clear then | Listen to the lungs, measure the oxygen, and tell the team. Mostly it fades, and the tablet can go on
+
+? A 57-year-old woman has Wenckebach groups on the day after a lower heart attack. She becomes gray and sweaty, her pulse is 36, and her pressure is 78/46 mmHg. The ST segments have not changed. What do you give first? | The point where watching ends | g4=Her kind of heart
++ Atropine 1 mg into a vein || Too little blood arrives now, so watching has ended. Her block sits in the node, where the vagus nerve pulls, and atropine takes this pull away within a minute or two.
+- Nothing, since this block is harmless and passes by itself || The name of a block does not decide. Her pale skin and a pressure of 78/46 mmHg do.
+- A double dose of ticagrelor, to protect the stent || The stent is open, as the ST segments show. More ticagrelor would leave more of the brake adenosine in her blood.
+- Metoprolol into a vein, to calm the heart || It would slow the node even more and lower a pressure that is far too low already.
+
+? A 62-year-old man with a fresh stent takes ticagrelor. On the third day he says that he has to take a deep breath now and then, even in bed. His lungs are clear, his oxygen saturation is 98%, and his EKG has not changed. What is the best answer? | Short of breath on the third day | g5=His kind of heart
++ It may be the tablet, he keeps taking it, and we watch it || About one of seven people notices this. It is unpleasant and mostly fades, and the lungs are not harmed. If he cannot bear it, the team changes the medicine.
+- He should stop the tablet today, and then it will be gone tomorrow || It would be gone, but so would the protection of a stent that is three days old.
+- It is water in the lungs, and he needs a water tablet || Water in the lungs would crackle, and the oxygen would fall. Both are missing.
+- It is only fear after the heart attack, and nobody needs to know || Fear is possible, but there is a better explanation, and the team needs to hear of it.
+
+# Back to the bakery
+## When may he go home? | g6p=Every wave gets through
+After a heart attack without complications many people go home on the second or third day.
+num: 2 of 82, against 2 of 97 | had a serious event within three months: people who went home within 48 hours, and people who stayed longer | 179 people with an open artery, a strong heart and a calm first day were drawn by lot. The groups are small, but going home early did them no harm | earlyhome26
+For him one more condition has to be met: every P wave should have its beat again, or at least the block should no longer become deeper. People whose block was still there on the day they left did worse later [avbpci14]. So his last EKG in the hospital is not a formality. It decides the date.
+At home he counts his pulse once a day for a minute. Groups of three with a rest would tell him that the node is not yet well, and then he calls the heart team on the same day. If he faints, he or his family calls 911.
+
+## Metoprolol: later, or perhaps never | x:mol/b1ar-2~blocker=Where metoprolol would sit, 3D
+For decades almost everybody took a beta blocker after a heart attack. This is changing, and in him there is an additional reason to think about it.
+num: 24,191 people | in seven newer trials: no clear gain in years of life, but about one fifth fewer new heart attacks | The gain grew smaller with time, and people with a strong left ventricle had none that could be proven | bbumb26
+num: 4,296 people | with a large heart attack and a heart that still pumped well: those with a beta blocker did not do better. There was even a hint of harm | The authors warn against calling this a proof | rebstemi26
+So his ultrasound decides. If the left ventricle is strong, he can do without metoprolol, and his AV node will be glad. If it is weak, he needs the medicine, and it is started in a small dose as soon as the PR interval is normal again, with an EKG after each step.
+
+## The one change that counts most | g2=His heart, 3D
+He has smoked for many years, and he was lucky last night. The next weeks are the best time to stop, because he has just felt what is at stake.
+num: 39 of 100 fewer | deaths from heart and vessel disease among people who stopped smoking than among those who went on | 68 studies with 80,702 people who had heart disease. It is one of the strongest steps that he can take, and he can take it today | smokequit22
+num: 40 of 100, against 29 of 100 | did not smoke one year after their heart attack: with varenicline for 12 weeks, and with an empty tablet | 302 people. It also shows how hard it is. Many need more than one try, and that is no defeat | varenmi18
+Diabetes and high blood pressure come next. Both roughen the walls of the arteries every day, and he does not feel it.
+
+## At four in the morning beside the oven | g7p=His numbers afterward
+He owns the bakery, and he wants to know what will become of it.
+table: His question | The answer | Why
+row: Will I work again? | Most likely yes. In Denmark 83 of 100 people were back at work within a year [workmi22] | These were people without shock who had a job before, half of them 53 or older. He begins with half days
+row: And the sacks of flour? | Not in the first weeks, and then step by step in a heart training program | The scar in his lower wall needs some weeks to become firm, and heavy lifting drives the pressure up
+row: May I have my coffee at four? | Yes. In 15,459 people with heart disease coffee made no difference, neither for better nor for worse [coffeecad23] | The caffeine even blocks a little of the adenosine at his node
+row: When do I take ticagrelor, if I sleep in the afternoon? | Twice a day [ticalb26], best about 12 hours apart, for example at 4 a.m. and 4 p.m. | It works for about half a day. A missed tablet leaves the stent without protection
+row: Will the block come back? | Probably not. Any doctor who wants to give him a medicine that slows the heart should know of it | It shows where his weak spot is
+
+## What you hand over | g1=Sinus node and AV node, 3D
+- <b>Who he is.</b> A 59-year-old bakery owner with diabetes and high blood pressure, who smokes.
+- <b>What happened.</b> A heart attack in the lower wall last night, and a stent in the right coronary artery.
+- <b>What was found this morning.</b> Wenckebach groups, 4:3, PR 0.20 to 0.30 to 0.36 seconds. P waves 77, pulse 58. 112/68 mmHg, no complaints, narrow beats. Potassium 4.3, magnesium 2.0.
+- <b>What is done.</b> Monitor, EKG in the morning and with any pain. Aspirin and ticagrelor on time.
+- <b>What is left out.</b> Metoprolol and every other medicine that slows the node.
+- <b>When you have to act.</b> He is dizzy, pale or confused, the systolic pressure is below 90 mmHg, or the pain is back. Then a 12-lead EKG at once, and atropine 1 mg if the pulse is slow.
+- <b>What is still open.</b> The ultrasound of his heart, the decision about metoprolol, and the help to stop smoking.
+
+? A 55-year-old woman with a stent in her right coronary artery is well again on the third day. Every P wave has its beat, and her left ventricle is strong. Her daughter asks why she does not receive a beta blocker, "like grandpa did". What is the best answer? | Metoprolol, yes or no | g2=Her kind of heart
++ Newer trials found no clear gain for people with a strong heart || Grandpa's treatment comes from a time before stents. Today the left ventricle decides, and hers is strong.
+- Beta blockers are forbidden for life after any block of the AV node || They are left out while the node is ill. Later they can be given if there is a good reason.
+- It was forgotten, and the first tablet should be given right away || Three days without it after a block in the node is a decision and not a mistake.
+- Ticagrelor does the same work, so she needs only one of the two || Ticagrelor calms the platelets, and a beta blocker slows the heart. Neither can replace the other.
+
+# Remember
+## His case in one minute | heart/avnode/3=The third wait, then a gap
+Last night the artery that supplies his lower wall and his AV node was closed for some hours. The muscle lost a part of its cells. The node lived on, but it is swollen, and adenosine and the vagus nerve pull on it. Ticagrelor adds a little.
+So each wave waits longer than the one before: 0.20, 0.30, 0.36 seconds. The fourth is lost, the node rests, and it begins anew. His pulse says it in its own way: three beats, a rest.
+He feels well, his pressure is good, and his beats are narrow. Nothing has to be fought here. It has to be watched, metoprolol has to wait, and the stent has to stay open.
+
+## What to take with you | g6=The lower wall of his heart
+- <b>Compare the PR interval before the hole with the one after it.</b> Longer before, shorter after: the tired node. The same: the sick wires.
+- <b>The beats move closer together before the hole,</b> because the steps of the wait become smaller.
+- <b>Lower wall: the node, mostly for days. Front wall: the wires, often for good.</b>
+- <b>Two brakes, two keys.</b> Atropine opens the brake of the nerve, theophylline the brake of adenosine.
+- <b>Treat the man and not the strip.</b> Without complaints and with a good pressure, watching is the treatment.
+- <b>Ticagrelor can slow the node and can make the breath short.</b> It is changed if necessary, but never just stopped.
+
+? A 24-year-old woman who runs long distances wears a recorder for a school of medicine. Between 2 and 5 a.m. it shows groups of beats with a growing PR interval and then a single lost beat. She has no complaints and no medicines. What do you tell her? | The same strip in a healthy heart | g2=Her kind of heart
++ It is normal in her sleep, and nothing has to be done || At night the vagus nerve is strong, and in endurance athletes it is stronger still. The node rests now and then. By day, when she runs, every wave gets through.
+- She has had a silent heart attack in the lower wall || Without pain, at 24 and only during sleep, this is very unlikely. The nerve explains it completely.
+- She should stop running until a pacemaker has been placed || A pacemaker would treat a strip and not an illness. She has neither complaints nor a sick wire.
+- She needs atropine every evening before she goes to bed || It would dry her mouth, keep her awake and speed up her heart, for a finding that harms nobody.
