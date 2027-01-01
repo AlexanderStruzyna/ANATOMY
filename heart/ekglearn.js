@@ -3,7 +3,7 @@
 // has none yet gets steps from the words of the rhythm library. ekg.js runs the strip and the heart, this file builds the panel.
 // A step: {t: title, v: view, l: names on the heart, r: rhythm or story, b: beat, a, z: from, to, s: seconds, live, m: marks on the strip, ph: part of a beat, p: words, why, ekg, go: [other rhythm, words]}
 import {phasesOf, ODD} from './ekgphase.js?v=931';
-import * as ES from './ekgstage.js?v=1025';
+import * as ES from './ekgstage.js?v=1027';
 
 let DATA = null, SRC = {}, wait = null;
 export const load = () => wait ||= import('./ekgsteps.js?v=1003').then(m => { SRC = m.SRC; return DATA = m.DATA; }).catch(e => { console.warn('EKG steps', e); wait = null; return DATA = {}; });

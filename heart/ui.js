@@ -1,9 +1,9 @@
 import {THREE, S, U, LAYERS, VIEWS, init, tick, setView, flyTo, setCut, moveCut, applyVis, pickAt, get, setAorticOpen, mitralShape, stopFly, aimLight, warm, defaultDist, project, setShift, skipNextRender} from './core.js?v=931';
 import * as LES from './lesion3d.js?v=931';
 import * as __C from './core.js?v=931'; window.__simC = __C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
-import {Engine, Monitor, Live12, RHYTHMS, LEADS, ST_SETS, draw12, PACED, EXTRA as EKX} from './rhythm.js?v=1025';
+import {Engine, Monitor, Live12, RHYTHMS, LEADS, ST_SETS, draw12, PACED, EXTRA as EKX} from './rhythm.js?v=1027';
 import {RX, DX} from './explain.js?v=931';
-import {SCEN, GROUPS} from './scen.js?v=1025';
+import {SCEN, GROUPS} from './scen.js?v=1027';
 import {PT} from './patients.js?v=1025';
 window.__heartPT = PT;   // patient stories, also read by walkheart.js
 // words the shared case search (casefind.js) also matches: summary, story, findings, diagnosis
@@ -17,10 +17,10 @@ import * as FLOW from './flow.js?v=931';
 import {MEDS, MED_GROUPS, applyMeds, rhythmEffect} from './meds.js?v=931';
 import {IMG} from './images.js?v=931';
 import {STUDY} from './study.js?v=990';
-import * as L3 from './leads3d.js?v=1025';
-import {PEARL, together} from './pearls.js?v=931';
-import {LEADDIR, leadOf} from './rhythm.js?v=1025';
-import {CH, PROC, LEVELS, actName, actInfo} from './challenge.js?v=931';
+import * as L3 from './leads3d.js?v=1027';
+import {PEARL, together} from './pearls.js?v=1027';
+import {LEADDIR, leadOf} from './rhythm.js?v=1027';
+import {CH, PROC, LEVELS, actName, actInfo} from './challenge.js?v=1027';
 import * as CL from './clot.js?v=931';
 import * as HS from './sounds.js?v=931';
 import * as DRP from './drips.js?v=931';
@@ -1357,7 +1357,7 @@ function read12() {
     const why = b.biv ? 'biventricular paced: positive V1, negative lead I' : b.pace ? 'RV paced: LBBB-like with a superior axis' : r === 'vt' ? 'ventricular tachycardia: no RS complex in the chest leads, positive aVR, AV dissociation' : m.lbbb ? 'left bundle branch block: broad R in I, aVL, V5, V6, deep QS in V1, no septal q waves, ST-T opposite to the QRS' : m.rbbb ? 'right bundle branch block: rSR′ in V1, wide slurred S in I and V6' + (m.lafb ? '; with left anterior fascicular block (left axis): bifascicular block' : '') : m.peakedT ? 'hyperkalemia widens the QRS' : m.delta ? 'pre-excitation (delta wave)' : r === 'chb' ? 'ventricular escape rhythm' : 'intraventricular delay';
     out.push(`<b>QRS:</b> ${wide ? 'wide (120 ms or more): ' + why : 'narrow (under 120 ms): normal conduction through the His-Purkinje system'}.`);
     if (!wide && b.p != null) out.push(`<b>PR:</b> about ${Math.round((b.pr || 0.16) * 1000)} ms${b.pr > 0.2 ? ' (prolonged: first-degree block)' : m.delta ? ' (short, with a delta wave)' : ''}.`);
-    const rr = 60 / Math.max(eng.hr, 30), qt = Math.min(0.48, 0.4 * Math.sqrt(rr)) * (m.longQT ? 1.35 : 1) * (m.dig ? 0.85 : 1) + 0.04, qtc = qt / Math.sqrt(rr);
+    const rr = 60 / Math.max(eng.hr, 30), qt = m.longST ? 0.51 * Math.sqrt(rr) : Math.min(0.48, 0.4 * Math.sqrt(rr)) * (m.longQT ? 1.35 : 1) * (m.dig ? 0.85 : 1) + 0.04, qtc = qt / Math.sqrt(rr);
     if (!b.wide) out.push(`<b>QT:</b> about ${Math.round(qt * 1000)} ms, QTc about ${Math.round(qtc * 1000)} ms${qtc > 0.5 ? ' (long: torsades risk, check K, Mg and QT-prolonging drugs)' : qtc > 0.46 ? ' (borderline long)' : ''}.${m.uWave ? ` With the U wave behind the T it measures about ${Math.round((qt - 0.04) * 1300 + 80)} ms (the QU interval), which is easily taken for a long QT.` : ''}`);
   }
   if (eng.st?.v) {
@@ -1371,7 +1371,7 @@ function read12() {
   if (m.invTV) extra.push('deep T inversion in V1 to V4 (Wellens pattern: critical proximal LAD stenosis)'); if (m.invT) extra.push('widespread T wave inversion'); if (m.lowVolt) extra.push('low voltage'); if (m.alternans) extra.push('electrical alternans: QRS height alternates beat to beat (large effusion)');
   if (m.brugada) extra.push('type 1 Brugada pattern: coved ST elevation of 2 mm or more falling into an inverted T in V1 and V2'); if (m.wellA) extra.push('biphasic T waves in V2 and V3 (Wellens type A: critical proximal LAD stenosis)');
   if (m.dewinter) extra.push('upsloping ST depression at the J point in V1 to V6 with tall symmetric T waves (de Winter: a STEMI equivalent, proximal LAD occlusion)'); if (m.delta) extra.push('short PR with a slurred upstroke (delta wave): pre-excitation (WPW)');
-  if (m.jwave) extra.push('Osborn (J) waves: hypothermia'); if (m.dig) extra.push('scooped ST depression ("reverse tick"): digoxin effect'); if (m.uWave) extra.push('flat T waves, ST segments that sag about 1 mm, and U waves taller than the T in V2 and V3 (low potassium)');
+  if (m.jwave) extra.push('Osborn (J) waves: hypothermia'); if (m.dig) extra.push('scooped ST depression ("reverse tick"): digoxin effect'); if (m.longST) extra.push('long flat ST segment in front of a T wave of normal shape (low calcium)'); if (m.uWave) extra.push('flat T waves, ST segments that sag about 1 mm, and U waves taller than the T in V2 and V3 (low potassium)');
   if (extra.length) out.push('<b>Other findings:</b> ' + extra.join('; ') + '.');
   return out;
 }

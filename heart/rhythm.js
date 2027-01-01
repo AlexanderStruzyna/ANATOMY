@@ -313,8 +313,8 @@ export class Engine {
       if (r === 'junc' && !m.pdis) add(P_RETRO, 0.13 * g(x, 0.1, 0.02));
       if (r === 'svt') add(P_RETRO, 0.12 * g(x, 0.075, 0.012));
       if (b.rp) add(P_RETRO, 0.16 * g(x, b.rp, 0.018));
-      // ST segment and T wave
-      const tc = qt * 0.78, tw = m.peakedT ? 0.034 : 0.055, plat = smooth(x, 0.07, 0.1) * (1 - smooth(x, tc + 0.02, tc + 0.12));
+      // ST segment and T wave. longST (low calcium): the T keeps its height and width and only comes later, after a longer flat ST. It ends at a QTc of 510 ms (0.42 s at 88 a minute)
+      const tc = m.longST ? 0.51 * Math.sqrt(rr) - 0.11 : qt * 0.78, tw = m.peakedT ? 0.034 : 0.055, plat = smooth(x, 0.07, 0.1) * (1 - smooth(x, tc + 0.02, tc + 0.12));
       let tv = T_NORM;
       if (m.oldant) tv = T_OLD; else if (m.lbbb) tv = T_LBBB; else if (m.lvh) tv = T_STRAIN; else if (m.invT) tv = T_INV; else if (m.invTV) tv = T_WELL; else if (m.s1q3t3) tv = T_RVS;
       let ta = (m.peakedT ? 2.6 : m.oldant ? 0.4 : 1) * (m.dig ? 0.45 : m.uWave ? 0.25 : 1);

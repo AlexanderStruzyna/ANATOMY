@@ -76,7 +76,7 @@ export const SCEN2 = [
  tx:[{label:'Synchronized cardioversion', seq:[{rhythm:'nsr', hr:78, t:1.2}], set:{rhythm:'nsr', hr:78, vit:{hr:78, sbp:116, dbp:70, ci:2.6, svo2:66}}, note:'Sinus restored. Steroids and an ICD prevent recurrence and sudden death.'}]},
 
 {id:'hypoca', g:'Electrolytes, drugs and pacing', title:'Tingling lips and cramps after thyroid surgery: low calcium and a long QT', rhythm:'nsr', hr:88,
- vit:V({hr:88, sbp:124, dbp:76}), lead:'II', mods:{longQT:true}, vis:{}, view:'front',
+ vit:V({hr:88, sbp:124, dbp:76}), lead:'II', mods:{longST:true}, vis:{}, view:'front',
  sum:'A day after total thyroidectomy, a 50-year-old has tingling around the mouth and in the fingers and painful hand spasms. Corrected calcium is 6.9 mg/dL.',
  find:['QT prolonged by a long ST segment (T wave itself normal)', 'Chvostek and Trousseau signs, perioral tingling, carpopedal spasm', 'Severe: laryngospasm, seizures, heart failure'],
  mgmt:['Symptomatic: calcium gluconate 10% 10 to 20 mL IV over 10 minutes, then an infusion', 'Check and replace magnesium (low magnesium blocks PTH)', 'Oral calcium and calcitriol for post-surgical hypoparathyroidism'],
