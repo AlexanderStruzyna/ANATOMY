@@ -90,7 +90,7 @@ no source was found or read, and places where the simulator and the text could d
 - That his program against loops was switched off before is my reading of the simulator's treatment ("turn on PMT detection").
 - Pressures, cardiac index and SvO2 after the magnet and after the new settings come from the simulator.
 
-## heart:lvaneur
+## heart:lvaneur (pull request 623)
 
 - No cited source for: the usual ranges in the table, "a living outer layer holds the scar", the pull in the wall with its example numbers (the formula is pressure x radius ÷ (2 x thickness); his wall was never
   measured), 15 mL for the part that stays in the bulge (example), "nothing can move a clot out of a scar faster", the smile, arms and sentence before the shock, the order of the steps of the shock,
