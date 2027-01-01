@@ -6724,4 +6724,318 @@ S.push({id: 'splitwall', sim: 'heart', lv: 'Organ', title: 'Blood in the wall of
   }
 });
 
+// ---- heart:atypmi: a heart attack with no pain, because the nerve that should report it is worn out (2027-01-01, for the lesson modules)
+S.push({id: 'quietheart', sim: 'heart', lv: 'Organ', title: 'A heart attack that never hurt',
+  zin: 'myo-ap', zout: 'organ',
+  kw: /silent|no chest pain|atypical|diabetic neuropathy|referred|vagal|bradycardia|inferior/i,
+  src: [['142,445 of 434,877 arrived without chest pain: who they were and what happened to them (JAMA 2000)', P('10866870')],
+    ['What long diabetes does to the nerves of the heart (Circulation 2007)', P('17242296')],
+    ['Most of the vagal endings sit in the bottom wall: why it slows the heart (Circulation 1983)', P('6825235')],
+    ['The 2021 guideline on chest pain, which asks for plain words instead of "atypical"', P('34756653')],
+  ],
+  steps: [{t: 'The artery at the bottom closes', d: '<b>What you see:</b> her heart from the front, with the <b>right coronary artery</b> running down the groove on the right side of the heart and around onto the bottom wall. It feeds that bottom wall and, in most people, the sinus node and the AV node as well. A clot has closed it, and the muscle beyond is turning pale.<br><b>How long it has been closed:</b> her symptoms started at 6 a.m. and she arrived at 4 p.m. That is <b>ten hours</b>, and by then most of the muscle in that territory is already dead. Her troponin I is 6.4 ng/mL, her ST segments are up 2 mm in II, III and aVF, and the line in aVL is pulled down.<br><b>Why she waited:</b> she felt tired, sweaty and sick with what she thought was indigestion, and nothing hurt. Her granddaughter brought her in.<br><b>How common that is:</b> of 434,877 people with a heart attack, <b>142,445 (33%) had no chest pain at all</b>. They were seven years older, more often women, and more often had diabetes. They took 7.9 hours to reach hospital instead of 5.3.'},
+    {t: 'How a heart normally reports pain', d: '<b>What you see:</b> a healthy pain nerve, magnified, where it ends among the muscle cells. Muscle with no oxygen cannot burn sugar properly, so it makes <b>acid</b>, and it releases <b>bradykinin</b> and adenosine. Those land on the bare ending of the nerve, open its channels, and it fires.<br><b>Where the signal goes:</b> up the nerve with the sympathetic fibers, into the spinal cord at the level of the first to the fifth chest segments, up the cord, and into the brain, which reports it as a heavy pressure in the chest.<br><b>Why it is only a rough report:</b> the heart has nothing like the fine nerve supply of the skin. It has few endings and they are spread thin, which is why cardiac pain is hard to point to with a finger, and why it is so often felt somewhere else entirely.<br><b>This is the system that is supposed to warn her</b>, and it is the one part of her that has been failing quietly for years.'},
+    {t: 'Her nerve, after 25 years of high sugar', d: '<b>What you see:</b> the same nerve in her. It is <b>thin and patchy</b>, its insulating sheath broken in places, with lengths of it simply gone. The tiny vessel that feeds the nerve itself is narrowed, so the nerve is short of oxygen even when nothing else is wrong.<br><b>Why:</b> 25 years of diabetes with an A1c of <b>9.4%</b>. High sugar damages nerves in two ways at once: it poisons them directly, and it narrows the little vessels that keep them alive. The longest nerves go first, which is why she has lost feeling in both feet; the nerves of the heart go the same way.<br><b>What reaches the brain:</b> a few signals out of many. Not enough to be read as pain, but enough to be read as something wrong: <b>tired, sweaty, sick</b>.<br><b>This is why she is on gabapentin</b>, a drug for damaged nerves. Her record already said her nerves were failing; it was simply not joined up with her heart.'},
+    {t: 'Why the upper back, and why "indigestion"', d: '<b>What you see:</b> the spinal cord where the few surviving signals arrive. The fibers from the heart end on <b>the same cord cells</b> that take the skin of the upper back and chest, and the fibers from the upper belly land a segment or two below.<br><b>What the brain makes of it:</b> the brain has no separate line from the heart and has never learned to read one. It assigns the signal to the place it usually comes from, so it is felt as <b>an ache between the shoulder blades</b> or as <b>indigestion</b>.<br><b>Her bottom wall makes that worse:</b> it sits on the diaphragm, next to the stomach, and its nerves enter the cord at the same levels as the upper belly. A heart attack of the bottom wall is the one that most often feels like the stomach.<br><b>So her "indigestion" is not a wrong guess</b>: it is exactly what this wiring produces. The mistake would be to treat it as a stomach and not take a tracing.'},
+    {t: 'The same wall slows her heart', d: '<b>What you see:</b> why her rate is <b>54</b>. The bottom wall of the heart carries most of the endings that belong to the <b>vagus nerve</b>, the brake on the heart. When that wall is starved and stretched, those endings fire, the brake comes on hard, and the sinus node slows while the vessels widen and the pressure falls. Her blood pressure is 108/66.<br><b>And there is a second reason:</b> the same right coronary artery feeds the sinus node and the AV node in most people, so both are short of blood at the same time. Slowing from the reflex and slowing from a starved node arrive together.<br><b>What to do about it:</b> not much, if she is perfusing. Atropine if the rate is low enough to drop her pressure or her consciousness. The thing to avoid is nitroglycerin before looking at the right-sided leads, because if the right ventricle is involved too, she depends on filling and her pressure will fall through the floor.<br><b>Her numbers now:</b> 54 a minute, 108/66, output <b>4.1 L/min</b>, index <b>2.3</b>, mixed venous oxygen 62%.'},
+    {t: 'The artery open again', d: '<b>What you see:</b> a wire through the clot, a balloon, a stent, and the bottom wall pink again at the edges. Her rate climbs to <b>72</b>, her pressure to <b>118/70</b>, output to <b>4.9 L/min</b>, index <b>2.7</b>: the brake lets go as the wall is fed, and the nodes get their blood back.<br><b>What does not come back:</b> the muscle that died in ten hours. That is the cost of a warning system that could not speak.<br><b>The number that matters for the next patient:</b> people who arrive without chest pain are far less likely to be given clot treatment, aspirin or a beta blocker, and <b>23 of every 100 died in hospital, against 9 of every 100</b> who arrived with pain. Almost none of that gap is about the size of the infarction; it is about the delay.<br><b>What to take from her:</b> in a woman, an older person or someone with long diabetes, tiredness, sweating, sickness or an ache in the back is reason enough for a tracing within ten minutes. Do not wait for pain that the nerve can no longer send.'}],
+  draw(G) { const c = G.ctx, T = G.TAU, D = this.D = this.D || {step: -1, at: 0};
+    if (D.step !== G.step) { D.step = G.step; D.at = G.t; }
+    const since = G.t - D.at, n = G.step, sh = (a, b) => G.narrow ? b : a,
+      cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lp = (a, b, u) => a + (b - a) * u;
+    G.bg('#151b24', '#070b10');
+    // on a narrow frame only two or three labels are left, so they are written larger
+    const LB = (x, y, t, lx, ly, o = {}) => G.label(x, y, t, lx, ly, G.clean ? Object.assign({}, o, {fs: (o.fs || 15) * 1.32}) : o);
+    const PALE = '#cfa9a2', MUS = '#8e2834', NRV = '#ffe9a8', SICK = '#b5a177';
+    // a box with a title and lines of text
+    const panel = (x, y, w, lines, ttl, col) => { const h = 22 + lines.length * 22 + (ttl ? 16 : 0);
+      c.fillStyle = 'rgba(8,16,22,.92)'; c.beginPath(); c.roundRect(x, y, w, h, 10); c.fill(); G.taken(x, y, w, h);
+      c.strokeStyle = G.rgba(col, .5); c.lineWidth = 1.5; c.stroke();
+      if (ttl) G.text(x + 12, y + 22, ttl, {al: 'left', fs: 12, col: col, raw: 1});
+      lines.forEach(([s, cc], i) => G.text(x + 12, y + (ttl ? 48 : 26) + i * 22, s, {al: 'left', fs: 13, col: cc || wt, raw: 1}));
+      return h; };
+    // her heart from the front: the right coronary artery runs down the right groove and around onto the bottom wall
+    const frontHeart = (cx, cy, R, pale) => {
+      const path = () => { c.beginPath(); c.moveTo(cx - R * .54, cy - R * .76);
+        c.bezierCurveTo(cx - R * 1.02, cy - R * .34, cx - R * .86, cy + R * .44, cx - R * .14, cy + R * .95);
+        c.bezierCurveTo(cx + R * .44, cy + R * .6, cx + R * .88, cy + R * .16, cx + R * .78, cy - R * .46);
+        c.bezierCurveTo(cx + R * .66, cy - R * .92, cx - R * .06, cy - R * 1.0, cx - R * .54, cy - R * .76); c.closePath(); };
+      c.fillStyle = '#b4565e'; c.beginPath(); c.roundRect(cx - R * .08, cy - R * 1.46, R * .3, R * .76, R * .14); c.fill();   // aorta
+      c.fillStyle = '#5a7fa8'; c.beginPath(); c.roundRect(cx - R * .5, cy - R * 1.36, R * .3, R * .66, R * .14); c.fill();    // pulmonary artery
+      c.fillStyle = '#9c3c46'; c.beginPath(); c.ellipse(cx - R * .62, cy - R * .64, R * .3, R * .24, -.3, 0, T); c.fill();    // right atrium
+      c.fillStyle = MUS; path(); c.fill();
+      c.save(); path(); c.clip();
+      for (let q = 0; q < 4; q++) { c.fillStyle = G.rgba(PALE, .3 * pale);                      // the bottom wall, going pale, its edge soft
+        c.beginPath(); c.ellipse(cx + R * .02, cy + R * .86, R * (.98 - q * .05), R * (.52 - q * .05), -.1, 0, T); c.fill(); }
+      c.strokeStyle = 'rgba(255,196,186,.17)'; c.lineWidth = 2.6;                                // muscle fibers running round the heart
+      for (let i = 0; i < 13; i++) { const yy = cy - R * .92 + i * R * .16; c.beginPath();
+        c.moveTo(cx - R * 1.1, yy); c.quadraticCurveTo(cx, yy + R * .22, cx + R * 1.1, yy - R * .08); c.stroke(); }
+      c.strokeStyle = 'rgba(232,206,150,.17)'; c.lineWidth = R * .07; c.lineCap = 'round';       // fat in the groove between the ventricles
+      c.beginPath(); c.moveTo(cx + R * .18, cy - R * .74); c.quadraticCurveTo(cx + R * .06, cy + R * .16, cx - R * .08, cy + R * .78); c.stroke();
+      c.strokeStyle = 'rgba(150,50,54,.4)'; c.lineWidth = R * .03;                                  // and the artery that runs down it
+      c.beginPath(); c.moveTo(cx + R * .18, cy - R * .74); c.quadraticCurveTo(cx + R * .06, cy + R * .16, cx - R * .08, cy + R * .78); c.stroke();
+      c.restore();
+      c.strokeStyle = '#c0666c'; c.lineWidth = 4; path(); c.stroke();
+      return {cx, cy, R, rca: [[cx - R * .22, cy - R * .6], [cx - R * .64, cy - R * .24], [cx - R * .54, cy + R * .3],
+        [cx - R * .06, cy + R * .64], [cx + R * .42, cy + R * .4]]}; };
+    // a heart muscle cell: cross striations, the discs where cells join, one nucleus
+    const myocyte = (x, y, w, h, col) => { c.save();
+      c.fillStyle = col; c.beginPath(); c.roundRect(x, y, w, h, h * .34); c.fill();
+      c.save(); c.beginPath(); c.roundRect(x, y, w, h, h * .34); c.clip();
+      c.strokeStyle = 'rgba(255,255,255,.15)'; c.lineWidth = 3;
+      for (let q = 0; q * 12 < w; q++) { c.beginPath(); c.moveTo(x + 7 + q * 12, y); c.lineTo(x + 7 + q * 12, y + h); c.stroke(); }
+      c.strokeStyle = 'rgba(120,36,46,.9)'; c.lineWidth = 6;
+      c.beginPath(); c.moveTo(x + w - 7, y); c.lineTo(x + w - 7, y + h); c.stroke(); c.restore();
+      c.strokeStyle = 'rgba(255,200,190,.45)'; c.lineWidth = 2; c.beginPath(); c.roundRect(x, y, w, h, h * .34); c.stroke();
+      c.fillStyle = '#51306f'; c.beginPath(); c.ellipse(x + w * .4, y + h * .5, w * .08, h * .24, 0, 0, T); c.fill(); c.restore(); };
+    // a nerve: a fiber with its sheath, endings at one end, signals running along it. sick = how worn out it is
+    const nerve = (x0, y0, x1, y1, sick, spikes) => {
+      const seg = 40, pts = []; for (let i = 0; i <= seg; i++) { const u = i / seg;
+        pts.push([lp(x0, x1, u), lp(y0, y1, u) + Math.sin(u * 7 + x0) * 5]); }
+      c.strokeStyle = G.mix(NRV, '#4a4236', sick * .7); c.lineWidth = 9 - sick * 4; c.lineCap = 'round';
+      c.beginPath(); c.moveTo(pts[0][0], pts[0][1]); for (const p of pts) c.lineTo(p[0], p[1]); c.stroke();
+      for (let i = 2; i < seg - 1; i += 4) { if (sick > .2 && hash(i + 3) < sick * .7) continue;     // the sheath, in lengths
+        c.strokeStyle = G.mix('#fff6e0', '#6a5a3a', sick * .6); c.lineWidth = 13 - sick * 5;
+        c.beginPath(); c.moveTo(pts[i][0], pts[i][1]); c.lineTo(pts[i + 2][0], pts[i + 2][1]); c.stroke(); }
+      for (const s of spikes || []) { const p = pts[Math.min(seg, Math.round((s % 1) * seg))]; G.dot(p[0], p[1], 7, '#ffd23c', 14); }
+      return pts; };
+    // the brain, seen from the side
+    const brain = (bx, by, r) => { c.fillStyle = '#c9b6c4'; c.beginPath(); c.ellipse(bx, by, r, r * .78, -.2, 0, T); c.fill();
+      c.strokeStyle = 'rgba(90,70,86,.6)'; c.lineWidth = 2.6;
+      for (let i = 0; i < 5; i++) { c.beginPath(); c.moveTo(bx - r * .8 + i * r * .33, by - r * .62);
+        c.quadraticCurveTo(bx - r * .62 + i * r * .33, by, bx - r * .8 + i * r * .33, by + r * .62); c.stroke(); }
+      c.fillStyle = '#b09aa8'; c.beginPath(); c.ellipse(bx + r * .62, by + r * .52, r * .28, r * .2, -.3, 0, T); c.fill(); };
+    // the spinal cord cut across, dorsal horn up and to the left
+    const cord = (sx, sy, R) => { c.fillStyle = '#ddd2c6'; c.beginPath(); c.ellipse(sx, sy, R, R * .88, 0, 0, T); c.fill();
+      c.strokeStyle = 'rgba(120,108,96,.85)'; c.lineWidth = 3; c.stroke();
+      c.strokeStyle = '#8a7d72'; c.lineCap = 'round'; c.lineJoin = 'round'; c.lineWidth = R * .3;
+      for (const s of [-1, 1]) { c.beginPath(); c.moveTo(sx + s * R * .26, sy - R * .4);             // the narrow horn that takes the incoming fibers
+        c.quadraticCurveTo(sx + s * R * .14, sy - R * .18, sx + s * R * .1, sy);
+        c.quadraticCurveTo(sx + s * R * .2, sy + R * .18, sx + s * R * .38, sy + R * .28); c.stroke(); }
+      c.lineWidth = R * .2; c.beginPath(); c.moveTo(sx - R * .1, sy); c.lineTo(sx + R * .1, sy); c.stroke();
+      c.fillStyle = '#5f554d'; c.beginPath(); c.arc(sx, sy, R * .07, 0, T); c.fill(); };
+
+    if (n === 0) {                                          // ---- the artery at the bottom closes
+      const pale = cl((since - 1) / 4), H = frontHeart(sh(250, 290), sh(300, 290), sh(160, 180), pale);
+      G.duct(H.rca, 7, {wall: '#c4666a', lum: '#5a0e16', wt: 5});
+      const b = G.along(H.rca, .45);
+      for (let i = 0; i < 6; i++) { const u = ((G.t * .22 + i / 6) % 1) * .4;                      // blood stops at the clot
+        const q = G.along(H.rca, u); if (q) G.rbc(q[0], q[1], 8, i, '#8e1a22', .9); }
+      c.fillStyle = '#6e0d14'; c.beginPath(); c.ellipse(b[0], b[1], 17, 12, .9, 0, T); c.fill();   // the clot
+      c.strokeStyle = 'rgba(255,120,110,.65)'; c.lineWidth = 2; c.stroke();
+      LB(b[0], b[1], sh('A clot in the right coronary artery', 'Clot in the right artery'), sh(130, 130), sh(96, 86), {col: rd});
+      LB(H.cx + H.R * .1, H.cy + H.R * .84, sh('The bottom wall, turning pale', 'The bottom wall, pale'),
+        sh(300, 320), sh(552, 556), {col: PALE});
+      G.label2(H.cx - H.R * .78, H.cy - H.R * .3, 'Right coronary artery', 130, 200, {col: '#ffb9a0'});
+      if (!G.clean) { const X = 430, Y = 84, W = 174;                                              // the clock
+        c.fillStyle = 'rgba(8,16,22,.92)'; c.beginPath(); c.roundRect(X, Y, W, 156, 10); c.fill(); G.taken(X, Y, W, 156);
+        c.strokeStyle = G.rgba(am, .5); c.lineWidth = 1.5; c.stroke();
+        const ccx = X + W / 2, ccy = Y + 64;
+        c.strokeStyle = am; c.lineWidth = 3; c.beginPath(); c.arc(ccx, ccy, 40, 0, T); c.stroke();
+        for (let i = 0; i < 12; i++) { const a = i / 12 * T; c.beginPath();
+          c.moveTo(ccx + Math.cos(a) * 33, ccy + Math.sin(a) * 33); c.lineTo(ccx + Math.cos(a) * 40, ccy + Math.sin(a) * 40); c.stroke(); }
+        c.lineWidth = 4; c.beginPath(); c.moveTo(ccx, ccy);
+        const hr = (G.t * .5) % 1; c.lineTo(ccx + Math.cos(hr * T - 1.57) * 24, ccy + Math.sin(hr * T - 1.57) * 24); c.stroke();
+        G.text(ccx, Y + 128, '10 hours closed', {fs: 16, col: am, raw: 1});
+        G.text(ccx, Y + 148, '6 a.m. to 4 p.m.', {fs: 12, col: '#9fb3c2', raw: 1});
+        panel(430, 262, 174, [['2 mm up in II, III, aVF'], ['aVL pulled down'], ['Troponin I 6.4 ng/mL', am],
+          ['Glucose 312, A1c 9.4%', am]], 'HER TRACING AND LABS', '#8fd8ff'); }
+    }
+    else if (n === 1) {                                     // ---- how a heart normally reports pain
+      const sp = []; for (let k = 0; k < 3; k++) { const u = ((since * .55 + k / 3) % 1); if (u > .02) sp.push(u); }
+      for (let i = 0; i < 3; i++) myocyte(sh(16, 12), sh(320, 340) + i * 80, 150, 58, G.mix(MUS, PALE, .45));
+      for (let i = 0; i < 9; i++) { const u = ((G.t * .35 + i / 9) % 1);                           // acid and bradykinin coming out
+        const yy = sh(350, 370) + (i % 3) * 80 + Math.sin(i * 2.1) * 9;
+        G.ion(sh(168, 164) + u * 80, yy, i % 3 === 0 ? 'H' : 'BK', i % 3 === 0 ? '#ff9a8a' : '#ffd23c', i % 3 === 0 ? 9 : 12, .9 * (1 - u * .35)); }
+      { const nx0 = sh(262, 258), ny0 = sh(400, 420);
+        c.strokeStyle = NRV; c.lineWidth = 4; c.lineCap = 'round';
+        for (let i = 0; i < 5; i++) { const a = -.9 + i * .45; c.beginPath();                      // the bare ending, branching in among the cells
+          c.moveTo(nx0, ny0); c.quadraticCurveTo(nx0 - 36, ny0 + Math.sin(a) * 44, nx0 - 64, ny0 + Math.sin(a) * 82); c.stroke(); }
+        nerve(nx0, ny0, sh(432, 428), sh(306, 318), 0, sp);
+        if ((since * 1.4) % 1 < .45) G.glow(nx0 - 40, ny0 + 16, 52, '#ffd23c', .3);
+        LB(nx0 - 34, ny0 + 26, sh('The bare ending: acid and bradykinin open its channels', 'The ending fires'),
+          sh(214, 300), sh(560, 560), {col: NRV, fs: 14}); }
+      { const sx = sh(480, 470), sy = sh(300, 312), R = sh(56, 60); cord(sx, sy, R);
+        G.dot(sx - R * .3, sy - R * .42, 8, '#ffd23c', 13);
+        G.label2(sx, sy + R * .9, 'Spinal cord, T1 to T5', 470, 400, {col: '#cfdbe4'});
+        const bx = sh(470, 462), by = sh(118, 126), r = sh(58, 62); brain(bx, by, r);
+        G.arrow(sx, sy - R * .95, bx + 4, by + r * .84, '#ffd23c', 3.6, .9);
+        LB(bx, by, sh('The brain calls it a heavy pressure in the chest', 'Felt as chest pressure'),
+          sh(300, 300), sh(44, 52), {col: '#ffd23c', fs: 14}); }
+      if (!G.clean) panel(16, 96, 300, [['Acid, from burning sugar without oxygen'], ['Bradykinin and adenosine'],
+        ['They open the channels of the ending'], ['The heart has few endings, spread thin', '#9fb3c2']], 'WHAT STARVED MUSCLE RELEASES', g1);
+    }
+    else if (n === 2) {                                     // ---- her nerve, after 25 years of high sugar
+      const sp = []; for (let k = 0; k < 3; k++) { const u = ((since * .5 + k / 3) % 1); if (u > .02 && u < .42) sp.push(u); }
+      for (let i = 0; i < 3; i++) myocyte(sh(16, 12), sh(320, 340) + i * 80, 150, 58, G.mix(MUS, PALE, .45));
+      for (let i = 0; i < 9; i++) { const u = ((G.t * .35 + i / 9) % 1);
+        const yy = sh(350, 370) + (i % 3) * 80 + Math.sin(i * 2.1) * 9;
+        G.ion(sh(168, 164) + u * 80, yy, i % 3 === 0 ? 'H' : 'BK', i % 3 === 0 ? '#ff9a8a' : '#ffd23c', i % 3 === 0 ? 9 : 12, .9 * (1 - u * .35)); }
+      { const nx0 = sh(262, 258), ny0 = sh(400, 420);
+        c.strokeStyle = G.mix(NRV, '#4a4236', .6); c.lineWidth = 3;
+        for (let i = 0; i < 3; i++) { const a = -.7 + i * .6; c.beginPath();                       // fewer endings, and thinner
+          c.moveTo(nx0, ny0); c.quadraticCurveTo(nx0 - 32, ny0 + Math.sin(a) * 40, nx0 - 56, ny0 + Math.sin(a) * 72); c.stroke(); }
+        const pts = nerve(nx0, ny0, sh(432, 428), sh(306, 318), .8, sp);
+        for (let i = 8; i < 34; i += 9) { c.strokeStyle = rd; c.lineWidth = 3;                     // the broken places
+          c.beginPath(); c.arc(pts[i][0], pts[i][1], 13, 0, T); c.stroke(); }
+        LB(pts[17][0], pts[17][1], sh('Thin and patchy, lengths of it gone', 'Thin and patchy'),
+          sh(260, 150), sh(216, 112), {col: rd, fs: 14});
+        { const vx = sh(284, 276), vy = sh(476, 498), VL = 190,
+            vpt = u => [vx + u * VL, vy - 30 * u * (1 - u) * 2 - 12 * u],
+            vwd = u => 15 - 11 * Math.exp(-Math.pow((u - .5) / .19, 2));
+          const side = (sg, wf) => { c.beginPath();
+            for (let i = 0; i <= 36; i++) { const u = i / 36, q = vpt(u); c.lineTo(q[0], q[1] + sg * vwd(u) * wf); }
+            for (let i = 36; i >= 0; i--) { const u = i / 36, q = vpt(u); c.lineTo(q[0], q[1] - sg * vwd(u) * wf); } c.closePath(); };
+          c.fillStyle = '#a8424c'; side(1, .5); c.fill();                                            // the wall of the vessel
+          c.fillStyle = '#3a0a10'; side(1, .26); c.fill();                                           // the channel left inside it
+          for (let i = 0; i < 4; i++) { const u = ((G.t * .18 + i / 4) % 1), q = vpt(u);              // a few cells squeezing through
+            G.rbc(q[0], q[1], Math.max(2.4, vwd(u) * .2), i, '#c8242c', .9); }
+          LB(vx + 92, vy - 24, sh('Its own little vessel is narrowed', 'Its own vessel is narrowed'),
+            sh(240, 300), sh(560, 556), {col: '#ff9a8a', fs: 14}); } }
+      { const bx = sh(496, 470), by = sh(150, 140), r = sh(54, 60); brain(bx, by, r);
+        for (let i = 0; i < 2; i++) { const u = ((since * .5 + i / 2) % 1);                         // only a trickle arrives
+          if (u < .6) G.dot(lp(sh(440, 420), bx - r * .6, u / .6), lp(sh(250, 250), by + r * .7, u / .6), 5, '#ffd23c', 9); }
+        LB(bx, by, sh('Not pain: tired, sweaty, sick', 'Tired, sweaty, sick'), sh(420, 330), sh(62, 44), {col: SICK, fs: 15}); }
+      if (!G.clean) panel(16, 96, 300, [['25 years of diabetes, A1c 9.4%'], ['High sugar poisons the nerve itself'],
+        ['and narrows the vessel that feeds it'], ['The longest nerves go first: her feet', '#9fb3c2']], 'WHY HER NERVE IS WORN OUT', am);
+    }
+    else if (n === 3) {                                     // ---- why the upper back, and why "indigestion"
+      const sx = sh(292, 286), sy = sh(244, 250), R = sh(92, 98);
+      { const src = [[sh(76, 70), sh(108, 96), '#ff6a5a', sh('From the heart', 'Heart')],
+          [sh(76, 70), sh(238, 238), '#8fd8ff', sh('Skin of the upper back', 'Upper back')],
+          [sh(76, 70), sh(368, 380), g1, sh('The upper belly', 'Upper belly')]];
+        const cell = [sx - R * .3, sy - R * .42];
+        src.forEach(([ix, iy, col, nm], i) => {
+          if (i === 0) { c.fillStyle = col; c.beginPath();                                          // a small heart
+            c.moveTo(ix, iy + 22); c.bezierCurveTo(ix - 30, iy - 2, ix - 20, iy - 26, ix, iy - 12);
+            c.bezierCurveTo(ix + 20, iy - 26, ix + 30, iy - 2, ix, iy + 22); c.fill(); }
+          else if (i === 1) { c.fillStyle = col; c.beginPath(); c.roundRect(ix - 24, iy - 18, 48, 36, 9); c.fill();   // a patch of skin
+            c.strokeStyle = 'rgba(10,20,30,.5)'; c.lineWidth = 2;
+            for (let q = 0; q < 3; q++) { c.beginPath(); c.moveTo(ix - 24, iy - 10 + q * 10); c.lineTo(ix + 24, iy - 10 + q * 10); c.stroke(); } }
+          else { c.fillStyle = col; c.beginPath(); c.ellipse(ix - 4, iy, 26, 18, .3, 0, T); c.fill();                  // a stomach
+            c.fillStyle = col; c.beginPath(); c.roundRect(ix + 14, iy - 4, 20, 9, 4); c.fill(); }
+          c.strokeStyle = col; c.lineWidth = 4; c.lineCap = 'round'; c.beginPath();                 // the fiber into the cord
+          c.moveTo(ix + 28, iy); c.quadraticCurveTo(sx - R * 1.1, (iy + cell[1]) / 2, cell[0], cell[1]); c.stroke();
+          const u = ((since * .7 + i / 3) % 1) * .92;
+          if (i !== 0 || u < .45) { const px = lp(ix + 28, cell[0], u), py = lp(iy, cell[1], u) + Math.sin(u * 3) * 7;
+            G.dot(px, py, 6, col, 10); }
+          if (!G.clean) { G.text(ix, iy + 42, nm, {fs: 13, col: col, raw: 1}); G.taken(ix - 80, iy + 30, 160, 20); } });
+        cord(sx, sy, R);
+        G.dot(cell[0], cell[1], 11, '#ffd23c', 16 * (((since * .8) % 1) < .35 ? 1 : .35));
+        LB(cell[0], cell[1], sh('One cord cell takes all three', 'One cell takes all three'),
+          sh(250, 230), sh(62, 556), {col: '#ffd23c', fs: 14}); }
+      { const bx = sh(500, 476), by = sh(278, 300), s = sh(.84, .92);                               // where she feels it: a back, from behind
+        c.save(); c.translate(bx, by); c.scale(s, s);
+        c.fillStyle = '#2b3442'; c.beginPath();
+        c.moveTo(-54, -116); c.quadraticCurveTo(0, -140, 54, -116); c.quadraticCurveTo(76, -60, 66, 30);
+        c.quadraticCurveTo(40, 130, 0, 136); c.quadraticCurveTo(-40, 130, -66, 30); c.quadraticCurveTo(-76, -60, -54, -116); c.closePath(); c.fill();
+        c.strokeStyle = 'rgba(150,170,190,.3)'; c.lineWidth = 2; c.stroke();
+        c.fillStyle = '#3a4656'; c.beginPath(); c.arc(0, -150, 30, 0, T); c.fill();                 // head
+        c.fillStyle = 'rgba(180,200,220,.18)'; c.beginPath();                                       // shoulder blades
+        c.ellipse(-30, -64, 20, 30, .2, 0, T); c.fill(); c.beginPath(); c.ellipse(30, -64, 20, 30, -.2, 0, T); c.fill();
+        const glow = .45 + .35 * Math.sin(since * 2.2);
+        c.fillStyle = G.rgba('#8fd8ff', .26 + glow * .34); c.beginPath(); c.ellipse(0, -62, 42, 32, 0, 0, T); c.fill();
+        c.fillStyle = G.rgba(g1, .24 + glow * .3); c.beginPath(); c.ellipse(0, 28, 36, 28, 0, 0, T); c.fill();
+        c.restore();
+        LB(bx, by - 62 * s, sh('An ache between the shoulder blades', 'Ache in the upper back'),
+          sh(400, 330), sh(56, 48), {col: '#8fd8ff', fs: 14});
+        LB(bx, by + 28 * s, sh('and "indigestion"', '"Indigestion"'), sh(460, 520), sh(470, 490), {col: g1, fs: 14}); }
+      if (!G.clean) panel(14, 428, 330, [['The brain has no separate line from the heart,'],
+        ['so it gives the signal to the place it'], ['usually comes from: the skin of the back.'],
+        ['Her bottom wall lies on the diaphragm,', am], ['next to the stomach. Hence "indigestion".', am]], 'WHY THE BRAIN GUESSES WRONG', '#8fd8ff');
+    }
+    else if (n === 4) {                                     // ---- the same wall slows her heart
+      const pulse = (since * 1.1) % 1, H = frontHeart(sh(252, 292), sh(334, 332), sh(150, 168), 1);
+      { const R = H.R, cx = H.cx, cy = H.cy;
+        for (let i = 0; i < 10; i++) { const u = i / 9;                                            // the vagal endings in the bottom wall
+          const ex = cx - R * .06 + (u - .5) * R * .92 + Math.sin(i * 2.3) * R * .04,
+            ey = cy + R * .34 + Math.sin(u * Math.PI) * R * .22 + Math.cos(i * 1.7) * R * .05;
+          G.dot(ex, ey, 6, '#8fd8ff', 11 * (pulse < .4 ? 1 : .3)); }
+        LB(cx, cy + R * .66, sh('Most of the vagus endings sit in this wall', 'Vagus endings, in this wall'),
+          sh(230, 300), sh(560, 560), {col: '#8fd8ff', fs: 14});
+        const sa = [cx - R * .52, cy - R * .66];                                                     // the sinus node
+        G.dot(sa[0], sa[1], 9, am, 14 * (pulse < .25 ? 1 : .4));
+        LB(sa[0], sa[1], sh('Sinus node: fed by the same artery', 'Sinus node'), sh(400, 300), sh(62, 56), {col: am, fs: 14});
+        brain(sh(68, 62), sh(62, 58), sh(36, 38));                                                   // the brainstem, where the vagus starts
+        const vg = [[sh(74, 68), sh(92, 90)], [sh(118, 110), sh(180, 190)], [cx - R * .94, cy - R * .16], [sa[0] - 30, sa[1] + 16]];
+        G.duct(vg, 5, {wall: '#7ec8f0', lum: '#14405a', wt: 3});
+        for (let i = 0; i < 4; i++) { const u = ((since * .5 + i / 4) % 1); const q = G.along(vg, u);  // the brake coming on
+          if (q) G.dot(q[0], q[1], 6, '#8fd8ff', 12); }
+        G.label2(vg[1][0], vg[1][1], 'The vagus nerve: the brake', 146, 250, {col: '#8fd8ff'}); }
+      if (!G.clean) { const X = 430, Y = 70, W = 174;                                                // the rate dial
+        c.fillStyle = 'rgba(8,16,22,.92)'; c.beginPath(); c.roundRect(X, Y, W, 172, 10); c.fill(); G.taken(X, Y, W, 172);
+        c.strokeStyle = G.rgba('#8fd8ff', .45); c.lineWidth = 1.5; c.stroke();
+        const dx = X + W / 2, dy = Y + 78;
+        c.strokeStyle = 'rgba(140,170,190,.35)'; c.lineWidth = 11; c.lineCap = 'round';
+        c.beginPath(); c.arc(dx, dy, 46, Math.PI * .75, Math.PI * 2.25); c.stroke();
+        c.strokeStyle = '#8fd8ff'; c.beginPath(); c.arc(dx, dy, 46, Math.PI * .75, Math.PI * .75 + Math.PI * 1.5 * ((54 - 30) / 110)); c.stroke();
+        G.text(dx, dy + 8, '54', {fs: 32, col: '#8fd8ff', w: 800, raw: 1});
+        G.text(dx, dy + 30, 'a minute', {fs: 12, col: '#9fb3c2', raw: 1});
+        G.text(dx, Y + 144, '108/66, output 4.1 L/min', {fs: 12, col: wt, raw: 1});
+        G.text(dx, Y + 164, 'index 2.3, SvO2 62%', {fs: 12, col: wt, raw: 1});
+        panel(430, 262, 174, [['No nitroglycerin until the'], ['right-sided leads are read:'], ['a starved right ventricle'],
+          ['lives on its filling.']], 'CARE HERE', rd); }
+    }
+    else { // n === 5                                       // ---- the artery open again
+      const wire = cl((since - .4) / 1.2), ball = cl((since - 1.7) / 1.1), open = cl((since - 2.9) / 1.6);
+      const H = frontHeart(sh(250, 290), sh(300, 290), sh(160, 180), 1 - open * .92);
+      { const pts = H.rca, b = G.along(pts, .45);
+        G.duct(pts, 7, {wall: '#c4666a', lum: '#5a0e16', wt: 5});
+        if (open < .3) { c.fillStyle = G.rgba('#6e0d14', 1 - open / .3); c.beginPath(); c.ellipse(b[0], b[1], 16, 11, .9, 0, T); c.fill(); }
+        if (wire > 0) { c.strokeStyle = '#dfe8ef'; c.lineWidth = 2.6; c.beginPath();                 // the wire
+          for (let i = 0; i <= 24; i++) { const q = G.along(pts, i / 24 * lp(.04, .55, wire)); if (q) c.lineTo(q[0], q[1]); } c.stroke(); }
+        if (ball > 0 && open < .7) { const sq = Math.sin(cl(ball) * Math.PI) * (1 - open);           // the balloon
+          c.fillStyle = G.rgba('#9fe8ff', .55 * (1 - open)); c.beginPath(); c.ellipse(b[0], b[1], 18 + sq * 10, 8 + sq * 8, .9, 0, T); c.fill(); }
+        if (open > .1) { c.strokeStyle = G.rgba('#e6eef5', cl(open * 2)); c.lineWidth = 2.6;         // the stent
+          for (let i = 0; i < 10; i++) { const u = .33 + i * .024, q = G.along(pts, u), q2 = G.along(pts, u + .012);
+            if (!q || !q2) continue; const a = Math.atan2(q2[1] - q[1], q2[0] - q[0]) + 1.57;
+            c.beginPath(); c.moveTo(q[0] + Math.cos(a) * 10, q[1] + Math.sin(a) * 10);
+            c.lineTo(q2[0] - Math.cos(a) * 10, q2[1] - Math.sin(a) * 10); c.stroke(); } }
+        for (let i = 0; i < 8; i++) { const u = ((G.t * .3 + i / 8) % 1) * (open > .3 ? 1 : .4);     // blood running through again
+          const q = G.along(pts, u); if (q) G.rbc(q[0], q[1], 8, i, '#c01828', .55 + open * .4); }
+        LB(H.cx + H.R * .16, H.cy + H.R * .84, sh('The bottom wall is pink again at the edges', 'Pink again at the edges'),
+          sh(300, 320), sh(552, 556), {col: '#ff9a8a', fs: 14});
+        LB(b[0], b[1], sh('Stent: the artery is open', 'Stent in'), sh(120, 120), sh(96, 86), {col: '#dfe8ef'}); }
+      if (!G.clean) { const X = 430, Y = 76, W = 174;
+        c.fillStyle = 'rgba(8,16,22,.92)'; c.beginPath(); c.roundRect(X, Y, W, 154, 10); c.fill(); G.taken(X, Y, W, 154);
+        c.strokeStyle = G.rgba(g1, .5); c.lineWidth = 1.5; c.stroke();
+        G.text(X + 12, Y + 24, 'HER NUMBERS NOW', {al: 'left', fs: 12, col: g1, raw: 1});
+        G.text(X + 96, Y + 44, 'before', {al: 'right', fs: 11, col: '#9fb3c2', raw: 1});
+        G.text(X + 162, Y + 44, 'after', {al: 'right', fs: 11, col: '#9fb3c2', raw: 1});
+        [['Rate', '54', '72'], ['BP', '108/66', '118/70'], ['Output', '4.1', '4.9'], ['Index', '2.3', '2.7']]
+          .forEach(([k, a, b2], i) => { const yy = Y + 66 + i * 22;
+            G.text(X + 12, yy, k, {al: 'left', fs: 12, col: '#9fb3c2', raw: 1});
+            G.text(X + 96, yy, a, {al: 'right', fs: 13, col: wt, raw: 1});
+            G.text(X + 162, yy, b2, {al: 'right', fs: 13, col: g1, raw: 1}); });
+        const X2 = 430, Y2 = 248, W2 = 174;
+        c.fillStyle = 'rgba(8,16,22,.92)'; c.beginPath(); c.roundRect(X2, Y2, W2, 206, 10); c.fill(); G.taken(X2, Y2, W2, 206);
+        c.strokeStyle = G.rgba(am, .5); c.lineWidth = 1.5; c.stroke();
+        G.text(X2 + 12, Y2 + 24, 'NO PAIN, WORSE ODDS', {al: 'left', fs: 12, col: am, raw: 1});
+        G.text(X2 + 12, Y2 + 48, 'Of 434,877 heart attacks,', {al: 'left', fs: 12, col: wt, raw: 1});
+        G.text(X2 + 12, Y2 + 68, '33 in 100 came with no pain.', {al: 'left', fs: 12, col: wt, raw: 1});
+        [['Came with pain', 9, g1], ['Came without pain', 23, rd]].forEach(([k, v, col], i) => { const yy = Y2 + 94 + i * 52;
+          G.text(X2 + 12, yy, k, {al: 'left', fs: 12, col: '#9fb3c2', raw: 1});
+          c.fillStyle = 'rgba(255,255,255,.08)'; c.beginPath(); c.roundRect(X2 + 12, yy + 8, 150, 16, 4); c.fill();
+          c.fillStyle = col; c.beginPath(); c.roundRect(X2 + 12, yy + 8, 150 * (v / 25), 16, 4); c.fill();
+          G.text(X2 + 12 + 150 * (v / 25) + 6, yy + 21, v + ' of 100', {al: 'left', fs: 12, col: col, raw: 1}); });
+        G.text(X2 + 12, Y2 + 198, 'died before they went home.', {al: 'left', fs: 12, col: '#9fb3c2', raw: 1}); }
+    }
+    // her own tracing: the bottom wall, lead III, slow until the artery is open
+    { const hr = n === 5 ? 72 : 54, per = 60 / hr, beats = [];
+      for (let k = 0; k < 14; k++) { const tt = D.at + (Math.floor((G.t - D.at) / per) - k) * per;
+        if (tt > 0) beats.push({t: tt, p: 1, st: n === 5 ? .03 : .11, tw: n === 5 ? 1 : 1.2}); }
+      G.ecg(620, 44, 356, 180, beats, G.narrow ? (n === 5 ? 'EKG III, 72/min' : 'EKG III, 54/min')
+        : ['EKG (lead III): 2 mm up, 54 a minute', 'EKG (lead III): her bottom wall, 54 a minute',
+          'EKG (lead III): 54 a minute, and still no pain', 'EKG (lead III): 54 a minute',
+          'EKG (lead III): the vagal brake, 54 a minute', 'EKG (lead III): 72 a minute, the line settling'][n]); }
+    { const rows = [[['Pulse 54, BP 108/66', '#8fd8ff'], ['2 mm up in II, III, aVF', rd], ['Troponin I 6.4, A1c 9.4%', am], ['Ten hours, and no pain at all', SICK]],
+      [['A healthy ending fires', g1], ['Acid, bradykinin, adenosine'], ['Into the cord at T1 to T5'], ['Felt as pressure in the chest', '#9fb3c2']],
+      [['Her nerve: 25 years of sugar', am], ['A1c 9.4%, no feeling in her feet'], ['Only a few signals arrive'], ['Read as tired, sweaty, sick', SICK]],
+      [['The same cord cell as the skin', '#8fd8ff'], ['Upper back, and the upper belly'], ['The bottom wall sits on the diaphragm'], ['So it feels like indigestion', '#9fb3c2']],
+      [['Pulse 54, BP 108/66', '#8fd8ff'], ['Output 4.1 L/min, index 2.3'], ['SvO2 62%, CVP 9'], ['Atropine only if she stops perfusing', rd]],
+      [['Pulse 72, BP 118/70', g1], ['Output 4.9 L/min, index 2.7'], ['Ten hours of muscle lost', am], ['23 of 100 die without pain, 9 with', rd]]][n];
+      G.readout(620, 262, 356, G.clean ? rows.slice(0, 3) : rows, 15); }
+  }
+});
+
 })();
