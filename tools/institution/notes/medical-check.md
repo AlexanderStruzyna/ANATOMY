@@ -721,3 +721,23 @@ No clinician has reviewed these pages. Points without a source that was read:
 - "Dull pain for some days after a stent": general knowledge, as the whole look-alike table.
 - "Call him after three days and after two weeks" is our suggestion.
 - The record says that up to 30% die of a closed stent. The newer numbers in the lesson are lower (7.9 of 100 in the hospital when it closes in the first month).
+
+## heart:lvthrombus (retired plumber, 69, stroke 10 days after a heart attack), PR 729, 2027-01-01
+- Height 178 cm and weight 85 kg were chosen. Body surface 2.05 m², from which 4.7 liters a minute, 53 mL a beat and 177 mL in the full ventricle are calculated.
+- The record gives only the total of 9 points on the NIH Stroke Scale. How the points are spread is our example, and the text says so.
+- It is not recorded whether he is right-handed, whether his forehead wrinkles, or whether a hand, a foot or the belly hurts.
+- That the thicker M2 branch is closed near its beginning is an assumption ("Suppose that").
+- The record names thrombectomy and no medicine that dissolves the clot. The reasons (a heart attack with raised ST segments ten days ago, a soft wall) are ours. The guideline of 2026 calls a STEMI in the past three months a relative contraindication and asks for a decision together with a heart specialist. Some teams would give tenecteplase to him.
+- The stroke guideline of 2026 was read in its editorial, its key points, a primer and search results, not in the full document.
+- The danger of a torn heart wall after such a medicine comes from 102 people, 47 of whom received it (older medicine, alteplase).
+- "In the first two weeks the injured wall is at its softest" and the three causes of a clot are general knowledge, without a source in the text.
+- The blood thinner after a stroke was tested in people with atrial fibrillation only. Its use for him (second CT, then within the first days when the injured area is small) is a transfer, and the text says so.
+- Apixaban does not have a clot in the ventricle on its US label. The dose is not given in the lesson.
+- Aspirin as a suppository and clopidogrel through a tube when he cannot swallow: clinical practice, no source in the text.
+- Examination every 15 minutes at first: general practice after a thrombectomy. The text leaves the exact plan to the stroke unit.
+- Aspirin ends after one to four weeks: guideline on heart attacks of 2025. "Rather the shorter time" after a stroke is our judgment.
+- Protection of the stomach with pantoprazole: as in the guideline of 2025, without a source on this page.
+- The swallowing numbers (2.4 against 5.4 of 100) compare hospitals and do not prove that the test alone is the reason.
+- The numbers on moving clots come from 1984 to 1990, before stents.
+- The sentence "the lower the systolic pressure below 140, the worse" holds for pressure that was lowered with medicine. His 128 is his own pressure. Whether it should be raised is not discussed.
+- "BE FAST", the sheet with three faces, the calendar and the handover are our own wording.

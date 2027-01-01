@@ -2799,7 +2799,7 @@ watch: Somebody will say that the line has perhaps stayed high since the first t
 ## What you find when you examine him | g2=His heart, cut open
 Two minutes are enough, and your hands can work while the others prepare him for the trip.
 find: His skin | Gray, cold and wet with sweat | His body is pouring out epinephrine, which shuts the vessels of the skin, so that the brain and the heart receive what is left
-find: A fourth heart sound (g6=His heart, 3D) | A soft, dull beat just before the first sound, heard best at the tip of the heart | Muscle without oxygen becomes stiff within minutes. When the atrium pushes blood against this stiff wall, you hear the blow
+find: A fourth heart sound (heart/stentclot/4=A look from the inside) | A soft, dull beat just before the first sound, heard best at the tip of the heart | Muscle without oxygen becomes stiff within minutes. When the atrium pushes blood against this stiff wall, you hear the blow
 find: Crackles at the bottom of both lungs | They come when he breathes in, and they do not go away when he coughs | The pulmonary artery occlusion pressure (PAOP), the pressure behind the left ventricle, is 20 mmHg instead of 6 to 12. It presses water into the air sacs
 find: Any place that bleeds | His record names only the nose. Look at the gums, the skin and the color of his stool as well | In the next hour his platelets will be switched off completely, so the team has to know what is bleeding already
 
@@ -2820,19 +2820,19 @@ For him this means that two things have to be looked for, and they need differen
 - "Chew an aspirin and call again in one hour" || The aspirin is a good thought. But an hour of waiting at home is an hour without an EKG, and nobody is there if she collapses.
 
 # Metal in the blood
-## A cage of metal holds the artery open | g6p=The stent
+## A cage of metal holds the artery open | heart/stentclot/0=Day 1
 A stent travels into the heart folded up on a small balloon. When the balloon is filled, the mesh unfolds and presses the old plaque against the wall. Then the balloon is let down and pulled out, and the mesh stays behind like the frame of a tent.
 His wires carry a thin coating that releases a medicine for some months. It slows down the growth of cells. Without it the wall would heal so eagerly that in many people a scar would narrow the channel again, and this is why these coated stents, called drug-eluting stents, are used nearly everywhere.
 The advantage has a price. The cells that could close the channel belong to the same family as the cells that are supposed to cover the metal, and the medicine slows down both of them [stentheal11]. So the wires stay bare for longer, and bare metal is a foreign body for the blood.
 
-## Cells pave over the wires | blood/plug/0=A healthy lining
+## Cells pave over the wires | heart/stentclot/1=Day 14
 From the edges, and from small islands between the wires, a layer of flat cells creeps over the metal. Where it has closed, the blood touches living tissue again, and platelets float past without interest. With light inside the artery this work can be counted wire by wire.
 num: 26 to 42 of 100 | wires were covered two weeks after a stent for a heart attack | 47 people with two kinds of stent | stemiheal18
 num: 62 to 72 of 100 | wires were covered after four months | The same 47 people | stemiheal18
 num: 95 of 100 | wires were covered after three months in another group | 60 people, most of them without a fresh heart attack. In a calmer artery it goes faster | discheal17
 Your patient is at day 21. Nobody has counted his wires, but if he is like these people, more than half of them were still bare when he swallowed his last ticagrelor. He could not feel any of this. For a patient the matter is settled when he goes home with a good result, while inside the artery the healing has only just begun.
 
-## The second tablet is missing | x:mol/p2y12-3~awake=A platelet, awake
+## The second tablet is missing | heart/stentclot/2=Without the tablet
 Platelets are the smallest pieces in the blood, and each one lives for about ten days [platelife16]. On its surface it carries several switches. Aspirin turns off one of them for as long as the platelet lives. Ticagrelor sits on another one, called P2Y12, by which a platelet hears that its neighbors are calling.
 But ticagrelor only sits there loosely. It lets go, it comes back, and when the blood holds less of it, the places stay empty. For this reason it is taken twice a day, and for the same reason its protection ends so soon.
 num: 58% | of the effect on the platelets was left one day after the last tablet | 123 people were tested again and again after they had stopped | onoff09
@@ -2845,7 +2845,7 @@ A platelet that has found a hold changes its shape, from a smooth disc into a st
 The picture shows this at a torn vessel. In your patient the same thing happened on the wires of his stent, in the middle of a heart that never stood still.
 why: This is also the reason why two tablets do more than one. Aspirin silences one of the calls, thromboxane, and the other tablet closes the ear for ADP. When one of them is missing, the platelets still have a language left.
 
-## The stent fills with clot | g1p=Platelets on the wires
+## The stent fills with clot | heart/stentclot/3=Day 21
 For hours or days small clumps may have formed and been washed away again. Then one of them held. Threads of fibrin tied the platelets together, red cells were caught in the net, and the whole channel was full.
 This is where a closed stent differs from a slowly growing plaque. A narrowing that needs years gives the neighboring arteries time to build side roads. His artery was wide open until this morning, so the muscle behind it was used to plenty of blood, and nobody had built a side road.
 num: 76 of 100 | people had full flow after the procedure when a stent had closed. In a first heart attack it was 85 of 100 | The clot in a stent is harder to clear | stentstemi10
@@ -2965,9 +2965,9 @@ A thin tube runs from his wrist to the opening of the left heart artery. When th
 Only now is the name certain. A stent counts as definitely closed by a clot when the clot has been seen, either with dye or after death. Up to this minute the team acted on a strong suspicion, and it was right to do so, because certainty would have cost muscle.
 watch: In the picture the artery fills again after the treatment. Follow it down to the tip, and count how many branches come back with it. All the muscle around these branches was without blood a moment ago.
 
-## A look from the inside | g6=His heart, 3D
+## A look from the inside | heart/stentclot/4=A look from the inside
 The dye shows the channel, but not why it closed. So a probe as thin as a wire is pushed into the stent, and with ultrasound or with light it draws the mesh from within. When a stent has failed, the guideline advises this look, because the cause decides the treatment [revasc21].
-num: 66 of 100 | stents that had closed between day 2 and day 30 were clearly too narrow in one part | The opening there was less than 80% of that of the healthy artery beside it | prestige17
+num: 66 of 100 | stents that had closed between day 2 and day 30 were clearly too narrow in one part | The opening there was less than 80% of that of the healthy artery beside it. Among closed stents of every age it is 44 of 100, the number in the picture | prestige17
 Suppose that the probe shows the same in him: a stent made for an artery of 3.5 mm, which is only 2.8 mm wide in one part, because hard plaque lay behind it.
 sum: What is left of the width | 2.8 ÷ 3.5 = 80% | This sounds harmless
 sum: What is left of the opening | 0.8 × 0.8 = 64% | More than a third is missing, and the blood swirls behind the narrow part
@@ -3042,7 +3042,7 @@ Go through the row in the middle with him. He is 58, he weighs 201 pounds, and h
 num: 6.2 of 100 | people had nosebleeds with prasugrel, compared with 3.3 of 100 with clopidogrel | In the large trial before its approval | prasulab25
 His nose can therefore bleed again. Tell him today, and give him the spray, the clock and the telephone number before it happens. Clopidogrel remains in the drawer, in case the nose does not calm down.
 
-## Twelve months, starting today | g6=His heart, 3D
+## Twelve months, starting today | heart/stentclot/5=Three months later
 The calendar begins anew. The three weeks that lie behind him do not count, because the mesh has been stretched and the wall has been injured again. Aspirin and the second tablet belong together for at least twelve months, and the guideline gives the same time after every heart attack [acs25].
 Perhaps he will read on the internet that one of the two can be dropped after a month. This is not wrong. In two new studies the aspirin was ended after about a month, and ticagrelor alone went on. Serious bleeding became rarer, and heart attacks did not become more frequent [ultidapt24]. But those people had gone through their first weeks without trouble. Somebody whose stent has just closed is a different case, and the decision belongs to his heart team.
 num: 95 of 100 | wires were covered after three months in quiet arteries | After an attack it takes longer, so nobody shortens the year only because he feels well | discheal17
@@ -3102,7 +3102,7 @@ A rideshare driver of 58 received a stent in his left anterior descending artery
 The team opened the artery again, looked inside to find out why it had closed, and widened the mesh. Cangrelor held the platelets back from the second minute on, and prasugrel took over as soon as the drip had ended. His pulse fell from 108 to 84, and each beat now moves 64 mL instead of 41.
 What decides about his next years is neither the balloon nor the drip. It is whether he calls the next time something bothers him.
 
-## The card in his wallet | g6=His heart, 3D
+## The card in his wallet | heart/stentclot/5=Three months later
 Write it together with him, in his words, and take a photo of it for his telephone.
 table: What happens | What he does
 row: My nose or my gums bleed | Ten minutes by the clock, and the tablets as always. Heavy, or not over after 20 minutes: emergency department
@@ -3563,3 +3563,313 @@ tip: The next time somebody with a large heart attack asks for the toilet, think
 - Water and rest, since straining often causes a faint || It does, but then his numbers would have recovered by now.
 - Heparin, because it could be a clot in the lungs || It could. But if the wall is torn, heparin takes away his last protection, and one look with the ultrasound tells the two apart.
 - A picture of his head, because he fainted || His brain is not the reason. It received too little blood for a moment, and the question is why.
+
+=== heart:lvthrombus | 45
+# Lunch stops
+@patient
+
+## He knows the word and cannot say it | g4@brain-sim:lm2s=Which part does what
+Show him a fork and ask what it is. He looks at it, he knows it, and the word does not come. Then ask him to close his eyes, and he does it at once. So he hears you and he understands you, and only the way from the thought to the spoken word is cut. This is an <b>expressive aphasia</b>, a loss of speech in a mind that is otherwise awake.
+It is easily mistaken for confusion. A confused man does not notice what goes wrong, while your patient hears every sentence that is spoken over his head, and he searches for his words with effort. What does come out is slurred as well, because the right half of his mouth does not move with the left.
+num: 96 of 100 | strongly right-handed people keep their speech in the left half of the brain. In strongly left-handed people it is 73 of 100 | 326 healthy people were tested while they searched for words | leftlang00
+The left half of the brain also moves the right arm and the right side of the face. So one single place in the left brain explains all that he has lost, and he has lost it within one moment. Something has stopped the blood there, and your first question is no longer what has happened, but when.
+tip: Talk to him in short sentences and wait for ten seconds after each of them. Ask so that he can answer with a nod: "Does your head hurt?" is easier for him than "Where does it hurt?"
+
+## Nine points | g0@brain-sim:lm2s=The left half of a brain
+The NIH Stroke Scale (NIHSS) turns this examination into a number, so that two people who see him one hour apart can compare. It runs from 0, which is normal, to 42. His record says 9 and does not say how the points are spread. They could be spread like this.
+table: What you ask him to do | What happens | Points
+row: Tell me the month and your age | He knows both, and one of them comes out | 1
+row: Show me your teeth | The right corner of his mouth hangs | 2
+row: Hold your right arm up for ten seconds | It falls back at once and can only slide along the sheet | 3
+row: Name what you see in this picture | He searches and finds single words | 2
+row: Repeat this sentence after me | The words are there, but they are slurred | 1
+row: Eyes, left arm, both legs, feeling | Nothing is missing | 0
+Nine sounds small beside 42. But the scale measures how much of the brain has fallen silent, and not what that means to a person. For this man it is his right hand and every word he has ever spoken.
+why: The number also opens a door. From six points on, the team thinks about pulling the clot out [stroke26]. And it is a starting line: if he has nine points now and fourteen in an hour, something has become worse, even if he looks the same to you.
+
+## What the first numbers say | g4p=His strips and numbers
+Most of these numbers look harmless. Two of them belong to his heart, and they will tell you later where the clot has come from.
+table: What is measured | Your patient | Usual
+row: Heart rate | 88 a minute, regular | 60 to 100
+row: Blood pressure | 128/76 mmHg | Below 120/80 mmHg
+row: Mean arterial pressure (MAP) | 93 mmHg | 70 to 100 mmHg
+row: Oxygen saturation (SpO2) | 96% | 95 to 100%
+row: Glucose | 132 mg/dL | Below 140 after a meal
+row: Platelets | 230,000 | 150,000 to 400,000
+row: INR, a test of the clotting proteins | 1.0 | About 1
+row: Ejection fraction (EF) | 30% | 50 to 70%
+row: Cardiac index (CI) | 2.3 | 2.5 to 4.0
+sum: Blood that his heart pumps in a minute | 2.3 × 2.05 m² = 4.7 liters | Cardiac index times body surface. He is 5 feet 10 inches tall (178 cm) and weighs 187 pounds (85 kg)
+sum: Blood that leaves with each beat | 4,700 mL ÷ 88 = 53 mL | Usual: 60 to 100 mL
+sum: Blood that was in the ventricle before the beat | 53 mL ÷ 0.30 = 177 mL | So 124 mL stay inside after each beat. Keep this number in mind
+The glucose is the first thing to measure, because low sugar can look exactly like a stroke, and a syringe of sugar makes it go away. In him it is not the cause. The INR of 1.0 tells you something else: he takes nothing that slows the clotting proteins.
+Look at the blood pressure once more. During a stroke it often climbs, as if the body tried to push blood past the obstacle. His heart is too weak for that, and so his brain lives on what it gets now. Nobody should lower this pressure.
+
+## What you find when you examine him | g3=His heart, cut open
+Three findings show where his brain is hurt. The other two look for the sender.
+find: His face | The right corner of his mouth hangs. Ask him to raise his eyebrows as well, because in a stroke both halves of the forehead usually still wrinkle | The forehead is supplied from both halves of the brain, the mouth only from one. If the forehead is limp too, think of the nerve in front of the ear
+find: His right arm | It slides along the sheet, and he cannot lift it. This is 2 of 5 on the scale for strength | The muscles still obey, but they cannot carry the weight of the arm. Support it with a pillow, and never pull on it, because the shoulder has lost its hold
+find: His speech | He understands, and he finds single words | The place that forms speech lies in front of the strip that moves the hand. One artery supplies both of them
+find: His pulse | Regular, 88 a minute | In atrial fibrillation, the most frequent reason for a clot from the heart, it would be irregular. So you have to look for another reason
+find: His hands, feet and belly | His record does not mention them. Look for a cold, white hand or foot, and ask whether his belly or his side hurts | A clot that leaves the heart can go anywhere. If one piece has reached the brain, a second one may lie in a leg, the bowel or a kidney
+
+## Two clocks start at lunch | brain-sim/stroke-cell/3=After half an hour
+"When did this begin?" sounds like a simple question. The team needs a more exact answer: when was he last seen well? For him it is easy, because he was sitting at the table when his arm fell. That was 45 minutes ago.
+num: 1.9 million | nerve cells die in each minute of a typical stroke of a large artery | Calculated from the size of such strokes and the time they take. In him only a branch is closed, so it is less | saver06
+sum: His 45 minutes | 45 × 1.9 million = 86 million cells | At most. A human brain has about 22 billion of them in its large upper part
+table: What can be done | How long the door is open | What is left for him
+row: A medicine that dissolves the clot | 4½ hours | 3 hours and 45 minutes
+row: A wire mesh that pulls the clot out | 6 hours, and in some people up to 24 | 5 hours and 15 minutes
+Both times stand in the American guideline on strokes [stroke26]. They are limits and not goals, because the same treatment saves more of the brain when it is given one hour earlier. In the picture half an hour has passed in another brain: the cell on the left is dying, while the one on the right still waits for blood.
+warn: When somebody was found on the floor or woke up with a weak arm, the clock does not start at the discovery. It starts at the last moment when somebody saw that person well.
+
+? A 74-year-old woman went to bed at 10 p.m. and felt well. Her daughter heard her walk to the bathroom at 2 a.m. and talked with her through the door. At 6 a.m. she wakes up with a weak left arm, and at 6:40 a.m. she is in the emergency department. From which time does the team count? | Time of onset | g1@heart:normal=A healthy heart, to compare
++ 2 a.m. || This was the last moment when somebody could tell that she was well, because she walked and talked normally. The stroke may have come at any time after it, so the team has to count with the longest time that is possible.
+- 10 p.m. || This is when she went to bed. It would be right if nobody had seen or heard her afterward, but the night brought one more witness.
+- 6 a.m. || This is when the weakness was discovered. It may have been there for hours while she was asleep, and a medicine that dissolves clots would then be given too late and cause bleeding.
+- 6:40 a.m. || The arrival is important for measuring how fast the hospital works. It says nothing about how long the brain has been without blood.
+
+# The still wall
+## The front wall stops moving | g1p=Ten days ago
+The story of this lunch begins ten days earlier, with a heart attack of the front wall. The left anterior descending artery (LAD) was closed, and he came late. Only on the second day was it opened with a stent. By then a large part of the front wall and the whole tip of his heart had gone without oxygen for too long.
+Since then the tip does not move. The other walls pull inward with each beat, while this part only hangs along. An ultrasound shows it in a few seconds, and the word in his record is "akinetic", which means "without movement".
+This is why his ejection fraction (EF) is 30%. Out of ten sips of blood that fill the ventricle, three leave it, and seven stay behind.
+
+## Blood stands still in the tip | heart/tipclot/0=Day 2 after the attack
+In a healthy heart the stream turns around in the tip, as water turns in a bucket when you empty it with a swing. The squeezing walls wipe the last corner clean with every beat. In his heart nobody wipes. The stream passes by higher up, and in the tip the same blood turns slowly in place.
+Blood is made to clot as soon as it rests. While it flows, every clotting protein that wakes up is carried away and thinned out before it can find a partner. When it stands, they meet.
+Three things together make a clot, and the German physician Rudolf Virchow described them more than 150 years ago: blood that stands still, a damaged inner surface, and blood that clots too easily. Together they are called <b>Virchow's triad</b>. Your patient has all three. His blood stands in the tip, the inner surface above the dead muscle is raw, and after a large heart attack the whole body is set to repair, so the blood clots more readily than before.
+
+## Who builds such a clot? | g2=His heart, cut open
+Of all people with a heart attack only a few get a clot in the ventricle. In 392 people who had been treated with a stent, an MRI of the heart was made after one week and after six months [lvtseq17].
+table: Where was the attack, and how strong is the heart? | Clot in the left ventricle
+row: Not in the front wall, EF 50% or more | 1 of 135
+row: Not in the front wall, EF below 50% | 1 of 50
+row: In the front wall, EF 50% or more | 2 of 92
+row: In the front wall, EF below 50% | 23 of 115
+He belongs in the last row, where one in five had a clot. The front wall alone is not enough, and a weak heart alone is not enough. Only when both come together does the tip become a place where blood can rest.
+num: 15 of 100 | people with a heart attack of the front wall had a clot within three months, although they had a stent, aspirin and clopidogrel. Two thirds of these clots were there in the first week | 100 people, looked at again and again | pciclot10
+The second number explains why his two platelet tablets did not protect him. In an artery with a stent the stream is fast, and a clot begins with platelets. In a quiet tip it begins with the clotting proteins, and no platelet tablet touches them.
+
+## A clot grows on the wall | heart/tipclot/1=Day 5: a clot grows
+On the raw surface the first threads of fibrin appear, and red cells get caught in them like leaves in a net. Layer by layer it grows, always on the side where the blood is slowest. In the 1980s, before there were stents and before such clots were treated, 58 people with a heart attack of the front wall had an ultrasound day after day. In 24 of them a clot appeared, and in 11 of these it was there within 48 hours [lvtday85].
+Nothing of it can be felt. A clot in the ventricle does not hurt, it makes no murmur, and the EKG does not show it. He went home, and nobody knew about it, perhaps not even the people who had examined him well. Whoever wants to find such a clot has to look for it.
+
+## It hangs on a narrow foot and swings | heart/tipclot/2=Day 10: it swings
+There are two kinds of clots. One lies flat on the wall like a carpet, covered by a new skin after some weeks. The other bulges into the ventricle, holds on with a narrow foot, and swings back and forth with each beat. His is of the second kind. It measures 1.8 cm, about as much as a hazelnut, and his record calls it mobile.
+num: 60 of 100, against 27 | was the chance of a clot that had traveled when the clot swung, compared with all clots together | An old study with 60 people who had been sent for an ultrasound, 16 of whom had such an event. Mobility was the strongest sign | embomob84
+A second study points the same way. 198 people were followed for two years after a heart attack. In six of them a clot traveled. All six had had a clot in the ventricle when they left the hospital, and the only sign that told them apart was that it moved [lvtgone90].
+At a pulse of 88 his clot is pulled back and forth 127,000 times a day. At lunch a small piece of its edge gave way.
+sum: Beats in a day | 88 × 60 × 24 = 126,720 | Each of them pulls on the narrow foot
+
+## The piece sails into the left brain | heart/tipclot/3=The way to the brain
+From the tip the way leads through the aortic valve into the large artery of the body. Its second large branch goes straight up along the left side of the neck. This is the left carotid artery, and its strongest continuation in the skull is the middle cerebral artery. With each fork the channel becomes narrower, and somewhere the piece no longer fits.
+In him this happened in the second section of the artery, which is called <b>M2</b>. Here the middle cerebral artery has just divided into two or three branches. One of them supplies the strip that moves the face and the hand, and the place in front of it that forms words.
+The whole journey takes no more than a few heartbeats. That is why everything was gone at once. A narrow artery that closes slowly often sends warnings, while a clot from the heart arrives without notice.
+
+>> Put the way from the heart attack to the silent hand in the right order | How the stroke came about | g4@heart:normal=A healthy heart, to compare
+
+## The first month is the most dangerous one | g6=His heart, 3D
+How often does this happen? In Rochester, Minnesota, 2,160 people were followed after their first heart attack, between 1979 and 1998. In the first month they had a stroke 44 times as often as other people of their age, and in the three years after it still two to three times as often [strokemi05]. That was mostly before the days of stents, and since then the danger has become smaller. But the first month is still the month in which you have to think of it.
+Not every stroke after a heart attack comes from the ventricle. A new atrial fibrillation can send a clot, the tube of the heart laboratory can loosen chalk from the aorta, and some people simply have diseased arteries everywhere. Each of these senders needs another treatment. So after the brain the heart gets its turn: an EKG, a monitor for the rhythm, and an ultrasound that looks into the tip.
+tip: Give your patients one sentence for the way home after every heart attack: "If your face, your arm or your speech fails, call 911, even if your heart is fine." They expect danger in the chest and not in the head.
+
+? A 60-year-old woman had a small stroke two weeks after a heart attack. She says: "My heart was ill, and now my arm is weak. What does one have to do with the other?" Which answer explains it best? | How the clot travels | g1@heart:normal=A healthy heart, to compare
++ "A clot formed on the quiet wall of your heart, and a piece of it was carried to your brain" || It names the place where the clot was made, the way and the place where it got stuck. With this picture she also understands why her heart is examined now.
+- "Your weak heart pumped too little blood for a moment, and your arm was the first to feel it" || A weak heart makes people tired, dizzy or faint, and then the whole brain suffers. It does not pick out one single arm.
+- "The stent in your heart has moved up with the blood, and it is now blocking an artery in your head" || A stent is pressed into the wall of its artery and stays there. Such an answer would frighten her for no reason.
+- "The heart attack damaged the nerve that leads from your chest to your arm" || No nerve for the movement of the arm passes through the heart. Her arm is weak because the part of the brain that moves it has lost its blood.
+
+? Four people go home after a heart attack, and all of them have received a stent and two platelet tablets. In whom is a clot in the left ventricle most likely? | Who is at risk | g2@heart:normal=A healthy heart, to compare
++ A man with an attack of the front wall, whose ejection fraction is 32% and whose tip does not move || The front wall and a weak ventricle come together in him, and blood rests in the quiet tip. In the study about one in five of such people had a clot.
+- A woman with an attack of the lower wall, whose ejection fraction is 58% || Her ventricle squeezes well, and the tip is wiped clean with each beat. In this group hardly anybody had a clot.
+- A man with an attack of the front wall, who came after one hour and whose ejection fraction is 55% || The front wall makes you attentive, and that is right. But his artery was opened early, and the strong beat leaves no quiet corner.
+- A woman with an attack of the lower wall, whose ejection fraction is 45% || The heart is a little weaker than usual. Her tip is not affected, however, and clots away from the front wall were rare in the study.
+
+# Open the artery
+## First a picture without dye | g3p@brain-sim:lm2s=A CT slice (example)
+A stroke can have two opposite causes. In most people an artery is closed, and in some an artery has burst. From the outside both look the same, but what helps the one person can kill the other. So before anything else is decided, his head goes into the CT scanner.
+This first picture is not there to prove the stroke. Fresh blood shines white in it, and that is what the team is looking for. A brain that has been without blood for less than an hour still looks almost normal. In the picture, which belongs to another person, colors were laid over the slice afterward: magenta for the part that has died, and amber for the part that can still be saved. In him there is no blood, and with two platelet tablets this was not certain at all.
+For the second picture dye runs into a vein of his arm, and a minute later all arteries of the neck and the head light up. On the left side one M2 branch ends as if it had been cut off. Now the team knows what is closed, and where.
+how: Measure the glucose while he is still on the stretcher ; Ask for the last moment when he was well, and write down the clock time ; Call the stroke team and the heart team at the same time, because he needs both ; CT without dye, then with dye, on the same table ; Tell him each step in one short sentence, because he understands you
+
+## Can the clot be dissolved? | g6p@brain-sim:lm2s=What the medicine does
+For most people the next step would be an injection of tenecteplase. It sets off the cutting of the fibrin threads, it is given within seconds, and within the first 4½ hours the guideline recommends it [strokeed26]. He is early enough. But ten days ago he had a large heart attack.
+In the first two weeks the injured wall of the heart is at its softest. White cells have carried the dead muscle away, and the firm scar has not been built yet. A medicine that dissolves every clot in the body can make this wall bleed inside. Then it may tear, and the blood pours into the sac around the heart.
+num: 4 of 47 | people died when they received such a medicine for a stroke and had had a heart attack in the three months before. Their heart wall had torn, or this was the most likely reason | All four had had a heart attack with raised ST segments (STEMI) in the week before. Without the medicine it happened to 1 of 55 | lysemi19
+The guideline therefore does not say yes or no. It calls a STEMI in the past three months a relative contraindication, which means a reason for great caution, and asks for a decision together with a heart specialist who is called at once [stroke26].
+table: What speaks for the injection | What speaks against it
+row: It can start within minutes, in any hospital | His wall is ten days old, large and thin
+row: He has nine points and could lose his speech | The clot in his ventricle might come loose, although this was hardly ever seen
+row: No blood in the CT picture | There is another way to open the artery, and it does not touch the wall of his heart
+His two platelet tablets are not on the list. Alone they are no reason to say no. His record names the other way, and the next pages follow it.
+
+## Which branch is closed? | g5@brain-sim:lm2s=A closed M2 branch
+The other way is a wire mesh that catches the clot and pulls it out, a <b>thrombectomy</b>. When the main trunk of the artery is closed, nobody argues about it. In a branch the matter is less clear, and two studies show why.
+num: 58 of 100, against 40 | could look after themselves three months later, with the mesh and without it | 130 people with a closed M2 branch. The gain was largest when the thicker branch was closed | mtwohermes19
+num: 42 of 100, against 43 | were almost free of complaints three months later, with the mesh and without it | 530 people with a closed artery of medium width. With the mesh 5 of 100 had a bleeding in the brain that made them worse, without it 2 of 100. Thirteen and eight of 100 died | mevo25
+The studies do not contradict each other. In the first one the clot sat mostly at the beginning of a thick branch, which a mesh can reach easily. In the second one many clots sat in thinner branches, where a mesh can tear the wall and has little brain to save.
+So the guideline draws a line between them. Within six hours and from six points on, the mesh is a reasonable choice when the thicker M2 branch is closed near its beginning [strokeprim26]. In the thinner branch it is advised against [strokeed26]. Suppose that in him it is the thicker one.
+watch: "Left M2" is not a complete answer. Ask the person who reads the pictures: "Is it the thicker branch, and how close to the fork does the clot sit?"
+
+## Up the artery with a wire mesh | heart/tipclot/4=A mesh pulls it out
+He lies on the table of the laboratory for blood vessels. He is awake or lightly asleep, and somebody at his head talks to him.
+how: A thin tube enters the artery in his groin or at his wrist ; It is pushed up to the arch of the aorta and turns off into the left carotid artery. It never enters his heart ; A finer tube with a wire goes on into the M2 branch and right through the clot ; From its tip a mesh unfolds inside the clot and waits for some minutes until the threads are caught in it ; Mesh and clot are pulled back together, while a pump sucks ; A new picture with dye shows whether the branch fills again
+Groin or wrist, does it matter? In 116 people who were assigned by lot to one way or the other, the artery could be opened in 51 of 58 through the groin and in 56 of 58 through the wrist. Through the groin it was faster, 42 minutes against 60 [wristran24].
+num: A quarter | lower are the odds that the artery opens, for every hour that passes between the picture and the puncture | 728 people in seven studies | groinhour19
+warn: With aspirin and clopidogrel in his blood the place of the puncture bleeds easily. Feel it each time you look at him, and lift the blanket when you do so.
+
+@alike A weak arm after a heart attack | g4=His heart, see-through
+dx: ! Too little sugar | The glucose is below 60 mg/dL, and everything is gone some minutes after sugar | The brain stores no fuel. Without sugar single parts of it can fail as they do in a stroke
+dx: ! Bleeding in the brain | Headache and vomiting, growing sleepiness, a white spot in the CT without dye | Two platelet tablets make a small leak larger
+dx: ! A tear in the wall of the aorta | Tearing pain in the chest or the back, and one arm with a weaker pulse | The tear can close the carotid artery from outside. A blood thinner would be dangerous
+dx: Atrial fibrillation | An irregular pulse, and no P waves in the EKG | After a heart attack the atria are stretched. The clot then comes from the left atrium
+dx: A narrow carotid artery | Short warnings in the days before, and a rushing sound at the side of the neck | Plaque breaks open in the neck and sends small pieces upward
+dx: The time after a seizure | Somebody saw jerking, the tongue is bitten, and the strength returns within hours | The tired part of the brain needs time. The arteries are open in the CT with dye
+settle: The glucose, the CT without dye and the CT with dye settle the first hour. The EKG, the monitor and an ultrasound of the heart find the sender. In him the rhythm is regular, and the ultrasound shows the clot in the tip.
+trap: "He has just come out of the hospital, he is confused and exhausted." A man who cannot name a fork and whose mouth hangs is not exhausted.
+
+? A 66-year-old man had a heart attack of the front wall with raised ST segments six days ago. One hour ago his left side went limp, and a large artery in his brain is closed. The laboratory can begin in 20 minutes. What speaks most strongly against an injection that dissolves the clot? | A fresh heart attack | g4@heart:normal=A healthy heart, to compare
++ The injured wall of his heart is soft and could bleed and tear || In the first weeks the dead muscle has been cleared away and the scar is not firm yet. In the small study all deaths of this kind came in people whose heart attack was less than a week old.
+- The aspirin and the clopidogrel that he takes because of his stent || These tablets raise the risk of bleeding a little. Alone they are no reason to withhold the injection.
+- The hour that has passed since his left side became weak || One hour is early. The injection is an option for the first four and a half hours.
+- His age, because such injections are only given to people under 60 || There is no such limit. Older people receive this medicine as well, and they have much to lose without it.
+
+? A 70-year-old woman has a clot in her left ventricle, and a piece of it has closed an artery in her brain. She is being taken to the laboratory. Her husband asks: "Will this tube not push the rest of the clot out of her heart?" What do you answer? | The way of the tube | g2@heart:normal=A healthy heart, to compare
++ "No. It turns off toward the neck before it reaches the heart" || The tube comes from below or from the arm and leaves the aorta at its arch. It does not pass through the aortic valve, so it does not touch the clot.
+- "Yes, but the danger to her brain is greater, so we accept it" || He would be afraid of something that does not happen on this way. It sounds honest, but it describes the wrong path.
+- "No, because the clot in her heart is removed first, through the same tube" || The brain cannot wait for that, and a tube in the ventricle could loosen pieces. The clot in the heart is treated later, with medicine.
+- "That is possible, and that is why her heart is stopped for some minutes" || The heart goes on beating during the whole procedure. It is stopped only for some operations on the open heart.
+
+# The first night
+## Leave his pressure alone | brain-sim/autoreg/1=Wide open already
+The branch is open again, and the blood returns to cells that have starved for more than an hour. Their vessels have lost the ability to widen and narrow as needed. So for some days this part of the brain receives only as much blood as the pressure pushes into it. The picture shows such a vessel. It is as wide as it can be, and yet the yellow point slides down the slope when the pressure falls.
+That is why the guideline names two borders. Above 180/105 mmHg the injured vessels may burst [strokekey26]. Below 140 mmHg systolic there is too little push, and pressing the pressure below this line with medicine during the first three days counts as harmful [strokeed26].
+His own systolic pressure is 128 mmHg, and nobody has lowered it. His heart cannot do more today. This is not a mistake that has to be corrected, but there is no reserve left. So every medicine that lowers the pressure needs a decision tonight.
+num: 39 of 100 | lower were the odds of looking after oneself three months later when the pressure was kept below 140 mmHg, compared with up to 180 | Trials with 1,556 people after a thrombectomy | bpafter25
+err: The carvedilol is given at 9 p.m., because it is on the list | It lowers the pressure and the pulse, and the injured part of the brain feels it first | Measure, and ask the team before each dose. Do not simply cross it out, because it protects his heart after the attack
+err: His pressure is 156/88 at midnight, and somebody starts a drip to lower it | This pressure helps the brain. The upper border is 180/105 | Write both borders on the board beside his bed
+err: A liter of fluid runs in quickly to "push the brain" | His ventricle is full already. The pulmonary artery occlusion pressure (PAOP), the pressure behind it, is 16 mmHg, and usual is 6 to 12. The water would end in his lungs | Small amounts, and listen to his lungs after each one
+
+## Not one sip before the test | g7p@brain-sim:lm2s=The swallowing test
+The muscles that help him speak also help him swallow. If they come too late, water runs into his windpipe, and he may not even cough. So he gets nothing to drink and no tablet until somebody has tested it.
+num: 2.4 of 100, against 5.4 | had pneumonia in hospitals with a fixed swallowing test and in hospitals without one | 2,532 people with a stroke in 15 hospitals | swallow05
+how: Sit him upright and make sure that he is fully awake ; Ask him to cough and to swallow his saliva, and listen whether his voice sounds wet ; Give him a teaspoon of water, and then a few more ; If all of this goes well, let him drink 3 ounces (90 mL) without putting the cup down ; If he coughs, chokes or sounds wet, stop. He gets nothing by mouth, and a speech therapist looks at it more closely
+This test finds about seven of ten people who swallow the wrong way [waterthree16]. So go on watching him at his first meals.
+<b>Now look at the calendar.</b> His stent was placed on the second day after the heart attack, so it is only eight days old. He needs aspirin and clopidogrel tonight as well. If he cannot swallow, ask for another way at once: aspirin can be given as a suppository, and clopidogrel can go through a thin tube in the nose. What happens when a young stent loses its tablets is shown in <a href="case.html?guide=heart:stentthromb" target="_blank" rel="noopener">the lesson on the clotted stent</a>.
+sum: The age of his stent | Day 10 − day 2 = 8 days | In the first month a stent is in the greatest danger of closing
+
+## What you watch for until the morning | g3p=His whole body
+At first he is examined every 15 minutes, and then at longer and longer intervals, as the plan of the stroke unit says. Each time it is the same short program: his face, his arm, his speech, his pupils, his pulse, his groin. What counts is the change.
+table: What you notice | What it may be | What you do
+row: New headache, he vomits, he becomes sleepy | Bleeding into the injured part of the brain | Call at once, CT without dye, and no further dose of anything that slows clotting
+row: His arm is weaker again, or the words are gone again | The branch has closed again, or a second piece has come | Call the stroke team as you did at the start, and note the clock time
+row: One leg is cold, white and painful | A piece of the clot, or the artery at the puncture is closed | Feel the pulses of both feet and call
+row: Pain in the groin or the back, the pulse rises, the pressure falls | Blood runs from the puncture into the tissue, where nobody sees it | Press above the puncture, lay him flat, and call
+row: He cannot lie flat and breathes fast | Water in his lungs | Raise his head, listen, and call
+His first numbers are your measure: nine points before the treatment, 88 beats a minute, 128/76 mmHg. Write them where everybody can see them.
+
+## He cannot tell you that his chest hurts | x:leads/lvthrombus-V1-V2-V3-V4-tq=His EKG
+With all the worry about his head one thing is easily forgotten. Ten days ago he had a large heart attack, and his stent is young. If it closed tonight, he would feel the pressure in his chest and would not be able to say so.
+So his body has to speak for him. Watch for a hand on his chest, a gray and wet face, a sudden restlessness, a pulse that jumps up, a pressure that falls. Ask him with your own hand on your chest, and let him nod.
+Print an EKG tonight while he is well. In V1 to V4, in the blue and the violet boxes, you see deep, downward beats and T waves that point down. These are the marks of a heart attack that is over. If his chest hurts later, a new EKG can be laid beside this one, and every change stands out.
+tip: Draw three faces on a sheet, one that smiles, one that is neutral and one that cries, and below them a body from the front. With one finger he can show you how bad it is, and where.
+
+## The words come back slowly | g6@brain-sim:lm2s=Green: saved
+On the next morning he says "yes", and it comes out as "no". Suppose that he notices it and hits the blanket with his fist. What can you promise him?
+num: 95 of 100 | had reached their best speech after 2 weeks when the loss was mild, after 6 weeks when it was moderate, and after 10 weeks when it was severe | 881 people with a stroke, examined every week | aphrec95
+This sounds like an end, but it is not one. In Copenhagen 270 people were examined twice, and within the first year the loss of speech always changed into a milder form [aphkind04]. And practice helps even late: 156 people worked for at least ten hours a week with a speech therapist, six months or more after their stroke. After three weeks they could make themselves understood better, while those who were still waiting for their turn could not [speechtrain17]. The picture shows why there is hope in another brain: the purple part is lost, and the green part was only starving.
+num: 32 of 100 | people with a lost language become depressed | 16 studies. They cannot tell you about it, so look for it: no appetite, no glance, no practice | aphmood25
+how: Turn off the television and sit where he can see your mouth ; One question at a time, and then wait ; Offer two things and let him point: "Tea or coffee?" ; Let him write or draw with his left hand ; Say when you have not understood him, and never pretend ; Talk to him and not to his visitors about him
+
+? A 62-year-old woman had a clot pulled out of a brain artery two hours ago, and the artery is open. Her blood pressure is 152/84. A colleague prepares a drip and says: "Let us get her below 130, so that nothing bleeds." What do you answer? | Blood pressure | g1@heart:normal=A healthy heart, to compare
++ "She is within the borders, and less pressure means less blood for the injured part" || Up to 180/105 is allowed after such a procedure. In trials people did worse when their pressure was pushed below 140.
+- "You are right, because the lower the pressure, the safer the injured vessels are" || It sounds logical, and it was tested for this reason. The injured brain needs the push, and people recovered less well.
+- "We wait until it is above 160, and only then do we bring it down to about 120" || The upper border is higher than 160. And 120 is far below the line where the harm was seen.
+- "The pressure does not matter any more, because her artery has been opened" || It matters especially now. The injured part can no longer control its own blood flow.
+
+? A 77-year-old man was admitted with a stroke an hour ago. He points to the water glass and then to his mouth. His evening tablets lie beside it. What comes first? | Swallowing | g2@heart:normal=A healthy heart, to compare
++ Test whether he can swallow safely, and give neither water nor tablets until then || The muscles of the throat may be weak as well, and he may not cough when water runs into his windpipe. The test takes a few minutes and prevents pneumonia.
+- Give him the tablets with a small sip, because a few drops can do no harm || A small sip is enough to carry a tablet the wrong way. Nobody knows yet how well his throat works.
+- Thicken the water with powder and let him drink as much as he likes || Thick fluid can help some people later. It has to be tried out by somebody who has examined his swallowing.
+- Leave him without fluid and without tablets until the speech therapist comes on Monday || He would miss important medicines and dry out. Trained staff can do the first test at any hour, and there are other ways for tablets and fluid.
+
+# The clot stays
+## It is still in there | heart/tipclot/2=Day 10: it swings
+His head has been helped, and the sender is still at work. In the tip of his heart the rest of the clot goes on swinging, 88 times a minute. What he needs now is a blood thinner, a medicine that keeps the clotting proteins from building on. Then no new layers are added, and the body clears the old ones away.
+Why not give it at once? Because the injured part of his brain is fragile. Its vessels leak, and blood that does not clot can run out into it. Too early means a bleeding in the head, and too late means a second piece. Between these two dangers a day has to be chosen.
+For people with atrial fibrillation this has been tested. The larger the stroke, the longer the wait, and in one large trial the early group began like this [elanstart23].
+table: Size of the stroke | Start early | Start late
+row: Small | Within 48 hours | Day 3 or 4
+row: Medium | Within 48 hours | Day 6 or 7
+row: Large | Day 6 or 7 | Day 12 to 14
+num: 2.1 of 100, against 3.0 | had a new stroke or a bleeding in the brain within 30 days, with a start in the first four days and with a later start | 5,441 people in four trials. Bleeding in the brain was equally rare in both groups, 0.4 of 100 | earlystart25
+Here you have to be honest with him and with yourself. All these people had atrial fibrillation, and not a clot that swings in the ventricle. Nobody has made such a trial for him. His moving clot speaks for an early day, his two platelet tablets ask for caution, and so a second CT on the next day decides. If the injured area is small and there is no blood in it, his team can begin within the first days.
+
+## One tablet, or an injection first | x:mol/fxa-2=Where apixaban works
+For decades such people received warfarin. It works only after some days and needs regular blood tests, and until then heparin has to flow. Today there are tablets that block one single clotting protein, factor Xa, and work within hours. Apixaban and rivaroxaban are two of them.
+num: 1.02 | was the ratio for "the clot is gone after three months", with the new tablets and with warfarin. At 1.00 both are equal | Seven trials with 554 people. Strokes and serious bleeding did not differ either | sevendoac25
+The American Heart Association calls the new tablets a reasonable alternative [lvtstate22], although a clot in the ventricle does not stand on their label. The <a href="case.html?guide=heart:lvaneur" target="_blank" rel="noopener">lesson on the bulging heart</a> compares the two ways step by step.
+For him there is one more question: can he swallow? Apixaban can be crushed, stirred into 60 mL of water and given through a tube in his nose, which is then rinsed with 20 mL more [eliqlab26]. So this medicine does not have to wait until he swallows well.
+err: The first dose is given on the evening of the stroke, because "the clot is moving" | Nobody has looked yet whether blood has run into the injured part | First the second CT, then the decision, then the dose
+err: "He takes two platelet tablets, so he is protected" | They had been in his blood for a week when the clot grew. They do not reach the clotting proteins | The clot in the ventricle needs a medicine of its own
+
+## A calendar instead of a list | g5=His heart, 3D
+With the blood thinner he would take three medicines against clots. Each of them has its reason, and together they make bleeding likely. The way out is to give each of them an end. A calendar shows this better than any list.
+table: When | What he takes | Why
+row: Tonight | Aspirin and clopidogrel | The stent is eight days old, and the brain is fresh
+row: In the first days, after the second CT | The blood thinner is added | The clot in the tip
+row: One to four weeks later | Aspirin ends | With a blood thinner, clopidogrel is enough for the stent
+row: After three months | An ultrasound or an MRI decides about the blood thinner | Most clots disappear with time
+row: After twelve months | The heart team decides about clopidogrel | The stent is covered with cells
+The guideline on heart attacks names the one to four weeks for aspirin [acs25]. In somebody who has just had a stroke, his team will rather choose the shorter time.
+A tablet that protects the stomach, such as pantoprazole, belongs in every row in which two or three of these medicines stand.
+tip: Write the real dates on this calendar, and go through it with him and with the person who helps him at home. He cannot ask questions at the moment, so somebody has to ask them in his place.
+
+## Three months later, look properly | heart/tipclot/5=Three months later
+Most clots disappear. In the study with repeated MRI pictures, in which the pictures also decided about the blood thinner, 22 of 25 were gone within the first year [lvtseq17]. But how can his team be sure that his is one of them?
+num: 29 of 100 | clots were found by an ordinary ultrasound, among all people after a heart attack. In people with a weak heart after an attack of the front wall it was 70 of 100 | Compared with an MRI, ten studies | lvtcmr18
+The tip lies right behind the ribs, where the ultrasound sees worst. Two things help. Tiny bubbles in a vein make the blood bright, and the clot stays dark in it. And an MRI shows the clot even when it lies flat on the wall.
+Then comes a second question, which is forgotten more often. Does the tip move again? If the wall is as still as before, the same corner is waiting for the next clot. So "the clot is gone" is half an answer, and his team needs both halves before the blood thinner ends.
+
+## Could somebody have found it in time? | g1=His heart, cut open
+He left the hospital with two platelet tablets and an ejection fraction (EF) of 30%. The clot may already have been there, and nobody had looked for it. Or somebody had looked, and it came later.
+num: 13 of 42 | clots appeared only after the people had left the hospital | 198 people after a heart attack, followed with ultrasound for two years | lvtgone90
+Why not give everybody a blood thinner as a precaution? This has been tried as well. In one trial with an early, low dose of rivaroxaban 0.7 of 100 people had a clot after a month, and without it 8.6 of 100 [rivaprev22]. That looks wonderful. But when seven studies with 2,273 people were put together, the advantage was no longer certain, and the odds of serious bleeding were almost three times as high [tripleprev26].
+So the precaution is not a tablet for all, but a careful look for the few who belong to the group with the highest risk: an attack of the front wall, a weak heart, a tip that does not move. Look before they go home, use the bubbles when the tip cannot be seen well, and look again in the following weeks.
+why: This is not about blame. It is about the next man with a front wall that stands still. Ask at his discharge: "Has anybody seen the tip?"
+
+## Before he goes home | g6=His heart, 3D
+He was a plumber, he smokes, and he has high blood pressure. For weeks he may need help to button his shirt and to say what he wants. His plan has to work in a home, and not only on paper.
+err: The box of the blood thinner is empty after 30 days, and nobody orders a new one | The clot can grow again, without any warning | The next prescription and the date for the heart picture are arranged before he leaves
+err: His right shoulder hurts, and a friend gives him ibuprofen | Together with clopidogrel and a blood thinner it can make his stomach bleed | Support the arm, never pull on it, and use acetaminophen in the allowed dose
+err: "My legs are fine, so I can drive" | A hand that reacts too late and a word that he cannot read are dangers on the road | The rehabilitation team tests him first. The newest guideline on rehabilitation counts the safe return to driving among its topics [strokerehab26]
+err: He smokes again, because it calms him | His stent, his brain and his heart are all harmed by it | Offer nicotine patches and regular calls today, and not "later"
+And everybody in his home learns the words <b>BE FAST</b>: balance, eyes, face, arm, speech, time. If one of the first five fails suddenly, it is time for 911. He will not be able to call by himself.
+
+? A 73-year-old man has had a large stroke. The CT on the second day shows a wide injured area, but no blood. He also has atrial fibrillation. His son asks: "Why does he not get the blood thinner today?" What do you answer? | When to begin | g1@heart:normal=A healthy heart, to compare
++ "The large injured area bleeds easily, so we wait about a week and look again" || The larger the stroke, the more vessels leak. In the large trial, even the early group with big strokes began only on day six or seven.
+- "He should have received it in the first hour, and now it is too late for that" || A blood thinner in the first hour does not save the brain and can cause bleeding. And it is not too late, because it is meant to prevent the next stroke.
+- "A blood thinner is never given again after such a large stroke as his" || That would leave him without protection for the rest of his life. It is a question of the right day, and not of yes or no.
+- "We are waiting until he can speak again, because then the danger is over" || Speech can take weeks or months to return. It does not show how well the vessels in the brain have healed.
+
+? A 64-year-old woman had a heart attack of the front wall five days ago. Her ejection fraction is 33%. The ultrasound report says: "No clot seen. The tip could not be seen well." She is to go home tomorrow. What do you suggest? | Finding the clot | g3@heart:normal=A healthy heart, to compare
++ A second ultrasound with bubbles in the blood, or an MRI of the heart || She belongs to the group in which such clots are most frequent, and the report says openly that the decisive corner was not seen. Both methods show it.
+- To let her go, because the report says that no clot was seen || "Not seen" is only worth something if somebody could look there. An ordinary ultrasound misses many of these clots.
+- To start a blood thinner today, so that no further picture is needed || It would add a danger of bleeding to her two platelet tablets, without anybody knowing whether she needs it.
+- To listen to her heart every day for a new murmur || A clot on the wall makes no sound. It can be seen, but it cannot be heard.
+
+# Remember
+## His case in one minute | g1@brain-sim:lm2s=A clot on its way
+A retired plumber of 69 had a large heart attack of the front wall and came late. After that the tip of his heart stood still, and his ejection fraction (EF) was 30%. Within ten days a clot of 1.8 cm grew in this quiet corner, on a narrow foot, although he took aspirin and clopidogrel.
+At lunch a piece of it tore off. It sailed through the aorta and the left carotid artery into an M2 branch, and his right arm and his words were gone. Because his heart wall was still soft, the clot was not dissolved but pulled out. In the night his pressure was left alone, and he drank nothing before the test. The picture plays the same journey in another brain. There nobody opened the branch, and the purple part is what was lost after six hours.
+Some days later a blood thinner was added against the rest of the clot, and each of his three medicines received a date on which it ends.
+
+## What you hand over | g0=His heart, 3D
+The next team sees a man who does not speak. Everything that he cannot tell them has to come from you.
+how: "69 years old, stroke at lunch, NIH Stroke Scale (NIHSS) nine before the treatment, and this is the number now" ; "The left M2 branch was closed. It was opened through the right groin, and this is the clock time" ; "Heart attack of the front wall ten days ago, stent eight days old, ejection fraction 30%" ; "There is still a clot of 1.8 cm in the tip, and it moves. No blood thinner yet. CT tomorrow at this hour" ; "He understands you. He nods for yes. He has not passed the swallowing test, so aspirin and clopidogrel go another way" ; "Do not lower his pressure. It is 128 over 76"
+
+## What to take with you | g2=His heart, cut open
+Heart and brain lie on the same river. What stands still in one of them can be carried into the other, and the first sign is then not a pain in the chest but a fork that falls on the plate.
+So remember three pictures. A wall that does not move is a place where blood can clot, and somebody has to look into that corner before the person goes home. A sudden loss has a clock, and it starts at the last moment when all was well. And when the artery is open again, the work at the sender begins, because the next piece is already swinging there.
+One thing is smaller and just as important. A person who has lost his words has not lost his mind. Pull up a chair, ask for one thing, and wait.
