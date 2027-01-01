@@ -2096,3 +2096,32 @@ walkdiet16 | Kitzman, walking and eating less with a stiff heart, 100 people (JA
 amylhf21 | AbouEzzeddine, amyloid behind a stiff heart (JAMA Cardiol 2021) | https://pubmed.ncbi.nlm.nih.gov/34431962/
 maskhf26 | A mask for the night and signs of a stiff heart (Sleep Med 2026) | https://pubmed.ncbi.nlm.nih.gov/42250441/
 exhfpef23 | Training with a stiff heart, statement of two US heart societies (2023) | https://pubmed.ncbi.nlm.nih.gov/36958952/
+griefsurge05 | Wittstein, stress hormones in a stunned heart (N Engl J Med 2005) | https://pubmed.ncbi.nlm.nih.gov/15703419/
+takreg15 | International Takotsubo Registry, 1,750 people (N Engl J Med 2015) | https://pubmed.ncbi.nlm.nih.gov/26332547/
+takswitch12 | Paur, why the tip stops, shown in rats (Circulation 2012) | https://pubmed.ncbi.nlm.nih.gov/22732314/
+biotak26 | BioTAK, a blood score for takotsubo (Eur Heart J 2026) | https://pubmed.ncbi.nlm.nih.gov/42670759/
+takbb25 | GEIST registry, beta blockers after takotsubo (JACC Heart Fail 2025) | https://pubmed.ncbi.nlm.nih.gov/39918532/
+takmeds24 | SWEDEHEART, medicines in takotsubo, 1,724 people (ESC Heart Fail 2024) | https://pubmed.ncbi.nlm.nih.gov/38454651/
+takclot20 | Clots in takotsubo, 1,676 people (Arterioscler Thromb Vasc Biol 2020) | https://pubmed.ncbi.nlm.nih.gov/31766870/
+takclot25 | RETAKO registry, clots in takotsubo, 1,478 people (Int J Cardiol 2025) | https://pubmed.ncbi.nlm.nih.gov/39826576/
+taklvoto26 | EVOLUTION registry, a narrow way out in takotsubo (Int J Cardiol 2026) | https://pubmed.ncbi.nlm.nih.gov/42722296/
+takleak26 | Takotsubo with a leaking mitral valve, 1,025 people (JACC Adv 2026) | https://pubmed.ncbi.nlm.nih.gov/41564735/
+takesmol16 | Esmolol for a narrow way out in takotsubo (Cardiovasc Ther 2016) | https://pubmed.ncbi.nlm.nih.gov/26946520/
+takrehab26 | Training or talking therapy after takotsubo, trial (Circ Heart Fail 2026) | https://pubmed.ncbi.nlm.nih.gov/41332388/
+takagain23 | RETAKO registry, takotsubo that comes back (Am J Cardiol 2023) | https://pubmed.ncbi.nlm.nih.gov/37586122/
+takmeta19 | Takotsubo in the long run, 54 studies (JACC Heart Fail 2019) | https://pubmed.ncbi.nlm.nih.gov/30611720/
+griefmi12 | Mostofsky, heart attacks after the death of someone close (Circulation 2012) | https://pubmed.ncbi.nlm.nih.gov/22230481/
+takcause18 | Ghadri, the cause decides about the outlook (J Am Coll Cardiol 2018) | https://pubmed.ncbi.nlm.nih.gov/30115226/
+taklong18 | Scally, what remains after takotsubo (Circulation 2018) | https://pubmed.ncbi.nlm.nih.gov/29128863/
+takdeath25 | Deaths with takotsubo in US hospitals, 2016 to 2020 (J Am Heart Assoc 2025) | https://pubmed.ncbi.nlm.nih.gov/40365782/
+taknitro07 | Kurisu, nitroglycerin and the gap, one patient (Eur J Heart Fail 2007) | https://pubmed.ncbi.nlm.nih.gov/17027331/
+takexpert18 | International expert consensus, part II: tests and care (Eur Heart J 2018) | https://pubmed.ncbi.nlm.nih.gov/29850820/
+takname18 | International expert consensus, part I: signs and causes (Eur Heart J 2018) | https://pubmed.ncbi.nlm.nih.gov/29850871/
+takreview22 | Singh, takotsubo, a review (Circulation 2022) | https://pubmed.ncbi.nlm.nih.gov/35344411/
+takmri11 | Eitel, MRI in takotsubo, 256 people (JAMA 2011) | https://pubmed.ncbi.nlm.nih.gov/21771988/
+taktalk16 | How people with takotsubo describe it, interviews (BMJ Open 2016) | https://pubmed.ncbi.nlm.nih.gov/27707826/
+takphen21 | Shock from a narrow way out, one patient (Eur Heart J Case Rep 2021) | https://pubmed.ncbi.nlm.nih.gov/34124552/
+griefcbt26 | Talking therapy for lasting grief in older adults, trial (JAMA Psychiatry 2026) | https://pubmed.ncbi.nlm.nih.gov/41533372/
+widow14 | Deaths after losing a partner in the US (J Public Health 2014) | https://pubmed.ncbi.nlm.nih.gov/24167198/
+phelab26 | Phenylephrine injection, US label (Biorphen), 2026 | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2f715e4e-b269-b935-d2c9-003cb29770be
+sertlab26 | Sertraline tablets, US label, 2026 | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a7854be8-c5c0-47e3-9b7f-a5134393045c
