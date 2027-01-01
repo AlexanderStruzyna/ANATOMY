@@ -957,3 +957,13 @@ No clinician has reviewed these pages. Points without a source that was read:
 - Genetic talk: "a life insurance may ask about it" and "check some years before the age of 63": common counseling, no source.
 - Cost: list price at the start (225,000 dollars), Medicare limit for 2027 (2,400 dollars) from Medicare.gov as shown in the search result.
 - No mention of digoxin in this lesson.
+
+## heart:hcm (23-year-old man, college basketball player, hypertrophic cardiomyopathy with a narrow way out), PR 762, 2027-01-01
+- The guideline of 2024 was read as the official slide set, not as the full text.
+- Fluid portions of 250 to 500 mL in about ten minutes, and "legs up first", are usual practice without a source of our own. The phenylephrine doses are from a label for low pressure under anesthesia.
+- "If his heart stops, he receives epinephrine and shocks like everyone else": correct for you? Some experts prefer a pure vasoconstrictor even then.
+- Esmolol only after filling and pressure: 43 mg in one minute, then 4.3 mg a minute for 86 kg (label doses for a fast pulse).
+- "No hard effort in the two hours after a big meal" and "no medicines for a cold without asking" are careful advice, not from the guideline.
+- His uncle is counted as a possible warning sign for an ICD, because it is not proven that he had this illness. The near faint is not counted, because the narrow way explains it.
+- The family comes from Kenya; the share of harmless T waves in athletes from East Africa (1.5 of 100) is from one study.
+- Mavacamten is now approved from 30 kg of body weight, aficamten for adults only. The lesson does not choose between them and metoprolol. Would you start with metoprolol in him?
