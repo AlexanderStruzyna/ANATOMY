@@ -648,4 +648,75 @@ S.push({id: 'avnode', sim: 'heart', lv: 'Tissue', title: 'Inside the AV node: ad
       : n === 3 ? [['P waves 77, beats 58', am], ['Waits 0.20, 0.30, 0.36, then a hole of 1.40 s', rd], ['The wave dies in the node: beats stay narrow', am], ['BP 112/68', wt]]
       : [['Atropine 1 mg, up to 3 mg', g1], ['Aminophylline where atropine is not enough', g1], ['Every P has a beat again, wait 0.16 s', g1], ['It usually goes away in 2 to 3 days', wt]];
     G.readout(620, 300, 356, rows, 15); }});
+// heart:sss, 79 years: the sinus node wears out, a run of fibrillation holds it down, and the pause that follows
+S.push({id: 'sinusnode', sim: 'heart', lv: 'Tissue', title: 'The sinus node: the clock that wears out', zin: 'myo-ap', zout: 'conduct',
+  kw: /sinus node|sick sinus|sinus pause|sinus arrest|tachy.?brady|chronotropic|sinoatrial|atrial lead/i,
+  src: [['ACC/AHA/HRS bradycardia and conduction delay guideline, 2018', P('30412709')],
+    ['Sinus node dysfunction, review 2021', M('8021055')],
+    ['The two faces of adenosine in the heart, review 2015', P('25354187')],
+    ['AHA adult advanced life support guideline, 2025', P('41122884')]],
+  steps: [
+    {t: 'A healthy clock at the top of the right atrium', d: '<b>What you see:</b> the sinus node, a flat cigar of small pale cells lying where the <b>vein from above</b> meets the right atrium. There is no wire from outside: these cells leak sodium and calcium inward between beats, drift up to their firing point and go off by themselves.<br><b>Why one of them leads:</b> thousands of cells drift at slightly different speeds. The quickest fires first and drags the rest with it, which is why the rate is steady. The leading spot moves a little up or down the node with breathing and with exercise.<br><b>The numbers:</b> at rest about 60 to 100 a minute, here 70. The wave then crosses the atria in about 0.08 s and reaches the AV node at the bottom of the picture.<br><b>Reserve:</b> a healthy node can go to around 150 on effort, which is what gets lost first when it ages.'},
+    {t: 'At 79 the node is mostly scar', d: '<b>What you see:</b> grey strands of fibrous tissue between the cells and only a few living ones left. With age the node loses most of its working cells and its own little artery narrows.<br><b>What that does:</b> the drift up to the firing point is slower, and the signal has further to travel around the scar before it escapes into the atrium (an exit block). The rate falls, especially at night, and the node needs longer to get going after anything that stops it.<br><b>His numbers:</b> 70 a minute by day, <b>38</b> while asleep, and he cannot get far above 90 on the stairs.<br><b>What it feels like:</b> tiredness, breathlessness on effort and light-headedness, which at his age is easy to put down to age itself.'},
+    {t: 'A run of fibrillation holds the node down', d: '<b>What you see:</b> the atria break into fibrillation: hundreds of small waves a minute, of which enough reach the ventricles to give a pulse of about <b>140</b>. Those waves also run into the sinus node, again and again.<br><b>What that does to the clock:</b> every wave that arrives discharges the node before it has drifted up to its own firing point, and a cell held down like this gets slower still. This is <b>overdrive suppression</b>, and a worn node recovers from it very badly.<br><b>Why the two belong together:</b> a sick node and atrial fibrillation are the same disease in one atrium. The fast runs and the slow spells alternate, which is the tachy-brady pattern.<br><b>The trap in treatment:</b> the drugs that slow the fast run, beta blockers, diltiazem and digoxin, make the pause afterwards worse.'},
+    {t: 'The run stops, and nothing comes', d: '<b>What you see:</b> the fibrillation ends and the line stays flat. The node has been held down and now takes seconds to climb back to its firing point, and there is no escape from lower down either.<br><b>His pause:</b> <b>5.8 seconds</b>. Anything over 3 seconds while awake counts, and past about 6 seconds most people faint.<br><b>What he noticed:</b> a few seconds of grey vision at the end of a fast, fluttering spell. Many patients describe only the fast part and miss the pause.<br><b>How it is caught:</b> a monitor worn for days or an implanted recorder, because a single ECG in the clinic is almost always normal.'},
+    {t: 'The node wakes up slowly', d: '<b>What you see:</b> a first, small P wave, then a few more, and only then a steady rhythm of about <b>44</b> a minute. The first beats are weak and slightly different in shape, because the leading spot has moved to a corner of the node that is still alive.<br><b>What it means:</b> this climb back is the corrected sinus node recovery time, the number the electrophysiologist measures directly. A node that needs more than about 550 ms more than its own cycle to restart is failing.<br><b>His numbers now:</b> 70 a minute between spells, 112/68, cardiac index 2.5. He is not in danger at this moment, but the next run will end the same way.<br><b>What does not help:</b> no drug reliably speeds a worn node. Theophylline is tried now and then, and a pacemaker is the answer.'},
+    {t: 'A wire that waits one second', d: '<b>What you see:</b> a lead through the vein under his <b>right</b> collarbone, with its tip hooked into the right atrium. Because he plays the violin, the box is placed on the right side, away from the chin rest and the bow arm.<br><b>What it does:</b> it listens. While his own P waves come, it stays quiet. When nothing arrives for one second, it sends a small spike and the atrium answers with a P wave: <b>60 a minute</b>, never lower.<br><b>Why that changes everything:</b> the pauses disappear, and the drugs needed to control the fast runs can now be given safely, because the floor is fixed.<br><b>His numbers with it:</b> 118/70 and a cardiac index of 2.8, and he keeps the feeling in his fingers because nothing is tight over his left shoulder.'}],
+  draw(G) { const c = G.ctx, T = G.TAU, D = this.D = this.D || {step: -1, at: 0};
+    if (D.step !== G.step) { D.step = G.step; D.at = G.t; } const since = G.t - D.at, n = G.step, cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+    G.bg('#1a1218', '#050307');
+    const scar = n >= 1 ? 1 : 0, afib = n === 2 || (n === 5 && (since % 11) < 3), pace = n === 5,
+      cyc3 = since % 9.4, cyc5 = since % 11, pausing = (n === 3 && cyc3 < 5.8) || (n === 5 && cyc5 >= 3 && cyc5 < 4),
+      rate = n === 0 ? 70 : n === 1 ? 38 : n === 2 ? 140 : n === 3 ? 44 : n === 4 ? 44 : 60,
+      NODE = [402, 214], TIP = [266, 300];
+    // the vein from above and the right atrium it opens into
+    c.save(); const tg = c.createLinearGradient(40, 40, 600, 560); tg.addColorStop(0, '#6d2a30'); tg.addColorStop(1, '#45181f'); c.fillStyle = tg; c.fillRect(0, 0, 620, 600); c.restore();
+    G.duct([[296, -30], [318, 60], [334, 146]], 56, {wall: '#7f87c8', lum: '#23305e', wt: 16});
+    c.save(); c.fillStyle = '#8e3038'; c.beginPath(); c.ellipse(312, 372, 246, 190, .04, 0, T); c.fill(); c.fillStyle = '#4e1018'; c.beginPath(); c.ellipse(312, 372, 224, 168, .04, 0, T); c.fill();
+    c.strokeStyle = 'rgba(255,190,170,.1)'; c.lineWidth = 5; for (let i = 0; i < 4; i++) { c.beginPath(); c.moveTo(110 + i * 14, 268 + i * 58); c.bezierCurveTo(250, 300 + i * 52, 400, 250 + i * 60, 506 - i * 12, 300 + i * 54); c.stroke(); } c.restore();
+    G.label(160, 150, 'Vein from above', 130, 86, {fs: 15, col: '#bfc8ff'});
+    G.label(300, 500, 'Right atrium', 230, 566, {fs: 16, col: '#ffd0c0'});
+    G.dot(250, 556, 10, '#ffd77a', 7); G.label(250, 556, 'On to the AV node', 430, 572, {fs: 15, col: '#ffd7a8'});
+    // the wave the node sends out, or the chaos of fibrillation
+    const beatU = G.turn('sn_b', rate / 60) % 1, go = !pausing && !afib;
+    if (go) { const q = cl(beatU / .45); if (q > 0 && q < 1) { c.save(); c.beginPath(); c.ellipse(312, 372, 224, 168, .04, 0, T); c.clip(); c.globalAlpha *= .5 * (1 - q); c.strokeStyle = '#ffd37a'; c.lineWidth = 7; for (let i = 0; i < 3; i++) { c.beginPath(); c.arc(NODE[0], NODE[1], Math.max(1, q * 460 - i * 30), 0, T); c.stroke(); } c.restore(); } }
+    if (afib) { c.save(); c.beginPath(); c.ellipse(312, 372, 224, 168, .04, 0, T); c.clip(); c.globalAlpha *= .6;
+      for (let i = 0; i < 11; i++) { const a = G.t * (.7 + hash(i) * .9) + hash(i * 3) * T, R = 34 + hash(i + 2) * 40, x = 140 + hash(i * 7) * 350, y = 250 + hash(i * 5) * 250;
+        c.strokeStyle = G.rgba('#ff9ad0', .8); c.lineWidth = 5; c.beginPath(); c.arc(x, y, R, a, a + 2.4); c.stroke(); } c.restore();
+      const aa = (G.t * 6) % 1; c.save(); c.globalAlpha *= .8; G.arrow(240 + aa * 90, 280 - aa * 50, 330 + aa * 40, 230 - aa * 30, '#ff9ad0', 5); c.restore();
+      G.label(200, 300, 'Fibrillation: hundreds of waves a minute', 150, 232, {fs: 15, col: '#ffb0d8'}); }
+    // the node itself: small pale cells, with scar between them when it is old
+    c.save(); c.translate(NODE[0], NODE[1]); c.rotate(.82); const ng = c.createRadialGradient(-20, -10, 6, 0, 0, 130); ng.addColorStop(0, '#f6e6bc'); ng.addColorStop(1, '#c8a06a');
+    c.fillStyle = ng; c.beginPath(); c.ellipse(0, 0, 126, 44, 0, 0, T); c.fill(); c.strokeStyle = 'rgba(120,84,40,.8)'; c.lineWidth = 3.5; c.stroke();
+    for (let i = 0; i < 40; i++) { const a = hash(i) * T, r = Math.sqrt(hash(i + 5)) * .86, x = Math.cos(a) * 112 * r, y = Math.sin(a) * 34 * r, dead = scar && hash(i + 11) < .62;
+      c.fillStyle = dead ? '#9b9186' : G.mix('#fff4d8', '#d9b277', hash(i + 3)); c.strokeStyle = 'rgba(100,70,34,.7)'; c.lineWidth = 1.2; c.beginPath(); c.ellipse(x, y, 9, 7.5, 0, 0, T); c.fill(); c.stroke(); }
+    if (scar) { c.strokeStyle = 'rgba(214,206,196,.85)'; c.lineWidth = 4; c.lineCap = 'round'; for (let i = 0; i < 7; i++) { const y0 = -30 + i * 10; c.beginPath(); c.moveTo(-116, y0 + Math.sin(i) * 8); c.bezierCurveTo(-40, y0 - 14, 40, y0 + 16, 116, y0 + Math.sin(i + 2) * 8); c.stroke(); } }
+    if (go) { const q = cl(beatU / .45); c.save(); c.globalAlpha *= 1 - q * .6; G.glow(-40, 0, 40, '#fff0b0', .8); G.dot(-40, 0, 11, '#fffbe8', 10); c.restore(); }
+    c.restore();
+    G.label(NODE[0], NODE[1], scar ? 'Sinus node: few cells left between the scars' : 'Sinus node: the cells that fire by themselves', 470, 92, {fs: 16, col: '#ffe9a0'});
+    if (n === 0) G.label(NODE[0] - 34, NODE[1] - 22, 'The quickest cell leads', 520, 180, {fs: 15, col: '#ffe9a0'});
+    // the pause, counted on the picture
+    if (pausing) { const s = n === 3 ? cyc3 : cyc5 - 3; c.save(); c.globalAlpha *= cl(s / 1.2); G.text(312, 372, s.toFixed(1) + ' s', {fs: 54, w: 800, col: s > 3 ? '#ff6a5a' : '#ffb03a'}); G.text(312, 420, n === 3 ? 'no beat at all' : 'the wire is waiting', {fs: 18, col: '#ffd0c0'}); c.restore(); }
+    if (n === 4 && beatU < .45) G.label(NODE[0] - 34, NODE[1] - 22, 'A corner of the node still alive', 520, 180, {fs: 15, col: '#ffcf8a'});
+    // his lead, from under the right collarbone
+    if (pace) { const LD = [[620, 10], [520, 22], [420, 44], [348, 86], [322, 150], [312, 230], [292, 286], [266, 300], [244, 276]];
+      G.duct(LD, 4, {wall: '#c2ced8', lum: '#66707a', wt: 2});
+      const fire = !pausing && cyc5 >= 4 && beatU < .08; G.dot(TIP[0], TIP[1], 9, fire ? '#ffffff' : '#9fb3c2', fire ? 16 : 4);
+      if (fire) { c.save(); c.globalAlpha *= .6; c.strokeStyle = '#eaf6ff'; c.lineWidth = 5; c.beginPath(); c.arc(TIP[0], TIP[1], 30 + beatU * 900, 0, T); c.stroke(); c.restore(); }
+      G.label(470, 34, 'From the vein under his right collarbone', 430, 76, {fs: 15, col: '#a9e4f6'});
+      G.label(TIP[0], TIP[1], 'Tip in the right atrium: it waits one second', 180, 560, {fs: 15, col: '#a9e4f6'}); }
+    // his strip
+    const B = [], t0 = G.t - 5;
+    if (n === 2) { let t = Math.ceil(t0 * 2.33) / 2.33; for (let k = 0; k < 14; k++) { t += .3 + hash(k * 3 + Math.floor(t)) * .3; if (t > G.t) break; B.push({t}); } }
+    else if (n === 3) { for (let k = Math.floor((t0 - D.at) / 9.4) - 1; k <= Math.ceil((G.t - D.at) / 9.4); k++) { const st = D.at + k * 9.4; for (let j = 0; j < 9; j++) { const bt = st - 4 + j * .42; if (bt > st - 4 && bt < st) B.push({t: bt}); } for (let j = 0; j < 3; j++) { const bt = st + 5.8 + j * 1.36; if (bt < st + 9.4) B.push({t: bt, p: 1}); } } }
+    else if (pace) { for (let k = Math.floor((t0 - D.at) / 11) - 1; k <= Math.ceil((G.t - D.at) / 11); k++) { const st = D.at + k * 11; for (let j = 0; j < 9; j++) { const bt = st + j * .37 + hash(j) * .1; if (bt < st + 3) B.push({t: bt}); } for (let j = 0; j < 8; j++) { const bt = st + 4 + j; if (bt < st + 11) B.push({t: bt, p: 1, spike: 1}); } } }
+    else { const pd = 60 / rate; for (let k = Math.ceil(t0 / pd); k * pd <= G.t; k++) B.push({t: k * pd, p: 1}); }
+    G.ecg(620, 44, 356, 180, B.filter(b => b.t > t0 - 1 && b.t <= G.t), n === 2 ? 'EKG: fast and irregular' : n === 3 ? 'EKG: a long flat line' : n === 4 ? 'EKG: slow, a P before each beat' : n === 5 ? 'EKG: spike, then a P wave' : 'EKG: a P before every beat', n === 2 || (n === 5 && afib) ? 1 : 0);
+    const rows = n === 0 ? [['About 70 a minute at rest', g1], ['Up to about 150 on effort', g1], ['The wave crosses the atria in 0.08 s', wt]]
+      : n === 1 ? [['70 by day, 38 asleep', am], ['Cannot get above about 90 on the stairs', am], ['Scar between the few cells left', wt]]
+      : n === 2 ? [['Fibrillation, pulse about 140', rd], ['Every wave sets the clock back', am], ['Rate-slowing drugs make the pause worse', rd]]
+      : n === 3 ? [['Pause 5.8 seconds', rd], ['Over 3 s awake counts, 6 s and most faint', rd], ['Caught only by days of monitoring', wt]]
+      : n === 4 ? [['Back at about 44, then 70 between spells', am], ['112/68, cardiac index 2.5', wt], ['No drug speeds a worn node', wt]]
+      : [['Never below 60 a minute', g1], ['118/70, cardiac index 2.8', g1], ['Box on the right, away from the violin', wt]];
+    G.readout(620, 262, 356, rows, 15); }});
 })();
