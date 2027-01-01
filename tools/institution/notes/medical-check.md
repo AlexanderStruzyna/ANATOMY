@@ -741,3 +741,22 @@ No clinician has reviewed these pages. Points without a source that was read:
 - The numbers on moving clots come from 1984 to 1990, before stents.
 - The sentence "the lower the systolic pressure below 140, the worse" holds for pressure that was lowered with medicine. His 128 is his own pressure. Whether it should be raised is not discussed.
 - "BE FAST", the sheet with three faces, the calendar and the handover are our own wording.
+
+## heart:mrpap (retired merchant marine, 74, torn muscle of the mitral valve on day 4), PR 730, 2027-01-01
+- Height 173 cm and weight 74 kg were chosen. Body surface 1.88 m², from which 3.0 liters a minute, 24 mL a beat, later 4.5 liters and 46 mL, and a creatinine clearance of 40 mL a minute are calculated.
+- How much blood goes back is not in his record. 90 mL in the full ventricle, 60 mL out, 36 mL back are an example that fits his catheter numbers, and the text says "Suppose".
+- His 12 leads were redrawn for day four after a late opened artery: deep Q wave and turned T wave in III and aVF, about 1 mm of ST rise. The record does not describe the EKG.
+- "No murmur" is possible according to the statement of the American Heart Association (2021). His record gives a soft one.
+- The guideline on heart attacks of 2025 was read in its published summaries (surgical center, short-term support as a bridge). The valve guideline of 2020 was read in its official slide set.
+- The balloon helps people with such a leak according to one study with 46 people in shock, in which only about eight had no balloon. The large study without a benefit (IABP-SHOCK II) left out people with tears. The lesson names the small numbers, but not IABP-SHOCK II.
+- 31% more flow with the balloon comes from eight calves. Carrying it over to him (31 mL a beat) is an example.
+- The pressure limits in the nitroprusside table (110 and 90 mmHg) are a teaching aid, not a rule from a guideline. Start dose, 2 mcg/kg/min and cyanide: US label.
+- "Mean arterial pressure of about 65" as the target for norepinephrine is the usual target in shock. There is no study for a torn valve muscle.
+- Metoprolol is stopped and ticagrelor is held until the surgeon has decided: our judgment. His stent is four days old, so holding the tablet has a risk of its own. Cangrelor as a bridge and removing ticagrelor with a filter during surgery are not mentioned.
+- Surgery with and without: 69 and 33 of 100 alive after 90 days come from the APEX-AMI study, as cited by the American Heart Association. People were not assigned by lot.
+- Whether a bypass at the same time helps is described as open, because two large collections disagree.
+- Tissue valve at 65 and older, warfarin for three to six months, aspirin: valve guideline of 2020. The combination with a fresh stent is left to the team.
+- That the ejection fraction falls after the new valve is physiology, without a source in the text.
+- "Mostly 10 to 20 years" for a tissue valve is general knowledge.
+- Gout after surgery: 52 people in one hospital. The short course of a cortisone-like medicine is clinical practice, and its effect on healing and blood sugar is not discussed.
+- The words for the family, the team table and the handover are our own.
