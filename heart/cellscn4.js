@@ -1627,4 +1627,146 @@ S.push({id: 'brashloop', sim: 'heart', lv: 'Tissue', title: 'BRASH: five small p
       : n === 4 ? [['38 a minute, 82/48', rd], ['Creatinine 2.9, potassium 6.3', rd], ['None of the five is extreme alone', am], ['Pacing alone often will not capture at 6.3', wt]]
       : [['72 a minute, a P before every beat', g1], ['116/68, awake and warm', g1], ['Calcium first, then insulin with dextrose', wt], ['Check the glucose at 30 minutes and hourly', am]];
     G.readout(620, 262, 356, G.clean ? rows.slice(0, 3) : rows, 15); }});
+S.push({id: 'leadtip', sim: 'heart', lv: 'Tissue', title: 'The tip of a pacing wire, and what it takes to start a beat', zin: 'myo-ap', zout: 'conduct',
+  kw: /failure to capture|lead dislodg|pacing threshold|pacemaker.{0,20}(capture|output)|flecainide.{0,20}pac/i,
+  src: [['Flecainide raising the capture threshold, 2024', P('38514158')],
+    ['Flecainide toxicity with latency and failure to capture, 2019', P('31467262')],
+    ['What high potassium does to pacemakers and defibrillators, 2014', P('24465006')],
+    ['What makes a lead come loose early in older patients, 2022', P('36429483')]],
+  steps: [{t: 'The day it was put in', d: '<b>What you see:</b> the floor of her right ventricle, cut open, with the muscle below and blood above. The pacing wire comes down from the tricuspid valve, and a tiny screw at its tip is turned into the muscle.<br><b>What a pulse has to do:</b> the wire pushes a small current into the muscle right at the tip. If enough cells there reach their firing level, the wave spreads from cell to cell across the whole ventricle and she gets a beat. That is called <b>capture</b>.<br><b>The two numbers that matter:</b> the <b>threshold</b>, what the muscle asks for, and the <b>output</b>, what the device gives. On the day of implant the threshold was <b>0.7 V</b> and the device was set to <b>3.5 V</b>, about five times more. That wide margin is deliberate, because the threshold rises and falls over the weeks that follow.<br><b>On the strip:</b> a spike and a wide beat, one a second, at her set rate of 60. The beat is wide because it starts in the muscle of one ventricle, not in her own wiring. Her own P waves march past at their own rate, unconnected, because she is in complete heart block.'},
+    {t: 'She reaches up into a cupboard', d: '<b>What you see:</b> the loop of slack that was left inside the heart is pulled straight, and the screw comes out of the muscle. The tip drifts back toward the tricuspid valve and sits in blood.<br><b>Why so soon:</b> the wire is held by that screw and by scar that has not yet formed. Most dislodgements happen in the <b>first weeks</b>, before the tissue grows around the tip, and reaching above the shoulder on that side is one of the usual causes, which is why arm movement is limited for about six weeks.<br><b>What it does to the numbers:</b> blood is a poor place to pace from. The current spreads out and only a little of it reaches muscle, so the threshold climbs. Her <b>0.7 V</b> becomes <b>4.5 V</b>, more than the 3.5 V the device is set to give.<br><b>The other clue on the device:</b> the lead impedance changes, and the device can no longer see her own beats properly either, because the tip is no longer against the wall.'},
+    {t: 'A spike, and no answer', d: '<b>What you see:</b> each pulse leaves the tip and fades out in the blood. The cells of the wall stay at rest, grey and quiet. Nothing spreads.<br><b>What the monitor shows:</b> a spike with <b>no QRS after it</b>. That is failure to capture, and it is not the same as failure to pace (no spikes at all) or failure to sense (spikes landing on her own beats).<br><b>Her rhythm underneath:</b> P waves march on alone, and every 2.5 seconds a slow wide <b>escape</b> beat comes from somewhere in the ventricle: 24 a minute. Each time the device sees one of those beats it starts its clock again, so the next two spikes come one and two seconds later, both empty.<br><b>Where that leaves her:</b> 24 a minute, BP 78/46, drowsy, cold hands. This is an emergency: transcutaneous pads go on while the device is sorted out.'},
+    {t: 'Why the muscle asks for more', d: '<b>What you see:</b> the membrane of a muscle cell near the tip, with its sodium channels. A current starts a beat by opening enough of these at once.<br><b>Potassium 6.0:</b> a high potassium outside holds the resting voltage up (less negative). Channels at that voltage sit <b>inactivated</b>: they cannot open until the cell is brought back down, so fewer are available and a stronger pulse is needed. High potassium raises the pacing threshold and can stop capture on its own.<br><b>Flecainide:</b> this drug plugs sodium channels from the inside, and it hangs on longest at fast rates. It is well described as a cause of a rising threshold, sometimes enough to lose capture; she was started on it by another doctor.<br><b>Three causes, one number:</b> the tip out of the wall, the potassium and the drug all push the same threshold up. Her 4.5 V is all three together, which is why no single number can be given for the drug alone.<br><b>What to do with the causes:</b> treat the potassium, stop the flecainide, and put the tip back where it belongs.'},
+    {t: 'Turn the output up', d: '<b>What you see:</b> with the output at <b>7.5 V</b> the pulse is strong enough to reach the wall from where the tip now lies. The cells near it fire, and the wave spreads across the ventricle again. Every spike is followed by a wide beat.<br><b>Where she is now:</b> <b>70</b> a minute, <b>110/66</b>, awake and warm.<br><b>Why this is a patch and not a repair:</b> a device at 7.5 V burns through its battery far faster than one at 3.5 V, and the tip is still loose, so the threshold can climb again at any moment. Pacing pads stay on her, and the wire is repositioned.<br><b>The same three dials, in the same order:</b> check connections and battery, raise the output, reposition the patient onto the left side for a temporary wire, and get a chest film for the lead position.<br><b>And the causes underneath:</b> calcium, insulin with dextrose for the potassium of 6.0, and the flecainide stopped.'},
+    {t: 'The tip put back, in a better place', d: '<b>What you see:</b> the wire repositioned, the screw turned into the <b>septum</b>, the thick wall between the ventricles. A small ring of healing tissue is already forming around it.<br><b>The numbers again:</b> threshold <b>0.8 V</b> with the output back to <b>3.5 V</b>, a margin of four times. 70 a minute, and she is awake.<br><b>Why the septum:</b> it is thick, it moves less than the thin floor of the apex, and the tip is less likely to be pulled out by an arm. Over the first weeks a thin collar of scar grows around the screw and holds it, and the threshold usually settles a little above its first value.<br><b>What she is told:</b> no reaching above the shoulder on that side for about six weeks, and no lifting that arm over her head.<br><b>What the team checks:</b> the threshold, the sensing and the impedance at the first check, then at six weeks and yearly, because a number that moves is the first sign of a wire in trouble.'}],
+  draw(G) { const c = G.ctx, T = G.TAU, D = this.D = this.D || {step: -1, at: 0};
+    if (D.step !== G.step) { D.step = G.step; D.at = G.t; } const since = G.t - D.at, n = G.step,
+      cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lp = (a, b, u) => a + (b - a) * u, beats = [], KC = '#c89cff', NAC = '#8fd0ff';
+    G.bg(n === 3 ? '#15121c' : '#1a0f14', '#05060a');
+    // the two numbers: what the muscle asks for, and what the device gives
+    const gauge = (need, got, x = 150) => { const w = 180, V = 8;
+      G.text(x, 30, 'VOLTS AT THE TIP', {fs: 13, col: '#9fb3c2', al: 'left', raw: 1});
+      G.taken(x - 76, 16, w + 150, 86);   // so no label is laid over the two bars
+      for (const [i, [lab, v, col]] of [['Needs', need, need > got ? '#ff7a6a' : '#ffb03a'], ['Gets', got, got >= need ? '#5fe08a' : '#9fd0ff']].entries()) {
+        const y = 44 + i * 32; c.fillStyle = 'rgba(8,14,20,.85)'; c.fillRect(x, y, w, 16);
+        c.fillStyle = col; c.fillRect(x, y, w * cl(v / V), 16);
+        c.strokeStyle = 'rgba(255,255,255,.4)'; c.lineWidth = 1.4; c.strokeRect(x, y, w, 16);
+        G.text(x - 8, y + 13, lab, {fs: 13, col: '#cfdbe4', al: 'right', raw: 1});
+        G.text(x + w + 8, y + 13, v.toFixed(1) + ' V', {fs: 14, col: col, al: 'left', raw: 1}); } };
+
+    if (n !== 3) { const out = n === 0 ? 0 : n === 1 ? cl((since - 1) / 3) : n >= 4 ? 0 : 1, sept = n === 5 ? 1 : 0,
+        WALL = [[56, 120], [66, 244], [98, 360], [172, 418], [300, 438], [450, 446], [610, 450]],
+        L0 = [[560, 20], [470, 80], [400, 160], [350, 250], [330, 340], [330, 432]],
+        L1 = [[560, 20], [486, 72], [430, 140], [392, 212], [366, 276], [348, 330]],
+        L2 = [[560, 20], [462, 72], [370, 130], [258, 196], [156, 256], [88, 300]],
+        LEAD = L0.map((p, i) => sept ? L2[i] : [lp(p[0], L1[i][0], out), lp(p[1], L1[i][1], out)]),
+        TIP = LEAD[5], onWall = sept || out < .5;
+      // blood in the chamber
+      c.fillStyle = '#3a0c14'; c.fillRect(0, 0, 610, 600);
+      for (let i = 0; i < 13; i++) { const u = (G.t * .04 + i / 13) % 1; G.rbc(60 + u * 560, 80 + hash(i) * 300 + Math.sin(G.t * .6 + i) * 12, 11, i, '#8e1a22', .75); }
+      // the muscle of the wall: the septum on the left, the floor of the ventricle below
+      c.beginPath(); c.moveTo(WALL[0][0], 0); for (const p of WALL) c.lineTo(p[0], p[1]); c.lineTo(610, 600); c.lineTo(0, 600); c.lineTo(0, 0); c.closePath();
+      const wg = c.createLinearGradient(0, 380, 0, 600); wg.addColorStop(0, '#b4505a'); wg.addColorStop(1, '#6e1c28'); c.fillStyle = wg; c.fill();
+      c.save(); c.clip();
+      for (let i = 0; i < 90; i++) { const x = hash(i) * 620, y = 130 + hash(i + 7) * 460, a = x < 120 ? 1.5 : .2 + hash(i + 3) * .5;
+        c.strokeStyle = i % 3 ? 'rgba(96,20,32,.5)' : 'rgba(240,170,158,.22)'; c.lineWidth = 5 + hash(i + 2) * 5; c.lineCap = 'round';
+        c.beginPath(); c.moveTo(x, y); c.lineTo(x + Math.cos(a) * 42, y + Math.sin(a) * 42); c.stroke(); }
+      // the muscle cells just under the lining, lit one after another when the pulse catches them
+      const fire = onWall ? (G.t * (n >= 4 ? 70 : 60) / 60) % 1 : -1, front = fire >= 0 ? fire * 620 : 0, uTip = sept ? .2 : .63;
+      for (let i = 0; i < 36; i++) { const u = (i + .5) / 36, p = G.along(WALL, u), q = G.along(WALL, Math.min(.999, u + .008)),
+          al = Math.atan2(q[1] - p[1], q[0] - p[0]), d = Math.abs(u - uTip) * 700,
+          lit = onWall && fire >= 0 && d < front && d > front - 150 ? cl(1 - (front - d) / 150) : 0;
+        for (let r = 0; r < 2; r++) { const k = 22 + r * 25, nx = -Math.sin(al), ny = Math.cos(al), sl = r ? 9 : 0;   // the normal points into the muscle
+          c.save(); c.translate(p[0] + nx * k + Math.cos(al) * sl, p[1] + ny * k + Math.sin(al) * sl); c.rotate(al);
+          c.fillStyle = lit > .05 ? G.mix('#bb5a62', '#ffe9a0', lit) : '#a84c56'; c.strokeStyle = 'rgba(60,8,18,.55)'; c.lineWidth = 1.4;
+          c.beginPath(); c.roundRect(-14, -9 + r * 2, 26, 18, 7); c.fill(); c.stroke();
+          if (lit > .2) { c.fillStyle = G.rgba('#ffe9a0', lit * .5); c.beginPath(); c.roundRect(-14, -9 + r * 2, 26, 18, 7); c.fill(); }
+          c.fillStyle = 'rgba(52,18,48,.65)'; c.beginPath(); c.ellipse(-1, r * 2, 4.5, 3, 0, 0, T); c.fill(); c.restore(); } }
+      c.restore();
+      // the lining of the chamber
+      c.strokeStyle = '#f0d0c0'; c.lineWidth = 3; c.beginPath(); c.moveTo(WALL[0][0], 0); for (const p of WALL) c.lineTo(p[0], p[1]); c.stroke();
+      // trabeculae: the fleshy ridges on the inside of the right ventricle
+      for (let i = 0; i < 7; i++) { const x = 150 + i * 72, y = G.along(WALL, .55 + i * .06)[1];
+        c.fillStyle = '#9e434e'; c.strokeStyle = 'rgba(240,200,190,.5)'; c.lineWidth = 1.5;
+        G.blobPath(x, y - 9, 26 + hash(i) * 12, 11, i + 2, .2); c.fill(); c.stroke(); }
+      // the wire, its insulation, the ring electrode and the screw at the tip
+      G.duct(LEAD, 11, {wall: '#cbd2d8', lum: '#6d747c', wt: 3});
+      { const r = G.along(LEAD, .86); c.fillStyle = '#9aa2aa'; c.strokeStyle = '#e8eef4'; c.lineWidth = 1.5;
+        c.save(); c.translate(r[0], r[1]); c.rotate(Math.atan2(TIP[1] - r[1], TIP[0] - r[0])); c.beginPath(); c.roundRect(-11, -12, 22, 24, 5); c.fill(); c.stroke(); c.restore(); }
+      { const a0 = sept ? Math.PI : Math.PI / 2; c.save(); c.translate(TIP[0], TIP[1]); c.rotate(a0);
+        c.strokeStyle = '#e4e9ee'; c.lineWidth = 4.5; c.lineCap = 'round'; c.beginPath();
+        for (let i = 0; i <= 36; i++) { const u = i / 36, x = u * 30, y = Math.sin(u * T * 2.4) * 9; i ? c.lineTo(x, y) : c.moveTo(x, y); } c.stroke(); c.restore(); }
+      // the pulse: a small glow at the tip, which either reaches the muscle or fades in the blood
+      { const ph = (G.t * (n >= 4 ? 70 : 60) / 60) % 1, k = cl(1 - ph * 5);
+        if (k > .02) { if (onWall) { G.glow(TIP[0], TIP[1] + (sept ? 0 : 14), 40 + k * 26, '#ffe9a0', .5 * k); }
+          else { G.glow(TIP[0], TIP[1], 30 + (1 - k) * 70, '#ffe9a0', .34 * k * k); } } }
+      if (sept) { c.strokeStyle = 'rgba(240,226,200,.85)'; c.lineWidth = 3; c.beginPath(); c.ellipse(TIP[0] - 16, TIP[1], 26, 21, 0, 0, T); c.stroke();
+        G.label(TIP[0] - 16, TIP[1] - 22, 'A ring of healing tissue is already forming', 340, 150, {fs: 14, col: '#f0e2c8'}); }
+      G.label2(470, 520, 'Muscle of the ventricle', 430, 584, {fs: 14, col: '#ffc9bb'});
+      G.label2(60, 180, 'The septum', 96, 140, {fs: 14, col: '#ffc9bb'});
+      G.label2(540, 40, 'The wire, down from the tricuspid valve', 430, 26, {fs: 14, col: '#cbd2d8'});
+      if (n === 0) G.label(TIP[0], TIP[1] + 14, 'The screw turned into the muscle', 150, 520, {fs: 14, col: '#e4e9ee'});
+      if (n === 1) { G.label(TIP[0], TIP[1], out > .5 ? 'The tip is out, and drifting back to the valve' : 'The slack loop is pulled straight', 150, 140, {fs: 14, col: '#ffcf8a'});
+        if (out > .2) G.arrow(TIP[0] + 16, TIP[1] + 40, TIP[0] + 30, TIP[1] - 10, G.rgba('#ffcf8a', .9), 4); }
+      if (n === 2) { G.label(TIP[0], TIP[1] + 10, 'The pulse spreads out in the blood', 140, 180, {fs: 14, col: '#ffcf8a'});
+        G.label(300, 500, 'The cells of the wall stay at rest', 210, 584, {fs: 14, col: '#c8bfb4'}); }
+      if (n === 4) G.label(TIP[0], TIP[1] + 14, '7.5 V: strong enough to reach the wall', 150, 520, {fs: 14, col: '#5fe08a'});
+      if (n === 5) G.label(TIP[0] - 6, TIP[1] + 26, 'The screw, now in the septum', 120, 430, {fs: 14, col: '#e4e9ee'});
+      gauge(n === 0 ? .7 : n === 1 ? lp(.7, 4.5, out) : n === 5 ? .8 : 4.5, n === 4 ? 7.5 : 3.5); }
+
+    // ---------------------------------------------------------------- step 3: the membrane of a cell near the tip
+    if (n === 3) { const Y = 300, X0 = 40, X1 = 570, CH = [[110, 'open'], [190, 'k'], [268, 'flec'], [346, 'open'], [424, 'k'], [502, 'flec']];
+      c.fillStyle = '#241a2c'; c.fillRect(0, 0, 610, Y); c.fillStyle = '#2e1a22'; c.fillRect(0, Y, 610, 600 - Y);
+      c.save(); c.globalAlpha = .5; for (let i = 0; i < 22; i++) { c.strokeStyle = i % 2 ? 'rgba(120,40,54,.6)' : 'rgba(240,180,170,.12)'; c.lineWidth = 5;
+        c.beginPath(); c.moveTo(-10 + i * 30, Y + 40); c.lineTo(-10 + i * 30 + 14, 600); c.stroke(); } c.restore();
+      if (!G.narrow) { G.text(30, 110, 'OUTSIDE THE CELL', {fs: 13, col: '#9fb3c2', al: 'left', raw: 1});
+        G.text(30, 560, 'INSIDE THE CELL', {fs: 13, col: '#9fb3c2', al: 'left', raw: 1}); }
+      for (const sd of [-1, 1]) { const yy = Y + sd * 15;
+        for (let x = X0; x <= X1; x += 9) { if (CH.some(g => Math.abs(x - g[0]) < 26)) continue;
+          c.strokeStyle = 'rgba(206,176,128,.55)'; c.lineWidth = 2; c.beginPath(); c.moveTo(x, yy); c.lineTo(x - 2, yy - sd * 12); c.stroke();
+          c.fillStyle = '#e9d5ad'; c.beginPath(); c.arc(x, yy, 4, 0, T); c.fill(); } }
+      for (let i = 0; i < 14; i++) { const x = 30 + ((i * 53 + G.t * 6) % 560), y = 146 + hash(i) * 92; G.dot(x, y, 11, KC, 9); G.text(x, y + 4, 'K', {fs: 12, col: '#14101c', raw: 1}); }
+      for (let i = 0; i < 8; i++) { const x = 40 + ((i * 87 + G.t * 9) % 540); G.dot(x, 200 + hash(i + 4) * 56, 10, NAC, 8); G.text(x, 204 + hash(i + 4) * 56, 'Na', {fs: 11, col: '#0c1824', raw: 1}); }
+      for (const [x, kind] of CH) { const open = kind === 'open' ? (G.t * 1.2 + x) % 1 < .4 : false;
+        c.fillStyle = kind === 'open' ? '#6fbcf0' : '#4a6880'; c.strokeStyle = '#d8ecff'; c.lineWidth = 2;
+        for (const sd of [-1, 1]) { c.beginPath(); c.roundRect(x + sd * (open ? 20 : 11) - 8, Y - 30, 16, 60, 6); c.fill(); c.stroke(); }
+        if (kind === 'k') { G.dot(x, Y - 44, 12, KC, 10); G.text(x, Y - 40, 'K', {fs: 12, col: '#14101c', raw: 1});
+          c.strokeStyle = G.rgba('#c89cff', .9); c.lineWidth = 3; c.beginPath(); c.moveTo(x - 20, Y + 34); c.lineTo(x + 20, Y + 34); c.stroke(); }
+        if (kind === 'flec') { c.fillStyle = '#ffb03a'; c.strokeStyle = '#fff0c8'; c.lineWidth = 1.8; G.blobPath(x, Y + 6, 13, 16, x, .14); c.fill(); c.stroke(); }
+        if (open) for (let i = 0; i < 2; i++) { const ph = (G.t * .8 + i / 2 + x) % 1; G.dot(x, lp(Y - 60, Y + 54, ph), 9, NAC, 7, 1 - ph * .3); } }
+      G.label(190, Y - 44, 'Potassium 6.0 holds these shut', 80, 120, {fs: 14, col: '#c89cff'});
+      G.label(268, Y + 6, 'Flecainide plugs these from the inside', 250, 584, {fs: 14, col: '#ffb03a'});
+      G.label(346, Y - 30, 'The few that are still free', 400, 120, {fs: 14, col: '#8fd0ff'});
+      // where the cell rests, and where its channels can no longer open
+      { const x = 172, w = 260, y = 398, u = .72;
+        c.fillStyle = 'rgba(8,14,20,.85)'; c.fillRect(x, y, w, 16); const bg = c.createLinearGradient(x, 0, x + w, 0);
+        bg.addColorStop(0, '#5fe08a'); bg.addColorStop(.55, '#ffb03a'); bg.addColorStop(1, '#ff7a6a'); c.fillStyle = bg; c.fillRect(x, y, w, 16);
+        c.strokeStyle = 'rgba(255,255,255,.4)'; c.lineWidth = 1.4; c.strokeRect(x, y, w, 16);
+        c.fillStyle = '#ffffff'; c.beginPath(); c.moveTo(x + w * u, y - 9); c.lineTo(x + w * u + 8, y - 20); c.lineTo(x + w * u - 8, y - 20); c.closePath(); c.fill();
+        c.fillRect(x + w * u - 2, y - 9, 4, 34);
+        G.text(x - 8, y + 13, '-90 mV', {fs: 12, col: '#9fb3c2', al: 'right', raw: 1}); G.text(x + w + 8, y + 13, '-60 mV', {fs: 12, col: '#9fb3c2', al: 'left', raw: 1});
+        G.text(x + w * u, y + 46, 'Her cells rest here, held up by potassium 6.0', {fs: 13, col: '#c89cff', w: 300}); }
+      G.text(300, 516, 'So the muscle asks for more: the threshold rises', {fs: 17, col: '#ffcf8a', w: 520});
+      G.label2(470, Y, 'The membrane of a muscle cell near the tip', 420, 226, {fs: 13, col: '#e9d5ad'});
+      gauge(4.5, 3.5); }
+
+    // ---------------------------------------------------------------- the strip
+    { const esc = 2.5, pr = 60 / 82, t0 = D.at, el = G.t - D.at;
+      if (n === 0 || n === 1 || n >= 4) { const per = n >= 4 ? 60 / 70 : 1, lost = n === 1 ? cl((el - 4) / .1) : 0;
+        for (let k = 0; k < 8; k++) { const tt = t0 + (Math.floor(el / per) - k) * per; if (tt <= 0) continue;
+          beats.push(lost > .5 && tt > t0 + 4 ? {t: tt, spike: 1, only: .001} : {t: tt, spike: 1, wide: 1}); }
+        if (n === 1 && el > 6.5) for (let k = 0; k < 3; k++) { const tt = t0 + 4 + (Math.floor((el - 4) / esc) - k) * esc; if (tt > t0 + 4) beats.push({t: tt, wide: 1}); } }
+      else { for (let k = 0; k < 4; k++) { const q = t0 + (Math.floor(el / esc) - k) * esc; if (q <= 0) continue;
+          beats.push({t: q, wide: 1}); for (let j = 1; j * 1 < esc - .12; j++) beats.push({t: q + j, spike: 1, only: .001}); } }
+      for (let k = 0; k < 14; k++) { const tt = t0 + (Math.floor(el / pr) - k) * pr; if (tt > 0) beats.push({t: tt, only: 1}); }
+      G.ecg(620, 44, 356, 180, beats, n === 0 ? 'EKG: a spike and a beat, 60 a minute' : n === 1 ? 'EKG: capture, and then none' :
+        n === 2 || n === 3 ? 'EKG: spikes with no answer, escape at 24' : n === 4 ? 'EKG: every spike catches, 70 a minute' : 'EKG: 70 a minute, each spike catches'); }
+
+    const rows = n === 0 ? [['Threshold 0.7 V, output 3.5 V', g1], ['60 a minute, every spike catches', g1], ['Margin of five times, on purpose', wt], ['Her own P waves march past at 82', wt]]
+      : n === 1 ? [['The tip is out of the wall', rd], ['Threshold 0.7 to 4.5 V', rd], ['Most come loose in the first weeks', am], ['Lead impedance has changed too', wt]]
+      : n === 2 ? [['Spikes with no QRS: failure to capture', rd], ['24 a minute, 78/46, drowsy', rd], ['Needs 4.5 V, gets 3.5 V', am], ['Pads on while the device is sorted out', wt]]
+      : n === 3 ? [['Potassium 6.0 raises the threshold', am], ['Flecainide raises it as well', am], ['Tip, potassium and drug: one number', rd], ['Treat the potassium, stop the drug', wt]]
+      : n === 4 ? [['Output 7.5 V: every spike catches', g1], ['70 a minute, 110/66, awake', g1], ['The battery drains far faster', am], ['A patch: the wire still has to be moved', wt]]
+      : [['Threshold 0.8 V, output 3.5 V', g1], ['70 a minute, 110/66', g1], ['The septum is thick and moves less', wt], ['No reaching overhead for six weeks', am]];
+    G.readout(620, 262, 356, G.clean ? rows.slice(0, 3) : rows, 15); }});
 })();
