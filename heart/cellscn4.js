@@ -4460,7 +4460,7 @@ S.push({id: 'backwall', sim: 'heart', lv: 'Organ', title: 'The wall at the back 
     ['The receptor pathway for cholesterol (Science 1986)', P('3513311')],
     ['Adding an injection to a statin in familial high cholesterol (Lancet 2015)', P('25282519')]],
   steps: [{t: 'The artery around the back', d: '<b>What you see:</b> the heart turned so you are looking at its back. One artery curls around the left side in the groove between the upper and lower chambers and feeds the side wall and the <b>back wall</b>. It is closed in its middle, and the muscle beyond it is going pale.<br><b>Why this one hides:</b> the front of the heart lies against the chest wall, close to where the stickers go. The back wall faces the spine, a hand\'s breadth away, with lung and bone in between.<br><b>What he felt:</b> a dull pressure <b>between the shoulder blades</b> and in the left chest, two hours into a morning ride. He thought he had pulled a muscle.'},
-    {t: 'No lead looks there', d: '<b>What you see:</b> a slice through his chest from above, with the six chest stickers in their usual places. Look at where they point. <b>V1 and V2</b> sit over the right side and the wall between the chambers, <b>V3 and V4</b> over the front and the tip, <b>V5 and V6</b> around the left side. Every one of them looks at the heart from the front or the side.<br><b>The injured muscle is behind.</b> Not one of the twelve usual views faces it, which is why his first tracing showed only 1 to 2 mm of elevation in two limb leads and was nearly called a strained muscle.<br><b>What to do instead:</b> move three stickers around to the back, below the left shoulder blade, in the same line: <b>V7, V8 and V9</b>. They look straight at the wall that is injured. Adding them finds injuries that the usual twelve miss.'},
+    {t: 'No lead looks there', d: '<b>What you see:</b> a slice through his chest from above, with the six chest stickers in their usual places. Look at where they point. <b>V1 and V2</b> sit over the right side and the wall between the chambers, <b>V3 and V4</b> over the front and the tip, <b>V5 and V6</b> around the left side. Every one of them looks at the heart from the front or the side.<br><b>The injured muscle is behind.</b> Not one of the twelve usual views faces it, which is why his first tracing showed only about a millimeter of elevation in I and half that in aVL, and was nearly called a strained muscle.<br><b>What to do instead:</b> move three stickers around to the back, below the left shoulder blade, in the same line: <b>V7, V8 and V9</b>. They look straight at the wall that is injured. Adding them finds injuries that the usual twelve miss.'},
     {t: 'The same picture, upside down', d: '<b>What you see:</b> the two tracings side by side. In <b>V8</b>, behind him, the segment after the QRS sits <b>1 mm above</b> the line, which is the real picture of the injury. In <b>V2</b>, on the front of his chest, the same current is coming <b>toward</b> the sticker instead of away from it, so everything is drawn the other way up: the segment sits <b>2 mm below</b> the line, and the R wave is <b>taller</b> than it should be.<br><b>The trick worth keeping:</b> turn the paper over and hold it to the light. The upside-down V2 looks like an ordinary injury pattern, because it is one.<br><b>The rule that follows:</b> flat ST depression in V1 to V3 with a tall R is an injury at the back until proven otherwise, and it counts as one for treatment.'},
     {t: 'The valve loses its hold', d: '<b>What you see:</b> the mitral valve from the side. The back wall and the small muscle standing on it, which holds the back leaflet by its cords, have both stopped moving.<br><b>Why the valve leaks:</b> that leaflet is held like a parachute on strings. When the wall it stands on neither shortens nor lifts, the strings pull the leaflet down and hold it open, so the two leaflets no longer meet. A small jet goes backward into the left atrium with each beat.<br><b>Why you may hear nothing:</b> this kind of leak is often silent, and his heart sounds were called normal. It is found by looking, not by listening, which is why an echo is done when the back wall is involved.<br><b>What it would mean if it grew:</b> the cords or the muscle itself can tear in the days after, and that is a different, very dangerous thing.'},
     {t: 'The artery opens', d: '<b>What you see:</b> a wire passed through the blocked middle of the artery, a balloon opened over it, and a stent left to hold it. Blood runs round to the back wall again.<br><b>What changes on the tracing:</b> the raised segment in V8 comes back to the line and the depression in V2 goes with it. That is the signal that the muscle, not just the artery, is getting blood.<br><b>What changes in the picture:</b> the back wall starts pulling again within hours, and the small leak at the mitral valve usually settles as it does.<br><b>Where he is now:</b> <b>80 a minute</b>, comfortable, with a normal blood pressure.'},
@@ -4558,9 +4558,9 @@ S.push({id: 'backwall', sim: 'heart', lv: 'Organ', title: 'The wall at the back 
         c.strokeStyle = 'rgba(255,122,106,.6)'; c.lineWidth = 1.6; c.stroke(); G.taken(464, 374, 138, 188);
         G.text(533, 418, 'HIS FIRST', {fs: 12, col: '#9fb3c2', raw: 1});
         G.text(533, 440, 'TRACING', {fs: 12, col: '#9fb3c2', raw: 1});
-        G.text(533, 480, sh('1 to 2 mm', '1 to 2 mm'), {fs: 15, col: rd, raw: 1});
-        G.text(533, 506, sh('in two limb', 'in two limb'), {fs: 13, col: '#cfdbe4', raw: 1});
-        G.text(533, 528, 'leads only', {fs: 13, col: '#cfdbe4', raw: 1});
+        G.text(533, 480, sh('about 1 mm', 'about 1 mm'), {fs: 15, col: rd, raw: 1});
+        G.text(533, 506, sh('in I, half that', 'in I, half that'), {fs: 13, col: '#cfdbe4', raw: 1});
+        G.text(533, 528, 'in aVL', {fs: 13, col: '#cfdbe4', raw: 1});
         G.text(533, 552, sh('nearly missed', 'nearly missed'), {fs: 12, col: am, raw: 1}); }
       G.label(276, 352, sh('The injured wall faces the spine', 'It faces the spine'), 300, 560, {fs: 14, col: DEAD});
       G.label2(144, 450, 'V7, V8, V9: below the left shoulder blade', 92, 560, {fs: 13, col: LDL});
@@ -4720,13 +4720,13 @@ S.push({id: 'backwall', sim: 'heart', lv: 'Organ', title: 'The wall at the back 
       G.label2(380, 160, 'The LDL the gates do not take stays in the blood', 420, 96, {fs: 13, col: LDL});
     }
     // ---------------------------------------------------------------- the strip
-    { const hr = n >= 4 ? 80 : 92, stv = [.12, .12, .12, .12, .04, 0][n], per = 60 / hr;
+    { const hr = n >= 4 ? 80 : 92, stv = [.05, .05, .05, .05, .02, 0][n], per = 60 / hr;
       for (let k = 0; k < 12; k++) { const tt = D.at + (Math.floor((G.t - D.at) / per) - k) * per; if (tt > 0) beats.push({t: tt, p: 1, st: stv}); }
-      G.ecg(620, 44, 356, 180, beats, ['EKG (aVL): only 1 to 2 mm up, 92 a minute', 'EKG (aVL): the usual twelve barely show it',
-        'EKG (aVL): 1 to 2 mm up, 92 a minute', 'EKG (aVL): 92 a minute', 'EKG (aVL): back on the line, 80 a minute',
+      G.ecg(620, 44, 356, 180, beats, ['EKG (aVL): barely half a millimeter up, 92 a minute', 'EKG (aVL): the usual twelve barely show it',
+        'EKG (aVL): half a millimeter up, 92 a minute', 'EKG (aVL): 92 a minute', 'EKG (aVL): back on the line, 80 a minute',
         'EKG (aVL): 80 a minute, settled'][n]); }
     const rows = n === 0 ? [['One artery curls around to the back wall', wt], ['Closed in its middle', rd], ['Pain between the shoulder blades', am], ['92 a minute, 124/76', wt]]
-      : n === 1 ? [['V1 to V6 all look from the front or side', am], ['Nothing faces the injured wall', rd], ['V7, V8, V9 go below the left shoulder blade', g1], ['His first tracing: 1 to 2 mm in two leads', rd]]
+      : n === 1 ? [['V1 to V6 all look from the front or side', am], ['Nothing faces the injured wall', rd], ['V7, V8, V9 go below the left shoulder blade', g1], ['His first tracing: about 1 mm in I, half that in aVL', rd]]
       : n === 2 ? [['V8 behind him: 1 mm up', am], ['V2 in front: 2 mm down, with a tall R', am], ['Turn the paper over: the same picture', wt], ['It counts as an injury for treatment', g1]]
       : n === 3 ? [['The back wall and its small muscle are still', rd], ['The strings hold the back leaflet open', rd], ['A small jet back into the left atrium', am], ['Often silent: found by looking', am]]
       : n === 4 ? [['Wire, balloon, stent: the artery is open', g1], ['V8 comes back to the line', g1], ['The back wall pulls again within hours', g1], ['80 a minute, 124/76', g1]]
@@ -4970,6 +4970,217 @@ S.push({id: 'septumhole', sim: 'heart', lv: 'Organ', title: 'The wall between th
         ['110 a minute, 88/46, index 2.2', '#ffb03a'], ['A bridge to the operating room, not a repair', '#ff7a6a']]
       : [['A large patch on the left side, over the dead area', '#cfdbe4'], ['Sewn into healthy muscle beyond the dead edge', '#5fe08a'],
         ['96 a minute, 106/64', '#5fe08a'], ['Lung artery 48/22 down to 32/14', '#5fe08a']];
+    G.readout(620, 262, 356, G.clean ? rows.slice(0, 3) : rows, 15); }});
+
+S.push({id: 'innerlayer', sim: 'heart', lv: 'Tissue', title: 'The layer that drinks last and dies first',
+  zin: 'myo-ap', zout: 'organ',
+  kw: /subendocardi|inner layer|NSTEMI|non.?ST|ST depression|demand ischemi|troponin rise without/i,
+  src: [['A fast heart and the inner layer\'s oxygen (Am Heart J 1975)', P('1155327')],
+    ['What a narrowing does to flow in the inner layer (Med Biol Eng Comput 2008)', P('18273659')],
+    ['Looking inside the artery in unstable angina (Lancet 1991)', P('1672912')],
+    ['The 0 and 1 hour troponin algorithm in practice (J Am Coll Cardiol 2019)', P('31345421')]],
+  steps: [{t: 'A crack, and a clot that comes and goes', d: '<b>What you see:</b> the inside of the branch that feeds the side wall of her heart. A lump of cholesterol sits under a thin cap, the cap has cracked, and blood is clotting on the crack. Watch the clot: it builds, breaks up, and builds again.<br><b>The one thing that matters here:</b> a gap stays open. Blood is still getting past, less than before and not steadily, but past.<br><b>Which is why her tracing shows no elevation:</b> elevation means a wall with nothing coming to it at all. Here the outer part of the wall is still being fed. It is the <b>inner layer</b>, furthest from the artery on the surface, that is going short.<br><b>What it felt like:</b> three episodes this week, each at rest, each 10 to 20 minutes. Clot builds, pain. Clot breaks up, pain goes.'},
+    {t: 'The layer that drinks last', d: '<b>What you see:</b> a slice through the wall of her left ventricle. The arteries run along the <b>outside</b> and send branches diving straight in, so the inner layer is at the end of the line. Watch what the beat does to those branches.<br><b>While the muscle squeezes:</b> the pressure inside the wall is highest near the cavity, high enough to flatten the small vessels of the inner layer. For that part of the beat they carry almost nothing.<br><b>So the inner layer drinks only in the pause.</b> At her <b>102 a minute</b>, each pause is about <b>0.29 seconds</b>, which adds up to roughly <b>30 seconds of every minute</b>. The rest of the minute it is living on what it stored.<br><b>Put the two together:</b> a narrowing that lets less through, and a layer that can only take it during half the minute. That is how a vessel that is still open starves muscle.'},
+    {t: 'Which way the current points', d: '<b>What you see:</b> the same wall in cross-section, with the starved inner ring shaded. Injured muscle leaks a small current, and that current points <b>away</b> from the injured layer: from the inside of the wall toward the cavity, and so toward the middle of the chest.<br><b>What each sticker then sees:</b> the leads looking at the side and the bottom of the heart, <b>I, II and V4 to V6</b>, are looking at a current going away from them, so their line <b>sinks 1 to 1.5 mm</b>.<br><b>The one that rises:</b> <b>aVR</b> looks at the heart from the right shoulder, roughly down the line of the current, so it is the one lead that goes <b>up about 1 mm</b>. It is the mirror, not a second injury.<br><b>Why this pattern is not a STEMI:</b> nothing here points out through the wall. Flat depression spread over many leads means a layer, not a wall.'},
+    {t: 'Cells break, one here and one there', d: '<b>What you see:</b> the inner layer close up. Most cells are alive but hungry. Here and there a single cell has given way: the membrane tears, and the troponin that normally sits on its moving fibers spills into the blood.<br><b>What that does to her blood test:</b> high-sensitivity troponin I of <b>64 ng/L</b> at the door, and <b>310 ng/L</b> two hours later. The first number alone could be many things. <b>The rise</b> is what makes this an infarct rather than unstable angina.<br><b>Why the pumping is almost normal:</b> her ejection fraction is <b>50%</b> with only mild slowing of the side wall, because scattered cells have died rather than a whole wall. That is the difference between this and the patient whose front wall stops moving.<br><b>Why she is still in danger:</b> the crack is still there, and the clot that comes and goes can stay.'},
+    {t: 'Buy the pause back', d: '<b>What you see:</b> the same minute, before and after. Nitroglycerin widens the veins so less blood comes back and the wall is less stretched, and a beta-blocker slows the heart. The slowing is the part that feeds her.<br><b>What it buys:</b> at <b>102</b> a minute the pause was 0.29 seconds, about 30 seconds of the minute. At <b>76</b> it is <b>0.49 seconds</b>, about <b>37 seconds</b> of the minute. The inner layer gets seven more seconds of drinking in every minute, and nobody opened anything.<br><b>And the other side of the ledger:</b> the work the heart asks for roughly follows rate times pressure. Hers was 102 x 146 = <b>14,892</b>. Now it is 76 x 124 = <b>9,424</b>. A third less demand, more supply, and her chest settles.<br><b>What has not changed:</b> the crack. This is why the angiogram still follows.'},
+    {t: 'The next morning', d: '<b>What you see:</b> a catheter going in at the <b>right wrist</b>, up the arm and round into the heart\'s own arteries. The wrist is the usual way in now: less bleeding than the groin, and she can sit up straight afterward.<br><b>What they found and did:</b> the tight spot in the branch to her side wall, about 85% narrowed, wired, opened with a balloon and held open with a stent.<br><b>Why the next morning and not at three in the morning:</b> her artery was never fully blocked, so the rush of an emergency is not what helps her. Within 24 hours is what fits someone at her risk, and it gave the night for the blood thinners to work.<br><b>Where she is now:</b> <b>72 a minute</b>, <b>126/74</b>, no pain. The inner layer of the side wall is being fed through a wide channel again.'}],
+  draw(G) { const c = G.ctx, T = G.TAU, D = this.D = this.D || {step: -1, at: 0};
+    if (D.step !== G.step) { D.step = G.step; D.at = G.t; } const since = G.t - D.at, n = G.step,
+      cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lp = (a, b, u) => a + (b - a) * u,
+      sh = (a, b) => G.narrow ? b : a, LDL = '#ffd76a', CLOT = '#c0c8d4', HOT = '#ffb03a';
+    G.bg('#131820', '#05060a');
+    const panel = (x, y, w, h, col, rows) => { c.fillStyle = 'rgba(8,14,20,.92)';
+      c.beginPath(); c.roundRect(x, y, w, h, 12); c.fill();
+      c.strokeStyle = G.rgba(col, .55); c.lineWidth = 1.5; c.stroke(); G.taken(x - 6, y - 6, w + 12, h + 12);
+      for (const r of rows) G.text(x + w / 2, y + r[0], r[1], {fs: r[2] || 13, col: r[3] || '#cfdbe4', raw: 1}); };
+    const cycle = (x, y, w, hr, sysS, col, nm) => {      // one minute of beats, split into squeeze and pause
+      const per = 60 / hr, sy = w * (sysS / per);
+      c.fillStyle = 'rgba(8,14,20,.8)'; c.beginPath(); c.roundRect(x, y, w, 30, 8); c.fill();
+      c.fillStyle = 'rgba(166,60,54,.75)'; c.beginPath(); c.roundRect(x, y, sy, 30, 8); c.fill();
+      c.fillStyle = G.rgba(col, .75); c.beginPath(); c.roundRect(x + sy, y, w - sy, 30, 8); c.fill();
+      c.strokeStyle = 'rgba(159,179,194,.4)'; c.lineWidth = 1.2; c.beginPath(); c.roundRect(x, y, w, 30, 8); c.stroke();
+      G.text(x + sy / 2, y + 20, 'squeeze', {fs: 11, col: '#ffd2d8', raw: 1});
+      G.text(x + sy + (w - sy) / 2, y + 20, 'the pause', {fs: 11, col: '#07120c', raw: 1});
+      G.text(x + w / 2, y - 10, nm, {fs: 12, col: '#9fb3c2', raw: 1}); G.taken(x - 4, y - 26, w + 8, 62); };
+
+    if (n === 0) {                                        // ---- the crack and the clot that comes and goes
+      const grow = (Math.sin(since * .9) * .5 + .5), gap = lp(.52, .3, grow);
+      c.fillStyle = '#7a0e18'; c.beginPath(); c.roundRect(16, 212, 460, 150, 26); c.fill();
+      c.strokeStyle = '#c06a70'; c.lineWidth = 4; c.stroke();
+      { c.fillStyle = LDL; c.beginPath();                 // the lump of cholesterol under its cap
+        c.moveTo(150, 360); c.bezierCurveTo(176, 272, 300, 264, 344, 360); c.closePath(); c.fill();
+        c.strokeStyle = '#e8dcc4'; c.lineWidth = 5; c.beginPath();
+        c.moveTo(150, 360); c.bezierCurveTo(176, 272, 300, 264, 344, 360); c.stroke();
+        c.strokeStyle = '#131820'; c.lineWidth = 5; c.beginPath();   // the crack in the cap
+        c.moveTo(236, 274); c.lineTo(244, 300); c.lineTo(232, 318); c.stroke();
+        c.fillStyle = 'rgba(40,24,10,.5)';
+        for (let i = 0; i < 14; i++) { c.beginPath(); c.arc(168 + hash(i) * 160, 290 + hash(i + 5) * 62, 5, 0, T); c.fill(); } }
+      { c.fillStyle = G.rgba(CLOT, .92); c.beginPath();   // the clot building and breaking up
+        c.moveTo(186, 300); c.bezierCurveTo(206, 250 - grow * 36, 286, 250 - grow * 36, 308, 302);
+        c.bezierCurveTo(276, 324, 216, 324, 186, 300); c.closePath(); c.fill();
+        for (let i = 0; i < 9; i++) { c.fillStyle = i % 2 ? 'rgba(255,255,255,.5)' : 'rgba(120,136,152,.8)';
+          c.beginPath(); c.arc(196 + hash(i) * 100, 272 + hash(i + 3) * 44 - grow * 18, 6, 0, T); c.fill(); } }
+      for (let i = 0; i < 6; i++) { const u = ((G.t * .3 + i / 6) % 1);   // what still gets past
+        G.rbc(lp(24, 470, u), 250 - Math.sin(u * 3.1) * 22 * (1 - gap), 12, i, '#8e1a22', .92); }
+      { c.strokeStyle = '#5fe08a'; c.lineWidth = 2.4; c.setLineDash([6, 5]);
+        c.beginPath(); c.moveTo(247, 216); c.lineTo(247, 216 + 58 * gap * 2); c.stroke(); c.setLineDash([]);
+        G.text(247, 196, sh('a gap stays open', 'a gap stays open'), {fs: 13, col: '#5fe08a', raw: 1}); G.taken(170, 182, 156, 24); }
+      panel(430, 382, 168, 182, HOT, [[34, sh('NOT CLOSED', 'NOT CLOSED'), 12, '#9fb3c2'], [68, 'Blood still gets', 13],
+        [92, 'past, less and', 13], [116, 'not steadily', 13], [150, 'So no elevation', 13, HOT]]);
+      panel(20, 396, 250, 164, '#ff7a6a', [[36, sh('THREE TIMES THIS WEEK', 'THREE TIMES'), 12, '#9fb3c2'],
+        [72, sh('Each at rest, 10 to 20 minutes', 'At rest, 10 to 20 min'), 13, '#ff7a6a'],
+        [102, 'Clot builds: pain', 13, '#ff7a6a'], [130, 'Clot breaks up: it goes', 13, '#5fe08a']]);
+      G.label(247, 286, sh('The cap has cracked', 'The cap cracked'), 300, 96, {fs: 14, col: '#e8dcc4'});
+      G.label2(246, 330, sh('Cholesterol under a thin cap', 'Cholesterol, thin cap'), 150, 574, {fs: 13, col: LDL});
+    } else if (n === 1) {                                 // ---- the layer that drinks last
+      const per = 60 / 102, ph = ((G.t - D.at) % per) / per, sys = ph < .51, sq = sys ? Math.sin(ph / .51 * Math.PI) : 0;
+      c.fillStyle = '#a83a46'; c.beginPath(); c.roundRect(24, 120, 430, 300, 14); c.fill();   // the wall, cut across
+      c.save(); c.beginPath(); c.roundRect(24, 120, 430, 300, 14); c.clip();
+      c.strokeStyle = 'rgba(255,200,190,.12)'; c.lineWidth = 3;
+      for (let i = 0; i < 14; i++) { c.beginPath(); c.moveTo(20, 130 + i * 22 + sq * 6); c.lineTo(458, 126 + i * 22 - sq * 6); c.stroke(); }
+      c.fillStyle = G.rgba(HOT, .2 + sq * .22); c.fillRect(20, 318, 438, 106);               // the inner layer
+      c.restore();
+      c.strokeStyle = 'rgba(244,176,164,.45)'; c.lineWidth = 3; c.beginPath(); c.roundRect(24, 120, 430, 300, 14); c.stroke();
+      G.duct([[10, 140], [160, 134], [320, 140], [470, 134]], 20, {wall: '#c06a70', lum: '#7a0e18', wt: 2.6});
+      for (let i = 0; i < 4; i++) { const x = 92 + i * 104, w = 9 - sq * 7;                    // the branches diving in
+        c.fillStyle = '#7a0e18'; c.beginPath();
+        c.moveTo(x - 9, 150); c.lineTo(x + 9, 150); c.lineTo(x + w / 2, 402); c.lineTo(x - w / 2, 402); c.closePath(); c.fill();
+        c.strokeStyle = '#c06a70'; c.lineWidth = 2; c.stroke();
+        if (!sys) for (let k = 0; k < 2; k++) { const u = (((G.t - D.at) % per) / per - .51) / .49 + k * .5;
+          if (u > 0 && u < 1) G.rbc(x, lp(156, 396, u), 9, i + k, '#8e1a22', .9); } }
+      if (sys) for (let i = 0; i < 4; i++) G.arrow(92 + i * 104 - 32, 370, 92 + i * 104 - 12, 370, '#ff7a6a', 5, .9);
+      G.text(240, 102, sh('OUTSIDE OF THE WALL: the arteries run here', 'OUTSIDE: the arteries'), {fs: 12, col: '#9fb3c2', raw: 1});
+      G.taken(60, 88, 360, 24);
+      G.text(240, 444, sh('INSIDE: the cavity, and the layer that is last in line', 'INSIDE: last in line'), {fs: 12, col: HOT, raw: 1});
+      G.taken(40, 430, 400, 24);
+      cycle(24, 498, 430, 102, .295, '#5fe08a', sh('ONE BEAT AT 102 A MINUTE', 'ONE BEAT AT 102'));
+      panel(476, 120, 122, 170, '#5fe08a', [[34, sh('THE PAUSE', 'THE PAUSE'), 11, '#9fb3c2'], [68, '0.29 s', 17, '#5fe08a'],
+        [96, 'a beat', 12], [128, '30 s', 17, '#5fe08a'], [156, 'a minute', 12]]);
+      panel(476, 308, 122, 176, HOT, [[30, sh('IN THE', 'IN THE'), 11, '#9fb3c2'], [50, sh('SQUEEZE', 'SQUEEZE'), 11, '#9fb3c2'],
+        [86, sh('The inner', 'Inner'), 12], [110, sh('vessels are', 'vessels'), 12], [134, sh('flattened', 'flattened'), 12, HOT]]);
+      G.label2(196, 300, sh('Branches dive straight in', 'Branches dive in'), 150, 62, {fs: 13, col: '#e8a0a8'});
+    } else if (n === 2) {                                 // ---- which way the current points
+      const CX = 196, CY = 300, R = 132;
+      c.fillStyle = '#a83a46'; c.beginPath(); c.arc(CX, CY, R, 0, T); c.fill();
+      c.strokeStyle = '#f0a89a'; c.lineWidth = 3.2; c.stroke();
+      c.fillStyle = G.rgba(HOT, .5); c.beginPath(); c.arc(CX, CY, R - 34, 0, T); c.fill();     // the starved ring
+      c.fillStyle = '#2a060c'; c.beginPath(); c.arc(CX, CY, R - 56, 0, T); c.fill();
+      for (let i = 0; i < 10; i++) { const a = i / 10 * T;                                      // the current, pointing inward
+        G.arrow(CX + Math.cos(a) * (R - 40), CY + Math.sin(a) * (R - 40), CX + Math.cos(a) * (R - 78), CY + Math.sin(a) * (R - 78), HOT, 4, .8); }
+      { const u = (since * .5) % 1;
+        G.arrow(CX, CY, CX + 96, CY - 122, '#ffd76a', 9, .9);
+        G.dot(lp(CX, CX + 96, u), lp(CY, CY - 122, u), 9, '#ffd76a', 8, .9 * (1 - u * .4));
+        G.label2(CX + 96, CY - 122, sh('Toward the right shoulder, where aVR looks', 'Toward aVR'), 120, 62, {fs: 13, col: '#ffd76a'}); }
+      { const lead = (x, y, nm, mm, col) => { c.fillStyle = 'rgba(4,10,12,.94)';
+          c.beginPath(); c.roundRect(x, y, 116, 72, 8); c.fill();
+          c.strokeStyle = G.rgba(col, .6); c.lineWidth = 1.4; c.stroke(); G.taken(x - 4, y - 4, 124, 80);
+          c.strokeStyle = 'rgba(159,179,194,.3)'; c.lineWidth = 1; c.setLineDash([4, 4]);
+          c.beginPath(); c.moveTo(x + 6, y + 44); c.lineTo(x + 110, y + 44); c.stroke(); c.setLineDash([]);
+          c.strokeStyle = col; c.lineWidth = 2.2; c.beginPath();
+          for (let i = 0; i <= 60; i++) { const q = i / 60, d = q * .56 - .1;
+            let v = 0; if (d > -.05 && d < -.02) v = .12; if (d >= 0 && d < .03) v = 1; if (d >= .03 && d < .06) v = -.2;
+            v += (d > .06 && d < .34 ? mm / 9 : 0) + (d > .2 && d < .32 ? .14 * Math.sin((d - .2) / .12 * Math.PI) * (mm < 0 ? -1 : 1) : 0);
+            c.lineTo(x + 8 + q * 100, y + 44 - v * 26); } c.stroke();
+          G.text(x + 58, y + 18, nm, {fs: 12, col: '#9fb3c2', raw: 1}); };
+        lead(366, 120, 'I', -1.4, '#8fb8ff'); lead(366, 214, 'II', -1.2, '#8fb8ff');
+        lead(366, 308, sh('V4 to V6', 'V4 to V6'), -1.5, '#8fb8ff'); lead(366, 402, 'aVR', 1, '#ffd76a'); }
+      panel(20, 466, 330, 102, HOT, [[32, sh('FLAT DEPRESSION SPREAD WIDE MEANS A LAYER', 'SPREAD WIDE'), 12, '#9fb3c2'],
+        [64, sh('Nothing here points out through the wall', 'Nothing points outward'), 13, HOT],
+        [90, sh('aVR is the mirror, not a second injury', 'aVR is the mirror'), 13, '#ffd76a']]);
+      G.label(CX, CY + 92, sh('The starved inner ring', 'The inner ring'), 90, 96, {fs: 13, col: HOT});
+    } else if (n === 3) {                                 // ---- cells break, one here and one there
+      const broke = [3, 9, 14, 22], u2 = cl((since - 1) / 2.4);
+      for (let i = 0; i < 25; i++) { const x = 40 + (i % 5) * 86, y = 130 + Math.floor(i / 5) * 72, bad = broke.includes(i);
+        c.fillStyle = bad ? '#8e6a48' : '#b4414e'; c.beginPath(); c.roundRect(x, y, 72, 54, 14); c.fill();
+        c.strokeStyle = bad ? '#d8a070' : '#f0a89a'; c.lineWidth = 2; c.stroke();
+        c.strokeStyle = bad ? 'rgba(255,220,180,.3)' : 'rgba(255,210,200,.35)'; c.lineWidth = 2;
+        for (let k = 0; k < 3; k++) { c.beginPath(); c.moveTo(x + 8, y + 16 + k * 12); c.lineTo(x + 64, y + 16 + k * 12); c.stroke(); }
+        if (bad) { c.strokeStyle = '#131820'; c.lineWidth = 4;                                  // the membrane gives way
+          c.beginPath(); c.moveTo(x + 52, y); c.lineTo(x + 60, y + 18); c.lineTo(x + 48, y + 32); c.stroke();
+          for (let k = 0; k < 4; k++) { const q = ((G.t * .5 + k / 4 + i) % 1);
+            G.dot(x + 56 + q * 30, y + 10 - q * 46, 7, '#ffd76a', 7, .9 * (1 - q) * u2); } } }
+      c.fillStyle = 'rgba(122,14,24,.5)'; c.fillRect(20, 100, 470, 18);                         // the vessel that carries it away
+      c.strokeStyle = '#c06a70'; c.lineWidth = 2; c.strokeRect(20, 100, 470, 18);
+      for (let i = 0; i < 4; i++) { const q = (G.t * .2 + i / 4) % 1; G.dot(lp(28, 482, q), 109, 7, '#ffd76a', 7, .85 * u2); }
+      G.text(255, 88, sh('into the blood, and into her test tube', 'into the blood'), {fs: 12, col: LDL, raw: 1});
+      G.taken(120, 74, 270, 24);
+      panel(20, 482, 250, 106, LDL, [[30, sh('HIGH-SENSITIVITY TROPONIN I', 'TROPONIN I'), 11, '#9fb3c2'],
+        [64, sh('64 ng/L, then 310 at 2 hours', '64, then 310 at 2 h'), 15, LDL], [92, sh('The rise is what makes it an infarct', 'The rise says infarct'), 11, '#9fb3c2']]);
+      panel(300, 482, 190, 106, '#5fe08a', [[30, sh('THE PUMPING', 'THE PUMPING'), 11, '#9fb3c2'], [64, 'EF 50%', 17, '#5fe08a'],
+        [92, sh('scattered cells, not a wall', 'scattered cells'), 11, '#9fb3c2']]);
+      G.label2(260, 300, sh('Most are alive but hungry', 'Alive but hungry'), 520, 200, {fs: 13, col: '#f0a89a'});
+    } else if (n === 4) {                                 // ---- buy the pause back
+      cycle(24, 140, 420, 102, .295, '#5fe08a', sh('BEFORE: 102 A MINUTE', 'BEFORE: 102'));
+      cycle(24, 280, 420, 76, .299, '#5fe08a', sh('AFTER: 76 A MINUTE', 'AFTER: 76'));
+      G.text(528, 172, sh('30 s a minute', '30 s'), {fs: 15, col: '#9fb3c2', raw: 1}); G.taken(464, 158, 130, 24);
+      G.text(528, 312, sh('37 s a minute', '37 s'), {fs: 15, col: '#5fe08a', raw: 1}); G.taken(464, 298, 130, 24);
+      G.arrow(120, 224, 120, 262, '#5fe08a', 6, .9);
+      G.text(300, 244, sh('seven more seconds of drinking, every minute', 'seven more seconds a minute'), {fs: 13, col: '#5fe08a', raw: 1});
+      G.taken(140, 230, 320, 26);
+      { const x = 24, y = 370, w = 260, on = cl((since - 1.2) / 1.6);
+        c.fillStyle = 'rgba(8,14,20,.9)'; c.beginPath(); c.roundRect(x, y, w, 190, 12); c.fill();
+        c.strokeStyle = 'rgba(255,176,58,.5)'; c.lineWidth = 1.5; c.stroke(); G.taken(x - 6, y - 6, w + 12, 202);
+        G.text(x + w / 2, y + 32, sh('WHAT THE HEART ASKS FOR', 'WHAT IT ASKS FOR'), {fs: 12, col: '#9fb3c2', raw: 1});
+        G.text(x + w / 2, y + 62, sh('rate x pressure, roughly', 'rate x pressure'), {fs: 12, col: '#9fb3c2', raw: 1});
+        G.text(x + w / 2, y + 98, '102 x 146 = 14,892', {fs: 15, col: '#ff7a6a', raw: 1});
+        if (on > .2) { G.arrow(x + w / 2, y + 112, x + w / 2, y + 134, '#5fe08a', 5, on);
+          G.text(x + w / 2, y + 160, '76 x 124 = 9,424', {fs: 16, col: '#5fe08a', raw: 1}); } }
+      panel(306, 370, 150, 190, '#5fe08a', [[34, sh('AND', 'AND'), 11, '#9fb3c2'], [66, 'Nitroglycerin:', 12],
+        [88, 'less comes back', 12], [118, 'Beta-blocker:', 12, '#5fe08a'], [140, 'a longer pause', 12, '#5fe08a'],
+        [172, sh('The crack is still there', 'The crack remains'), 11, HOT]]);
+      G.label2(240, 160, sh('The squeeze takes about the same time either way', 'The squeeze takes the same time'), 300, 106, {fs: 13, col: '#ffd2d8'});
+    } else {                                              // ---- the next morning
+      { c.fillStyle = '#c08a70'; c.beginPath();                                                 // the arm, in at the wrist
+        c.moveTo(36, 150); c.bezierCurveTo(100, 140, 180, 180, 236, 250); c.lineTo(214, 300);
+        c.bezierCurveTo(160, 236, 96, 206, 30, 212); c.closePath(); c.fill();
+        c.strokeStyle = '#e0b098'; c.lineWidth = 2.4; c.stroke(); }
+      G.duct([[44, 186], [130, 200], [206, 250], [268, 330], [300, 420]], 13, {wall: '#c06a70', lum: '#7a0e18', wt: 2.4});
+      { const u = cl((since - .4) / 2.6); c.strokeStyle = '#dfe6ee'; c.lineWidth = 3.4; c.lineCap = 'round';
+        const P = [[48, 184], [130, 198], [206, 248], [268, 328], [300, 418], [340, 470]];
+        c.beginPath(); c.moveTo(P[0][0], P[0][1]);
+        for (let i = 1; i < P.length; i++) { const q = cl(u * (P.length - 1) - (i - 1));
+          c.lineTo(lp(P[i - 1][0], P[i][0], q), lp(P[i - 1][1], P[i][1], q)); if (q < 1) break; } c.stroke(); }
+      G.text(70, 146, sh('in at the right wrist', 'in at the wrist'), {fs: 13, col: '#cfdbe4', raw: 1}); G.taken(6, 132, 140, 24);
+      { const bt = ((G.t * 72 / 60) % 1) < .3 ? 1 : 0;                                          // the heart, and the branch
+        c.fillStyle = G.mix('#8e2430', '#a8404c', bt); c.beginPath();
+        c.moveTo(344, 396); c.bezierCurveTo(316, 486, 386, 560, 452, 540);
+        c.bezierCurveTo(516, 516, 540, 420, 512, 368); c.bezierCurveTo(450, 400, 380, 392, 344, 396); c.closePath(); c.fill();
+        c.strokeStyle = 'rgba(244,176,164,.4)'; c.lineWidth = 3; c.stroke();
+        c.fillStyle = G.mix('#7a1c28', '#8e2834', bt); c.beginPath(); c.ellipse(400, 368, 52, 30, -.1, 0, T); c.fill();
+        c.beginPath(); c.ellipse(494, 352, 40, 26, .1, 0, T); c.fill();
+        const CXp = [[528, 340], [486, 392], [420, 406], [364, 392]];
+        G.duct(CXp, 15, {wall: '#c06a70', lum: '#7a0e18', wt: 2.6});
+        const st = cl((since - 2.4) / 1.6);
+        c.strokeStyle = '#cfdbe4'; c.lineWidth = 1.8;
+        for (let i = 0; i <= 8; i++) { const q = .3 + i * .045, Pp = G.along(CXp, q), Pn = G.along(CXp, q + .045);
+          c.beginPath(); c.moveTo(Pp[0], Pp[1] - 10 * st); c.lineTo(Pn[0], Pn[1] + 10 * st); c.stroke();
+          c.beginPath(); c.moveTo(Pp[0], Pp[1] + 10 * st); c.lineTo(Pn[0], Pn[1] - 10 * st); c.stroke(); }
+        for (let i = 0; i < 4; i++) { const q = (G.t * .34 + i / 4) % 1, Pp = G.along(CXp, q); G.rbc(Pp[0], Pp[1], 10, i, '#8e1a22', .9); } }
+      panel(20, 330, 180, 150, '#5fe08a', [[34, sh('WHY THE MORNING', 'WHY THE MORNING'), 11, '#9fb3c2'],
+        [66, 'Never fully', 12], [88, 'blocked, so not', 12], [110, 'an emergency', 12], [138, 'Within 24 hours', 12, '#5fe08a']]);
+      panel(20, 498, 300, 80, '#5fe08a', [[32, sh('WHERE SHE IS NOW', 'NOW'), 11, '#9fb3c2'],
+        [62, sh('72 a minute, 126/74, no pain', '72, 126/74, no pain'), 16, '#5fe08a']]);
+      G.label(440, 400, sh('The tight spot opened and held open', 'Opened and held open'), 520, 200, {fs: 13, col: '#cfdbe4'});
+    }
+    // ---------------------------------------------------------------- the strip
+    { const hr = n === 4 ? 76 : n === 5 ? 72 : 102, per = 60 / hr, beats = [], stv = [-.11, -.11, -.11, -.11, -.03, 0][n];
+      for (let k = 0; k < 14; k++) { const tt = D.at + (Math.floor((G.t - D.at) / per) - k) * per; if (tt > 0) beats.push({t: tt, p: 1, st: stv}); }
+      G.ecg(620, 44, 356, 180, beats, ['EKG (V5): 1.5 mm down, 102 a minute', 'EKG (V5): 102 a minute, and a short pause',
+        'EKG (V5): the line sinks, 102 a minute', 'EKG (V5): 102 a minute', 'EKG (V5): nearly back, 76 a minute',
+        'EKG (V5): on the line, 72 a minute'][n]); }
+    const rows = n === 0 ? [['A cracked cap in the branch to the side wall', '#cfdbe4'], ['A clot that builds and breaks up', CLOT],
+        ['A gap stays open: no elevation', '#5fe08a'], ['Three episodes at rest this week', '#ffb03a']]
+      : n === 1 ? [['The arteries run outside, branches dive in', '#cfdbe4'], ['The squeeze shuts the small inner vessels', '#ff7a6a'],
+        ['It drinks only in the pause: 0.29 s a beat', '#5fe08a'], ['About 30 seconds of every minute', '#5fe08a']]
+      : n === 2 ? [['The current points away from the inner layer', '#ffb03a'], ['I, II and V4 to V6 sink 1 to 1.5 mm', '#8fb8ff'],
+        ['aVR rises about 1 mm: the mirror', '#ffd76a'], ['Spread wide and flat means a layer, not a wall', '#cfdbe4']]
+      : n === 3 ? [['Single cells give way, not a whole wall', '#cfdbe4'], ['Troponin I 64, then 310 ng/L at 2 hours', '#ffd76a'],
+        ['The rise is what makes it an infarct', '#ffd76a'], ['EF 50%, mild slowing of the side wall', '#5fe08a']]
+      : n === 4 ? [['76 a minute, 124/76', '#5fe08a'], ['The pause grows to 0.49 s: 37 s a minute', '#5fe08a'],
+        ['Work from 102 x 146 to 76 x 124', '#5fe08a'], ['The crack is still there: the angiogram follows', '#ffb03a']]
+      : [['In at the right wrist the next morning', '#cfdbe4'], ['The branch to the side wall, about 85% narrowed', '#cfdbe4'],
+        ['Wired, opened, and held open with a stent', '#5fe08a'], ['72 a minute, 126/74, no pain', '#5fe08a']];
     G.readout(620, 262, 356, G.clean ? rows.slice(0, 3) : rows, 15); }});
 
 })();
