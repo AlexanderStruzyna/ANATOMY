@@ -16,4 +16,9 @@ One file for each simulator (`brain-sim.txt`, …). Page 1 of every guided lesso
 
 Style: short, plain, professional sentences for a reader who knows nothing yet. No dashes, no arrows, no clipped notes, no "Doctors call this …". The numbers must be the ones of the case.
 
+Weight and flow (Alex, 2026-12-31: "very heavy (need exact weight)", "some of these sentences are hard to read no flow"):
+
+- Never "very heavy", "overweight" or "very thin" alone. Give the height, the weight in pounds (kg) and the body mass index (BMI), and say what is usual: "He is 5 feet 10 inches tall and weighs 231 pounds (105 kg), which gives a body mass index (BMI) of 33; obesity begins at 30."
+- No rows of short sentences that hold one fact each ("He is … He has … He takes …"). Join what belongs together (because, which, although, while, so), change the length of the sentences, and let each one lead to the next.
+
 The build prints which simulators still have cases without an introduction. Those lessons work without it: page 1 then shows the text of the simulator.

@@ -6000,3 +6000,342 @@ This is how you could tell it to the pacemaker clinic.
 - The word "PMT" in the memory can be wrong. Look at how it began.
 - The deaf time must be longer than his way up, and short enough for his stairs.
 - The box was not broken. It believed a P wave that it should not have believed.
+
+=== heart:lvaneur | 38
+# The bulge
+@patient
+
+## One part of his heart moves the wrong way | g2p=His heart in one beat
+Make a fist, slowly, and all of your fingers move inward at the same time. A healthy left ventricle works in the same way: every part of its wall pulls toward the middle, and the blood has to leave.
+Now close your hand again, but let two fingers stretch out while the others close, and you have his heart. The front wall and the tip died four months ago, and only a thin scar is left there, which cannot pull. So when the living part squeezes and the pressure inside rises, the weakest place gives way.
+This is called a <b>left ventricular aneurysm</b>: a thin place in the wall that bulges and takes no part in the work. The movement in the wrong direction has a name as well, <b>dyskinesis</b>.
+num: 150 of 942 | people with a heart attack of the front wall had such a bulge | That is 16 of 100, although their artery was opened with a balloon. His artery was not opened in time | lvapci21
+why: A bulge needs a wall that is dead from the inner to the outer surface. If a living layer is left, it holds the scar in its place.
+
+## A part of each push stays inside | g2=His left ventricle, cut open
+Blood takes the easiest way. When his left ventricle squeezes, there are two ways out of the squeezed part: through the aortic valve into the body, or into the soft bulge. What goes into the bulge comes back when the heart relaxes. It was pushed, and it got nowhere.
+So the living muscle works for two. It has to fill the body and the bulge with every beat.
+sum: One beat on a calm day | 4.3 L ÷ 76 = 57 mL | This is what will arrive in his body when his rhythm is normal again
+sum: If the bulge swallows 15 mL of it | 57 + 15 = 72 mL | So much must be pushed for 57 to arrive. The 15 is an example, because nobody has measured his bulge
+sum: One beat during the attack | 3.6 L ÷ 164 = 22 mL | The heart beats more than twice as often and moves less than half with each beat
+tip: The ejection fraction counts the whole ventricle, with the bulge. A value of 30% can hide a healthy part that works very hard.
+
+## What the numbers say about him | g8=His heart and its blood
+His monitor shows the whole chain, if you read it from the front to the back of the heart.
+table: Number | In him now | What it tells
+row: Blood pressure | 92/60 mmHg | Low for a man who is known to have hypertension
+row: Mean arterial pressure (MAP) | 71 mmHg | Just enough for brain and kidneys, without much in reserve
+row: Cardiac index (CI) | 2.0 L/min for each square meter. Usual: 2.5 to 4 | Too little blood goes forward
+row: Pulmonary artery occlusion pressure (PAOP) | 20 mmHg. Usual: 6 to 12 | The blood waits in front of the left ventricle
+row: Oxygen saturation (SpO2) | 95%, with mild crackles | The first water is being pressed into the lungs
+row: Mixed venous oxygen saturation (SvO2) | 58%. Usual: 65 to 75% | His organs take more oxygen out of each round, because less blood comes by
+row: Central venous pressure (CVP) | 6 mmHg. Usual: 2 to 6 | The right side of the heart is not the problem
+sum: His mean arterial pressure | 60 + (92 − 60) ÷ 3 = 71 mmHg | This is the usual way to estimate it from a cuff
+watch: The pressure alone looks almost harmless. The three numbers around it, CI, PAOP and SvO2, say that his heart is failing at this speed.
+
+## The pressure falls within seconds | g7p=His strip in V2 and V3
+Why did he get dizzy at once? Researchers measured what happens in such a moment. They put a thin tube into an artery of 58 people, many of them much like him, and watched the pressure while 114 attacks of ventricular tachycardia (VT) began. Half of these people were older than 67, and half had an ejection fraction of 30% or less.
+The pressure dropped like a stone. After a few seconds the body noticed it and made the vessels narrow, so that a part of the pressure came back. In some people this was enough to stay awake, and in others it was not.
+num: 5 seconds | was the average time until the pressure reached its lowest point | It fell by 61 mmHg. After that the body pulled it up again by 13 mmHg on average | vttol23
+num: 54 of 100 | attacks were so badly tolerated that they had to be ended at once | The faster the attack, the more often this happened | vttol23
+num: 7 times | higher were the odds of a badly tolerated attack after a heart attack of the front wall | Compared with a heart attack of the lower or side wall. The front wall and the tip are a large part of the pump | vttol23
+warn: "He is talking to me" does not mean "he is stable". He is pale, dizzy and wet in the lungs, and this is his best moment so far.
+
+? A 72-year-old woman had a large heart attack five months ago. On the left side of her chest you feel a beat as wide as your palm. It lifts your hand slowly each time her pulse comes. What does this tell you? | The bulge | g5=A heart, cut open
++ A part of the wall moves outward while the rest squeezes || The pulse comes when the ventricle squeezes. If your hand is lifted slowly and over a wide area at this moment, a soft part of the wall gives way to the pressure.
+- Her heart is strong, because you can feel it so well || A strong heart gives a short, small tap. Wide and slow speaks for a large ventricle with a weak wall.
+- There is a lot of water around her heart || Water around the heart lies like a cushion between the heart and your hand. The beat would be harder to feel.
+- Her right ventricle has to work too hard || A right ventricle under load is felt next to the breastbone. Here the movement is on the left side, after a heart attack.
+
+# Two days too long
+## Hour by hour, from the inside out | g3p=The first two days
+Four months ago a clot closed the artery that feeds the front wall, but he came to the hospital only two days later. His story does not say why he waited. Many people do: a review of 42 studies found that older people come to the hospital later than younger ones [delay10].
+What happens in these two days? The inner layer of the wall dies first, because it is the farthest from the arteries, which run on the outside, and because it works under the highest pressure. From there, death moves outward like water that rises in a cellar.
+table: The artery is closed for | So much of the wall is dead | What this means
+row: 40 minutes | 38% | Most of the wall can still be saved
+row: 3 hours | 57% | Nearly half can still be saved
+row: 6 hours | 71% | A living layer is left on the outside
+row: 24 hours | 85% | Almost nothing is left to save
+These numbers come from dogs [wave77]. In people, small side arteries can win some time, but the direction is the same, and after two days his front wall was dead through and through.
+why: This is the reason for all the hurry in a heart attack. The artery is opened to save the outer layers, and a living outer layer keeps the wall from bulging.
+
+## The soft wall slips and stretches | heart/remodel/1=The first week
+In the first days white blood cells clear away the dead muscle. The new scar is not there yet. For about a week the wall is at its softest, and the heart does not stop for it.
+Think of a deck of cards. If you press on it from above while you pull it sideways, the cards slide past each other, and the pile becomes wide and thin. The dead muscle cells do the same: they slip until fewer of them lie one above the other. Under the microscope, the stretching of single cells explained at most one fifth of the thinning, and the rest was slipping [slip88].
+sum: How often this soft wall was pulled in one day | 72 × 60 × 24 = 103,680 beats | With a pulse of 72, as an example. This is why rest and a low blood pressure matter in the first week
+tip: So the bulge begins in the first days. Four months later you only see the result.
+
+## The thin wall bulges and has to carry more | g4p=Weeks to months
+In the next weeks the body builds a scar. A scar is firm, but this one came too late, so it keeps the shape that the wall had at the moment when it became firm: wide and thin.
+A thin wall is worse off than a thick one. The pull in a wall grows with the pressure and with the width of the room, and it falls with the thickness of the wall. You know it from a balloon. Where it is widest and thinnest, it will stretch first.
+sum: The healthy part, as an example | 25 mm wide ÷ 10 mm thick = 2.5 | The width is measured from the middle to the wall
+sum: The bulge, as an example | 35 mm wide ÷ 4 mm thick = 8.75 | His own wall was called "thinned", but no number stands in his papers
+sum: How much more pull the thin wall gets | 8.75 ÷ 2.5 = 3.5 times | At the same blood pressure. So the bulge keeps itself going
+Some of his tablets work right here, because a lower blood pressure means less pull on the thin wall. Chapter 5 comes back to them.
+
+## Blood stands still, and a clot grows | g5p=In the bulge
+In a healthy ventricle every beat washes the tip clean, while in the bulge the blood goes back and forth and never quite leaves. Three things come together there [lvtrev26]:
+- <b>A wound.</b> The inner skin of the ventricle died with the muscle. Blood touches bare collagen, as in a cut.
+- <b>Stillness.</b> Where nothing flows, clotting proteins are not washed away.
+- <b>Blood that is ready to clot.</b> In the first weeks after a heart attack the whole body is on alert.
+His clot is 2 cm wide and <b>laminated</b>, which means that it lies flat on the wall in layers, like the skins of an onion. It grew slowly, one layer after the other.
+num: 13 of 100 | people have a clot in the left ventricle after a heart attack of the front wall | From 18 studies with 7,382 people, all of them treated with a balloon | lvtinc24
+num: 7 of 17 | clots were first seen one to three months after the patients had gone home | The other ten were found at the check after two weeks. So one clean ultrasound in the hospital is not the last word | lvtserial26
+
+## Today one beat runs in a circle | g1p=The circle at the scar
+The border between scar and healthy muscle is not a clean line. Threads of living muscle run into the scar, and some come out again on the other side. In them a signal creeps. When it comes out, the healthy muscle is awake again, and the next lap begins.
+In 21 people with such attacks these hidden ways were measured with an MRI [rimway13]. They were about 24 mm long and only 2.5 mm wide, as thin as a noodle. Most of them lay in the inner half of the wall.
+sum: The time for one lap in him | 60 seconds ÷ 164 = 0.37 seconds | Each lap sends one beat to the whole ventricle
+His potassium of 4.4 mEq/L and his magnesium of 2.1 mg/dL are both good, so no missing salt explains what happened today. The way for the circle has been there for months, and one early beat at the wrong moment was enough to start it.
+
+>> Put the four months of his heart in the right order | How it happened | g3=A heart with its arteries
+
+? A 59-year-old man has had pressure on his chest for an hour. He says: "I will wait until tomorrow. If it is still there, I will see my doctor." What is the best answer? | Time | g3=A heart with its arteries
++ "No. We call 911 now, because the wall dies layer by layer" || With every hour more of the thickness of the wall is lost. What is saved in the first hours keeps the wall from becoming thin and from bulging later.
+- "If the pain becomes less, you can wait" || Pain can become less although the artery is still closed. Less pain does not show that the muscle is safe.
+- "Take two of your blood pressure tablets and lie down" || This does not open an artery. It can push the pressure down, and the heart then gets even less blood.
+- "Drive to your doctor this afternoon" || He could lose consciousness at the wheel, and a doctor's office cannot open an artery. Each hour of waiting costs muscle.
+
+# The shock
+## What you see, hear and feel | g4=His heart from the front;g6=His heart with the aorta
+find: The beat of his heart under your hand | Wide, slow, and too far to the left | The ventricle is large, and the thin tip moves outward. In a healthy chest you feel a short tap inside the line that runs down from the middle of the collarbone.
+find: His skin and his head | Pale and dizzy | The body closes the vessels of the skin to keep blood for the brain. He is dizzy anyway, so the saving is no longer enough.
+find: His lungs | Mild crackles | Small air sacs pop open in wet places. The pressure behind the left ventricle is 20 mmHg, and it presses water out of the vessels.
+find: His pulse | 164, regular | No sinus node of a 68-year-old man runs so fast while he works in the garden. Something else leads.
+find: His salts | Potassium 4.4 mEq/L, magnesium 2.1 mg/dL | Both are good. You do not have to wait for a salt infusion, and you do not have to look for a salt as the cause.
+find: His troponin | Mildly raised | Heart muscle has suffered. This alone does not say why. The question is so important that a whole chapter deals with it.
+find: His BNP | 1,200 pg/mL | The stretched heart calls for help. But one of his tablets raises this value as well. More about it in the next chapter.
+find: The ultrasound of his heart | A thin tip that bulges outward, and a flat clot of 2 cm in it | Now you see what your hand has felt. And now there is a second problem besides the rhythm.
+
+## Is he stable? | g6p=Where his blood goes
+Everything in the next five minutes depends on this one question. The guideline for advanced life support names signs of danger [als25], and if a fast rhythm causes one of them, electricity comes before medicines.
+table: Sign of danger | In him
+row: A low blood pressure | Yes. 92/60 mmHg in a man with hypertension
+row: Signs that the organs get too little blood | Yes. He is pale, and his SvO2 is 58%
+row: A clouded mind | Not yet. He is dizzy, and he still answers
+row: Water in the lungs from a failing heart | Beginning. Crackles and 20 mmHg behind the left ventricle
+row: Pain in the chest that comes from the heart | His story does not mention it, so ask him
+The picture shows what his body does to hold the line: the brain still gets enough blood, while the skin and the kidneys have to wait.
+What about a medicine? Amiodarone needs ten minutes to run in, and on the way it lowers the blood pressure [amiolab25], a reserve that he does not have.
+tip: How to prove from the 12 leads that a wide rhythm is a VT is the topic of <a href="case.html?guide=heart:vtpulse" target="_blank" rel="noopener">another patient with an old scar</a>.
+
+## One shock, with a look at his face before and after | g8p=The shock
+The steps are the same as in every planned shock, with one addition. There is a clot in his heart, and a piece of it could travel to the brain. So you look at his face, his arms and his speech before he falls asleep, because otherwise nobody can say later what is new.
+how: Tell him what you are going to do. Let him smile, lift both arms and say a sentence. Write it down ; Place the pads: one below the right collarbone, one on the left side below the armpit ; Give a short sleep medicine in a small dose, because his pressure is low ; Switch on SYNC and look for the mark on every QRS ; Say "all clear" and give 100 J ; No change? Check the mark again and take more energy ; When he wakes up: smile, arms, sentence
+sum: His mean arterial pressure (MAP) after it | 66 + (108 − 66) ÷ 3 = 80 mmHg | Before it was 71
+sum: One beat after it | 4.3 L ÷ 76 = 57 mL | Before it was 22. The ventricle has time to fill again
+sum: Time to fill and squeeze | 60 ÷ 76 = 0.79 seconds | In the attack it had 0.37 seconds for both
+err: The sync is off | The shock can then hit the T wave and turn his rhythm into ventricular fibrillation | Look for the marks before you charge, and switch SYNC on again before every further shock
+The exercise <a href="case.html?case=skill-cardiovert" target="_blank" rel="noopener">Cardioversion</a> lets you do it with your own hands.
+
+## Can the shock throw the clot into his brain? | heart/remodel/2=A clot on a scar
+The honest answer: it is possible, and for this lesson no study was found that counted how often. So you have to weigh it with what is known.
+table: This speaks for him | Why
+row: His clot is flat and has layers | Young clots stick out and swing in the blood. Old ones lie on the wall like paint [lvtserial26]
+row: His heart attack was four months ago | The risk is by far highest in the first 30 days
+row: The shock is over in an instant | The attack itself goes on, minute by minute, and the blood in the tip stands still
+num: 44 times | higher is the risk that a clot travels in the first 30 days after the heart attack | Compared with the years after that. This is an estimate from a review, and it explains why a fresh clot is treated at once | lvtrev26
+num: 1.5% | of people with a clot had a clot in another part of the body within one to two years | They took blood thinners. People without a clot had it just as often | lvtcmr18
+So the order is clear. First save the circulation, then treat the clot.
+warn: You may know the rule "three weeks of a blood thinner before the shock". It is meant for calm people with atrial fibrillation who can wait, and he cannot.
+
+? A 63-year-old man has a known clot in the tip of his heart. Now his heart races at 180 with wide beats. His pressure is 78/50 mmHg, and he answers more and more slowly. What comes first? | The shock | g9=A heart from the front
++ A synchronized shock without delay || His brain is running out of blood. The clot is a risk, the rhythm is a certainty. After the shock you check his speech and his arms, and then the clot gets its medicine.
+- An MRI, to see whether the clot is loose || An MRI takes half an hour in a narrow tube. His pressure will not last that long.
+- A blood thinner for three weeks, and the shock after that || This plan is made for people with atrial fibrillation who feel well. He is losing consciousness now.
+- Amiodarone over ten minutes, because it is gentler || It is slow, and it lowers the pressure. With 78/50 mmHg there is nothing left to lower.
+
+? A 70-year-old woman with a clot in her left ventricle was shocked out of a fast rhythm. She wakes up, and her right arm sinks down when she lifts both. She looks for words. What do you do? | The shock | g2=A heart, cut open
++ Call the stroke team now, and write down when she was last well || A piece of the clot may be stuck in an artery of the left side of her brain. Every treatment depends on the time, and the check before the shock tells you when she was last well.
+- Wait ten minutes, because this can be the sleep medicine || A sleep medicine makes both sides weak. One weak arm together with missing words comes from the brain.
+- Give her a second shock || Her rhythm is normal again. Another shock would not reach the clot.
+- Give her aspirin and check again in the evening || Nobody knows yet whether she is bleeding in the brain, and she may not be able to swallow. Hours would be lost.
+
+# Old or new?
+## The attack is over, and the ST segments stay up | x:leads/lvaneur~after-V1-V2-V3-V4-st=After the shock
+His rhythm is normal again, and you print the 12 leads. What you see makes your own heart miss a beat: in V1 to V4 the ST segments are lifted, and the red numbers in the picture show by how much. Is this a new heart attack of the front wall, and do you have to wake up the cath lab?
+Look more closely. In these four leads there is hardly any R wave left, and the QRS goes straight down. Such deep waves mean that the wall below the lead has been dead for a long time, and in many people with a bulge the ST segments never come back to the line.
+num: 48 of 100 | people with a bulge kept a lifted ST segment after their heart attack | Without a bulge it was 30 of 100 | lvapci21
+One explanation is that the living muscle at the rim is pulled with every beat, and that this strain shows up in the leads. It has not been proven for good.
+why: The mistake is dangerous in both directions. Who sees a new heart attack in an old scar sends him to a procedure that he does not need. Who sees an old scar in a new heart attack loses the muscle.
+
+## Measure: the T wave against the QRS | x:leads/lvaneur~after-V1-V2-V3-V4-tq=His leads;x:leads/antstemi-V1-V2-V3-V4-tq=New attack
+There is a way to tell them apart with a ruler. In the first hours of a heart attack the T waves grow tall. Over a scar they stay flat, while the QRS is deep.
+The first picture shows him, the second one another patient with a new heart attack of the front wall. Red is the height of the T wave, blue is the QRS from top to bottom. All numbers are in millimeters, and the last digit can change a little from beat to beat.
+sum: His four T waves | 1 + 2 + 3 + 3 = 9 mm | Leads V1 to V4
+sum: His four QRS complexes | 16 + 20 + 17 + 10 = 63 mm | The same leads
+sum: His result | 9 ÷ 63 = 0.14 | Below 0.22. This fits an old bulge
+sum: The new heart attack in the second picture | 35 ÷ 64 = 0.55 | Far above 0.22
+num: 0.22 | is the limit for the sum of the four leads. Above it, think of a new heart attack | It found 92 of 100 new heart attacks. In old bulges it gave a false alarm in 31 of 100, and only 16 people with a bulge were tested | lvaqrs15
+num: 0.36 | is the limit for a single lead. One lead is enough | It found 92 of 100 as well, with 19 false alarms in 100 old bulges. His highest lead is V4 with 3 ÷ 10 = 0.30 | lvaqrs15
+warn: The T wave becomes flat again after some hours. In the first study two new heart attacks were missed like this, and the people had been in pain for 6 and for 11.5 hours [lvaqrs05]. So the ruler helps most in the first hours.
+
+## Five more witnesses | g9p=Old scar or new attack
+A ruler alone should not decide. Collect everything that can tell old from new.
+table: Ask | New heart attack | Old bulge, as in him
+row: His old EKG | Looked different | Looks the same. This is the best witness, so ask the hospital for it at once
+row: The story | New pressure on the chest, sweat, nausea | Racing and dizziness that end with the shock
+row: The next strip, 15 minutes later | The ST segments and T waves change | Nothing changes
+row: The second troponin, after one to three hours | Rises or falls clearly | Stays nearly where it was, or rises a little after the attack
+row: The ultrasound | The wall does not move, but it still has its thickness | The wall is thin. A wall needs weeks to become thin
+And if the witnesses disagree? Then a cardiologist decides at once about the cath lab, because a catheter that finds nothing new does less harm than a closed artery that nobody opens.
+
+## Two blood values with a trap | x:mol/nep-3=What his tablet blocks
+<b>Troponin</b> is a part of the machine inside a heart muscle cell, and it gets into the blood when such cells suffer. His weak heart, with one artery still closed, ran at 164 for a while, and this alone is enough for a mildly raised value. One number is only a photo. The second number shows whether anything moves.
+<b>BNP</b> is a hormone that a stretched ventricle sends out. His value of 1,200 pg/mL fits his heart failure, but he also takes sacubitril-valsartan. Sacubitril blocks the enzyme that breaks BNP down, so more of it stays in the blood even if the heart is not worse.
+num: 18 of 100 | people had twice as much BNP as before after 8 to 10 weeks with this medicine | In 6 of 100 it even tripled | bnparni19
+tip: There is a sister value, <b>NT-proBNP</b>. The enzyme does not touch it, so it tells the truth with this tablet, too. Ask the laboratory for this one, and always compare the same value with itself.
+
+@alike ST segments up, some months after a heart attack | x:leads/lvaneur~after-V1-V2-V3-V4=After the shock
+dx: An old bulge of the wall | Deep QRS without R waves, flat T waves, the same picture as on the old EKG | The scar is thin and dead, and nothing in it changes any more
+dx: ! A new heart attack in the same area | New pressure on the chest, tall T waves, a strip that changes within minutes | Living muscle is dying now
+dx: ! A tear that is held by the heart sac | A new murmur, chest pain or breathlessness. On the ultrasound a pouch with a narrow neck | The wall is open, and only the sac holds the blood back
+dx: An inflamed heart sac | Pain that gets better when sitting up. ST segments are up in nearly all leads | The outer skin of the whole heart is irritated
+dx: A sudden weakness from severe stress | Often an older woman after a great fright or a loss. The coronary arteries are open | Stress hormones have stunned the tip of the heart
+settle: The ST segments are up only in V1 to V4, T against QRS is 0.14, and the ultrasound shows a thin old wall with a clot in layers.
+trap: Reading the ST segments without reading the QRS. A lifted ST segment after a deep wave without an R wave first asks for the old EKG.
+
+## A true bulge or a false one? | g9=Where his bulge lies
+The word aneurysm is used for two very different things. His is a <b>true</b> one, in which all layers of the wall are still there, only thin and dead. A <b>false</b> one (pseudoaneurysm) is a hole in the wall. The blood runs out, and because only the heart sac and some scar tissue hold it back, it can break open at any time.
+On the ultrasound you compare the neck with the pouch.
+table: Look at | True bulge | False bulge
+row: The neck | As wide as the pouch. Neck ÷ pouch is 0.9 to 1.0 | Narrow. Neck ÷ pouch is never above 0.5
+row: The wall | All layers, thin | No muscle at all
+row: The usual place | The front wall and the tip | More often the lower or back wall
+row: The danger | Heart failure, fast rhythms, clots | It can tear open
+row: What is done | Medicines and a device. Surgery only for special reasons | Surgery soon
+The ratios come from a small study with eleven people [falseneck80]. The rest comes from 290 reported people with a false bulge. In 70 of 100 of them a murmur was heard, and only 20 of 100 had lifted ST segments [falsean98].
+
+? A 61-year-old man has had pressure on his chest for one hour. Three years ago he had a heart attack of the front wall. In V1 to V4 the ST segments are up. His T waves add up to 30 mm, his QRS complexes to 60 mm. What fits best? | Old or new? | x:leads/normal-V1-V2-V3-V4=A healthy example
++ A new heart attack, because 30 ÷ 60 = 0.5 || The limit is 0.22. Tall T waves together with pressure on the chest for an hour mean that muscle is dying now. He needs the cath lab at once.
+- An old bulge, because he had a heart attack before || An old heart attack does not protect from a new one. The T waves are far too tall for an old scar.
+- An inflamed heart sac, because several leads are up || Then the lift would be seen in nearly all leads, and the pain would change with the position.
+- You cannot say anything without the second troponin || Here the story and the ruler already point in one direction. Three hours of waiting would cost the wall.
+
+? A 66-year-old woman with an old bulge of the front wall had a fast rhythm. Now it is normal. Her chest does not hurt, and her EKG looks like the one from three weeks ago. Her first troponin is mildly raised. What is the best next step? | Old or new? | g8=A heart from the front
++ Measure it again after some hours and compare the two || A single value cannot tell an old burden from a new injury. If the second one is nearly the same, the race of her heart explains it.
+- Send her to the cath lab at once, because troponin is raised || Raised troponin says that muscle has suffered. An EKG that has not changed and a chest without pain speak against a newly closed artery.
+- Ignore it, because she had a heart attack before || After weeks the old heart attack no longer explains it. Something has happened today, and you have to know how much.
+- Repeat it every day for two weeks || The answer comes within hours. Two weeks of blood tests help nobody.
+
+# Clot and device
+## The clot gets a medicine of its own | x:mol/vkor-2=Warfarin;x:mol/fxa-3=Rivaroxaban
+Now that his circulation is safe, the clot has its turn. He needs a medicine that stops the threads of a clot from being made. Such a medicine does not dissolve the clot: it only stops the building, and the body clears away the rest over the following weeks.
+There are two ways to do it. Warfarin has been used for decades, while rivaroxaban and apixaban are newer and easier to take.
+table: Question | Warfarin | Rivaroxaban or apixaban
+row: How does it work? | The liver makes clotting proteins that do not work | It sits on one clotting protein, factor Xa, and blocks it
+row: When does it start? | After several days, so heparin is given until then | Within hours
+row: Who watches it? | A blood test, the INR, which should be 2 to 3 | No regular test
+row: The clot is gone after 4 weeks | 8 of 100 | 20 of 100
+row: The clot is gone after 12 weeks | 97 of 100 | 96 of 100
+row: A serious bleed in this time | 1 of 100 | 2 of 100
+The last three rows come from 261 people who had a clot after a heart attack. They were given warfarin or rivaroxaban 20 mg a day by chance [rivawar25]. After three months both were equally good.
+One thing has to be said openly. A clot in the left ventricle is not among the uses that the US label of rivaroxaban names [xarlab26]. The newer medicines are used because of trials like this one, and because an American Heart Association statement calls them a reasonable choice [lvtrev26]. He should hear this before he decides.
+
+## Three medicines against clots are one too many | x:mol/clot-3=Threads and platelets
+Since his heart attack he has taken aspirin and clopidogrel, which both calm the platelets, the small cells that stick together first. The new medicine stops the threads. Each of the three makes sense by itself, but all three together make the blood so slow to clot that a small ulcer in the stomach can become a danger.
+num: 8.8 against 0.5 of 100 | people had a bleeding problem with all three medicines or with aspirin and clopidogrel alone | One to two years after their heart attack. The three medicines did not lower the number of clots that traveled | lvtcmr18
+num: 1.5 times | higher was the risk of a bleed when aspirin was added to clopidogrel and a blood thinner | In 1,097 people with a heart attack or angina who were treated without a balloon. They all had atrial fibrillation, and the result was just short of certain | augmed19
+In the same study, people without aspirin did not have more deaths or heart attacks. So the usual way is this: the blood thinner comes, clopidogrel stays, and aspirin goes. His cardiologist says from which day.
+err: A tablet against back pain after gardening | Ibuprofen and naproxen hurt the stomach, disturb the platelets and make the body hold water | Acetaminophen in the allowed dose, heat, and a call before he buys anything new
+tip: Write the new list by hand with him and cross out the old one. Many bleeds start with two lists in one kitchen.
+
+## Three months, and then a really good picture | heart/remodel/3=A clot in the tip
+Usually the blood thinner is given for three months. Then somebody looks whether the clot is gone. This sounds simple, but the tip is the hardest place for an ultrasound. It lies right below the ribs, and a flat clot has nearly the same gray as the wall.
+num: 58 of 100 | clots were seen with an ordinary ultrasound | Compared with an MRI. The other way round it is rarely wrong: in 98 of 100 people without a clot it showed none | lvtinc24
+So "I see nothing" is not the same as "there is nothing". Two things help: a contrast medicine made of tiny bubbles fills the room while a clot stays dark in it, and an MRI shows the clot best of all.
+There is a second point. His bulge will still be there in three months, and the blood will stand in it as before. In a trial with apixaban, clots stayed longer in people who had a bulge [lvtrev26]. So with him it is not only "gone or not gone". Somebody has to talk with him about what happens afterward.
+warn: Never let a blood thinner run out by chance, because a prescription ended. The end needs a picture and a decision.
+
+## The waiting time is over | g10p=The device at work
+For next month he had an appointment for a device, an <b>implantable cardioverter-defibrillator (ICD)</b>. Why did he have to wait so long, if everybody knew that his heart was weak?
+It sounds cruel, but it was tested. In one trial 674 people with a weak ventricle got a device or no device 6 to 40 days after their heart attack.
+table: In 30 months | With a device | Without
+row: Died of a fast rhythm | 12 | 29
+row: Died of something else | 50 | 29
+row: Died in all | 62 | 58
+The device did its work, and still nobody lived longer [dinamit04]. In the first weeks people die of many things that a shock cannot stop. And in some the ventricle recovers, so that they never need the device. This is why you wait, treat, and measure again.
+For this time there is a vest that can give a shock. In a trial half of the people wore it 18 hours a day or less. Of the 48 people with a vest who died, only 12 were wearing it at that moment [vest18].
+<b>Today everything has changed.</b> Until now the device was a precaution. But he has had a VT that made his circulation fail, and no passing cause has been found. This is a reason of its own, and because it knows no waiting time [va17], he should get the device before he goes home.
+why: It is the same device, but there are two reasons for it. "It could happen" has to wait, and "it has happened" does not.
+
+## Three ideas that sound logical | g3=The artery that was closed
+He flew airplanes for a living, and he asks like an engineer: "If the part is broken, why don't you repair it?" Here are three repairs, and what was found when they were tested.
+table: The idea | What was found | When it makes sense
+row: Open the old artery now | 2,166 people, 3 to 28 days after the attack. Death, a new heart attack or severe heart failure came to 17 of 100 with a balloon and to 16 of 100 without [oat06] | If he has chest pain, or if living muscle is found behind it
+row: Cut the bulge out and make the ventricle smaller | 1,000 people who had a bypass operation anyway. 58 of 100 died or came back with the repair, 59 of 100 without [stich09] | If clots, heart failure or fast rhythms cannot be held in any other way [lvafocus24]
+row: Burn the way of the circle with a catheter | It can prevent attacks. But the catheter has to move inside his left ventricle, where the clot lies [lvtcase25] | If the VT comes back, and after the clot is gone
+The scar is dead. A new blood supply does not wake it up, and a smaller ventricle does not beat better by itself. So the best repair today is less pull on the wall, no clot, and a watchman for the rhythm.
+
+## A medicine that hides the danger | g1p=The circle at the scar
+Why not simply give him a tablet that keeps the rhythm quiet? This was tested, and the result changed medicine.
+After a heart attack many people have extra beats from the ventricles. Two medicines, flecainide and encainide, made these beats disappear, and everybody hoped that fewer people would die. So 1,498 people got one of the two or a dummy tablet.
+table: In 10 months | Medicine, 755 people | Dummy tablet, 743 people
+row: Died of a fast rhythm | 43 | 16
+row: Died of something else in the heart | 17 | 5
+row: Died of other causes | 3 | 5
+row: Died in all | 63 | 26
+The strips looked better, and yet more than twice as many people died, so the trial was stopped early for both medicines [cast91]. Why this happened is not fully known. One explanation is the circle in the picture: these medicines slow the signal, so in the living strands of a scar it creeps even more slowly, and the circle closes more easily.
+So flecainide and its relatives have no place in a heart like his. If the VT comes back in spite of carvedilol, amiodarone and the catheter are the choices for the heart team [va17].
+err: Treating the strip and not the man | A quiet strip feels like success, and in this trial it was not | With every medicine ask whether people live longer or better with it
+warn: Verapamil and diltiazem are just as wrong in his fast rhythm. <a href="case.html?guide=heart:vtpulse" target="_blank" rel="noopener">The lesson on VT with a pulse</a> shows why.
+
+## His tablets, seen from the bulge | renal/raas/1=How the kidney raises pressure
+He takes his medicines every day. Each of them also does something for the thin wall, and it is easier to take a tablet if you know why. The picture shows the kidney system that two of them slow down. Its numbers belong to an example, not to him.
+table: His tablet | What it does for him | What you watch
+row: Carvedilol | It slows the heart and shields it from stress hormones. Fewer early beats, less pull | Pulse and blood pressure. Not too much at once after today
+row: Sacubitril-valsartan | It widens the vessels, and the ventricle pushes against less pressure | Blood pressure, kidneys, potassium
+row: Spironolactone | It blocks aldosterone, a hormone that holds salt and builds scar tissue | Potassium. Today it is 4.4 mEq/L
+row: Atorvastatin | It keeps the other arteries from closing | Muscle pain
+row: Missing: dapagliflozin or empagliflozin | They belong to the treatment of a heart with an ejection fraction of 30% [hf22] | Ask the heart failure team why it is not on the list
+num: 0.9 against 3.9 of 100 | people had a VT, ventricular flutter or ventricular fibrillation with carvedilol or with dummy tablets | 1,959 people with a weak ventricle after a heart attack | carvvt05
+And the crackles? A water medicine is added until his lungs are dry. Because it can wash out potassium and magnesium, both are measured again.
+
+## Back in the garden | g11=His heart from behind
+He wants to know whether the bulge can burst, which is a fair question. An old, true bulge is a tough scar. Tears belong to the first days after a heart attack and to the false kind [falsetrue06].
+What he and his family have to know by heart:
+- <b>Call 911 at once</b> if his face hangs on one side, if an arm is weak, or if words are missing. This can be a piece of the clot.
+- <b>Call 911</b> if his heart races and he gets dizzy, or if the device shocks him more than once.
+- <b>Call 911</b> after a blow to the head, even if he feels well. His blood clots more slowly now.
+- <b>Call the clinic the same day</b> if stools are black, if the gums keep bleeding, or if his weight rises from day to day.
+- <b>Never stop</b> the blood thinner, clopidogrel or carvedilol on his own.
+num: 84 of 100 | people with such a bulge were alive after two years | This was in 1982, without most of the medicines and devices of today. And the bulge itself did not make the difference, the strength of the rest of the ventricle did | cass82
+
+? He shakes his head: "My heart is ill, and now you take away my aspirin?" What is the best answer? | Clot and device | g6=A heart with its arteries
++ "Clopidogrel stays. A third one mainly brings bleeding" || Two medicines of different kinds cover the platelets and the threads. In the studies the third one added bleeding, and it did not prevent more heart attacks.
+- "Aspirin has never helped you, so you will not miss it" || Aspirin was right in the first months, together with clopidogrel. The plan changes because the clot needs a medicine, too.
+- "You can take it on days when your chest feels tight" || Aspirin works for days, and a tight chest is a reason to call for help. Now and then is the worst of all plans.
+- "You are right. We will give you all three for life" || The longer all three run together, the more likely a serious bleed becomes. Nobody gives them for life.
+
+? A 64-year-old woman with a bulge of the front wall has taken a blood thinner for three months because of a clot. The ordinary ultrasound shows no clot any more. A colleague wants to stop the medicine today. What do you say? | Clot and device | x:mol/vkor-2=Warfarin at work
++ "Let us look with contrast or an MRI first" || An ordinary ultrasound misses about four of ten clots in the tip. Her bulge is still there, and so is the place where blood stands still.
+- "Yes. What the ultrasound does not show is not there" || The tip lies very close to the probe, and a flat clot looks nearly like the wall. This picture alone is not enough.
+- "No. Everybody takes it for life after such a clot" || Many people can stop after some months. It depends on the picture and on her risk of bleeding.
+- "Yes, but she should take ibuprofen instead" || Ibuprofen does not prevent clots in the heart. It hurts the stomach and makes the body hold water.
+
+? A 57-year-old woman had a large heart attack three weeks ago. Her ejection fraction is 30%. She has had no fast rhythm and has never fainted. Should she get an ICD this week? | Clot and device | g4=A heart from the front
++ Not yet. First medicines, then a new measurement || In the first weeks a device did not help people to live longer, and some ventricles recover. If her heart is still weak after the waiting time, the device comes.
+- Yes, because every weak ventricle needs one at once || It sounds safe, but it was tested in 674 people. Fewer died of a fast rhythm, more died of other things, and in the end it made no difference.
+- No, and she will never need one || If her ejection fraction stays low in spite of her medicines, the risk remains. Then the device protects her.
+- Yes, if she asks for it || Her wish matters a great deal. But she should first hear that an early device has not helped others.
+
+# Remember
+## His case in one minute | g11p=His curve after the shock
+This is how you could tell it to the heart team.
+- <b>Who:</b> a 68-year-old man, a retired airline pilot. Four months ago he had a heart attack of the front wall and came two days late.
+- <b>What happened:</b> racing and dizziness while gardening. VT at 164, 92/60 mmHg, pale, crackles in the lungs.
+- <b>What is behind it:</b> a thin tip that bulges outward, an ejection fraction of 30%, and a flat clot of 2 cm in the bulge.
+- <b>What helped:</b> one synchronized shock. Now a sinus rhythm of 76, 108/66 mmHg and a cardiac index of 2.4 instead of 2.0. Face, arms and speech are as before.
+- <b>Do not be misled:</b> the ST segments in V1 to V4 stay up. T against QRS is 0.14, so this fits the old scar. The second troponin is still to come.
+- <b>What comes next:</b> a blood thinner for the clot, aspirin goes, and the ICD before he goes home. In three months a good picture of the tip.
+
+## What to take with you | x:leads/lvaneur~after-V1-V2-V3-V4=The scar in his leads
+- A bulge is a wall that died through and through, became thin and now moves outward.
+- It takes three things from him: a part of each beat, a steady rhythm, and blood that flows.
+- Hours decide. A living outer layer keeps the wall in shape.
+- A man who is pale and wet in the lungs gets the shock first. The clot comes second.
+- Look at face, arms and speech before the shock and after it.
+- ST segments that stay up need the old EKG and a ruler: T waves against QRS in V1 to V4.
+- A mildly raised troponin is a photo. The second one is the film.
+- With a blood thinner and clopidogrel, aspirin is usually one too many.
+- "It could happen" waits for the device. "It has happened" does not.

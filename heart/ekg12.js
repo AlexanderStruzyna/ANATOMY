@@ -4,7 +4,9 @@
 //   inf sep ant lat avr rv back   these leads are lit in the color of their wall (rv: V4R, back: V7 to V9, recorded instead of V4 or V4 to V6)
 //   II V1 aVL …                   single leads are lit
 //   st                            how far each ST segment is off the line, in mm
-import {Engine, EXTRA, RHYTHMS, LEADS, ST_SETS} from './rhythm.js?v=990';
+//   tq                            the height of the T wave and the size of the QRS of each lit lead in mm, and the one divided by the other
+// "lvaneur~after": the patient of this case after the first treatment that the case names
+import {Engine, EXTRA, RHYTHMS, LEADS, ST_SETS, leadOf} from './rhythm.js?v=990';
 import {SCEN} from './scen.js?v=990';
 import {BY} from './ekgrhythms.js?v=990';
 
@@ -14,17 +16,28 @@ const MORE = Object.fromEntries(Object.entries({V4R:[150, -0.1, 0.9], V7:[-15, -
 export const WALL = {inf:['Bottom wall', '#d9730d', ['II', 'III', 'aVF']], sep:['Septum', '#1f7fd1', ['V1', 'V2']], ant:['Front wall', '#8a4fd6', ['V3', 'V4']], lat:['Side wall', '#1b9a59', ['I', 'aVL', 'V5', 'V6']], avr:['Looks into the heart', '#5f6b76', ['aVR']], rv:['Right ventricle', '#c23b6b', ['V4R']], back:['Back wall', '#0f8f9c', ['V7', 'V8', 'V9']]};
 const wallOf = L => Object.keys(WALL).find(k => WALL[k][2].includes(L));
 
+// What an old heart attack leaves in the leads once the rhythm is normal again, as vectors on top of the engine: the dead front wall pulls no R wave toward V1 to V4 (r),
+// the T wave stays flat (t), and a part of the lifted ST segment never goes away (st: share of the first day).
+const OLD = {lvaneur:{r:[-0.6, 0.08, -0.88], t:[-0.32, 0.02, -0.17], st:0.36}};
+const hump = (x, c, w) => Math.exp(-((x - c) * (x - c)) / (2 * w * w));
+const scar = (E, t, L) => { const o = E.old; if (!o) return 0; let v = 0; for (const b of E.beats) { if (b.q == null) continue; const x = t - b.q; if (x < -0.05 || x > 0.6) continue; const q = hump(x, 0.031, 0.014), w = hump(x, E.oldT, 0.055); v += leadOf([0, 1, 2].map(i => o.r[i] * q + o.t[i] * w), L); } return v; };
+
 const made = new Map();
 /** The engine that runs a case or a rhythm, a few seconds in. */
 export function engineOf(id) {
   if (made.has(id)) return made.get(id); const E = new Engine(); E.t = 20;
   if (id.startsWith('r_')) { const x = BY[id.slice(2)]; if (!x) throw Error('no rhythm ' + id); const [s, d] = x.bp || [118, 72]; E.setVitals({hr:x.hr, sbp:s, dbp:d}); E.set({rhythm:x.r, hr:x.hr, mods:x.m || {}, st:{}, prefill:true}); }
+  else if (id.endsWith('~after')) { const k = id.slice(0, -6), c = SCEN.find(s => s.id === k); if (!c) throw Error('no case ' + id); const a = c.tx[0].set, o = OLD[k], st = c.st && o ? Object.assign({}, ST_SETS[c.st], {m:ST_SETS[c.st].m * o.st}) : {};
+    E.setVitals(Object.assign({}, c.vit, a.vit)); E.set({rhythm:a.rhythm || c.rhythm, hr:a.hr || c.hr, st, mods:{}, prefill:true}); E.old = o; E.oldT = 0.78 * Math.min(0.48, 0.4 * Math.sqrt(60 / (a.hr || 75))); }
   else { const c = SCEN.find(s => s.id === id); if (!c) throw Error('no case ' + id); E.setVitals(Object.assign({}, c.vit)); E.set({rhythm:c.rhythm, hr:c.hr ?? (EXTRA[c.rhythm] || RHYTHMS[c.rhythm]).hr, st:c.st ? ST_SETS[c.st] : {}, mods:Object.assign({}, c.mods || {}), prefill:true}); }
   for (let i = 0; i < 700; i++) E.step(0.02); made.set(id, E); return E;
 }
-const volt = (E, t, L) => { const m = MORE[L]; if (!m) return E.ecg(t, L); const D = E.dip(t); return m.g * (m.u[0] * D[0] + m.u[1] * D[1] + m.u[2] * D[2]); };
+const volt = (E, t, L) => { const m = MORE[L]; if (!m) return E.ecg(t, L) + scar(E, t, L); const D = E.dip(t); return m.g * (m.u[0] * D[0] + m.u[1] * D[1] + m.u[2] * D[2]); };
 /** How far the ST segment of a beat is off the line before the QRS, in mm (10 mm = 1 mV), measured 60 ms after the end of the QRS. */
 const stOf = (E, b, L) => { const j = b.q + (b.wide ? 0.17 : E.mods.lbbb || E.mods.rbbb ? 0.15 : 0.1); return 10 * (volt(E, j + 0.04, L) - volt(E, b.q - 0.035, L)); };
+
+/** The T wave (height over the line before the QRS) and the QRS (highest to lowest point) of a beat, in mm. */
+export const tqOf = (E, b, L) => { const y0 = volt(E, b.q - 0.035, L); let hi = y0, lo = y0, tx = 0, ty = -9, qx = 0; for (let x = -0.02; x <= 0.085; x += 0.0025) { const v = volt(E, b.q + x, L); if (v > hi) hi = v; if (v < lo) { lo = v; qx = x; } } for (let x = 0.2; x <= 0.44; x += 0.005) { const v = volt(E, b.q + x, L); if (v > ty) { ty = v; tx = x; } } return {t:10 * (ty - y0), q:10 * (hi - lo), tx, ty, y0, hi, lo, qx}; };
 
 let box = null, cv = null, at = '', from = 0;
 /** Shows the leads over the heart, or takes them away (null). */
@@ -32,7 +45,7 @@ export function twelve(ref, host) {
   if (!ref) { at = ''; document.body.classList.remove('ek12'); return; }
   if (!box) { box = document.createElement('div'); box.id = 'ek12'; cv = document.createElement('canvas'); cv.setAttribute('role', 'img'); box.append(cv); host.append(box); new ResizeObserver(() => at && draw(1)).observe(box); }
   document.body.classList.add('ek12'); if (ref === at) return; at = ref; const [id] = ref.split('-');
-  cv.setAttribute('aria-label', '12-lead EKG: ' + (id.startsWith('r_') ? BY[id.slice(2)].name : SCEN.find(s => s.id === id).title)); engineOf(id);
+  cv.setAttribute('aria-label', '12-lead EKG: ' + (id.startsWith('r_') ? BY[id.slice(2)].name : SCEN.find(s => s.id === id.split('~')[0]).title)); engineOf(id);
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches; from = performance.now(); const me = ref, go = () => { if (at !== me) return; const k = still ? 1 : Math.min(1, (performance.now() - from) / 1500); draw(k); if (k < 1) requestAnimationFrame(go); }; go();
 }
 export const twelveAt = () => at;
@@ -55,10 +68,13 @@ function draw(k) {
     const end = Math.min(te, ts + (X - x0) / (25 * mm)); for (let t = ts; t <= end; t += 0.0025) { const x = x0 + (t - ts) * 25 * mm, y = y0 - volt(E, t, L) * mv; t === ts ? c.moveTo(x, y) : c.lineTo(x, y); } c.stroke(); c.restore();
   };
   const cell = (L, x0, y, h, ts, te) => {
-    const y0 = y + h * (/^(aVR|V1|V2)$/.test(L) ? 0.42 : 0.6), col = WALL[wallOf(L)]?.[1] || '#5f6b76', on = lit.has(L), X = Math.max(x0, Math.min(x0 + (te - ts) * 25 * mm, k * W));
+    const low = E.old && /^V[1-4]$/.test(L), y0 = y + h * (low ? 0.32 : /^(aVR|V1|V2)$/.test(L) ? 0.42 : 0.6), col = WALL[wallOf(L)]?.[1] || '#5f6b76', on = lit.has(L), X = Math.max(x0, Math.min(x0 + (te - ts) * 25 * mm, k * W));
     if (on) { c.fillStyle = col + '24'; c.fillRect(x0 + 2, y + 2, (te - ts) * 25 * mm - 4, h - 4); c.strokeStyle = col; c.lineWidth = 2; c.strokeRect(x0 + 2, y + 2, (te - ts) * 25 * mm - 4, h - 4); }
     if (X > x0) trace(L, x0, y0, ts, te, X);
     c.font = `800 ${fs}px system-ui,sans-serif`; c.textAlign = 'left'; c.textBaseline = 'middle'; const tw = c.measureText(L).width; c.fillStyle = on ? col : 'rgba(251,241,236,.88)'; c.beginPath(); c.roundRect(x0 + 6, y + 6, tw + 12, fs + 7, 6); c.fill(); c.fillStyle = on ? '#fff' : '#2b2b33'; c.fillText(L, x0 + 12, y + 6 + (fs + 7) / 2 + 0.5);
+    if (w.includes('tq') && k >= 1 && on) { const b = beats.find(b => b.q > ts + 0.12 && b.q + 0.45 < te) || beats.find(b => b.q > ts + 0.05 && b.q + 0.3 < te); if (!b) return; const m = tqOf(E, b, L), X = t => x0 + (t - ts) * 25 * mm, Y = v => y0 - v * mv, T = Math.round(m.t), Q = Math.round(m.q);
+      c.lineWidth = 2; for (const [x, a, z, cc] of [[X(b.q - 0.05), m.hi, m.lo, '#1457b8'], [X(b.q + m.tx), m.y0, m.ty, '#c8102e']]) { c.strokeStyle = cc; c.beginPath(); c.moveTo(x, Y(a)); c.lineTo(x, Y(z)); for (const y of [Y(a), Y(z)]) { c.moveTo(x - 4, y); c.lineTo(x + 4, y); } c.stroke(); }
+      const flat = h < 90, s = flat ? `${T} ÷ ${Q} = ${(T / Q).toFixed(2)}` : `T ${T} ÷ QRS ${Q} = ${(T / Q).toFixed(2)}`; c.font = `800 ${Math.max(13, fs - 1)}px system-ui,sans-serif`; tags.push([s, flat ? Math.min(X(b.q + 0.06) + 6, x0 + cw - 12 - c.measureText(s).width) : x0 + 12, y + h - 14, '#2b2b33']); return; }
     if (w.includes('st') && k >= 1 && (!lit.size || on)) { const b = beats.find(b => b.q > ts + 0.12 && b.q + 0.45 < te) || beats.find(b => b.q > ts + 0.05 && b.q + 0.2 < te); if (!b) return; const s = stOf(E, b, L); if (Math.abs(s) < 0.6) return;
       const xb = x0 + (b.q - ts) * 25 * mm, yb = y0 - volt(E, b.q - 0.035, L) * mv, xj = xb + 0.14 * 25 * mm, yj = yb - s / 10 * mv, red = s > 0, cc = red ? '#c8102e' : '#1457b8'; c.strokeStyle = cc; c.lineWidth = 1.6; c.setLineDash([5, 4]); c.beginPath(); c.moveTo(xb - 0.05 * 25 * mm, yb); c.lineTo(xb + 0.36 * 25 * mm, yb); c.stroke(); c.setLineDash([]);
       c.beginPath(); c.moveTo(xj, yb); c.lineTo(xj, yj); c.stroke(); c.beginPath(); c.arc(xj, yj, 3.4, 0, 7); c.fillStyle = cc; c.fill(); tags.push([`${red ? '+' : '−'}${Math.abs(s) < 1 ? '½' : Math.round(Math.abs(s) * 2) / 2} mm`, Math.min(xj + 9, x0 + (te - ts) * 25 * mm - 58), red ? Math.max(y + fs + 22, Math.min(yj, yb) - 12) : Math.min(y + h - 10, Math.max(yj, yb) + 14), cc]); }
