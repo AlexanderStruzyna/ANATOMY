@@ -6,7 +6,7 @@
 import { CUT } from '../whole/cutlib.js?v=1191';
 import { CUT2, MAP2 } from '../whole/cutlib2.js?v=1036';
 MAP2.institution = Object.fromEntries(Object.keys({ ...CUT, ...CUT2 }).map(k => [k, k]));
-const V = '?v=1214', got = {}, $ = s => document.querySelector(s);
+const V = '?v=1217', got = {}, $ = s => document.querySelector(s);
 const script = (src, attrs = {}) => got[src] ||= new Promise((ok, no) => { const s = Object.assign(document.createElement('script'), { src, onload: ok, onerror: () => { delete got[src]; s.remove(); no(Error('did not load: ' + src)); } }); for (const [k, v] of Object.entries(attrs)) s.setAttribute(k, v); document.head.append(s); });
 const press = (el, n = 1) => { for (let i = 0; el && i < n; i++) el.click(); };
 function kidneyBox(id) {
