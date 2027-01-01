@@ -5190,7 +5190,7 @@ S.push({id: 'tornwall', sim: 'heart', lv: 'Organ', title: 'The outer wall gives 
     ['Why the pulse fades with a breath in (Clin Respir J 2018)', P('29873194')],
     ['Where the wall tears, at autopsy (Am J Forensic Med Pathol 2026)', P('42312866')],
     ['Draining the sac as a bridge to the operating room (BMC Cardiovasc Disord 2026)', P('42458305')]],
-  steps: [{t: 'The wall splits at the border', d: '<b>What you see:</b> the front wall of her heart, dead since day two and never opened. It has split, and look <b>where</b>: not in the middle of the dead patch, but along the line where dead muscle meets living muscle.<br><b>Why there:</b> with every beat the living side shortens and the dead side does not. The two are stitched together by nothing but the muscle itself, and the shearing at that line works the tissue loose. Autopsy series find the tear at that border again and again.<br><b>What kind of tear this is:</b> blood is <b>seeping</b>, not spouting. A clot half covers the crack and slows it, which is why she is still talking. The other kind, a straight blow-out, kills in a minute.<br><b>What set it off:</b> she strained on the toilet this morning. Then she was breathless, gray and faint.'},
+  steps: [{t: 'The wall splits at the border', d: '<b>What you see:</b> the front wall of her heart, dead for four days and never opened. It has split, and look <b>where</b>: not in the middle of the dead patch, but along the line where dead muscle meets living muscle.<br><b>Why there:</b> with every beat the living side shortens and the dead side does not. The two are stitched together by nothing but the muscle itself, and the shearing at that line works the tissue loose. Autopsy series find the tear at that border again and again.<br><b>What kind of tear this is:</b> blood is <b>seeping</b>, not spouting. A clot half covers the crack and slows it, which is why she is still talking. The other kind, a straight blow-out, kills in a minute.<br><b>What set it off:</b> she strained on the toilet this morning. Then she was breathless, gray and faint.'},
     {t: 'A small amount, fast', d: '<b>What you see:</b> the sac around her heart, filling with her own blood. About <b>150 mL</b>, with clots in it, because blood that leaks slowly has time to clot.<br><b>Look at the two curves:</b> the sac is a tough bag that stretches only slowly. Put <b>150 mL</b> into it <b>within minutes</b> and the pressure inside jumps to about <b>20 mmHg</b>. Let a <b>liter</b> collect <b>over weeks</b>, as a slow effusion does, and the bag has time to stretch, so the pressure stays low and the person walks around with it.<br><b>So the number that matters is not the volume.</b> It is how fast it arrived. A cup of blood can kill here, while a liter elsewhere does not.<br><b>What that pressure does:</b> it presses on the heart from outside, and the chambers can no longer fill.'},
     {t: 'One pressure everywhere', d: '<b>What you see:</b> the sac pressing on all four chambers at once. The thin-walled right side gives first: the right ventricle is pushed inward when it should be filling.<br><b>What the catheter shows:</b> every filling pressure has been dragged up to the same number. Central venous pressure <b>20</b>, lung artery resting pressure <b>20</b>, wedge <b>20</b>. When the pressures level out like that, it is not four problems, it is one sac squeezing all four chambers.<br><b>And what comes out:</b> if the chambers cannot fill, each beat carries almost nothing: about <b>17 mL</b>, against the usual 70. Even at <b>118 a minute</b>, that is only <b>2.1 L a minute</b> leaving her heart.<br><b>Which is why she looks like this:</b> 70/52, gray, agitated, lactate 5.4, with neck veins standing up and quiet heart sounds.'},
     {t: 'One breath, one pulse', d: '<b>What you see:</b> her arterial trace through two breaths. Watch the tops of the beats as she breathes <b>in</b>: they fall from about <b>70</b> to about <b>50</b>.<br><b>Why breathing in does that:</b> the chest draws blood into the right side. Inside a stiff full sac there is no room to take it, so the wall between the ventricles bulges <b>left</b>, into the left ventricle, and takes away the space the left side needed. Less goes out, and the pulse weakens.<br><b>You can feel it without a line:</b> the pulse fades at the wrist as she breathes in. A drop of more than 10 mmHg is abnormal; hers is about 20.<br><b>What it is not:</b> this is not the heart slowing or the rhythm changing. The rhythm is steady. It is the same beat, carrying less.'},
@@ -5422,6 +5422,329 @@ S.push({id: 'tornwall', sim: 'heart', lv: 'Organ', title: 'The outer wall gives 
         ['Empty it fast and the clot lifts', '#ff7a6a'], ['A bridge to the operating room', '#ffb03a']]
       : [['A patch over the soft area, glued and felted', '#cfdbe4'], ['Stitches only in living muscle', '#5fe08a'],
         ['100 a minute, 104/64, CVP 9, wedge 12', '#5fe08a'], ['3.5 L a minute leaving her heart', '#5fe08a']];
+    G.readout(620, 262, 356, G.clean ? rows.slice(0, 3) : rows, 15); }});
+
+S.push({id: 'openagain', sim: 'heart', lv: 'Organ', title: 'The artery opened by itself, and left a warning',
+  zin: 'myo-ap', zout: 'organ',
+  kw: /wellens|biphasic T|deep symmetric T|critical proximal LAD|pseudo.?normal/i,
+  src: [['The pattern that marks a critical narrowing high in the LAD (Am Heart J 1982)', P('6121481')],
+    ['Deep negative T waves as the mark of stunned, reperfused muscle (J Cardiol 1992)', P('1339791')],
+    ['Why a stress test here is dangerous (Cardiology 2017)', P('28196358')],
+    ['What a narrowing does to the flow that effort asks for (Am J Cardiol 1974)', P('4808557')],
+  ],
+  steps: [{t: 'Last night, for half an hour', d: '<b>What you see:</b> her heart last night. Near the <b>start</b> of the artery that runs down the front, a cap over a lump of cholesterol has cracked, and a clot has built on the crack until nothing is getting past. The whole front wall goes pale.<br><b>What she felt:</b> pressure in the chest, sitting still in her taxi, for about <b>30 minutes</b>. She had had two days of it on exertion, but this was the worst.<br><b>Where this artery was blocked matters more than anything else here:</b> it is blocked near its beginning, so everything it feeds is beyond the block. That is the front wall, the wall between the chambers, and the tip, which together are most of the pumping muscle.<br><b>If it had stayed blocked:</b> she would be having a large anterior infarct right now.'},
+    {t: 'A way past, the width of a hair', d: '<b>What you see:</b> the same clot, minutes later. Her own blood carries a system for dissolving clots, and it has eaten a channel through this one. The pain stopped, and she felt well enough to want to go home.<br><b>Look at how little is open.</b> The channel is about <b>5% of the width</b> of the vessel. Flow does not follow the width, it follows the <b>area</b>, and area goes with the square: 5% of the width is 1 in 400 of the area.<br><b>Which is why she is comfortable and still in danger.</b> At rest her heart needs little, and a trickle through a gap that size is just enough for that. Nothing more.<br><b>What her blood test says:</b> troponin I 0.08 then 0.21 ng/mL, a small rise. A few cells died. Most did not.'},
+    {t: 'Alive, but stunned', d: '<b>What you see:</b> the muscle of the front wall after the blood came back. These cells are <b>alive</b>: they are swollen, they pull weakly and late, and they take longer than they should to get ready for the next beat.<br><b>That is stunning, and it is temporary.</b> In the series where this was followed, the wall went back to moving normally within <b>4 to 28 days</b>, and the ejection fraction went from about 51% to about 71% once it had recovered.<br><b>Why it matters to you at the bedside:</b> a wall that is not moving well here does not mean a wall that is dead. Do not read it as an old infarct, and do not let it lower your guard, because the artery that stunned it is still nearly shut.<br><b>And this is what the tracing is showing you.</b> The deep T waves you are about to see are the mark of muscle that has been starved and then fed again.'},
+    {t: 'The T wave turns over', d: '<b>What you see:</b> the same lead, V3, at three moments. During the pain it stood up as usual. Then it becomes <b>type A</b>, up and then down, and finally <b>type B</b>, deep and symmetric, the two sides of the valley mirroring each other.<br><b>Both forms mean the same thing</b> and carry the same plan. Type A is simply seen earlier.<br><b>And note when they appear:</b> the inversion develops <b>30 minutes to 5 hours after the pain stops</b>, deepens to its worst <b>within 1 to 5 days</b>, and fades away only after <b>21 to 95 days</b>. That is why this woman, pain-free and comfortable, has an alarming tracing.<br><b>What is not there:</b> no Q waves, the R waves are still tall, and there is little or no ST elevation. The muscle is not dead. That is the whole point of the pattern.'},
+    {t: 'Do not put her on a treadmill', d: '<b>What you see:</b> what exercise would ask of that gap. At rest the wall needs one unit of flow. Walking fast asks for <b>three or four</b>. A healthy artery widens and delivers it; this one is already giving everything a 1 in 400 opening can give, and the line simply stops.<br><b>What happens instead:</b> the faster heart, the harder beats and the churning at the clot close it again. In the reports this takes about <b>two minutes</b> on the treadmill, and the line in V3 lifts off the floor: a front wall infarct, brought on by the test that was meant to be safe.<br><b>So the order is the other way round here:</b> the angiogram comes first, and there is no stress test.<br><b>The trap to know by heart:</b> if her pain returns and those deep T waves stand <b>up</b> again, that is not improvement. That is the artery closing.'},
+    {t: 'Five percent becomes a hundred', d: '<b>What you see:</b> the angiogram and what is done about it. A wire is passed through the 95% narrowing at the start of the artery, a balloon opens it, and a stent holds the channel at nearly the <b>full width</b> of the vessel. From 1 in 400 of the area back to all of it.<br><b>What does not change on the day:</b> she was <b>76 a minute</b> and <b>134/80</b> before, and she is the same after. She felt fine before and she feels fine after. Nothing about how she feels tells you this was worth doing.<br><b>What does change:</b> the anterior infarct that was coming does not come.<br><b>What to expect on the tracing:</b> those deep T waves stay turned over for <b>days to weeks</b> after the artery is open. Seeing them the next morning does not mean the stent has failed. They fade on their own schedule.'}],
+  draw(G) { const c = G.ctx, T = G.TAU, D = this.D = this.D || {step: -1, at: 0};
+    if (D.step !== G.step) { D.step = G.step; D.at = G.t; } const since = G.t - D.at, n = G.step,
+      cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lp = (a, b, u) => a + (b - a) * u,
+      sh = (a, b) => G.narrow ? b : a, LDL = '#ffd76a', CLOT = '#c0c8d4', PALE = '#8a7a80';
+    G.bg('#131820', '#05060a');
+    const panel = (x, y, w, h, col, rows) => { c.fillStyle = 'rgba(8,14,20,.92)';
+      c.beginPath(); c.roundRect(x, y, w, h, 12); c.fill();
+      c.strokeStyle = G.rgba(col, .55); c.lineWidth = 1.5; c.stroke(); G.taken(x - 6, y - 6, w + 12, h + 12);
+      for (const r of rows) G.text(x + w / 2, y + r[0], r[1], {fs: r[2] || 13, col: r[3] || '#cfdbe4', raw: 1}); };
+    const v3 = (x, y, w, h, kind, nm) => {                  // one beat of V3, drawn by hand
+      c.fillStyle = 'rgba(4,10,12,.94)'; c.beginPath(); c.roundRect(x, y, w, h, 9); c.fill();
+      c.strokeStyle = G.rgba(kind === 'up' ? '#9fb3c2' : kind === 'A' ? '#ffb03a' : '#8fb8ff', .65);
+      c.lineWidth = 1.5; c.stroke(); G.taken(x - 4, y - 4, w + 8, h + 8);
+      const mid = y + h * .5;
+      c.strokeStyle = 'rgba(159,179,194,.3)'; c.lineWidth = 1; c.setLineDash([4, 4]);
+      c.beginPath(); c.moveTo(x + 8, mid); c.lineTo(x + w - 8, mid); c.stroke(); c.setLineDash([]);
+      c.strokeStyle = kind === 'up' ? '#9fb3c2' : kind === 'A' ? '#ffb03a' : '#8fb8ff'; c.lineWidth = 2.6;
+      c.beginPath();
+      for (let i = 0; i <= 80; i++) { const q = i / 80, d = q * .62 - .12, g = (dd, cc, ss) => Math.exp(-((dd - cc) * (dd - cc)) / (2 * ss * ss));
+        let v = .16 * g(d, -.17, .024) - .1 * g(d, -.028, .008) + g(d, 0, .011) - .24 * g(d, .03, .011);
+        if (kind === 'up') v += .22 * cl((d - .035) / .03) * cl((.23 - d) / .05);
+        v += kind === 'up' ? .3 * g(d, .25, .042) : kind === 'A' ? .26 * g(d, .2, .028) - .42 * g(d, .3, .03) : -.52 * g(d, .26, .046);
+        c.lineTo(x + 10 + q * (w - 20), mid - v * h * .34); } c.stroke();
+      G.text(x + w / 2, y + 18, nm, {fs: 12, col: '#9fb3c2', raw: 1}); };
+
+    if (n === 0) {                                          // ---- last night, for half an hour
+      const bt = ((G.t * 76 / 60) % 1) < .3 ? 1 : 0, pale = cl((since - .8) / 2.4),
+        GRV = [[200, 262], [224, 340], [244, 418], [260, 492]],             // the groove the artery lies in
+        body = () => { c.beginPath(); c.moveTo(118, 268);
+          c.bezierCurveTo(88, 392, 166, 502, 252, 524);
+          c.bezierCurveTo(320, 488, 340, 392, 324, 296);
+          c.bezierCurveTo(306, 246, 160, 242, 118, 268); c.closePath(); };
+      c.fillStyle = '#b8505a'; c.beginPath(); c.ellipse(178, 202, 46, 28, -.55, 0, T); c.fill();   // the lung artery in front
+      c.fillStyle = '#c2737c'; c.beginPath(); c.ellipse(262, 192, 32, 26, .4, 0, T); c.fill();     // the aorta behind it
+      c.fillStyle = G.mix('#7a1c28', '#8e2834', bt);
+      c.beginPath(); c.ellipse(122, 254, 30, 22, -.3, 0, T); c.fill();                             // right atrium
+      c.beginPath(); c.ellipse(302, 252, 26, 19, .3, 0, T); c.fill();                              // left atrium
+      c.fillStyle = G.mix('#9c2a36', '#b6444e', bt); body(); c.fill();
+      c.strokeStyle = 'rgba(244,176,164,.42)'; c.lineWidth = 3; c.stroke();
+      c.save(); body(); c.clip();                                                                  // everything beyond the block goes pale
+      const terr = () => { c.beginPath(); c.moveTo(196, 242);
+        c.bezierCurveTo(224, 332, 242, 424, 258, 524); c.lineTo(306, 540);
+        c.bezierCurveTo(356, 464, 364, 340, 348, 238); c.closePath(); };
+      c.fillStyle = G.rgba(PALE, pale * .3); c.lineWidth = 22; c.strokeStyle = G.rgba(PALE, pale * .3);
+      terr(); c.fill(); c.stroke();                                                                // a soft edge, not a cut
+      c.fillStyle = G.rgba(PALE, pale * .62); terr(); c.fill();
+      c.strokeStyle = 'rgba(26,12,16,.2)'; c.lineWidth = 2.6;                                      // the run of the muscle fibres
+      for (let i = 0; i < 12; i++) { c.beginPath(); c.moveTo(112 + i * 5, 274 + i * 19);
+        c.quadraticCurveTo(232, 370 + i * 13, 334 - i * 5, 288 + i * 19); c.stroke(); }
+      c.restore();
+      G.duct([[194, 236]].concat(GRV), 9.5, {wall: '#c06a70', lum: '#7a0e18', wt: 2.4});           // the artery down the front
+      G.duct([[228, 352], [276, 372], [306, 418]], 6, {wall: '#b86068', lum: '#5e1018', wt: 2});
+      G.duct([[246, 428], [286, 450], [302, 490]], 5, {wall: '#b86068', lum: '#5e1018', wt: 2});
+      for (let i = 0; i < 3; i++) { const p = G.along(GRV, .22 + i * .22);                         // branches into the septum
+        G.duct([[p[0], p[1]], [p[0] - 20, p[1] + 11]], 3.4, {wall: '#b86068', lum: '#5e1018', wt: 1.5}); }
+      { c.save(); c.translate(207, 282); c.rotate(.33);                                            // the cracked cap and the clot
+        c.fillStyle = LDL; c.beginPath(); c.ellipse(0, 8, 15, 7, 0, 0, T); c.fill();
+        c.fillStyle = G.rgba(CLOT, .96); c.beginPath(); c.ellipse(0, -1, 13, 10, 0, 0, T); c.fill();
+        for (let i = 0; i < 6; i++) { c.fillStyle = i % 2 ? 'rgba(255,255,255,.5)' : 'rgba(120,136,152,.85)';
+          c.beginPath(); c.arc(-9 + hash(i) * 18, -6 + hash(i + 3) * 12, 3.4, 0, T); c.fill(); }
+        c.restore(); }
+      for (let i = 0; i < 4; i++) { const u = .02 + i * .03, Pp = G.along([[194, 238]].concat(GRV), u);  // blood stacked up above it
+        G.rbc(Pp[0] - 2, Pp[1] - 16 - i * 2, 9, i, '#8e1a22', .9); }
+      { const X = 414, Y = 104, u = (since * .2) % 1;                                              // half an hour of it
+        c.fillStyle = 'rgba(8,14,20,.92)'; c.beginPath(); c.arc(X + 46, Y + 46, 42, 0, T); c.fill();
+        c.strokeStyle = 'rgba(255,122,106,.6)'; c.lineWidth = 2; c.stroke();
+        c.strokeStyle = '#ff7a6a'; c.lineWidth = 3; c.lineCap = 'round';
+        c.beginPath(); c.moveTo(X + 46, Y + 46); c.lineTo(X + 46 + Math.sin(u * T) * 26, Y + 46 - Math.cos(u * T) * 26); c.stroke();
+        G.text(X + 46, Y + 114, sh('about 30 minutes', '30 minutes'), {fs: 13, col: '#ff7a6a', raw: 1}); G.taken(X - 16, Y + 100, 124, 24); }
+      panel(414, 246, 184, 180, '#ff7a6a', [[34, sh('BLOCKED NEAR THE START', 'NEAR THE START'), 12, '#9fb3c2'],
+        [70, 'Everything it feeds', 13], [94, 'is beyond the block:', 13], [124, 'front wall, septum', 13, '#ffb03a'], [148, 'and the tip', 13, '#ffb03a']]);
+      panel(414, 452, 184, 114, '#ffb03a', [[34, sh('IF IT HAD STAYED SHUT', 'IF IT STAYED SHUT'), 12, '#9fb3c2'],
+        [66, sh('a large anterior infarct', 'a large infarct'), 13, '#ffb03a'], [92, 'right now', 13, '#ffb03a']]);
+      G.label(207, 282, sh('Cracked cap, and a clot filling it', 'A clot fills it'), 300, 96, {fs: 14, col: CLOT});
+      G.label2(300, 404, sh('The whole front wall goes pale', 'The front wall, pale'), 150, 566, {fs: 13, col: '#c7a8b0'});
+    } else if (n === 1) {                                   // ---- a way past, the width of a hair
+      const open = cl((since - .8) / 2.2), CH = 4 + open * 3, cy = 232;
+      c.save(); c.beginPath(); c.roundRect(26, 156, 356, 160, 22); c.clip();
+      c.fillStyle = '#7a0e18'; c.fillRect(26, 156, 356, 160);                                      // the open lumen
+      c.fillStyle = LDL; c.beginPath();                                                            // the lump of cholesterol
+      c.moveTo(82, 320); c.bezierCurveTo(112, 244, 252, 240, 288, 320); c.closePath(); c.fill();
+      c.fillStyle = G.rgba(CLOT, .96); c.beginPath();                                              // the clot fills what is left
+      c.moveTo(86, 312); c.bezierCurveTo(98, 242, 112, 152, 150, 152);
+      c.lineTo(230, 152); c.bezierCurveTo(270, 152, 276, 242, 286, 312);
+      c.bezierCurveTo(252, 250, 112, 254, 86, 312); c.closePath(); c.fill();
+      for (let i = 0; i < 14; i++) { c.fillStyle = i % 2 ? 'rgba(255,255,255,.4)' : 'rgba(120,136,152,.78)';
+        c.beginPath(); c.arc(102 + hash(i) * 170, 166 + hash(i + 5) * 96, 5.4, 0, T); c.fill(); }
+      c.save(); c.globalCompositeOperation = 'destination-out';                                    // the channel eaten through it
+      c.beginPath(); c.roundRect(82, cy - CH / 2, 208, CH, 2); c.fill(); c.restore();
+      c.fillStyle = G.rgba('#ff6a5a', .4 * open); c.fillRect(82, cy - CH / 2, 208, CH);
+      for (let i = 0; i < 3; i++) { const u = ((G.t * .2 + i / 3) % 1), inside = u > .16 && u < .78;
+        G.rbc(lp(32, 378, u), cy, inside ? 3.6 : 9, i, '#8e1a22', .95 * (.25 + open * .75)); }
+      c.restore();
+      c.strokeStyle = '#c06a70'; c.lineWidth = 5; c.beginPath(); c.roundRect(24, 154, 360, 164, 24); c.stroke();
+      c.strokeStyle = 'rgba(95,224,138,.75)'; c.lineWidth = 1.5;
+      c.beginPath(); c.moveTo(186, cy - 4); c.lineTo(186, 124); c.stroke();
+      G.text(186, 116, sh('THE CHANNEL HER OWN BLOOD ATE THROUGH IT', 'THE CHANNEL IT ATE'), {fs: 12, col: '#5fe08a', raw: 1});
+      G.taken(20, 102, 334, 24);
+      { const X = 36, Y = 372, W = 340;                                                            // width against area
+        c.fillStyle = 'rgba(8,14,20,.9)'; c.beginPath(); c.roundRect(X, Y, W, 188, 12); c.fill();
+        c.strokeStyle = 'rgba(255,176,58,.5)'; c.lineWidth = 1.5; c.stroke(); G.taken(X - 6, Y - 6, W + 12, 200);
+        G.text(X + W / 2, Y + 30, sh('FLOW FOLLOWS THE AREA, NOT THE WIDTH', 'FLOW FOLLOWS THE AREA'), {fs: 12, col: '#9fb3c2', raw: 1});
+        c.strokeStyle = '#dfe6ee'; c.lineWidth = 2; c.beginPath(); c.arc(X + 76, Y + 108, 48, 0, T); c.stroke();
+        c.fillStyle = '#ff7a6a'; c.beginPath(); c.arc(X + 76, Y + 108, 2.4, 0, T); c.fill();
+        G.text(X + 76, Y + 176, sh('the opening, to scale', 'to scale'), {fs: 11, col: '#9fb3c2', raw: 1});
+        G.text(X + 236, Y + 76, sh('5% of the width', '5% of the width'), {fs: 15, col: '#ffb03a', raw: 1});
+        G.text(X + 236, Y + 108, sh('5% x 5%', '5% x 5%'), {fs: 13, col: '#9fb3c2', raw: 1});
+        G.text(X + 236, Y + 140, sh('= 1 in 400 of the area', '= 1 in 400 of the area'), {fs: 14, col: '#ff7a6a', raw: 1}); }
+      panel(406, 150, 192, 170, '#5fe08a', [[34, sh('AND SO SHE IS', 'AND SO SHE IS'), 12, '#9fb3c2'],
+        [68, 'Pain-free', 15, '#5fe08a'], [96, '76 a minute, 134/80', 13, '#5fe08a'],
+        [128, sh('and keen to go home', 'keen to go home'), 13, '#ffb03a']]);
+      panel(406, 372, 192, 188, '#ffb03a', [[34, sh('HER BLOOD TEST', 'BLOOD TEST'), 12, '#9fb3c2'],
+        [68, 'Troponin I 0.08,', 13], [92, 'then 0.21 ng/mL', 13], [126, sh('A few cells died', 'A few cells died'), 13, '#ffb03a'],
+        [152, sh('Most did not', 'Most did not'), 13, '#5fe08a']]);
+      G.label2(260, 280, sh('The clot fills the rest of the artery', 'The clot fills the rest'), 420, 96, {fs: 13, col: CLOT});
+    } else if (n === 2) {                                   // ---- alive, but stunned
+      const per = 60 / 76, ph = ((G.t - D.at) % per) / per,
+        pull = (s0, du, amp) => { const u = (ph - s0) / du; return u <= 0 || u >= 1 ? 0 : amp * Math.sin(u * Math.PI); },
+        cell = (x, y, w, h, s, nm, sub, col, hurt) => {
+          const ww = w * (1 - s), xx = x + (w - ww) / 2;
+          c.fillStyle = col; c.beginPath(); c.roundRect(xx, y, ww, h, 26); c.fill();
+          c.strokeStyle = hurt ? '#c89aa0' : '#f0a89a'; c.lineWidth = 2.6; c.stroke();
+          c.save(); c.beginPath(); c.roundRect(xx, y, ww, h, 26); c.clip();
+          c.strokeStyle = hurt ? 'rgba(255,220,214,.26)' : 'rgba(255,214,204,.52)'; c.lineWidth = 3;
+          for (let k = 0; k < 17; k++) { const bx = xx + 13 + k * ((ww - 26) / 16);                // the bands that do the pulling
+            c.beginPath(); c.moveTo(bx, y + 8); c.lineTo(bx, y + h - 8); c.stroke(); }
+          c.fillStyle = hurt ? 'rgba(143,184,255,.32)' : 'rgba(143,184,255,.15)';                  // swollen with water
+          for (let k = 0; k < 6; k++) { c.beginPath();
+            c.ellipse(xx + 34 + k * ((ww - 68) / 5), y + h * .52, hurt ? 16 : 9, hurt ? 12 : 7, 0, 0, T); c.fill(); }
+          c.strokeStyle = hurt ? 'rgba(255,220,214,.14)' : 'rgba(255,214,204,.22)'; c.lineWidth = 1.5;
+          for (let k = 1; k < 6; k++) { c.beginPath(); c.moveTo(xx + 6, y + k * h / 6); c.lineTo(xx + ww - 6, y + k * h / 6); c.stroke(); }
+          c.fillStyle = 'rgba(34,16,22,.72)'; c.beginPath(); c.ellipse(xx + ww * .5, y + h * .3, 18, 11, 0, 0, T); c.fill();
+          c.strokeStyle = '#f7c9bd'; c.lineWidth = 4; c.lineJoin = 'round';                        // the stepped joint to the next cell
+          for (const ex of [xx + 4, xx + ww - 4]) { c.beginPath();
+            for (let k = 0; k <= 6; k++) { const yy = y + k * h / 6, dx = k % 2 ? 9 : -9;
+              if (k === 0) c.moveTo(ex + dx, yy); else { c.lineTo(ex + dx, yy - h / 12); c.lineTo(ex + dx, yy); } } c.stroke(); }
+          c.restore();
+          G.text(x + w / 2, y - 12, nm, {fs: 13, col: hurt ? '#ffb03a' : '#5fe08a', raw: 1}); G.taken(x, y - 26, w, 20);
+          G.text(x + w / 2, y + h + 24, sub, {fs: 12, col: '#9fb3c2', raw: 1}); G.taken(x, y + h + 10, w, 20); };
+      G.text(230, 100, sh('THE SAME HEART, TWO WALLS, ONE BEAT', 'TWO WALLS, ONE BEAT'), {fs: 12, col: '#9fb3c2', raw: 1});
+      G.taken(30, 86, 400, 22);
+      cell(30, 140, 400, 92, pull(.08, .52, .045), sh('HER FRONT WALL: STUNNED', 'FRONT WALL: STUNNED'),
+        sh('4% shorter, starts late, lets go late', 'little, late'), '#9c5a60', 1);
+      { const X = 30, W = 400, Y = 288;                                                            // when each wall pulls
+        G.text(X + W / 2, Y, sh('WHEN EACH ONE PULLS, ACROSS ONE BEAT', 'WHEN EACH ONE PULLS'), {fs: 11, col: '#9fb3c2', raw: 1});
+        G.taken(X, Y - 18, W, 24);
+        c.strokeStyle = 'rgba(159,179,194,.4)'; c.lineWidth = 2; c.beginPath(); c.moveTo(X, Y + 36); c.lineTo(X + W, Y + 36); c.stroke();
+        c.fillStyle = G.rgba('#ffb03a', .55); c.beginPath(); c.roundRect(X + .08 * W, Y + 16, .52 * W, 12, 5); c.fill();
+        c.fillStyle = G.rgba('#5fe08a', .55); c.beginPath(); c.roundRect(X + .02 * W, Y + 44, .34 * W, 12, 5); c.fill();
+        c.fillStyle = '#cfdbe4'; c.beginPath(); c.arc(X + ph * W, Y + 36, 5, 0, T); c.fill(); }
+      cell(30, 394, 400, 88, pull(.02, .34, .15), sh('HER BACK WALL: UNTOUCHED', 'BACK WALL: NORMAL'),
+        sh('15% shorter, and on time', 'fully, on time'), '#b4414e', 0);
+      panel(456, 150, 142, 170, '#5fe08a', [[32, sh('IT COMES BACK', 'IT COMES BACK'), 11, '#9fb3c2'],
+        [66, '4 to 28', 17, '#5fe08a'], [90, 'days', 13], [126, 'EF 51%', 14], [150, 'then 71%', 14, '#5fe08a']]);
+      panel(456, 368, 142, 192, '#ffb03a', [[32, sh('DO NOT READ', 'DO NOT READ'), 11, '#9fb3c2'],
+        [60, sh('a quiet wall', 'a quiet wall'), 12, '#ffb03a'], [82, 'as an old', 12, '#ffb03a'], [104, 'infarct', 12, '#ffb03a'],
+        [140, sh('The artery', 'The artery'), 12], [162, 'is still', 12], [182, 'nearly shut', 12, '#ff7a6a']]);
+    } else if (n === 3) {                                   // ---- the T wave turns over
+      v3(24, 120, 172, 150, 'up', sh('During the pain', 'During the pain'));
+      v3(218, 120, 172, 150, 'A', sh('Type A: up, then down', 'Type A'));
+      v3(412, 120, 172, 150, 'B', sh('Type B: deep, even', 'Type B'));
+      { const X = 34, Y = 330, W = 548;                                                    // when each of these happens
+        c.strokeStyle = 'rgba(159,179,194,.5)'; c.lineWidth = 3;
+        c.beginPath(); c.moveTo(X, Y + 40); c.lineTo(X + W, Y + 40); c.stroke();
+        const mark = (u, lab, sub, col) => { const x = X + u * W;
+          c.fillStyle = col; c.beginPath(); c.arc(x, Y + 40, 9, 0, T); c.fill();
+          c.strokeStyle = '#131820'; c.lineWidth = 2; c.stroke();
+          G.text(x, Y + 18, lab, {fs: 12, col: col, raw: 1}); G.taken(x - 70, Y + 4, 140, 22);
+          G.text(x, Y + 74, sub, {fs: 12, col: '#9fb3c2', raw: 1}); G.taken(x - 70, Y + 60, 140, 22); };
+        mark(.02, sh('the pain stops', 'pain stops'), '', '#9fb3c2');
+        mark(.3, sh('it turns over', 'turns over'), sh('30 min to 5 hours', '30 min to 5 h'), '#ffb03a');
+        mark(.62, sh('deepest', 'deepest'), sh('1 to 5 days', '1 to 5 days'), '#8fb8ff');
+        mark(.96, sh('gone', 'gone'), sh('21 to 95 days', '21 to 95 days'), '#5fe08a'); }
+      panel(24, 438, 270, 134, '#5fe08a', [[32, sh('WHAT IS NOT THERE', 'NOT THERE'), 12, '#9fb3c2'],
+        [62, sh('No Q waves, R waves still tall', 'No Q waves, tall R'), 13, '#5fe08a'],
+        [88, sh('Little or no ST elevation', 'Little or no elevation'), 13, '#5fe08a'],
+        [114, sh('The muscle is not dead', 'The muscle is not dead'), 13, '#cfdbe4']]);
+      panel(314, 438, 270, 134, '#ffb03a', [[32, sh('BOTH FORMS, ONE MEANING', 'ONE MEANING'), 12, '#9fb3c2'],
+        [62, sh('Type A is simply seen earlier', 'Type A comes earlier'), 13, '#ffb03a'],
+        [92, sh('Same artery, same plan', 'Same artery, same plan'), 14, '#ffb03a']]);
+    } else if (n === 4) {                                   // ---- do not put her on a treadmill
+      { const X = 30, Y = 120, W = 250, H = 244;                                           // what effort asks for
+        c.fillStyle = 'rgba(8,14,20,.9)'; c.beginPath(); c.roundRect(X, Y, W, H, 12); c.fill();
+        c.strokeStyle = 'rgba(255,122,106,.5)'; c.lineWidth = 1.5; c.stroke(); G.taken(X - 6, Y - 6, W + 12, H + 12);
+        G.text(X + W / 2, Y + 28, sh('WHAT THE WALL ASKS FOR', 'WHAT IT ASKS FOR'), {fs: 12, col: '#9fb3c2', raw: 1});
+        const bars = [[sh('at rest', 'rest'), 1, '#5fe08a'], [sh('walking', 'walk'), 2.4, '#ffb03a'], [sh('fast', 'fast'), 3.8, '#ff7a6a']];
+        for (let i = 0; i < 3; i++) { const [lab, v, col] = bars[i], x = X + 32 + i * 68, h = v / 4 * 122;
+          c.fillStyle = G.rgba(col, .8); c.beginPath(); c.roundRect(x, Y + 172 - h, 40, h, 6); c.fill();
+          G.text(x + 20, Y + 196, lab, {fs: 11, col: '#9fb3c2', raw: 1}); G.taken(x - 12, Y + 182, 64, 22); }
+        const cap = Y + 172 - 1 / 4 * 122;
+        c.strokeStyle = '#ff3a34'; c.lineWidth = 2.6; c.setLineDash([7, 5]);
+        c.beginPath(); c.moveTo(X + 16, cap); c.lineTo(X + W - 16, cap); c.stroke(); c.setLineDash([]);
+        G.text(X + W / 2, Y + 228, sh('all the gap can ever give', 'all the gap can give'), {fs: 12, col: '#ff3a34', raw: 1});
+        G.taken(X + 8, Y + 214, W - 16, 24); }
+      { const X = 306, Y = 120, W = 292, H = 230, u = (since % 8) / 8, shut = u > .45;      // two minutes in
+        c.fillStyle = 'rgba(8,14,20,.9)'; c.beginPath(); c.roundRect(X, Y, W, H, 12); c.fill();
+        c.strokeStyle = 'rgba(255,122,106,.5)'; c.lineWidth = 1.5; c.stroke(); G.taken(X - 6, Y - 6, W + 12, H + 12);
+        G.text(X + W / 2, Y + 28, sh('TWO MINUTES ON THE TREADMILL', 'TWO MINUTES IN'), {fs: 12, col: '#9fb3c2', raw: 1});
+        c.fillStyle = '#263442'; c.beginPath(); c.roundRect(X + 20, Y + 146, 146, 18, 8); c.fill();   // the deck
+        c.save(); c.beginPath(); c.roundRect(X + 22, Y + 148, 142, 14, 6); c.clip();                  // the belt, running
+        c.fillStyle = '#16202a'; c.fillRect(X + 22, Y + 148, 142, 14);
+        c.strokeStyle = 'rgba(159,179,194,.45)'; c.lineWidth = 2;
+        for (let k = 0; k < 14; k++) { const bx = X + 22 + ((k * 12 - G.t * 70) % 160 + 160) % 160;
+          c.beginPath(); c.moveTo(bx, Y + 148); c.lineTo(bx - 6, Y + 162); c.stroke(); } c.restore();
+        c.fillStyle = '#1b2733'; c.beginPath(); c.roundRect(X + 24, Y + 164, 12, 10, 3); c.fill();
+        c.beginPath(); c.roundRect(X + 150, Y + 164, 12, 10, 3); c.fill();
+        c.strokeStyle = '#6d8296'; c.lineWidth = 4; c.lineCap = 'round';                              // the frame and the rail
+        c.beginPath(); c.moveTo(X + 162, Y + 150); c.lineTo(X + 172, Y + 62); c.stroke();
+        c.beginPath(); c.moveTo(X + 168, Y + 104); c.lineTo(X + 126, Y + 100); c.stroke();
+        c.fillStyle = '#0e1620'; c.beginPath(); c.roundRect(X + 152, Y + 36, 42, 28, 5); c.fill();    // the console
+        c.strokeStyle = '#8fb8ff'; c.lineWidth = 1.5; c.stroke();
+        c.fillStyle = '#5fe08a'; c.beginPath(); c.roundRect(X + 158, Y + 44, 10 + (since % 8) * 3, 5, 2); c.fill();
+        { const b = Math.sin(G.t * 6) * 7, p = X + 72;                                      // a person on it
+          c.fillStyle = '#e0b098'; c.beginPath(); c.arc(p + 4, Y + 74, 11, 0, T); c.fill();
+          c.fillStyle = '#3a2a24'; c.beginPath(); c.arc(p + 2, Y + 69, 11, Math.PI * 1.05, Math.PI * 2.1); c.fill();
+          c.strokeStyle = '#8fb8ff'; c.lineWidth = 11; c.lineCap = 'round';
+          c.beginPath(); c.moveTo(p + 2, Y + 88); c.lineTo(p, Y + 116); c.stroke();
+          c.strokeStyle = '#cfdbe4'; c.lineWidth = 6;
+          c.beginPath(); c.moveTo(p, Y + 116); c.lineTo(p - 14 + b, Y + 134); c.lineTo(p - 18 + b, Y + 148); c.stroke();
+          c.beginPath(); c.moveTo(p, Y + 116); c.lineTo(p + 14 - b, Y + 134); c.lineTo(p + 18 - b, Y + 148); c.stroke();
+          c.strokeStyle = '#8fb8ff'; c.lineWidth = 5;
+          c.beginPath(); c.moveTo(p + 2, Y + 94); c.lineTo(p + 18 + b, Y + 104); c.stroke();
+          c.beginPath(); c.moveTo(p + 2, Y + 94); c.lineTo(p - 12 - b, Y + 108); c.stroke(); }
+        c.fillStyle = shut ? '#ff3a34' : '#ffb03a'; c.beginPath(); c.arc(X + 212, Y + 86, 15, 0, T); c.fill();
+        G.text(X + 212, Y + 92, shut ? '!' : '2', {fs: 15, col: '#07120c', raw: 1});
+        G.text(X + 212, Y + 124, shut ? sh('it closes again', 'it closes') : sh('minutes in', 'minutes in'),
+          {fs: 12, col: shut ? '#ff3a34' : '#9fb3c2', raw: 1}); G.taken(X + 146, Y + 110, 134, 22);
+        c.strokeStyle = shut ? '#ff3a34' : '#5fe08a'; c.lineWidth = 2.6; c.beginPath();     // and V3 lifts off the floor
+        for (let i = 0; i <= 60; i++) { const q = i / 60, d = q * .56 - .1, g = (dd, cc, ss) => Math.exp(-((dd - cc) * (dd - cc)) / (2 * ss * ss));
+          let v = g(d, 0, .011) - .2 * g(d, .03, .011) + (shut ? .5 : -.4) * g(d, .26, .044) + (shut ? .5 * Math.max(0, Math.min(1, (d - .03) / .03)) * Math.max(0, Math.min(1, (.34 - d) / .04)) : 0);
+          c.lineTo(X + 180 + q * 96, Y + 200 - v * 36); } c.stroke();
+        G.text(X + 228, Y + 218, 'V3', {fs: 12, col: '#9fb3c2', raw: 1}); }
+      panel(30, 386, 250, 178, '#5fe08a', [[34, sh('SO THE ORDER IS REVERSED', 'THE ORDER REVERSES'), 12, '#9fb3c2'],
+        [70, sh('The angiogram comes', 'The angiogram'), 13, '#5fe08a'], [94, 'first', 13, '#5fe08a'],
+        [130, sh('AND NO STRESS TEST', 'NO STRESS TEST'), 14, '#ff3a34'], [158, sh('not now, not later today', 'not now, not later'), 12]]);
+      panel(306, 386, 292, 178, '#ff3a34', [[34, sh('THE TRAP TO KNOW BY HEART', 'THE TRAP'), 12, '#9fb3c2'],
+        [68, sh('Her pain comes back and those', 'Pain back, and those'), 13, '#ffb03a'],
+        [92, sh('deep T waves stand UP again', 'deep T waves stand UP'), 13, '#ffb03a'],
+        [128, sh('That is not improvement', 'That is not improvement'), 14, '#ff3a34'],
+        [156, sh('That is the artery closing', 'The artery is closing'), 14, '#ff3a34']]);
+    } else {                                                // ---- five percent becomes a hundred
+      const wire = cl((since - .4) / 1.2), bal = cl((since - 1.8) / 1.1), st = cl((since - 3) / 1.6),
+        N = 8, PT = []; for (let i = 0; i < N; i++) PT.push([124 + i * 5 + Math.sin(i * .5) * 9, 126 + i * 46]);
+      const nf = i => Math.exp(-((i - 1.7) * (i - 1.7)) / .9), base = 24, wallT = 15,
+        lum = i => base * (1 - nf(i) * (1 - (.05 + .95 * Math.max(st, bal * .75)))),
+        band = (rad, fill, strk) => { c.beginPath();
+          for (let i = 0; i < N; i++) c.lineTo(PT[i][0] - rad(i), PT[i][1]);
+          for (let i = N - 1; i >= 0; i--) c.lineTo(PT[i][0] + rad(i), PT[i][1]);
+          c.closePath(); if (fill) { c.fillStyle = fill; c.fill(); }
+          if (strk) { c.strokeStyle = strk; c.lineWidth = 3; c.stroke(); } };
+      band(() => base + wallT, '#c06a70', '#e0989c');                                              // the artery wall
+      band(i => lum(i) + nf(i) * (base + wallT - 3 - lum(i)), LDL);                                // the lump, pressed into the wall
+      band(i => lum(i), '#7a0e18');                                                                // what is open
+      if (st < .99) { c.strokeStyle = '#cfdbe4'; c.lineWidth = 3; c.lineCap = 'round';             // the wire goes through first
+        const e = G.along(PT, .08 + wire * .86);
+        c.beginPath(); c.moveTo(PT[0][0], PT[0][1] - 14); c.lineTo(e[0], e[1]); c.stroke();
+        c.fillStyle = '#cfdbe4'; c.beginPath(); c.arc(e[0], e[1], 4, 0, T); c.fill(); }
+      { const r = (8 + bal * 26) * (1 - st); if (r > 2) { const p = G.along(PT, .22);               // then the balloon
+          c.fillStyle = 'rgba(180,214,255,.42)'; c.strokeStyle = '#8fb8ff'; c.lineWidth = 2;
+          c.beginPath(); c.ellipse(p[0], p[1], r, 52, .08, 0, T); c.fill(); c.stroke(); } }
+      if (st > 0) { c.strokeStyle = G.rgba('#dfe6ee', .9); c.lineWidth = 2.2;                      // then the stent holds it open
+        for (let k = 0; k < 9; k++) { const u0 = .05 + k * .035, a = G.along(PT, u0), b = G.along(PT, u0 + .035), r = base * .92 * st;
+          c.beginPath(); c.moveTo(a[0] - r, a[1]); c.lineTo(b[0] + r, b[1]); c.stroke();
+          c.beginPath(); c.moveTo(a[0] + r, a[1]); c.lineTo(b[0] - r, b[1]); c.stroke(); } }
+      for (let i = 0; i < 8; i++) { const u = ((G.t * (st > .5 ? .24 : .05) + i / 8) % 1);
+        if (st > .5 || u < .14) { const p = G.along(PT, u); G.rbc(p[0], p[1], st > .5 ? 11 : 5, i, '#8e1a22', .9); } }
+      { const X = 26, Y = 452, W = 252;                                                            // from a pinhole to the whole channel
+        c.fillStyle = 'rgba(8,14,20,.9)'; c.beginPath(); c.roundRect(X, Y, W, 130, 12); c.fill();
+        c.strokeStyle = 'rgba(95,224,138,.5)'; c.lineWidth = 1.5; c.stroke(); G.taken(X - 6, Y - 6, W + 12, 142);
+        G.text(X + W / 2, Y + 26, sh('THE OPENING, TO SCALE', 'THE OPENING'), {fs: 12, col: '#9fb3c2', raw: 1});
+        c.strokeStyle = '#dfe6ee'; c.lineWidth = 2; c.beginPath(); c.arc(X + 58, Y + 74, 26, 0, T); c.stroke();
+        c.fillStyle = '#ff7a6a'; c.beginPath(); c.arc(X + 58, Y + 74, 1.6, 0, T); c.fill();
+        c.strokeStyle = '#dfe6ee'; c.lineWidth = 2; c.beginPath(); c.arc(X + 192, Y + 74, 26, 0, T); c.stroke();
+        c.fillStyle = G.rgba('#5fe08a', .7); c.beginPath(); c.arc(X + 192, Y + 74, 23 * st, 0, T); c.fill();
+        G.arrow(X + 96, Y + 74, X + 152, Y + 74, '#5fe08a', 5, .9);
+        G.text(X + 58, Y + 116, sh('1 in 400', '1 in 400'), {fs: 12, col: '#ff7a6a', raw: 1});
+        G.text(X + 192, Y + 116, sh('nearly all of it', 'nearly all'), {fs: 12, col: '#5fe08a', raw: 1}); }
+      panel(300, 130, 298, 150, '#9fb3c2', [[34, sh('WHAT DOES NOT CHANGE TODAY', 'NOT CHANGED TODAY'), 12, '#9fb3c2'],
+        [68, sh('76 a minute, 134/80 before', '76, 134/80 before'), 14], [94, sh('76 a minute, 134/80 after', '76, 134/80 after'), 14],
+        [126, sh('Nothing she feels tells you it was worth doing', 'Nothing she feels tells you'), 12, '#ffb03a']]);
+      panel(300, 318, 298, 110, '#5fe08a', [[34, sh('WHAT DOES CHANGE', 'WHAT CHANGES'), 12, '#9fb3c2'],
+        [72, sh('The anterior infarct that was coming', 'The infarct that was coming'), 14, '#5fe08a'],
+        [96, sh('does not come', 'does not come'), 14, '#5fe08a']]);
+      panel(300, 466, 298, 110, '#8fb8ff', [[32, sh('AND ON THE TRACING', 'ON THE TRACING'), 12, '#9fb3c2'],
+        [64, sh('The deep T waves stay turned over', 'The T waves stay over'), 13, '#8fb8ff'],
+        [90, sh('for days to weeks: that is not failure', 'for weeks: not failure'), 13, '#8fb8ff']]);
+      G.label(G.along(PT, .2)[0], G.along(PT, .2)[1], st > .5 ? sh('Held open, nearly the full width', 'Held open') : sh('95% shut, near the start', '95% shut, at the start'),
+        300, 92, {fs: 13, col: st > .5 ? '#5fe08a' : '#ffb03a'});
+    }
+    // ---------------------------------------------------------------- the strip
+    { const per = 60 / 76, beats = [], tw = [1, -.5, -1.5, -1.7, -1.7, -1.5][n], stv = [.22, .04, 0, 0, 0, 0][n];
+      for (let k = 0; k < 12; k++) { const tt = D.at + (Math.floor((G.t - D.at) / per) - k) * per; if (tt > 0) beats.push({t: tt, p: 1, tw, st: stv}); }
+      G.ecg(620, 44, 356, 180, beats, ['EKG (V2): last night, during the pain', 'EKG (V2): pain gone, the T just turning',
+        'EKG (V2): deep T waves, 76 a minute', 'EKG (V2): type B, deep and even', 'EKG (V2): hers now, 76 a minute',
+        'EKG (V2): still turned over after the stent'][n]); }
+    const rows = n === 0 ? [['Cracked cap near the start of the artery', '#cfdbe4'], ['A clot closes it for about 30 minutes', '#ff7a6a'],
+        ['The whole front wall goes pale', PALE], ['Front wall, septum and tip are all beyond it', '#ffb03a']]
+      : n === 1 ? [['Her own blood eats a channel through the clot', '#5fe08a'], ['About 5% of the width: 1 in 400 of the area', '#ffb03a'],
+        ['Enough for a heart at rest, and no more', '#ffb03a'], ['Troponin I 0.08 then 0.21: a few cells died', '#cfdbe4']]
+      : n === 2 ? [['The cells are alive, swollen, pulling weakly', '#8fb8ff'], ['Stunned: back to normal in 4 to 28 days', '#5fe08a'],
+        ['EF about 51% now, about 71% once it recovers', '#5fe08a'], ['A quiet wall here is not a dead wall', '#ffb03a']]
+      : n === 3 ? [['Type A: up then down. Type B: deep and even', '#ffb03a'], ['It turns over 30 minutes to 5 hours after the pain', '#cfdbe4'],
+        ['Deepest within 1 to 5 days', '#8fb8ff'], ['Gone only after 21 to 95 days', '#5fe08a']]
+      : n === 4 ? [['Effort asks three or four times the flow', '#ff7a6a'], ['The gap is already giving everything it has', '#ff7a6a'],
+        ['About two minutes in, it closes again', '#ff3a34'], ['Pain back and the T waves upright means closing', '#ff3a34']]
+      : [['Wire, balloon, stent: 1 in 400 back to all of it', '#5fe08a'], ['76 a minute and 134/80, before and after', '#cfdbe4'],
+        ['Nothing she feels tells you it was worth doing', '#ffb03a'], ['The T waves stay turned over for weeks', '#8fb8ff']];
     G.readout(620, 262, 356, G.clean ? rows.slice(0, 3) : rows, 15); }});
 
 })();

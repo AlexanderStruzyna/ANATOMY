@@ -445,7 +445,7 @@ export const SCEN = [
  tx:[{label:'IV potassium and magnesium', set:{rhythm:'nsr', hr:80, mods:{}, vit:{hr:80}}, note:'The U waves fade and the ectopic beats stop.'}]},
 
 {id:'rupture', g:'Acute coronary syndromes', title:'LV free wall rupture after MI', rhythm:'stach', hr:118,
- vit:V({hr:118, sbp:70, dbp:52, spo2:92, cvp:20, pas:26, pad:20, paop:20, co:2.1, ci:1.3, svr:1450, svo2:42, rr:28}), lead:'V4', st:'lad', mods:{pulsus:true, lowVolt:true, tampo:true, qant:true},
+ vit:V({hr:118, sbp:70, dbp:52, spo2:92, cvp:20, pas:26, pad:20, paop:20, co:2.1, ci:1.3, svr:1450, svo2:42, rr:28}), lead:'V4', st:'ladday4', mods:{pulsus:true, lowVolt:true, tampo:true, qant:true},
  vis:{inf:{lad:1}, kin:{lad:0.05}, blood:1, eff:0.9, col:1, swing:1}, view:'front', layers:{peri:true},
  sum:'Three to five days after a late-presenting anterior MI, the necrotic wall tears. Blood fills the pericardium: acute tamponade, then PEA unless the tear is contained.',
  find:['Sudden chest pain, hypotension, raised JVP, then PEA', 'Echo: pericardial effusion with clot and RV collapse', 'Risk factors: first MI, late or no reperfusion, older women, hypertension'],
