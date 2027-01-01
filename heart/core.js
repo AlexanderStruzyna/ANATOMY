@@ -1,9 +1,9 @@
 // Core viewer: loads the BodyParts3D heart meshes, builds realistic materials, beats the heart with a
 // shared vertex-shader deformation field, and renders solid (stencil-capped) cutaways.
 import * as THREE from './three.module.min.js';
-import {OrbitControls} from './OrbitControls.js?v=1041';
+import {OrbitControls} from './OrbitControls.js?v=1224';
 import * as H3 from '../heart3d.js?v=5';
-import * as VL from './valves3d.js?v=1041';
+import * as VL from './valves3d.js?v=1224';
 export {THREE};
 
 export const LAYERS = [
@@ -248,7 +248,7 @@ export async function init(stage, onProgress) {
   if (!renderer.getContext()) throw new Error('WebGL is not available in this browser');
   noiseHead(); H3.start(THREE);
   renderer.debug.onShaderError = (gl, prog, vs, fs) => { const log = (gl.getShaderInfoLog(vs) || '') + (gl.getShaderInfoLog(fs) || ''); emit('error', 'Graphics shader failed: ' + log.slice(0, 300)); };
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); import('./perf.js?v=1041').then(m => m.tune(renderer, redraw)).catch(() => {});
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); import('./perf.js?v=1224').then(m => m.tune(renderer, redraw)).catch(() => {});
   renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.15;
   renderer.localClippingEnabled = true;
   stage.prepend(renderer.domElement);
@@ -307,7 +307,7 @@ function unfold(A, n) { const N = new Float32Array(n * 3);
   return N; }
 async function fetchBin(onProgress, expect) {
   // 0) the compressed pack (about half the download); falls through to the .bin if anything is off
-  try { const b = await (await import('./meshpack.js?v=1041')).unpackMesh('heart.mpk?v=8', onProgress, expect); if (b) return b; } catch (e) { console.warn('mesh pack', e); }
+  try { const b = await (await import('./meshpack.js?v=1224')).unpackMesh('heart.mpk?v=8', onProgress, expect); if (b) return b; } catch (e) { console.warn('mesh pack', e); }
   // 1) the raw .bin (GitHub Pages, local); only trusted if it is exactly the expected size
   try {
     const res = await fetch('heart.bin?v=5');
@@ -322,7 +322,7 @@ async function fetchBin(onProgress, expect) {
   const b64 = (await import('./heartbin.js?v=787')).default; onProgress(0.5);
   const bin = atob(b64), raw = new Uint8Array(bin.length);
   for (let i = 0; i < bin.length; i++) raw[i] = bin.charCodeAt(i);
-  const buf = await (await import('./meshpack.js?v=1041')).unpackMesh(raw, null, expect); onProgress(1);
+  const buf = await (await import('./meshpack.js?v=1224')).unpackMesh(raw, null, expect); onProgress(1);
   if (!buf) throw new Error('this browser is too old to unpack the model (needs Safari 16.4+, Chrome 80+)');
   return buf;
 }
@@ -537,7 +537,8 @@ export function warm() {
     if (!vesTex) fieldLater(vesIn(), d => { if (vesTex) return; if (d) vesTex = fieldTex(d); else idle(() => { if (!vesTex) buildVesTex(); }); });
     idle(() => {
       const ms = SEEM.map(k => MATS[k]).filter(Boolean), was = ms.map(m => [m.transparent, m.depthWrite]); if (S.see) return;
-      ms.forEach(m => { m.transparent = true; m.depthWrite = false; m.needsUpdate = true; }); try { renderer.compile(scene, camera); } catch (e) {}
+      ms.forEach(m => { m.transparent = true; m.depthWrite = false; m.needsUpdate = true; }); // only what wears these six materials: the whole scene would build some 60 programs for devices and lesions nobody has opened yet (2027-01-01: on a small computer the page stuttered for seconds over that)
+      const few = []; scene.traverse(o => { if (o.material && ms.includes(o.material)) few.push(o); }); try { renderer.compile({traverse(f) { few.forEach(f); }, traverseVisible() {}}, camera, scene); } catch (e) {}
       ms.forEach((m, i) => { m.transparent = was[i][0]; m.depthWrite = was[i][1]; m.needsUpdate = true; });
     });
   });

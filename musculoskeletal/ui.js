@@ -1,21 +1,21 @@
-import * as C from './core.js?v=978';
+import * as C from './core.js?v=1223';
 window.__simC = C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
-import * as FX from './fx.js?v=978';
-import {buildIndex, search, esc, highlight} from './search.js?v=978';
-import {SCENARIOS, REGION_NAMES, TYPE_NAMES} from './scenarios.js?v=1191';
-import {MSKPT} from './mskpatients.js?v=1191';
-import {INFO, infoFor} from './anatomy.js?v=978';
-import {describe, story, viewsFor, sideDir} from './views.js?v=978';
-import {KINDS, NAMES, insetsFor, tabName, insetKey} from './insets.js?v=1191';
-import {IMG, imgKey, imgFits} from './images.js?v=978';
-import {TXG} from './txguide.js?v=978';
-import {txPic} from './txpics.js?v=978';
-import {OIPIC} from './oipics.js?v=978';
+import * as FX from './fx.js?v=1223';
+import {buildIndex, search, esc, highlight} from './search.js?v=1223';
+import {SCENARIOS, REGION_NAMES, TYPE_NAMES} from './scenarios.js?v=1223';
+import {MSKPT} from './mskpatients.js?v=1223';
+import {INFO, infoFor} from './anatomy.js?v=1223';
+import {describe, story, viewsFor, sideDir} from './views.js?v=1223';
+import {KINDS, NAMES, insetsFor, tabName, insetKey} from './insets.js?v=1223';
+import {IMG, imgKey, imgFits} from './images.js?v=1223';
+import {TXG} from './txguide.js?v=1223';
+import {txPic} from './txpics.js?v=1223';
+import {OIPIC} from './oipics.js?v=1223';
 // close-ups for a scenario: real published images first (when we have verified ones), then the diagrams
 const insetList = s => [...(!s.cbpt && OIPIC[s.id]?.length ? [{k:'photo', o:{}}] : []), ...insetsFor(s)];
 const tabN = x => x.k === 'photo' ? 'Real images' : tabName(x);
 const TG = {k:null, p:1};
-import {initBuilder} from './builder.js?v=978';
+import {initBuilder} from './builder.js?v=1223';
 
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const UI = {scn:null, side:'R', playing:false};
@@ -478,8 +478,8 @@ function renderLayers() {
   }
 })();
 // they are run in this order, but fetched side by side
-for (const u of ['./explore.js?v=978', './drag.js?v=978', './resize.js?v=978', './exam.js?v=978', './quiz.js?v=1191', './bodymap.js?v=978', './regions.js?v=978']) { const l = document.createElement('link'); l.rel = 'modulepreload'; l.href = new URL(u, import.meta.url).href; document.head.append(l); }
-import('./explore.js?v=978').then(() => import('./drag.js?v=978')).then(() => import('./resize.js?v=978')).then(() => import('./exam.js?v=978')).then(() => import('./quiz.js?v=1191')).then(() => import('./bodymap.js?v=978')).then(() => import('./regions.js?v=978'));
+for (const u of ['./explore.js?v=1223', './drag.js?v=1223', './resize.js?v=1223', './exam.js?v=1223', './quiz.js?v=1223', './bodymap.js?v=1223', './regions.js?v=1223']) { const l = document.createElement('link'); l.rel = 'modulepreload'; l.href = new URL(u, import.meta.url).href; document.head.append(l); }
+import('./explore.js?v=1223').then(() => import('./drag.js?v=1223')).then(() => import('./resize.js?v=1223')).then(() => import('./exam.js?v=1223')).then(() => import('./quiz.js?v=1223')).then(() => import('./bodymap.js?v=1223')).then(() => import('./regions.js?v=1223'));
 
 // ---------------- 🎬 Step by step (shared walkgen.js + casewalk.js): every step animates and moves the 3D view ----------------
 {

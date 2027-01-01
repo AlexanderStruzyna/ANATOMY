@@ -1,15 +1,15 @@
 // Injury dynamics engine: fractures, dislocations, ligament and tendon tears, swelling, markers, hardware and monitors.
 // Every effect is driven by one progression value t (0 = uninjured, 1 = full injury) plus treatment toggles.
-import {THREE, S, find, find1, landmark, applyLayers, redraw, get, principal, emit, on, boneShift} from './core.js?v=978';
-import {STRUCT, lm, NV_ALIAS} from './struct.js?v=978';
-import {profile, cutBone, cutFlat, callus, setSpots} from './bonecut.js?v=978';
-import {dress, sling, bentArm, frogLegs, walker} from './casts.js?v=978';
-import {armPose, legPose} from './pose.js?v=978';
-import {stump} from './stump.js?v=978';
-import {implant, hipScrew, hipStem, hipPlane, cement} from './implants.js?v=978';
-import {onlyInside} from './opening.js?v=978';
-import {aid, aidLook, incision} from './aids.js?v=978';
-import {repair, repairLook} from './repairs.js?v=978';
+import {THREE, S, find, find1, landmark, applyLayers, redraw, get, principal, emit, on, boneShift} from './core.js?v=1223';
+import {STRUCT, lm, NV_ALIAS} from './struct.js?v=1223';
+import {profile, cutBone, cutFlat, callus, setSpots} from './bonecut.js?v=1223';
+import {dress, sling, bentArm, frogLegs, walker} from './casts.js?v=1223';
+import {armPose, legPose} from './pose.js?v=1223';
+import {stump} from './stump.js?v=1223';
+import {implant, hipScrew, hipStem, hipPlane, cement} from './implants.js?v=1223';
+import {onlyInside} from './opening.js?v=1223';
+import {aid, aidLook, incision} from './aids.js?v=1223';
+import {repair, repairLook} from './repairs.js?v=1223';
 
 const V = (x=0, y=0, z=0) => new THREE.Vector3(x, y, z);
 const sm = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
@@ -1011,12 +1011,14 @@ function modest() {
 }
 /** Which arm each skin point belongs to, by the nearest bone. */
 function limbs(geo) {
-  if (!GRID) buildGrid(); const G = GRID, a = geo.attributes.position.array, ix = geo.index.array, n = a.length / 3, limb = new Uint8Array(n);
+  if (!GRID) buildGrid(); const G = GRID, a = geo.attributes.position.array, ix = geo.index.array, n = a.length / 3, limb = new Uint8Array(n); let near = -1;      // near: the bone point of the skin point before, usually next to it: a good first guess
   for (let v = 0; v < n; v++) { const x = a[v*3], y = a[v*3+1], z = a[v*3+2]; if (Math.abs(x) < 9 || y < 55 || y > 148) continue;
-    const ci = Math.floor((x - G.X0) / CELL), cj = Math.floor((y - G.Y0) / CELL), ck = Math.floor((z - G.Z0) / CELL); let best = 1e18, own = -1;
-    for (let r = 0; r <= 7; r++) { for (let i = Math.max(0, ci - r); i <= Math.min(G.NX - 1, ci + r); i++) for (let j = Math.max(0, cj - r); j <= Math.min(G.NY - 1, cj + r); j++) { const edge = Math.abs(i - ci) === r || Math.abs(j - cj) === r; for (let k = ck - r; k <= ck + r; k += edge || !r ? 1 : 2 * r) { if (k < 0 || k >= G.NZ) continue; const c = (i * G.NY + j) * G.NZ + k; for (let t = G.start[c]; t < G.start[c+1]; t++) { const q = G.items[t], d = (G.P[q*3] - x) ** 2 + (G.P[q*3+1] - y) ** 2 + (G.P[q*3+2] - z) ** 2; if (d < best) { best = d; own = q; } } } }
+    const ci = Math.floor((x - G.X0) / CELL), cj = Math.floor((y - G.Y0) / CELL), ck = Math.floor((z - G.Z0) / CELL); let best = 1e18, own = -1; if (near >= 0) { const d = (G.P[near*3] - x) ** 2 + (G.P[near*3+1] - y) ** 2 + (G.P[near*3+2] - z) ** 2; if (d < (7 * CELL) ** 2) { best = d; own = near; } }
+    for (let r = 0; r <= 7; r++) { for (let i = Math.max(0, ci - r); i <= Math.min(G.NX - 1, ci + r); i++) for (let j = Math.max(0, cj - r); j <= Math.min(G.NY - 1, cj + r); j++) { const edge = Math.abs(i - ci) === r || Math.abs(j - cj) === r; for (let k = ck - r; k <= ck + r; k += edge || !r ? 1 : 2 * r) { if (k < 0 || k >= G.NZ) continue; const c = (i * G.NY + j) * G.NZ + k; if (G.start[c] === G.start[c+1]) continue;
+        const gx = Math.max(G.X0 + i * CELL - x, x - G.X0 - (i + 1) * CELL, 0), gy = Math.max(G.Y0 + j * CELL - y, y - G.Y0 - (j + 1) * CELL, 0), gz = Math.max(G.Z0 + k * CELL - z, z - G.Z0 - (k + 1) * CELL, 0); if (gx * gx + gy * gy + gz * gz > best * 1.0001) continue;      // the whole box lies farther away
+        for (let t = G.start[c]; t < G.start[c+1]; t++) { const q = G.items[t], d = (G.P[q*3] - x) ** 2 + (G.P[q*3+1] - y) ** 2 + (G.P[q*3+2] - z) ** 2; if (d < best) { best = d; own = q; } } } }
       if (best < (r * CELL) ** 2) break; }
-    const p = G.owner[own]; if (p?.chain?.limb === 'arm' && p.chain.o > 0 || /of hand|finger|thumb/.test(p?.base)) limb[v] = x > 0 ? 2 : 1; }
+    near = own; const p = G.owner[own]; if (p?.chain?.limb === 'arm' && p.chain.o > 0 || /of hand|finger|thumb/.test(p?.base)) limb[v] = x > 0 ? 2 : 1; }
   // below the armpit the arm hangs free: everything that is connected with the forearm there belongs to it, however near the ribs are
   const nb = Array.from({length:n}, () => []); for (let t = 0; t < ix.length; t++) { const i = ix[t], j = ix[t % 3 === 2 ? t - 2 : t + 1]; nb[i].push(j); nb[j].push(i); } geo.userData.next = nb;
   for (const me of [1, 2]) { const st = [], seen = new Set(); for (let v = 0; v < n; v++) if (limb[v] === me && a[v*3+1] > 84 && a[v*3+1] < 96) { st.push(v); seen.add(v); } while (st.length) for (const j of nb[st.pop()]) if (!seen.has(j) && a[j*3+1] > 84 && a[j*3+1] < 117) { seen.add(j); st.push(j); } let mid = false; for (const v of seen) if (Math.abs(a[v*3]) < 12) mid = true; if (!mid) for (const v of seen) limb[v] = me; }

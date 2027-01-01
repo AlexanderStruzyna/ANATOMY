@@ -344,6 +344,10 @@ A finger turning a model needs a new picture every 8 to 16 ms, so the program it
   glass only where a part that is not listed lies behind it. So list the body around the subject, never the subject: bones, muscles, tendons, cartilage in the bones
   simulator (faded muscles show the nerves and vessels behind them in real depth, 2026-12-31); in the digestive simulator also the organs, gut and glands (the "see into
   the lumen" look, where the stomach and liver were a pale ghost over the vessels and ducts behind them). Vessels stay off the digestive list: they are the subject there.
+- **Small computers** (2027-01-01): while a simulator starts, a picture that took the program over 12 ms is followed by a rest (lite.js section 9), so bundles and simpler
+  shapes are ready sooner. Below 30 pictures a second the moving picture may shrink to half its points (real3d.js section 14, `PC.lo2`); light mode only starts when that is
+  still over 80 ms. A processor that is slow never starts it. Never call `renderer.compile(scene, camera)` on a whole simulator: it builds the programs of every hidden part
+  (60 in the heart); pass only the parts that need it. `Real3D.quickNormals` makes `computeVertexNormals()` 3 times faster with the same result.
 - **Blood cells** (`vascular/cells.js`): the course of every vessel lies in a small picture, the graphics chip places the cells; a cell is four numbers.
 - See-through parts with two sides made three.js look up their shader again twice in every picture; `twoSides()` in real3d.js keeps both ready.
 
