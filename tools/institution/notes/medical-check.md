@@ -603,3 +603,24 @@ No clinician has reviewed these pages. Points without a source that was read:
 - Nitroglycerin once, 911 after five minutes: usual advice. Driving for money after a stent: the lesson only says that she has to ask.
 - The cigarette plan for the taxi is our idea.
 - The look-alike table is general knowledge.
+
+## heart:sgarb (retired farmer, 73, closed front artery behind an old left bundle branch block), PR 713, 2027-01-01
+- Height 175 cm and weight 85 kg were chosen (the story had none). BMI 28, body surface 2.03 m². The outputs are calculated with it.
+- The story said "occluded circumflex", the simulator and the treatment showed the LAD. The story now says proximal LAD.
+- The size of the raised line in the 12 leads (2 mm in I, aVL and V6, 3.5 mm in V5, 4.5 mm in V3 and V4) was chosen so that it agrees with the story and with the signs.
+- Points of the old rule (5, 3, 2, three or more count): the score is well known. The abstract of 1996 names the three signs, and the article of 2020 names 5 points for the first one. The 3 and the 2 points were not read in the original.
+- "Three signs, and one of them is enough" holds for the new rule. The old rule needs three points, so the third sign alone (2 points) was not enough.
+- Shoveling: men of 32 years without an illness (1995) and men with coronary disease (1992). The stent of the patient is our link between them.
+- "The legs stand still and send little blood back", holding the breath: general physiology.
+- Cold: 20 and 16 people with stable disease. Nobody in these studies had a heart attack.
+- Troponin T "in most men less than 22 ng/L": usual US limit for men.
+- The split second heart sound on breathing out is in his story. Two of three people with the block have it (1994, 43 people).
+- Heart attack in 7, 5 and 6 of 100 (2009) and in about 30 of 100 (2019): different groups of people. The page says so only briefly.
+- "28 of 29": the second and third cohort of the study.
+- Nitroglycerin: stop below a systolic pressure of 90, ask for tablets against erection problems: usual rule.
+- His metoprolol tablet is paused: usual practice with crackles and a systolic pressure of 104, no source on the page.
+- "The pulse falls to about 30" with a complete block: general knowledge.
+- Ultrasound after about three months, pacing of both ventricles at an ejection fraction of 35% or less: 2022 heart failure guideline. The guideline asks for at least three months of medicines after an infarct with a stent.
+- Snow: odds from one Canadian province. The advice not to shovel after a heart attack or stent comes from a news page of the American Heart Association, read in search results.
+- "Push, do not lift, breathe out, scarf, five minutes, then 911": usual advice, partly from the same page.
+- The look-alike table is general knowledge.
