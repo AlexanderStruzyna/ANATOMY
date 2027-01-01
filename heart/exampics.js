@@ -82,7 +82,7 @@ window.EXAMX_PICS = [["img/ms.jpg","Rheumatic mitral stenosis: thickened, fused 
 ["img/oversense.jpg","Ventricular oversensing: the pacemaker mistakes noise for beats and withholds pacing, leaving pauses","CardioNetworks: Drj, CC BY-SA 3.0"],
 ["img/undersense.jpg","Ventricular undersensing: the pacemaker misses the patient's own beats and fires spikes on top of them","CardioNetworks: Drj, CC BY-SA 3.0"],
 ["img/atypmi.jpg","Inferior STEMI: ST elevation in II, III and aVF with reciprocal ST depression in aVL","Glenlarson, Public domain"],
-["img/type2mi.jpg","A bleeding duodenal ulcer at endoscopy. Blood loss and low pressure starve the heart muscle: a type 2 MI","Ashashyou, CC BY-SA 4.0"],
+["img/type2mi.jpg","Black, tarry stool (melena) in a toilet bowl, from a bleeding duodenal ulcer. The lost blood starves the heart muscle: a secondary MI (type 2)","Ashashyou, CC BY-SA 4.0"],
 ["img/hfpef.jpg","Echocardiogram showing left ventricular hypertrophy, the thick stiff wall behind most heart failure with preserved ejection fraction","hugovillarroelabrego, Public domain"],
 ["img/uremicperi.jpg","Fibrinous pericarditis (\"bread and butter\" heart): the shaggy fibrin that makes a rub, here as in uremia","Krystyna Bielnik, Dariusz Młoczkowski et al., CC BY-SA 3.0"],
 ["img/myxoma.jpg","Atrial myxoma under the microscope: scattered tumor cells in a loose, jelly-like background","Nephron, CC BY-SA 3.0"],
