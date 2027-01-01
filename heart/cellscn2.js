@@ -7,6 +7,7 @@ window.EPField = window.EPField || class {
   constructor(o) { const nx = this.nx = o.nx || 110, dx = this.dx = o.w / nx, ny = this.ny = Math.round(o.h / dx), n = nx * ny; this.w = o.w; this.h = o.h; this.speed = o.speed || 22; this.dd = o.dd || .5;
     this.u = new Float32Array(n); this.v = new Float32Array(n); this.q = new Float32Array(n); this.m = new Uint8Array(n); this.b = new Uint8Array(n);
     for (let j = 1; j < ny - 1; j++) for (let i = 1; i < nx - 1; i++) this.m[j * nx + i] = o.inside((i + .5) * dx, (j + .5) * dx) ? 1 : 0;
+    if (o.slow) { this.s = new Float32Array(n).fill(1); this.each((x, y, k) => { this.s[k] = o.slow(x, y); }); }   // slow(x, y): how fast everything happens at this spot (1 = normal), for strands that conduct slowly
     this.c = document.createElement('canvas'); this.c.width = nx; this.c.height = ny; this.g = this.c.getContext('2d'); this.im = this.g.createImageData(nx, ny); this.left = 0; this.hit = new Map(); }
   each(f) { for (let j = 0, k = 0; j < this.ny; j++) for (let i = 0; i < this.nx; i++, k++) if (this.m[k]) f((i + .5) * this.dx, (j + .5) * this.dx, k); }
   clear() { this.u.fill(0); this.v.fill(0); }
@@ -18,9 +19,9 @@ window.EPField = window.EPField || class {
   // true once each time a wave reaches the spot
   arrives(name, x, y) { const a = this.at(x, y) > .5, was = this.hit.get(name); this.hit.set(name, a); return a && was === false; }
   get alive() { let s = 0; for (let k = 0; k < this.u.length; k += 3) if (this.u[k] > .5) s++; return s; }
-  run(sec, chaos = 0) { const dt = .03, {nx, ny, u, v, q, m, b} = this, eps = .035 + .042 * chaos, A = .84, B = .07, D = dt / (this.dd * this.dd); this.left += Math.min(.12, Math.max(0, sec)) * this.speed / dt; let N = Math.floor(this.left); this.left -= N;
+  run(sec, chaos = 0) { const dt = .03, {nx, ny, u, v, q, m, b, s} = this, eps = .035 + .042 * chaos, A = .84, B = .07, D = dt / (this.dd * this.dd); this.left += Math.min(.12, Math.max(0, sec)) * this.speed / dt; let N = Math.floor(this.left); this.left -= N;
     while (N-- > 0) { for (let j = 1; j < ny - 1; j++) for (let k = j * nx + 1, e = k + nx - 2; k < e; k++) { if (!m[k] || b[k]) { q[k] = 0; continue; } const c = u[k], f = z => m[z] && !b[z] ? u[z] - c : 0;
-          const L = f(k - 1) + f(k + 1) + f(k - nx) + f(k + nx), w = v[k]; q[k] = c + (c > .0005 || L > .0005 ? dt / eps * c * (1 - c) * (c - (w + B) / A) + D * L : 0); v[k] = w + dt * ((c < 1 / 3 ? 0 : c > 1 ? 1 : 1 - 6.75 * c * (c - 1) * (c - 1)) - w); }
+          const L = f(k - 1) + f(k + 1) + f(k - nx) + f(k + nx), w = v[k]; const z = s ? s[k] : 1; q[k] = c + (c > .0005 || L > .0005 ? z * (dt / eps * c * (1 - c) * (c - (w + B) / A) + D * L) : 0); v[k] = w + z * dt * ((c < 1 / 3 ? 0 : c > 1 ? 1 : 1 - 6.75 * c * (c - 1) * (c - 1)) - w); }
       for (let k = 0; k < u.length; k++) u[k] = q[k] < 0 ? 0 : q[k] > 1.05 ? 1.05 : q[k]; } }
   paint(ctx, a = 1, k = 1) { const d = this.im.data, {u, v, m, b} = this; for (let i = 0, p = 0; i < u.length; i++, p += 4) { if (!m[i] || b[i]) { d[p + 3] = 0; continue; } const c = Math.min(1, u[i]), w = Math.min(1, v[i]), f = c * Math.max(0, 1 - w * 2.1), o = c * Math.min(1, w * 2.1), t = (1 - c) * Math.min(1, w * 1.5);
       const s = f + o + t || 1; d[p] = (255 * f + 255 * o + 70 * t) / s; d[p + 1] = (240 * f + 140 * o + 100 * t) / s; d[p + 2] = (150 * f + 50 * o + 235 * t) / s; d[p + 3] = 255 * Math.min(1, f * 1.05 + o * .72 + t * .5) * k; }

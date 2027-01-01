@@ -804,6 +804,9 @@ function focusPos(k) {
   if (S.lmk[k]) return new THREE.Vector3(...S.lmk[k]);
   if (k === 'laa') { const m = EX.OV.laa?.children?.[0]; if (m) return m.position.clone(); }
   if (k === 'septum') return new THREE.Vector3(...S.lmk.cLV).lerp(new THREE.Vector3(...S.lmk.cRV), 0.5);
+  if (k === 'wRV') {   // the outer wall of the right ventricle, in the plane of the four chambers: where a ray from outside first meets muscle
+    const L = new THREE.Vector3(...S.lmk.cLV), ax = new THREE.Vector3(...S.lmk.apex).sub(L).normalize(), a = new THREE.Vector3(...S.lmk.cRV), d = a.clone().sub(L); d.addScaledVector(ax, -d.dot(ax)).normalize(); a.addScaledVector(ax, 1);
+    const h = new THREE.Raycaster(a.clone().addScaledVector(d, 12), d.clone().negate(), 0, 12).intersectObjects(S.meshes.filter(m => /^Heart wall/.test(m.userData.name || '')), false)[0]; return h ? h.point.addScaledVector(d, -.12) : a.addScaledVector(d, 2); }
   const re = {lad:/^Left anterior desc/, lcx:/^Circumflex/, rca:/^Right coronary/, aorta:/^Ascending aorta/, pa:/^Pulmonary trunk and arteries$/, peri:/^Pericardium/}[k];
   if (re) { const m = S.meshes.find(m => re.test(m.userData.name || '')); if (m) { m.geometry.computeBoundingSphere(); return m.localToWorld(m.geometry.boundingSphere.center.clone()); } }
   const T = EX.OV.tips || {}; if (T[k]) return T[k].clone();
