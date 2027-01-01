@@ -914,3 +914,17 @@ No clinician has reviewed these pages. Points without a source that was read:
 - The numbers of semaglutide and tirzepatide come from different trials and must not be compared with each other.
 - Body surface of 2.05 m² is worked out from 160 cm and 95 kg.
 - The walking plan (two minutes more each week, standing up from a chair) is ours.
+
+## heart:takotsubo (67-year-old woman, retired court stenographer, on the day of her husband's funeral), PR 756, 2027-01-01
+- Height, weight and body surface (5 ft 4 in, 128 lb, 1.62 m²), the gap of 40 mmHg, "mild to moderate" mitral leak and "no clot" are ours. So are the values after the first treatment (pulse 88, 108/66 mmHg, gap 15, PAOP 15).
+- Her lead V1 was lowered to half a millimeter, because V1 rises little in this illness.
+- Esmolol with a systolic pressure of 96 and an ejection fraction of 30%: the label and the experts forbid beta blockers in heart failure that is getting worse. The lesson makes an exception for the measured gap, without a loading dose (50 mcg/kg a minute), with a doctor at the bed. Would you do this?
+- 250 mL of fluid with a pressure of 18 mmHg in front of the left heart: small, slow, lungs checked afterward. No source for the amount.
+- Phenylephrine 40 to 100 mcg: the label dose is for low pressure during anesthesia, and the use in this illness rests on case reports.
+- Heparin in full dose while the tip stands still: expert opinion, no study.
+- Which medicines stop after clean arteries (ticagrelor at once, aspirin unless there is plaque): a usual plan, no study.
+- Amlodipine replaced with an ACE inhibitor: the lesson calls it a simple plan based on registers only.
+- Sertraline goes on with a daily EKG. Would you change it with a corrected QT of 500 ms?
+- "Potassium above 4, magnesium above 2": a common goal, without a source in this lesson.
+- Ultrasound after four and eight weeks, EKG after one and four weeks, phone call after two days: ours.
+- In the alike table: a tear in a heart artery "around 50", myocarditis "one to two weeks after a cold": common teaching, no source.
