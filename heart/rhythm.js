@@ -45,7 +45,7 @@ const Q_SEPT = [-0.22, -0.04, 0.2], Q_APEX = [0.38, -0.7, 0.42], Q_LVF = [0.88, 
 const Q_SEPT_LAF = [-0.12, -0.3, 0.2], Q_APEX_LAF = [0.5, 0.05, 0.42], Q_LVF_LAF = [0.95, 0.75, -0.8], Q_RBBB = [-0.55, 0.05, 0.62];
 const Q_LB1 = [0.35, -0.12, -0.3], Q_LB2 = [0.95, -0.25, -0.95], Q_LB3 = [0.5, 0.1, -0.45];
 const P_LOW = [-0.03, 0.06, 0.05], P_LEFT = [-0.06, -0.05, -0.04], P_HIGH = [0.09, -0.11, 0.02], P_VEIN = [-0.03, -0.12, 0.08];   // ectopic atrial foci: low (inverted in II), left atrial, high crista, the mouth of an upper left lung vein
-const Q_DELTA = [-0.25, -0.35, 0.65], Q_J = [0.5, -0.75, 0.25];
+const Q_DELTA = [-0.25, -0.35, 0.65], Q_DELTA_R = [0.62, -0.12, -0.62], Q_J = [0.5, -0.75, 0.25];
 const T_NORM = [0.32, -0.3, 0.17], T_INV = [-0.42, 0.4, -0.22], T_WELL = [0.25, -0.15, -0.5], T_RVS = [0.35, 0.22, -0.3];
 const T_PE = [0.3, 0.2, -0.45], T_LATINV = [-0.3, -0.25, 0.25];   // right heart strain: inverted in III and V1 to V4. Lateral: inverted in I, aVL, V5 and V6
 const Q_RVH = [-0.95, -0.42, 0.8], Q_NA = [-0.42, 0.3, 0.04], Q_LATQ = [-0.72, -0.1, 0.02], Q_APEX_INF = [0.38, -0.15, 0.42];   // thick right ventricle; the late sodium-channel vector (R in aVR, S in I); lost side wall (Q in I, aVL, V5, V6)
@@ -326,12 +326,12 @@ export class Engine {
       if (m.prDep && st && x < -0.01) add(st.v, -st.m * 0.4 * smooth(x, -0.1, -0.08) * (1 - smooth(x, -0.03, -0.01)));
       if (b.wide) { this.wideQRS(b, x, t, qt, amp, add); continue; }
       const w = m.wideQRS ? 1.7 : 1, lv = m.lvh ? 1.8 : 1, rb = m.rbbb || b.rb;   // b.rb: the right bundle branch is still asleep in this one beat
-      if (m.delta) add(Q_DELTA, 0.45 * smooth(x, -0.045, 0.01) * (1 - smooth(x, 0.03, 0.065)));
+      if (m.delta) add(m.rpath ? Q_DELTA_R : Q_DELTA, 0.45 * smooth(x, -0.045, 0.01) * (1 - smooth(x, 0.03, 0.065)));   // rpath: the extra pathway lies on the right side, so the early wave runs to the left and back (V1 negative, I and V6 positive)
       if (m.lbbb) { add(Q_LB1, amp * g(x, 0.03, 0.016)); add(Q_LB2, amp * 1.5 * g(x, 0.075, 0.03)); add(Q_LB3, amp * 0.5 * g(x, 0.115, 0.016)); }
       else {
         // oldant: scar of an old anterior infarct (left ventricular aneurysm). No forces toward the front: QS waves in V1 to V4, with a small ST elevation and low T waves that stay
         if (m.oldant || m.qant) { add([-0.06, -0.12, -0.86], amp * g(x, 0.02, 0.011)); add([0.34, -0.66, -0.42], amp * g(x, 0.033, 0.009)); }
-        else { add(m.lafb ? Q_SEPT_LAF : Q_SEPT, amp * (m.sepq ? 2.1 : 1) * g(x, 0.012 * w, 0.006 * w)); add(m.lafb ? Q_APEX_LAF : m.infq ? Q_APEX_INF : Q_APEX, amp * g(x, 0.03 * w, 0.009 * w)); }
+        else { add(m.lafb ? Q_SEPT_LAF : Q_SEPT, amp * (m.sepq ? 2.1 : m.rpath ? 0.2 : 1) * g(x, 0.012 * w, 0.006 * w)); add(m.lafb ? Q_APEX_LAF : m.infq ? Q_APEX_INF : Q_APEX, amp * g(x, 0.03 * w, 0.009 * w)); }
         add(m.lafb ? Q_LVF_LAF : Q_LVF, amp * lv * (m.lvhv ? 1.3 : 1) * (m.rvh ? 0.3 : m.rad ? 0.4 : m.latq ? 0.6 : 1) * g(x, 0.047 * w, 0.0105 * w));
         if (m.rad) add([-0.85, -0.6, 0.25], amp * g(x, 0.05 * w, 0.011 * w));   // rad: right axis from a loaded right ventricle (I negative, aVF positive, taller R in V1)
         if (m.rvh) add(Q_RVH, amp * (m.lafb ? 0.55 : 1) * g(x, 0.05 * w, 0.012 * w));   // rvh: thick right ventricle: tall R in V1, deep S in V5 and V6, right axis
