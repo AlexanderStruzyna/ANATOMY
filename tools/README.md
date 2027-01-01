@@ -259,6 +259,7 @@ step box and writes the color key; each simulator's `ui.js` moves its own slice 
 - `cutcap.js` hooks for these: `userData.nocap` (the simulator paints this face), `userData.capHole` (a box in which the face is left out), `userData.capV` (order of painting: small
   = on top), `CutCap.forget(mesh)` after a part changed its color or shape.
 - `cutstep.js` marks: `[name, point, mesh, reach, 1]` puts the name on the cut face of that mesh, and the 1 keeps other names out of it; `hid(point)` drops names behind something.
+- During the step `body.cuton` hides the body map, the level list and the clock (they would lie under the names). `walkact.js` keeps a column of names on each side of the 3D view.
 - `reproductive/babyback.js` lays a smooth sheet over the back of the baby model, which was made of separate rings with slits.
 - Check every case: no-op `renderer.render` first, then 145 cases take under a minute in four pages; compare layers, materials, shapes and outlines before and after.
 
