@@ -554,13 +554,13 @@ export const SCEN = [
  tx:[{label:'Telemetry, fluids, analgesia', set:{rhythm:'stach', hr:102, mods:{}, vit:{rr:18, hr:102, sbp:108, dbp:66, cvp:12, ci:2.6}}, note:'Most contusions recover over days.'}]},
 
 {id:'cocaine', g:'Acute coronary syndromes', title:'Cocaine chest pain (coronary vasospasm)', rhythm:'stach', hr:132,
- vit:V({hr:132, sbp:178, dbp:104, spo2:97, ci:3.4, rr:24}), lead:'V3', st:'lad', vis:{inf:{lad:0.35}, kin:{lad:0.5}}, view:'front',
+ vit:V({hr:132, sbp:178, dbp:104, spo2:97, ci:3.4, co:6.3, rr:24}), lead:'V3', st:'lad', vis:{inf:{lad:0.35}, kin:{lad:0.5}}, view:'front',
  sum:'Cocaine blocks reuptake of norepinephrine: tachycardia, hypertension and intense coronary vasospasm, plus platelet activation and clot. It can cause a true MI even in young people with normal arteries.',
  find:['Chest pain, agitation, hyperthermia, dilated pupils', 'ST elevation from vasospasm or clot; troponin may rise', 'Hypertension and tachycardia; wide QRS from sodium channel block with large doses'],
  mgmt:['Benzodiazepines first: they reduce sympathetic drive, heart rate, BP and spasm', 'Aspirin and nitroglycerin; phentolamine or a calcium channel blocker (verapamil) for persistent spasm or hypertension', 'Cath lab if ST elevation persists after these', 'Sodium bicarbonate for wide QRS; active cooling for hyperthermia'],
  watch:['Avoid pure beta blockers in acute intoxication (unopposed alpha stimulation may worsen spasm and BP; evidence is mixed, labetalol or carvedilol are sometimes used)', 'Consider aortic dissection with tearing pain'],
- tx:[{label:'Lorazepam, aspirin, nitroglycerin', set:{hr:104, st:null, vis:{inf:{lad:0.1}, kin:{lad:0.8}}, vit:{rr:18, hr:104, sbp:142, dbp:86, ci:3.0}}, note:'The spasm releases and the ST segments settle.'},
-     {label:'Persistent ST elevation: cath lab', set:{rhythm:'nsr', hr:92, st:null, vis:{inf:{lad:0.3}, kin:{lad:0.6}, stent:['lad']}, vit:{rr:16, hr:92, sbp:130, dbp:80}}, note:'If spasm does not resolve, look for a clot and treat it.'}]},
+ tx:[{label:'Lorazepam, aspirin, nitroglycerin', set:{hr:104, st:null, vis:{inf:{lad:0.1}, kin:{lad:0.8}}, vit:{rr:18, hr:104, sbp:142, dbp:86, ci:3.0, co:5.5, svr:1430}}, note:'The spasm releases and the ST segments settle.'},
+     {label:'Persistent ST elevation: cath lab', set:{rhythm:'nsr', hr:92, st:null, vis:{inf:{lad:0.3}, kin:{lad:0.6}, stent:['lad']}, vit:{rr:16, hr:92, sbp:130, dbp:80, ci:3.0, co:5.5, svr:1320}}, note:'If spasm does not resolve, look for a clot and treat it.'}]},
 
 {id:'rosc', g:'Cardiac arrest', title:'Post-cardiac arrest care (after ROSC)', rhythm:'stach', hr:112,
  vit:V({hr:112, sbp:84, dbp:50, spo2:91, cvp:12, pas:34, pad:18, paop:18, ci:1.8, svo2:52, rr:16}), lead:'II', st:'rca', vis:{inf:{rca:0.4}, kin:{lad:0.6, lcx:0.6, rca:0.45}}, view:'front',
