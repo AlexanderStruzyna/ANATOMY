@@ -7,13 +7,13 @@ import {Sx, pbw, volK, MODES, KNOBS, DEVICES, onVent} from './phys.js?v=931';
 import {VS, setVS, snapVS, measureLandmarks, buildDevices, updateVisuals, lobePoint, LOBES, LOBE_IDS, POSNAME, current, LM, cavityML, devTip} from './path.js?v=931';
 import {monitorStep, drawMonitor, drawVent, VSCR} from './monitor.js?v=931';
 import {TX, applyTx, fxStep, clearFx, after, ramp} from './tx.js?v=931';
-import {CASES, GROUPS, VENT_ACTIONS} from './cases.js?v=931';
+import {CASES, GROUPS, VENT_ACTIONS} from './cases.js?v=1000';
 // words the shared case search (casefind.js) also matches: summary, story, findings, diagnosis
 const _cfT = v => typeof v === 'string' ? v : Array.isArray(v) ? v.map(_cfT).join(' ') : v && typeof v === 'object' ? Object.values(v).map(_cfT).join(' ') : '';
 window.CASEFIND_TEXT = id => { const c = CASES.find(s => s.id === id); return c ? _cfT([c.sum, c.exam, c.dx]) : ''; };
 import {MEDS} from './meds.js?v=931';
 import {IMG} from './images.js?v=931';
-import {initTreat, treatTick, treatState, giveHint, treatCase, treatSay, verdict} from './treat.js?v=931';
+import {initTreat, treatTick, treatState, giveHint, treatCase, treatSay, verdict} from './treat.js?v=1000';
 import {initVentConsole, openVentConsole} from './ventui.js?v=931';
 import {initMeds, openMeds, medsTick, startCaseMeds} from './drips.js?v=931';
 import {initBehave, openBehave, behTick, behReset} from './behave.js?v=931';

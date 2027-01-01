@@ -1,5 +1,5 @@
-import {MORE} from './cases2.js?v=931';
-import {MORE3} from './cases3.js?v=931';
+import {MORE} from './cases2.js?v=1000';
+import {MORE3} from './cases3.js?v=1000';
 import {MORE4} from './cases4.js?v=931';
 import {MORE5} from './cases5.js?v=931';
 import {MORE7} from './cases7.js?v=931';
@@ -48,7 +48,7 @@ export const CASES = [
 {id:'tb', grp:'Infection', t:'Reactivation tuberculosis (cavity)', sum:'36-year-old woman (office manager) with 2 months of night sweats, weight loss and blood-streaked sputum.',
   exam:['T 100.4 °F (38.0 °C), RR 20, SpO2 94% on room air', 'Crackles right apex', 'Cachectic'],
   cxr:'Right upper lobe cavity with thick walls and surrounding consolidation; nodules elsewhere (endobronchial spread).',
-  pat:{sex:'F', ht:163, shunt:0.08, drive:1.15, temp:38.0}, start:{}, vs:{posture:'upright', les:[{lobe:RUL, dir:[-0.3, 1, -0.4], r:3.2, ty:6}, {lobe:RUL, dir:[-0.6, 0.6, 0.3], r:2.4, ty:1}]},
+  pat:{wt:43, sex:'F', ht:163, shunt:0.08, drive:1.15, temp:38.0}, start:{}, vs:{posture:'upright', les:[{lobe:RUL, dir:[-0.3, 1, -0.4], r:3.2, ty:6}, {lobe:RUL, dir:[-0.6, 0.6, 0.3], r:2.4, ty:1}]},
   dx:{tb:true}, img:'tb',
   key:['nc'], harm:{abx:'Empirical broad-spectrum antibiotics (especially fluoroquinolones) can mask TB: get sputum AFB/PCR first.', niv:'Aerosol-generating without a need.'},
   pearls:['Reactivation TB likes the apical and posterior segments of the upper lobes (high oxygen tension).', 'Airborne isolation (N95, negative pressure) until three sputum smears or a PCR are negative.', 'Treatment: RIPE (rifampin, isoniazid, pyrazinamide, ethambutol) for 2 months, then rifampin + isoniazid for 4 months.']},
@@ -130,7 +130,7 @@ export const CASES = [
 {id:'ohs', grp:'Breathing control and muscles', t:'Obesity hypoventilation syndrome', sum:'52-year-old (BMI 48) with loud snoring and daytime sleepiness, drowsy after a hospital night on opioids and 6 L oxygen.',
   exam:['RR 12, shallow; SpO2 97% on 6 L', 'Drowsy, GCS 12', 'Leg edema, raised JVP (cor pulmonale)'],
   cxr:'Small lung volumes, raised diaphragms, enlarged heart.', labs:'pH 7.26, PaCO2 78, HCO3 35 (acute-on-chronic). Daytime PaCO2 over 45 with BMI over 30 = OHS.',
-  pat:{C:0.04, R:9, HCO3:35, co2set:60, co2gain:0.45, drive:0.65, RR0:12, hypoxicDrive:true, gcs:12, shunt:0.1, age:52, ht:172}, start:{dev:'nc', devSet:{L:6}}, vs:{lob:[0, 0, 0.2, 0, 0.25], posture:'supine'},
+  pat:{wt:143, C:0.04, R:9, HCO3:35, co2set:60, co2gain:0.45, drive:0.65, RR0:12, hypoxicDrive:true, gcs:12, shunt:0.1, age:52, ht:172}, start:{dev:'nc', devSet:{L:6}}, vs:{lob:[0, 0, 0.2, 0, 0.25], posture:'supine'},
   dx:{ohs:true}, img:'ohs',
   key:['o2down', 'semi', 'niv'], harm:{nrb:'More oxygen in a CO2 retainer worsens hypercapnia.', sedate:'Sedatives and opioids suppress the already low drive.', supine:'Lying flat lets the abdomen push the diaphragm up.'},
   pearls:['OHS: BMI over 30, daytime PaCO2 over 45, no other cause; most also have obstructive sleep apnea.', 'Treatment: NIV (BiPAP) or CPAP at night, weight loss; target SpO2 88–92%.', 'Opioids, benzodiazepines and high-flow oxygen in hospital commonly tip these patients into acute hypercapnic failure.']},
@@ -429,7 +429,7 @@ export const CASES = [
 {id:'iatroptx', grp:'Pleura and chest wall', t:'Pneumothorax after a central line', sum:'71-year-old man (retired piano teacher) with COPD had a right subclavian central line placed 40 minutes ago after two attempts. Now breathless with right-sided chest pain.',
   exam:['RR 28, SpO2 87% on 4 L, HR 112, BP 132/78', 'Reduced breath sounds and hyper-resonance at the right apex', 'Trachea central; no surgical emphysema'],
   cxr:'Right apical pneumothorax, 3.5 cm rim at the apex; the line tip is in the SVC.',
-  pat:{age:71, drive:1.5, shunt:0.37, pain:0.5, R:10, Rexp:14, alveolarDead:0.12, HCO3:28, fracR:0.35}, start:{dev:'nc', devSet:{L:4}}, vs:{col:[0.55, 0], emph:0.5, hyp:0.4, posture:'upright'},
+  pat:{wt:57, age:71, drive:1.5, shunt:0.37, pain:0.5, R:10, Rexp:14, alveolarDead:0.12, HCO3:28, fracR:0.35}, start:{dev:'nc', devSet:{L:4}}, vs:{col:[0.55, 0], emph:0.5, hyp:0.4, posture:'upright'},
   dx:{ptx:{side:0, tension:false}, ptxShunt:0.08, copd:true, badSide:0}, img:'ptx',
   key:['ctubeR', 'o2down'], harm:{ctubeL:'Wrong side.', niv:'Positive pressure can turn a pneumothorax into a tension pneumothorax before it is drained.'},
   pearls:['Subclavian lines carry the highest pneumothorax risk; ultrasound-guided internal jugular lines the lowest. Always check a chest X-ray after an upper-body line.', 'With underlying lung disease (COPD) even a small pneumothorax is poorly tolerated: a small-bore drain is usually needed.', 'If the patient goes on to positive pressure ventilation, drain first.']},

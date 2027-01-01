@@ -15,7 +15,7 @@ export const MORE3 = [
   exam:['T 100.2 °F (37.9 °C), RR 28, SpO2 90% on room air, HR 112', 'Coarse crackles over both upper zones, clubbing', 'BMI 17, uses a port for IV antibiotics'],
   cxr:'Hyperinflation with bronchiectasis and mucus plugging, worst in the upper lobes (CF favors the upper lobes, unlike most other bronchiectasis).',
   labs:'Sputum: Pseudomonas aeruginosa (mucoid) and Staphylococcus aureus. FEV1 today 38%. Glucose 250 mg/dL (CF-related diabetes).',
-  pat:{sex:'F', ht:163, age:22, wt:48, drive:1.7, temp:37.9, shunt:0.15, secretions:0.6, cough:0.6, R:7, Rexp:10, vq:0.25, wheeze:0.3, HR0:104}, start:{}, vs:{muc:[0.9, 0.5, 0.4, 0.85, 0.4, 0.6, 0.4, 0.6], cons:[0.4, 0, 0.1, 0.4, 0.1], hyp:0.45, posture:'upright'},
+  pat:{sex:'F', ht:163, age:22, wt:45, drive:1.7, temp:37.9, shunt:0.15, secretions:0.6, cough:0.6, R:7, Rexp:10, vq:0.25, wheeze:0.3, HR0:104}, start:{}, vs:{muc:[0.9, 0.5, 0.4, 0.85, 0.4, 0.6, 0.4, 0.6], cons:[0.4, 0, 0.1, 0.4, 0.1], hyp:0.45, posture:'upright'},
   dx:{infection:true, secretions:true, bronchiect:true}, img:'bronchiect',
   key:['nc', 'abx'], harm:{sedate:'Sedation weakens the cough that clears the mucus.', lasix:'Not fluid overload.'},
   pearls:['CFTR is a chloride channel: thick, dry airway mucus, pancreatic insufficiency, salty sweat, male infertility (absent vas deferens), liver disease and CF-related diabetes.', 'Exacerbation: 14 days of two IV anti-pseudomonal antibiotics from different classes (e.g. ceftazidime plus tobramycin with level monitoring), intensive airway clearance and nutrition.', 'CFTR modulators (elexacaftor-tezacaftor-ivacaftor) have transformed survival for people with at least one F508del copy.', 'Massive hemoptysis and pneumothorax are the two emergencies to remember in CF.']},
