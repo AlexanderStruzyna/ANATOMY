@@ -358,3 +358,25 @@ No clinician has reviewed these pages. Points without a source that was read:
 - An old wire found by accident beyond the wall is left alone: one CT study (15 of 100), no guideline was read on this.
 - Without a wire or with one: Medicare data up to 6 months. Newer devices may do better.
 - The look-alike table and the answers to her questions are general knowledge.
+
+## heart:devinfect (retired farmer, 78, infected pacemaker), PR 690, 2027-01-01
+- Height 5 feet 8 inches, 150 lb and body surface 1.8 m² were chosen for this case, blood volumes in liters follow from them.
+- The 2026 consensus on wires and the 2024 statement of the American Heart Association were read as abstracts and as search summaries of their text, not in full. From there come: 72 hours with empty cultures, about 14 days after removal when a valve is infected, 4 to 6 weeks of antibiotics after an infection of the blood. Please check these three against the full texts.
+- His thick tricuspid leaflet is treated as an infected valve, so the lesson waits two weeks. The simulator says "at least 72 hours, longer if a valve is infected".
+- Vancomycin first, then cefazolin: SNAP trial. That vancomycin kills this staphylococcus more slowly is general knowledge, without a source on the page.
+- Early removal: 0.69 times the risk of death is an observation in Medicare data, said on the page.
+- The screwed temporary wire: 49 people, not randomized as far as the abstract says.
+- The laser or blade sheath, its dangers and the surgeon next door: general knowledge.
+- "His life hangs on the wire": the simulator shows complete heart block, and the lesson says that hardly any beat arrives without pacing.
+- The question about a hole in the skin without redness: an open device counts as infected in all guidelines; the two weeks and "soon" are my wording.
+- Apixaban after the new pocket is dry: judgment, no date is named.
+
+## heart:hypothermia (71, veteran without a home, 83.1 °F), PR 690, 2027-01-01
+- Height 5 feet 10 inches, 140 lb (63.5 kg), body surface 1.77 m² were chosen for this case. Blood volumes in liters follow from them.
+- One shock, then no more until 86 °F, epinephrine may wait until 86 °F, warming by a machine at 1.5 to 5 °C an hour: American Heart Association 2025, part 10, read through a search summary and not in full. European texts allow three shocks. Please check against the full text.
+- "Alcohol opens the vessels and the body cools faster" is an old belief. A study with cooling in water (1996) did not find it, so the lesson and the introduction say that alcohol hides the feeling of cold and empties the sugar. The older text of the simulator was not changed.
+- Osborn waves: explanation by the uneven potassium current (Circulation 1996), a tissue study in dogs.
+- His numbers after warming (76 a minute, 110/66, 96 °F) come from the simulator. "About seven hours" is calculated from a warming speed in a study of warm air.
+- His breathing rate stands as 9 in the lesson and in the patient data.
+- The number of the veterans' line, 877-424-3838, was checked on va.gov.
+- Survival numbers come from hospitals with a heart-lung machine. His own chance is not named.
