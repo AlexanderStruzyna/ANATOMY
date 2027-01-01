@@ -1,5 +1,5 @@
 import {SCEN2} from './scen2.js?v=1224';
-import {SCEN3} from './scen3.js?v=1224';
+import {SCEN3} from './scen3.js?v=1226';
 import {SCEN4} from './scen4.js?v=1224';
 import {SCEN5} from './scen5.js?v=1224';
 import {SCEN6} from './scen6.js?v=1224';
