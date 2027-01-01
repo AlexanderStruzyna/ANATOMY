@@ -64,7 +64,8 @@ export const ST_SETS = {
   lcx:{v:nrm([0.85, 0.05, -0.55]), m:0.26, name:'lateral and posterior (circumflex)'},
   lbmi:{v:nrm([0.97, 0.12, 0.1]), m:0.46, name:'anterior and lateral, on top of a left bundle branch block'},   // strong enough to lift the ST segment in leads where the block pulls it down (I, aVL, V5, V6)
   isch:{v:nrm([-0.55, 0.65, 0.15]), m:0.15, name:'diffuse subendocardial ischemia'},
-  sub:{v:nrm([-0.55, 0.65, 0.15]), m:0.085, name:'diffuse subendocardial ischemia'},   // slight: shock, a fast rate
+  sub:{v:nrm([-0.55, 0.65, 0.15]), m:0.085, name:'diffuse subendocardial ischemia'},
+  exang:{v:nrm([-0.55, 0.65, 0.15]), m:0.3, name:'ischemia brought on by exercise: flat depression, about 2 mm in V4 to V6'},   // twice the depression of the same pattern at rest, the usual finding at stage 2 of a treadmill   // slight: shock, a fast rate
   front:{v:nrm([0.35, 0.15, 0.92]), m:0.12, name:'the front wall, 1 to 2 mm: spasm of the artery, a clot, or a normal variant'},
   peri:{v:nrm([0.55, -0.7, 0.45]), m:0.13, name:'diffuse (pericarditis)'},
   myoc:{v:nrm([0.55, -0.7, 0.45]), m:0.12, name:'diffuse (myocarditis)'},

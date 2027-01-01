@@ -1,8 +1,8 @@
 import {THREE, S, U, LAYERS, VIEWS, init, tick, setView, flyTo, setCut, moveCut, applyVis, pickAt, get, setAorticOpen, mitralShape, stopFly, aimLight, warm, defaultDist, project, setShift, skipNextRender} from './core.js?v=1041';
 import * as LES from './lesion3d.js?v=1174';
 import * as __C from './core.js?v=1041'; window.__simC = __C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
-import {Engine, Monitor, Live12, RHYTHMS, LEADS, ST_SETS, draw12, PACED, EXTRA as EKX} from './rhythm.js?v=1174';
-import './ekgrhythms.js?v=1174';   // adds the extra rhythms (bigeminy, bidirectional VT, pre-excited AF and others) that cases use
+import {Engine, Monitor, Live12, RHYTHMS, LEADS, ST_SETS, draw12, PACED, EXTRA as EKX} from './rhythm.js?v=1183';
+import './ekgrhythms.js?v=1183';   // adds the extra rhythms (bigeminy, bidirectional VT, pre-excited AF and others) that cases use
 import {RX, DX} from './explain.js?v=1041';
 import {SCEN, GROUPS} from './scen.js?v=1179';
 import {PT} from './patients.js?v=1182';
@@ -18,9 +18,9 @@ import * as FLOW from './flow.js?v=1041';
 import {MEDS, MED_GROUPS, applyMeds, rhythmEffect} from './meds.js?v=1138';
 import {IMG} from './images.js?v=1176';
 import {STUDY} from './study.js?v=1135';
-import * as L3 from './leads3d.js?v=1174';
+import * as L3 from './leads3d.js?v=1183';
 import {PEARL, together} from './pearls.js?v=1041';
-import {LEADDIR, leadOf} from './rhythm.js?v=1174';
+import {LEADDIR, leadOf} from './rhythm.js?v=1183';
 import {CH, PROC, LEVELS, actName, actInfo} from './challenge.js?v=1138';
 import * as CL from './clot.js?v=1174';
 import * as HS from './sounds.js?v=1041';
