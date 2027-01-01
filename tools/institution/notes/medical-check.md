@@ -231,3 +231,16 @@ No clinician has reviewed these pages. Points without a source that was read:
 - Flour sacks, half days, heart training, a daily pulse count, ticagrelor at 4 a.m. and 4 p.m.
 - Metoprolol later: the two newer analyses were read as abstracts. His ultrasound is open in the story.
 - Nitroglycerin and water tablets when the right ventricle is hit, and atropine in sleep for athletes, are common teaching without a citation here.
+
+## heart:sss (retired violinist, 79, sick sinus), PR 670, 2027-01-01
+No clinician has reviewed these pages. Points without a source that was read:
+- Cardiac index and the numbers with the pacemaker come from the simulator. All usual ranges.
+- "A healthy node needs about a second", "one of the spare clocks answers within two seconds or so", and the explanation with the pumps.
+- That the node has two jobs and that one cell leads the others. Scar as the reason comes from the 2018 guideline.
+- Side of the pacemaker: the advice rests on one published violinist and on reasoning. That the left side is easier for the wires, and a place under the muscle, are not sourced.
+- Four to six weeks without the bow, practice with the left hand after a few days, concerts, driving, and the list of reasons to come at once.
+- His weight is not in his chart, so the dose table says "has to be measured".
+- Whether the longest pause was by day or by night is not in his chart (said on the page). Sleep apnea, eye drops and a fall in pressure on standing are named as open.
+- Ablation or pacemaker: the trials had 68, 37 and 100 people, and most of them were 62 to 64 years old. That the pacemaker fits him better is the judgment of the text.
+- Lithium, diltiazem and verapamil as causes, and a stool test or a blood count with apixaban, are not sourced or not mentioned.
+- Device settings: the reading of fibrillation while the device ignores the atria (mode switch) is not sourced. The 60 a minute is from DANPACE II.

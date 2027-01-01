@@ -1196,3 +1196,18 @@ workmi22 | Return to work after a heart attack in Denmark (Eur Heart J Acute Car
 coffeecad23 | Coffee and tea with heart disease, 15,459 coffee drinkers (Arch Cardiovasc Dis 2023) | https://pubmed.ncbi.nlm.nih.gov/37524628/
 ticarca26 | Arora, AV block two weeks after a stent, one patient (Catheter Cardiovasc Interv 2026) | https://pubmed.ncbi.nlm.nih.gov/42473025/
 earlyhome26 | Going home within 48 hours after a heart attack, 179 people (Cureus 2026) | https://pubmed.ncbi.nlm.nih.gov/42668885/
+pacelow23 | DANPACE II, how a pacemaker is set in 540 people (Eur Heart J 2023) | https://pubmed.ncbi.nlm.nih.gov/37638973/
+tbsrct24 | Cho, ablation or pacemaker first, 68 people (BMC Cardiovasc Disord 2024) | https://pubmed.ncbi.nlm.nih.gov/38730404/
+tbslong14 | Inada, ablation against the pauses, 37 people (Europace 2014) | https://pubmed.ncbi.nlm.nih.gov/23751930/
+violinpm25 | Chen, a violinist and his pacemaker (BMC Cardiovasc Disord 2025) | https://pubmed.ncbi.nlm.nih.gov/39849416/
+violinhold19 | Kok, how firmly a violin is held, 20 players (Med Probl Perform Art 2019) | https://pubmed.ncbi.nlm.nih.gov/30826820/
+bruise18 | BRUISE CONTROL-2, blood thinners at a pacemaker operation (Eur Heart J 2018) | https://pubmed.ncbi.nlm.nih.gov/30462279/
+nsaidaf20 | Dalgaard, pain tablets with a blood thinner (Circulation 2020) | https://pubmed.ncbi.nlm.nih.gov/31747786/
+mripace17 | Nazarian, MRI with a pacemaker, 1,509 people (N Engl J Med 2017) | https://pubmed.ncbi.nlm.nih.gov/29281579/
+hematur21 | Rasmussen, blood in the urine on a blood thinner (Eur Heart J Cardiovasc Pharmacother 2021) | https://pubmed.ncbi.nlm.nih.gov/32369580/
+afibfall18 | Rao, falls and blood thinners in ARISTOTLE (Am J Med 2018) | https://pubmed.ncbi.nlm.nih.gov/29122636/
+apixlab26 | Apixaban, US label (DailyMed) | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e9481622-7cc6-418a-acb6-c5450daae9b0
+metotab26 | Metoprolol tartrate tablets, US label (DailyMed) | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=52c822f2-4a71-4ab2-a470-58074622846a
+timoeye26 | Timolol eye drops, US label (DailyMed) | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6c9f3971-8c07-4d3a-915d-76438baa2a0b
+memslow09 | Hernandez, medicines for memory and a slow pulse, 11,328 people (J Am Geriatr Soc 2009) | https://pubmed.ncbi.nlm.nih.gov/19793162/
+nodeage15 | Monfredi, the sick sinus node in older people (J Mol Cell Cardiol 2015) | https://pubmed.ncbi.nlm.nih.gov/25668431/

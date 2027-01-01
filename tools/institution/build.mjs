@@ -191,6 +191,7 @@ for (const [f, text] of texts) {
       if (m[1] === 'find') { if (p.length !== 3) bad('find: what was found | in this patient | why the body does this'); (o.finds ||= []).push(p); return; }
       if (m[1] === 'sum') { if (p.length < 2 || p.length > 3) bad('sum: what is worked out | the sum | what it means'); (o.sums ||= []).push(p); return; }
       if (m[1] === 'h') { o.h = (o.h || '') + `<h2>${m[2]}</h2>`; return; }
+      if (m[1] === 'photo') { if (p.length !== 4 || !/^[\w-]+\/img\/[\w.-]+$/.test(p[0]) || !fs.existsSync(at(p[0]))) bad('photo: simulator/img/file | what it shows | credit | link'); o.h = `${o.h || ''}<figure class="photo"><img src="../${p[0]}" alt="${p[1].replace(/"/g, '&quot;')}" loading="lazy"><figcaption><a href="${p[3]}" target="_blank" rel="noopener">${p[2]}</a></figcaption></figure>`; return; }
       if (FIELD[m[1]]) { o[FIELD[m[1]]] = (o[FIELD[m[1]]] ? o[FIELD[m[1]]] + ' ' : '') + m[2]; return; } if (LISTS[m[1]]) { o[m[1]] = m[2].split(/\s*;\s+/); return; }
       if (m[1] === 'pics') { o.pics = pics(m[2]); return; } if (m[1] === 'src') { (o.src ||= []).push(m[2].split('|').map(x => x.trim())); return; }
       if (m[1] === 'table') { o.table = { head: m[2].split('|').map(x => x.trim()), rows: [] }; return; } if (m[1] === 'row') { o.table.rows.push(m[2].split('|').map(x => x.trim())); return; } }
@@ -199,7 +200,7 @@ for (const [f, text] of texts) {
     o.h = (o.h || '') + (t.startsWith('<p>') ? t : `<p>${t}</p>`);
   }
 }
-const crisp = (h, n) => { const l = String(h || '').replace(/<h2>.*?<\/h2>/g, '').replace(/<\/(p|li)>/g, ' ').replace(/<[^>]+>/g, '').replace(/ ?\[[a-z]+\d\d\]/g, '').replace(/\s+/g, ' ').trim().split(/(?<=[.!?])\s+(?=[A-Z0-9"])/); let o = l[0]; for (const x of l.slice(1)) { if (o.length + x.length >= n) break; o += ' ' + x; } return o; };
+const crisp = (h, n) => { const l = String(h || '').replace(/<(h2|figure)\b.*?<\/\1>/g, '').replace(/<\/(p|li)>/g, ' ').replace(/<[^>]+>/g, '').replace(/ ?\[[a-z]+\d\d\]/g, '').replace(/\s+/g, ' ').trim().split(/(?<=[.!?])\s+(?=[A-Z0-9"])/); let o = l[0]; for (const x of l.slice(1)) { if (o.length + x.length >= n) break; o += ' ' + x; } return o; };
 for (const [id, D] of Object.entries(files)) { const S = shelf[id], where = S.written ? `case ${id}: ` : `skill ${id}: `; for (const s of D.steps) { if (s.made) { s.yes = s.from.map(x => crisp(x.h, 230)); s.no = s.from.map((x, i) => i ? `${crisp(x.h, 170)} Something has to lead up to that first.` : 0); if (s.yes.some(x => !x)) throw Error(`${where}a page without words in "${s.q}"`); delete s.made; delete s.from; }
     if (s.k === 'alike' && s.dx.length < 4) throw Error(`${where}"${s.t}" needs four look-alikes`); }
   if (!S.written && !S.goal || !D.steps[0]?.stage) throw Error(where + 'needs a goal and a first stage'); let asks = 0;

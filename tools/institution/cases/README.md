@@ -42,3 +42,4 @@ trap: The mistake that is made here.     one sentence under the table
   first uses them: `python3 tools/institution/names_check.py` must say "0 to fix".
 - After a change: `node tools/institution/build.mjs`, new `?v=` stamps for `institution/skills.js` and `institution/know.js`
   (`python3 tools/check_stamps.py` must say 0 stale), `node tools/quiz_check.mjs`, and `npm test` in `accounts`.
+- `photo: heart/img/lyme.jpg | what it shows | credit | link to the original` puts a real photo between the paragraphs of a page. Only photos with a free license that stand in a simulator's `img` folder.
