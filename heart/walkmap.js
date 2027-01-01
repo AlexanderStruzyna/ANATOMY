@@ -28,7 +28,7 @@
     vtpulse: [lad('vt'), ['pump8', {note: 'Too fast to fill, out of step'}], vf(0, 2)],
     vf: [vf(0, 4), cell('tired', 'No blood flow: the last ATP is used up'), out(['0', '5 min', '10 min'], ['Each minute without CPR and a shock costs 7 to 10%', 'CPR cuts that loss by about half'], {y: 'Chance of survival (sketch)', good: [.9, .55], bad: [.9, .06], gn: 'CPR at once', bn: 'No CPR', gh: 'With CPR', bh: 'No CPR'})],
     pea: [['tank8', {loss: 45, urine: 0, say: 'One cause: nothing left to pump'}], lad('slow')],
-    chb: [lad('avb1'), ['faint8', {k: 'faint'}], lad('pause')],
+    chb: [lad('avb1'), ['faint8', {k: 'faint'}], lad('pausechb')],
     pacefail: [['lead8', {k: 'move'}], ['lead8', {k: 'thresh'}]],
     hyperk: [e('normal', 'peakT', K(4.2, 6)), e('peakT', 'wideK', K(6, 7.5)), e('wideK', 'sineK', K(7.5, 8.8))],
     tdp: [e('normal', 'longQT'), lad('tdp'), vf(0, 3)],
