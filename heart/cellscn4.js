@@ -328,4 +328,93 @@ S.push({id: 'fontanflow', sim: 'heart', own: 1, lv: 'Organ', title: 'Fontan circ
     if (S2 * insp > .2) G.label(235, 252, 'Breathing in draws blood toward the lungs', 250, 112, {fs: 17, col: '#8affb0', a: S2 * insp});
     const n = G.step, vP = [5, 14, 14, 17, 20][n], aP = [5, 7, 7, 9, 14][n], fl = ['Through the lungs 5.0 L/min, pumped', 'Through the lungs: slow and steady', 'Flow rises with every breath in', 'Flow almost stops with each machine breath', 'Through the lungs: cardiac index 1.8'][n], sat = [98, 92, 93, 90, 88][n];
     G.readout(650, 36, 300, [[n ? 'Vein pressure ' + vP + ' mmHg' : 'Body veins 5 mmHg, lung artery 25/10', n > 2 ? rd : n ? am : g1], ['Pressure behind the lungs ' + aP, wt], [n ? 'Push through the lungs ' + (vP - aP) + ' mmHg' : 'The right ventricle does the pushing', n && vP - aP < 7 ? rd : g1], [fl, n > 2 ? rd : wt], ['SpO\u2082 ' + sat + '%', sat < 92 ? rd : sat < 96 ? am : g1]], 15); }});
+// heart:ebstein, 24 years: the valve that never came loose from the wall, the huge right atrium, the hole between the atria, and the cone repair
+S.push({id: 'ebsteinvalve', sim: 'heart', own: 1, lv: 'Organ', title: 'Ebstein anomaly: a tricuspid valve that stayed stuck to the wall', zin: null, zout: 'conduct',
+  kw: /ebstein|delamination|atrialized|cone repair|tricuspid valve displaced/i,
+  src: [['Ebstein anomaly in the adult patient (Cardiol Clin 2020)', P('32622490')],
+    ['The congenital tricuspid valve spectrum: from Ebstein to dysplasia (World J Pediatr Congenit Heart Surg 2020)', P('33164686')],
+    ['The cone repair, 100 patients (Semin Thorac Cardiovasc Surg Pediatr Card Surg Annu 2012)', P('22424507')],
+    ['Closing the atrial hole in an adult with Ebstein anomaly and low oxygen on exercise (Int Heart J 2020)', P('32418968')]],
+  steps: [
+    {t: 'Before birth: the leaflets peel off the wall', d: '<b>What you see:</b> the right ventricle of an unborn child. The three leaflets of the tricuspid valve are not sewn on from outside. They are <b>cut free from the inner layer of the muscle</b> between about week 5 and week 12, like peeling a layer off a wall. When the peeling is finished each leaflet hangs from the <b>true valve ring</b>, the line where atrium and ventricle meet, and can open and shut.<br><b>Why this matters:</b> in Ebstein anomaly this peeling stops halfway. The leaflets stay partly glued to the muscle, far below the ring (Cardiol Clin 2020).'},
+    {t: 'Her valve: stuck far too low', d: '<b>What you see:</b> her septal and posterior leaflets never came loose. They sit on the wall about <b>24 mm below the true ring</b>. The front leaflet did come free and grew large, like a sail.<br><b>How it is measured:</b> on ultrasound, the distance between the mitral and the tricuspid hinge, divided by body surface area. <b>8 mm/m² or more</b> makes the diagnosis; hers is far past that.<br><b>The part in between:</b> the piece of ventricle above the working valve now belongs to the atrium (it is called <b>atrialized</b>). Its wall is thin and it does not pump. The part of the ventricle that is left to do the work is small.<br><b>What this costs her:</b> a smaller pumping chamber, a valve that leaks, and a huge right atrium.'},
+    {t: 'One beat: the blood runs backward', d: '<b>What you see:</b> the ventricle squeezes. The leaflets cannot meet, so a large part of the blood is pushed <b>back into the right atrium</b> instead of on to the lungs. The thin atrialized part bulges with it.<br><b>What it sounds and feels like:</b> a murmur at the left lower edge of the breastbone that gets louder when she breathes in, and big waves in the veins of her neck.<br><b>The slow circle:</b> every beat that goes backward is a beat that does not reach her lungs. The right atrium stretches, and a stretched atrium makes extra pathways and rhythm problems easier, which is why so many of these patients have both.'},
+    {t: 'The hole between the atria', d: '<b>What you see:</b> a hole in the wall between the two atria, which about <b>half</b> of these patients have. With every backward beat the pressure in the right atrium climbs above the pressure in the left, and blue blood crosses to the red side, straight past the lungs.<br><b>Her numbers:</b> when she strains, right 15 and left 8 mmHg, roughly 26 of every 100 drops cross, and her oxygen saturation falls to <b>86%</b>. When she is calm, 11 against 8, about 19 of 100, and <b>91%</b>.<br><b>Why she goes blue on effort and not at rest:</b> exercise raises the pressure in the right atrium more than in the left, so the crossing gets bigger exactly when she needs oxygen most (Int Heart J 2020).<br><b>Careful:</b> closing the hole can help the blueness, but it takes away a safety valve in a heart with a weak right side, so it is tested first with a balloon.'},
+    {t: 'A bubble in the line goes the wrong way', d: '<b>What you see:</b> a small air bubble from an intravenous line drifts into the right atrium. In a normal heart the lungs would catch it. Here the hole lets it cross to the left side, and from there it travels with the blood to the <b>brain</b>.<br><b>What it does:</b> a bubble big enough can block a small artery and cause a stroke. The same is true for a clot from a leg vein (a paradoxical embolism).<br><b>What prevents it:</b> an <b>air filter</b> on every intravenous line, all air cleared from syringes and tubing, and care with any central line. For a patient with a known right-to-left shunt this is a standing order, not a preference.'},
+    {t: 'Cone repair: the valve is rebuilt', d: '<b>What you see:</b> the surgeon frees all the leaflet tissue from the wall, rolls it into a <b>cone</b> and sews the rim back onto the <b>true ring</b>, where it should have been. The hole between the atria is closed at the same time, and the huge atrium is trimmed.<br><b>What it gives back:</b> a valve that shuts, the atrialized part returned to the ventricle, and no more blue blood crossing: her saturation goes to <b>98%</b>.<br><b>The numbers behind it:</b> in the first series of 100 cone repairs, 3 of 100 died in hospital and no patient needed an artificial valve afterwards. It is now the preferred operation (2012, 2020).<br><b>After the operation:</b> rhythm problems can stay, so the extra pathway is usually ablated before or during the operation, and she keeps lifelong follow-up.'}],
+  draw(G) { const c = G.ctx, T = G.TAU, D = this.D = this.D || {step: -1, at: 0};
+    if (D.step !== G.step) { D.step = G.step; D.at = G.t; } const since = G.t - D.at;
+    const S0 = G.only(0), S1 = G.only(1), S2 = G.only(2), S3 = G.only(3), S4 = G.only(4), S5 = G.on(5), mx = a => a[0] * S0 + a[1] * S1 + a[2] * S2 + a[3] * S3 + a[4] * S4 + a[5] * S5;
+    G.bg('#1b1016', '#05080c');
+    const peel = S0 ? 1 - Math.min(1, Math.max(0, (since - 1.6) / 4)) : 0,          // before birth the leaflet comes away from the muscle
+      stuck = Math.max(mx([0, 1, 1, 1, 1, 0]), peel), bg = mx([.96, 1.06, 1.12, 1.12, 1.12, .98]), hole = mx([0, 0, 0, 1, 1, 0]), leak = mx([0, .3, 1, .8, .7, .04]),
+      hr = 78, ph = G.turn('eb_h', hr / 60) % 1, sys = ph < .4 ? Math.sin(ph / .4 * Math.PI) : 0, blue = '#4a62d8', red = '#e03038', RING = 296, LOW = RING + 120 * stuck,
+      ARX = 152 * bg, ARY = 108 * bg, AX = 318, AY = 170, SPX = 466, SPW = 58, MUS = '#93353c', LUM = '#490d16';
+    const RA = (k = 0) => { c.beginPath(); c.ellipse(AX, AY, ARX - k, ARY - k, 0, 0, T); };
+    const RV = (k = 0) => { c.beginPath(); c.moveTo(194 + k, RING - 40); c.bezierCurveTo(200 + k, 400, 258 + k, 524, 344, 556 - k); c.bezierCurveTo(424, 520, 466 - k, 414, 470 - k, RING - 40); c.closePath(); };
+    const LA = (k = 0) => { c.beginPath(); c.ellipse(650, 188, 126 - k, 96 - k, 0, 0, T); };
+    // muscle first, then the space inside: atrium and the stretched part above the valve share one space
+    const wall = c.createLinearGradient(120, 40, 700, 560); wall.addColorStop(0, '#9c3a42'); wall.addColorStop(.5, '#84313a'); wall.addColorStop(1, '#5d1c22');
+    c.save(); c.beginPath(); c.rect(0, 0, SPX + 2, 600); c.clip(); c.fillStyle = wall; RA(); c.fill(); RV(); c.fill(); c.restore();
+    c.save(); c.beginPath(); c.rect(SPX + SPW - 2, 0, 1000, 600); c.clip(); c.fillStyle = wall; LA(); c.fill(); c.restore();
+    c.fillStyle = wall; c.beginPath(); c.moveTo(SPX, 92); c.lineTo(SPX + SPW, 92); c.lineTo(SPX + SPW, 404); c.quadraticCurveTo(SPX + SPW / 2, 456, SPX, 404); c.closePath(); c.fill();
+    G.duct([[212, 392], [126, 366], [92, 258], [108, 142]], 17, {wall: '#7f87c8', lum: '#1d2658', wt: 9});   // the way on to the lungs
+    G.duct([[742, 274], [800, 322], [858, 366]], 17, {wall: '#c4666f', lum: '#5a1018', wt: 9});               // and from the left atrium on to the body
+    c.save(); RV(9); c.clip(); c.fillStyle = LUM; c.fillRect(150, RING - 60, 360, 340);
+    c.fillStyle = G.rgba('#b07482', .5 * stuck); c.fillRect(150, RING - 60, 360, LOW - RING + 60);            // the stretched part: paler and thinner
+    c.restore();
+    c.save(); c.beginPath(); c.rect(0, 0, SPX - 7, 600); c.clip(); c.fillStyle = LUM; RA(9); c.fill(); c.restore();
+    c.save(); c.beginPath(); c.rect(SPX + SPW + 7, 0, 1000, 600); c.clip(); c.fillStyle = '#5c1019'; LA(8); c.fill(); c.restore();
+    c.save(); c.globalAlpha *= .3; c.strokeStyle = '#ffd8c8'; c.lineWidth = 2; for (let i = 0; i < 9; i++) { const u = i / 8; c.beginPath(); c.moveTo(210 + u * 16, LOW + 20 + u * 60); c.quadraticCurveTo(300, LOW + 120 + u * 90, 440 - u * 20, LOW + 30 + u * 70); c.stroke(); } c.restore();   // muscle bands inside the pumping chamber
+    if (stuck > .04) { c.save(); c.globalAlpha *= stuck; c.strokeStyle = '#ffd0c0'; c.lineWidth = 3; c.setLineDash([10, 8]); c.beginPath(); c.moveTo(186, RING); c.lineTo(SPX - 2, RING); c.stroke(); c.restore(); }
+    // the hole between the atria, and the patch that closes it
+    if (hole > .04) { c.save(); c.globalAlpha *= hole; c.fillStyle = '#100711'; c.fillRect(SPX - 3, 150, SPW + 6, 42); c.strokeStyle = 'rgba(255,220,200,.35)'; c.lineWidth = 2; c.strokeRect(SPX - 3, 150, SPW + 6, 42); c.restore(); }
+    if (S5 > .2) { c.save(); c.globalAlpha *= S5; c.fillStyle = '#d8e4ec'; c.fillRect(SPX - 6, 146, SPW + 12, 50); c.strokeStyle = '#8fa3b2'; c.lineWidth = 2; for (let i = 0; i < 4; i++) { c.beginPath(); c.moveTo(SPX - 10, 154 + i * 12); c.lineTo(SPX + SPW + 10, 154 + i * 12); c.stroke(); } c.restore(); }
+    // the leaflets: a sail that hangs from the ring, and two that never came off the wall
+    const open = sys < .18 ? 1 : 0, ax = 196 + 30 * stuck, tipx = 368 + 30 * (1 - open), tipy = LOW - 54 * open;
+    const sail = (x0, y0, x1, y1, w0, w1) => { const dx = x1 - x0, dy = y1 - y0, L = Math.hypot(dx, dy) || 1, nx = -dy / L, ny = dx / L, mxp = (x0 + x1) / 2 + nx * 18, myp = (y0 + y1) / 2 + ny * 18;
+      c.beginPath(); c.moveTo(x0 + nx * w0, y0 + ny * w0); c.quadraticCurveTo(mxp + nx * w1, myp + ny * w1, x1 + nx * w1 * .5, y1 + ny * w1 * .5); c.lineTo(x1 - nx * w1 * .5, y1 - ny * w1 * .5); c.quadraticCurveTo(mxp - nx * w1, myp - ny * w1, x0 - nx * w0, y0 - ny * w0); c.closePath();
+      c.fillStyle = '#f2e0cc'; c.fill(); c.strokeStyle = '#c9a98c'; c.lineWidth = 1.5; c.stroke(); };
+    sail(ax, LOW, tipx, tipy, 7, 5); sail(SPX - 6, LOW, 430 - 34 * open, LOW - 18 * open, 6, 4);
+    if (stuck > .04) { c.save(); c.globalAlpha *= stuck; c.fillStyle = 'rgba(244,228,210,.9)';
+      for (const [x0, x1] of [[199, 219], [471, 455]]) { c.beginPath(); c.moveTo(x0, RING + 4); c.lineTo(x1, LOW); c.lineTo(x1 + (x1 > x0 ? -9 : 9), LOW); c.lineTo(x0 + (x1 > x0 ? 9 : -9), RING + 4); c.closePath(); c.fill(); }
+      c.strokeStyle = 'rgba(255,240,226,.55)'; c.lineWidth = 1.6; for (let i = 0; i < 5; i++) { c.beginPath(); c.moveTo(206 + i * 4, RING + 18 + i * 20); c.lineTo(224 + i * 5, RING + 26 + i * 20); c.stroke(); } c.restore(); }
+    for (const [x, y] of [[196, RING], [SPX - 4, RING]]) G.dot(x, y, 7, '#ffe8c0', 7);
+    // blood: in from the body, through the valve, out to the lungs, and the part that is pushed back
+    const IN = [[0, 58], [118, 92], [236, 126]];
+    G.duct(IN, 15, {wall: '#6d6fae', lum: '#1c2454', wt: 8});
+    G.flow(6, 1, u => G.along(IN, u), .26, (x, y, i) => G.rbc(x, y, 9, i, blue));
+    G.flow(9, 2, u => [268 + u * 90 + Math.sin(u * 16) * 12, 168 + u * (LOW - 168)], .3 * (1 - sys * .8), (x, y, i) => G.rbc(x, y, 9, i, blue, open * .9 + .1));
+    G.flow(7, 6, u => G.along([[300, LOW + 60], [240, 460], [196, 398], [124, 366], [94, 252], [108, 142]], u), .3 * (1 - leak * .6), (x, y, i) => G.rbc(x, y, 9, i, blue));
+    if (leak > .08) { c.save(); c.globalAlpha *= leak * (.2 + .8 * sys) * .5; const jg = c.createLinearGradient(tipx - 20, LOW, 250, 140); jg.addColorStop(0, 'rgba(120,150,255,.8)'); jg.addColorStop(1, 'rgba(120,150,255,0)'); c.fillStyle = jg; c.beginPath(); c.moveTo(tipx - 10, LOW + 4); c.lineTo(tipx - 44, LOW - 4); c.lineTo(214, 126); c.lineTo(330, 112); c.closePath(); c.fill(); c.restore(); }
+    if (leak > .05) G.flow(Math.round(5 + 9 * leak), 3, u => [tipx - 34 - u * 66 + Math.sin(u * 9) * 14, LOW - u * (LOW - 140)], .5, (x, y, i) => G.rbc(x, y, 10, i, blue, leak * (.35 + .65 * sys)));
+    if (hole > .05) { const cr = hole * (S3 && since >= 8 ? .6 : 1); G.flow(7, 4, u => [SPX - 20 + u * 200, 170 + Math.sin(u * 8) * 14], .45, (x, y, i) => G.rbc(x, y, 9, i, blue, cr)); }
+    G.flow(6, 5, u => G.along([[742, 274], [800, 322], [858, 366]], u), .3, (x, y, i) => G.rbc(x, y, 10, i, G.mix(red, blue, .3 * hole)));
+    // a bubble from the line, and the filter that stops it
+    if (S4 > .04) { const filt = Math.min(1, Math.max(0, (since - 8) / 1.5)), BP = [[0, 58], [118, 92], [236, 126], [380, 150], [SPX + 29, 171], [650, 188], [812, 330], [876, 254], [898, 172]];
+      c.save(); c.globalAlpha *= S4;
+      if (filt > .05) { c.save(); c.globalAlpha *= filt; c.fillStyle = '#cfe0ec'; c.beginPath(); c.ellipse(96, 84, 19, 13, .3, 0, T); c.fill(); c.strokeStyle = '#6a7a88'; c.lineWidth = 3; c.stroke(); c.restore(); }
+      G.flow(2, 9, u => G.along(BP, filt > .5 ? Math.min(u, .105) : u), .16, (x, y) => { G.glow(x, y, 26, '#bfe8ff', .65); G.dot(x, y, 10, '#eaf6ff', 9); });
+      c.strokeStyle = 'rgba(190,226,255,.55)'; c.lineWidth = 3; c.beginPath(); c.ellipse(906, 118, 76, 62, 0, 0, T); c.stroke(); c.globalAlpha *= .8; for (let i = 0; i < 7; i++) { c.beginPath(); c.arc(876 + (i % 3) * 30, 94 + Math.floor(i / 3) * 26, 17, .3 + i, 3.6 + i); c.stroke(); } c.restore(); }
+    G.label(AX - 20, AY, 'Right atrium', 230, 58, {fs: 17, col: '#cfe0ec'});
+    G.label(650, 188, 'Left atrium', 700, 72, {fs: 17, col: '#ffd0d0'});
+    G.label(98, 200, 'To the lungs', 86, 70, {fs: 15, col: '#bfc8ff'});
+    G.label(856, 362, 'To the body', 904, 306, {fs: 15, col: '#ffc0c0'});
+    G.label(344, 470, stuck > .5 ? 'What is left of the pumping chamber' : 'Right ventricle', 338, 572, {fs: 16, col: '#ffd0c0'});
+    if (stuck > .4) { G.label(300, (RING + LOW) / 2, 'Thin wall: this part now works as atrium', 150, 252, {fs: 16, col: '#ffd34a', a: stuck});
+      c.save(); c.globalAlpha *= stuck; G.arrow(262, RING + 6, 262, LOW - 6, '#ffd34a', 4); G.arrow(262, LOW - 6, 262, RING + 6, '#ffd34a', 4); G.text(262, (RING + LOW) / 2 - 10, '24 mm', {fs: 16, w: 700, col: '#ffd34a'}); c.restore(); }
+    if (S1 > .3) G.label(196, RING, 'True valve ring', 180, 212, {fs: 15, col: '#ffe8c0', a: S1});
+    if (S0 > .3) G.label(216, (RING + LOW) / 2 || RING + 30, peel > .5 ? 'Still glued to the muscle' : 'Peeled free: it hangs from the ring', 252, 572, {fs: 17, col: '#8affb0', a: S0});
+    if (hole * (1 - S5) > .3) G.label(SPX + 29, 171, 'Hole between the atria', 580, 74, {fs: 16, col: '#9fd8ff', a: hole * (1 - S5)});
+    if (S5 > .3) G.label(SPX + 29, 171, 'Hole closed with a patch', 580, 74, {fs: 16, col: '#8affb0', a: S5});
+    if (S4 > .3) G.label(906, 118, 'To the brain', 890, 236, {fs: 16, col: '#bfe6ff', a: S4});
+    if (leak * sys > .25) G.label(tipx - 70, LOW - 86, 'Blood runs back into the atrium', 426, 96, {fs: 17, col: '#ff9a8a', a: Math.min(1, leak * sys * 1.6)});
+    const n = G.step, hard = !(n === 3 && since >= 8), ra = n === 3 ? (hard ? 15 : 11) : n === 4 ? 14 : 12, la = 8, cross = n === 3 ? (hard ? 26 : 19) : n === 4 ? 22 : 0, sat = n === 5 ? 98 : n === 3 ? (hard ? 86 : 91) : n === 4 ? 88 : n ? 91 : 98;
+    const rows = n === 0 ? [['Week 5 to 12: the valve is being made', wt], ['Each leaflet is cut free from the muscle', wt], ['It ends up hanging from the true ring', g1]]
+      : n === 1 ? [['Valve 24 mm below the true ring', rd], ['8 mm/m\u00b2 or more makes the diagnosis', wt], ['SpO\u2082 ' + sat + '%', am]]
+      : n === 2 ? [['A large part of each beat goes backward', rd], ['Right atrium: big and stretched', am], ['SpO\u2082 ' + sat + '%', am]]
+      : n === 3 ? [[hard ? 'When she strains' : 'When she is calm', hard ? rd : g1], ['Right atrium ' + ra + ' mmHg, left atrium ' + la, ra > la + 4 ? rd : wt], [cross + ' of every 100 drops cross the hole', cross > 20 ? rd : am], ['SpO\u2082 ' + sat + '%', sat < 90 ? rd : am]]
+      : n === 4 ? [['An air filter belongs on every line', g1], ['A bubble that crosses goes to the brain', rd], ['A clot from a leg vein travels the same way', wt]]
+      : [['Leaflets freed and sewn at the true ring', g1], ['Hole closed, big atrium trimmed', g1], ['No blue blood crossing: SpO\u2082 98%', g1]];
+    G.readout(612, 430, 368, rows, 15); }});
 })();
