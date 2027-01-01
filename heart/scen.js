@@ -531,12 +531,12 @@ export const SCEN = [
  tx:[{label:'Pericardiectomy', set:{rhythm:'nsr', hr:84, mods:{}, vis:{dil:[0.05, 0, 0.05, 0], sept:0}, vit:{dbp:70, sbp:112, rr:16, hr:84, cvp:9, pad:12, paop:12, pas:28, ci:2.7}}, note:'The heart is freed: diastolic pressures fall and separate again.'}]},
 
 {id:'amyloid', g:'Pericardium, valves and muscle', title:'Cardiac amyloidosis (restrictive)', rhythm:'af', hr:88,
- vit:V({hr:88, sbp:96, dbp:62, spo2:95, cvp:16, pas:46, pad:24, paop:24, ci:2.0, rr:20}), lead:'II', mods:{lowVolt:true, qant:true}, vis:{sept:0.6, dil:[0.2, 0.05, 0.22, -0.1]}, view:'4ch',
+ vit:V({hr:88, sbp:96, dbp:62, spo2:95, cvp:16, pas:46, pad:24, paop:24, ci:2.0, co:3.86, rr:20}), lead:'II', mods:{lowVolt:true, qant:true}, vis:{sept:0.6, dil:[0.2, 0.05, 0.22, -0.1]}, view:'4ch',
  sum:'Misfolded protein (transthyretin in older men, or light chains from a plasma cell disorder) is laid down in the heart muscle. The walls look thick on echo yet the EKG voltage is low: the thickening is infiltrate, not muscle. The stiff ventricles fill poorly, the atria balloon and often fibrillate.',
  find:['Low QRS voltage despite thick walls on echo (voltage-mass mismatch), pseudo-infarct Q waves', 'Sparkling myocardium, apical sparing of longitudinal strain, biatrial enlargement', 'Raised JVP, edema, low BP; often bilateral carpal tunnel syndrome, spinal stenosis or biceps tendon rupture years earlier', 'Positive technetium pyrophosphate scan (transthyretin) or serum free light chains (AL)'],
  mgmt:['Cautious loop diuretics: preload-dependent ventricles', 'Transthyretin: tafamidis (stabilizer) or silencers; AL: chemotherapy with hematology', 'Anticoagulate AF regardless of CHA₂DS₂-VASc (high clot risk)'],
  watch:['Poor tolerance of beta blockers, calcium channel blockers and ACE inhibitors (hypotension, low output)', 'Digoxin binds to amyloid fibrils: toxicity at normal levels', 'Conduction disease and sudden death; heart block may need pacing'],
- tx:[{label:'Gentle diuresis and rate control', set:{hr:80, vit:{rr:16, hr:80, cvp:11, paop:18, pas:38, pad:18, spo2:97}}, note:'Small diuretic doses relieve congestion; overdoing it drops output in a stiff heart.'}]},
+ tx:[{label:'Gentle diuresis and rate control', set:{hr:80, vit:{rr:16, hr:80, cvp:11, paop:18, pas:38, pad:18, spo2:97, ci:2.0, co:3.86}}, note:'Small diuretic doses relieve congestion; overdoing it drops output in a stiff heart.'}]},
 
 {id:'peripartum', g:'Pericardium, valves and muscle', title:'Peripartum cardiomyopathy', rhythm:'stach', hr:118,
  vit:V({hr:118, sbp:96, dbp:62, spo2:89, cvp:12, pas:44, pad:26, paop:26, ci:1.9, co:3.7, svo2:54, rr:28}), lead:'V5', vis:{dil:[0.04, 0.06, 0.14, 0.3], kin:{lad:0.45, lcx:0.45, rca:0.5}}, view:'4ch',
