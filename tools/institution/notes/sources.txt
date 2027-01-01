@@ -1617,3 +1617,32 @@ aptitude15 | Donor platelets against clopidogrel and ticagrelor (Circ Cardiovasc
 tampvent26 | A tight heart sac and the ventilator, review (Rev Cardiovasc Med 2026) | https://pubmed.ncbi.nlm.nih.gov/42416561/
 tampfluid08 | 500 mL of fluid for a tight heart sac, 49 people (Circulation 2008) | https://pubmed.ncbi.nlm.nih.gov/18332261/
 surgthirty24 | 30 years of repairing torn walls in one hospital (Front Cardiovasc Med 2024) | https://pubmed.ncbi.nlm.nih.gov/38268854/
+firecause19 | Study of 285 deaths from the heart in US firefighters, 2019 | https://pubmed.ncbi.nlm.nih.gov/30567633/
+fireduty07 | Study of firefighters' deaths and their duties, 2007 | https://pubmed.ncbi.nlm.nih.gov/17377158/
+fireclot14 | Blood clotting before and after firefighting, 2014 | https://pubmed.ncbi.nlm.nih.gov/23924919/
+cogap97 | Finger sensor and carbon monoxide in 124 people, 1997 | https://pubmed.ncbi.nlm.nih.gov/9360570/
+coheart05 | The heart in 230 people with carbon monoxide poisoning, 2005 | https://pubmed.ncbi.nlm.nih.gov/15862427/
+dewfirst08 | First description of the de Winter EKG, 2008 | https://pubmed.ncbi.nlm.nih.gov/18987380/
+dewtwo09 | De Winter EKG in 35 of 1,890 people, 2009 | https://pubmed.ncbi.nlm.nih.gov/19620137/
+dewone26 | EKGs of 1,223 people with a heart attack or a threat of one, 2026 | https://pubmed.ncbi.nlm.nih.gov/41997533/
+dewsum26 | Collection of 105 people with a de Winter EKG, 2026 | https://pubmed.ncbi.nlm.nih.gov/42325690/
+dewiron26 | De Winter EKG in an Ironman athlete, with a review, 2026 | https://pubmed.ncbi.nlm.nih.gov/42222631/
+aivrpress11 | Blood pressure during AIVR in 128 people, 2011 | https://pubmed.ncbi.nlm.nih.gov/21764665/
+testohct22 | Testosterone, hematocrit and clots in 11,684 men, 2022 | https://pubmed.ncbi.nlm.nih.gov/35050717/
+steroiddk25 | Heart disease in men who used anabolic steroids, Denmark 2025 | https://pubmed.ncbi.nlm.nih.gov/39945117/
+steroidtwo26 | Testosterone treatment and misuse are not the same, 2026 | https://pubmed.ncbi.nlm.nih.gov/43068887/
+steroidstop15 | Men after stopping anabolic steroids, 2015 | https://pubmed.ncbi.nlm.nih.gov/25598171/
+testolab26 | US label of testosterone cypionate, 2026 | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=cfbb53d4-b868-4a28-8436-f9112eb01c39
+donate17 | Blood donors on testosterone, 2017 | https://pubmed.ncbi.nlm.nih.gov/28150363/
+apneaacs26 | Sleep apnea after a heart attack in 1,927 people, 2026 | https://pubmed.ncbi.nlm.nih.gov/41719768/
+cpapmi23 | Breathing mask at night and the heart, three trials, 2023 | https://pubmed.ncbi.nlm.nih.gov/37787793/
+firenfpa17 | US government report on a firefighter's death, 2017 | https://stacks.cdc.gov/view/cdc/163371
+wellens82 | 145 people with unstable pain and their T waves (Am Heart J 1982) | https://pubmed.ncbi.nlm.nih.gov/6121481/
+wellens89 | 180 people with this EKG and their arteries (Am Heart J 1989) | https://pubmed.ncbi.nlm.nih.gov/2784024/
+stunwave92 | T waves of a stunned front wall, day by day (J Cardiol 1992) | https://pubmed.ncbi.nlm.nih.gov/1339791/
+rarewave24 | Rare EKG pictures of the front artery, 641 people (J Electrocardiol 2024) | https://pubmed.ncbi.nlm.nih.gov/38823213/
+omen17 | Two people with Wellens syndrome, one on a treadmill (Cardiology 2017) | https://pubmed.ncbi.nlm.nih.gov/28196358/
+stresswell14 | A heart attack after a stress test with a medicine (Case Rep Emerg Med 2014) | https://pubmed.ncbi.nlm.nih.gov/25161778/
+leavemi07 | Leaving against advice after a heart attack (Am J Med 2007) | https://pubmed.ncbi.nlm.nih.gov/18060925/
+earlycath20 | Early or late picture of the arteries, 14 studies (Catheter Cardiovasc Interv 2020) | https://pubmed.ncbi.nlm.nih.gov/31111670/
+womsmoke11 | Smoking and the heart, women and men, 3.9 million people (Lancet 2011) | https://pubmed.ncbi.nlm.nih.gov/21839503/
