@@ -83,12 +83,12 @@ export const SCEN3 = [
  tx:[{label:'IVIG and aspirin', set:{hr:110, vit:{hr:110, sbp:98, dbp:58, ci:3.4, co:2.11, svr:'', rr:24}, vis:{inf:{lad:0}, kin:{lad:1}}}, note:'The fever settles within a day or two; early IVIG greatly lowers the chance of coronary aneurysms.'}]},
 
 {id:'dressler', g:'Pericardium, valves and muscle', title:'Fever and pleuritic pain 3 weeks after an MI: Dressler syndrome', rhythm:'stach', hr:104, st:'peri', lead:'II',
- vit:V({hr:104, sbp:122, dbp:74, spo2:96, rr:20, ci:3.0}), mods:{prDep:true, qant:true}, vis:{eff:0.3, kin:{lad:0.7}}, view:'front', layers:{peri:true},
+ vit:V({hr:104, sbp:122, dbp:74, spo2:96, rr:20, ci:3.0, co:5.1}), mods:{prDep:true, qant:true}, vis:{eff:0.3, kin:{lad:0.7}}, view:'front', layers:{peri:true},
  sum:'A 64-year-old had an anterior STEMI 3 weeks ago. Now fever, sharp chest pain worse on lying flat and better sitting forward, and a pericardial rub. Small effusion on echo.',
  find:['Post-cardiac injury syndrome: an immune reaction weeks after myocardial injury (MI, cardiac surgery, ablation or device implantation)', 'Diffuse concave ST elevation with PR depression; raised CRP; pericardial and sometimes pleural effusions', 'Different from early infarct-related pericarditis (days 1 to 3), which is over the infarct only'],
  mgmt:['Aspirin (preferred after MI) plus colchicine for 3 months', 'Avoid other NSAIDs and steroids soon after an MI (they impair scar healing)', 'Echo to follow the effusion'],
  watch:['Watch for tamponade if the effusion grows, especially on anticoagulants', 'Rule out reinfarction (troponin pattern) and stent thrombosis'],
- tx:[{label:'High-dose aspirin and colchicine', set:{st:null, hr:80, mods:{qant:true}, vit:{hr:80, sbp:120, dbp:72, rr:16}, vis:{eff:0.08, kin:{lad:0.7}}}, note:'The inflammation settles over days; the effusion shrinks.'}]},
+ tx:[{label:'High-dose aspirin and colchicine', set:{st:null, hr:80, mods:{qant:true}, vit:{hr:80, sbp:120, dbp:72, rr:16, co:5.1, svr:1290}, vis:{eff:0.08, kin:{lad:0.7}}}, note:'The inflammation settles over days; the effusion shrinks.'}]},
 
 {id:'pve', g:'Cardiac surgery and devices', title:'Fever 2 months after a valve replacement: prosthetic valve endocarditis', rhythm:'stach', hr:112, lead:'II',
  vit:V({hr:112, sbp:104, dbp:52, spo2:95, cvp:9, paop:18, ci:2.6, svo2:60, rr:22}), vis:{vegao:0.8, areg:0.5}, view:'lax',

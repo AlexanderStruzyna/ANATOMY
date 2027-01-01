@@ -10327,4 +10327,246 @@ S.push({id: 'emptypump', sim: 'heart', lv: 'Organ', title: 'The empty pump: a da
   }
 });
 
+
+// ---------------------------------------------------------------- Dressler: the sac that rubs, three weeks after the heart attack
+S.push({id: 'rubbingsac', sim: 'heart', lv: 'Organ', title: 'The rubbing sac: three weeks after the heart attack',
+  zin: 'myo-ap', zout: 'organ',
+  kw: /dressler|post.?cardiac injury|pericarditis|pericardial rub|colchicine|effusion|constrictive/i,
+  src: [['Seventy years of Dressler syndrome, looked at again: the old antibody story does not explain it on its own, and the inner alarm system (IL-1, the NLRP3 inflammasome) matters (Front Immunol 2026)', P('42978947')],
+    ['Colchicine added to aspirin in acute pericarditis: half as many went on to a second attack (NEJM 2013)', P('23992557')],
+    ['What a rub, the ECG and a small effusion mean, and how long to treat (ESC 2015)', P('26320112')],
+  ],
+  steps: [{t: 'Before: two layers that slide', d: '<b>What you see:</b> a cut through the front wall of her heart. On the muscle lies a thin shiny skin, then a gap holding about a tablespoon of clear fluid, then the outer sac.<br><b>What it does:</b> the two layers slide on that film with every beat, without a sound and without friction. The outer sac is tough and barely stretches: it holds the heart in place and limits how big it can get in one night.<br><b>Why it matters here:</b> everything that follows happens in that gap.'},
+    {t: 'Three weeks ago: the wall dies', d: '<b>What you see:</b> her front wall artery closed. The muscle right under the sac dies, and dying cells do not close quietly: they burst and spill their insides into the gap.<br><b>What that means:</b> proteins that normally never leave a cell are suddenly loose where the immune system can see them. Her stent opened the artery and saved the rest of the wall, but the pieces were already out.<br><b>What to do:</b> nothing at this point. This is the setup, not the illness.'},
+    {t: 'The week after: the alarm goes up', d: '<b>What you see:</b> a scavenging cell picks up one of those pieces and carries it to a lymph node, where cells that recognize it multiply and make Y-shaped antibodies, and T cells against it grow.<br><b>The other half of it:</b> the pieces also trip an alarm inside the local cells themselves, which pours out a signal called interleukin-1. The antibody story alone does not explain the illness, and the alarm explains why colchicine helps.<br><b>What to do:</b> still nothing to find at the bedside. It takes days to weeks to build, which is why this comes late.'},
+    {t: 'Week three: they reach the sac', d: '<b>What you see:</b> both layers are red, thickened and rough, with strands of fibrin standing up between them. The smooth slide has become a scrape, and that scrape is the <b>rub</b> you hear with a stethoscope: a scratchy sound, often in three parts with each beat.<br><b>What she feels:</b> sharp chest pain, worse lying flat and when she breathes in. Pulse <b>104</b>, temperature <b>100.9 °F</b>, pressure <b>122/74</b>, and the ECG shows ST elevation in almost every lead with the PR segment pushed down.<br><b>What to do:</b> this is not a second heart attack. Look at the shape: this ST is concave and everywhere, not in one artery\u2019s leads.'},
+    {t: 'A little fluid gathers', d: '<b>What you see:</b> the angry surfaces weep, and a thin layer of fluid collects in the gap, deepest behind the heart where there is room. Her echo calls it small.<br><b>Why she sits forward:</b> leaning forward lifts the sore layers a little apart and off the wall. It is the position she found by herself, and it is a clue.<br><b>What to do:</b> check that the heart still fills freely: no falling pressure with a breath in, no rising neck veins. Hers fills normally, so this is not tamponade; it is watched, not drained.'},
+    {t: 'Aspirin and colchicine', d: '<b>What you see:</b> aspirin quiets what the surfaces are making, and colchicine jams the internal scaffolding that a white cell needs to crawl, so fewer cells reach the gap and the alarm signal falls.<br><b>What changes:</b> over days the layers go pale and smooth again, the strands break down and the fluid shrinks. Pulse <b>80</b>, pressure <b>120/72</b>, no fever, and the rub fades.<br><b>Two warnings:</b> after a heart attack it is aspirin, not the other anti-inflammatories, and steroids are avoided early: both can get in the way of the scar healing. Colchicine is kept up for three months, because stopping early is how it comes back.'},
+    {t: 'Not her: when it never settles', d: '<b>What you see:</b> a different patient, for comparison. Months of inflammation turned the outer sac into a thick stiff shell, in places with chalk in it. The heart no longer fills against that shell: the chambers stop filling early, the neck veins stand up and the liver swells.<br><b>Why it is here:</b> it is the reason the three months of colchicine are taken seriously. Her sac is thin and her heart fills normally.<br><b>What to do in that patient:</b> the shell has to be cut away surgically; medicine does not soften it.'},
+  ],
+  draw(G) { const c = G.ctx, T = G.TAU, D = this.D = this.D || {step: -1, at: 0};
+    if (D.step !== G.step) { D.step = G.step; D.at = G.t; }
+    const since = G.t - D.at, n = G.step, sh = (a, b) => G.narrow ? b : a,
+      cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lp = (a, b, u) => a + (b - a) * u,
+      hs = i => { const v = Math.sin(i * 127.1 + 11.7) * 43758.5; return v - Math.floor(v); };
+    G.bg('#13101a', '#060409');
+    const LB = (x, y, t, lx, ly, o = {}) => G.label(x, y, t, lx, ly, G.clean ? Object.assign({}, o, {fs: (o.fs || 15) * 1.32}) : o);
+    const wt = '#e8eef4', g1 = '#5fe08a', rd = '#ff7a6a', am = '#ffd9a0', bl = '#9fd8ff',
+      MUS = '#9e2b38', DEAD = '#c2aea6', SKIN = '#f0e2cf', SAC = '#ddcdbd', ANG = '#d05a52', FLU = '#8fd2e8', SCAR = '#e9e6de';
+    const panel = (x, y, w, lines, ttl, col) => { const h = 22 + lines.length * 22 + (ttl ? 16 : 0);
+      c.fillStyle = 'rgba(8,14,22,.92)'; c.beginPath(); c.roundRect(x, y, w, h, 10); c.fill(); G.taken(x, y, w, h);
+      c.strokeStyle = G.rgba(col, .5); c.lineWidth = 1.5; c.stroke();
+      if (ttl) G.text(x + 12, y + 22, ttl, {al: 'left', fs: 12, col: col, raw: 1});
+      lines.forEach(([s, cc], i) => G.text(x + 12, y + (ttl ? 48 : 26) + i * 22, s, {al: 'left', fs: 13, col: cc || wt, raw: 1})); };
+    const tagt = (px, py, t, col, al, fs) => { const f = fs || 12,
+      bw = t.length * f * (G.clean ? .76 : .56) + 14, bh = f * (G.clean ? 1.5 : 1.25) + 8,
+      bx = al === 'right' ? px - bw + 7 : al === 'left' ? px - 7 : px - bw / 2;
+      c.fillStyle = 'rgba(6,10,18,.9)'; c.beginPath(); c.roundRect(bx, py - bh + 6, bw, bh, 6); c.fill();
+      G.text(px, py, t, {al: al, fs: f, col: col, raw: 1}); };
+    const arw = (x1, y1, x2, y2, col, w = 3) => { const a = Math.atan2(y2 - y1, x2 - x1), h = 7 + w;
+      c.strokeStyle = col; c.lineWidth = w; c.lineCap = 'round'; c.beginPath(); c.moveTo(x1, y1);
+      c.lineTo(x2 - Math.cos(a) * h * .6, y2 - Math.sin(a) * h * .6); c.stroke();
+      c.fillStyle = col; c.beginPath(); c.moveTo(x2, y2);
+      c.lineTo(x2 - Math.cos(a - .42) * h, y2 - Math.sin(a - .42) * h);
+      c.lineTo(x2 - Math.cos(a + .42) * h, y2 - Math.sin(a + .42) * h); c.closePath(); c.fill(); };
+    const hr = [76, 88, 82, 104, 104, 80, 92][n], per = 60 / hr, cyc = (G.t * hr / 60) % 1,
+      beat = cyc < .36 ? Math.sin(cyc / .36 * Math.PI) : 0, slide = Math.sin(cyc * T) * 1;
+
+    // one cut through the wall: muscle below, its thin skin, the gap, the outer sac
+    let X0 = sh(24, 16), X1 = sh(596, 598), CY = sh(344, 330), BOW = sh(30, 26), DEP = 180;
+    const base = x => CY + BOW * Math.pow((x - (X0 + X1) / 2) / ((X1 - X0) / 2), 2);
+    const band = (lo, hi, fill, line, dx = 0, lw = 1.4) => { c.beginPath();
+      for (let x = X0; x <= X1 + 5; x += 5) { const y = base(x) + lo(x - dx); x === X0 ? c.moveTo(x, y) : c.lineTo(x, y); }
+      for (let x = X1 + 5; x >= X0; x -= 5) c.lineTo(x, base(x) + hi(x - dx));
+      c.closePath(); if (fill) { c.fillStyle = fill; c.fill(); } if (line) { c.strokeStyle = line; c.lineWidth = lw; c.stroke(); } };
+    const K = () => ({gap: [18, 18, 18, 22, 40, 26, 9][n], sk: [15, 15, 15, 23, 20, 17, 15][n], pt: [26, 26, 26, 38, 32, 28, 54][n]});
+    const cut = (o) => { const gap = o.gap, sk = o.sk, pt = o.pt, dx = o.dx || 0, ang = o.ang || 0,
+      gf = x => gap * (o.tilt ? .45 + 1.05 * cl((x - X0) / (X1 - X0)) : 1),
+      Y1 = x => -sk, Y2 = x => -sk - gf(x), Y3 = x => -sk - gf(x) - pt,
+      rough = (x, amp) => amp * (Math.sin(x * .11 + 1.3) * .6 + Math.sin(x * .27) * .4);
+      band(x => 0, x => DEP, '#8c2733', null, dx);                                   // the muscle, cut open
+      c.save(); band(x => 0, x => DEP, null, null, dx); c.clip();
+      c.strokeStyle = 'rgba(255,186,176,.17)'; c.lineWidth = 1.6;
+      for (let j = 1; j <= 11; j++) { c.beginPath();
+        for (let x = X0 - 10; x <= X1 + 10; x += 8) { const y = base(x) + j * 15 + Math.sin(x * .05 + j) * 3;
+          x === X0 - 10 ? c.moveTo(x, y) : c.lineTo(x, y); } c.stroke(); }
+      if (o.dead) { const d0 = o.d0 == null ? X0 + (X1 - X0) * .2 : o.d0, d1 = o.d1 == null ? X0 + (X1 - X0) * .64 : o.d1,
+          mx2 = (d0 + d1) / 2, rx2 = (d1 - d0) / 2, my2 = base(mx2) + 20, ry2 = DEP * .52,
+          gr = c.createRadialGradient(mx2, my2 - ry2 * .3, 4, mx2, my2, Math.max(rx2, ry2));
+        gr.addColorStop(0, G.rgba(DEAD, .95 * o.dead)); gr.addColorStop(.62, G.rgba(DEAD, .88 * o.dead)); gr.addColorStop(1, G.rgba(DEAD, 0));
+        c.save(); c.translate(mx2, my2); c.scale(1, ry2 / rx2); c.translate(-mx2, -my2);
+        c.fillStyle = gr; c.beginPath(); c.arc(mx2, my2, rx2 * 1.05, 0, T); c.fill(); c.restore(); }
+      c.restore();
+      c.save(); band(Y2, Y1, null, null, 0); c.clip();                               // the gap and what is in it
+      c.fillStyle = '#24323c'; c.fillRect(X0, CY - 260, X1 - X0, 460);
+      c.fillStyle = G.rgba('#bde6f2', .3 + .34 * (o.fluid || 0)); c.fillRect(X0, CY - 260, X1 - X0, 460);
+      if (o.fluid) for (let i = 0; i < 16; i++) { const x = X0 + ((i * 97 + since * 9) % (X1 - X0)), y = base(x) - sk - gf(x) * (.3 + .5 * hs(i));
+        c.fillStyle = G.rgba('#d8f2fb', .5); c.beginPath(); c.arc(x, y, 1.6 + 1.4 * hs(i + 3), 0, T); c.fill(); }
+      c.restore();
+      band(x => Y1(x) + rough(x, ang * 3.4), x => 0, G.mix(SKIN, ANG, ang * .72), G.rgba('#fff0dd', .5), dx);   // the thin inner skin
+      if (!ang) { c.strokeStyle = 'rgba(255,255,255,.4)'; c.lineWidth = 2; c.beginPath();
+        for (let x = X0 + 20; x <= X1 - 20; x += 8) { const y = base(x) - sk + 2; x === X0 + 20 ? c.moveTo(x, y) : c.lineTo(x, y); } c.stroke(); }
+      band(Y3, x => Y2(x) - rough(x, ang * 3.4), o.scar ? SCAR : G.mix(SAC, ANG, ang * .6), G.rgba('#fff0dd', .45), 0);   // the outer sac
+      c.save(); band(Y3, Y2, null, null, 0); c.clip();
+      c.strokeStyle = G.rgba('#8a6f5c', .5); c.lineWidth = 1.2;
+      for (let j = 0; j < 3; j++) { c.beginPath();
+        for (let x = X0; x <= X1; x += 7) { const y = base(x) - sk - gf(x) - pt * (.25 + j * .28) + Math.sin(x * .07 + j * 2) * 1.6;
+          x === X0 ? c.moveTo(x, y) : c.lineTo(x, y); } c.stroke(); }
+      if (o.scar) for (let i = 0; i < 9; i++) { const x = X0 + 40 + i * (X1 - X0 - 80) / 8;       // chalk in a scarred sac
+        c.fillStyle = 'rgba(255,255,255,.75)'; c.beginPath(); c.ellipse(x, base(x) - sk - gf(x) - pt * .5, 7 + 5 * hs(i), 4, hs(i + 2), 0, T); c.fill(); }
+      c.restore();
+      for (let i = 0; i < 12; i++) { const x = X0 + 16 + i * (X1 - X0 - 32) / 11, y = base(x) - sk - gf(x) - pt - 9 - 6 * hs(i);   // fat outside the sac
+        c.fillStyle = 'rgba(232,206,140,.5)'; c.beginPath(); c.ellipse(x, y, 11 + 5 * hs(i + 1), 7 + 3 * hs(i), hs(i) * 2, 0, T); c.fill(); }
+      if (o.fib) for (let i = 0; i < 9; i++) { const x = X0 + 40 + i * (X1 - X0 - 80) / 8;        // fibrin standing up between the layers
+        const yb = base(x) - sk + 1, yt = base(x) - sk - gf(x) - 1;
+        c.strokeStyle = G.rgba('#f4e3cf', .85 * o.fib); c.lineWidth = 2.2; c.beginPath(); c.moveTo(x - dx, yb);
+        for (let k = 1; k <= 4; k++) { const f = k / 4; c.lineTo(lp(x - dx, x, f) + (k % 2 ? 4 : -4), lp(yb, yt, f)); } c.stroke(); }
+      if (o.rub) { for (let i = 0; i < 7; i++) { const x = X0 + 60 + i * (X1 - X0 - 120) / 6, y = base(x) - sk - gf(x) * .5;
+          const f = Math.abs(slide) * o.rub; c.strokeStyle = G.rgba('#ffd9a0', .25 + .55 * f); c.lineWidth = 1.6;
+          for (const dd of [-1, 1]) { c.beginPath(); c.moveTo(x + dd * 5, y - 5 * f); c.lineTo(x + dd * 12, y - 11 * f); c.stroke(); } } }
+      if (o.slide) { const sx = (X0 + X1) / 2, sy = base(sx);                                      // which way each layer goes
+        arw(sx - 46 + slide * 16, sy - sk - gf(sx) - 4, sx + 14 + slide * 16, sy - sk - gf(sx) - 4, G.rgba(bl, .9), 2.6);
+        arw(sx + 46 - slide * 16, sy - sk + 5, sx - 14 - slide * 16, sy - sk + 5, G.rgba(bl, .9), 2.6); }
+      return {top: x => base(x) - sk - gf(x) - pt, mid: x => base(x) - sk - gf(x) / 2, musc: x => base(x) + 10, gf};
+    };
+    const K0 = K(); let L = null;
+    if (n === 0) {                                                                    // before: two layers that slide
+      L = cut({gap: K0.gap, sk: K0.sk, pt: K0.pt, dx: slide * 7, slide: 1});
+      const mx = (X0 + X1) / 2;
+      LB(mx - 150, base(mx - 150) - K0.sk / 2, 'Thin shiny skin on the muscle', sh(40, 30), sh(120, 116), {col: SKIN, fs: 14});
+      LB(mx + 130, L.mid(mx + 130), 'A tablespoon of clear fluid in the gap', sh(330, 300), sh(120, 124), {col: bl, fs: 14});
+      LB(mx - 60, L.top(mx - 60) - 4, 'The tough outer sac', sh(40, 30), sh(470, 486), {col: SAC, fs: 14});
+      if (!G.clean) panel(sh(330, 300), sh(440, 438), sh(256, 256), [['They slide with every beat', wt], ['No friction, no sound', g1]], 'Working properly', am);
+    } else if (n === 1) {                                                             // three weeks ago: the wall dies
+      const gr = cl((since - .4) / 3.2);
+      L = cut({gap: K0.gap, sk: K0.sk, pt: K0.pt, dx: slide * 5, dead: gr});
+      const ax = X0 + (X1 - X0) * .42, ay = base(ax) - K0.sk - 12;                    // her front artery, with the stent in it
+      c.fillStyle = '#8c2733'; c.beginPath(); c.ellipse(ax, ay, 21, 17, 0, 0, T); c.fill();
+      c.fillStyle = '#44090f'; c.beginPath(); c.ellipse(ax, ay, 13, 10, 0, 0, T); c.fill();
+      c.strokeStyle = '#cfd9e2'; c.lineWidth = 1.8; for (let i = 0; i < 5; i++) { const a = i / 5 * T;
+        c.beginPath(); c.arc(ax, ay, 12, a, a + .5); c.stroke(); }
+      for (let i = 0; i < 16; i++) { const u = cl((since - .3 - i * .17) / 1.5), x = X0 + (X1 - X0) * (.24 + .36 * hs(i));  // cells burst and their pieces float off
+        if (u <= 0) continue; const y0 = base(x) + 8 + 10 * hs(i + 5), y = y0 - u * (24 + 26 * hs(i + 2));
+        if (u < .35) { c.strokeStyle = G.rgba('#7a5a4e', .95); c.lineWidth = 2.2;
+          c.beginPath(); c.arc(x, y0, 9 * (1 + u * 2), 0, T); c.stroke(); }
+        else { c.fillStyle = G.rgba('#f7ece2', .95 - .25 * u); c.strokeStyle = G.rgba('#8a6a5a', .8); c.lineWidth = 1.2; c.beginPath();
+          for (let k = 0; k < 5; k++) { const a = k / 5 * T, r = 4 + 2.4 * hs(i + k);
+            k ? c.lineTo(x + Math.cos(a) * r, y + Math.sin(a) * r) : c.moveTo(x + Math.cos(a) * r, y + Math.sin(a) * r); }
+          c.closePath(); c.fill(); c.stroke(); } }
+      LB(ax + 4, ay - 12, 'The artery that closed, now stented', sh(300, 300), sh(116, 116), {col: wt, fs: 14});
+      LB(X0 + (X1 - X0) * .42, base(X0 + (X1 - X0) * .42) + 44, 'Muscle under the sac dies', sh(40, 30), sh(470, 480), {col: DEAD, fs: 14});
+      if (!G.clean) panel(sh(336, 300), sh(426, 430), sh(252, 252), [['Dying cells burst', wt], ['Their insides spill into the gap', am]], 'What nobody feels yet', am);
+    } else if (n === 2) {                                                             // the alarm goes up
+      X1 = sh(300, 290); BOW = sh(14, 12); CY = sh(196, 182); DEP = 122;
+      L = cut({gap: 18, sk: 15, pt: 24, dx: slide * 4, dead: 1, d0: X0 + 40, d1: X1 - 20});
+      const px = X1 - 86, py = base(X1 - 86) - 26;
+      c.fillStyle = '#f2e2d6'; c.beginPath();                                          // the piece of a dead cell
+      for (let k = 0; k < 5; k++) { const a = k / 5 * T, r = 6; k ? c.lineTo(px + Math.cos(a) * r, py + Math.sin(a) * r) : c.moveTo(px + Math.cos(a) * r, py + Math.sin(a) * r); }
+      c.closePath(); c.fill();
+      const tx = X0 + 70 + cl(since / 3) * (sh(300, 260) - X0 - 70), ty = py + cl(since / 3) * sh(150, 180);   // a scavenging cell carries it
+      c.fillStyle = '#9ad3b4'; c.beginPath();
+      for (let k = 0; k < 12; k++) { const a = k / 12 * T, r = 16 + (k % 2 ? 9 : 0);
+        k ? c.lineTo(tx + Math.cos(a) * r, ty + Math.sin(a) * r) : c.moveTo(tx + Math.cos(a) * r, ty + Math.sin(a) * r); }
+      c.closePath(); c.fill(); c.fillStyle = '#2c5742'; c.beginPath(); c.arc(tx + 3, ty, 6, 0, T); c.fill();
+      c.fillStyle = '#f2e2d6'; c.beginPath(); c.arc(tx - 6, ty - 4, 4.5, 0, T); c.fill();
+      arw(px + 10, py + 6, tx - 22, ty - 14, G.rgba(wt, .5), 2);
+      const nx = sh(446, 300), ny = sh(402, 424), nr = sh(104, 88);                     // the lymph node
+      c.fillStyle = '#6f5ea8'; c.beginPath(); c.ellipse(nx, ny, nr, nr * .72, -.2, 0, T); c.fill();
+      c.strokeStyle = 'rgba(230,220,255,.45)'; c.lineWidth = 1.6; c.stroke();
+      c.fillStyle = '#58498a'; c.beginPath(); c.ellipse(nx - nr * .3, ny + 6, nr * .34, nr * .3, 0, 0, T); c.fill();
+      for (let i = 0; i < 7; i++) { const a = i / 7 * T + since * .25, r = nr * (.3 + .38 * hs(i));  // cells that know it, multiplying
+        const bx = nx + Math.cos(a) * r, by = ny + Math.sin(a) * r * .7;
+        c.fillStyle = i % 2 ? '#cfe6ff' : '#ffe6b8'; c.beginPath(); c.arc(bx, by, 9 + 2 * Math.sin(since * 2 + i), 0, T); c.fill();
+        if (i % 2) { c.strokeStyle = '#eaf4ff'; c.lineWidth = 2.2;                      // Y-shaped antibodies
+          c.beginPath(); c.moveTo(bx + 12, by); c.lineTo(bx + 20, by); c.moveTo(bx + 20, by); c.lineTo(bx + 26, by - 6); c.moveTo(bx + 20, by); c.lineTo(bx + 26, by + 6); c.stroke(); } }
+      arw(tx + 20, ty + 16, nx - nr * .7, ny - nr * .6, G.rgba(wt, .45), 2);
+      { const ix = X1 - 26, iy = base(X1 - 26) - 78;                                    // and the alarm inside the local cells
+        c.fillStyle = G.rgba('#ff9a52', .25 + .2 * Math.sin(since * 3)); c.beginPath();
+        for (let k = 0; k < 16; k++) { const a = k / 16 * T, r = (k % 2 ? 26 : 15) * (1 + .08 * Math.sin(since * 3));
+          k ? c.lineTo(ix + Math.cos(a) * r, iy + Math.sin(a) * r) : c.moveTo(ix + Math.cos(a) * r, iy + Math.sin(a) * r); }
+        c.closePath(); c.fill();
+        G.text(ix, iy + 5, 'IL-1', {al: 'center', fs: sh(13, 12), col: '#ffb877', raw: 1}); }
+      LB(tx, ty + 20, 'A scavenging cell carries a piece away', sh(30, 22), sh(214, 214), {col: '#9ad3b4', fs: 14});
+      LB(nx, ny - nr * .8, 'Cells that recognize it multiply here', sh(344, 300), sh(470, 486), {col: '#cfe6ff', fs: 14});
+      if (!G.clean) panel(sh(26, 22), sh(472, 470), sh(270, 270), [['The antibody story is not all of it', wt], ['The alarm is why colchicine helps', g1]], 'Two things at once', am);
+    } else if (n === 3) {                                                             // week three: the rub
+      L = cut({gap: K0.gap, sk: K0.sk, pt: K0.pt, dx: slide * 9, ang: 1, fib: 1, rub: 1});
+      const sx = (X0 + X1) / 2;
+      { const hx = sh(520, 524), hy = sh(120, 104);                                    // what you hear: three scratches a beat
+        c.strokeStyle = G.rgba(am, .8); c.lineWidth = 2;
+        for (let i = 0; i < 3; i++) { const on = (cyc > [.05, .3, .62][i] && cyc < [.05, .3, .62][i] + .12);
+          c.beginPath(); c.arc(hx, hy, 12 + i * 11, -.9, .9); c.strokeStyle = G.rgba(am, on ? .95 : .25); c.stroke(); }
+        tagt(hx - 26, hy + 48, 'three scratches a beat', am, 'right', sh(12, 11.5)); }
+      LB(sx - 120, L.mid(sx - 120), 'Rough surfaces scrape instead of sliding', sh(36, 26), sh(120, 116), {col: ANG, fs: 14});
+      LB(sx + 96, L.mid(sx + 96) - 2, 'Fibrin strands stand up between the layers', sh(336, 300), sh(470, 486), {col: SKIN, fs: 14});
+      LB(sx - 40, L.top(sx - 40) - 6, 'Both layers red and swollen', sh(36, 26), sh(540, 546), {col: ANG, fs: 14});
+    } else if (n === 4) {                                                             // a little fluid
+      const lean = cl((since - 3.2) / 1.2);
+      L = cut({gap: K0.gap + lean * 6, sk: K0.sk, pt: K0.pt, dx: slide * 5, ang: .8 - .2 * lean, fib: .5, tilt: 1, fluid: 1});
+      const sx = (X0 + X1) / 2;
+      { const ix = sh(500, 506), iy = sh(130, 112), ir = sh(52, 46);                    // where it pools: the heart from below
+        c.fillStyle = '#7a2330'; c.beginPath(); c.ellipse(ix, iy, ir * .78, ir * .86, 0, 0, T); c.fill();
+        c.strokeStyle = G.rgba(SAC, .8); c.lineWidth = 3; c.beginPath(); c.ellipse(ix, iy, ir, ir * 1.04, 0, 0, T); c.stroke();
+        c.fillStyle = G.rgba(FLU, .55); c.beginPath(); c.ellipse(ix, iy + 4, ir * .94, ir * .98, 0, .55, Math.PI - .55); c.fill();
+        tagt(ix, iy + ir + sh(22, 20), 'deepest at the back', bl, 'center', sh(12, 11.5)); }
+      if (lean > .05) tagt(sh(336, 300), sh(512, 530), 'leaning forward lifts them apart', g1, 'center', sh(13, 12));
+      LB(sx + 120, L.mid(sx + 120), 'A thin layer of fluid, more toward the back', sh(336, 300), sh(120, 120), {col: bl, fs: 14});
+      LB(sx - 130, L.mid(sx - 130), 'Still only a small amount', sh(36, 26), sh(470, 486), {col: wt, fs: 14});
+      if (!G.clean) panel(sh(26, 22), sh(440, 438), sh(252, 252), [['The heart still fills freely', g1], ['No tamponade: watched, not drained', g1]], 'What it is not', am);
+    } else if (n === 5) {                                                             // aspirin and colchicine
+      const on = cl((since - 1.2) / 3);
+      L = cut({gap: K0.gap + 6 - 6 * on, sk: K0.sk, pt: K0.pt, dx: slide * 7, ang: .85 - .8 * on, fib: .7 - .7 * on, fluid: .6 - .5 * on, slide: on > .6 ? 1 : 0});
+      const vx = X0 + (X1 - X0) * .3, vy = base(vx) + 62;                               // a small vessel in the muscle
+      c.strokeStyle = '#6a1822'; c.lineWidth = 26; c.lineCap = 'round';
+      c.beginPath(); c.moveTo(vx - 78, vy); c.lineTo(vx + 78, vy - 6); c.stroke();
+      c.strokeStyle = '#3a0a10'; c.lineWidth = 15; c.beginPath(); c.moveTo(vx - 78, vy); c.lineTo(vx + 78, vy - 6); c.stroke();
+      { const wx = vx + 10, wy = vy - 9;                                                 // a white cell that can no longer crawl out
+        c.fillStyle = '#eef4fb'; c.beginPath(); c.arc(wx, wy, 13, 0, T); c.fill();
+        c.fillStyle = '#9fb4cc'; c.beginPath(); c.arc(wx - 3, wy - 2, 6, 0, T); c.fill();
+        c.strokeStyle = G.rgba('#7f93ab', .9); c.lineWidth = 1.6;
+        for (let i = 0; i < 4; i++) { const a = i / 4 * T + .4;                           // its scaffolding, in pieces
+          c.beginPath(); c.moveTo(wx + Math.cos(a) * 5, wy + Math.sin(a) * 5); c.lineTo(wx + Math.cos(a) * 9, wy + Math.sin(a) * 9); c.stroke(); }
+        c.strokeStyle = G.rgba(rd, .9); c.lineWidth = 2.6;
+        c.beginPath(); c.moveTo(wx - 12, wy - 22); c.lineTo(wx + 12, wy - 40); c.moveTo(wx + 12, wy - 22); c.lineTo(wx - 12, wy - 40); c.stroke(); }
+      { const px2 = sh(470, 470), py2 = sh(432, 452);                                    // the two pills
+        c.fillStyle = '#f0ece4'; c.beginPath(); c.arc(px2, py2, 19, 0, T); c.fill();
+        c.strokeStyle = '#bdb6aa'; c.lineWidth = 1.6; c.stroke();
+        c.beginPath(); c.moveTo(px2 - 13, py2); c.lineTo(px2 + 13, py2); c.stroke();
+        G.text(px2, py2 + 36, 'aspirin', {al: 'center', fs: sh(12, 11.5), col: wt, raw: 1});
+        c.save(); c.translate(px2 + 78, py2); c.rotate(-.35);
+        c.fillStyle = '#efe6fb'; c.beginPath(); c.roundRect(-25, -11, 50, 22, 11); c.fill();
+        c.save(); c.beginPath(); c.rect(-25, -11, 25, 22); c.clip();
+        c.fillStyle = '#b98ede'; c.beginPath(); c.roundRect(-25, -11, 50, 22, 11); c.fill(); c.restore();
+        c.strokeStyle = 'rgba(70,40,100,.4)'; c.lineWidth = 1.2; c.beginPath(); c.roundRect(-25, -11, 50, 22, 11); c.stroke(); c.restore();
+        G.text(px2 + 78, py2 + 36, 'colchicine', {al: 'center', fs: sh(12, 11.5), col: '#d9bef5', raw: 1}); }
+      LB(vx + 22, vy - 30, 'White cells can no longer crawl in', sh(36, 26), sh(120, 116), {col: wt, fs: 14});
+      LB((X0 + X1) / 2 + 60, L.mid((X0 + X1) / 2 + 60), on > .5 ? 'Surfaces pale and smooth again' : 'Still rough', sh(330, 300), sh(470, 486), {col: on > .5 ? g1 : ANG, fs: 14});
+    } else {                                                                          // not her: the stiff shell
+      L = cut({gap: K0.gap, sk: K0.sk, pt: K0.pt, dx: slide * 2, scar: 1});
+      const sx = (X0 + X1) / 2;
+      for (let i = 0; i < 4; i++) { const x = X0 + 90 + i * (X1 - X0 - 180) / 3;        // the muscle cannot push out against it
+        arw(x, base(x) + 34, x, base(x) - K0.sk - K0.gap - K0.pt + 6, G.rgba(rd, .75), 2.6);
+        c.strokeStyle = G.rgba(rd, .8); c.lineWidth = 3;
+        c.beginPath(); c.moveTo(x - 12, base(x) - K0.sk - K0.gap - K0.pt - 6); c.lineTo(x + 12, base(x) - K0.sk - K0.gap - K0.pt - 6); c.stroke(); }
+      tagt(sh(92, 76), sh(96, 86), 'Not her', rd, 'center', sh(15, 14));
+      LB(sx - 30, base(sx - 30) - K0.sk - K0.gap - K0.pt / 2, 'Thick stiff shell, chalk in places', sh(36, 26), sh(120, 116), {col: SCAR, fs: 14});
+      LB(sx + 120, base(sx + 120) + 40, 'The heart cannot fill against it', sh(336, 300), sh(470, 486), {col: rd, fs: 14});
+      if (!G.clean) panel(sh(26, 22), sh(440, 442), sh(268, 268), [['Months of inflammation did this', wt], ['Only surgery takes it off', am]], 'A different patient', am);
+    }
+    const beats = [];                                                                 // her strip
+    for (let k = 0; k < 26; k++) { const tt = D.at + (Math.floor((G.t - D.at) / per) - k) * per;
+      if (tt > 0) beats.push({t: tt, p: 1, st: [0, .34, .06, .14, .14, .04, .02][n], q: [0, 0, .4, .4, .4, .4, 0][n], tw: n === 3 || n === 4 ? 1.15 : 1}); }
+    G.ecg(620, 44, 356, 180, beats, ['Before any of it: her normal', 'That day: front wall injury', 'A week later: Q waves, ST settling',
+      'ST up in almost every lead, PR pushed down', 'Same picture, pulse 104', 'Settling, pulse 80', 'Another patient, for comparison'][n]);
+    const rows = [[['Pulse 76, 118/72', wt], ['No pain, no fever', g1], ['About 25 mL of fluid', wt], ['Two layers, no friction', g1]],
+      [['Front wall artery closed', rd], ['Stent opened it the same day', g1], ['Cells under the sac died', rd], ['Nothing to feel yet', wt]],
+      [['Days to weeks of build-up', am], ['Antibodies and T cells multiply', wt], ['IL-1 alarm from the cells', am], ['Still nothing at the bedside', wt]],
+      [['Pulse 104', rd], ['Temperature 100.9 \u00b0F', rd], ['Pressure 122/74', wt], ['Rub heard at the left sternal edge', am], ['Sharp pain, worse lying flat', rd]],
+      [['Small effusion on echo', am], ['Pressure 122/74', wt], ['No pulsus paradoxus', g1], ['Neck veins flat, fills freely', g1]],
+      [['Pulse 80, 120/72', g1], ['No fever, rub fading', g1], ['Aspirin, not other NSAIDs', am], ['Colchicine for three months', am]],
+      [['Not her: another patient', rd], ['Sac thick and stiff', rd], ['Neck veins up, liver big', rd], ['Surgery to cut it away', am]]][n];
+    G.readout(620, 262, 356, G.clean ? rows.slice(0, 3) : rows, 15);
+  }
+});
+
 })();

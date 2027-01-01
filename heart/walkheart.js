@@ -587,6 +587,52 @@
     if (G.lab) lbl(G, 560 - 110 * u, 600 - 100 * u, 'Needle from below the xiphoid toward the left shoulder, under echo: tip stops in the fluid, not the muscle', 330, 100, G.k(.5, 1.5));
     G.title(p.title || 'Pericardiocentesis: removing even 50–100 mL drops the pressure in the sac and the right heart fills again');
   };
+  A.tx_sacquiet = (G, p) => {                                                        // pericarditis: the two layers calm down
+    G.bg('#1a1418', '#060407');
+    const c = G.ctx, f = G.k(.8, 5.5), X0 = 40, X1 = 960, CY = 330, BOW = 30,
+      base = x => CY + BOW * Math.pow((x - (X0 + X1) / 2) / ((X1 - X0) / 2), 2),
+      sk = 26, gap = 54 - 30 * f, pt = 46, ang = 1 - f,
+      band = (lo, hi, fill, line) => { c.beginPath();
+        for (let x = X0; x <= X1 + 4; x += 6) { const y = base(x) + lo(x); x === X0 ? c.moveTo(x, y) : c.lineTo(x, y); }
+        for (let x = X1 + 4; x >= X0; x -= 6) c.lineTo(x, base(x) + hi(x));
+        c.closePath(); if (fill) { c.fillStyle = fill; c.fill(); } if (line) { c.strokeStyle = line; c.lineWidth = 1.8; c.stroke(); } },
+      rough = x => ang * 4 * (Math.sin(x * .09 + 1.3) * .6 + Math.sin(x * .23) * .4);
+    band(() => 0, () => 300, '#8c2733', null);                                       // the muscle
+    c.save(); band(() => 0, () => 300, null, null); c.clip();
+    c.strokeStyle = 'rgba(255,186,176,.16)'; c.lineWidth = 2;
+    for (let j = 1; j <= 7; j++) { c.beginPath(); for (let x = X0 - 10; x <= X1 + 10; x += 10) { const y = base(x) + j * 34 + Math.sin(x * .04 + j) * 4; x === X0 - 10 ? c.moveTo(x, y) : c.lineTo(x, y); } c.stroke(); }
+    c.restore();
+    band(x => -sk - gap, x => -sk, '#24323c', null);                                  // the gap and its fluid
+    band(x => -sk - gap, x => -sk, `rgba(180,224,242,${.34 - .12 * f})`, null);
+    band(x => -sk + rough(x), () => 0, G.mix('#f0e2cf', '#d05a52', ang * .72), 'rgba(255,240,221,.5)');     // the thin inner skin
+    band(x => -sk - gap - pt, x => -sk - gap - rough(x), G.mix('#ddcdbd', '#d05a52', ang * .6), 'rgba(255,240,221,.45)');   // the outer sac
+    for (let i = 0; i < 11; i++) { const x = X0 + 60 + i * (X1 - X0 - 120) / 10, yb = base(x) - sk, yt = base(x) - sk - gap;  // fibrin, breaking down
+      if (ang < .12) continue; c.strokeStyle = `rgba(244,227,207,${.85 * ang})`; c.lineWidth = 3; c.beginPath(); c.moveTo(x, yb);
+      for (let k = 1; k <= 4; k++) c.lineTo(x + (k % 2 ? 7 : -7), yb + (yt - yb) * k / 4); c.stroke(); }
+    for (let i = 0; i < 14; i++) { const x = X0 + 30 + i * (X1 - X0 - 60) / 13, y = base(x) - sk - gap - pt - 16 - 10 * ((i * 7) % 5) / 5;   // fat outside
+      c.fillStyle = 'rgba(232,206,140,.5)'; c.beginPath(); c.ellipse(x, y, 20, 12, (i % 3) * .4, 0, TAU); c.fill(); }
+    { const vx = 300, vy = base(300) + 150;                                           // a white cell that can no longer crawl in
+      c.strokeStyle = '#6a1822'; c.lineWidth = 46; c.lineCap = 'round'; c.beginPath(); c.moveTo(vx - 150, vy); c.lineTo(vx + 150, vy - 10); c.stroke();
+      c.strokeStyle = '#3a0a10'; c.lineWidth = 27; c.beginPath(); c.moveTo(vx - 150, vy); c.lineTo(vx + 150, vy - 10); c.stroke();
+      c.fillStyle = '#eef4fb'; c.beginPath(); c.arc(vx + 20, vy - 14, 24, 0, TAU); c.fill();
+      c.fillStyle = '#9fb4cc'; c.beginPath(); c.arc(vx + 14, vy - 18, 11, 0, TAU); c.fill();
+      c.strokeStyle = 'rgba(127,147,171,.9)'; c.lineWidth = 2.6;
+      for (let i = 0; i < 4; i++) { const a = i / 4 * TAU + .4; c.beginPath(); c.moveTo(vx + 20 + Math.cos(a) * 9, vy - 14 + Math.sin(a) * 9); c.lineTo(vx + 20 + Math.cos(a) * 17, vy - 14 + Math.sin(a) * 17); c.stroke(); }
+      c.strokeStyle = `rgba(255,122,106,${.4 + .6 * f})`; c.lineWidth = 5;
+      c.beginPath(); c.moveTo(vx + 2, vy - 54); c.lineTo(vx + 38, vy - 86); c.moveTo(vx + 38, vy - 54); c.lineTo(vx + 2, vy - 86); c.stroke(); }
+    { const px = 690, py = base(690) + 150;                                           // the two medicines
+      c.fillStyle = '#f0ece4'; c.beginPath(); c.arc(px, py, 30, 0, TAU); c.fill();
+      c.strokeStyle = '#bdb6aa'; c.lineWidth = 2; c.stroke(); c.beginPath(); c.moveTo(px - 20, py); c.lineTo(px + 20, py); c.stroke();
+      G.text(px, py + 52, 'aspirin', {fs: 14, col: '#e8eef4'});
+      c.save(); c.translate(px + 120, py); c.rotate(-.35);
+      c.fillStyle = '#efe6fb'; c.beginPath(); c.roundRect(-38, -17, 76, 34, 17); c.fill();
+      c.save(); c.beginPath(); c.rect(-38, -17, 38, 34); c.clip(); c.fillStyle = '#b98ede'; c.beginPath(); c.roundRect(-38, -17, 76, 34, 17); c.fill(); c.restore();
+      c.strokeStyle = 'rgba(70,40,100,.4)'; c.lineWidth = 1.6; c.beginPath(); c.roundRect(-38, -17, 76, 34, 17); c.stroke(); c.restore();
+      G.text(px + 120, py + 52, 'colchicine', {fs: 14, col: '#d9bef5'}); }
+    if (G.lab) { lbl(G, 560, base(560) - sk - gap / 2, f > .5 ? 'Surfaces pale and smooth again, the fluid shrinking' : 'Red, rough, strands between the layers', 640, 120, G.k(.4, 1.4));
+      lbl(G, 320, base(320) + 136, 'Colchicine jams the scaffolding a white cell needs to crawl', 230, 560, G.k(1, 2)); }
+    G.title(p.title || 'Aspirin quiets what the inflamed surfaces make, colchicine keeps white cells from crawling in: the layers calm down, the strands break up and the fluid shrinks');
+  };
   A.tx_mcs = (G, p) => {
     G.bg('#141822', '#05070c');
     const k = p.kind || 'iabp', c = G.ctx, ph = (G.t * 80 / 60) % 1, dia = ph > .45;
@@ -768,7 +814,7 @@
       [/Transfuse|blood products/i, 'tx_fluids', {blood: 1}], [/fluid|Lie flat/i, 'tx_fluids', {}],
       [/Diures|furosemide|diuretic/i, 'tx_diuretic', {}], [/dialysis/i, 'tx_generic', {drug: 'Dialysis', title: 'Dialysis removes urea and fluid: the uremic inflammation settles'}],
       [/nitro|nitroprusside|nicardipine|phentolamine|afterload|nitroglycerin|vasodilator|nitric oxide/i, 'tx_vasodil', {}],
-      [/Antibiotic|ceftriaxone/i, 'tx_abx', {}], [/Heparin|Anticoag|aspirin|antiplatelet|IVIG/i, 'tx_antiplt', {}],
+      [/Antibiotic|ceftriaxone/i, 'tx_abx', {}], [/colchicine/i, 'tx_sacquiet', {}], [/Heparin|Anticoag|aspirin|antiplatelet|IVIG/i, 'tx_antiplt', {}],
     ];
     for (const [re, a, p] of R) if (re.test(L)) { const q = Object.assign({}, p); if (a === 'tx_vasodil') { if (/phentolamine/i.test(L)) Object.assign(q, {drug: 'Phentolamine', l1: 'Blocks alpha-1 receptors: the squeezed arterioles relax', l2: 'BP falls within minutes', l3: 'Then a beta-blocker can be added safely'}); else if (/nitric oxide/i.test(L)) Object.assign(q, {drug: 'Inhaled nitric oxide', l1: 'Reaches only ventilated alveoli', l2: 'Relaxes pulmonary arteries: RV afterload falls', l3: 'No drop in systemic BP'}); else if (/nicardipine|nitroprusside/i.test(L)) Object.assign(q, {drug: /nicardipine/i.test(L) ? 'Nicardipine' : 'Nitroprusside', l1: 'Arterial dilator: afterload falls', l2: 'The LV ejects more easily', l3: 'Titrate to the BP target'}); } if (a === 'device') q.kind = DEVK[s.id] || 'pacefail'; if (a === 'tx_pressor' && /\bepinephrine/i.test(L)) q.drug = 'Epinephrine'; if (a === 'tx_pressor' && /phenylephrine/i.test(L)) q.drug = 'Phenylephrine'; return [a, q]; }
     return ['tx_generic', {drug: L.split(/[,(]/)[0]}];
