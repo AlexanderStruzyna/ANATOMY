@@ -56,13 +56,14 @@ export const SCEN = [
  tx:[{label:'Primary PCI with stent', set:{hr:80, st:null, vit:{rr:16, hr:80}, vis:{inf:{lcx:0.4}, kin:{lcx:0.6}, clot:[], stent:['lcx']}}, note:'Flow restored.'}]},
 
 {id:'nstemi', g:'Acute coronary syndromes', title:'NSTEMI / unstable angina (subendocardial ischemia)', rhythm:'stach', hr:102,
- vit:V({rr:20, hr:102, sbp:146, dbp:88, spo2:96, cvp:7, paop:14, svo2:66}), st:'isch', lead:'V5',
- vis:{inf:{lad:0.35, lcx:0.3}, kin:{lad:0.7, lcx:0.75}}, view:'left',
+ vit:V({rr:20, hr:102, sbp:146, dbp:88, spo2:96, cvp:7, paop:14, co:5.1, ci:2.9, svo2:66}), st:'isch', lead:'V5',
+ vis:{inf:{lcx:0.4}, kin:{lcx:0.7}}, view:'left',
  sum:'Partial blockage and supply-demand mismatch starve the inner layer of the LV. No ST elevation; troponin decides NSTEMI versus unstable angina.',
  find:['Horizontal or downsloping ST depression, T wave inversion; ST elevation in aVR with widespread depression suggests left main or multivessel disease', 'Rising troponin'],
  mgmt:['Aspirin, P2Y12 inhibitor, anticoagulation, beta-blocker if no heart failure or shock, high-intensity statin', 'Nitroglycerin for pain', 'Early invasive strategy (within 24 h) for high-risk patients; immediate angiography if unstable'],
  watch:['Refractory pain, hemodynamic instability or arrhythmia means immediate cath'],
- tx:[{label:'Nitroglycerin and beta-blocker', set:{rhythm:'nsr', hr:76, st:null, vit:{rr:16, hr:76, sbp:124, dbp:76}, vis:{inf:{lad:0.1, lcx:0.1}, kin:{lad:0.95, lcx:0.95}}}, note:'Demand falls, ischemia settles. Angiography still follows.'}]},
+ tx:[{label:'Nitroglycerin and beta-blocker', set:{rhythm:'nsr', hr:76, st:null, vit:{rr:16, hr:76, sbp:124, dbp:76}, vis:{inf:{lcx:0.12}, kin:{lcx:0.92}}}, note:'Demand falls and the pause between beats lengthens, so the inner layer drinks for longer. The work of each minute falls from 102 x 146 to 76 x 124. Angiography still follows.'},
+     {label:'Angiogram the next morning, stent in the circumflex', set:{rhythm:'nsr', hr:72, st:null, vit:{rr:16, hr:72, sbp:126, dbp:74, spo2:97, cvp:6, paop:10, co:5.3, ci:3.0, svr:1290, svo2:70}, vis:{inf:{lcx:0}, kin:{lcx:1}, stent:['lcx']}}, note:'In at the right wrist. The tight spot in the circumflex is opened and stented; the inner layer of the side wall is fed again.'}]},
 
 {id:'cshock', g:'Shock and hemodynamics', title:'Cardiogenic shock after large anterior MI', rhythm:'stach', hr:118,
  vit:V({hr:118, sbp:78, dbp:54, spo2:89, cvp:14, pas:46, pad:28, paop:28, co:2.9, ci:1.5, svr:1650, svo2:46, rr:28}), st:'lad', lead:'V3',
