@@ -46,7 +46,7 @@ const none = (l, w) => [l, '', '', w];
 
 export const PHX = {
   sbrady:{sa:['Starts: slowly', 'p-.03', 'p+.03', 'The beat starts in the sinus node, as it should. The node only waits longer before it fires again.']},
-  stach:{sa:['Starts: driven', 'p-.03', 'p+.03', 'The beat starts in the sinus node, as it should. Adrenaline makes its cells charge up faster, so it fires more often.'], t:['T wave: recovery', 'e+.03', 't+.08', 'The ventricles charge up again. When the heart beats fast, it is this resting time that gets short. Then the heart muscle itself gets less blood too, because its arteries fill while it rests.']},
+  stach:{sa:['Starts: driven', 'p-.03', 'p+.03', 'The beat starts in the sinus node, as it should. Epinephrine makes its cells charge up faster, so it fires more often.'], t:['T wave: recovery', 'e+.03', 't+.08', 'The ventricles charge up again. When the heart beats fast, it is this resting time that gets short. Then the heart muscle itself gets less blood too, because its arteries fill while it rests.']},
   sarr:{sa:['Starts: with the breath', 'p-.03', 'p+.03', 'The sinus node fires a little earlier while you breathe in, and a little later while you breathe out. The vagus nerve, the brake of the heart, eases off during each breath in.']},
   wap:{sa:['Starts: a new place', 'p-.03', 'p+.03', 'The sinus node leads for a few beats, then another spot in the atria, then a third one. The wave crosses the atria from another side each time, so the P wave changes its shape.']},
   mat:{sa:['Starts: many spots', 'p-.03', 'p+.03', 'Several irritable spots in the atria fire in turn, faster than the sinus node. Each one sends the wave across the atria from another side, so the P waves have three or more shapes.']},

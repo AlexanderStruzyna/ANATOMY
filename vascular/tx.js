@@ -1,4 +1,4 @@
-import {TX2} from './cases2.js?v=995';
+import {TX2} from './cases2.js?v=1032';
 import {TX7} from './cases7.js?v=995';
 // Treatment catalogue for cases and the Treat game. cat = group shown in the Treat panel. why = the teaching point
 // shown as a hint and in the debrief. cures = lesion types it removes when it is a right step for the case;

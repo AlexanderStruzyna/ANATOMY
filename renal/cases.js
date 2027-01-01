@@ -478,7 +478,7 @@ export const CASES = [
     tx:{steps:[['us'], ['holdace'], ['furo'], ['revasc']], harm:{ace:'ACE inhibitors collapse GFR in bilateral renal artery stenosis.'}}},
   {id:'infarct', g:'Vascular and trauma', n:'Renal infarction from atrial fibrillation', sum:'Flank pain, hematuria, LDH 1100, wedge defect on CT.',
     story:'71-year-old woman (retired teacher) with untreated atrial fibrillation; sudden left flank pain, nausea, microscopic hematuria. No stone on CT KUB; LDH 1100.',
-    v:{hr:112, sbp:154, dbp:90}, lab:{cr:1.3}, p:{gfrT:0.8, dx:'normal'},
+    v:{hr:112, sbp:154, dbp:90}, lab:{cr:1.3}, p:{af:1, gfrT:0.8, dx:'normal'},
     vis:{kid:{side:'L', infarct:1, infA:[1.0, 1.0]}}, level:'kidney', focus:'k_cortex', img:'infarct',
     find:['Wedge-shaped, pale, sharply bordered infarct (end-arteries: interlobar and arcuate)', 'Very high LDH with modest transaminases; often missed as "stone"'],
     dx:['Contrast CT: wedge-shaped perfusion defect with a cortical rim sign'],

@@ -69,7 +69,7 @@ export const SHOT = {
   osm: brain([.3, .95, .55], [['Water drawn out of the brain into the blood', 'cerebR'], ['Pressure in the skull falls for a few hours', 'vent']], {see: ['cranium']}),
   sedate: brain([-.5, .2, 1], [['Pain and fear switched down', 'cerebR']], {see: ['cranium']}),
   permbp: {c: [0, 150, 9], w: 26, h: 34, d: [.9, .15, .6], L: {bone: 1, vessel: 2}, lb: [['Pressure pushes blood through the narrowed arteries', [3.2, 154.2, 11]]]},
-  analg: {c: [0, 140, 7], w: 26, h: 50, d: [.6, .15, -1], L: {bone: 1}, lb: [['Pain signals blocked in the cord and brain', 'stem'], ['Less pain: deeper breaths, less adrenaline', [0, 132, 6]]]},
+  analg: {c: [0, 140, 7], w: 26, h: 50, d: [.6, .15, -1], L: {bone: 1}, lb: [['Pain signals blocked in the cord and brain', 'stem'], ['Less pain: deeper breaths, less epinephrine', [0, 132, 6]]]},
   // ---- infection, clotting and others
   cultures: arm(IVR, [-.9, .1, .5], 'Two sets of blood cultures, two sites'), tetanus: {c: [19, 128, 9], w: 20, h: 24, d: [.9, .15, .6], L: {skin: 1, muscle: 2}, lb: [['Injection into the shoulder muscle', [20, 129, 10]]]},
   ppi: {c: [4, 111, 13], w: 22, h: 20, d: [.4, .1, 1], hide: ['ribsL', 'ribsR', 'sternum', 'liver'], lb: [['Acid switched off: the clot on the ulcer holds', 'stomach']]},

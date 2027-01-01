@@ -50,7 +50,7 @@ window.WB_INFO = {
   pancreas: ['endo', 'Makes insulin and digestive enzymes.', 'Inflamed, it leaks enzymes and liters of plasma. Without its insulin the body burns fat into acid.', 'endocrine', 'ketoacidosis'],
   eso: ['abd', 'The food pipe.', 'Swollen veins at its lower end bleed torrentially in cirrhosis.', 'digestive', 'varices'],
   kid: ['renal', 'The kidneys receive a fifth of the heart’s output and decide what stays: water, sodium, potassium and acid.', 'They are the first organ the body gives up in shock. Once injured they cannot remove potassium, acid or the fluid that was given.', 'renal', 'acute kidney injury'],
-  adrenal: ['endo', 'Make cortisol and adrenaline.', 'Without cortisol, vessels do not respond to adrenaline or to pressors.', 'endocrine', 'adrenal'],
+  adrenal: ['endo', 'Make cortisol and epinephrine.', 'Without cortisol, vessels do not respond to epinephrine or to pressors.', 'endocrine', 'adrenal'],
   ureter: ['renal', 'Carry urine to the bladder.', '', 'renal', 'ureter'],
   bladder: ['renal', 'Stores urine. The pressure inside it mirrors the pressure in the abdomen.', 'Torn along with the pelvis. A catheter here gives the hourly urine output: the best bedside sign of organ blood flow.', 'renal', 'bladder'],
   bowel: ['abd', 'Six meters of small intestine. The gut takes a quarter of the heart’s output at rest.', 'In shock the gut is shut off early. A torn bowel leaks slowly: infection shows itself hours later.', 'digestive', 'ischemia'],

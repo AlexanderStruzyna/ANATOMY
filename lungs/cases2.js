@@ -46,7 +46,7 @@ export const MORE = [
   dx:{effusion:1, malignant:true, badSide:1}, img:'effusion',
   key:['thoraL', 'situp'], harm:{thoraR:'Wrong side.', abx:'No infection.'},
   pearls:['Unilateral exudative effusion with weight loss in a smoker: malignancy until proven otherwise (lung, breast, mesothelioma, lymphoma).', 'Send fluid for cytology (about 60% sensitive), protein, LDH, pH; CT with contrast after drainage; pleural biopsy if cytology is negative.', 'Recurrent malignant effusion: indwelling pleural catheter or talc pleurodesis.']},
-{id:'hf-orthop', grp:'ARDS and edema', t:'Breathless lying flat for 3 nights, swollen ankles', sum:'78-year-old woman (retired pharmacist) with ischemic heart disease, 1 week of worsening breathlessness, 3 kg weight gain, sleeping in a chair.',
+{id:'hf-orthop', af:true, grp:'ARDS and edema', t:'Breathless lying flat for 3 nights, swollen ankles', sum:'78-year-old woman (retired pharmacist) with ischemic heart disease, 1 week of worsening breathlessness, 3 kg weight gain, sleeping in a chair.',
   exam:['RR 26, SpO2 89% on room air, BP 148/88, HR 96 (AF)', 'Crackles both bases, raised JVP, pitting edema to the knees', 'Bilateral small effusions'],
   cxr:'Cardiomegaly, upper lobe diversion, Kerley B lines, small bilateral effusions.', labs:'NT-proBNP 8400, creatinine 1.4.',
   pat:{sex:'F', ht:163, age:78, shunt:0.18, C:0.05, drive:1.5, HR0:96, MAP0:108, preload:0.4, crackles:0.8, vq:0.12}, start:{}, vs:{edema:0.6, flu:[350, 300], fluT:[1, 1], posture:'upright'},
