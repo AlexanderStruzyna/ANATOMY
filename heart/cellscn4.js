@@ -4452,4 +4452,285 @@ S.push({id: 'rightheart', sim: 'heart', lv: 'Organ', title: 'The right ventricle
       : [['The artery and its branches are open', g1], ['Wall motion score 3.0 to 1.4 in three days', g1], ['72 a minute, 110/68, CVP 10, index 2.6', g1], ['AV conduction comes back with the blood', g1]];
     G.readout(620, 262, 356, G.clean ? rows.slice(0, 3) : rows, 15); }});
 
+S.push({id: 'backwall', sim: 'heart', lv: 'Organ', title: 'The wall at the back that no lead looks at',
+  zin: 'myo-ap', zout: 'body',
+  kw: /posterior.{0,16}(stemi|infarct)|circumflex|V7.{0,6}V9|ST depression.{0,14}V1|familial hyperchol/i,
+  src: [['Posterior leads find what the usual twelve miss (Am Heart J 1999)', P('10539826')],
+    ['A still back wall and the leaking mitral valve (Am J Physiol 2018)', P('29101180')],
+    ['The receptor pathway for cholesterol (Science 1986)', P('3513311')],
+    ['Adding an injection to a statin in familial high cholesterol (Lancet 2015)', P('25282519')]],
+  steps: [{t: 'The artery around the back', d: '<b>What you see:</b> the heart turned so you are looking at its back. One artery curls around the left side in the groove between the upper and lower chambers and feeds the side wall and the <b>back wall</b>. It is closed in its middle, and the muscle beyond it is going pale.<br><b>Why this one hides:</b> the front of the heart lies against the chest wall, close to where the stickers go. The back wall faces the spine, a hand\'s breadth away, with lung and bone in between.<br><b>What he felt:</b> a dull pressure <b>between the shoulder blades</b> and in the left chest, two hours into a morning ride. He thought he had pulled a muscle.'},
+    {t: 'No lead looks there', d: '<b>What you see:</b> a slice through his chest from above, with the six chest stickers in their usual places. Look at where they point. <b>V1 and V2</b> sit over the right side and the wall between the chambers, <b>V3 and V4</b> over the front and the tip, <b>V5 and V6</b> around the left side. Every one of them looks at the heart from the front or the side.<br><b>The injured muscle is behind.</b> Not one of the twelve usual views faces it, which is why his first tracing showed only 1 to 2 mm of elevation in two limb leads and was nearly called a strained muscle.<br><b>What to do instead:</b> move three stickers around to the back, below the left shoulder blade, in the same line: <b>V7, V8 and V9</b>. They look straight at the wall that is injured. Adding them finds injuries that the usual twelve miss.'},
+    {t: 'The same picture, upside down', d: '<b>What you see:</b> the two tracings side by side. In <b>V8</b>, behind him, the segment after the QRS sits <b>1 mm above</b> the line, which is the real picture of the injury. In <b>V2</b>, on the front of his chest, the same current is coming <b>toward</b> the sticker instead of away from it, so everything is drawn the other way up: the segment sits <b>2 mm below</b> the line, and the R wave is <b>taller</b> than it should be.<br><b>The trick worth keeping:</b> turn the paper over and hold it to the light. The upside-down V2 looks like an ordinary injury pattern, because it is one.<br><b>The rule that follows:</b> flat ST depression in V1 to V3 with a tall R is an injury at the back until proven otherwise, and it counts as one for treatment.'},
+    {t: 'The valve loses its hold', d: '<b>What you see:</b> the mitral valve from the side. The back wall and the small muscle standing on it, which holds the back leaflet by its cords, have both stopped moving.<br><b>Why the valve leaks:</b> that leaflet is held like a parachute on strings. When the wall it stands on neither shortens nor lifts, the strings pull the leaflet down and hold it open, so the two leaflets no longer meet. A small jet goes backward into the left atrium with each beat.<br><b>Why you may hear nothing:</b> this kind of leak is often silent, and his heart sounds were called normal. It is found by looking, not by listening, which is why an echo is done when the back wall is involved.<br><b>What it would mean if it grew:</b> the cords or the muscle itself can tear in the days after, and that is a different, very dangerous thing.'},
+    {t: 'The artery opens', d: '<b>What you see:</b> a wire passed through the blocked middle of the artery, a balloon opened over it, and a stent left to hold it. Blood runs round to the back wall again.<br><b>What changes on the tracing:</b> the raised segment in V8 comes back to the line and the depression in V2 goes with it. That is the signal that the muscle, not just the artery, is getting blood.<br><b>What changes in the picture:</b> the back wall starts pulling again within hours, and the small leak at the mitral valve usually settles as it does.<br><b>Where he is now:</b> <b>80 a minute</b>, comfortable, with a normal blood pressure.'},
+    {t: 'Half the gates', d: '<b>What you see:</b> two liver cells. A liver cell pulls cholesterol out of the blood through gates on its surface called LDL receptors: the particle docks, the cell swallows it, and the gate goes back up for the next one.<br><b>His inheritance:</b> one of his two copies of the gene for that gate does not work, so he has about <b>half</b> the working gates of the cell beside him. The LDL that the gates do not take stays in the blood: <b>240 mg/dL</b> untreated, against about 120 in someone else his age. Decades of that is what put the yellow deposits in his artery wall, and the thickened lumps over his Achilles tendons.<br><b>What brings it down:</b> a statin makes the cell short of cholesterol so it builds <b>more</b> gates. An injection that blocks PCSK9, the protein that sends gates to be destroyed after one use, keeps them on the surface for another round. Together they take a man like him from about 150 on treatment to near <b>50</b>.'}],
+  draw(G) { const c = G.ctx, T = G.TAU, D = this.D = this.D || {step: -1, at: 0};
+    if (D.step !== G.step) { D.step = G.step; D.at = G.t; } const since = G.t - D.at, n = G.step,
+      cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lp = (a, b, u) => a + (b - a) * u, beats = [],
+      sh = (a, b) => G.narrow ? b : a, DEAD = '#6a5a62', LDL = '#ffd76a';
+    G.bg('#131820', '#05060a');
+    const trace = (x, y, w, h, mm, tallR, nm, col) => {   // one lead, with its ST segment where it belongs
+      c.fillStyle = 'rgba(4,10,12,.94)'; c.beginPath(); c.roundRect(x, y, w, h, 9); c.fill();
+      c.strokeStyle = G.rgba(col, .6); c.lineWidth = 1.4; c.stroke(); G.taken(x - 4, y - 4, w + 8, h + 8);
+      c.strokeStyle = 'rgba(159,179,194,.35)'; c.lineWidth = 1.2; c.setLineDash([5, 5]);
+      c.beginPath(); c.moveTo(x + 8, y + h * .62); c.lineTo(x + w - 8, y + h * .62); c.stroke(); c.setLineDash([]);
+      c.strokeStyle = col; c.lineWidth = 2.6; c.beginPath();
+      for (let i = 0; i <= 90; i++) { const q = i / 90, d = q * .62 - .12;
+        let v = 0; if (d > -.06 && d < -.02) v = .1; if (d > -.02 && d < 0) v = -.14;
+        if (d >= 0 && d < .035) v = tallR; if (d >= .035 && d < .07) v = -.16;
+        v += (d > .06 && d < .38 ? mm / 10 : 0) + (d > .2 && d < .34 ? .18 * Math.sin((d - .2) / .14 * Math.PI) : 0);
+        c.lineTo(x + 10 + q * (w - 20), y + h * .62 - v * h * .34); } c.stroke();
+      G.text(x + w / 2, y + 20, nm, {fs: 13, col: '#9fb3c2', raw: 1}); };
+
+    if (n === 0) {   // ---- the artery that curls around the back
+      const ph = (G.t * 92 / 60) % 1, bt = ph < .3 ? Math.sin(ph / .3 * Math.PI) : 0, pale = cl((since - .8) / 3);
+      c.save();
+      c.fillStyle = G.mix('#7a1c28', '#8e2834', bt); c.beginPath();   // the two upper chambers
+      c.ellipse(178, 216, 66, 48, -.1, 0, T); c.fill();
+      c.strokeStyle = 'rgba(240,170,158,.34)'; c.lineWidth = 2.6; c.stroke();
+      c.beginPath(); c.ellipse(306, 208, 58, 44, .12, 0, T); c.fill(); c.stroke();
+      c.fillStyle = G.mix('#9c2a36', '#b6444e', bt); c.beginPath();   // the lower chambers, seen from behind
+      c.moveTo(118, 296); c.bezierCurveTo(96, 400, 164, 516, 250, 512);
+      c.bezierCurveTo(330, 506, 378, 392, 360, 286); c.bezierCurveTo(300, 324, 182, 330, 118, 296); c.closePath(); c.fill();
+      c.strokeStyle = 'rgba(244,176,164,.4)'; c.lineWidth = 3.2; c.stroke();
+      c.save(); c.clip();
+      c.strokeStyle = 'rgba(255,200,190,.12)'; c.lineWidth = 3;   // muscle fibres sweeping to the tip
+      for (let i = 0; i < 9; i++) { c.beginPath(); c.moveTo(112 + i * 14, 300);
+        c.quadraticCurveTo(170 + i * 20, 430, 246 + i * 8, 514); c.stroke(); }
+      c.globalAlpha = pale * .72; c.fillStyle = DEAD; c.beginPath();   // what the closed artery fed, going pale
+      c.moveTo(108, 292); c.bezierCurveTo(92, 404, 160, 520, 252, 516); c.lineTo(250, 286); c.closePath(); c.fill();
+      c.restore();
+      c.restore();
+      const CX = [[374, 242], [326, 288], [252, 306], [176, 292], [130, 252]];
+      G.duct(CX, 17, {wall: '#c06a70', lum: '#7a0e18', wt: 3});                       // in the groove, around to the back
+      G.duct([[216, 304], [198, 350], [206, 400], [224, 448]], 9, {wall: '#b86068', lum: '#5e1018', wt: 2.2});
+      G.duct([[162, 286], [136, 330], [134, 380], [150, 424]], 8, {wall: '#b86068', lum: '#5e1018', wt: 2.2});
+      G.duct([[316, 294], [336, 340], [336, 390], [320, 436]], 9, {wall: '#c87078', lum: '#7a0e18', wt: 2.2});
+      { c.save(); c.translate(252, 306); c.rotate(-.14);                              // the closed middle
+        c.fillStyle = '#4a2a34'; c.beginPath(); c.ellipse(0, 0, 27, 16, 0, 0, T); c.fill();
+        c.strokeStyle = '#ffd2d8'; c.lineWidth = 2.4; c.stroke();
+        for (let i = 0; i < 10; i++) { c.fillStyle = i % 2 ? 'rgba(210,130,140,.65)' : 'rgba(36,18,26,.9)';
+          c.beginPath(); c.arc(-21 + hash(i) * 42, -9 + hash(i + 7) * 18, 4.2, 0, T); c.fill(); }
+        c.restore(); }
+      for (let i = 0; i < 5; i++) { const u = ((G.t * .32 + i / 5) % 1) * .34, Pp = G.along(CX, u); G.rbc(Pp[0], Pp[1], 8, i, '#8e1a22', .9); }
+      for (let i = 0; i < 3; i++) { const u = (G.t * .5 + i / 3) % 1, Pp = G.along([[318, 292], [334, 360], [322, 430]], u); G.rbc(Pp[0], Pp[1], 7, i, '#8e1a22', .8); }
+      G.text(92, 116, sh('SEEN FROM BEHIND', 'FROM BEHIND'), {fs: 12, col: '#9fb3c2', raw: 1}); G.taken(30, 102, 124, 26);
+      { c.fillStyle = 'rgba(8,14,20,.9)'; c.beginPath(); c.roundRect(430, 360, 166, 168, 12); c.fill();
+        c.strokeStyle = 'rgba(159,179,194,.4)'; c.lineWidth = 1.4; c.stroke(); G.taken(424, 354, 178, 180);
+        G.text(513, 396, sh('WHERE IT HURT', 'WHERE IT HURT'), {fs: 12, col: '#9fb3c2', raw: 1});
+        G.text(513, 434, 'Between the', {fs: 14, col: '#cfdbe4', raw: 1});
+        G.text(513, 458, sh('shoulder blades,', 'shoulder blades'), {fs: 14, col: '#cfdbe4', raw: 1});
+        G.text(513, 482, 'on a bike ride', {fs: 14, col: '#cfdbe4', raw: 1});
+        G.text(513, 514, sh('92 a minute, 124/76', '92, 124/76'), {fs: 12, col: am, raw: 1}); }
+      G.label(252, 306, sh('Closed in the middle of the artery', 'Closed in the middle'), 300, 122, {fs: 14, col: rd});
+      G.label(168, 430, sh('The back wall, going pale', 'The back wall'), 120, 560, {fs: 14, col: DEAD});
+      G.label2(352, 258, sh('It runs in the groove', 'In the groove'), 470, 214, {fs: 13, col: '#e8a0a8'});
+    } else if (n === 1) {   // ---- a slice through the chest from above
+      c.fillStyle = 'rgba(176,144,124,.5)'; c.beginPath(); c.ellipse(250, 300, 230, 168, 0, 0, T); c.fill();
+      c.strokeStyle = 'rgba(216,180,158,.5)'; c.lineWidth = 3; c.stroke();
+      c.fillStyle = 'rgba(120,150,180,.3)'; c.beginPath(); c.ellipse(150, 290, 92, 120, -.2, 0, T); c.fill();
+      c.beginPath(); c.ellipse(368, 290, 86, 118, .2, 0, T); c.fill();
+      c.fillStyle = '#e8dcc4'; c.beginPath(); c.ellipse(250, 164, 30, 17, 0, 0, T); c.fill();   // the breastbone, in front
+      c.beginPath(); c.ellipse(250, 438, 28, 24, 0, 0, T); c.fill();                            // the spine, behind
+      { const bt = ((G.t * 92 / 60) % 1) < .3 ? 1 : 0;
+        c.fillStyle = G.mix('#8e2430', '#a8404c', bt); c.beginPath(); c.ellipse(244, 300, 104, 86, -.1, 0, T); c.fill();
+        c.strokeStyle = '#f0a89a'; c.lineWidth = 3; c.stroke();
+        c.fillStyle = '#9c2a36'; c.beginPath(); c.ellipse(198, 286, 52, 56, 0, 0, T); c.fill();
+        c.fillStyle = DEAD; c.beginPath();   // the injured wall, at the back
+        c.ellipse(244, 300, 104, 86, -.1, Math.PI * .18, Math.PI * .86); c.arc(244, 300, 62, Math.PI * .86, Math.PI * .18, true); c.closePath(); c.fill();
+        c.fillStyle = '#2a060c'; c.beginPath(); c.ellipse(268, 296, 48, 44, 0, 0, T); c.fill(); }
+      { const P6 = [[250, 150, 'V1'], [288, 158, 'V2'], [330, 182, 'V3'], [368, 212, 'V4'], [412, 256, 'V5'], [436, 302, 'V6']];
+        for (const [x, y, nm] of P6) { c.fillStyle = '#dfe6ee'; c.beginPath(); c.arc(x, y, 11, 0, T); c.fill();
+          c.strokeStyle = '#9fb3c2'; c.lineWidth = 1.6; c.stroke();
+          c.strokeStyle = 'rgba(159,179,194,.45)'; c.lineWidth = 1.6; c.setLineDash([5, 6]);
+          c.beginPath(); c.moveTo(x, y); c.lineTo(244 + (x - 244) * .34, 300 + (y - 300) * .34); c.stroke(); c.setLineDash([]);
+          G.text(x, y - 18, nm, {fs: 12, col: '#cfdbe4', raw: 1}); } }
+      { const u = cl((since - 1.6) / 1.6), P3 = [[86, 414, 'V7'], [144, 450, 'V8'], [210, 466, 'V9']];
+        for (let i = 0; i < 3; i++) { const [x, y, nm] = P3[i]; if (u < i * .25) continue;
+          c.fillStyle = LDL; c.beginPath(); c.arc(x, y, 12, 0, T); c.fill();
+          c.strokeStyle = '#fff0b8'; c.lineWidth = 2; c.stroke();
+          c.strokeStyle = G.rgba(LDL, .6); c.lineWidth = 2; c.setLineDash([5, 6]);
+          c.beginPath(); c.moveTo(x, y); c.lineTo(244 + (x - 244) * .4, 300 + (y - 300) * .4); c.stroke(); c.setLineDash([]);
+          G.text(x - 22, y + 26, nm, {fs: 13, col: LDL, raw: 1}); } }
+      G.text(250, 112, sh('A SLICE THROUGH HIS CHEST, FROM ABOVE', 'HIS CHEST FROM ABOVE'), {fs: 12, col: '#9fb3c2', raw: 1});
+      { c.fillStyle = 'rgba(40,10,14,.88)'; c.beginPath(); c.roundRect(470, 380, 126, 176, 12); c.fill();
+        c.strokeStyle = 'rgba(255,122,106,.6)'; c.lineWidth = 1.6; c.stroke(); G.taken(464, 374, 138, 188);
+        G.text(533, 418, 'HIS FIRST', {fs: 12, col: '#9fb3c2', raw: 1});
+        G.text(533, 440, 'TRACING', {fs: 12, col: '#9fb3c2', raw: 1});
+        G.text(533, 480, sh('1 to 2 mm', '1 to 2 mm'), {fs: 15, col: rd, raw: 1});
+        G.text(533, 506, sh('in two limb', 'in two limb'), {fs: 13, col: '#cfdbe4', raw: 1});
+        G.text(533, 528, 'leads only', {fs: 13, col: '#cfdbe4', raw: 1});
+        G.text(533, 552, sh('nearly missed', 'nearly missed'), {fs: 12, col: am, raw: 1}); }
+      G.label(276, 352, sh('The injured wall faces the spine', 'It faces the spine'), 300, 560, {fs: 14, col: DEAD});
+      G.label2(144, 450, 'V7, V8, V9: below the left shoulder blade', 92, 560, {fs: 13, col: LDL});
+    } else if (n === 2) {   // ---- the mirror
+      trace(30, 120, 250, 150, 1, .9, 'V8, at his back', LDL);
+      trace(30, 330, 250, 150, -2, 1.5, 'V2, on his chest', '#8fb8ff');
+      { const flip = (since % 7) / 7, on = flip > .45;
+        c.save(); c.translate(430, 404); c.scale(1, on ? -1 : 1); c.translate(-430, -404);
+        trace(320, 330, 250, 150, on ? -2 : -2, 1.5, on ? '' : '', '#8fb8ff'); c.restore();
+        G.text(445, 306, on ? sh('TURNED OVER: the same injury', 'TURNED OVER') : sh('TURN IT OVER AND LOOK', 'TURN IT OVER'), {fs: 13, col: on ? g1 : '#9fb3c2', raw: 1});
+        c.strokeStyle = g1; c.lineWidth = 3;
+        c.beginPath(); c.arc(445, 524, 22, Math.PI * .2, Math.PI * 1.5); c.stroke();
+        G.arrow(428, 506, 442, 500, g1, 4, 1); }
+      { c.fillStyle = 'rgba(8,14,20,.9)'; c.beginPath(); c.roundRect(300, 120, 292, 150, 12); c.fill();
+        c.strokeStyle = 'rgba(255,176,58,.5)'; c.lineWidth = 1.4; c.stroke(); G.taken(294, 114, 304, 162);
+        G.text(446, 158, sh('ONE INJURY, TWO DRAWINGS', 'ONE INJURY, TWO VIEWS'), {fs: 12, col: '#9fb3c2', raw: 1});
+        G.text(446, 196, sh('Behind: 1 mm up', 'Behind: 1 mm up'), {fs: 15, col: LDL, raw: 1});
+        G.text(446, 228, sh('In front: 2 mm down,', 'In front: 2 mm down'), {fs: 15, col: '#8fb8ff', raw: 1});
+        G.text(446, 256, 'with a tall R', {fs: 15, col: '#8fb8ff', raw: 1}); }
+      G.text(300, 570, sh('Flat depression in V1 to V3 with a tall R is an injury at the back until proven otherwise', 'Depression in V1 to V3 with a tall R: an injury at the back'), {fs: 13, col: am, w: 560});
+    } else if (n === 3) {   // ---- the valve that no longer closes
+      const ph = (G.t * 92 / 60) % 1, sys = ph < .44, sq = sys ? Math.sin(ph / .44 * Math.PI) : 0;
+      c.fillStyle = '#8e3440'; c.beginPath();                                   // the upper chamber
+      c.moveTo(112, 248); c.bezierCurveTo(104, 130, 356, 130, 348, 248); c.closePath(); c.fill();
+      c.strokeStyle = '#d8949a'; c.lineWidth = 3; c.stroke();
+      c.fillStyle = '#a83a46'; c.beginPath();                                   // the lower chamber, cut open
+      c.moveTo(112, 248); c.bezierCurveTo(118, 430, 172, 532, 230, 534);
+      c.bezierCurveTo(288, 532, 342, 430, 348, 248); c.closePath(); c.fill();
+      c.strokeStyle = '#f0a89a'; c.lineWidth = 3.2; c.stroke();
+      { c.fillStyle = DEAD; c.beginPath();                                      // the back wall: not moving
+        c.moveTo(348, 248); c.bezierCurveTo(342, 430, 288, 532, 230, 534);
+        c.lineTo(230, 496); c.bezierCurveTo(272, 494, 306, 424, 310, 248); c.closePath(); c.fill();
+        c.strokeStyle = '#8e8088'; c.lineWidth = 2.4; c.stroke(); }
+      c.fillStyle = '#2a060c'; c.beginPath();                                   // the cavity
+      c.moveTo(150, 248); c.bezierCurveTo(154 + sq * 16, 424, 190 + sq * 10, 496, 230, 498);
+      c.bezierCurveTo(270, 496, 306, 424, 310, 248); c.closePath(); c.fill();
+      { c.fillStyle = '#b4414e'; c.save(); c.translate(180, 392); c.rotate(.22);   // the muscle in front: still working
+        c.beginPath(); c.ellipse(0, 0, 17, 38 - sq * 7, 0, 0, T); c.fill();
+        c.strokeStyle = '#f0a89a'; c.lineWidth = 2.2; c.stroke(); c.restore();
+        c.fillStyle = DEAD; c.save(); c.translate(282, 388); c.rotate(-.22);       // the muscle on the back wall: still
+        c.beginPath(); c.ellipse(0, 0, 17, 38, 0, 0, T); c.fill();
+        c.strokeStyle = '#8e8088'; c.lineWidth = 2.2; c.stroke(); c.restore(); }
+      { const ft = [212 - (sys ? 0 : 18), 322 + (sys ? 0 : 12)], bt = [258, 372];    // the two leaflets
+        c.strokeStyle = '#e8dcc4'; c.lineWidth = 11; c.lineCap = 'round'; c.lineJoin = 'round';
+        c.lineWidth = 13; c.beginPath(); c.moveTo(150, 250); c.quadraticCurveTo(172, 292, ft[0], ft[1]); c.stroke();
+        c.beginPath(); c.moveTo(310, 250); c.quadraticCurveTo(298, 318, bt[0], bt[1]); c.stroke();
+        c.strokeStyle = 'rgba(232,220,196,.8)'; c.lineWidth = 2.4;                   // the strings
+        for (let i = 0; i < 3; i++) { c.beginPath(); c.moveTo(ft[0] - 5 + i * 5, ft[1]); c.lineTo(172 + i * 6, 360); c.stroke();
+          c.beginPath(); c.moveTo(bt[0] - 5 + i * 5, bt[1]); c.lineTo(274 + i * 6, 356); c.stroke(); }
+        c.fillStyle = '#e8dcc4'; c.beginPath(); c.arc(150, 250, 9, 0, T); c.fill();
+        c.beginPath(); c.arc(310, 250, 9, 0, T); c.fill();
+        c.strokeStyle = G.rgba(rd, .5); c.lineWidth = 2; c.setLineDash([6, 6]);      // where the tips should meet
+        c.beginPath(); c.moveTo(ft[0] + 6, ft[1] + 4); c.lineTo(bt[0] - 6, bt[1] - 4); c.stroke(); c.setLineDash([]);
+        c.fillStyle = G.rgba(rd, .16); c.beginPath();                                 // the path of the leak
+        c.moveTo(232, 348); c.lineTo(250, 348); c.lineTo(276, 196); c.lineTo(214, 196); c.closePath(); c.fill();
+        G.arrow(240, 344, 246, 214, rd, 4, .8);
+        if (sys) for (let i = 0; i < 6; i++) { const u = ((G.t * 1.5 + i / 6) % 1);   // the jet going backward
+          G.dot(lp(240, 250, u) + Math.sin(u * 8 + i) * (8 + u * 20), lp(344, 182, u), 7, '#ff9a8a', 7, .95 * (1 - u * .45)); } }
+      G.text(230, 566, sh('The strings hold the back leaflet open', 'The strings hold it open'), {fs: 14, col: rd, raw: 1});
+      G.taken(96, 552, 268, 28);
+      { c.fillStyle = 'rgba(8,14,20,.9)'; c.beginPath(); c.roundRect(398, 96, 198, 196, 12); c.fill();
+        c.strokeStyle = 'rgba(255,122,106,.5)'; c.lineWidth = 1.4; c.stroke(); G.taken(392, 90, 210, 208);
+        G.text(497, 134, sh('WHY NOTHING IS HEARD', 'OFTEN SILENT'), {fs: 12, col: '#9fb3c2', raw: 1});
+        G.text(497, 174, sh('This leak is often', 'This leak is'), {fs: 14, col: '#cfdbe4', raw: 1});
+        G.text(497, 198, sh('silent: his heart', 'often silent:'), {fs: 14, col: '#cfdbe4', raw: 1});
+        G.text(497, 222, sh('sounds were normal', 'normal sounds'), {fs: 14, col: '#cfdbe4', raw: 1});
+        G.text(497, 262, sh('Found by looking,', 'Found by'), {fs: 13, col: am, raw: 1});
+        G.text(497, 286, sh('not by listening', 'looking'), {fs: 13, col: am, raw: 1}); }
+      { c.fillStyle = 'rgba(40,10,14,.88)'; c.beginPath(); c.roundRect(398, 330, 198, 156, 12); c.fill();
+        c.strokeStyle = 'rgba(255,122,106,.6)'; c.lineWidth = 1.6; c.stroke(); G.taken(392, 324, 210, 168);
+        G.text(497, 368, 'IF IT GREW', {fs: 12, col: '#9fb3c2', raw: 1});
+        G.text(497, 404, sh('A string or the muscle', 'A string or the'), {fs: 13, col: rd, raw: 1});
+        G.text(497, 428, sh('itself can tear in', 'muscle can tear'), {fs: 13, col: rd, raw: 1});
+        G.text(497, 452, sh('the days after:', 'in the days after'), {fs: 13, col: rd, raw: 1});
+        G.text(497, 478, sh('a different emergency', 'another emergency'), {fs: 13, col: am, raw: 1}); }
+      G.label(286, 400, sh('The muscle on the back wall: still', 'That muscle: still'), 330, 560, {fs: 13, col: DEAD});
+      G.label2(246, 210, 'A small jet back into the upper chamber', 210, 96, {fs: 13, col: rd});
+    } else if (n === 4) {   // ---- the artery opens, in three moves
+      const seg = (y, stage, cap) => {
+        const x0 = 24, x1 = 306, mid = (x0 + x1) / 2, r = 25, open = stage >= 1 ? cl((since - .6 - stage * .9) / 1.2) : 0;
+        c.fillStyle = '#7a0e18'; c.beginPath(); c.roundRect(x0, y - r, x1 - x0, r * 2, r); c.fill();
+        const nar = stage === 0 ? 1 : 1 - open * .86;
+        c.fillStyle = 'rgba(214,170,74,.92)'; c.beginPath();                      // what is blocking it: the same yellow
+        c.moveTo(mid - 54, y - r); c.bezierCurveTo(mid - 20, y - r + 4 * nar, mid + 20, y - r + 4 * nar, mid + 54, y - r);
+        c.lineTo(mid + 54, y - r + 2); c.bezierCurveTo(mid + 14, y - 2 + (r - 2) * (1 - nar), mid - 14, y - 2 + (r - 2) * (1 - nar), mid - 54, y - r + 2);
+        c.closePath(); c.fill();
+        c.save(); c.scale(1, -1); c.translate(0, -2 * y); c.beginPath();
+        c.moveTo(mid - 54, y - r); c.bezierCurveTo(mid - 20, y - r + 4 * nar, mid + 20, y - r + 4 * nar, mid + 54, y - r);
+        c.lineTo(mid + 54, y - r + 2); c.bezierCurveTo(mid + 14, y - 2 + (r - 2) * (1 - nar), mid - 14, y - 2 + (r - 2) * (1 - nar), mid - 54, y - r + 2);
+        c.closePath(); c.fill(); c.restore();
+        c.strokeStyle = '#c06a70'; c.lineWidth = 3; c.beginPath(); c.roundRect(x0, y - r, x1 - x0, r * 2, r); c.stroke();
+        if (stage === 0) { c.strokeStyle = '#dfe6ee'; c.lineWidth = 4; c.lineCap = 'round';   // the wire
+          c.beginPath(); c.moveTo(x0 + 6, y + 6); c.lineTo(lp(x0 + 20, x1 + 24, cl((since - .4) / 1.6)), y + 1); c.stroke();
+          c.fillStyle = '#dfe6ee'; c.beginPath(); c.arc(lp(x0 + 20, x1 + 24, cl((since - .4) / 1.6)), y + 1, 5, 0, T); c.fill(); }
+        if (stage === 1) { const bl = cl((since - 1.5) / 1.4);                                // the balloon
+          c.strokeStyle = '#dfe6ee'; c.lineWidth = 3; c.beginPath(); c.moveTo(x0 + 6, y); c.lineTo(x1 - 10, y); c.stroke();
+          c.fillStyle = 'rgba(200,226,255,.34)'; c.strokeStyle = '#bcd8ff'; c.lineWidth = 2.4;
+          c.beginPath(); c.ellipse(mid, y, 62, 6 + bl * 19, 0, 0, T); c.fill(); c.stroke(); }
+        if (stage === 2) { const st = cl((since - 2.4) / 1.4);                                // the stent, left behind
+          c.strokeStyle = '#cfdbe4'; c.lineWidth = 2.6;
+          c.lineWidth = 1.8;
+          for (let i = 0; i <= 11; i++) { const x = mid - 78 + i * 14.2;
+            c.beginPath(); c.moveTo(x, y - r * .84 * st); c.lineTo(x + 14, y + r * .84 * st); c.stroke();
+            c.beginPath(); c.moveTo(x + 14, y - r * .84 * st); c.lineTo(x, y + r * .84 * st); c.stroke(); }
+          c.strokeStyle = 'rgba(207,219,228,.8)'; c.lineWidth = 2.4;
+          c.beginPath(); c.moveTo(mid - 78, y - r * .84 * st); c.lineTo(mid + 80, y - r * .84 * st); c.stroke();
+          c.beginPath(); c.moveTo(mid - 78, y + r * .84 * st); c.lineTo(mid + 80, y + r * .84 * st); c.stroke();
+          for (let i = 0; i < 6; i++) { const u = (G.t * .34 + i / 6) % 1; G.rbc(lp(x0 + 8, x1 - 8, u), y + Math.sin(u * 5 + i) * 8, 10, i, '#8e1a22', .92); } }
+        else for (let i = 0; i < 3; i++) { const u = ((G.t * .34 + i / 3) % 1) * .3; G.rbc(lp(x0 + 8, x1 - 8, u), y + Math.sin(u * 5 + i) * 7, 10, i, '#8e1a22', .8); }
+        G.text(mid, y + r + 26, cap, {fs: 13, col: stage === 2 ? g1 : '#cfdbe4', raw: 1}); G.taken(x0, y + r + 12, x1 - x0, 26); };
+      seg(96, 0, sh('1  A wire crosses the block', '1  A wire crosses it'));
+      seg(232, 1, sh('2  A balloon opens it', '2  A balloon opens it'));
+      seg(368, 2, sh('3  A stent holds it open', '3  A stent holds it'));
+      { const back = cl((since - 2.8) / 2.2), mv = Math.sin(G.t * 2.4) * .5 + .5;
+        c.fillStyle = G.mix(DEAD, '#b4414e', back); c.beginPath();
+        c.moveTo(70, 470); c.bezierCurveTo(44, 540, 108, 592, 164, 568); c.bezierCurveTo(192, 534, 186, 490, 162, 464); c.closePath(); c.fill();
+        c.strokeStyle = '#e8a8ae'; c.lineWidth = 3; c.stroke();
+        for (let i = 0; i < 3; i++) G.arrow(88 + i * 26, 552, 94 + i * 26, 542 - mv * back * 22, g1, 4, .3 + back * .7);
+        G.text(262, 520, sh('The back wall pulls again', 'It pulls again'), {fs: 13, col: g1, raw: 1}); G.taken(182, 506, 160, 26); }
+      trace(392, 390, 200, 130, lp(1, .05, cl((since - 3) / 2)), .9, 'V8', g1);
+      { c.fillStyle = 'rgba(8,14,20,.9)'; c.beginPath(); c.roundRect(392, 180, 200, 160, 12); c.fill();
+        c.strokeStyle = 'rgba(95,224,138,.5)'; c.lineWidth = 1.4; c.stroke(); G.taken(386, 174, 212, 172);
+        G.text(492, 218, 'AFTER THE STENT', {fs: 12, col: '#9fb3c2', raw: 1});
+        G.text(492, 258, '80 a minute', {fs: 18, col: g1, raw: 1});
+        G.text(492, 294, '124/76', {fs: 17, col: g1, raw: 1});
+        G.text(492, 326, sh('V8 back on the line', 'V8 on the line'), {fs: 13, col: g1, raw: 1}); }
+    } else {   // ---- half the gates
+      const cell = (x, y, gates, lab, col) => { c.fillStyle = '#51306f';
+        c.beginPath(); c.roundRect(x - 92, y - 74, 184, 148, 26); c.fill();
+        c.fillStyle = '#8e5aa8'; c.beginPath(); c.roundRect(x - 86, y - 68, 172, 136, 22); c.fill();
+        c.fillStyle = '#3a2450'; c.beginPath(); c.ellipse(x, y + 16, 44, 30, 0, 0, T); c.fill();
+        c.strokeStyle = '#51306f'; c.lineWidth = 6; c.beginPath(); c.roundRect(x - 92, y - 74, 184, 148, 26); c.stroke();
+        for (let i = 0; i < 6; i++) { const gx = x - 74 + i * 30;   // the gates on the surface
+          if (i >= gates) continue;
+          c.fillStyle = '#e8c0a8'; c.beginPath(); c.roundRect(gx - 11, y - 86, 22, 26, 7); c.fill();
+          c.fillStyle = '#3a2430'; c.beginPath(); c.roundRect(gx - 5, y - 86, 10, 14, 4); c.fill();
+          const u = ((G.t * .5 + i / 6) % 1);
+          if (u < .6) { c.fillStyle = LDL; c.beginPath(); c.arc(gx, lp(y - 150, y - 86, u / .6), 11, 0, T); c.fill();
+            c.strokeStyle = '#fff0b8'; c.lineWidth = 1.4; c.stroke(); } }
+        G.text(x, y + 104, lab, {fs: 13, col: col, raw: 1}); };
+      cell(134, 240, 6, sh('Someone else his age', 'Someone else'), g1);
+      cell(380, 240, 3, sh('His liver cell: half the gates', 'His: half the gates'), rd);
+      for (let i = 0; i < 9; i++) { const u = (G.t * .18 + i / 9) % 1;   // the LDL left in the blood
+        G.dot(300 + Math.sin(u * 6 + i * 2) * 170, 380 + u * 40 + (i % 3) * 16, 10, LDL, 7, .85); }
+      { c.fillStyle = 'rgba(8,14,20,.9)'; c.beginPath(); c.roundRect(30, 438, 250, 136, 12); c.fill();
+        c.strokeStyle = 'rgba(255,122,106,.5)'; c.lineWidth = 1.4; c.stroke(); G.taken(24, 432, 262, 148);
+        G.text(155, 472, 'HIS LDL', {fs: 12, col: '#9fb3c2', raw: 1});
+        G.text(155, 508, sh('240 mg/dL untreated', '240 untreated'), {fs: 15, col: rd, raw: 1});
+        G.text(155, 536, sh('about 120 in someone else', 'about 120 in others'), {fs: 13, col: '#cfdbe4', raw: 1});
+        G.text(155, 562, sh('Tendon lumps at the heel', 'Lumps at the heel'), {fs: 12, col: am, raw: 1}); }
+      { c.fillStyle = 'rgba(8,14,20,.9)'; c.beginPath(); c.roundRect(310, 438, 280, 136, 12); c.fill();
+        c.strokeStyle = 'rgba(95,224,138,.5)'; c.lineWidth = 1.4; c.stroke(); G.taken(304, 432, 292, 148);
+        G.text(450, 472, sh('WHAT BRINGS IT DOWN', 'WHAT HELPS'), {fs: 12, col: '#9fb3c2', raw: 1});
+        G.text(450, 504, sh('A statin: the cell builds more gates', 'Statin: more gates'), {fs: 13, col: g1, raw: 1});
+        G.text(450, 532, sh('An injection: the gates are reused', 'Injection: gates reused'), {fs: 13, col: g1, raw: 1});
+        G.text(450, 562, sh('Together: near 50 mg/dL', 'Together: near 50'), {fs: 14, col: g1, raw: 1}); }
+      G.label2(380, 160, 'The LDL the gates do not take stays in the blood', 420, 96, {fs: 13, col: LDL});
+    }
+    // ---------------------------------------------------------------- the strip
+    { const hr = n >= 4 ? 80 : 92, stv = [.12, .12, .12, .12, .04, 0][n], per = 60 / hr;
+      for (let k = 0; k < 12; k++) { const tt = D.at + (Math.floor((G.t - D.at) / per) - k) * per; if (tt > 0) beats.push({t: tt, p: 1, st: stv}); }
+      G.ecg(620, 44, 356, 180, beats, ['EKG (aVL): only 1 to 2 mm up, 92 a minute', 'EKG (aVL): the usual twelve barely show it',
+        'EKG (aVL): 1 to 2 mm up, 92 a minute', 'EKG (aVL): 92 a minute', 'EKG (aVL): back on the line, 80 a minute',
+        'EKG (aVL): 80 a minute, settled'][n]); }
+    const rows = n === 0 ? [['One artery curls around to the back wall', wt], ['Closed in its middle', rd], ['Pain between the shoulder blades', am], ['92 a minute, 124/76', wt]]
+      : n === 1 ? [['V1 to V6 all look from the front or side', am], ['Nothing faces the injured wall', rd], ['V7, V8, V9 go below the left shoulder blade', g1], ['His first tracing: 1 to 2 mm in two leads', rd]]
+      : n === 2 ? [['V8 behind him: 1 mm up', am], ['V2 in front: 2 mm down, with a tall R', am], ['Turn the paper over: the same picture', wt], ['It counts as an injury for treatment', g1]]
+      : n === 3 ? [['The back wall and its small muscle are still', rd], ['The strings hold the back leaflet open', rd], ['A small jet back into the left atrium', am], ['Often silent: found by looking', am]]
+      : n === 4 ? [['Wire, balloon, stent: the artery is open', g1], ['V8 comes back to the line', g1], ['The back wall pulls again within hours', g1], ['80 a minute, 124/76', g1]]
+      : [['One of his two copies of the gene is broken', am], ['About half the working gates on a liver cell', rd], ['LDL 240 untreated, against about 120', rd], ['Statin and injection together: near 50', g1]];
+    G.readout(620, 262, 356, G.clean ? rows.slice(0, 3) : rows, 15); }});
+
 })();
