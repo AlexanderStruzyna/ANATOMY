@@ -171,3 +171,19 @@ Points to weigh:
 - The amiodarone study comes from Japan, one center, 61 adults.
 - Ventilator numbers come from children (35) and from 30 patients under anesthesia.
 - The record does not say which kind of tunnel she has. The page gives the difference in risk and says so.
+
+## heart:ebstein (kindergarten aide, Ebstein anomaly with a fast rhythm), PR 659, 2027-01-01
+No clinician has reviewed these pages. Points without a source that was read:
+- The 2025 ACC/AHA guideline for adults with congenital heart disease could be read only in excerpts from a web search. These statements rest on it: examination of the extra pathway for every adult with this defect and attacks, and before surgery; surgery for an at least moderate leak with less and less capacity or heart failure, with blue blood crossing as a further reason; closing only the hole after a test.
+- The share of blood that goes around her lungs is worked out with 98% for lung vein blood and SvO2 for the blue part. SvO2 stands in for the blood in the right atrium, and the oxygen dissolved in plasma is left out. The saturations, pressures and indexes come from the simulator.
+- Body surface 1.71 m² comes from the two numbers of her ultrasound (24 mm and 14 mm/m²). Her height and weight are not in the story.
+- 1.34 mL of oxygen per gram of hemoglobin, 13.5 g/dL as the value of a healthy woman, and all usual ranges.
+- The right bundle branch runs through the area where the valve is stuck and therefore conducts badly. The 61 ms come from other people with one extra pathway in the outer wall, so 242 a minute is an estimate (the page says so).
+- The explanation of the split sounds, the scratchy sound and the soft murmur (nearly equal pressures).
+- Adenosine arrives later and thinner through a huge atrium with a leak; it is pushed below the filter; two people look for bubbles; an air filter costs a few dollars. The CT study found no clear harm without a filter (said on the page).
+- A short fall of the oxygen saturation when she lets go after straining. The source describes the maneuver as a way to make a shunt visible, not in Ebstein anomaly.
+- More pressure from a ventilator makes the work of her right ventricle harder; fluid pushes more blue blood across.
+- Her days until the operation: lifting, flying, heat, drinking, 911 after two tries, the wallet card. Antibiotics before dental work: only the abstract of the 2021 statement was read, and the list of highest-risk defects (not repaired and blue; six months after a repair with material) is the known one.
+- Birth control without estrogen, an ultrasound in the middle of a pregnancy, and the order ablation, operation, pregnancy.
+- Her hemoglobin comes down in the months after the operation.
+- The ablation numbers come from a children's hospital (median age 9), the cone numbers from one hospital that does it often, the exercise numbers from 14 and 21 people.
