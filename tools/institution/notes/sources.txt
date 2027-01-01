@@ -1898,3 +1898,35 @@ spasmasa16 | Aspirin in vasospastic angina, 777 people (2016) | https://pubmed.n
 spasmnitro15 | Long-acting nitrates in vasospastic angina, 1,429 people (Eur Heart J 2015) | https://pubmed.ncbi.nlm.nih.gov/25189599/
 raynaudccb17 | Calcium blockers for white fingers, 38 trials (Cochrane 2017) | https://pubmed.ncbi.nlm.nih.gov/29237099/
 spasmclock84 | The daily clock of variant angina, 13 people (1984) | https://pubmed.ncbi.nlm.nih.gov/6741840/
+wrongsinus00 | Sudden death of 27 young athletes whose heart artery began in the wrong sinus (2000) | https://pubmed.ncbi.nlm.nih.gov/10807452/
+recruits04 | Sudden death in military recruits, 25 years of autopsies (2004) | https://pubmed.ncbi.nlm.nih.gov/15583223/
+athletecause21 | Cardiac arrest in young US athletes, 331 cases in four years (2021) | https://pubmed.ncbi.nlm.nih.gov/33184114/
+schoolmri18 | Heart MRI in 5,169 schoolchildren (2018) | https://pubmed.ncbi.nlm.nih.gov/30374227/
+athleteecho98 | Ultrasound search for the openings of the heart arteries in athletes (1998) | https://pubmed.ncbi.nlm.nih.gov/9674452/
+leftdoor23 | 56 children with a left heart artery that starts in an unusual place (2023) | https://pubmed.ncbi.nlm.nih.gov/37192311/
+rightdoor23 | 220 children with a right heart artery from the left sinus (2023) | https://pubmed.ncbi.nlm.nih.gov/37071720/
+treadmill23 | Exercise test against stress MRI in 155 young people with such an artery (2023) | https://pubmed.ncbi.nlm.nih.gov/36041683/
+stressmri21 | Stress MRI with dobutamine in 182 young people with such an artery (2021) | https://pubmed.ncbi.nlm.nih.gov/33892043/
+aaocarev24 | Heart arteries from the wrong sinus in children, review (2024) | https://pubmed.ncbi.nlm.nih.gov/39816672/
+hiddenath20 | Heart arteries from the wrong sinus in athletes, review (2020) | https://pubmed.ncbi.nlm.nih.gov/34177246/
+unroof20 | Operations in 395 patients, Congenital Heart Surgeons' Society (2020) | https://pubmed.ncbi.nlm.nih.gov/32800265/
+unroof18 | Operations in 44 children and teenagers, Houston (2018) | https://pubmed.ncbi.nlm.nih.gov/29074047/
+reimplant21 | Unroofing or moving the artery, 61 patients (2021) | https://pubmed.ncbi.nlm.nih.gov/33541731/
+familydoor08 | Five families with more than one such artery (2008) | https://pubmed.ncbi.nlm.nih.gov/18498963/
+coroflow08 | Blood flow of the heart muscle during exercise, review (2008) | https://pubmed.ncbi.nlm.nih.gov/18626066/
+afterrun92 | Potassium and stress hormones in the minutes after exercise (1992) | https://pubmed.ncbi.nlm.nih.gov/1476154/
+finish94 | 46 runners who collapsed in a 56-km race (1994) | https://pubmed.ncbi.nlm.nih.gov/7808242/
+hsaed13 | Cardiac arrest in US high schools, two years (2013) | https://pubmed.ncbi.nlm.nih.gov/24124037/
+kidchest11 | 406 children and teenagers with chest pain (2011) | https://pubmed.ncbi.nlm.nih.gov/21746719/
+kidneedle10 | Chest pain in children with serious heart disease (2010) | https://pubmed.ncbi.nlm.nih.gov/20653703/
+ivusleft06 | Ultrasound from inside three left heart arteries of this kind (2006) | https://pubmed.ncbi.nlm.nih.gov/16878619/
+slitmouth16 | MRI of nine boys before and after the operation (2016) | https://pubmed.ncbi.nlm.nih.gov/26856472/
+unsafe24 | How 54 families feel about exercise (2024) | https://pubmed.ncbi.nlm.nih.gov/39155320/
+runtrop14 | Troponin after running, ten studies (2014) | https://pubmed.ncbi.nlm.nih.gov/24457432/
+teenpulse19 | The highest pulse of children and teenagers, meta-analysis (2019) | https://pubmed.ncbi.nlm.nih.gov/31157608/
+arrestkids16 | Attention and behavior after a cardiac arrest in childhood (2016) | https://pubmed.ncbi.nlm.nih.gov/27177532/
+studentrun15 | An 18-year-old student who collapsed after a 10-km run (2015) | https://pubmed.ncbi.nlm.nih.gov/26664310/
+sportback23 | Sports and exercise tests after the operation, 45 patients (2023) | https://pubmed.ncbi.nlm.nih.gov/37082453/
+effusion22 | Fluid around the heart after operations for birth defects, Japan (2022) | https://pubmed.ncbi.nlm.nih.gov/36003447/
+doorcenter26 | 58 children with such an artery in one center (2026) | https://pubmed.ncbi.nlm.nih.gov/42958329/
+sporthist15 | Questions, examination and EKG in 47,137 athletes, meta-analysis (2015) | https://pubmed.ncbi.nlm.nih.gov/25701104/

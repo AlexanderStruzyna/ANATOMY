@@ -801,3 +801,15 @@ No clinician has reviewed these pages. Points without a source that was read:
 - Nicotine patches "only after asking, but better than a pack": our judgment, no study in people with this disease.
 - Ancestry: the disease is found more often in Japan. The lesson does not mention it, to avoid the thought that it is a disease of one group. Her record says Japanese American.
 - White fingers and calcium blockers: most of the 38 trials tested nifedipine, not diltiazem.
+
+## heart:aaoca (runner, 17, left coronary artery from the right sinus), PR 736, 2027-01-01
+- Metoprolol succinate 50 mg once a day until surgery: 1 mg/kg would be 64 mg, the label limits the first dose for children from 6 years to 50 mg and speaks only of high blood pressure. Off-label here. Is a beta-blocker started at all before an operation that follows within days?
+- No temperature control below normal because he follows commands (AHA 2025: 32 to 37.5 °C for at least 36 hours for those who do not). The page only asks to prevent fever.
+- Mechanism: the lesson follows the newer view (stretch inside the aortic wall is pressed flat) and says that the older view (pinched between aorta and lung artery) is still found. The introduction keeps the older wording.
+- Why a stent, a bypass or tablets are not the answer at 17: written as explanation without a source of its own (metal for decades, competing flow in a bypass).
+- Weeks 1 to 6 after the breastbone was opened (nothing heavier than a full school bag, no pulling with the arms), cycling in months 2 and 3, no ball games before month 3: common advice, no source cited. Local rules differ.
+- Aspirin for about 3 months after unroofing comes from two centers and a review, not from a guideline.
+- Return to sport after 3 months at the earliest, after an arrest up to 12 months (review 2024). The simulator says 3 to 6 months.
+- First 12 leads: ST depression of 1.5 to 2 mm in I, II and V4 to V6, ST elevation of 1.4 mm in aVR. The size was chosen for the lesson, the story only says V4 to V6.
+- Ultrasound for parents, brothers and sisters: advice of one report of five families (2008).
+- "Any pressure or faint during hard effort: no sport until somebody has seen where the heart arteries begin": stricter than some guidelines, which leave the choice of the picture to the specialist.
