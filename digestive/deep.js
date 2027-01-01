@@ -18,7 +18,7 @@ add('Gut wall plan and enteric nervous system', {aka: ['Enteric nervous system',
   p('Myenteric (Auerbach) plexus', 'Between circular and longitudinal muscle along the whole gut.', 'Controls motility.', 'Destroyed in achalasia and Chagas disease; absent in a segment in Hirschsprung disease.'),
   p('Submucosal (Meissner) plexus', 'In the submucosa, mostly small and large intestine.', 'Controls secretion and local blood flow.', 'Cholera toxin and VIPoma drive massive secretory diarrhea through this system.'),
   p('Interstitial cells of Cajal', 'Pacemaker cells in the muscle layers.', 'Make slow waves that set the maximum contraction rate.', 'Origin of gastrointestinal stromal tumors (GIST, KIT positive).', 'Stomach 3/min, duodenum 12/min, ileum 8 to 9/min'),
-  p('Extrinsic gut innervation', 'Vagus and pelvic splanchnics (parasympathetic, "rest and digest"); thoracic and lumbar splanchnics via celiac, superior and inferior mesenteric ganglia (sympathetic).', 'Speed up or slow down the enteric system.', 'Visceral pain is poorly localized by embryological origin: foregut epigastric, midgut periumbilical, hindgut suprapubic. Appendicitis pain starts periumbilical then moves to the right iliac fossa when the parietal peritoneum is irritated.'),
+  p('Extrinsic gut innervation', 'Vagus and pelvic splanchnics (parasympathetic, "rest and digest"); thoracic and lumbar splanchnics via celiac, superior and inferior mesenteric ganglia (sympathetic).', 'Speed up or slow down the enteric system.', 'Visceral pain is poorly localized by embryological origin: foregut epigastric, midgut periumbilical, hindgut suprapubic. Appendicitis pain starts periumbilical then moves to the right lower quadrant when the parietal peritoneum is irritated.'),
  ]],
  ]});
 

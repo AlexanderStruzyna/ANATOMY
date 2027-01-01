@@ -37,7 +37,7 @@ export const BANK = [
   Q('anat', 'hip', 'Which artery is the main blood supply to the adult femoral head?',
     ['Medial femoral circumflex artery', 'Its retinacular branches run up the back of the femoral neck. A displaced intracapsular neck fracture tears them, causing avascular necrosis.'],
     [['Artery of the ligamentum teres', 'The artery of the ligamentum teres matters in children but supplies only a small area in adults.'], ['Lateral femoral circumflex artery', 'The lateral circumflex supplies mainly the front of the neck and trochanteric region, a smaller share of the head.'], ['Obturator artery alone', 'The obturator artery gives rise to the small ligamentum teres branch only.']], 'scn:nof'),
-  Q('anat', 'knee', 'A footballer is hit on the outside of the planted knee. Which set of structures makes up the classic "unhappy triad"?',
+  Q('anat', 'knee', 'A football player is hit on the outside of the planted knee. Which set of structures makes up the classic "unhappy triad"?',
     ['ACL, MCL and medial meniscus', 'A valgus and rotation force tears the medial collateral ligament, the anterior cruciate and a meniscus. Recent studies show the lateral meniscus is actually torn more often in acute injuries.'],
     [['PCL, LCL and lateral meniscus', 'PCL and LCL injuries come from a posterior blow to the tibia or a varus force.'], ['ACL, PCL and patellar tendon', 'Both cruciates tearing together suggests a knee dislocation, not the triad.'], ['MCL, quadriceps tendon and patella', 'Quadriceps tendon and patella injuries are extensor mechanism injuries from forced flexion.']], 'scn:unhappy-triad'),
   Q('anat', 'knee', 'A fibular neck fracture leaves the patient unable to lift the foot (foot drop). Which nerve is injured?',
@@ -274,7 +274,7 @@ export const BANK = [
   Q('crit', 'thigh', 'Which measure best lowers the risk of fat embolism syndrome in a patient with a femoral shaft fracture?',
     ['Early fixation of the fracture', 'Stabilizing the bone reduces ongoing release of marrow fat and allows early mobilization. Full answer: Early fixation of the fracture (within about 24 hours).'],
     [['Prophylactic steroids for all patients', 'Steroids are not routine because of limited benefit and their side effects.'], ['Keeping the leg in traction for several weeks', 'Long traction raises the risk of fat embolism, pneumonia and clots.'], ['Routine heparin infusion', 'Heparin does not prevent fat embolism.']], 'scn:femoral-shaft'),
-  Q('crit', 'hip', 'A 6-year-old with a limp has a fever of 39 C, refuses to bear weight, ESR 50 and white cells 14,000. What is the likely diagnosis?',
+  Q('crit', 'hip', 'A 6-year-old with a limp has a fever of 102.2 °F (39 °C), refuses to bear weight, ESR 50 and white cells 14,000. What is the likely diagnosis?',
     ['Septic arthritis of the hip', 'With 4 of 4 criteria the chance of septic arthritis is over 90 percent. Ultrasound, aspiration and urgent washout are needed.'],
     [['Transient synovitis of the hip', 'Transient synovitis usually has no high fever and normal or mild inflammatory markers.'], ['Perthes disease', 'Perthes disease has a gradual limp without fever.'], ["Toddler's fracture of the tibia", "A toddler's fracture affects children under 3 and has no fever or raised markers."]], 'scn:transient-synovitis'),
 ];

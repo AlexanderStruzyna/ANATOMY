@@ -72,7 +72,7 @@ export default [
  sum:'A nondisplaced spiral fracture of the distal tibia in a young walking child.',
  mech:'Twisting fall.', pres:['Limp or refusal to bear weight'], exam:['Tender distal tibia, pain on twisting'],
  img:'X-ray may be normal initially; repeat in 10 to 14 days.', cls:'Nondisplaced spiral fracture.', mgmt:['Walking boot or cast for comfort'], comp:['Rare'],
- pearl:'Spiral fractures in non-ambulatory infants need a safeguarding assessment.',
+ pearl:'Spiral fractures in non-ambulatory infants need a child protection assessment.',
  fx:[{fr:'tibia', f:0.72, p:'spiral', d:{}, jag:0.08}], tx:['cast'], layers:'bone', view:'leg', related:['tibial-shaft']},
 {id:'leg-compartment', t:'Anterior compartment syndrome of the leg', r:'leg', k:'compartment', a:'E', syn:'compartment syndrome leg anterior fasciotomy tibia pain passive stretch deep peroneal',
  sum:'Pressure rises inside the anterior leg compartment until muscle and the deep peroneal nerve become ischemic.',

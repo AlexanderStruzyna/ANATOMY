@@ -3,17 +3,17 @@
 import {names, spot} from '../names.js?v=2';
 import * as C from './core.js?v=995';
 window.__simC = C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
-import {INFO, keyFor} from './info.js?v=995';
-import {CASES, GROUPS, caseById} from './cases.js?v=995';
-import {EXAMS, REVIEW} from './exam.js?v=995';
-import {QB} from './qbank.js?v=995';
+import {INFO, keyFor} from './info.js?v=1036';
+import {CASES, GROUPS, caseById} from './cases.js?v=1036';
+import {EXAMS, REVIEW} from './exam.js?v=1036';
+import {QB} from './qbank.js?v=1036';
 import {IMG, IMGP} from './images.js?v=995';
-import {initTreat} from './treat.js?v=995';
+import {initTreat} from './treat.js?v=1036';
 import {initLearn} from './learn.js?v=995';
 import * as PGX from './pregui.js?v=995';
 import './travel.js?v=995';
 import * as LAB from './labour.js?v=995';
-import * as TLM from './timeline.js?v=995';
+import * as TLM from './timeline.js?v=1036';
 const {S, THREE} = C;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'}[c]));
@@ -433,7 +433,7 @@ function caseQs() {   // questions generated from the cases: pearl and managemen
   return out;
 }
 let TXN = k => k, TXW = () => '';
-import('./tx.js?v=995').then(m => { TXN = k => m.TX[k]?.n || k; TXW = k => m.TX[k]?.why || ''; });
+import('./tx.js?v=1036').then(m => { TXN = k => m.TX[k]?.n || k; TXW = k => m.TX[k]?.why || ''; });
 function startQuiz(topic, only) {
   let pool = only || (topic === 'cases' ? caseQs() : QB.filter(q => !topic || q.t === topic).concat(topic ? [] : caseQs().slice(0, 20)));
   pool = pool.slice().sort(() => Math.random() - 0.5);

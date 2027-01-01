@@ -74,7 +74,7 @@ export const REASONS = {
     why:'The lungs are normal but the pump fails: vital capacity < 20 mL/kg, NIF weaker than −30 cmH2O, rising CO2, weak cough and pooling secretions. Gas values stay normal until very late.',
     set:'Normal lungs: VT 6–8 mL/kg, rate 12–16, PEEP 5, FiO2 to SpO2 92–96%. Full support while the muscles recover.',
     tgt:'PaCO2 35–45 (or the patient’s usual if chronically high), SpO2 92–96%.',
-    watch:'Atelectasis and secretions: suction, chest physiotherapy, turn. Daily vital capacity and NIF to judge weaning. Avoid succinylcholine (GBS: hyperkalemia; myasthenia: unpredictable).'},
+    watch:'Atelectasis and secretions: suction, chest physical therapy, turn. Daily vital capacity and NIF to judge weaning. Avoid succinylcholine (GBS: hyperkalemia; myasthenia: unpredictable).'},
   protect:{n:'Can’t protect the airway', ex:'GCS ≤ 8, vomiting or aspiration, massive hemoptysis, bleeding into the airway', ml:7,
     vent:w => ({mode:'VC', VT:r10(w * 7), RR:14, PEEP:5, FiO2:50, Flow:60, Plim:40}),
     why:'Gag, cough and swallow fail, so vomit, blood or secretions go into the lungs. Low GCS alone is a guide, not a rule: the question is whether the patient can keep the airway clear.',

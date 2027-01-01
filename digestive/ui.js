@@ -3,16 +3,16 @@
 import {names} from '../names.js?v=2';
 import * as C from './core.js?v=978';
 window.__simC = C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
-import {INFO} from './parts.js?v=978';
-import {CASES, GROUPS, caseById} from './cases.js?v=978';
-import {TX, DEV} from './tx.js?v=978';
+import {INFO} from './parts.js?v=1036';
+import {CASES, GROUPS, caseById} from './cases.js?v=1036';
+import {TX, DEV} from './tx.js?v=1036';
 import {IMG} from './images.js?v=978';
 import {initDevBest} from './devbest.js?v=978';
-import {initTreat} from './treat.js?v=978';
-import {initQuiz} from './quiz.js?v=978';
-import {DEPTH} from './casedepth.js?v=978';
+import {initTreat} from './treat.js?v=1036';
+import {initQuiz} from './quiz.js?v=1036';
+import {DEPTH} from './casedepth.js?v=1036';
 import {wallPanel, SEG_OF} from './wall.js?v=978';
-import {initTimeline} from './timeline.js?v=978';
+import {initTimeline} from './timeline.js?v=1036';
 // words the shared case search (casefind.js) also matches: summary, story, findings, diagnosis
 const _cfT = v => typeof v === 'string' ? v : Array.isArray(v) ? v.map(_cfT).join(' ') : v && typeof v === 'object' ? Object.values(v).map(_cfT).join(' ') : '';
 window.CASEFIND_TEXT = id => { const c = caseById(id); return c ? _cfT([c.sum, c.story, c.find, c.dx]) : ''; };

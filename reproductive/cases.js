@@ -6,10 +6,10 @@ const v = o => ({hr:80, sbp:118, dbp:72, spo2:98, rr:16, t:37.0, ...o});
 const POUCH = [0, 81.0, 5.9], R_TUBE = [-4.4, 87.3, 9.3], L_TUBE = [4.4, 87.3, 9.3], R_OV = [-4.35, 85.4, 7.5], L_OV = [4.35, 85.4, 7.5];
 const blood = (r = [2.2, 1.6, 1.4], at = POUCH) => ({t:'blood', at, r, n:'Blood in the pelvis (hemoperitoneum)'});
 const vagBleed = (rate = 1, n = 'Vaginal bleeding') => ({t:'stream', at:[0, 72.6, 11.4], dir:[0, -1, 0.35], len:7, rate, n});
-import {MORE} from './cases2.js?v=995';
-import {MORE3} from './cases3.js?v=995';
-import {MORE4} from './cases4.js?v=995';
-import {MORE5} from './cases5.js?v=995';
+import {MORE} from './cases2.js?v=1036';
+import {MORE3} from './cases3.js?v=1036';
+import {MORE4} from './cases4.js?v=1036';
+import {MORE5} from './cases5.js?v=1036';
 import {MORE6} from './cases6.js?v=995';
 export const GROUPS = ['Obstetric emergencies', 'Pregnancy and labor', 'Early pregnancy', 'Gynecology', 'Infections', 'Breast', 'Male and urology', 'Hormones and fertility', 'Development and sex differences', 'Transgender and gender-diverse health'];
 export const CASES = [
@@ -188,7 +188,7 @@ export const CASES = [
     story:'Induction at 41 weeks on oxytocin 14 mU/min. Six to seven contractions every 10 minutes and recurrent late decelerations.',
     v:v({hr:90}), g2:{hr:82}, fhr:'tachysys',
     preg:{week:41, plac:'fundal', labor:1, dil:5, eff:90, station:-1}, hl:['gravid'], view:'belly',
-    find:['Tachysystole: more than 5 contractions in 10 minutes, averaged over 30 minutes'], dx:['CTG category II'],
+    find:['Tachysystole: more than 5 contractions in 10 minutes, averaged over 30 minutes'], dx:['Category II fetal heart tracing'],
     patho:'Blood flow to the intervillous space stops during each contraction; too little time between contractions to reoxygenate causes late decelerations and acidemia.',
     mgmt:['Stop or reduce oxytocin', 'Left lateral position, IV fluid bolus', 'Terbutaline if it persists', 'Restart at a lower rate once the tracing recovers'],
     pearl:'Late decelerations are uteroplacental insufficiency: they begin after the peak of the contraction and return after it ends.',
@@ -197,7 +197,7 @@ export const CASES = [
     story:'40 weeks, 7 cm, membranes ruptured 6 hours ago, little fluid. Abrupt drops of the fetal heart rate to 80 with most contractions, quick recovery, normal variability.',
     v:v({}), g2:{}, fhr:'variable',
     preg:{week:40, plac:'fundal', labor:1, dil:7, eff:90, station:0}, hl:['ucord'], view:'belly',
-    find:['Abrupt (onset to nadir < 30 s) drops of ≥ 15 bpm lasting 15 s to 2 min; shape and timing vary'], dx:['CTG category II'],
+    find:['Abrupt (onset to nadir < 30 s) drops of ≥ 15 bpm lasting 15 s to 2 min; shape and timing vary'], dx:['Category II fetal heart tracing'],
     patho:'Cord compression: first the thin-walled vein (a small acceleration, "shoulder"), then the arteries (rising fetal BP → baroreflex slows the heart).',
     mgmt:['Change maternal position', 'Amnioinfusion for recurrent variables', 'Check for cord prolapse with a vaginal exam', 'Deliver if they worsen with loss of variability'],
     pearl:'VEAL CHOP: Variable–Cord, Early–Head compression, Accelerations–OK, Late–Placental insufficiency.',

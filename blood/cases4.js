@@ -196,7 +196,7 @@
     next: [['Now', '25-OH vitamin D and PTH; celiac serology and a gluten-free diet.'], ['Months', 'High-dose vitamin D then maintenance; ALP falls as bone heals.'], ['Never', 'Do not give a bisphosphonate before vitamin D is replaced: it can drop calcium dangerously.']]});
 
   add('Bones and minerals', {id: 'paget', n: 'An ALP of 640 and nothing else abnormal', sex: 'M', age: 74,
-    story: 'A 74-year-old man (retired chef) has a deep ache in his right shin, his hats have become tight, and his hearing is worse. Bloods were done for a routine check.',
+    story: 'A 74-year-old man (retired chef) has a deep ache in his right shin, his hats have become tight, and his hearing is worse. Blood tests were done for a routine check.',
     L: {rbc: 4.73, alp: 640, ggt: 30, ca: 9.6, phos: 3.6, alb: 4.1, cr: 1.0, ast: 22, alt: 18, tbili: 0.6},
     man: ['rbc'], ctx: {age: 74},
     find: ['Very high ALP alone, normal GGT: bone source', 'Normal calcium and phosphate (unlike osteomalacia or metastases with hypercalcemia)', 'Enlarging skull and bowed shin'],
@@ -247,7 +247,7 @@
     next: [['Now', 'Stop clindamycin; oral vancomycin or fidaxomicin; contact precautions.'], ['Watch', 'Ileus, rising lactate or distension: CT for toxic megacolon and early surgical review.'], ['Later', 'White count falls over days if treatment is working.']]});
 
   add('More blood counts', {id: 'preop_anaemia', n: 'Hb 9.8 three weeks before a hip replacement', sex: 'M', age: 71,
-    story: 'A 71-year-old man (retired insurance agent) is booked for a hip replacement. Pre-op bloods show anemia. He takes aspirin and has had no obvious bleeding.',
+    story: 'A 71-year-old man (retired insurance agent) is booked for a hip replacement. Pre-op blood tests show anemia. He takes aspirin and has had no obvious bleeding.',
     L: {rbc: 3.97, hgb: 9.8, mcv: 74, mch: 23, rdw: 17.8, plt: 410, ferr: 14, fe: 30, tibc: 440, crp: 4, b12: 420, fol: 9, cr: 1.0},
     man: ['rbc'], ctx: {age: 72},
     find: ['Microcytic anemia with ferritin 14: iron deficiency', 'No obvious bleeding in a 71-year-old man on aspirin: occult GI loss until proven otherwise', 'Reactive platelets'],

@@ -114,7 +114,7 @@ addTL({
   spcfall:[
     ["Minute 0", "Catheter out", "The track narrows within 30-60 minutes.", "Bladder fills; dysreflexia risk in high spinal injury.", "demo:spc", null],
     ["Minutes", "Replace", "Sterile catheter of the same or smaller size through the track.", "If it fails, urethral catheter and urology.", "case", null],
-    ["After", "Secure it", "Tape and strap the tubing; teach carers the replacement routine.", "Prevents repeat.", null, null]],
+    ["After", "Secure it", "Tape and strap the tubing; teach caregivers the replacement routine.", "Prevents repeat.", null, null]],
   lactic:[
     ["Day 0", "AKI and metformin", "Vomiting and an ACEi cause AKI; metformin (renally cleared) accumulates.", "Metformin blocks gluconeogenesis from lactate.", "drug:metformin", {cr:3.0}],
     ["Hours", "Severe lactic acidosis", "Lactate over 10, pH under 7.0; hypotension, hypothermia.", "Myocardial depression.", "case", {lac:14, hco3:6, ph:6.95}],

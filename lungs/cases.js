@@ -1,11 +1,11 @@
-import {MORE} from './cases2.js?v=1032';
+import {MORE} from './cases2.js?v=1036';
 import {MORE3} from './cases3.js?v=1000';
 import {MORE4} from './cases4.js?v=931';
 import {MORE5} from './cases5.js?v=931';
 import {MORE7} from './cases7.js?v=931';
-import {MORE8} from './cases8.js?v=1032';
+import {MORE8} from './cases8.js?v=1036';
 import {MORE9} from './cases9.js?v=931';
-import {DEEP8} from './casedeep8.js?v=931';
+import {DEEP8} from './casedeep8.js?v=1036';
 import {MORE6} from './cases6.js?v=931';
 // ICU lung cases. pat: physiology overrides; start: support at the start; vs: what the 3D lungs show;
 // dx: what the treatments act on; key: the steps the Treat tab expects (in order of priority); harm: actions that hurt here.
@@ -140,7 +140,7 @@ export const CASES = [
   pat:{shunt:0.37, drive:1.4, pain:0.7, cough:0.3, secretions:0.7, temp:37.8}, start:{dev:'nc', devSet:{L:4}}, vs:{lob:[0, 0, 0, 0, 0.95], muc:[0, 0, 0, 0, 1, 0, 0, 0], shift:0.9, posture:'semi'},
   dx:{plug:LLL, plugLobes:[LLL], plugShunt:0.16, secretions:true, ribs:true}, img:'atelectasis',
   key:['pain', 'situp', 'bronch'], harm:{abx:'No sign of pneumonia yet: clear the airway first. Atelectasis by itself is a poor explanation for a fever, so look for another cause if one appears.', lasix:'Not fluid.'},
-  pearls:['Collapse PULLS (trachea and mediastinum move toward it); effusion and tension PUSH away.', 'Prevention: analgesia, early mobilization, incentive spirometry, chest physiotherapy.', 'Bronchoscopy if a lobe stays collapsed despite physiotherapy, or if hypoxia is severe.']},
+  pearls:['Collapse PULLS (trachea and mediastinum move toward it); effusion and tension PUSH away.', 'Prevention: analgesia, early mobilization, incentive spirometry, chest physical therapy.', 'Bronchoscopy if a lobe stays collapsed despite it, or if hypoxia is severe.']},
 // ------------------------------------------------------------------ pleura and chest wall
 {id:'tension', grp:'Pleura and chest wall', t:'Tension pneumothorax (trauma)', sum:'30-year-old motorcyclist, left chest hit the handlebars. In the bay: increasingly breathless, then hypotensive.',
   exam:['RR 38, SpO2 82% on non-rebreather, BP 72/40, HR 138', 'Absent breath sounds left, hyper-resonant', 'Trachea deviated to the RIGHT (late sign), distended neck veins'],
@@ -402,7 +402,7 @@ export const CASES = [
   pat:{drive:1.7, temp:38.2, shunt:0.14, secretions:0.6, cough:0.7, R:7, Rexp:9, vq:0.2, wheeze:0.3}, start:{}, vs:{muc:[0.3, 0.4, 0.8, 0.2, 0.8, 0.5, 0.4, 0.5], cons:[0, 0.3, 0.45, 0, 0.45], hyp:0.25, posture:'upright'},
   dx:{infection:true, secretions:true, bronchiect:true}, img:'bronchiect',
   key:['nc', 'abx'], harm:{sedate:'Sedation suppresses the cough that clears the sputum.', lasix:'Not fluid overload.'},
-  pearls:['Vicious cycle: infection → inflammation → damaged airway walls → poor mucus clearance → more infection.', 'Exacerbation: 14 days of antibiotics guided by previous sputum cultures (anti-pseudomonal, e.g. ciprofloxacin or IV piperacillin-tazobactam plus an aminoglycoside).', 'Daily airway clearance (physiotherapy, oscillating devices, nebulized saline) is the backbone of long-term care.', 'Look for causes: cystic fibrosis, immune deficiency, ABPA, primary ciliary dyskinesia (with situs inversus in Kartagener syndrome).']},
+  pearls:['Vicious cycle: infection → inflammation → damaged airway walls → poor mucus clearance → more infection.', 'Exacerbation: 14 days of antibiotics guided by previous sputum cultures (anti-pseudomonal, e.g. ciprofloxacin or IV piperacillin-tazobactam plus an aminoglycoside).', 'Daily airway clearance (chest physical therapy, oscillating devices, nebulized saline) is the backbone of long-term care.', 'Look for causes: cystic fibrosis, immune deficiency, ABPA, primary ciliary dyskinesia (with situs inversus in Kartagener syndrome).']},
 {id:'dah', view:'back', grp:'ARDS and edema', t:'Diffuse alveolar hemorrhage (anti-GBM disease)', sum:'26-year-old smoker with a week of cough, small amounts of blood in the sputum, and now cola-colored urine and breathlessness.',
   exam:['RR 32, SpO2 86% on 15 L, HR 118', 'Widespread crackles', 'BP 156/94; urine dipstick blood 3+, protein 2+'],
   cxr:'Bilateral patchy airspace shadowing sparing the apices; CT: ground glass. Bronchoalveolar lavage gets bloodier with each aliquot (the hallmark of DAH).',

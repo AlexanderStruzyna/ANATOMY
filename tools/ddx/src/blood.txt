@@ -198,7 +198,7 @@
 ## dka | Diabetic ketoacidosis
 @ endocrine: dka dkapreg icidm pumpdka t1child
 - Alcoholic or starvation ketoacidosis | Normal or low glucose.
-- Euglycemic DKA | SGLT2 inhibitors, pregnancy; glucose under 250 mg/dL.
+- Euglycemic DKA | SGLT2 inhibitors, pregnancy; glucose under 200 mg/dL.
 - Lactic acidosis | Lactate high.
 - HHS | Very high glucose without much ketosis.
 - Toxic alcohol | Osmolar gap over 10 early, calcium oxalate crystals or visual loss; normal ketones.

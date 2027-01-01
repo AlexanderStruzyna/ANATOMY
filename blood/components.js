@@ -63,9 +63,9 @@ window.ORGAN_PARTS = {
       ['Mucosal lymphoid tissue', 'Tonsils, Peyer\u2019s patches, appendix.', 'Guards surfaces, mostly with IgA.', 'The origin of MALT lymphoma, which can regress when H. pylori is treated.', 'peyer patch'],
     ]]]},
   'Laboratory': {aka: 'how the numbers are made', sum: 'The sample, the tube and the analyzer decide what the number means. Many \u201cabnormal results\u201d are made between the patient and the machine.',
-    pics: [['A full blood count analyzer', 'cbc analyzer']],
+    pics: [['A complete blood count analyzer', 'cbc analyzer']],
     groups: [['Tubes and samples', [
-      ['EDTA tube (purple)', 'Binds calcium to stop clotting; used for the full blood count.', 'Preserves cell shape for counting.', 'Can make platelets clump against the tube, giving a falsely low count: repeat in citrate before acting.', 'edta tube'],
+      ['EDTA tube (purple)', 'Binds calcium to stop clotting; used for the complete blood count.', 'Preserves cell shape for counting.', 'Can make platelets clump against the tube, giving a falsely low count: repeat in citrate before acting.', 'edta tube'],
       ['Citrate tube (blue)', 'Reversibly binds calcium; used for clotting tests, filled to the line.', 'Calcium is added back in the analyzer to time the clot.', 'An underfilled tube has too much citrate and falsely prolongs the PT and aPTT. A sample from a heparinized line has a very long aPTT.', 'citrate tube'],
       ['Serum tube', 'Blood allowed to clot; chemistry is run on the serum.', 'Clotting consumes platelets and fibrinogen.', 'Potassium leaks from platelets as they clot, so a very high platelet count gives pseudohyperkalemia: use a plasma or blood gas potassium.', 'serum tube'],
       ['Hemolyzed sample', 'Red cells broken during the draw.', 'Releases potassium, LDH, AST and phosphate into the serum.', 'The commonest cause of a surprising high potassium in a well patient with a normal ECG: redraw before you treat.', 'hemolyzed blood'],

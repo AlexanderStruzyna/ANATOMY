@@ -1,6 +1,6 @@
 // Real-structure 🧬 3D molecule scenes, batch 3 (template: mol3dtpl.js; structures: tools/mol3d/specs.py).
 // The labeled pocket amino acids are read from each structure (the residues closest to the bound drug), not typed by hand.
-import {drugScene, ION} from './mol3dtpl.js?v=1031';
+import {drugScene, ION} from './mol3dtpl.js?v=1037';
 const PDB = (id, what) => `Real structure from the Protein Data Bank (${id}: ${what}). Scale: Å (a membrane is about 40 Å thick). Slowed hugely.`;
 const cellBase = {segment: 'pct', tj: false, capillary: false, mito: 14};
 const ENZ = (o) => drugScene({kind: 'enzyme', membrane: false, far: o.far ?? 190, near: o.near ?? 95, ...o});
@@ -168,7 +168,7 @@ const PDE5 = ENZ({id: 'pde5', title: 'PDE5: how sildenafil relaxes blood vessels
   steps: [
     {role: 'meet', t: 'Meet PDE5', d: 'Every atom of the working part of <b>PDE5</b>. <b>Sildenafil</b> lies in the pocket, shaped to imitate cGMP.'},
     {role: 'inside', t: 'Inside: the cGMP pocket', d: '<b>Gln817</b> makes two hydrogen bonds to the drug\'s ring exactly as it does to the guanine of cGMP, and <b>Phe820</b> clamps the ring from one side. Deeper in the pocket sit the <b>zinc and magnesium</b> that do the cutting.'},
-    {role: 'act', t: 'cGMP in, GMP out', cap: 'Each <b>cGMP</b> (blue) is opened to inactive GMP (grey).', d: 'Nitric oxide from endothelium or nerves switches on guanylate cyclase, which makes cGMP. cGMP activates protein kinase G: calcium falls and smooth muscle relaxes. PDE5 clears it within seconds.'},
+    {role: 'act', t: 'cGMP in, GMP out', cap: 'Each <b>cGMP</b> (blue) is opened to inactive GMP (gray).', d: 'Nitric oxide from endothelium or nerves switches on guanylate cyclase, which makes cGMP. cGMP activates protein kinase G: calcium falls and smooth muscle relaxes. PDE5 clears it within seconds.'},
     {role: 'drug', t: 'Sildenafil takes the pocket', cap: 'Pocket occupied: cGMP is not broken down and <b>builds up</b>.', d: 'The drug only amplifies a nitric oxide signal that is already there; it does not create one. That is why it is selective for where nitric oxide is being released.'},
     {role: 'bed', t: 'At the bedside', d: 'Looking into the pocket with sildenafil in place.', cl: '<b>Pulmonary arterial hypertension</b>: sildenafil 20 mg three times daily or tadalafil. <b>Never with nitrates</b> (or riociguat): cGMP is made and not cleared, causing profound hypotension; wait 24 hours after sildenafil and 48 after tadalafil before giving nitroglycerin. Side effects: headache, flushing, blue-tinted vision (PDE6), rare sudden vision or hearing loss. Can worsen oxygenation in lung disease by opening poorly ventilated areas.'}]});
 
@@ -227,7 +227,7 @@ const CA2 = ENZ({id: 'ca2', title: 'Carbonic anhydrase: CO₂, bicarbonate, and 
   steps: [
     {role: 'meet', t: 'Meet carbonic anhydrase', d: 'Every atom of <b>carbonic anhydrase II</b>. <b>Acetazolamide</b> reaches down the funnel to the zinc.'},
     {role: 'inside', t: 'Inside: zinc and three histidines', d: '<b>His94, His96 and His119</b> hold the zinc ion. The drug\'s sulfonamide nitrogen binds the zinc directly, taking the place of the water the enzyme needs, and <b>Thr199</b> steadies it.'},
-    {role: 'act', t: 'CO₂ in, bicarbonate out', cap: '<b>CO₂</b> (grey) meets water at the zinc and leaves as <b>bicarbonate</b> (blue) plus H⁺.', d: 'In tissues red cells use this to load CO₂ as bicarbonate; in the lungs it runs backward to release CO₂. In the proximal tubule the same reaction, run on both sides of the membrane, reclaims about 85% of filtered bicarbonate.'},
+    {role: 'act', t: 'CO₂ in, bicarbonate out', cap: '<b>CO₂</b> (gray) meets water at the zinc and leaves as <b>bicarbonate</b> (blue) plus H⁺.', d: 'In tissues red cells use this to load CO₂ as bicarbonate; in the lungs it runs backward to release CO₂. In the proximal tubule the same reaction, run on both sides of the membrane, reclaims about 85% of filtered bicarbonate.'},
     {role: 'drug', t: 'Acetazolamide caps the zinc', cap: 'Zinc blocked: bicarbonate is not reclaimed and is lost in the urine.', d: 'The kidney loses bicarbonate with sodium and potassium: a mild diuresis and a <b>metabolic acidosis with a normal anion gap</b>. The effect limits itself as plasma bicarbonate falls.'},
     {role: 'bed', t: 'At the bedside', d: 'Looking down the funnel at the drug on the zinc.', cl: 'Uses: <b>altitude sickness</b> (the acidosis drives breathing), raised intracranial pressure in <b>idiopathic intracranial hypertension</b>, glaucoma, and correcting <b>metabolic alkalosis</b> after diuresis or to help ventilator weaning. Effects: hypokalemia, acidosis, kidney stones, tingling, taste change. Avoid in severe liver disease (ammonia rises) and use care with sulfonamide allergy.'}]});
 
@@ -250,7 +250,7 @@ const DPP4 = ENZ({id: 'dpp4', title: 'DPP-4: the enzyme that destroys GLP-1, and
   steps: [
     {role: 'meet', t: 'Meet DPP-4', d: 'Every atom of one half of <b>DPP-4</b>: an eight-bladed propeller on top of the cutting domain, with a cavity between them. <b>Sitagliptin</b> sits in that cavity at the active site.'},
     {role: 'inside', t: 'Inside: an anchor and a blade', d: '<b>Glu205 and Glu206</b> grip the drug\'s amino group just as they grip the free end of GLP-1. The fluorinated ring fills the small pocket next to the cutting serine, <b>Ser630</b>, and <b>Tyr662</b> stacks on it.'},
-    {role: 'act', t: 'GLP-1 in, inactive GLP-1 out', cap: 'DPP-4 clips two amino acids off <b>GLP-1</b> (blue): it can no longer activate its receptor (grey).', d: 'Active GLP-1 has a half-life of under 2 minutes because of this enzyme. Most never reaches the pancreas through the bloodstream.'},
+    {role: 'act', t: 'GLP-1 in, inactive GLP-1 out', cap: 'DPP-4 clips two amino acids off <b>GLP-1</b> (blue): it can no longer activate its receptor (gray).', d: 'Active GLP-1 has a half-life of under 2 minutes because of this enzyme. Most never reaches the pancreas through the bloodstream.'},
     {role: 'drug', t: 'A gliptin blocks the site', cap: 'Site occupied: the body\'s own GLP-1 and GIP last longer.', d: 'Active GLP-1 levels roughly double. Insulin rises and glucagon falls <b>only when glucose is high</b>, so hypoglycemia is rare. The effect is modest: A1c falls about 0.5 to 0.8 points, with no weight change.'},
     {role: 'bed', t: 'At the bedside', d: 'Looking into the cavity with sitagliptin in place.', cl: 'Well tolerated, including in older adults and hospital patients (with basal insulin). <b>Reduce the dose in kidney disease</b> (not linagliptin). Saxagliptin and alogliptin: more heart failure admissions. Rare: pancreatitis, severe joint pain, bullous pemphigoid. No added benefit on top of a GLP-1 agonist: do not combine.'}]});
 

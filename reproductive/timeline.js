@@ -8,10 +8,10 @@
 //   preg: null = not pregnant; cam: a view key, 'case' (frame the problem) or omitted (camera stays); w: "Watch:" cue
 //   fx: animations (see stepfx.js); when a stage has none, they are worked out from the case and the stage's words.
 import * as C from './core.js?v=995';
-import {TL} from './tlrep.js?v=995';
-import {TL2} from './tlrep2.js?v=995';
+import {TL} from './tlrep.js?v=1036';
+import {TL2} from './tlrep2.js?v=1036';
 import {TL3} from './tlrep3.js?v=995';
-import {TX} from './tx.js?v=995';
+import {TX} from './tx.js?v=1036';
 import * as FX from './stepfx.js?v=995';
 import * as CUT from './cutview.js?v=995';
 const {S} = C;

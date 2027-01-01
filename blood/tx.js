@@ -162,7 +162,7 @@
   T('sitplus', 'Sit up and give oxygen', 'Fluids', {d: 'Position and oxygen.', eff: {po2: 6}, t: 5, note: 'Simple and immediate while the diuretic works.'});
   T('albumin', 'Albumin 1.5 g/kg', 'Fluids', {d: 'Albumin with antibiotics in spontaneous bacterial peritonitis.', eff: {alb: 0.8, cr: -0.5, na: 2}, t: 360,
     note: 'Day 1 and day 3: it reduces kidney injury and death, one of the few clear indications for albumin.'});
-  T('drawless', 'Fewer and smaller blood draws', 'Fluids', {d: 'Stop routine daily bloods; pediatric tubes.', eff: {hgb: 0.3}, t: 10080, note: 'A long ICU stay can lose half a unit of blood to the laboratory.'});
+  T('drawless', 'Fewer and smaller blood draws', 'Fluids', {d: 'Stop routine daily blood draws; pediatric tubes.', eff: {hgb: 0.3}, t: 10080, note: 'A long ICU stay can lose half a unit of blood to the laboratory.'});
 
   // ---- infection, source control, support ----
   T('cultures', 'Blood cultures first', 'Infection', {d: 'Peripheral and from every lumen, before antibiotics.', t: 10,

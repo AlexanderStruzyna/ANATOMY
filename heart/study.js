@@ -1,7 +1,7 @@
 // Study notes per case: how the condition progresses over time (some stages change the 3D heart and monitor),
 // and which drugs to choose or avoid, with the reason. Typical adult teaching content; follow local protocols.
-import {STUDY6} from './scen6.js?v=1031';
-import {STUDY7} from './scen7.js?v=1031';
+import {STUDY6} from './scen6.js?v=1037';
+import {STUDY7} from './scen7.js?v=1037';
 export const STUDY = {
   ...STUDY6, ...STUDY7,
   normal:{course:[
@@ -194,7 +194,7 @@ export const STUDY = {
     {when:'Onset', text:'Triggers in the pulmonary veins start chaotic atrial activity. The atria quiver, the atrial kick is lost and the ventricular rate becomes fast and irregular.', set:{vis:{laa:0}}},
     {when:'Within 24 to 48 h', text:'Blood stagnates in the left atrial appendage (a blind pouch). Slow swirling flow ("smoke" on echo) starts to clot. This is why cardioversion after 48 h needs 3 weeks of anticoagulation or a TEE first.', set:{vis:{laa:0.5}}},
     {when:'Days to weeks', text:'A thrombus forms in the appendage. The risk depends on CHA₂DS₂-VASc (heart failure, hypertension, age, diabetes, stroke, vascular disease, sex).', set:{vis:{laa:1}}},
-    {when:'Any time', text:'A piece of clot breaks off, travels up the aorta and blocks a brain artery: embolic stroke, often large (middle cerebral artery). AF causes about one in four strokes.'},
+    {when:'Any time', text:'A piece of clot breaks off, travels up the aorta and blocks a brain artery: embolic stroke, often large (middle cerebral artery). AF causes about one in seven strokes.'},
     {when:'Months', text:'Persistent fast rates weaken the LV (tachycardia-induced cardiomyopathy); AF itself remodels the atria ("AF begets AF").'}],
     use:['Unstable: synchronized cardioversion (at least 200 J biphasic)', 'Rate control: beta-blocker or diltiazem if EF is preserved; amiodarone or digoxin if EF is low or BP is soft', 'Anticoagulation (DOAC preferred) when CHA₂DS₂-VASc is 2 or more in men, 3 or more in women', 'Treat triggers: sepsis, hypovolemia, thyroid, alcohol, electrolytes'],
     avoid:['Diltiazem or verapamil in decompensated HFrEF', 'AV-nodal blockers (adenosine, diltiazem, beta-blockers, digoxin) if pre-excited (WPW)', 'Cardioversion after 48 h (or unknown onset) without anticoagulation or TEE', 'Rate control in sepsis-driven AF before fixing the cause']},
@@ -262,7 +262,7 @@ export const STUDY = {
   postopaf:{course:[
     {when:'Day 2 to 3 after surgery', text:'Peak time for post-op AF (25 to 40% after CABG, more after valve surgery): inflammation, catecholamines, atrial stretch, electrolyte shifts.'},
     {when:'Days', text:'Most revert to sinus within 24 to 48 h. Persistent AF over 48 h needs anticoagulation considered against bleeding risk.'}],
-    use:['Beta-blocker (prevention and rate control), amiodarone for rhythm control or low BP', 'Keep K about 4.5 and Mg over 2', 'Synchronized cardioversion if unstable', 'Epicardial wires allow atrial overdrive pacing for flutter'],
+    use:['Beta-blocker (prevention and rate control), amiodarone for rhythm control or low BP', 'Correct low potassium and magnesium; topping potassium up to 4.5 did not prevent AF better than treating it under 3.6 (TIGHT K, 2024)', 'Synchronized cardioversion if unstable', 'Epicardial wires allow atrial overdrive pacing for flutter'],
     avoid:['Diltiazem with low output or after recent beta-blocker loading with hypotension', 'Anticoagulation too early when the bleeding risk is high']},
 
   dissection:{course:[
@@ -295,7 +295,7 @@ export const STUDY = {
     {when:'After implant', text:'Continuous flow from the LV to the aorta. Pulse pressure narrows; the aortic valve may stay closed.'},
     {when:'Complications over time', text:'Pump thrombosis (rising LDH, hemolysis, power spikes), driveline infection, GI bleeding (acquired von Willebrand), stroke, RV failure, suction events when underfilled.'}],
     use:['Doppler MAP target 70 to 90', 'Warfarin (INR 2 to 3) and aspirin per device protocol', 'Fluid for suction events or low flow from hypovolemia; inotropes or pulmonary vasodilators for RV failure'],
-    avoid:['Chest compressions before checking the pump (follow the device algorithm; compressions are allowed if the pump has stopped and the patient is unresponsive)', 'High afterload (hypertension reduces pump flow and raises stroke risk)', 'NSAIDs (bleeding)']},
+    avoid:['Holding back chest compressions when the patient is unresponsive with poor perfusion: start them while someone else checks the pump (hum, alarms, power). With good perfusion do not compress', 'High afterload (hypertension reduces pump flow and raises stroke risk)', 'NSAIDs (bleeding)']},
 
   ecmo:{course:[
     {when:'Start', text:'VA-ECMO restores circulation and oxygenation immediately, but the returning arterial flow raises afterload on the failing LV.'},
@@ -362,7 +362,7 @@ export const STUDY = {
     {when:'Hours', text:'Grafts carry blood past the blockages. Watch bleeding, BP, temperature and rhythm.'},
     {when:'Days 2 to 3', text:'Post-op AF peaks; delirium and kidney injury may appear.'},
     {when:'Years', text:'LIMA grafts stay open in about 90% at 10 years; vein grafts close more often (about half at 10 years), so secondary prevention matters.'}],
-    use:['Aspirin within 6 hours, high-intensity statin, beta-blocker', 'Glucose under 180, K about 4.5, Mg over 2', 'Cardiac rehabilitation'],
+    use:['Aspirin within 6 hours, high-intensity statin, beta-blocker', 'Glucose under 180; correct low potassium and magnesium', 'Cardiac rehabilitation'],
     avoid:['NSAIDs after CABG (more MI and stroke)', 'Lifting and pushing with the arms for 6 to 8 weeks (sternal precautions)']},
   asystole:{course:[{when:'Minutes', text:'Without circulation the brain is damaged within 4 to 6 minutes; every minute without CPR cuts survival.'}, {when:'After ROSC', text:'Post-cardiac arrest syndrome: brain injury, myocardial stunning, systemic inflammation.'}], use:['CPR, epinephrine every 3 to 5 min, treat Hs and Ts'], avoid:['Shocks', 'Long pauses in compressions']},
   bbccb:{course:[{when:'1 to 6 h', text:'Immediate-release tablets act within hours; extended-release can be delayed up to 12 to 24 h.'}, {when:'Hours to days', text:'Bradycardia, AV block, hypotension; CCB causes hyperglycemia and acidosis; non-cardiogenic edema can follow.'}], use:['Calcium, high-dose insulin, glucagon, pressors, pacing, ECMO'], avoid:['More nodal blockers', 'Under-dosing insulin out of fear of hypoglycemia (give dextrose instead)']},

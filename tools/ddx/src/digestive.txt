@@ -126,7 +126,7 @@
 - !Myocardial infarction | Epigastric pain with ECG change.
 - Normal postoperative free air | Can last 1 to 2 weeks after surgery; a leak shows fluid, contrast leak and clinical worsening.
 - Bile leak | After cholecystectomy, biloma on ultrasound.
-= Sudden severe pain with peritonism and free air on erect chest film or CT.
+= Sudden severe pain with peritonism and free air on upright chest film or CT.
 
 ## colitis | Severe colitis
 @ digestive: cdi asuc microcol
