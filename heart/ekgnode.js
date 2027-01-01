@@ -3,7 +3,7 @@
 // Between two beats the node charges itself up. The light in it climbs with this charge, and at the limit the node fires. The same
 // charge is drawn as a curve under the strip (trace). When the node fires is worked out from the beats of the rhythm engine (clock).
 import {THREE, S, U, get} from './core.js?v=1041';
-import {fromOf} from './ekgflow.js?v=1191';
+import {fromOf} from './ekgflow.js?v=1197';
 
 const LAG = 0.06, AP = 0.19, V0 = -62, LIM = -42, TOP = 6;   // the node fires 0.06 s before the P wave begins. Then: seconds asleep, and in mV the lowest point, the limit and the peak
 const clamp = x => Math.max(0, Math.min(1, x)), ease = x => { x = clamp(x); return x * x * (3 - 2 * x); };

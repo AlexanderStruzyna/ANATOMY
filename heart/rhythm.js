@@ -51,6 +51,7 @@ const T_PE = [0.3, 0.2, -0.45], T_LATINV = [-0.3, -0.25, 0.25];   // right heart
 const Q_RVH = [-0.95, -0.42, 0.8], Q_NA = [-0.42, 0.3, 0.04], Q_LATQ = [-0.72, -0.1, 0.02], Q_APEX_INF = [0.38, -0.15, 0.42];   // thick right ventricle; the late sodium-channel vector (R in aVR, S in I); lost side wall (Q in I, aVL, V5, V6)
 const U_VEC = [0.043, -0.072, 0.128], U_ST = [-0.061, 0.066, -0.052];   // low potassium
 const T_STRAIN = [-0.3, 0.15, 0.32], T_LBBB = [-0.35, 0.12, 0.42], T_RBBB = [0.12, 0, -0.18], DIG = [-0.45, 0.32, 0.22];
+const T_INFINV = [0.3, 0.34, 0.18];   // a turned-over T in II, III and aVF only: an inferior wall that died days ago, with the side leads still upright
 const OLD_ST = nrm([-0.12, 0.05, 1]), T_OLD = [0.28, -0.3, -0.1], AVR_ST = nrm([-0.7, 0.6, 0]), DEW_ST = nrm([0.25, -0.35, 0.9]), DEW_T = nrm([0.2, -0.2, 0.95]);
 const F_AF = nrm([-0.3, -0.5, 0.8]), F_FL = nrm([0.1, 0.9, 0.45]);
 const W_RVP = nrm([0.35, 0.75, -0.6]), W_BIV = nrm([-0.6, 0.35, 0.6]), W_VT = nrm([-0.55, 0.62, 0.7]), W_PVC = nrm([0.3, -0.85, -0.55]), W_ESC = nrm([0.6, -0.25, -0.7]), W_FASC = nrm([0.3, 0.8, 0.55]);
@@ -61,6 +62,7 @@ export const ST_SETS = {
   scadwall:{v:nrm([0.35, 0.42, 0.92]), m:0.05, name:'the front wall, about 1.5 mm: blood in the wall of the artery, not a plaque'},   // a tear narrows the channel without closing it, so the line barely lifts
   sgarbown:{v:[0.415, 0.051, -0.043], m:1, name:'on top of a left bundle branch block: 2 mm up in I, aVL and V6, and far more than a quarter of the S wave in V4'},   // the farmer's own injury vector, the one the 12-lead uses, so the monitor and the pictures agree
   rca:{v:nrm([-0.28, -0.95, 0.15]), m:0.3, name:'inferior (RCA)'},
+  rcaday4:{v:nrm([-0.28, -0.95, 0.15]), m:0.13, name:'inferior, four days old: about a millimeter is left, with a deep Q and a turned-over T'},   // an artery opened late: the line has almost settled, the scar stays
   lcx:{v:nrm([0.85, 0.05, -0.55]), m:0.26, name:'lateral and posterior (circumflex)'},
   lbmi:{v:nrm([0.97, 0.12, 0.1]), m:0.46, name:'anterior and lateral, on top of a left bundle branch block'},   // strong enough to lift the ST segment in leads where the block pulls it down (I, aVL, V5, V6)
   isch:{v:nrm([-0.55, 0.65, 0.15]), m:0.15, name:'diffuse subendocardial ischemia'},
@@ -354,7 +356,7 @@ export class Engine {
       // ST segment and T wave. longST (low calcium): the T keeps its height and width and only comes later, after a longer flat ST. It ends at a QTc of 510 ms (0.42 s at 88 a minute)
       const tc = m.longST ? 0.51 * Math.sqrt(rr) - 0.11 : qt * 0.78, tw = m.peakedT ? 0.034 : 0.055, plat = smooth(x, 0.07, 0.1) * (1 - smooth(x, tc + 0.02, tc + 0.12));
       let tv = T_NORM;
-      if (m.oldant) tv = T_OLD; else if (m.lbbb) tv = T_LBBB; else if (m.lvh) tv = T_STRAIN; else if (m.s1q3t3) tv = m.invTV ? T_PE : T_RVS; else if (m.invTL) tv = T_LATINV; else if (m.invT) tv = T_INV; else if (m.invTV) tv = T_WELL;
+      if (m.oldant) tv = T_OLD; else if (m.lbbb) tv = T_LBBB; else if (m.lvh) tv = T_STRAIN; else if (m.s1q3t3) tv = m.invTV ? T_PE : T_RVS; else if (m.invTL) tv = T_LATINV; else if (m.invTI) tv = T_INFINV; else if (m.invT) tv = T_INV; else if (m.invTV) tv = T_WELL;
       let ta = (m.peakedT === true ? 2.6 : m.peakedT ? m.peakedT : m.oldant ? 0.4 : 1) * (m.dig ? 0.45 : m.uWave ? 0.25 : m.flatT ? 0.3 : m.lvh && m.invT ? 1.7 : 1);
       if (rb) add(T_RBBB, plat * 0.6 + g(x, tc, tw));
       if (m.lvh || m.lbbb) add(tv, 0.45 * plat);                 // strain / secondary ST depression in the leads with tall R waves
