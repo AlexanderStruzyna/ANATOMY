@@ -34,11 +34,12 @@
   H.cause = CAUSE;
 
   // ---------------------------------------------------------------- how the pressure curves look: kind -> words for [artery, right atrium, third curve], and which third curve
-  const PRESS = {as: 'as', ar: 'ar', aoendo: 'ar', ms: 'ms', pvt: 'ms', myxoma: 'ms', mvp: 'mr', mrpap: 'mr', vsr: 'mr', hcm: 'hcm', dynlvoto: 'hcm', tamponade: 'tamp', postopbleed: 'tamp', rupture: 'tamp', myxed: 'tamp', stabtampo: 'tamp', effconst: 'con', constrict: 'con', amyloid: 'con', septic: 'dist', anaphylaxis: 'dist', vasoplegia: 'dist', mediastinitis: 'dist', hypovol: 'hypo', burnshock: 'hypo', lvadsuction: 'hypo', pe: 'rv', pah: 'rv', rvfcrisis: 'rv', eisenmenger: 'rv', tr: 'tr', endocarditis: 'tr', cshock: 'pump', myocarditis: 'pump', contusion: 'rvp', lmain: 'pump', rosc: 'pump'};
+  const PRESS = {as: 'as', ar: 'ar', aoendo: 'ar', ms: 'ms', pvt: 'ms', myxoma: 'ms', mvp: 'mr', mrpap: 'mr', vsr: 'mr', hcm: 'hcm', dynlvoto: 'hcm', tamponade: 'tamp', postopbleed: 'tamp', rupture: 'tamp', myxed: 'eff', stabtampo: 'tamp', effconst: 'con', constrict: 'con', amyloid: 'con', septic: 'dist', anaphylaxis: 'dist', vasoplegia: 'dist', mediastinitis: 'dist', hypovol: 'hypo', burnshock: 'hypo', lvadsuction: 'hypo', pe: 'rv', pah: 'rv', rvfcrisis: 'rv', eisenmenger: 'rv', tr: 'tr', endocarditis: 'tr', cshock: 'pump', myocarditis: 'pump', contusion: 'rvp', lmain: 'pump', rosc: 'pump'};
   H.press = PRESS;
   const PW = {
     as: ['Slow rise, late peak: a narrow way out', 'Near normal', 'w', 'High: the thick wall fills poorly'], ar: ['Falls fast: blood runs back', 'Blood waits behind the heart', 'w', 'High: the ventricle fills from both ends'], ms: ['Beats differ: atrial fibrillation', 'No a wave: the atrium does not squeeze', 'w', 'Falls slowly: the valve lets little through'],
     mr: ['Short: much of the beat goes backward', 'Raised', 'w', 'Tall v wave: the leak shoots back'], hcm: ['Spike, then dome: the way out shuts mid-beat', 'Near normal', 'w', 'High: stiff wall'], tamp: ['Sinks with each breath in', 'High, and no y descent', 'w', 'Same as the right side: the sac sets both'],
+    eff: ['Sinks by less than 10 mmHg with each breath in', 'Raised, and the y descent is still there', 'w', 'Raised: the heart still fills'],
     con: ['Low and narrow', 'Sharp dips: filling stops early', 'w', 'Same as the right side'], dist: ['Low lower number: open vessels', 'Low: little comes back', 'w', 'Low'], hypo: ['Thin wave, swings with each breath', 'Almost empty', 'w', 'Almost empty'],
     rv: ['Low: little gets through the lungs', 'High: blood waits here', 'p', 'Lung artery: the right side pushes hard'], tr: ['Low to normal', 'One tall wave with every beat: the leak', 'p', 'Lung artery'], pump: ['Weak and narrow', 'Raised', 'w', 'High: the lungs are filling'], rvp: ['Low', 'High: bruised right ventricle', 'w', 'Normal: the left side is underfilled']};
 
@@ -46,7 +47,7 @@
   const h01 = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }, SEQ = [...Array(16)].map((_, i) => 1 + .55 * (h01(i + 3) - .5)), SUM = SEQ.reduce((a, b) => a + b, 0);
   function at(t, hr, af) { const T = 60 / Math.max(20, hr); if (!af) { const q = t / T; return {ph: q - Math.floor(q), len: 1}; } let q = ((t / T) % SUM + SUM) % SUM, i = 0; while (q >= SEQ[i] && i < 15) q -= SEQ[i++]; return {ph: Math.min(.999, q / SEQ[i]), len: SEQ[i], pre: SEQ[(i + 15) % 16]}; }
   function art(t, v, k, af) {   // artery curve in mmHg
-    const {ph, pre} = at(t, v.hr, af), pp = v.sbp - v.dbp, br = Math.sin(t * TAU * (v.rr || 16) / 60), top = v.sbp + (k === 'tamp' ? -11 : k === 'hypo' ? -7 : k === 'con' ? -4 : -1.5) * (br + 1) + (af ? (pre - 1) * pp * .7 : 0), P = Math.max(6, top - v.dbp);
+    const {ph, pre} = at(t, v.hr, af), pp = v.sbp - v.dbp, br = Math.sin(t * TAU * (v.rr || 16) / 60), top = v.sbp + (k === 'tamp' ? -11 : k === 'hypo' ? -7 : k === 'con' ? -4 : k === 'eff' ? -3 : -1.5) * (br + 1) + (af ? (pre - 1) * pp * .7 : 0), P = Math.max(6, top - v.dbp);
     let y; if (k === 'as') y = sm(.04, .34, ph) * (1 - sm(.36, .98, ph)) + .05 * Math.sin(ph * 90) * g1(ph, .16, .05);
     else if (k === 'ar') y = sm(.04, .12, ph) * (1 - sm(.2, .75, ph)) * (.93 + .1 * g1(ph, .13, .03) + .1 * g1(ph, .25, .04)); else if (k === 'hcm') y = clamp(sm(.04, .1, ph) * (1 - sm(.13, .2, ph)) + .72 * sm(.19, .27, ph) * (1 - sm(.3, .95, ph))); else y = sm(.04, .15, ph) * (1 - (k === 'dist' ? 1 : .55) * sm(.2, .42, ph) * .75) * (1 - sm(.44, 1, ph) * .98) + (k === 'dist' ? .03 : .07) * g1(ph, .47, .035);
     return v.dbp + P * y;
