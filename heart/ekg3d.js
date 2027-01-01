@@ -19,7 +19,7 @@ function places() {
   const avn = aR.clone().lerp(aL, 0.33).addScaledVector(L('avn'), 0.15).add(V(0.2, -0.1, 0.4)), his = avn.clone().lerp(apex, 0.12), mid = his.clone().lerp(apex, 0.45);
   const latLV = L('cLV').add(V(1.5, 0.5, 0.2)), ap = aL.clone().add(V(2.0, -0.3, 0.6));   // ap: accessory pathway on the left side of the AV groove
   return {sa:V(-3.75, 4.0, 0.1), avn, his, ra:aR.clone().add(V(-0.9, -0.5, 0.1)), la:L('cLA').add(V(0.8, 0.6, -0.4)), hiRA:V(-3.0, 1.8, 0.7), rvot:V(0.35, 1.7, 2.5), lv:latLV, apex, mid,
-    rbb:his.clone().lerp(apex, 0.3).addScaledVector(sn, -0.6), lbb:his.clone().lerp(apex, 0.3).addScaledVector(sn, 0.65), ap, cRA:L('cRA'), cLA:L('cLA'), cLV:L('cLV'), cRV:L('cRV'), aR, nR:L('nR'), sept:his.clone().lerp(apex, 0.2)};
+    rbb:his.clone().lerp(apex, 0.3).addScaledVector(sn, -0.6), lbb:his.clone().lerp(apex, 0.3).addScaledVector(sn, 0.65), ap, cRA:L('cRA'), cLA:L('cLA'), cLV:L('cLV'), cRV:L('cRV'), aR, nR:L('nR'), sept:his.clone().lerp(apex, 0.2), rvs:his.clone().lerp(apex, 0.55).addScaledVector(sn, -0.75)};
 }
 const ring = (c, n, r) => { const a = V(0, 1, 0).cross(n).normalize(), b = n.clone().cross(a).normalize(), pts = []; for (let i = 0; i < 28; i++) { const q = i / 28 * 2 * Math.PI; pts.push(c.clone().addScaledVector(a, Math.cos(q) * r).addScaledVector(b, Math.sin(q) * r)); } return pts; };
 function loopPts(k) {
@@ -49,7 +49,7 @@ export function show(x, hide) {
   if (f.src === 'lv') add(f.ect ? 'ect' : 'q', P.lv, 0xff9f43, 1.9, f.ect ? 'The run starts here' : 'Ventricular focus');
   if (f.src === 'multi') { add('mA', P.rvot, 0xff9f43, 1.8, 'Focus 1'); add('mB', P.lv, 0xff6fa3, 1.8, 'Focus 2'); }
   if (f.src === 'spin') add('spin', P.lv, 0xff9f43, 2.2, 'The source keeps moving');
-  if (f.esc) add('esc', f.esc === 'his' ? P.his.clone().lerp(P.apex, 0.08) : P.lv, 0x5fe08a, 1.7, f.esc === 'his' ? 'Backup beat (junction)' : 'Backup beat (ventricle)');
+  if (f.esc) add('esc', f.esc === 'his' ? P.his.clone().lerp(P.apex, 0.08) : P.rvs, 0x5fe08a, 1.7, f.esc === 'his' ? 'Backup beat (junction)' : 'Backup beat (ventricle)');
   if (f.block) { const at = f.block === 'his' ? P.his : P[f.block], t = {sa:'Sinus node fails', avn:'Blocked in the AV node', his:'Blocked below the AV node', lbb:'Left bundle blocked', rbb:'Right bundle blocked'}[f.block];
     add('block', at.clone(), 0xffffff, 0.95, f.loop === 'flutter' ? 'AV node filters the waves' : t, f.loop === 'flutter' ? tex : xTex, 'bad'); }
   if (f.slow) add('slow', P.avn, 0xffc83a, 1.5, 'Slow through the AV node');
@@ -77,7 +77,7 @@ export function frame(eng, t) {
   if (!PACED[eng.rhythm]) {
     const aAt = !p ? null : p.pv === 1 ? P.ra : p.pv === 2 ? P.la : p.pv === 3 ? P.hiRA : P.sa;
     if (aAt) U.uPaceA.value.set(aAt.x, aAt.y, aAt.z, t - p.p);
-    if (q && !['vf', 'asys'].includes(eng.kind)) { const w = q.wide ? (q.u === 'pvc' || cfg.id === 'pvc' ? P.rvot : q.u === 'wpw' ? P.ap : cfg.f?.src === 'spin' ? spinAt(q.q) : P.lv) : P.sept; U.uPaceV.value.set(w.x, w.y, w.z, t - q.q); }
+    if (q && !['vf', 'asys'].includes(eng.kind)) { const w = q.wide ? (q.u === 'pvc' || cfg.id === 'pvc' ? P.rvot : q.u === 'wpw' ? P.ap : cfg.f?.src === 'spin' ? spinAt(q.q) : q.esc || cfg.f?.esc ? P.rvs : P.lv) : P.sept; U.uPaceV.value.set(w.x, w.y, w.z, t - q.q); }
   }
   if (!G || hidden) return;
   for (const m of marks) {

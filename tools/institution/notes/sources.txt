@@ -1145,3 +1145,26 @@ lithium17 | Patorno, lithium in early pregnancy (N Engl J Med 2017) | https://pu
 teethie21 | American Heart Association, antibiotics before dental work (J Am Dent Assoc 2021) | https://pubmed.ncbi.nlm.nih.gov/34711348/
 ctbubble22 | Schawkat, CT dye in people with a hole between the atria, 2,929 patients (J Thorac Imaging 2022) | https://pubmed.ncbi.nlm.nih.gov/35797552/
 strainshunt20 | Montrief, finding a right-to-left shunt at the bedside (Can J Anaesth 2020) | https://pubmed.ncbi.nlm.nih.gov/32944839/
+hisroot23 | Anderson, the wiring of the heart beside the aortic valve (Heart 2023) | https://pubmed.ncbi.nlm.nih.gov/37400231/
+chbhist81 | Ohkawa, 14 hearts with a long-standing complete block (Circulation 1981) | https://pubmed.ncbi.nlm.nih.gov/7471350/
+chbckd25 | Complete heart block in Denmark, 31,301 people (JACC Clin Electrophysiol 2025) | https://pubmed.ncbi.nlm.nih.gov/39708039/
+escmice13 | Calcium gates and the spare rhythm, a study in mice (Circ Arrhythm Electrophysiol 2013) | https://pubmed.ncbi.nlm.nih.gov/23884198/
+bbbsync01 | Brignole, faints with bundle branch block, 52 people (Circulation 2001) | https://pubmed.ncbi.nlm.nih.gov/11673344/
+chbunp76 | Edhag, complete heart block without a pacemaker, 101 people (Acta Med Scand 1976) | https://pubmed.ncbi.nlm.nih.gov/1015354/
+pmold12 | Udo, pacemakers after the age of 80, 481 people (Europace 2012) | https://pubmed.ncbi.nlm.nih.gov/22024601/
+pmqol08 | van Eck, quality of life one year after a pacemaker (Am Heart J 2008) | https://pubmed.ncbi.nlm.nih.gov/18760131/
+ukpace05 | UKPACE trial, one wire or two in older people (N Engl J Med 2005) | https://pubmed.ncbi.nlm.nih.gov/16014884/
+leapblock26 | LEAP-Block trial, pacing at the left branch, 482 people (JAMA 2026) | https://pubmed.ncbi.nlm.nih.gov/42949742/
+cpp23 | 2023 HRS/APHRS/LAHRS guideline on pacing that follows the natural wiring | https://pubmed.ncbi.nlm.nih.gov/37283271/
+lbbold25 | Korkmaz, pacing at the left branch after the age of 80 (Pacing Clin Electrophysiol 2025) | https://pubmed.ncbi.nlm.nih.gov/40625106/
+bradystr20 | Abrich, ways to treat a slow heart, 518 people (Clin Med Res 2020) | https://pubmed.ncbi.nlm.nih.gov/32060043/
+prepmin22 | Barbosa, infections while waiting for a pacemaker (Int J Cardiol 2022) | https://pubmed.ncbi.nlm.nih.gov/36288783/
+atrav99 | Brady, atropine in slow hearts, 131 people (Resuscitation 1999) | https://pubmed.ncbi.nlm.nih.gov/10459592/
+fallct26 | Falls in older people and bleeding in the head, 1,620 people (PLoS Med 2026) | https://pubmed.ncbi.nlm.nih.gov/42574438/
+fallmon26 | Recorders for falls that nobody can explain, 157 people (Age Ageing 2026) | https://pubmed.ncbi.nlm.nih.gov/43179295/
+falloop16 | Bhangu, falls and faints with a recorder, 70 people (Heart 2016) | https://pubmed.ncbi.nlm.nih.gov/26822427/
+amlo26 | US label of amlodipine (Norvasc), DailyMed | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=abd6a2ca-40c2-485c-bc53-db1c652505ed
+pmarm19 | Early gentle arm exercise after a new device (J Interv Card Electrophysiol 2019) | https://pubmed.ncbi.nlm.nih.gov/30945074/
+pmgolf26 | Cleveland Clinic, recovery after a pacemaker | https://my.clevelandclinic.org/departments/heart/patient-education/recovery-care/arrhythmias-procedures-devices/device-recovery
+pmphone22 | Phones, watches and pacemakers, a review (Curr Cardiol Rep 2022) | https://pubmed.ncbi.nlm.nih.gov/35084671/
+pmlife18 | How long pacemakers last (Clin Cardiol 2018) | https://pubmed.ncbi.nlm.nih.gov/29934948/

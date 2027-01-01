@@ -7376,12 +7376,12 @@ warn: Oxygen from a mask cannot reach the blood that goes around the lungs. She 
 - The sensor is broken, because pure oxygen always brings 100% || It does so only when all the blood flows through lungs that work. Believing that the device is wrong would hide the real finding.
 
 # A valve too deep
-## Before birth, two leaflets stay stuck | g3p=Leaflets stuck to the wall
+## Before birth, two leaflets stay stuck | heart/ebsteinvalve/0=How a healthy leaflet peels free
 The valve between the right atrium and the right ventricle has three leaflets. They do not grow into the heart like leaves on a twig. Early in the pregnancy they are peeled off the inner wall of the ventricle, the way bark comes off a branch, and only then can they swing [ebsmorph00].
 In her this peeling stopped too early. The front leaflet came free and grew as large as a sail. The leaflet at the septum and the one at the back stayed glued to the wall, and only their lower edges move. So the mouth of her valve does not lie at the border between atrium and ventricle, where it belongs, but deep inside the ventricle. This is called <b>Ebstein anomaly</b>, after the doctor who described it in 1866 [ebsrev25].
 Why it happened to her, nobody can say. Among 141 people with this valve, a changed gene for a protein of the heart muscle was found in 8 [ebsgene11]. For most families the honest answer is that no reason is known, and that nobody did anything wrong.
 
-## What the ultrasound measures | g3=Her valves, 3D
+## What the ultrasound measures | heart/ebsteinvalve/1=Two leaflets stuck to the wall
 An ultrasound shows the two floors on which the valves are fixed. In every heart the right valve sits a little lower than the left one. In her the leaflet at the septum begins 24 mm lower. Because a large person has a larger heart, the distance is divided by the body surface.
 table: What is looked at | In her | What it means
 row: Septal leaflet, below its usual place | 24 mm, or 14 mm for each square meter of body surface | In adults, more than 20 mm or more than 8 mm/m² is Ebstein anomaly [ebsecho00]
@@ -7393,7 +7393,7 @@ sum: Her body surface | 24 ÷ 14 = 1.71 square meters | The two numbers of the u
 sum: What her heart pumps now | 2.0 × 1.71 = 3.4 L/min | The index counts for one square meter, and she has 1.71 of them
 sum: What one beat moves now | 3,400 mL ÷ 194 = 18 mL | In a healthy adult it is 60 to 100 mL. This number comes back after the treatment
 
-## At birth the door between her atria stays open | g1p=The opening between the atria
+## At birth the door between her atria stays open | heart/ebsteinvalve/3=The opening between the atria
 Before birth everybody has an opening between the two atria. The blood of an unborn child has no use for the lungs yet, so it takes the short way to the left side. With the first breaths the pressure on the left rises, it presses a thin flap against the wall, and in most people this door closes for good.
 In her the pressure on the right was never low enough for that. In more than a third of hearts like hers there is a real hole, and most of the others keep an open door [ebsmorph00].
 It harms her, and it also helps her. When her small right ventricle cannot keep up, some blood escapes through the opening to the left, so at least her body is supplied. The price is that this blood is blue. This explains her school years as well: whenever she ran, more blood came back to the right side, more of it went through the door, and she had to stop before the others. In 14 people with such an opening the oxygen saturation was 95% at rest and only 88% at full effort [ebsex11].
@@ -7477,7 +7477,7 @@ trap: In the emergency room the clot in the lungs is the likeliest mix-up, since
 - The electrodes sit in other places than during the attack || This can change the shape of a beat, and it is good to check. It would not shorten the way from the P wave to the beat or put a ramp at its beginning.
 
 # No bubbles
-## Every line is searched for air | g1p=The way of a bubble
+## Every line is searched for air | heart/ebsteinvalve/4=An air bubble on its way
 In most people a small air bubble in an infusion line does no harm. It travels to the lungs, gets caught in the fine vessels and dissolves. In her one drop in four goes around the lungs. What swims in this drop, whether it is a bubble, a clot from a leg vein or a clump of bacteria, can arrive in the brain a few seconds later.
 How much does a single bubble matter? Probably little. In 329 people with a hole between the atria who were given dye for a CT scan without a filter, signs of harm to the heart were hardly more frequent than in others [ctbubble22]. But strokes do happen in people with her defect, a filter costs a few dollars, and looking costs nothing. So it is done every time.
 num: 9 of 100 | had already had a stroke or a short loss of brain function when they were first seen, at a median age of 21. Five also had an abscess of the brain | 968 people with her defect were studied. At her age nobody expects a stroke, and this is why it is missed | ebsstroke19
@@ -7549,7 +7549,7 @@ A small umbrella can be placed through a vein and closes such a hole without an 
 Because the door is also a safety valve. Her right ventricle is small, and behind a leaking valve it cannot move all the blood that comes back from the body. What it cannot move escapes to the left. If somebody closed the way out and changed nothing else, the blood would have to wait in front of a pump that is too weak. The pressure in her veins would climb, and less blood would reach her left side and her brain.
 There are people for whom it fits. In nine adults whose valve leaked only a little or moderately, it was done after a test in which a balloon blocked the hole for some minutes while the pressures were watched, and eight of them felt better [ebsasd11]. The guideline of 2025 allows it after such a test [achdgl25]. Her leak is severe, so for her the door is closed in the operation that repairs the valve.
 
-## The leaflets are freed and sewn into a cone | g10p=The repaired valve;g10=After surgery, 3D
+## The leaflets are freed and sewn into a cone | heart/ebsteinvalve/5=The leaflets become a cone;g10=After surgery, 3D
 For a long time such valves were replaced. Today the repair that is preferred uses her own leaflets. A surgeon in Brazil described it in 2007 [ebsrev25].
 table: What the surgeon does | What it gives her
 row: The leaflets are cut free from the wall of the ventricle | What the weeks before her birth left undone is finished now
@@ -7615,7 +7615,7 @@ She may also ask whether her child will have the same heart. Most cases stand al
 - The hole closes by itself once her rhythm is calm || It has been open since birth. A calm rhythm lowers the push through it and does not close it.
 
 # Remember
-## Her case in one minute | g1p=Her blood, and its short cut
+## Her case in one minute | heart/ebsteinvalve/2=One beat in her heart
 Before she was born, two leaflets of her tricuspid valve stayed glued to the wall. So part of her right ventricle works as atrium, the valve leaks, the right atrium has become huge, and the door between the atria never closed. Blue blood slips through it, and for 24 years nobody asked why her lips were a little blue and why she could not keep up.
 On the stairs an early beat started a circle over a strand of muscle at the edge of the valve. At 194 beats the right side backed up, the push through the door more than doubled, and a quarter of her blood went around the lungs.
 Blowing with lifted legs did not stop it, and 6 mg of adenosine did. Then the strand was burned away, the leaflets were sewn into a cone at the true ring, and the door was closed. Her last number is 98%.

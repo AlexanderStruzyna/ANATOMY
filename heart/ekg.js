@@ -5,13 +5,13 @@
 // ekglearn.js + ekgsteps.js (the steps of Learn), ekgstory.js (how a rhythm starts and stops), ekg3d.js (the see-through heart with marks, where the cut heart cannot be drawn).
 // Opens from the 📈 EKG tab or ?ekg=<rhythm id>.
 import {Engine, EXTRA} from './rhythm.js?v=1050';
-import {EKG, BY, GROUPS, LEVEL, STEPS, misread} from './ekgrhythms.js?v=1050';
-import * as H3 from './ekg3d.js?v=1050';
-import * as ES from './ekgstage.js?v=1050';
-import * as EL from './ekglearn.js?v=1050';
+import {EKG, BY, GROUPS, LEVEL, STEPS, misread} from './ekgrhythms.js?v=1052';
+import * as H3 from './ekg3d.js?v=1052';
+import * as ES from './ekgstage.js?v=1052';
+import * as EL from './ekglearn.js?v=1052';
 import {story} from './ekgstory.js?v=1050';
-import {clock, trace as charge} from './ekgnode.js?v=1050';
-import {twelve, twelveAt} from './ekg12.js?v=1050';
+import {clock, trace as charge} from './ekgnode.js?v=1052';
+import {twelve, twelveAt} from './ekg12.js?v=1052';
 import {phasesOf, ODD} from './ekgphase.js?v=1041';
 
 const $ = s => document.querySelector(s);

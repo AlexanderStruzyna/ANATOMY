@@ -54,7 +54,7 @@ export function waves(G, L) {
   const V = {   // ventricles
     allv:() => new Float32Array(N3),
     his:() => spread([...LV3(), RV1(0.007)], sV(120, 135, 36), ven), lbbb:() => spread([RV1(0)], sV(62, 150, 40), ven), rbbb:() => spread(LV3(), sV(120, 62, 40), ven),
-    rvot:() => spread([[near(P.rvot, ven), 0]], sV(84, 84, 56), ven), lv:() => spread([[near(P.lv, ven), 0]], sV(84, 84, 56), ven), rva:() => spread([[near(P.rva, inR), 0]], sV(84, 84, 54), ven), low:() => spread([[near(P.sept(0.8, 0.9), inL), 0]], sV(84, 84, 54), ven),
+    rvot:() => spread([[near(P.rvot, ven), 0]], sV(84, 84, 56), ven), lv:() => spread([[near(P.lv, ven), 0]], sV(84, 84, 56), ven), rva:() => spread([[near(P.rva, inR), 0]], sV(84, 84, 54), ven), low:() => spread([[near(P.sept(0.8, 0.9), inL), 0]], sV(84, 84, 54), ven), rvs:() => spread([[near(P.sept(0.55, -0.75), inR), 0]], sV(84, 84, 54), ven),   // rvs: a backup beat from the right side of the septum, as the 12 leads show it (V1 down, I up)
     biv:() => spread([[near(P.rva, inR), 0], [near(P.lv, ven), 0]], sV(84, 84, 54), ven), wpw:() => spread([[near(add(P.ap, [0.15, -0.9, 0.2]), ven), 0], ...LV3().map(([v, t]) => [v, t + 0.05]), RV1(0.057)], sV(150, 175, 46), ven)};
   // Waves that never stop are kept as a phase (0 to 1 = one lap) in the form of cosine and sine, so that there is no seam.
   const ang = (p, c, n) => { const u = unit(cross([0, 1, 0], n)), w = cross(n, u), r = add(p, c, -1); return Math.atan2(dot(r, w), dot(r, u)) / (2 * Math.PI); };
