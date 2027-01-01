@@ -6112,4 +6112,343 @@ S.push({id: 'lowstart', sim: 'heart', lv: 'Organ', title: 'The line starts low a
         ['Index 2.3 while it runs, 2.7 once sinus returns', g1], ['His 2.4 was 5.7 L a minute: he is a 2.36 m² man', wt]];
     G.readout(620, 262, 356, G.clean ? rows.slice(0, 3) : rows, 15); }});
 
+// ---- heart:sgarb: an old left bundle branch block with a closed artery hiding underneath it (2027-01-01, for the lesson modules)
+S.push({id: 'lateside', sim: 'heart', lv: 'Organ', title: 'A block on the left side, and a closed artery hiding behind it',
+  zin: 'myo-ap', zout: 'organ',
+  kw: /left bundle|LBBB|sgarbossa|concordant|discordant|ST\/S|modified rule|paradoxical split/i,
+  src: [['The three criteria, and how often a block hides an infarction: 131 of 26,003 (NEJM 1996)', P('8559200')],
+    ['The ratio that replaced the 5 mm rule: ST to S deeper than a quarter (Ann Emerg Med 2012)', P('22939607')],
+    ['Where the thresholds come from, side by side (J Electrocardiol 2013)', P('23948522')],
+    ['A complete block: 140 ms in men, 130 in women, with a notch (Am J Cardiol 2011)', P('21376930')],
+    ['The second sound in the wrong order, and what happens when the halves are put back together (Eur Heart J Case Rep 2023)', P('37197211')],
+  ],
+  steps: [{t: 'The left cable does not conduct', d: '<b>What you see:</b> his heart cut open from the front with the wiring drawn in. The signal leaves the AV node, runs down the His bundle, and should split into two cables. <b>The right one conducts. The left one does not.</b><br><b>So the wave takes the long way round:</b> down the right cable into the right ventricle first, then across the wall between the chambers muscle cell to muscle cell, and only then it creeps out across the left ventricle towards the side wall. Cable carries a signal at about 2 to 4 meters a second; muscle passes it on at about 0.3 to 0.5, ten times slower.<br><b>What that does to the beat:</b> a normal QRS takes <b>0.09 s</b>. His takes <b>0.15 s</b>, with a notch in the middle where the second half starts.<br><b>How wide counts as a complete block:</b> 120 ms is the old number. On the evidence a true complete block is <b>140 ms or more in a man</b>, 130 in a woman, with notching or slurring in two neighboring leads; about a third of tracings called a block by the old rule are something else. He is 73, a retired farmer, and his block was on a tracing in his record from four years ago.'},
+    {t: 'Two halves, one after the other', d: '<b>What you see:</b> the same ventricle cut across. The wall between the chambers squeezes at about <b>40 ms</b>. The side wall does not start until about <b>150 ms</b>, when the wall between is already relaxing.<br><b>What it costs:</b> when the two halves pull at different times, part of each push goes into stretching the other half instead of into the aorta. The chamber empties less well with the same muscle.<br><b>His numbers:</b> pulse 96, pressure 104/66, output <b>4.5 L/min</b>, index <b>2.2</b>, about <b>47 mL</b> a beat. He is 175 cm and 85 kg, a body surface of 2.03 m², so 4.5 L in him really is a low output and not just a small man.<br><b>Why it matters here:</b> this patient starts the day with a ventricle that is already working badly. An artery closing on top of that takes away what little reserve he has, which is why his pressure is 104/66 and not 150/90.'},
+    {t: 'The valves close in the wrong order', d: '<b>What you see:</b> the two valves at the top of the heart. Normally the left side finishes first: the <b>aortic valve closes, then the pulmonary</b> a few hundredths of a second later, and breathing in widens the gap because the right side takes a little longer to empty.<br><b>With the left side running late, the order swaps.</b> The pulmonary valve closes first and the aortic valve after it.<br><b>So at the bedside:</b> on a <b>breath out</b> you hear <b>two</b> sounds where there should be one, and on a <b>breath in</b> the pulmonary sound slides later onto the aortic one and you hear <b>one</b>. That is the opposite of normal, and it is a sign you can hear of a left side that is being activated late.<br><b>The same thing in reverse:</b> when the two halves are put back together with a pacing lead on the left side, that split closes up again.'},
+    {t: 'Opposites: the rule of a plain block', d: '<b>What you see:</b> a plain block, no artery closed, in the two leads that show it best. <b>V1:</b> a deep S wave, so the line after it sits <b>up</b> and the T wave points up. <b>V6:</b> a tall R wave, so the line sits a little <b>down</b> and the T wave points down.<br><b>The rule:</b> in a block the segment after the QRS and the T wave point <b>away</b> from the main direction of the QRS. QRS down, line up. QRS up, line down.<br><b>Why that is the trap:</b> a raised line in V1 to V3 is what a block does by itself. Read with the usual rule, every left bundle branch block looks like a heart attack across the front, and nobody would get to the cath lab on that. So the usual millimeter rule is useless here and a different one is needed.<br><b>What a block does NOT do:</b> move the line the <b>same</b> way as the QRS, or move it far more than the size of the QRS can explain. Those two are the whole of the test.'},
+    {t: 'His leads break the rule', d: '<b>What you see:</b> three of his chest leads, measured.<br><b>V6:</b> the QRS points up and the line after it is <b>2 mm up as well</b>. Same direction, one millimeter or more: that is the first criterion, and a plain block never does it.<br><b>V4:</b> an S wave <b>5 mm</b> deep with the line <b>4.5 mm up</b>. The line has moved almost as far as the QRS, a ratio of about <b>0.9</b>, where a quarter is the limit.<br><b>V2, for comparison:</b> an S wave <b>23 mm</b> deep with the line <b>3 mm up</b>, about <b>13%</b>. That is an ordinary block doing what a block does, and it is why counting millimeters alone fails: 3 mm in V2 means nothing, 2 mm in V6 means an artery.<br><b>The rule, in full:</b> the line up 1 mm or more in the same direction as the QRS; or the line down 1 mm or more in V1, V2 or V3; or the line up out of proportion to a deep S wave, more than a quarter of it. <b>Any one of the three is enough.</b> The old third rule asked for 5 mm of elevation and missed most of them; the ratio was put in its place.<br><b>How often a block hides one:</b> 131 of 26,003 people with a heart attack in the GUSTO trial had a left bundle branch block, about <b>0.5%</b>, and they are the ones who wait longest for treatment.'},
+    {t: 'The stent, and what stays behind', d: '<b>What you see:</b> the artery down the front of his heart, closed, then a wire, a balloon and a stent, and blood through it again.<br><b>What changes on the tracing:</b> the raised line in V6 and V4 comes back down to where it should be. That, and his pain, are the only way to see that the muscle is being fed again.<br><b>What does not change:</b> the QRS is still <b>0.15 s</b> wide with its notch. The cable is still out, and it is not coming back: his block is four years old and permanent. Waiting for the tracing to "normalize" before calling it a heart attack would have cost him the whole front wall.<br><b>His numbers after:</b> pulse <b>84</b>, pressure <b>118/72</b>, filling pressure down from 20 to <b>15</b>, output <b>5.3 L/min</b>, index <b>2.6</b>. The two halves still squeeze out of step, so his output does not come back to normal, only back to his own normal.'}],
+  draw(G) { const c = G.ctx, T = G.TAU, D = this.D = this.D || {step: -1, at: 0};
+    if (D.step !== G.step) { D.step = G.step; D.at = G.t; }
+    const since = G.t - D.at, n = G.step, sh = (a, b) => G.narrow ? b : a,
+      cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lp = (a, b, u) => a + (b - a) * u;
+    G.bg('#151c26', '#070b10');
+    // on a narrow frame only two or three labels are left, so they are written larger
+    const LB = (x, y, t, lx, ly, o = {}) => G.label(x, y, t, lx, ly, G.clean ? Object.assign({}, o, {fs: (o.fs || 15) * 1.32}) : o);
+    const gs = (d, cc, ss) => Math.exp(-((d - cc) * (d - cc)) / (2 * ss * ss));
+    // one drawn beat on real paper. o: r = R wave in mm, s = S wave in mm, dur = QRS seconds, st = the line after it in mm, tw = T wave in mm, notch
+    const beat = (x, y, w, h, o, nm) => {
+      const mm = h / (o.mmh || 26), base = y + h * (o.base || (o.s > 8 ? .44 : .62)), d0 = -.26, d1 = .46, px = d => x + (d - d0) / (d1 - d0) * w, k = (o.dur || .09) / .09;
+      c.fillStyle = 'rgba(26,12,14,.96)'; c.beginPath(); c.roundRect(x, y, w, h, 9); c.fill();
+      c.save(); c.beginPath(); c.roundRect(x, y, w, h, 9); c.clip();
+      c.strokeStyle = 'rgba(255,128,128,.13)'; c.lineWidth = 1;                                  // every small square is 1 mm and 0.04 s
+      for (let i = -26; i <= 26; i++) { c.beginPath(); c.moveTo(x, base - i * mm); c.lineTo(x + w, base - i * mm); c.stroke(); }
+      for (let i = 0; i * .04 < d1 - d0; i++) { c.beginPath(); c.moveTo(px(d0 + i * .04), y); c.lineTo(px(d0 + i * .04), y + h); c.stroke(); }
+      c.strokeStyle = 'rgba(255,128,128,.34)'; c.lineWidth = 1.4;
+      for (let i = -5; i <= 5; i++) { c.beginPath(); c.moveTo(x, base - i * 5 * mm); c.lineTo(x + w, base - i * 5 * mm); c.stroke(); }
+      for (let i = 0; i * .2 < d1 - d0; i++) { c.beginPath(); c.moveTo(px(d0 + i * .2), y); c.lineTo(px(d0 + i * .2), y + h); c.stroke(); }
+      c.strokeStyle = 'rgba(180,196,210,.5)'; c.lineWidth = 1; c.setLineDash([5, 5]);             // where the line should sit
+      c.beginPath(); c.moveTo(x, base); c.lineTo(x + w, base); c.stroke(); c.setLineDash([]);
+      const f = d => { const R = o.r || 0, Sw = o.s || 0;
+        let v = 1.1 * gs(d, -.17, .024) - (R > 3 ? .8 : 0) * gs(d, -.022 * k, .008 * k)
+          + R * (o.notch ? .78 * gs(d, .018 * k, .015 * k) + .78 * gs(d, .056 * k, .016 * k) : gs(d, .026 * k, .016 * k))
+          - Sw * (o.notch ? .78 * gs(d, .024 * k, .016 * k) + .78 * gs(d, .062 * k, .017 * k) : gs(d, .034 * k, .017 * k));
+        const end = .092 * k;
+        v += (o.st || 0) * Math.max(0, Math.min(1, (d - end) / .03)) * Math.max(0, Math.min(1, (.36 - d) / .06));
+        v += (o.tw || 0) * gs(d, .3, .052); return v; };
+      c.strokeStyle = o.col || '#6cf09a'; c.lineWidth = 2.8; c.lineJoin = 'round'; c.beginPath();
+      for (let i = 0; i <= 200; i++) { const q = i / 200, d = d0 + q * (d1 - d0); c.lineTo(x + q * w, base - f(d) * mm); }
+      c.stroke(); c.restore();
+      if (nm) { G.text(x + w / 2, y + 17, nm, {fs: 13, col: o.col || '#a8f0c0', raw: 1}); G.taken(x + 4, y + 4, w - 8, 20); }
+      return {mm, base, px, f, x, y, w, h}; };
+    // a measuring bracket: how many millimeters from the dashed line to a level
+    const gauge = (b, dx, mmv, text, col) => { const xx = b.px(dx), y0 = b.base, y1 = b.base - mmv * b.mm;
+      c.strokeStyle = col; c.lineWidth = 2; c.beginPath(); c.moveTo(xx, y0); c.lineTo(xx, y1); c.stroke();
+      c.beginPath(); c.moveTo(xx - 7, y0); c.lineTo(xx + 7, y0); c.moveTo(xx - 7, y1); c.lineTo(xx + 7, y1); c.stroke();
+      if (text) LB(xx, (y0 + y1) / 2, text, xx + (mmv > 0 ? 28 : 24), (y0 + y1) / 2 + (mmv > 0 ? -16 : 18), {col: col, fs: 14}); };
+
+    if (n === 0) {                                          // ---- the left cable does not conduct
+      const ph = ((since % 2.6) / 2.6) * 260;                 // one beat every 2.6 s: 260 ms of it, slowed about thirteen times
+      const body = () => { c.beginPath(); c.moveTo(72, 214); c.bezierCurveTo(72, 156, 146, 136, 192, 156);
+        c.bezierCurveTo(248, 134, 316, 162, 310, 230); c.bezierCurveTo(304, 346, 266, 456, 204, 528);
+        c.bezierCurveTo(138, 458, 80, 334, 72, 214); c.closePath(); };
+      const lv = () => { c.beginPath(); c.ellipse(236, 330, 48, 118, .06, 0, T); }, rv = () => { c.beginPath(); c.ellipse(134, 316, 40, 102, -.1, 0, T); };
+      c.fillStyle = '#6a2630'; c.beginPath(); c.ellipse(120, 182, 46, 34, -.2, 0, T); c.fill();           // the two atria, above the valves
+      c.beginPath(); c.ellipse(258, 176, 44, 32, .16, 0, T); c.fill();
+      c.strokeStyle = 'rgba(244,176,164,.35)'; c.lineWidth = 2; c.stroke();
+      c.fillStyle = '#7d2630'; body(); c.fill();                                                          // the muscle, cut open
+      c.strokeStyle = '#c06a70'; c.lineWidth = 4; c.stroke();
+      c.save(); body(); c.clip();
+      c.strokeStyle = 'rgba(255,190,180,.14)'; c.lineWidth = 2.4;                                         // muscle fibers running round it
+      for (let i = 0; i < 17; i++) { const yy = 180 + i * 21; c.beginPath(); c.moveTo(60, yy); c.quadraticCurveTo(192, yy + 34, 324, yy - 6); c.stroke(); }
+      const lit = (path, col, a) => { if (a <= .01) return; c.save(); c.globalCompositeOperation = 'lighter';
+        c.fillStyle = G.rgba(col, .26 * a); path(); c.fill(); c.restore(); };
+      const ra = cl((ph - 20) / 28), sa = cl((ph - 58) / 48), la = cl((ph - 150) / 70);
+      lit(() => { c.beginPath(); c.ellipse(134, 316, 66, 128, -.1, 0, T); }, g1, ra);                     // the right side first
+      lit(() => { c.beginPath(); c.rect(172, 206, 38, 310); }, g1, sa);                                   // then the wall between, cell to cell
+      lit(() => { c.beginPath(); c.ellipse(252, 330, 72, 142, .06, 0, T); }, am, la);                     // the side wall, last
+      if (la > 0 && la < 1) { c.strokeStyle = G.rgba(am, .5); c.lineWidth = 3;                            // it creeps out from the wall between
+        for (let i = 0; i < 3; i++) { const q = cl(la * 1.5 - i * .3); if (q <= 0) continue;
+          c.beginPath(); c.arc(196, 330, q * 130, -1.25, 1.25); c.stroke(); } }
+      c.fillStyle = '#2a0a10'; rv(); c.fill(); lv(); c.fill();                                            // the two cavities, over the lighting
+      c.strokeStyle = 'rgba(255,190,180,.5)'; c.lineWidth = 2.6; rv(); c.stroke(); lv(); c.stroke();
+      c.restore();
+      c.strokeStyle = 'rgba(244,176,164,.5)'; c.lineWidth = 3; c.setLineDash([9, 7]);                     // the plane of the valves
+      c.beginPath(); c.moveTo(84, 212); c.lineTo(306, 206); c.stroke(); c.setLineDash([]);
+      { c.lineCap = 'round'; c.strokeStyle = '#ffe9a8'; c.lineWidth = 6;                                  // the wiring
+        c.beginPath(); c.moveTo(190, 214); c.lineTo(190, 250); c.stroke();                                // the His bundle
+        const RB = [[188, 250], [160, 300], [140, 380], [128, 444]];
+        c.beginPath(); c.moveTo(RB[0][0], RB[0][1]); c.bezierCurveTo(160, 300, 140, 380, 128, 444); c.stroke();
+        c.lineWidth = 2.6; for (let i = 0; i < 5; i++) { c.beginPath(); c.moveTo(128, 444); c.lineTo(104 - i * 9, 420 - i * 18); c.stroke(); }
+        c.strokeStyle = 'rgba(150,152,156,.55)'; c.lineWidth = 6; c.setLineDash([8, 8]);                  // the left cable, out of use
+        c.beginPath(); c.moveTo(196, 250); c.bezierCurveTo(226, 300, 242, 378, 250, 442); c.stroke(); c.setLineDash([]);
+        c.strokeStyle = '#ff6a5a'; c.lineWidth = 5;                                                       // where it stops
+        c.beginPath(); c.moveTo(200, 272); c.lineTo(228, 300); c.moveTo(228, 272); c.lineTo(200, 300); c.stroke();
+        G.dot(190, 212, 9, '#ffe9a8', 10);
+        if (ph < 26) G.glow(190, 224, 26, '#ffe9a8', .5);
+        if (ph > 6 && ph < 58) { const q = G.along(RB, cl((ph - 6) / 46)); if (q) G.dot(q[0], q[1], 7, '#ffe9a8', 12); }
+        if (sa > 0 && sa < 1) G.arrow(168, 336, 212, 336, g1, 4, .9); }
+      G.label2(190, 212, 'AV node', 46, 146, {col: '#ffe9a8'});   // on a phone two labels on the heart are enough
+      LB(140, 388, sh('Right cable: conducts', 'Right cable works'), 26, 470, {col: '#ffe9a8'});
+      LB(214, 286, sh('Left cable: out', 'Left cable: out'), 268, 214, {col: '#ff6a5a'});
+      G.label2(192, 300, 'Across the wall, cell to cell', 150, 556, {col: g1});
+      G.label2(280, 330, 'Side wall, last of all', 306, 504, {col: am});
+      { const X = 336, Y = sh(96, 104), W = 262, HH = sh(150, 158);   // the same column on a phone: the heart itself takes the left half
+        const a = beat(X, Y, W, HH, {r: 12, dur: .09, st: 0, tw: 3.2, col: '#8fd8ff'}, sh('A normal beat, V6', 'A normal beat'));
+        c.strokeStyle = '#8fd8ff'; c.lineWidth = 2; c.beginPath();
+        c.moveTo(a.px(-.045), a.y + HH - 16); c.lineTo(a.px(.045), a.y + HH - 16); c.stroke();
+        G.text((a.px(-.045) + a.px(.045)) / 2, a.y + HH - 22, '0.09 s', {fs: 13, col: '#8fd8ff', raw: 1});
+        const b = beat(X, Y + HH + sh(30, 46), W, HH, {r: 13, dur: .15, notch: 1, st: -1.4, tw: -3, col: '#ffb03a'}, sh('His beat, V6', 'His beat, 0.15 s'));
+        c.strokeStyle = '#ffb03a'; c.lineWidth = 2; c.beginPath();
+        c.moveTo(b.px(-.075), b.y + HH - 16); c.lineTo(b.px(.075), b.y + HH - 16); c.stroke();
+        G.text((b.px(-.075) + b.px(.075)) / 2, b.y + HH - 22, '0.15 s, with a notch', {fs: 13, col: '#ffb03a', raw: 1}); }
+      if (!G.clean) { const X = 336, Y = 448;
+        c.fillStyle = 'rgba(8,16,22,.9)'; c.beginPath(); c.roundRect(X, Y, 262, 104, 10); c.fill(); G.taken(X, Y, 262, 104);
+        c.strokeStyle = 'rgba(143,216,255,.4)'; c.lineWidth = 1.5; c.stroke();
+        G.text(X + 12, Y + 24, 'A complete block, by the evidence:', {al: 'left', fs: 14, col: '#8fd8ff', raw: 1});
+        G.text(X + 12, Y + 48, '140 ms or more in a man (130 in a woman)', {al: 'left', fs: 13, col: wt, raw: 1});
+        G.text(X + 12, Y + 70, 'with a notch in two neighboring leads.', {al: 'left', fs: 13, col: wt, raw: 1});
+        G.text(X + 12, Y + 92, 'The old 120 ms calls a third of them wrongly.', {al: 'left', fs: 13, col: '#9fb3c2', raw: 1}); }
+    }
+    else if (n === 1) {                                     // ---- two halves, one after the other
+      const per = 3, ph = (since % per) / per, ms = cl(ph / .62) * 440;      // one beat, slowed about sixteen times
+      const bump = (a0, b0) => { const u = cl((ms - a0) / (b0 - a0)); return Math.sin(cl(u) * Math.PI) * (ms > b0 ? cl(1 - (ms - b0) / 150) : 1); };
+      const sep = bump(40, 300), lat = bump(150, 410), CX = 250, CY = 268, R = 134, th = a0 => 30 + a0 * 26;
+      c.fillStyle = '#7d2630'; c.beginPath();                                                      // the right ventricle: a thin crescent on the left
+      c.arc(CX, CY, R + 52, 2.16, 4.12); c.arc(CX, CY, R + 2, 4.12, 2.16, true); c.closePath(); c.fill();
+      c.fillStyle = '#2a0a10'; c.beginPath();
+      c.arc(CX, CY, R + 42, 2.26, 4.02); c.arc(CX, CY, R + 12, 4.02, 2.26, true); c.closePath(); c.fill();
+      c.strokeStyle = 'rgba(244,176,164,.4)'; c.lineWidth = 2.4; c.beginPath();
+      c.arc(CX, CY, R + 52, 2.16, 4.12); c.stroke();
+      c.fillStyle = '#5b1d26'; c.beginPath(); c.arc(CX, CY, R, 0, T); c.fill();                    // the left ventricle, cut across
+      c.save(); c.beginPath(); c.arc(CX, CY, R, 0, T); c.clip();
+      c.fillStyle = G.rgba(g1, .14 + sep * .26); c.beginPath(); c.arc(CX, CY, R, 2.18, 4.1); c.lineTo(CX, CY); c.fill();      // the wall between
+      c.fillStyle = G.rgba(am, .14 + lat * .26); c.beginPath(); c.arc(CX, CY, R, -1.15, 1.15); c.lineTo(CX, CY); c.fill();    // the side wall
+      c.fillStyle = '#2a0a10'; c.beginPath();                                                       // the cavity: each half bulges in as it pulls
+      for (let i = 0; i <= 90; i++) { const a0 = i / 90 * T, side = Math.cos(a0), rr = R - th(side < 0 ? sep * Math.abs(side) : lat * Math.abs(side));
+        i ? c.lineTo(CX + Math.cos(a0) * rr, CY + Math.sin(a0) * rr) : c.moveTo(CX + Math.cos(a0) * rr, CY + Math.sin(a0) * rr); }
+      c.closePath(); c.fill();
+      c.strokeStyle = 'rgba(255,190,180,.3)'; c.lineWidth = 2.4; c.stroke();
+      c.strokeStyle = 'rgba(255,190,180,.14)'; c.lineWidth = 2;                                      // muscle fibers through the wall
+      for (let i = 0; i < 30; i++) { const a0 = i / 30 * T; c.beginPath();
+        c.moveTo(CX + Math.cos(a0) * (R - 3), CY + Math.sin(a0) * (R - 3));
+        c.lineTo(CX + Math.cos(a0 + .3) * (R - 40), CY + Math.sin(a0 + .3) * (R - 40)); c.stroke(); }
+      c.restore();
+      c.strokeStyle = 'rgba(255,190,180,.55)'; c.lineWidth = 3; c.beginPath(); c.arc(CX, CY, R, 0, T); c.stroke();
+      G.arrow(CX - R + 26, CY, CX - R + 26 + 26 + sep * 36, CY, g1, 4, .4 + sep * .6); G.glow(CX - R + 20, CY, 38, g1, .2 * sep);
+      G.arrow(CX + R - 26, CY - 8, CX + R - 26 - 26 - lat * 36, CY - 8, am, 4, .4 + lat * .6); G.glow(CX + R - 20, CY, 38, am, .2 * lat);
+      if (lat > .3 && sep < .4) { G.arrow(CX - R + 40, CY + 54, CX - R + 4, CY + 54, rd, 3.4, .85);
+        LB(CX - R + 22, CY + 54, sh('and now the first half gives way', 'the first half gives way'), sh(130, 160), sh(540, 556), {col: rd, fs: 13}); }
+      LB(CX - R + 16, CY - 52, sh('The wall between: first, at 40 ms', 'Wall between: 40 ms'), sh(118, 150), 92, {col: g1});
+      LB(CX + R - 16, CY - 52, sh('The side wall: not until 150 ms', 'Side wall: 150 ms'), sh(444, 460), 92, {col: am});
+      G.label2(CX - R - 30, CY - 80, 'Right ventricle', 56, 180, {col: '#c08a90'});
+      { const X = 40, Y = sh(474, 496), W = 530, sc = t => X + t / 440 * W;                          // when each half is pulling
+        if (!G.clean) G.text(sc(150) + (sc(300) - sc(150)) / 2, Y - 16, 'only this much is together', {fs: 12, col: '#8fd8ff', raw: 1});
+        c.strokeStyle = 'rgba(159,179,194,.4)'; c.lineWidth = 1;
+        for (let t = 0; t <= 400; t += 100) { c.beginPath(); c.moveTo(sc(t), Y - 6); c.lineTo(sc(t), Y + 58); c.stroke();
+          if (!G.clean) G.text(sc(t), Y + 74, t + ' ms', {fs: 11, col: '#9fb3c2', raw: 1}); }
+        c.fillStyle = G.rgba(g1, .85); c.fillRect(sc(40), Y, sc(300) - sc(40), 18);
+        c.fillStyle = G.rgba(am, .85); c.fillRect(sc(150), Y + 26, sc(410) - sc(150), 18);
+        c.fillStyle = G.rgba('#8fd8ff', .26); c.fillRect(sc(150), Y, sc(300) - sc(150), 44);
+        c.strokeStyle = '#8fd8ff'; c.lineWidth = 1.6; c.strokeRect(sc(150), Y, sc(300) - sc(150), 44);
+        G.text(sc(40) + 8, Y + 13, sh('the wall between pulls', 'wall between'), {al: 'left', fs: 12, col: '#06210f', raw: 1});
+        G.text(sc(150) + 8, Y + 39, sh('the side wall pulls', 'side wall'), {al: 'left', fs: 12, col: '#2a1602', raw: 1});
+        G.taken(X, Y - 26, W, 80); }
+      if (!G.clean) { const X = 402, Y = 96;
+        c.fillStyle = 'rgba(8,16,22,.9)'; c.beginPath(); c.roundRect(X, Y, 196, 112, 10); c.fill(); G.taken(X, Y, 196, 112);
+        c.strokeStyle = G.rgba(am, .45); c.lineWidth = 1.5; c.stroke();
+        G.text(X + 12, Y + 24, 'WHAT IT COSTS HIM', {al: 'left', fs: 12, col: am, raw: 1});
+        G.text(X + 12, Y + 48, '4.5 L/min, index 2.2', {al: 'left', fs: 13, col: wt, raw: 1});
+        G.text(X + 12, Y + 70, '47 mL a beat at 96', {al: 'left', fs: 13, col: wt, raw: 1});
+        G.text(X + 12, Y + 94, '175 cm, 85 kg, 2.03 m\u00b2', {al: 'left', fs: 12, col: '#9fb3c2', raw: 1}); }
+    }
+    else if (n === 2) {                                     // ---- the valves close in the wrong order
+      const br = (since % 8) / 8, inn = br < .45, deep = inn ? Math.sin(br / .45 * Math.PI) : 0;    // one slow breath in, one out
+      const per = 2.2, ph = (since % per) / per, A2 = .46, P2 = A2 - (inn ? .0 : .07);              // breathing in slides the two together
+      const valve = (x, y, r, shut, col, nm) => {
+        c.fillStyle = '#4a1218'; c.beginPath(); c.arc(x, y, r, 0, T); c.fill();
+        c.strokeStyle = G.mix(col, '#000000', .3); c.lineWidth = 7; c.stroke();
+        for (let i = 0; i < 3; i++) { const a = i / 3 * T - 1.57;                                    // three leaflets, open or shut
+          c.fillStyle = G.rgba(col, .92); c.beginPath();
+          c.moveTo(x + Math.cos(a - 1.05) * r, y + Math.sin(a - 1.05) * r);
+          c.quadraticCurveTo(x + Math.cos(a) * r * (shut ? .08 : .88), y + Math.sin(a) * r * (shut ? .08 : .88),
+            x + Math.cos(a + 1.05) * r, y + Math.sin(a + 1.05) * r);
+          c.quadraticCurveTo(x + Math.cos(a) * r * (shut ? .5 : 1.02), y + Math.sin(a) * r * (shut ? .5 : 1.02),
+            x + Math.cos(a - 1.05) * r, y + Math.sin(a - 1.05) * r); c.fill(); }
+        if (nm) { G.text(x, y + r + 20, nm, {fs: 13, col: col, raw: 1}); G.taken(x - 60, y + r + 8, 120, 20); } };
+      const pShut = ph > P2 && ph < P2 + .42, aShut = ph > A2 && ph < A2 + .42;
+      valve(146, 186, 58, pShut, '#8fd8ff', sh('Pulmonary valve', 'Pulmonary'));
+      valve(330, 186, 58, aShut, '#ff9a8a', sh('Aortic valve', 'Aortic'));
+      for (const [xx, t0, col] of [[146, P2, '#8fd8ff'], [330, A2, '#ff9a8a']]) {                    // the click it makes as it shuts
+        const u = cl((ph - t0) / .18); if (u > 0 && u < 1) { c.strokeStyle = G.rgba(col, (1 - u) * .8); c.lineWidth = 3;
+          for (let i = 0; i < 3; i++) { c.beginPath(); c.arc(xx, 186, 58 + u * 54 + i * 16, 0, T); c.stroke(); } } }
+      { const x = 486, y = 172, w = deep * 12;                                                        // a chest breathing in and out
+        for (const sgn of [-1, 1]) { c.fillStyle = G.rgba('#8fd8ff', .14 + deep * .16); c.beginPath();
+          c.moveTo(x + sgn * 8, y - 62); c.quadraticCurveTo(x + sgn * (52 + w), y - 40, x + sgn * (44 + w), y + 44 + w * .5);
+          c.quadraticCurveTo(x + sgn * 26, y + 58 + w * .5, x + sgn * 8, y + 20); c.closePath(); c.fill();
+          c.strokeStyle = G.rgba('#8fd8ff', .65); c.lineWidth = 2.4; c.stroke(); }
+        c.strokeStyle = 'rgba(200,214,228,.5)'; c.lineWidth = 3; c.lineCap = 'round';                   // ribs
+        for (let i = 0; i < 4; i++) { const yy = y - 42 + i * 26; c.beginPath();
+          c.moveTo(x - 56 - w, yy + 8); c.quadraticCurveTo(x, yy - 12 - w * .3, x + 56 + w, yy + 8); c.stroke(); }
+        c.strokeStyle = G.rgba('#5fe08a', .8); c.lineWidth = 4; c.beginPath();                          // the diaphragm, flattening as he breathes in
+        c.moveTo(x - 58 - w, y + 62); c.quadraticCurveTo(x, y + 92 - deep * 26, x + 58 + w, y + 62); c.stroke();
+        G.text(x, y - 86, inn ? sh('Breathing in', 'Breath in') : sh('Breathing out', 'Breath out'),
+          {fs: 15, col: inn ? '#8fd8ff' : '#9fb3c2', raw: 1}); G.taken(x - 70, y - 100, 140, 22); }
+      { const X = 30, W = 548, row = (y, lab, gap, note, col) => {                                     // what you hear, on each breath
+          c.strokeStyle = 'rgba(159,179,194,.5)'; c.lineWidth = 2; c.beginPath(); c.moveTo(X, y); c.lineTo(X + W, y); c.stroke();
+          const marks = gap > .02 ? [[.18, '#cfdbe4', 'S1'], [.62, '#8fd8ff', 'P2'], [.62 + gap, '#ff9a8a', 'A2']]
+            : [[.18, '#cfdbe4', 'S1'], [.62, '#cfdbe4', 'P2 and A2 together']];
+          for (const [u, cc, nm] of marks) {
+            const xx = X + u * W; c.strokeStyle = cc; c.lineWidth = 4; c.beginPath(); c.moveTo(xx, y - 22); c.lineTo(xx, y + 22); c.stroke();
+            if (!G.clean || nm !== 'S1') { G.text(xx, y - 30, nm, {fs: 12, col: cc, raw: 1}); G.taken(xx - 70, y - 44, 140, 18); } }
+          G.text(X, y + 44, lab, {al: 'left', fs: 14, col: col, raw: 1}); G.taken(X, y + 32, 250, 20);
+          if (!G.clean) G.text(X + W, y + 44, note, {al: 'right', fs: 13, col: col, raw: 1}); };
+        row(sh(344, 350), sh('Breathing out: two sounds', 'Out: two sounds'), .1, 'pulmonary first, aortic after it', '#ffb03a');
+        row(sh(462, 486), sh('Breathing in: one sound', 'In: one sound'), .005, 'they land on top of each other', '#8fd8ff'); }
+      LB(330, 186, sh('Closes last, because its side is late', 'Closes last'), 300, 112, {col: '#ff9a8a'});
+      G.label2(146, 186, 'Closes first: the wrong way round', 40, 112, {col: '#8fd8ff'});
+      if (!G.clean) G.text(300, 584, 'Normally it is the other way: aortic first, and breathing in widens the gap.',
+        {fs: 13, col: '#9fb3c2', raw: 1});
+    }
+    else if (n === 3) {                                     // ---- opposites: the rule of a plain block
+      const A = beat(sh(16, 14), sh(132, 96), sh(288, 586), sh(250, 214),
+        {r: 1.6, s: 16, dur: .15, notch: 1, st: 3, tw: 4.5, mmh: 36, base: .34, col: '#8fd8ff'}, sh('V1: a plain block', 'V1: a plain block'));
+      const B = beat(sh(310, 14), sh(132, 330), sh(288, 586), sh(250, 214),
+        {r: 14, dur: .15, notch: 1, st: -1.6, tw: -4, mmh: 30, base: .74, col: '#ffb03a'}, sh('V6: the same block', 'V6: the same block'));
+      G.arrow(A.px(.055), A.base - 6, A.px(.055), A.base + 62, '#8fd8ff', 3, .9);        // V1: the QRS goes down
+      G.arrow(A.px(.22), A.base + 6, A.px(.22), A.base - 30, '#8fd8ff', 3, .9);          // and the line goes up
+      G.arrow(B.px(.055), B.base + 6, B.px(.055), B.base - 62, am, 3, .9);              // V6: the QRS goes up
+      G.arrow(B.px(.22), B.base - 6, B.px(.22), B.base + 26, am, 3, .9);                // and the line goes down
+      LB(A.px(.2), A.base - 26, sh('QRS down, so the line goes up', 'QRS down, line up'), sh(150, 300), sh(408, 300), {col: '#8fd8ff', fs: 14});
+      LB(B.px(.2), B.base + 22, sh('QRS up, so the line goes down', 'QRS up, line down'), sh(452, 300), sh(408, 556), {col: am, fs: 14});
+      if (!G.clean) { const X = 16, Y = 414, W = 582;
+        c.fillStyle = 'rgba(8,16,22,.9)'; c.beginPath(); c.roundRect(X, Y, W, 152, 12); c.fill(); G.taken(X, Y, W, 152);
+        c.strokeStyle = G.rgba(g1, .45); c.lineWidth = 1.6; c.stroke();
+        G.text(X + 16, Y + 28, 'A PLAIN BLOCK, WITH NO ARTERY CLOSED', {al: 'left', fs: 13, col: g1, raw: 1});
+        G.text(X + 16, Y + 56, 'The segment after the QRS and the T wave point AWAY from the main', {al: 'left', fs: 14, col: wt, raw: 1});
+        G.text(X + 16, Y + 78, 'direction of the QRS. That is what a block does by itself, in everyone.', {al: 'left', fs: 14, col: wt, raw: 1});
+        G.text(X + 16, Y + 108, 'So a raised line in V1 to V3 is expected here and means nothing on its own:', {al: 'left', fs: 13, col: am, raw: 1});
+        G.text(X + 16, Y + 130, 'read with the usual millimeter rule, every one of these blocks looks like an infarction.', {al: 'left', fs: 13, col: am, raw: 1}); }
+    }
+    else if (n === 4) {                                     // ---- his leads break the rule
+      const flash = .55 + .45 * Math.sin(since * 2.6);
+      if (!G.clean) {
+        const v6 = beat(8, 92, 186, 226, {r: 11, dur: .15, notch: 1, st: 2, tw: 1.6, mmh: 28, base: .68, col: rd}, 'V6 (his)');
+        gauge(v6, .2, 2, '2 mm UP', rd);
+        const v4 = beat(202, 92, 186, 226, {r: 2, s: 5, dur: .15, notch: 1, st: 4.5, tw: 3, mmh: 26, base: .52, col: rd}, 'V4 (his)');
+        gauge(v4, .052, -5, 'S 5 mm', '#8fd8ff'); gauge(v4, .22, 4.5, '4.5 mm up', rd);
+        const v2 = beat(396, 92, 186, 226, {r: 2.4, s: 23, dur: .15, notch: 1, st: 3, tw: 4.5, mmh: 40, base: .3, col: g1}, 'V2 (his)');
+        gauge(v2, .052, -23, 'S 23 mm', '#8fd8ff'); gauge(v2, .18, 3, '3 mm up', g1);
+        c.strokeStyle = G.rgba(rd, flash); c.lineWidth = 2.6; c.beginPath(); c.roundRect(8, 92, 380, 226, 10); c.stroke();
+        G.text(101, 336, 'same way: 1 mm is enough', {fs: 12, col: rd, raw: 1}); G.taken(8, 324, 186, 20);
+        G.text(295, 336, '4.5 of 5: 0.9', {fs: 12, col: rd, raw: 1}); G.taken(202, 324, 186, 20);
+        G.text(489, 336, '3 of 23: 13%, ordinary', {fs: 12, col: g1, raw: 1}); G.taken(396, 324, 186, 20);
+        const X = 14, Y = 364, W = 586;
+        c.fillStyle = 'rgba(8,16,22,.92)'; c.beginPath(); c.roundRect(X, Y, W, 206, 12); c.fill(); G.taken(X, Y, W, 206);
+        c.strokeStyle = G.rgba(rd, .5); c.lineWidth = 1.6; c.stroke();
+        G.text(X + 16, Y + 26, 'ANY ONE OF THESE THREE IS ENOUGH', {al: 'left', fs: 13, col: rd, raw: 1});
+        const rule = (i, yy, t, mark, col) => { G.text(X + 20, yy, mark, {al: 'left', fs: 16, col: col, raw: 1});
+          G.text(X + 46, yy, t, {al: 'left', fs: 14, col: wt, raw: 1}); };
+        rule(0, Y + 58, 'Line up 1 mm or more, the same way as the QRS           his V6: 2 mm', '\u2713', rd);
+        rule(1, Y + 86, 'Line down 1 mm or more in V1, V2 or V3                        not here', '\u2717', '#9fb3c2');
+        rule(2, Y + 114, 'Line up more than a quarter of a deep S wave             his V4: 0.9', '\u2713', rd);
+        G.text(X + 16, Y + 150, 'The old third rule asked for 5 mm of elevation and missed most of them; the ratio took its place.',
+          {al: 'left', fs: 13, col: am, raw: 1});
+        G.text(X + 16, Y + 178, '131 of 26,003 people with an infarction had this block, about 0.5%, and they wait longest for treatment.',
+          {al: 'left', fs: 13, col: '#9fb3c2', raw: 1});
+      } else {
+        const v6 = beat(14, 92, 586, 214, {r: 11, dur: .15, notch: 1, st: 2, tw: 1.6, mmh: 28, base: .68, col: rd}, 'V6: line 2 mm UP');
+        gauge(v6, .2, 2, '2 mm up, same way', rd);
+        const v4 = beat(14, 330, 586, 214, {r: 2, s: 5, dur: .15, notch: 1, st: 4.5, tw: 3, mmh: 26, base: .52, col: rd}, 'V4: 4.5 mm up after S 5');
+        gauge(v4, .052, -5, 'S 5', '#8fd8ff'); gauge(v4, .22, 4.5, '4.5 up, 0.9', rd);
+      }
+    }
+    else {                                                  // ---- the stent, and what stays behind
+      const st = cl((since - .5) / 1.1), ball = cl((since - 1.9) / 1.1), open = cl((since - 3.2) / 1.5);
+      { const X = sh(16, 14), Y = sh(120, 92), W = sh(296, 586), HH = 150, mid = Y + HH / 2;
+        const lum = u => (14 + Math.sin(u * 3.1) * 1.5) * (1 - (1 - open) * .84 * Math.exp(-Math.pow((u - .5) / .16, 2)));
+        c.fillStyle = '#5e2a30'; c.beginPath(); c.roundRect(X, Y, W, HH, 26); c.fill();
+        c.save(); c.beginPath(); c.roundRect(X + 8, Y + 10, W - 16, HH - 20, 20); c.clip();
+        c.fillStyle = '#2a0a10'; c.beginPath();
+        for (let i = 0; i <= 60; i++) { const u = i / 60; c.lineTo(X + u * W, mid - lum(u)); }
+        for (let i = 60; i >= 0; i--) { const u = i / 60; c.lineTo(X + u * W, mid + lum(u)); } c.closePath(); c.fill();
+        if (open < 1) { c.fillStyle = '#7a1d22'; c.beginPath();                                      // the clot that closed it
+          c.ellipse(X + W * .5, mid, 46 * (1 - open * .8), 16 * (1 - open * .3), 0, 0, T); c.fill(); }
+        if (st > 0) { c.strokeStyle = '#d8e4ee'; c.lineWidth = 3; c.lineCap = 'round';                // the wire
+          c.beginPath(); c.moveTo(X + 8, mid); c.lineTo(X + 8 + st * (W - 24), mid); c.stroke(); }
+        if (ball > 0 && open < 1) { c.fillStyle = G.rgba('#8fd8ff', .5); c.beginPath();               // the balloon
+          c.ellipse(X + W * .5, mid, 52, 6 + ball * 15, 0, 0, T); c.fill();
+          c.strokeStyle = '#8fd8ff'; c.lineWidth = 2; c.stroke(); }
+        if (open > 0) { c.strokeStyle = G.rgba('#e6eef6', .85); c.lineWidth = 2.6;                    // the stent
+          for (let i = 0; i < 9; i++) { const xx = X + W * .5 - 52 + i * 13; c.beginPath();
+            c.moveTo(xx, mid - 15); c.lineTo(xx + 7, mid + 15); c.lineTo(xx + 14, mid - 15); c.stroke(); }
+          c.beginPath(); c.moveTo(X + W * .5 - 54, mid - 16); c.lineTo(X + W * .5 + 54, mid - 16);
+          c.moveTo(X + W * .5 - 54, mid + 16); c.lineTo(X + W * .5 + 54, mid + 16); c.stroke(); }
+        for (let i = 0; i < 9; i++) { const u = ((G.t * .26 + i / 9) % 1); if (open < .4 && u > .42) continue;
+          G.rbc(X + u * W, mid + (hash(i) - .5) * 16 * (open * .6 + .4), 9, i, '#8e1a22', .9); }
+        c.restore();
+        c.strokeStyle = '#c06a70'; c.lineWidth = 5; c.beginPath(); c.roundRect(X + 4, Y + 6, W - 8, HH - 12, 22); c.stroke();
+        LB(X + W * .5, mid, open > .5 ? sh('Stent in the LAD: blood again', 'Stent in the LAD') : sh('The LAD, closed', 'The LAD, closed'),
+          sh(160, 300), sh(96, 74), {col: open > .5 ? g1 : rd}); }
+      { const X = sh(330, 14), Y = sh(96, 300), W = sh(268, 586), HH = sh(170, 140);
+        const b1 = beat(X, Y, W, HH, {r: 10, dur: .15, notch: 1, st: 2, tw: 1.6, mmh: 26, base: .68, col: rd}, sh('Before: V6, 2 mm up', 'Before: 2 mm up'));
+        gauge(b1, .2, 2, sh('2 mm', '2 mm'), rd);
+        const b2 = beat(X, Y + HH + sh(34, 22), W, HH, {r: 10, dur: .15, notch: 1, st: .2, tw: -1.4, mmh: 26, base: .68, col: g1},
+          sh('After: back on the line', 'After: on the line'));
+        if (!G.clean) { c.strokeStyle = G.rgba(am, .8); c.lineWidth = 2; c.beginPath();
+          c.moveTo(b2.px(-.075), b2.y + HH - 14); c.lineTo(b2.px(.075), b2.y + HH - 14); c.stroke();
+          G.text((b2.px(-.075) + b2.px(.075)) / 2, b2.y + HH - 20, 'still 0.15 s wide', {fs: 12, col: am, raw: 1}); } }
+      if (!G.clean) { const X = 16, Y = 306, W = 296;
+        c.fillStyle = 'rgba(8,16,22,.9)'; c.beginPath(); c.roundRect(X, Y, W, 124, 10); c.fill(); G.taken(X, Y, W, 124);
+        c.strokeStyle = G.rgba(g1, .45); c.lineWidth = 1.5; c.stroke();
+        G.text(X + 14, Y + 26, 'AFTER THE STENT', {al: 'left', fs: 12, col: g1, raw: 1});
+        G.text(X + 14, Y + 52, 'Pulse 84, 118/72', {al: 'left', fs: 14, col: wt, raw: 1});
+        G.text(X + 14, Y + 76, 'Filling pressure 20 to 15', {al: 'left', fs: 13, col: wt, raw: 1});
+        G.text(X + 14, Y + 100, '5.3 L/min, index 2.6', {al: 'left', fs: 13, col: wt, raw: 1});
+        const Y2 = 446;
+        c.fillStyle = 'rgba(8,16,22,.9)'; c.beginPath(); c.roundRect(X, Y2, W, 124, 10); c.fill(); G.taken(X, Y2, W, 124);
+        c.strokeStyle = G.rgba(am, .45); c.lineWidth = 1.5; c.stroke();
+        G.text(X + 14, Y2 + 26, 'WHAT STAYS', {al: 'left', fs: 12, col: am, raw: 1});
+        G.text(X + 14, Y2 + 52, 'The cable is still out.', {al: 'left', fs: 14, col: wt, raw: 1});
+        G.text(X + 14, Y2 + 76, 'The wide QRS never comes back,', {al: 'left', fs: 13, col: wt, raw: 1});
+        G.text(X + 14, Y2 + 100, 'so never wait for it to.', {al: 'left', fs: 13, col: am, raw: 1}); }
+    }
+    // ---------------------------------------------------------------- the strip and his numbers
+    { const hr = n === 5 ? 84 : 96, per = 60 / hr, beats = [],
+        stv = [.19, .19, .19, -.08, .19, .02][n], tw = [.9, .9, .9, -1.1, .9, .8][n];
+      for (let k = 0; k < 14; k++) { const tt = D.at + (Math.floor((G.t - D.at) / per) - k) * per; if (tt > 0) beats.push({t: tt, p: 1, wide: 1, tw: tw, st: stv}); }
+      G.ecg(620, 44, 356, 180, beats, G.narrow ? ['EKG V5, 96/min', 'EKG V5, 96/min', 'EKG V5, 96/min', 'A plain block, V5', 'EKG V5, 96/min', 'EKG V5, 84/min'][n]
+        : ['EKG (V5): wide beats, 0.15 s, 96 a minute', 'EKG (V5): his, 96 a minute',
+          'EKG (V5): his, 96 a minute', 'EKG (V5): a plain block, for comparison', 'EKG (V5): the line 2 mm up, the same way as the QRS',
+          'EKG (V5): after the stent, 84 a minute'][n]); }
+    { const rows = [[['Wide beats, 0.15 s', am], ['Pulse 96, BP 104/66'], ['4.5 L/min, index 2.2'], ['His block is four years old', '#9fb3c2']],
+        [['Wall between at 40 ms', g1], ['Side wall at 150 ms', am], ['47 mL a beat at 96'], ['Body surface 2.03 m\u00b2', '#9fb3c2']],
+        [['Breath out: two sounds', am], ['Breath in: one sound', '#8fd8ff'], ['The aortic valve closes last'], ['A sign you can hear', '#9fb3c2']],
+        [['A plain block: opposites', g1], ['V1: QRS down, line up'], ['V6: QRS up, line down'], ['No artery closed', '#9fb3c2']],
+        [['V6: line 2 mm up, same way', rd], ['V4: S 5, line 4.5 up (0.9)', rd], ['V2: S 23, line 3 (13%)', g1], ['One of the three is enough', '#9fb3c2']],
+        [['Stent in the LAD', g1], ['Pulse 84, BP 118/72'], ['5.3 L/min, index 2.6'], ['QRS still 0.15 s wide', am]]][n];
+      G.readout(620, 262, 356, G.clean ? rows.slice(0, 3) : rows, 15); }
+  }
+});
+
 })();

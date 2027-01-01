@@ -590,12 +590,12 @@ export const SCEN = [
  tx:[{label:'Percutaneous device closure', set:{mods:{}, dev:['asdocc'], vis:{dil:[0.08, 0.08, 0, 0], rvd:0}, vit:{pas:28, pad:12, spo2:98}}, note:'The right heart shrinks back over months.'}]},
 // ---------------- more cases (2026-12-06) ----------------
 {id:'sgarb', g:'Acute coronary syndromes', title:'Chest pain with LBBB: Sgarbossa criteria', rhythm:'nsr', hr:96,
- vit:V({hr:96, sbp:104, dbp:66, spo2:94, cvp:8, paop:20, ci:2.2, svo2:61, rr:22}), st:'lbmi', lead:'V5', mods:{lbbb:true}, vis:{inf:{lad:0.8}, kin:{lad:0.25}, clot:['lad']}, view:'front',
+ vit:V({hr:96, sbp:104, dbp:66, spo2:94, cvp:8, paop:20, ci:2.2, co:4.5, svo2:61, rr:22}), st:'sgarbown', lead:'V5', mods:{lbbb:true}, vis:{inf:{lad:0.8}, kin:{lad:0.25}, clot:['lad']}, view:'front',
  sum:'A patient with known left bundle branch block has crushing chest pain. LBBB distorts the ST segments, so the usual STEMI criteria do not work; the Sgarbossa (and Smith-modified) criteria find the occlusion.',
  find:['Wide QRS with broad notched R in I, aVL, V5 to V6 and deep S in V1 (LBBB)', 'Concordant ST elevation 1 mm or more in a lead with a positive QRS, or concordant ST depression in V1 to V3 = occlusion MI', 'Smith-modified: discordant ST elevation 25% or more of the preceding S wave depth'],
  mgmt:['Positive Sgarbossa or hemodynamic instability: treat as STEMI, activate the cath lab', 'New LBBB alone is no longer an automatic STEMI equivalent', 'Aspirin, P2Y12 inhibitor and heparin per protocol'],
  watch:['A paced rhythm (RV pacing) causes the same problem: apply the same criteria', 'Compare with an old ECG when available'],
- tx:[{label:'Primary PCI of the LAD', set:{st:null, hr:84, vit:{rr:16, hr:84, sbp:118, dbp:72, spo2:97, paop:15, ci:2.6, svo2:67}, vis:{inf:{lad:0.4}, kin:{lad:0.6}, clot:[], stent:['lad']}}, note:'The LAD is open; the bundle branch block stays.'}]},
+ tx:[{label:'Primary PCI of the LAD', set:{st:null, hr:84, vit:{rr:16, hr:84, sbp:118, dbp:72, spo2:97, paop:15, ci:2.6, co:5.3, svr:1200, svo2:67}, vis:{inf:{lad:0.4}, kin:{lad:0.6}, clot:[], stent:['lad']}}, note:'The LAD is open, 5.3 L/min and an index of 2.6; the wide QRS stays, because the cable is still out.'}]},
 
 {id:'scad', g:'Acute coronary syndromes', title:'Spontaneous coronary artery dissection (young woman)', rhythm:'stach', hr:102,
  vit:V({hr:102, sbp:110, dbp:70, spo2:97, paop:14, ci:2.6, svo2:66, rr:18}), st:'lad', lead:'V3', vis:{inf:{lad:0.6}, kin:{lad:0.45}, clot:['lad']}, view:'front',

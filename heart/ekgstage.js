@@ -2,10 +2,10 @@
 // inner surface (ekgwire.js), at the moment that the strip shows (ekgflow.js), seen from one of a few fixed places, with names
 // beside the heart and thin lines to the places they mean.
 import {THREE, S, U, get, project, setCut, applyVis, flyTo, stopFly, flying} from './core.js?v=1041';
-import * as EM from './ekgmap.js?v=1158';
+import * as EM from './ekgmap.js?v=1172';
 import * as EW from './ekgwire.js?v=1041';
-import {passes, lastTwo} from './ekgflow.js?v=1158';
-import * as SN from './ekgnode.js?v=1158';
+import {passes, lastTwo} from './ekgflow.js?v=1172';
+import * as SN from './ekgnode.js?v=1172';
 import * as FLOW from './flow.js?v=1041';
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z), un = v => v.clone().normalize(), L = k => V(...S.lmk[k]), sn = () => un(U.sn.value), AVN = V(-1.27, -0.69, -0.83);
