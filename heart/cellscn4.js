@@ -2788,7 +2788,7 @@ S.push({id: 'simplefaint', sim: 'heart', lv: 'Organ', title: 'A simple faint, fr
     ['Syncope: a videometric analysis of 56 episodes (the jerks, 1994)', P('8053660')],
     ['Cerebral blood flow during vasovagal syncope (2000)', P('10648373')]],
   steps: [{t: 'The alarm', d: '<b>What you see:</b> the needle going into her arm at her first blood draw. The sight of it, the sting and her own fear all reach the brain together, and the body answers the way it answers any alarm: a surge of sympathetic traffic and a squirt of <b>epinephrine</b> from the adrenal glands.<br><b>What that does, at first:</b> her heart speeds up and her blood pressure goes slightly <b>up</b>, not down. This is the part people forget. The faint is not the alarm; it is what the body does a minute or two after the alarm.<br><b>Where she is standing in the story:</b> sitting upright, no breakfast, a little dehydrated, and afraid.'},
-    {t: 'Blood in the legs', d: '<b>What you see:</b> she is sitting with her legs hanging down. Veins are soft-walled, and when blood stands in them they widen and hold more. Several hundred millilitres settle in the veins of her legs and belly and stop coming back to the heart.<br><b>What the heart does with that:</b> it fills only part way. A heart that is only part full still squeezes, and with all that epinephrine it squeezes <b>hard</b>, on a nearly empty chamber. Each beat puts out little.<br><b>Why that matters:</b> a vigorous squeeze on an underfilled ventricle is one of the things that sets off the reflex in the next step.'},
+    {t: 'Blood in the legs', d: '<b>What you see:</b> she is sitting with her legs hanging down. Veins are soft-walled, and when blood stands in them they widen and hold more. Several hundred milliliters settle in the veins of her legs and belly and stop coming back to the heart.<br><b>What the heart does with that:</b> it fills only part way. A heart that is only part full still squeezes, and with all that epinephrine it squeezes <b>hard</b>, on a nearly empty chamber. Each beat puts out little.<br><b>Why that matters:</b> a vigorous squeeze on an underfilled ventricle is one of the things that sets off the reflex in the next step.'},
     {t: 'A silent nerve', d: '<b>What you see:</b> one small artery of the body, with the sympathetic nerve that runs along it. That nerve normally fires in steady bursts, several a minute, and each burst releases norepinephrine that keeps the muscle in the vessel wall slightly tightened. That standing tightness is most of your blood pressure.<br><b>What happens here:</b> the bursts grow rarer and then stop. Without them the muscle lets go, the small arteries open, and the pressure falls even though nothing has been lost from the body.<br><b>Being honest about it:</b> in most recordings from a nerve during a faint the traffic stops. In some people it has been recorded carrying on while the pressure falls anyway, so the silence is the usual story but not the whole of it.'},
     {t: 'The brake', d: '<b>What you see:</b> the vagus nerve running from the brainstem down to the sinus node, and the node itself. Acetylcholine lands on its receptors, opens a potassium channel and makes the node\'s slow climb to the next beat flatter. A flatter climb takes longer to reach the trigger point, so the beats come further apart.<br><b>Her numbers:</b> <b>38 a minute</b>, blood pressure <b>72/40</b>, cardiac index <b>1.7</b>. The slow heart and the open vessels arrive together, and the pressure has nothing left to stand on.<br><b>What she feels:</b> hot, sick, sweating, and the room going grey at the edges. These warnings are the reflex in progress.'},
     {t: 'The brain goes dark', d: '<b>What you see:</b> the same seated girl, and a pressure scale beside her. At the level of her heart the mean pressure is about <b>51 mmHg</b>. Her brain sits roughly <b>12 inches higher</b>, and blood has weight: that climb costs about 23 mmHg, so the brain is being fed at about <b>28</b>.<br><b>What follows:</b> below roughly 30 to 40 mmHg the brain cannot keep itself supplied however much it opens its vessels. On an EEG the waves slow, flatten and go out. She goes limp, her eyes stay open, and for a few seconds her arms and legs jerk.<br><b>About those jerks:</b> they are ordinary in a faint. In a study that filmed 56 of them almost every faint had some, which is why a jerk alone does not make it a seizure. No tongue biting, no incontinence and no confusion afterwards.'},
@@ -4175,7 +4175,7 @@ S.push({id: 'wavefront', sim: 'heart', lv: 'Tissue', title: 'The wave of dying m
     // ---------------------------------------------------------------- the strip
     { const hr = [104, 104, 104, 104, 96, 88][n], stv = [.3, .3, .3, .3, .14, .03][n], per = 60 / hr;
       for (let k = 0; k < 12; k++) { const tt = D.at + (Math.floor((G.t - D.at) / per) - k) * per; if (tt > 0) beats.push({t: tt, p: 1, st: stv}); }
-      G.ecg(620, 44, 356, 180, beats, ['EKG (V2): ST up 4 mm, 104 a minute', 'EKG (V2): ST up 4 mm, 104 a minute',
+      G.ecg(620, 44, 356, 180, beats, G.narrow ? ['EKG V2, 104/min', 'EKG V2, 104/min', 'EKG V2, 104/min', 'EKG V2, 104/min', 'EKG V2, 96/min', 'EKG V2, 88/min'][n] : ['EKG (V2): ST up 4 mm, 104 a minute', 'EKG (V2): ST up 4 mm, 104 a minute',
         'EKG (V2): the longer it stays up, the more is lost', 'EKG (V2): ST up 4 mm in V1 to V4',
         'EKG (V2): the ST is coming down', 'EKG (V2): back on the line, 88 a minute'][n]); }
     const rows = n === 0 ? [['A clot over a torn plaque, 50 minutes', rd], ['Before the first septal and diagonal', rd], ['Front wall, front septum and apex', am], ['About a third of the left ventricle', am]]
@@ -4195,7 +4195,7 @@ S.push({id: 'rightheart', sim: 'heart', lv: 'Organ', title: 'The right ventricle
   steps: [{t: 'The door before the branches', d: '<b>What you see:</b> the artery that runs down the right side of her heart, closed near its start. Because the block is so early, <b>three</b> things lose their blood supply at once.<br><b>The branches to the right ventricle</b>, which come off first, so its free wall stops.<br><b>The bottom wall</b> of the left ventricle, fed by the branch that runs on to the back of the heart.<br><b>The little branch to the AV node</b>, which in most people comes from this artery. That is why her pulse is 48 and why she may go into complete block.<br><b>Where the pain was:</b> in the upper belly, with vomiting. An inferior infarct is mistaken for indigestion more often than any other.'},
     {t: 'The right ventricle stretches', d: '<b>What you see:</b> her right ventricle, wide and pale, with its free wall hardly moving. It is a thin-walled pump built to push against the low pressure of the lungs, so it has little reserve when its own blood supply goes.<br><b>How it is measured:</b> the ring of the tricuspid valve normally travels <b>17 mm or more</b> toward the apex with each beat. Hers travels <b>11 mm</b>.<br><b>Where the blood goes instead:</b> it waits in front of the heart. The pressure in her right atrium is <b>16 mmHg</b>, her neck veins stand up to the earlobe, and they rise further when she breathes in rather than falling.<br><b>The good news in this picture:</b> the right ventricle often recovers well, because it is thin and is partly fed from the cavity itself.'},
     {t: 'Nothing reaches the left side', d: '<b>What you see:</b> a slice across both ventricles. The right one is wide and slack. The left one is small, strong and half empty, because almost nothing is being handed to it.<br><b>The sac matters:</b> the whole heart sits in a tight bag that does not stretch quickly. When the right side swells inside it, the only way is inward: the wall between the two chambers bulges <b>into the left ventricle</b> and takes away what little room it had.<br><b>The finding that names it:</b> <b>84/52</b> with a mean of <b>63</b>, neck veins standing up, and <b>clear lungs</b>. The pressure behind the left side is only <b>8 mmHg</b>. Low pressure with a wet left side is a failing left ventricle; low pressure with a dry one and full neck veins is this.<br><b>What must not be given:</b> nitroglycerin, morphine or a diuretic, each of which takes away the filling she is living on.'},
-    {t: 'And too slow as well', d: '<b>What you see:</b> the small branch to the AV node, dark. Her rate is <b>48</b>.<br><b>Why that matters so much here:</b> what leaves the heart each minute is what leaves with each beat, times the number of beats. Each of her beats carries about <b>65 mL</b>, and she is only taking 48 of them: <b>65 x 48 = 3.1 litres a minute</b>. At 1.84 m² of body surface that is an index of <b>1.7</b>, well under the 2.5 a body needs.<br><b>Where it can go:</b> the atria and ventricles can part company completely. With a right ventricle that cannot fill itself, losing the atrial kick on top of that drops the pressure hard, which is why pacing here is often pacing both chambers rather than just the ventricle.'},
+    {t: 'And too slow as well', d: '<b>What you see:</b> the small branch to the AV node, dark. Her rate is <b>48</b>.<br><b>Why that matters so much here:</b> what leaves the heart each minute is what leaves with each beat, times the number of beats. Each of her beats carries about <b>65 mL</b>, and she is only taking 48 of them: <b>65 x 48 = 3.1 liters a minute</b>. At 1.84 m² of body surface that is an index of <b>1.7</b>, well under the 2.5 a body needs.<br><b>Where it can go:</b> the atria and ventricles can part company completely. With a right ventricle that cannot fill itself, losing the atrial kick on top of that drops the pressure hard, which is why pacing here is often pacing both chambers rather than just the ventricle.'},
     {t: 'A little fluid, not a flood', d: '<b>What you see:</b> <b>500 mL</b> going in, and what it buys: <b>96/58</b>, with the right atrial pressure up from 16 to <b>18</b> and the index from 1.7 to about <b>2.0</b>.<br><b>Why not more:</b> in the classic study, loading these patients with fluid raised the right atrial pressure from <b>11 to 15 mmHg</b> while the cardiac index moved only from <b>1.9 to 2.1</b>. Most of the fluid went into stretching a ventricle that was already stretched.<br><b>What too much does</b> is drawn beside it, smaller: the right ventricle widens further, the wall between them pushes further into the left, and the output falls again. The rule is a bolus at a time with the pressure and the neck veins checked after each, and dobutamine once fluid stops helping.'},
     {t: 'The artery opens', d: '<b>What you see:</b> the artery and its branches to the right ventricle open again, with a stent holding the first part. The right free wall begins to move within hours.<br><b>What the study showed:</b> when the branches to the right ventricle were opened, the wall motion score of that ventricle improved from 3.0 to 1.4 within three days, and far fewer of those patients died or needed pacing. When they were not opened, it did not improve.<br><b>Her numbers now:</b> <b>72 a minute</b>, <b>110/68</b>, right atrial pressure down to <b>10</b>, index <b>2.6</b>. The AV conduction usually comes back with the blood supply.'}],
   draw(G) { const c = G.ctx, T = G.TAU, D = this.D = this.D || {step: -1, at: 0};
@@ -4441,7 +4441,7 @@ S.push({id: 'rightheart', sim: 'heart', lv: 'Organ', title: 'The right ventricle
     // ---------------------------------------------------------------- the strip
     { const hr = n === 5 ? 72 : 48, stv = [.24, .24, .24, .24, .2, .04][n], per = 60 / hr;
       for (let k = 0; k < 10; k++) { const tt = D.at + (Math.floor((G.t - D.at) / per) - k) * per; if (tt > 0) beats.push({t: tt, p: 1, st: stv}); }
-      G.ecg(620, 44, 356, 180, beats, ['EKG (III): ST up, and higher here than in II', 'EKG (III): 48 a minute, ST up',
+      G.ecg(620, 44, 356, 180, beats, G.narrow ? ['EKG III, 48/min', 'EKG III, 48/min', 'EKG III, 48/min', 'EKG III, 48/min', 'EKG III, 48/min', 'EKG III, 72/min'][n] : ['EKG (III): ST up, and higher here than in II', 'EKG (III): 48 a minute, ST up',
         'EKG (III): 48 a minute, ST up', 'EKG (III): 48 a minute: the node is starved',
         'EKG (III): 48 a minute, after the fluid', 'EKG (III): 72 a minute, the ST settling'][n]); }
     const rows = n === 0 ? [['Blocked before any of its branches', rd], ['The right ventricle, the bottom wall,', am], ['and the branch to the AV node', am], ['Pain in the upper belly, and vomiting', wt]]
@@ -4722,7 +4722,7 @@ S.push({id: 'backwall', sim: 'heart', lv: 'Organ', title: 'The wall at the back 
     // ---------------------------------------------------------------- the strip
     { const hr = n >= 4 ? 80 : 92, stv = [.05, .05, .05, .05, .02, 0][n], per = 60 / hr;
       for (let k = 0; k < 12; k++) { const tt = D.at + (Math.floor((G.t - D.at) / per) - k) * per; if (tt > 0) beats.push({t: tt, p: 1, st: stv}); }
-      G.ecg(620, 44, 356, 180, beats, ['EKG (aVL): barely half a millimeter up, 92 a minute', 'EKG (aVL): the usual twelve barely show it',
+      G.ecg(620, 44, 356, 180, beats, G.narrow ? ['EKG aVL, 92/min', 'EKG aVL, 92/min', 'EKG aVL, 92/min', 'EKG aVL, 92/min', 'EKG aVL, 80/min', 'EKG aVL, 80/min'][n] : ['EKG (aVL): barely half a millimeter up, 92 a minute', 'EKG (aVL): the usual twelve barely show it',
         'EKG (aVL): half a millimeter up, 92 a minute', 'EKG (aVL): 92 a minute', 'EKG (aVL): back on the line, 80 a minute',
         'EKG (aVL): 80 a minute, settled'][n]); }
     const rows = n === 0 ? [['One artery curls around to the back wall', wt], ['Closed in its middle', rd], ['Pain between the shoulder blades', am], ['92 a minute, 124/76', wt]]
@@ -4751,7 +4751,8 @@ S.push({id: 'septumhole', sim: 'heart', lv: 'Organ', title: 'The wall between th
       cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lp = (a, b, u) => a + (b - a) * u,
       sh = (a, b) => G.narrow ? b : a, DEAD = '#6a5a62', OX = '#ff5a5a', LOW = '#7a4a7a';
     G.bg('#131820', '#05060a');
-    const panel = (x, y, w, h, col, rows) => { c.fillStyle = 'rgba(8,14,20,.92)';
+    const panel = (x, y, w, h, col, rows) => { if (G.clean) return;   // on a narrow stage the words under the picture say this, and a box here would be 6 px high
+      c.fillStyle = 'rgba(8,14,20,.92)';
       c.beginPath(); c.roundRect(x, y, w, h, 12); c.fill();
       c.strokeStyle = G.rgba(col, .55); c.lineWidth = 1.5; c.stroke(); G.taken(x - 6, y - 6, w + 12, h + 12);
       for (const r of rows) G.text(x + w / 2, y + r[0], r[1], {fs: r[2] || 13, col: r[3] || '#cfdbe4', raw: 1}); };
@@ -4955,7 +4956,7 @@ S.push({id: 'septumhole', sim: 'heart', lv: 'Organ', title: 'The wall between th
     // ---------------------------------------------------------------- the strip
     { const hr = n === 4 ? 110 : n === 5 ? 96 : 118, per = 60 / hr, beats = [], stv = [.1, .1, .1, .1, .08, .05][n];
       for (let k = 0; k < 14; k++) { const tt = D.at + (Math.floor((G.t - D.at) / per) - k) * per; if (tt > 0) beats.push({t: tt, p: 1, st: stv}); }
-      G.ecg(620, 44, 356, 180, beats, ['EKG (V2): 118 a minute, day five after the infarct', 'EKG (V2): 118 a minute',
+      G.ecg(620, 44, 356, 180, beats, G.narrow ? ['EKG V2, 118/min', 'EKG V2, 118/min', 'EKG V2, 118/min', 'EKG V2, 118/min', 'EKG V2, 110/min', 'EKG V2, 96/min'][n] : ['EKG (V2): 118 a minute, day five after the infarct', 'EKG (V2): 118 a minute',
         'EKG (V2): 118 a minute, and shock', 'EKG (V2): 118 a minute', 'EKG (V2): 110 a minute on the balloon',
         'EKG (V2): 96 a minute after the patch'][n]); }
     const rows = n === 0 ? [['Day five: the dead muscle is being cleared', '#cfdbe4'], ['Only a few threads of scar so far', '#ffb03a'],
@@ -4990,7 +4991,8 @@ S.push({id: 'innerlayer', sim: 'heart', lv: 'Tissue', title: 'The layer that dri
       cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lp = (a, b, u) => a + (b - a) * u,
       sh = (a, b) => G.narrow ? b : a, LDL = '#ffd76a', CLOT = '#c0c8d4', HOT = '#ffb03a';
     G.bg('#131820', '#05060a');
-    const panel = (x, y, w, h, col, rows) => { c.fillStyle = 'rgba(8,14,20,.92)';
+    const panel = (x, y, w, h, col, rows) => { if (G.clean) return;   // on a narrow stage the words under the picture say this, and a box here would be 6 px high
+      c.fillStyle = 'rgba(8,14,20,.92)';
       c.beginPath(); c.roundRect(x, y, w, h, 12); c.fill();
       c.strokeStyle = G.rgba(col, .55); c.lineWidth = 1.5; c.stroke(); G.taken(x - 6, y - 6, w + 12, h + 12);
       for (const r of rows) G.text(x + w / 2, y + r[0], r[1], {fs: r[2] || 13, col: r[3] || '#cfdbe4', raw: 1}); };
@@ -5166,7 +5168,7 @@ S.push({id: 'innerlayer', sim: 'heart', lv: 'Tissue', title: 'The layer that dri
     // ---------------------------------------------------------------- the strip
     { const hr = n === 4 ? 76 : n === 5 ? 72 : 102, per = 60 / hr, beats = [], stv = [-.11, -.11, -.11, -.11, -.03, 0][n];
       for (let k = 0; k < 14; k++) { const tt = D.at + (Math.floor((G.t - D.at) / per) - k) * per; if (tt > 0) beats.push({t: tt, p: 1, st: stv}); }
-      G.ecg(620, 44, 356, 180, beats, ['EKG (V5): 1.5 mm down, 102 a minute', 'EKG (V5): 102 a minute, and a short pause',
+      G.ecg(620, 44, 356, 180, beats, G.narrow ? ['EKG V5, 102/min', 'EKG V5, 102/min', 'EKG V5, 102/min', 'EKG V5, 102/min', 'EKG V5, 76/min', 'EKG V5, 72/min'][n] : ['EKG (V5): 1.5 mm down, 102 a minute', 'EKG (V5): 102 a minute, and a short pause',
         'EKG (V5): the line sinks, 102 a minute', 'EKG (V5): 102 a minute', 'EKG (V5): nearly back, 76 a minute',
         'EKG (V5): on the line, 72 a minute'][n]); }
     const rows = n === 0 ? [['A cracked cap in the branch to the side wall', '#cfdbe4'], ['A clot that builds and breaks up', CLOT],
@@ -5201,7 +5203,8 @@ S.push({id: 'tornwall', sim: 'heart', lv: 'Organ', title: 'The outer wall gives 
       cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lp = (a, b, u) => a + (b - a) * u,
       sh = (a, b) => G.narrow ? b : a, DEAD = '#6a5a62', BLOOD = '#7a1018', CLOT = '#4a1018';
     G.bg('#131820', '#05060a');
-    const panel = (x, y, w, h, col, rows) => { c.fillStyle = 'rgba(8,14,20,.92)';
+    const panel = (x, y, w, h, col, rows) => { if (G.clean) return;   // on a narrow stage the words under the picture say this, and a box here would be 6 px high
+      c.fillStyle = 'rgba(8,14,20,.92)';
       c.beginPath(); c.roundRect(x, y, w, h, 12); c.fill();
       c.strokeStyle = G.rgba(col, .55); c.lineWidth = 1.5; c.stroke(); G.taken(x - 6, y - 6, w + 12, h + 12);
       for (const r of rows) G.text(x + w / 2, y + r[0], r[1], {fs: r[2] || 13, col: r[3] || '#cfdbe4', raw: 1}); };
@@ -5407,7 +5410,7 @@ S.push({id: 'tornwall', sim: 'heart', lv: 'Organ', title: 'The outer wall gives 
     // ---------------------------------------------------------------- the strip
     { const hr = n === 5 ? 100 : 118, per = 60 / hr, beats = [], stv = [.18, .18, .18, .18, .18, .14][n];
       for (let k = 0; k < 14; k++) { const tt = D.at + (Math.floor((G.t - D.at) / per) - k) * per; if (tt > 0) beats.push({t: tt, p: 1, st: stv}); }
-      G.ecg(620, 44, 356, 180, beats, ['EKG (V4): day four, the elevation never went away', 'EKG (V4): 118 a minute',
+      G.ecg(620, 44, 356, 180, beats, G.narrow ? ['EKG V4, 118/min', 'EKG V4, 118/min', 'EKG V4, 118/min', 'EKG V4, 118/min', 'EKG V4, 118/min', 'EKG V4, 100/min'][n] : ['EKG (V4): day four, the elevation never went away', 'EKG (V4): 118 a minute',
         'EKG (V4): small beats, 118 a minute', 'EKG (V4): steady rhythm, the pulse is not', 'EKG (V4): 118 a minute',
         'EKG (V4): 100 a minute after the repair'][n]); }
     const rows = n === 0 ? [['The split runs where dead meets living', '#cfdbe4'], ['Seeping, with a clot half over it', '#ff7a6a'],
@@ -5443,7 +5446,8 @@ S.push({id: 'openagain', sim: 'heart', lv: 'Organ', title: 'The artery opened by
       cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lp = (a, b, u) => a + (b - a) * u,
       sh = (a, b) => G.narrow ? b : a, LDL = '#ffd76a', CLOT = '#c0c8d4', PALE = '#8a7a80';
     G.bg('#131820', '#05060a');
-    const panel = (x, y, w, h, col, rows) => { c.fillStyle = 'rgba(8,14,20,.92)';
+    const panel = (x, y, w, h, col, rows) => { if (G.clean) return;   // on a narrow stage the words under the picture say this, and a box here would be 6 px high
+      c.fillStyle = 'rgba(8,14,20,.92)';
       c.beginPath(); c.roundRect(x, y, w, h, 12); c.fill();
       c.strokeStyle = G.rgba(col, .55); c.lineWidth = 1.5; c.stroke(); G.taken(x - 6, y - 6, w + 12, h + 12);
       for (const r of rows) G.text(x + w / 2, y + r[0], r[1], {fs: r[2] || 13, col: r[3] || '#cfdbe4', raw: 1}); };
@@ -5730,7 +5734,7 @@ S.push({id: 'openagain', sim: 'heart', lv: 'Organ', title: 'The artery opened by
     // ---------------------------------------------------------------- the strip
     { const per = 60 / 76, beats = [], tw = [1, -.5, -1.5, -1.7, -1.7, -1.5][n], stv = [.22, .04, 0, 0, 0, 0][n];
       for (let k = 0; k < 12; k++) { const tt = D.at + (Math.floor((G.t - D.at) / per) - k) * per; if (tt > 0) beats.push({t: tt, p: 1, tw, st: stv}); }
-      G.ecg(620, 44, 356, 180, beats, ['EKG (V2): last night, during the pain', 'EKG (V2): pain gone, the T just turning',
+      G.ecg(620, 44, 356, 180, beats, G.narrow ? ['EKG V2, 76/min', 'EKG V2, 76/min', 'EKG V2, 76/min', 'EKG V2, 76/min', 'EKG V2, 76/min', 'EKG V2, 76/min'][n] : ['EKG (V2): last night, during the pain', 'EKG (V2): pain gone, the T just turning',
         'EKG (V2): deep T waves, 76 a minute', 'EKG (V2): type B, deep and even', 'EKG (V2): hers now, 76 a minute',
         'EKG (V2): still turned over after the stent'][n]); }
     const rows = n === 0 ? [['Cracked cap near the start of the artery', '#cfdbe4'], ['A clot closes it for about 30 minutes', '#ff7a6a'],
@@ -5752,22 +5756,23 @@ S.push({id: 'lowstart', sim: 'heart', lv: 'Organ', title: 'The line starts low a
   kw: /de ?winter|upsloping ST depression|tall symmetric T|STEMI equivalent|AIVR|idioventricular/i,
   src: [['The pattern itself: J point down, upsloping, into tall symmetric T waves (NEJM 2008)', P('18987380')],
     ['35 of 1,890 opened LAD arteries, 2%: younger, more often male, more often high cholesterol (Heart 2009)', P('19620137')],
-    ['Every one of them a proximal LAD, and 27% died in the first week (J Electrocardiol 2019)', P('30476631')],
+    ['11 of 5,588 ambulance tracings: every one a proximal LAD, 3 dead in the first week (J Electrocardiol 2019)', P('30476631')],
     ['AIVR in 42% during primary PCI, and what it does and does not mean (Am J Cardiol 2009)', P('19962468')],
     ['How high potassium changes the tracing (Am J Emerg Med 2000)', P('11043630')],
   ],
   steps: [{t: 'A cap gives way on the stairs', d: '<b>What you see:</b> the artery down the front of his heart, cut open lengthwise. A lump of cholesterol sits under the lining with a thin lid over it. He is 46, a firefighter, carrying a hose up a stairwell, and his heart is running at <b>102</b> with a pressure of 122/76 behind every beat.<br><b>What gives way:</b> not the middle of the lid, but its shoulder, where it is thinnest and where the pull of each beat is greatest. Under it is a soft, greasy core that the blood was never meant to meet.<br><b>Why his lid was thin:</b> he smokes, his LDL is <b>188 mg/dL</b> and untreated, and the testosterone he buys for the gym has thickened his blood to a hematocrit of 54%, so it clots more easily and carries less well.<br><b>What happens in the next seconds:</b> platelets land on the exposed core, stick, and call more in.'},
     {t: 'The artery closes', d: '<b>What you see:</b> the clot has filled the artery near its start. The dye stops in a stump: <b>100% blocked, no flow at all past it</b>. The cut across shows why: the channel is not narrowed, it is gone.<br><b>What lives beyond that point:</b> the front wall, the wall between the two pumping chambers, and the tip. Together that is most of the muscle that does the work, which is why a block this high is the one to find first.<br><b>The clock:</b> his pain started <b>40 minutes ago</b> on the stairs. Muscle starts to die from the inner layer outward, the layer furthest from the artery and squeezed hardest with every beat, and the dying front moves outward hour by hour.<br><b>What his first blood test says:</b> troponin T 58 ng/L, barely up. It is too early for it to say anything useful, and waiting for the second one costs muscle.'},
-    {t: 'The line sinks and climbs', d: '<b>What you see:</b> his V3, large. After the QRS the line does not come back to where it started: it begins about <b>2 mm below</b> it and then <b>climbs steadily, with no flat part</b>, into a tall, broad T wave with two matching sides.<br><b>And in aVR:</b> the line sits about 1 mm <b>above</b> the baseline, the mirror of everything the chest leads are showing.<br><b>What is not there, and this is the trap:</b> <b>no raised line in V1 to V6</b>. Nothing here meets the usual rule for calling a heart attack, so the tracing can be read as "only some ST depression" and sent for a bed and a second troponin.<br><b>How often:</b> 35 of 1,890 people whose LAD was opened, about <b>2%</b>. They were younger, more often men, and more often had high cholesterol. He is all three. In the one ambulance series, every single one had a blocked artery high in the LAD, and 27% were dead within a week.'},
+    {t: 'The line sinks and climbs', d: '<b>What you see:</b> his V3, large. After the QRS the line does not come back to where it started: it begins about <b>2 mm below</b> it and then <b>climbs steadily, with no flat part</b>, into a tall, broad T wave with two matching sides.<br><b>And in aVR:</b> the line sits about 1 mm <b>above</b> the baseline, the mirror of everything the chest leads are showing.<br><b>What is not there, and this is the trap:</b> <b>no raised line in V1 to V6</b>. Nothing here meets the usual rule for calling a heart attack, so the tracing can be read as "only some ST depression" and sent for a bed and a second troponin.<br><b>How often:</b> 35 of 1,890 people whose LAD was opened, about <b>2%</b>. They were younger, more often men, and more often had high cholesterol. He is all three. In the one ambulance series the pattern turned up on 11 of 5,588 tracings: every one of the eleven had a blocked artery high in the LAD, and three of them were dead within a week.'},
     {t: 'Two tall waves that mean different things', d: '<b>What you see:</b> his tracing beside the other one that shows tall T waves, <b>high potassium</b>. They are told apart by their shape, not their height.<br><b>His:</b> broad, with a wide base and rounded top, both sides alike, and the line before it <b>starts below the baseline and climbs into it</b>. The P wave is normal, the QRS is narrow.<br><b>High potassium:</b> narrow and pointed, like a tent, with a <b>narrow base</b>; the line before it sits <b>at</b> the baseline; the P wave flattens or disappears, and the QRS widens. It shows in many leads at once, not just across the front.<br><b>What to do with the doubt:</b> send the potassium, and do not wait for it. His is 4.3. The cath lab is already being called, because the cost of being wrong in each direction is not the same.'},
     {t: 'Open, and then the wide beats', d: '<b>What you see:</b> a wire through the clot, a balloon, a stent, and the artery open again. Within a minute the monitor changes: wide beats at <b>78</b>, and no P wave in front of them.<br><b>Where they come from:</b> muscle in the front wall that has just been fed again is irritable, and one patch of it starts firing on its own, a little faster than his sinus node (which is running at about 68). The faster of the two drives the heart, so the patch wins. That is an accelerated idioventricular rhythm.<br><b>His sinus node has not stopped.</b> Look for its P waves marching at their own rate, in and out of the wide beats.<br><b>What not to do:</b> <b>do not shock it, and do not suppress it</b>. It is not VT, he has a pulse and a pressure of 116/72, and it usually stops by itself within minutes. It happens in about 42 of every 100 people during primary PCI, so you will meet it often. It is a sign that blood has reached the muscle again, but it is not proof that the artery is well open.'},
-    {t: 'The atria lose their turn', d: '<b>What you see:</b> why the numbers dip while the wide rhythm runs. A beat that starts in the ventricle does not wait for the atrium. The atrium squeezes too late, or against a valve that has already shut, so its contents go back up the neck veins instead of into the ventricle.<br><b>What that costs:</b> the last portion of filling, normally about a tenth to a fifth of it. The ventricle starts each beat less full, so less leaves it: about <b>70 mL</b> a beat instead of 78, and a cardiac index of <b>2.3</b> instead of 2.7.<br><b>Then it ends by itself:</b> the sinus node speeds up a little, retakes the lead at <b>82</b>, the P wave comes back in front of every beat, and the last portion with it. <b>118/72</b>, index <b>2.7</b>.<br><b>And his own starting point:</b> he is a big man, 6 ft 1 in and 238 lb, with a body surface of 2.36 m². An index of 2.4 in him meant 5.7 L a minute, and 55 mL a beat at 102. The same index means more litres in him than in a small woman: always read the index, not the litres.'}],
+    {t: 'The atria lose their turn', d: '<b>What you see:</b> why the numbers dip while the wide rhythm runs. A beat that starts in the ventricle does not wait for the atrium. The atrium squeezes too late, or against a valve that has already shut, so its contents go back up the neck veins instead of into the ventricle.<br><b>What that costs:</b> the last portion of filling, normally about a tenth to a fifth of it. The ventricle starts each beat less full, so less leaves it: about <b>70 mL</b> a beat instead of 78, and a cardiac index of <b>2.3</b> instead of 2.7.<br><b>Then it ends by itself:</b> the sinus node speeds up a little, retakes the lead at <b>82</b>, the P wave comes back in front of every beat, and the last portion with it. <b>118/72</b>, index <b>2.7</b>.<br><b>And his own starting point:</b> he is a big man, 6 ft 1 in and 238 lb, with a body surface of 2.36 m². An index of 2.4 in him meant 5.7 L a minute, and 55 mL a beat at 102. The same index means more liters in him than in a small woman: always read the index, not the liters.'}],
   draw(G) { const c = G.ctx, T = G.TAU, D = this.D = this.D || {step: -1, at: 0};
     if (D.step !== G.step) { D.step = G.step; D.at = G.t; } const since = G.t - D.at, n = G.step,
       cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lp = (a, b, u) => a + (b - a) * u,
       sh = (a, b) => G.narrow ? b : a, LDL = '#ffd76a', CLOT = '#c0c8d4', g1 = '#5fe08a', am = '#ffb03a', rd = '#ff7a6a', wt = '#cfdbe4';
     G.bg('#131820', '#05060a');
-    const panel = (x, y, w, h, col, rows) => { c.fillStyle = 'rgba(8,14,20,.92)';
+    const panel = (x, y, w, h, col, rows) => { if (G.clean) return;   // on a narrow stage the words under the picture say this, and a box here would be 6 px high
+      c.fillStyle = 'rgba(8,14,20,.92)';
       c.beginPath(); c.roundRect(x, y, w, h, 12); c.fill();
       c.strokeStyle = G.rgba(col, .55); c.lineWidth = 1.5; c.stroke(); G.taken(x - 6, y - 6, w + 12, h + 12);
       for (const r of rows) G.text(x + w / 2, y + r[0], r[1], {fs: r[2] || 13, col: r[3] || wt, raw: 1}); };
@@ -5894,34 +5899,36 @@ S.push({id: 'lowstart', sim: 'heart', lv: 'Organ', title: 'The line starts low a
       G.label(203, 276, sh('100% blocked, no flow past it', '100% blocked'), 300, 92, {fs: 14, col: CLOT});
       G.label2(260, 430, sh('Most of the pumping muscle is in here', 'Most of the muscle'), 90, 568, {fs: 13, col: '#b09aa4'});
     } else if (n === 2) {                                   // ---- the line sinks and climbs
-      const B = vbeat(20, 112, 352, 250, 'dw', null, am), mm = B.mm, base = B.base;
+      const NB = G.clean, BX = NB ? 14 : 20, BY = NB ? 96 : 112, BW = NB ? 586 : 352, BH = NB ? 276 : 250,
+        B = vbeat(BX, BY, BW, BH, 'dw', null, am), mm = B.mm, base = B.base,
+        jx = BX + .42 * BW, tx0 = BX + .66 * BW, tx1 = BX + .93 * BW;
       c.strokeStyle = rd; c.lineWidth = 2; c.setLineDash([4, 4]);                                  // the J point, 2 mm low
-      c.beginPath(); c.moveTo(146, base); c.lineTo(146, base + 2 * mm); c.stroke(); c.setLineDash([]);
-      c.fillStyle = rd; c.beginPath(); c.arc(146, base + 2 * mm, 5, 0, T); c.fill();
-      G.text(150, base + 2 * mm + 22, sh('2 mm below, at the J point', '2 mm below'), {fs: 12, col: rd, raw: 1, al: 'left'});
-      G.taken(140, base + 2 * mm + 8, 210, 22);
+      c.beginPath(); c.moveTo(jx, base); c.lineTo(jx, base + 2 * mm); c.stroke(); c.setLineDash([]);
+      c.fillStyle = rd; c.beginPath(); c.arc(jx, base + 2 * mm, 5, 0, T); c.fill();
+      G.text(jx + 6, base + 2 * mm + 22, sh('2 mm below, at the J point', '2 mm below'), {fs: 12, col: rd, raw: 1, al: 'left'});
+      G.taken(jx - 4, base + 2 * mm + 8, 210, 22);
       c.strokeStyle = g1; c.lineWidth = 2.4;                                                       // no flat part: it climbs
-      G.arrow(160, base + 1.4 * mm, 214, base - 4 * mm, g1, 4, .95);
-      G.text(246, base - 5.6 * mm, sh('it climbs, with no flat part', 'it climbs, no flat part'), {fs: 12, col: g1, raw: 1});
-      G.taken(180, base - 6.8 * mm, 182, 22);
+      G.arrow(jx + .04 * BW, base + 1.4 * mm, jx + .19 * BW, base - 4 * mm, g1, 4, .95);
+      G.text(jx + .22 * BW, base - 5.6 * mm, sh('it climbs, with no flat part', 'it climbs, no flat part'), {fs: 12, col: g1, raw: 1, al: 'left'});
+      G.taken(jx + .2 * BW, base - 6.8 * mm, 190, 22);
       c.strokeStyle = am; c.lineWidth = 1.6;                                                       // the T, tall and alike on both sides
-      c.beginPath(); c.moveTo(250, base - 9 * mm); c.lineTo(342, base - 9 * mm); c.stroke();
-      G.text(248, base - 10.8 * mm, sh('9 mm, both sides alike', '9 mm, both sides alike'), {fs: 12, col: am, raw: 1, al: 'left'});
-      G.taken(242, base - 12 * mm, 160, 22);
-      G.text(196, 130, sh('HIS V3', 'HIS V3'), {fs: 13, col: am, raw: 1}); G.taken(150, 116, 92, 22);
-      { const X = 20, Y = 378;                                                                      // the same in every chest lead
-        G.text(X + 176, Y - 2, sh('AND THE SAME IN EVERY CHEST LEAD', 'THE SAME IN V1 TO V6'), {fs: 12, col: '#9fb3c2', raw: 1});
-        G.taken(X, Y - 18, 352, 22);
-        for (let i = 0; i < 6; i++) { const bx = X + i * 59, by = Y + 10;
-          c.fillStyle = 'rgba(4,10,12,.9)'; c.beginPath(); c.roundRect(bx, by, 54, 92, 6); c.fill();
+      c.beginPath(); c.moveTo(tx0, base - 9 * mm); c.lineTo(tx1, base - 9 * mm); c.stroke();
+      G.text(tx0 - 2, base - 10.8 * mm, sh('9 mm, both sides alike', '9 mm, both sides alike'), {fs: 12, col: am, raw: 1, al: 'left'});
+      G.taken(tx0 - 8, base - 12 * mm, 160, 22);
+      G.text(BX + BW / 2, BY + 18, 'HIS V3', {fs: 13, col: am, raw: 1}); G.taken(BX + BW / 2 - 46, BY + 4, 92, 22);
+      { const X = NB ? 14 : 20, Y = NB ? 396 : 378, W = NB ? 586 : 352, bw = W / 6 - 5;             // the same in every chest lead
+        G.text(X + W / 2, Y - 2, sh('AND THE SAME IN EVERY CHEST LEAD', 'THE SAME IN V1 TO V6'), {fs: 12, col: '#9fb3c2', raw: 1});
+        G.taken(X, Y - 18, W, 22);
+        for (let i = 0; i < 6; i++) { const bx = X + i * (bw + 5), by = Y + 10, bh = NB ? 150 : 92;
+          c.fillStyle = 'rgba(4,10,12,.9)'; c.beginPath(); c.roundRect(bx, by, bw, bh, 6); c.fill();
           c.strokeStyle = 'rgba(255,176,58,.4)'; c.lineWidth = 1; c.stroke();
-          const bb = by + 62, m2 = 3.4; c.strokeStyle = am; c.lineWidth = 2; c.beginPath();
+          const bb = by + bh * .68, m2 = bh / 27; c.strokeStyle = am; c.lineWidth = 2; c.beginPath();
           for (let q = 0; q <= 40; q++) { const d = -.12 + q / 40 * .52,
             gs = (dd, cc, ss) => Math.exp(-((dd - cc) * (dd - cc)) / (2 * ss * ss));
             let v = 11 * gs(d, 0, .011) - 3 * gs(d, .03, .011) - 2 * Math.max(0, 1 - Math.max(0, d - .045) / .13) * (d > .035 ? 1 : 0) + 9 * gs(d, .28, .055);
-            c.lineTo(bx + 5 + q / 40 * 44, bb - v * m2); } c.stroke();
-          G.text(bx + 27, by + 86, 'V' + (i + 1), {fs: 11, col: '#9fb3c2', raw: 1}); } }
-      { const X = 392, Y = 112;                                                                     // aVR, the mirror
+            c.lineTo(bx + 5 + q / 40 * (bw - 10), bb - v * m2); } c.stroke();
+          G.text(bx + bw / 2, by + bh - 8, 'V' + (i + 1), {fs: 11, col: '#9fb3c2', raw: 1}); } }
+      if (!G.clean) { const X = 392, Y = 112;                                                       // aVR, the mirror
         c.fillStyle = 'rgba(4,10,12,.9)'; c.beginPath(); c.roundRect(X, Y, 206, 152, 9); c.fill();
         c.strokeStyle = 'rgba(143,184,255,.5)'; c.lineWidth = 1.4; c.stroke(); G.taken(X - 6, Y - 6, 218, 164);
         G.text(X + 103, Y + 22, sh('aVR: THE MIRROR', 'aVR: THE MIRROR'), {fs: 12, col: '#9fb3c2', raw: 1});
@@ -5940,9 +5947,12 @@ S.push({id: 'lowstart', sim: 'heart', lv: 'Organ', title: 'The line starts low a
         [60, sh('35 of 1,890, about 2%', '35 of 1,890 (2%)'), 13], [86, sh('Younger, more often men,', 'Younger, men,'), 12],
         [108, sh('more often high cholesterol', 'high cholesterol'), 12], [136, sh('He is all three', 'He is all three'), 13, am]]);
     } else if (n === 3) {                                   // ---- two tall waves that mean different things
-      vbeat(20, 118, 282, 216, 'dw', sh('HIS: A BLOCKED ARTERY', 'HIS: BLOCKED ARTERY'), am);
-      vbeat(316, 118, 282, 216, 'k', sh('HIGH POTASSIUM', 'HIGH POTASSIUM'), '#c08aff');
-      { const X = 20, Y = 352, W = 578;
+      if (G.clean) {                                                                                // on a narrow frame: no table, and twice the wave
+        vbeat(14, 102, 586, 218, 'dw', sh('HIS: A BLOCKED ARTERY', 'HIS: BLOCKED ARTERY'), am);
+        vbeat(14, 340, 586, 218, 'k', sh('HIGH POTASSIUM', 'HIGH POTASSIUM'), '#c08aff'); }
+      else { vbeat(20, 118, 282, 216, 'dw', 'HIS: A BLOCKED ARTERY', am);
+        vbeat(316, 118, 282, 216, 'k', 'HIGH POTASSIUM', '#c08aff'); }
+      if (!G.clean) { const X = 20, Y = 352, W = 578;
         c.fillStyle = 'rgba(8,14,20,.92)'; c.beginPath(); c.roundRect(X, Y, W, 160, 12); c.fill();
         c.strokeStyle = 'rgba(159,179,194,.45)'; c.lineWidth = 1.5; c.stroke(); G.taken(X - 6, Y - 6, W + 12, 172);
         const col1 = X + 212, col2 = X + 444;
@@ -6052,7 +6062,7 @@ S.push({id: 'lowstart', sim: 'heart', lv: 'Organ', title: 'The line starts low a
       panel(20, 446, 280, 126, g1, [[30, sh('WHERE HE ENDS UP', 'WHERE HE ENDS UP'), 12, '#9fb3c2'],
         [62, sh('Sinus rhythm 82, 118/72', 'Sinus 82, 118/72'), 14, g1],
         [90, sh('6.4 L a minute, index 2.7', '6.4 L, index 2.7'), 13], [114, sh('The P wave is back in front', 'The P is back in front'), 12]]);
-      panel(318, 446, 280, 126, am, [[30, sh('AND READ THE INDEX, NOT THE LITRES', 'READ THE INDEX'), 12, '#9fb3c2'],
+      panel(318, 446, 280, 126, am, [[30, sh('AND READ THE INDEX, NOT THE LITERS', 'READ THE INDEX'), 12, '#9fb3c2'],
         [62, sh('6 ft 1 in, 238 lb, 2.36 m²', '185 cm, 108 kg, 2.36 m²'), 13],
         [88, sh('An index of 2.4 in him was 5.7 L', 'Index 2.4 was 5.7 L'), 12, am],
         [112, sh('and 55 mL a beat at 102', '55 mL a beat at 102'), 12, am]]);
@@ -6063,7 +6073,7 @@ S.push({id: 'lowstart', sim: 'heart', lv: 'Organ', title: 'The line starts low a
       for (let k = 0; k < 14; k++) { const tt = D.at + (Math.floor((G.t - D.at) / per) - k) * per; if (tt > 0) beats.push(
         n === 4 ? {t: tt, wide: 1, tw: 1} : {t: tt, p: 1, tw, st: stv}); }
       if (n === 4) { const sp = 60 / 68; for (let k = 0; k < 14; k++) { const tt = D.at + .2 + (Math.floor((G.t - D.at - .2) / sp) - k) * sp; if (tt > 0) beats.push({t: tt, only: 1}); } }
-      G.ecg(620, 44, 356, 180, beats, ['EKG (V3): 102 a minute, on the stairs', 'EKG (V3): the line is starting to sink',
+      G.ecg(620, 44, 356, 180, beats, G.narrow ? ['EKG V3, 102/min', 'EKG V3, 102/min', 'EKG V3, 102/min', 'EKG V3, 102/min', 'EKG V3, 78/min', 'EKG V3, 82/min'][n] : ['EKG (V3): 102 a minute, on the stairs', 'EKG (V3): the line is starting to sink',
         'EKG (V3): down at the J, climbing into a tall T', 'EKG (V3): his, beside the other tall T', 'EKG (V3): wide beats at 78, P waves of their own',
         'EKG (V3): sinus rhythm at 82'][n]); }
     const rows = n === 0 ? [['A thin lid over a lump of cholesterol', LDL], ['It tears at the shoulder, not the middle', rd],
