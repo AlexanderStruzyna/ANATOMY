@@ -1117,3 +1117,31 @@ tricdc25 | CDC, about tricuspid atresia | https://www.cdc.gov/heart-defects/abou
 chdblo26 | Akdas, blood thinners after an atrial rhythm in 458 adults (Swiss Med Wkly 2026) | https://pubmed.ncbi.nlm.nih.gov/43237355/
 hepari26 | Heparin injection, US label, 2026 | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0413f511-6b34-4c15-e48b-3fad08baacbe
 fonple26 | Protein loss through the bowel after the Fontan operation, 573 people (J Thorac Cardiovasc Surg 2026) | https://pubmed.ncbi.nlm.nih.gov/41260410/
+ebsaats25 | AATS consensus, Ebstein anomaly in children and adults (J Thorac Cardiovasc Surg 2025) | https://pubmed.ncbi.nlm.nih.gov/40317284/
+ebsmorph00 | Frescura, hearts of adults with Ebstein anomaly (Thorac Cardiovasc Surg 2000) | https://pubmed.ncbi.nlm.nih.gov/11005593/
+ebsecho00 | Oechslin, ultrasound of Ebstein anomaly in adults (Thorac Cardiovasc Surg 2000) | https://pubmed.ncbi.nlm.nih.gov/11005594/
+ebsrev25 | Dib, what predicts a poor outcome in Ebstein anomaly (CJC Pediatr Congenit Heart Dis 2025) | https://pubmed.ncbi.nlm.nih.gov/41624759/
+ebsimg26 | Review of Ebstein anomaly, pictures and treatment (Cureus 2026) | https://pubmed.ncbi.nlm.nih.gov/42592479/
+ebsgene11 | Postma, a gene of heart muscle in 141 people with Ebstein anomaly (Circ Cardiovasc Genet 2011) | https://pubmed.ncbi.nlm.nih.gov/21127202/
+ebssudden18 | Attenhofer Jost, sudden death in 968 people with Ebstein anomaly (Eur Heart J 2018) | https://pubmed.ncbi.nlm.nih.gov/29315367/
+ebsstroke19 | Tan, strokes in 968 people with Ebstein anomaly (Congenit Heart Dis 2019) | https://pubmed.ncbi.nlm.nih.gov/31545019/
+ebsecg06 | Iturralde, the EKG before and after ablation in Ebstein anomaly (J Cardiovasc Electrophysiol 2006) | https://pubmed.ncbi.nlm.nih.gov/17239096/
+ebsabl21 | El-Assaad, ablation of extra pathways in Ebstein anomaly (Heart Rhythm 2021) | https://pubmed.ncbi.nlm.nih.gov/34126268/
+ebsex11 | Müller, exercise before and after surgery for Ebstein anomaly (J Thorac Cardiovasc Surg 2011) | https://pubmed.ncbi.nlm.nih.gov/21093874/
+ebscone23 | Phillips, cone repair in 284 people (Mayo Clin Proc 2023) | https://pubmed.ncbi.nlm.nih.gov/36737117/
+ebssilva26 | Rhythm problems around the cone repair, 135 people (J Cardiovasc Electrophysiol 2026) | https://pubmed.ncbi.nlm.nih.gov/42138586/
+ebsger26 | German registry of 398 people with Ebstein anomaly (Clin Res Cardiol 2026) | https://pubmed.ncbi.nlm.nih.gov/41779126/
+ebslife23 | Eckerström, 530 people with Ebstein anomaly in Denmark and Sweden (J Am Coll Cardiol 2023) | https://pubmed.ncbi.nlm.nih.gov/37344044/
+ebspreg25 | Pregnancy in 261 people with Ebstein anomaly (Am J Cardiol 2025) | https://pubmed.ncbi.nlm.nih.gov/40712819/
+ebsasd11 | Jategaonkar, closing only the hole in Ebstein anomaly, 9 adults (Congenit Heart Dis 2011) | https://pubmed.ncbi.nlm.nih.gov/21435187/
+blockcircle82 | Kerr, a bundle branch block makes the circle longer, 93 people (Circulation 1982) | https://pubmed.ncbi.nlm.nih.gov/7083507/
+cyanhb11 | Broberg, the right hemoglobin for a low oxygen saturation, 65 adults (Am J Cardiol 2011) | https://pubmed.ncbi.nlm.nih.gov/21295176/
+cyanbleed93 | Perloff, thick blood and stroke in 112 adults with a blue heart defect (Circulation 1993) | https://pubmed.ncbi.nlm.nih.gov/8504509/
+cyaniron11 | Tay, iron in 25 adults with a blue heart defect (Int J Cardiol 2011) | https://pubmed.ncbi.nlm.nih.gov/20580108/
+cyanpreg26 | Review of pregnancy with a blue heart defect (Cardiol Rev 2026) | https://pubmed.ncbi.nlm.nih.gov/42101946/
+clubbing93 | Dickinson, why fingertips grow round (Eur J Clin Invest 1993) | https://pubmed.ncbi.nlm.nih.gov/8344332/
+adensvt99 | Glatter, adenosine in 229 people with a fast rhythm (Circulation 1999) | https://pubmed.ncbi.nlm.nih.gov/10051297/
+lithium17 | Patorno, lithium in early pregnancy (N Engl J Med 2017) | https://pubmed.ncbi.nlm.nih.gov/28591541/
+teethie21 | American Heart Association, antibiotics before dental work (J Am Dent Assoc 2021) | https://pubmed.ncbi.nlm.nih.gov/34711348/
+ctbubble22 | Schawkat, CT dye in people with a hole between the atria, 2,929 patients (J Thorac Imaging 2022) | https://pubmed.ncbi.nlm.nih.gov/35797552/
+strainshunt20 | Montrief, finding a right-to-left shunt at the bedside (Can J Anaesth 2020) | https://pubmed.ncbi.nlm.nih.gov/32944839/
