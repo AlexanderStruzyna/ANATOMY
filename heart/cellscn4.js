@@ -3470,4 +3470,245 @@ S.push({id: 'silentnerve', sim: 'heart', lv: 'Cell', title: 'The nerve ending th
       : [['Tamsulosin stopped: the plugs are gone', g1], ['Midodrine sits on the receptor itself', g1], ['A binder holds the belly', g1], ['Standing 122/72, pulse 78', g1]];
     G.readout(620, 262, 356, G.clean ? rows.slice(0, 3) : rows, 15); }});
 
+S.push({id: 'hourglass', sim: 'heart', lv: 'Organ', title: 'Too little in the glass, and a heart that races',
+  zin: 'myo-ap', zout: 'body',
+  kw: /postural (orthostatic )?tachycardia|\bPOTS\b|racing heart.{0,24}stand|brain fog.{0,24}upright/i,
+  src: [['Blood volume and the renin-aldosterone paradox in POTS (Circulation 2005)', P('15781744')],
+    ['Cardiac origins of the postural orthostatic tachycardia syndrome (JACC 2010)', P('20579544')],
+    ['Falling brain blood flow comes before the fast breathing and the fast pulse (Hypertension 2014)', P('24711524')],
+    ['Exercise training versus propranolol in POTS (Hypertension 2011)', P('21690484')],
+    ['A compression garment over the belly reduces the rise in pulse (JACC 2021)', P('33478652')]],
+  steps: [{t: 'Not enough in the glass', d: '<b>What you see:</b> her lying down, and beside her two glasses. They stand for the blood her veins hold, and what a healthy woman of her size would hold. Hers is about <b>14 percent</b> lower, which is what careful measurements find in most people with this syndrome.<br><b>Why that happens:</b> the kidney hormone that normally tells the body to hold on to salt and water sits lower than it should for her volume, so she never refills. It is not that she drinks too little.<br><b>Lying down she is fine:</b> <b>114/70</b>, pulse <b>76</b>. Nothing shows until she stands, which is why eight months of this were called anxiety twice.'},
+    {t: 'She stands', d: '<b>What you see:</b> her on the left and the healthy outline on the right, both standing. Gravity hands the same amount of blood downward to each of them.<br><b>What the healthy body does:</b> the veins of the legs and belly squeeze down on it and push it back up. Very little is lost.<br><b>What hers does:</b> her veins stay slack and widen, so the blood stays down. Her feet turn <b>purple</b> while she works, which is the pooled blood showing through the skin. She started from a lower volume, so what reaches the heart falls further than it ever should.<br><b>After two minutes standing: 112 a minute.</b> The definition asks for a rise of 30 or more within 10 minutes with no drop in pressure; hers rises 48.'},
+    {t: 'A small, strong, half-empty ventricle', d: '<b>What you see:</b> her left ventricle cut open while she stands. The muscle is <b>strong</b>, not weak: it squeezes so completely that the walls nearly touch at the end of each beat. That is the picture of a chamber with too little in it, not a failing one.<br><b>Why it is small:</b> a heart is shaped by what it is given. Months of too little returning blood, and less upright activity, leave the chamber smaller and the muscle lighter than it should be for her size.<br><b>The number that matters:</b> about <b>30 mL</b> leaves with each beat standing, against 70 or so in a healthy woman her age. To carry the same amount per minute with 30 mL a beat, the heart has to beat far more often. The fast pulse is the answer, not the illness.'},
+    {t: 'The order to go faster', d: '<b>What you see:</b> her sinus node, the cluster of cells at the top of the right atrium that sets the pace, flooded with <b>norepinephrine</b>. Standing, the level in her blood runs high, which is how a body shouts for more output when each beat carries too little.<br><b>Inside the cell:</b> the transmitter lands on beta-1 receptors. They open the pacemaker current wider, so the slow climb between beats gets steeper, threshold comes sooner, and the next beat arrives earlier.<br><b>What the strip shows:</b> <b>124 a minute</b>, with a normal P wave before every QRS and a normal shape. This is her own sinus node doing exactly what it was asked to do, which is why it must never be burned or suppressed.'},
+    {t: 'Why her head feels foggy', d: '<b>What you see:</b> an artery of the brain while she stands. Less blood arrives first; she breathes faster in response, and fast breathing blows off carbon dioxide.<br><b>What carbon dioxide does:</b> it is the strongest everyday control on the width of brain arteries. As it falls from about <b>38 to 30 mmHg</b>, those arteries narrow, and less blood passes for every beat that arrives.<br><b>Why the fog:</b> this is a second, separate loss on top of the pooling, and it tracks the brain fog and light-headedness better than the pulse does. Careful studies found the brain blood flow already falling <b>before</b> the fast breathing and the fast pulse started.'},
+    {t: 'Filling the glass again', d: '<b>What you see:</b> the same glass and the same ventricle after three months of the things that actually work.<br><b>Salt and water:</b> 10 to 12 g of salt and 2 to 3 liters a day, where the pressure and kidneys allow it, raise the volume the veins hold.<br><b>A waist-high garment</b> holds the belly, where most of the pooling happens. Pressing the belly was the part that counted in the trial; stockings alone did far less.<br><b>Training that starts lying down:</b> a recumbent bike or rowing, built up over three months, enlarges the chamber and the blood volume. Head to head it beat propranolol. The first weeks feel worse, and she needs to be told that before she starts.<br><b>Standing now: 47 mL a beat, 96 a minute, 116/74.</b>'}],
+  draw(G) { const c = G.ctx, T = G.TAU, D = this.D = this.D || {step: -1, at: 0};
+    if (D.step !== G.step) { D.step = G.step; D.at = G.t; } const since = G.t - D.at, n = G.step,
+      cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lp = (a, b, u) => a + (b - a) * u, beats = [],
+      sh = (a, b) => G.narrow ? b : a, BL = '#9e1f2c', NE = '#8fd0ff', VN = '#5a3a7a';
+    G.bg('#131820', '#05060a');
+    const glass = (x, top, w, h, fill, name, sub, col) => {   // a glass of blood, for what her veins hold
+      c.fillStyle = 'rgba(180,210,230,.08)'; c.beginPath(); c.roundRect(x - w / 2, top, w, h, 12); c.fill();
+      const fh = h * fill;
+      c.save(); c.beginPath(); c.roundRect(x - w / 2, top, w, h, 12); c.clip();
+      c.fillStyle = col; c.fillRect(x - w / 2, top + h - fh, w, fh + 4);
+      c.fillStyle = 'rgba(255,255,255,.16)'; c.beginPath(); c.ellipse(x, top + h - fh, w / 2, 8, 0, 0, T); c.fill();
+      for (let i = 0; i < 7; i++) { const u = (G.t * .14 + i / 7) % 1;
+        G.rbc(x - w / 2 + 14 + (i % 3) * (w / 3), top + h - 12 - fh * u * .92, 9, i, '#6e1420', .75); }
+      c.restore();
+      c.strokeStyle = 'rgba(200,225,240,.55)'; c.lineWidth = 2.5; c.beginPath(); c.roundRect(x - w / 2, top, w, h, 12); c.stroke();
+      c.strokeStyle = 'rgba(200,225,240,.25)'; c.lineWidth = 1.2;
+      for (let i = 1; i < 5; i++) { c.beginPath(); c.moveTo(x + w / 2 - 16, top + h * i / 5); c.lineTo(x + w / 2, top + h * i / 5); c.stroke(); }
+      G.text(x, top - 16, name, {fs: 13, col: '#9fb3c2', raw: 1});
+      G.text(x, top + h + 30, sub, {fs: 19, col: col === BL ? '#ff9a8a' : '#9be08a', raw: 1});
+      G.taken(x - 46, top - 34, 92, 26); G.taken(x - 46, top + h + 10, 92, 30); };
+    const LV = (x, y, s, fill, sqz) => {   // the left ventricle, cut open
+      c.save(); c.translate(x, y); c.scale(s, s);
+      const r = 74 - sqz * 58, rx = 56 - sqz * 46;
+      c.fillStyle = '#9c2a36'; c.beginPath(); c.ellipse(0, 0, rx + 44, r + 44, 0, 0, T); c.fill();
+      c.strokeStyle = '#d8949a'; c.lineWidth = 4; c.stroke();
+      for (let i = 0; i < 16; i++) { const a = i / 16 * T; c.strokeStyle = 'rgba(255,198,188,.13)'; c.lineWidth = 4;
+        c.beginPath(); c.moveTo(Math.cos(a) * (rx + 8), Math.sin(a) * (r + 8)); c.lineTo(Math.cos(a) * (rx + 42), Math.sin(a) * (r + 42)); c.stroke(); }
+      c.fillStyle = '#2a060c'; c.beginPath(); c.ellipse(0, 0, rx, r, 0, 0, T); c.fill();
+      c.save(); c.beginPath(); c.ellipse(0, 0, rx, r, 0, 0, T); c.clip();
+      c.fillStyle = BL; c.fillRect(-rx, r - 2 * r * fill, rx * 2, 2 * r);
+      for (let i = 0; i < 6; i++) G.rbc(-rx + 14 + (i % 3) * rx * .7, r - 2 * r * fill + 16 + Math.floor(i / 3) * 24, 9, i, '#6e1420', .8);
+      c.restore();
+      c.strokeStyle = '#f0a89a'; c.lineWidth = 3; c.beginPath(); c.ellipse(0, 0, rx, r, 0, 0, T); c.stroke();
+      for (let i = 0; i < 5; i++) { const a = -1 + i * .5; c.strokeStyle = 'rgba(240,168,154,.5)'; c.lineWidth = 3;
+        c.beginPath(); c.moveTo(Math.cos(a) * rx * .94, Math.sin(a) * r * .94); c.lineTo(Math.cos(a) * rx * .6, Math.sin(a) * r * .8); c.stroke(); }
+      c.restore(); };
+    const lady = (x, y, s, ghost, purple, wide) => {   // her, or the healthy outline beside her
+      c.save(); c.translate(x, y); c.scale(s, s);
+      c.strokeStyle = ghost ? 'rgba(150,200,230,.55)' : '#46566f'; c.lineWidth = 48; c.lineCap = 'round';
+      if (ghost) c.setLineDash([10, 9]);
+      c.beginPath(); c.moveTo(0, 0); c.lineTo(0, 150); c.stroke();
+      c.lineWidth = 38; c.beginPath(); c.moveTo(-10, 150); c.lineTo(-22, 318); c.stroke();
+      c.beginPath(); c.moveTo(10, 150); c.lineTo(24, 318); c.stroke();
+      c.setLineDash([]);
+      c.fillStyle = ghost ? 'rgba(150,200,230,.2)' : '#c89a82'; c.beginPath(); c.arc(0, -44, 30, 0, T); c.fill();
+      if (ghost) { c.strokeStyle = 'rgba(150,200,230,.55)'; c.lineWidth = 2.5; c.setLineDash([8, 7]); c.stroke(); c.setLineDash([]); }
+      else { c.fillStyle = '#5a4030'; c.beginPath(); c.arc(0, -50, 30, Math.PI * .88, Math.PI * 2.06); c.fill();
+        c.fillStyle = '#5a4030'; c.beginPath(); c.ellipse(-26, -22, 12, 26, .3, 0, T); c.fill();
+        c.beginPath(); c.ellipse(26, -22, 12, 26, -.3, 0, T); c.fill(); }
+      c.strokeStyle = ghost ? 'rgba(130,190,220,.7)' : VN; c.lineWidth = wide ? 10 : 4;   // the veins
+      c.lineCap = 'round'; c.beginPath(); c.moveTo(-6, 158); c.lineTo(-15, 296); c.stroke();
+      c.beginPath(); c.moveTo(6, 158); c.lineTo(17, 296); c.stroke();
+      if (!ghost) { c.fillStyle = wide ? 'rgba(90,58,122,.75)' : 'rgba(90,58,122,.3)';
+        c.beginPath(); c.ellipse(0, 112, wide ? 46 : 30, wide ? 38 : 26, 0, 0, T); c.fill(); }
+      c.fillStyle = purple ? '#7b3a80' : (ghost ? 'rgba(150,200,230,.3)' : '#c89a82');
+      c.beginPath(); c.ellipse(-30, 334, 26, 14, .1, 0, T); c.fill();
+      c.beginPath(); c.ellipse(32, 334, 26, 14, -.1, 0, T); c.fill();
+      if (purple) { c.strokeStyle = '#a868ac'; c.lineWidth = 2; c.stroke();
+        c.beginPath(); c.ellipse(-30, 334, 26, 14, .1, 0, T); c.stroke(); }
+      c.restore(); };
+
+    if (n === 0) {   // ---- the two glasses
+      c.strokeStyle = '#46566f'; c.lineWidth = 42; c.lineCap = 'round';
+      c.beginPath(); c.moveTo(96, 124); c.lineTo(206, 126); c.stroke();
+      c.lineWidth = 28; c.beginPath(); c.moveTo(206, 128); c.lineTo(316, 134); c.stroke();
+      c.fillStyle = '#c89a82'; c.beginPath(); c.arc(66, 122, 25, 0, T); c.fill();
+      c.fillStyle = '#5a4030'; c.beginPath(); c.arc(66, 117, 25, Math.PI * .9, Math.PI * 2.04); c.fill();
+      c.fillStyle = '#20282f'; c.fillRect(20, 152, 320, 8);
+      const u = cl(since / 2.2);
+      glass(160, 230, 112, 280, .86 * u, sh('WHAT HER VEINS HOLD', 'HERS'), '86%', BL);
+      glass(390, 230, 112, 280, 1 * u, sh('A HEALTHY WOMAN HER SIZE', 'HEALTHY'), '100%', '#b8323f');
+      { c.fillStyle = 'rgba(10,14,20,.85)'; c.beginPath(); c.roundRect(470, 300, 126, 130, 12); c.fill();
+        c.strokeStyle = 'rgba(159,179,194,.4)'; c.lineWidth = 1.4; c.stroke(); G.taken(464, 294, 138, 142);
+        G.text(533, 332, 'LYING FLAT', {fs: 12, col: '#9fb3c2', raw: 1});
+        G.text(533, 376, '114/70', {fs: 22, col: '#cfdbe4', raw: 1});
+        G.text(533, 410, 'pulse 76', {fs: 16, col: '#cfdbe4', raw: 1}); }
+      G.label(275, 370, sh('About 14 percent less blood in her veins', '14 percent less'), 300, 560, {fs: 15, col: '#ff9a8a'});
+    } else if (n === 1) {   // ---- both standing
+      const u = cl((since - .5) / 2.6);
+      lady(150, 150, .82, 0, u > .5, 1); lady(430, 150, .82, 1, 0, 0);
+      c.fillStyle = '#20282f'; c.fillRect(0, 430, 610, 10);
+      G.text(150, 478, sh('Her veins stay slack and widen', 'Her veins widen'), {fs: 14, col: VN === VN ? '#c09ae0' : '#c09ae0', w: 250});
+      G.text(430, 478, sh('The healthy veins squeeze down', 'Healthy veins squeeze'), {fs: 14, col: '#8fd0ff', w: 230});
+      for (let i = 0; i < 4; i++) { const v = (G.t * .5 + i / 4) % 1; G.arrow(240, lp(150, 330, v), 240, lp(176, 356, v), '#c09ae0', 4, .65); }
+      for (let i = 0; i < 4; i++) { const v = (G.t * .5 + i / 4) % 1; G.arrow(520, lp(330, 150, v), 520, lp(304, 124, v), '#8fd0ff', 4, .65); }
+      { c.fillStyle = 'rgba(10,14,20,.85)'; c.beginPath(); c.roundRect(214, 506, 196, 80, 12); c.fill();
+        c.strokeStyle = 'rgba(255,122,106,.5)'; c.lineWidth = 1.4; c.stroke(); G.taken(208, 500, 208, 92);
+        G.text(312, 536, 'AFTER TWO MINUTES UP', {fs: 12, col: '#9fb3c2', raw: 1});
+        G.text(312, 572, '112 a minute, 112/74', {fs: 17, col: rd, raw: 1}); }
+      G.label(124, 424, sh('Purple feet: the blood stays down', 'Purple feet'), 110, 74, {fs: 14, col: '#c09ae0'});
+      G.label2(430, 150, 'A healthy woman her size', 470, 74, {fs: 13, col: '#8fd0ff'});
+    } else if (n === 2) {   // ---- the small strong ventricle
+      const ph = (G.t * 124 / 60) % 1, sq = ph < .38 ? Math.sin(ph / .38 * Math.PI) : 0;
+      LV(196, 286, 1.12, ph < .38 ? .5 * (1 - ph / .38) : .5 * cl((ph - .38) / .34), sq);
+      G.text(196, 470, sh('Strong muscle, and the walls nearly touch', 'Strong: the walls nearly touch'), {fs: 15, col: '#ff9a8a', w: 340});
+      { const X = 392, Y = 96, W = 198, H = 250;
+        c.fillStyle = 'rgba(8,14,20,.9)'; c.beginPath(); c.roundRect(X, Y, W, H, 14); c.fill();
+        c.strokeStyle = 'rgba(159,179,194,.4)'; c.lineWidth = 1.4; c.stroke(); G.taken(X - 6, Y - 6, W + 12, H + 12);
+        G.text(X + W / 2, Y + 30, 'OUT WITH EACH BEAT', {fs: 12, col: '#9fb3c2', raw: 1});
+        for (let i = 0; i < 2; i++) { const mL = i ? 30 : 70, x = X + 42 + i * 84, h = 140 * mL / 70;
+          c.fillStyle = 'rgba(255,255,255,.08)'; c.fillRect(x - 24, Y + 56, 48, 140);
+          c.fillStyle = i ? rd : '#8fd0ff'; c.fillRect(x - 24, Y + 56 + 140 - h, 48, h);
+          G.text(x, Y + 222, mL + ' mL', {fs: 16, col: i ? rd : '#8fd0ff', raw: 1});
+          G.text(x, Y + 244, i ? 'hers' : 'usual', {fs: 12, col: '#9fb3c2', raw: 1}); } }
+      { c.fillStyle = 'rgba(10,14,20,.85)'; c.beginPath(); c.roundRect(392, 392, 198, 150, 12); c.fill();
+        c.strokeStyle = 'rgba(255,176,58,.5)'; c.lineWidth = 1.4; c.stroke(); G.taken(386, 386, 210, 162);
+        G.text(491, 424, 'TO CARRY THE SAME', {fs: 12, col: '#9fb3c2', raw: 1});
+        G.text(491, 448, 'AMOUNT PER MINUTE', {fs: 12, col: '#9fb3c2', raw: 1});
+        G.text(491, 506, '30 mL x 124', {fs: 19, col: am, raw: 1});
+        G.text(491, 532, 'beats a minute', {fs: 13, col: '#cfdbe4', raw: 1}); }
+      G.label(196, 210, sh('It fills only halfway', 'Fills halfway'), 150, 80, {fs: 14, col: BL});
+    } else if (n === 3) {   // ---- norepinephrine at the sinus node
+      c.fillStyle = '#7a2a36'; c.beginPath(); c.ellipse(150, 346, 122, 96, -.12, 0, T); c.fill();   // the right atrium
+      c.strokeStyle = '#d8949a'; c.lineWidth = 4; c.stroke();
+      c.fillStyle = '#4a0e16'; c.beginPath(); c.ellipse(150, 352, 94, 70, -.12, 0, T); c.fill();
+      for (let i = 0; i < 12; i++) { const a = hash(i) * T, r = 26 + hash(i + 4) * 44;
+        G.rbc(150 + Math.cos(a) * r * 1.2, 352 + Math.sin(a) * r * .8, 9, i, '#8e1a22', .8); }
+      { const bt = (G.t * 124 / 60) % 1, on = bt < .16;   // the sinus node, at the top of the atrium
+        G.glow(238, 244, on ? 74 : 50, '#ffd76a', on ? .5 : .22);
+        c.fillStyle = '#e8d28a'; c.beginPath(); c.ellipse(238, 244, 46, 32, -.3, 0, T); c.fill();
+        c.strokeStyle = '#fff0b8'; c.lineWidth = 3; c.stroke();
+        for (let i = 0; i < 7; i++) { const a = hash(i * 5) * T; c.fillStyle = 'rgba(255,240,184,.85)';
+          c.beginPath(); c.ellipse(246 + Math.cos(a) * 27, 182 + Math.sin(a) * 17, 9, 6, a, 0, T); c.fill(); }
+        if (on) for (let i = 0; i < 3; i++) { const w = (G.t * 2.4 + i / 3) % 1;
+          c.strokeStyle = G.rgba('#ffd76a', .5 * (1 - w)); c.lineWidth = 3;
+          c.beginPath(); c.ellipse(238, 244, 46 + w * 86, 32 + w * 64, -.3, 0, T); c.stroke(); } }
+      for (let i = 0; i < 4; i++) { const x = 172 + i * 44, y = 186;   // beta-1 receptors on the node
+        c.fillStyle = '#e8c0a8'; c.beginPath(); c.roundRect(x - 17, y, 34, 26, 8); c.fill();
+        c.fillStyle = '#3a2430'; c.beginPath(); c.roundRect(x - 7, y, 14, 15, 5); c.fill();
+        const u = ((G.t * .5 + i / 4) % 1);
+        if (u < .5) G.dot(x, lp(118, y - 6, u / .5), 8, NE, 8, .95); else G.dot(x, y - 4, 8, NE, 10, 1); }
+      G.text(238, 106, sh('Norepinephrine, high when she stands', 'Norepinephrine is high'), {fs: 14, col: NE, w: 290});
+      { const pmf = cyc => u => { let q = (u * cyc - G.t * .4) % 1; if (q < 0) q += 1;
+          return q < .72 ? .18 + q / .72 * .42 : q < .8 ? .6 + (q - .72) / .08 * .4 : 1 - (q - .8) / .2 * .82; };
+        G.screen(330, 96, 260, 110, pmf(2), 'A calm node: 76 a minute', '#8fd0ff');
+        G.screen(330, 222, 260, 110, pmf(3.4), 'Hers: the climb is steeper', g1); }
+      { c.fillStyle = 'rgba(10,14,20,.85)'; c.beginPath(); c.roundRect(330, 360, 260, 164, 12); c.fill();
+        c.strokeStyle = 'rgba(255,122,106,.5)'; c.lineWidth = 1.4; c.stroke(); G.taken(324, 354, 272, 176);
+        G.text(460, 394, 'STANDING', {fs: 12, col: '#9fb3c2', raw: 1});
+        G.text(460, 440, '124 a minute', {fs: 24, col: rd, raw: 1});
+        G.text(460, 476, 'A P wave before every beat', {fs: 13, col: '#cfdbe4', raw: 1});
+        G.text(460, 502, '112/74: the pressure holds', {fs: 13, col: '#cfdbe4', raw: 1}); }
+      G.label(238, 244, sh('Her own sinus node, asked to go faster', 'Her own sinus node'), 210, 556, {fs: 14, col: '#ffd76a'});
+    } else if (n === 4) {   // ---- the brain artery, and the carbon dioxide
+      const nar = cl((since - .6) / 3.4);
+      c.fillStyle = '#d8a0b0'; c.beginPath(); c.ellipse(158, 186, 130, 116, 0, 0, T); c.fill();   // the brain
+      c.save(); c.beginPath(); c.ellipse(158, 186, 130, 116, 0, 0, T); c.clip();
+      c.strokeStyle = 'rgba(150,92,112,.55)'; c.lineWidth = 7;
+      for (let i = 0; i < 8; i++) { c.beginPath();
+        for (let k = 0; k <= 12; k++) c.lineTo(20 + k * 22, 84 + i * 28 + Math.sin(k * 1.25 + i * 1.7) * 11); c.stroke(); }
+      c.restore();
+      c.strokeStyle = 'rgba(216,160,176,.6)'; c.lineWidth = 3; c.beginPath(); c.ellipse(158, 186, 130, 116, 0, 0, T); c.stroke();
+      { const AR = [[40, 552], [88, 470], [134, 394], [156, 306]];
+        G.duct(AR, 27, {wall: 'rgba(180,120,128,.22)', lum: 'rgba(58,10,18,.25)', wt: 2});   // how wide it was
+        const w = lp(26, 11, nar);
+        G.duct(AR, w, {wall: '#b4565e', lum: '#3a0a12', wt: 3});
+        for (let i = 0; i < 7; i++) { const u = (G.t * .2 + i / 7) % 1;
+          if (nar > .45 && i % 2) continue; const Pp = G.along(AR, u);
+          G.rbc(Pp[0], Pp[1], w * .34, i, '#8e1a22', .9); }
+        G.text(96, 420, sh('It was this wide', 'Was this wide'), {fs: 12, col: 'rgba(200,170,180,.8)', raw: 1}); }
+      { c.fillStyle = 'rgba(8,14,20,.9)'; c.beginPath(); c.roundRect(336, 96, 254, 196, 14); c.fill();
+        c.strokeStyle = 'rgba(159,179,194,.4)'; c.lineWidth = 1.4; c.stroke(); G.taken(330, 90, 266, 208);
+        G.text(463, 128, 'CARBON DIOXIDE IN HER BLOOD', {fs: 12, col: '#9fb3c2', raw: 1});
+        c.fillStyle = 'rgba(255,255,255,.1)'; c.fillRect(366, 150, 194, 30);
+        c.fillStyle = am; c.fillRect(366, 150, 194 * lp(38, 30, nar) / 44, 30);
+        G.text(463, 212, lp(38, 30, nar).toFixed(0) + ' mmHg', {fs: 24, col: am, raw: 1});
+        G.text(463, 248, sh('She breathes 20 a minute', '20 breaths a minute'), {fs: 13, col: '#cfdbe4', raw: 1});
+        G.text(463, 274, 'and blows it off', {fs: 13, col: '#cfdbe4', raw: 1}); }
+      { c.fillStyle = 'rgba(10,14,20,.85)'; c.beginPath(); c.roundRect(336, 330, 254, 150, 12); c.fill();
+        c.strokeStyle = 'rgba(255,122,106,.5)'; c.lineWidth = 1.4; c.stroke(); G.taken(330, 324, 266, 162);
+        G.text(463, 366, 'BLOOD REACHING THE BRAIN', {fs: 12, col: '#9fb3c2', raw: 1});
+        c.fillStyle = 'rgba(255,255,255,.1)'; c.fillRect(366, 386, 194, 30);
+        c.fillStyle = rd; c.fillRect(366, 386, 194 * lp(1, .76, nar), 30);
+        G.text(463, 452, 'Less with every beat', {fs: 16, col: rd, raw: 1}); }
+      G.label(134, 394, sh('The artery narrows as the gas falls', 'The artery narrows'), 150, 566, {fs: 14, col: '#ff9a8a'});
+      G.label2(158, 186, 'The fog and the light-headedness live here', 160, 62, {fs: 13, col: '#d8a0b0'});
+    } else {   // ---- filled again
+      const u = cl((since - .4) / 2.8);
+      glass(96, 134, 92, 240, lp(.86, .96, u), sh('WHAT HER VEINS HOLD', 'HERS'), '96%', '#b8323f');
+      { c.fillStyle = '#dfe6ee'; c.beginPath(); c.roundRect(36, 464, 46, 62, 9); c.fill();   // salt
+        c.fillStyle = '#9fb3c2'; c.beginPath(); c.roundRect(36, 452, 46, 17, 6); c.fill();
+        for (let i = 0; i < 5; i++) G.dot(46 + (i % 3) * 15, 436 - Math.floor(i / 3) * 13, 3.4, '#ffffff', 3, .8);
+        c.fillStyle = 'rgba(120,190,235,.55)'; c.beginPath(); c.roundRect(110, 448, 46, 78, 11); c.fill();
+        c.strokeStyle = '#8fd0ff'; c.lineWidth = 2; c.stroke();
+        c.fillStyle = '#5aa8e0'; c.beginPath(); c.roundRect(110, 484, 46, 42, 11); c.fill();
+        G.text(96, 560, sh('10 to 12 g of salt, 2 to 3 liters a day', 'Salt and water'), {fs: 13, col: g1, raw: 1}); }
+      { const ph = (G.t * 96 / 60) % 1, sq = ph < .38 ? Math.sin(ph / .38 * Math.PI) * .74 : 0;
+        LV(278, 256, .82, ph < .38 ? .78 * (1 - ph / .38) : .78 * cl((ph - .38) / .34), sq); }
+      G.text(278, 394, sh('A bigger chamber, filling further', 'Bigger, filling further'), {fs: 14, col: g1, raw: 1});
+      { c.save(); c.translate(452, 452); c.scale(.82, .82);   // the recumbent bike, and the garment
+        c.strokeStyle = '#46566f'; c.lineWidth = 34; c.lineCap = 'round';
+        c.beginPath(); c.moveTo(-60, 0); c.lineTo(40, -14); c.stroke();
+        const pd = G.t * 2.6;
+        c.lineWidth = 20; c.beginPath(); c.moveTo(40, -10); c.lineTo(86 + Math.cos(pd) * 16, 16 + Math.sin(pd) * 16); c.stroke();
+        c.beginPath(); c.moveTo(40, -2); c.lineTo(86 + Math.cos(pd + Math.PI) * 16, 20 + Math.sin(pd + Math.PI) * 16); c.stroke();
+        c.fillStyle = '#c89a82'; c.beginPath(); c.arc(-84, -6, 22, 0, T); c.fill();
+        c.fillStyle = '#5a4030'; c.beginPath(); c.arc(-84, -11, 22, Math.PI * .9, Math.PI * 2.04); c.fill();
+        c.fillStyle = 'rgba(120,190,235,.8)'; c.beginPath(); c.roundRect(-34, -22, 52, 42, 9); c.fill();
+        c.strokeStyle = '#8fd0ff'; c.lineWidth = 2; c.stroke();
+        for (let i = 0; i < 3; i++) { c.beginPath(); c.moveTo(-34, -14 + i * 12); c.lineTo(18, -14 + i * 12); c.stroke(); }
+        c.strokeStyle = '#6d7b8d'; c.lineWidth = 7; c.beginPath(); c.moveTo(-96, 36); c.lineTo(96, 36); c.stroke();
+        c.strokeStyle = '#5a6675'; c.lineWidth = 5;
+        c.beginPath(); c.arc(88, 18, 26, 0, T); c.stroke();
+        c.restore();
+        G.text(452, 530, sh('Training that starts lying down', 'Train lying down first'), {fs: 13, col: g1, raw: 1});
+        G.text(452, 560, sh('A waist-high garment over the belly', 'A waist-high garment'), {fs: 13, col: '#8fd0ff', raw: 1}); }
+      { c.fillStyle = 'rgba(10,14,20,.85)'; c.beginPath(); c.roundRect(386, 96, 206, 150, 12); c.fill();
+        c.strokeStyle = 'rgba(95,224,138,.5)'; c.lineWidth = 1.4; c.stroke(); G.taken(380, 90, 218, 162);
+        G.text(489, 130, sh('STANDING, AFTER THREE MONTHS', 'AFTER THREE MONTHS'), {fs: 12, col: '#9fb3c2', raw: 1});
+        G.text(489, 174, '47 mL a beat', {fs: 19, col: g1, raw: 1});
+        G.text(489, 206, '96 a minute', {fs: 19, col: g1, raw: 1});
+        G.text(489, 234, '116/74', {fs: 16, col: g1, raw: 1}); }
+    }
+    // ---------------------------------------------------------------- the strip
+    { const hr = [76, 112, 124, 124, 124, 96][n], per = 60 / hr;
+      for (let k = 0; k < 14; k++) { const tt = D.at + (Math.floor((G.t - D.at) / per) - k) * per; if (tt > 0) beats.push({t: tt, p: 1}); }
+      G.ecg(620, 44, 356, 180, beats, ['EKG: 76 a minute, lying flat', 'EKG: 112 a minute after two minutes up',
+        'EKG: 124 a minute, 30 mL a beat', 'EKG: 124 a minute, a P before every beat', 'EKG: 124 a minute, and 20 breaths',
+        'EKG: 96 a minute standing'][n]); }
+    const rows = n === 0 ? [['Lying flat: 114/70, pulse 76', wt], ['Her veins hold about 14% less blood', am], ['The salt-holding hormone sits too low', am], ['Nothing shows until she stands', wt]]
+      : n === 1 ? [['Two minutes standing: 112 a minute', rd], ['Her veins stay slack and widen', am], ['Her feet turn purple', am], ['A rise of 48, with no fall in pressure', rd]]
+      : n === 2 ? [['Strong muscle, small chamber, half full', am], ['About 30 mL a beat, against 70', rd], ['The walls nearly touch at the end', wt], ['The fast pulse is the answer, not the illness', wt]]
+      : n === 3 ? [['Norepinephrine runs high when she stands', am], ['It steepens the climb between beats', wt], ['124 a minute, a P before every QRS', rd], ['Never burn or suppress this node', rd]]
+      : n === 4 ? [['She breathes 20 a minute standing', am], ['Carbon dioxide falls from 38 to 30 mmHg', am], ['Brain arteries narrow as it falls', rd], ['This tracks the fog better than the pulse', wt]]
+      : [['10 to 12 g of salt, 2 to 3 liters a day', g1], ['A waist-high garment over the belly', g1], ['Training that starts lying down, 3 months', g1], ['Standing: 47 mL a beat, 96 a minute, 116/74', g1]];
+    G.readout(620, 262, 356, G.clean ? rows.slice(0, 3) : rows, 15); }});
+
 })();
