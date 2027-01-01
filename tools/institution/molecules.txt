@@ -221,6 +221,12 @@ see: This protein, the <b>beta-1 receptor</b>, sits in the wall of the heart cel
 = actomyosin-0~titin | Threads in a muscle fiber | Many small heads pull along a track. Titin is the spring that brings them back. It is not drawn here.
 see: You are inside a fiber of the heart muscle. The thin strand is the track, and the heads (orange) of the thick strand below reach for it and pull with each beat. When they let go, the fiber has to return to its length, and a third protein does this, the long spring <b>titin</b>. It is not drawn here, because it runs hidden along the thick strand. If the plan for it has a mistake, the spring is built too short or not at all.
 
+= ttr-0~carrier | Transthyretin, the carrier | Four equal parts hold on to each other. In this model two small clips already sit between them.
+see: This is one carrier, built of four equal parts, and each ball is one atom. The two small clips in the middle are tafamidis, because the shape was measured with the medicine inside. In a person without this medicine the two places are empty.
+
+= ttr-1~chain | The chain of the carrier | A gene writes the order of this chain. In him one link of it is a different one.
+see: The balls are gone, and the ribbon shows how the chain of each part is folded. The gene in the cell sets the order of its links. One letter of his gene is different, so one link is different, and the four parts hold on to each other less firmly. The labeled links touch the medicine tafamidis, which sits in this model.
+
 = actomyosin-3~tako | Where troponin comes from | Troponin sits on the track. A hurt cell lets a little of it leak into the blood.
 see: You are inside a muscle fiber of her heart. The heads (orange) pull on the track above them as soon as calcium arrives. <b>Troponin</b> sits on this track and feels the calcium. When a cell is hurt, a little troponin leaks out, and the laboratory finds it in the blood. A stunned cell loses only a little of it, because the machine inside is still whole.
 
