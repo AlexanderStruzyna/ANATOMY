@@ -4733,4 +4733,243 @@ S.push({id: 'backwall', sim: 'heart', lv: 'Organ', title: 'The wall at the back 
       : [['One of his two copies of the gene is broken', am], ['About half the working gates on a liver cell', rd], ['LDL 240 untreated, against about 120', rd], ['Statin and injection together: near 50', g1]];
     G.readout(620, 262, 356, G.clean ? rows.slice(0, 3) : rows, 15); }});
 
+S.push({id: 'septumhole', sim: 'heart', lv: 'Organ', title: 'The wall between the two sides gives way',
+  zin: 'myo-ap', zout: 'body',
+  kw: /septal rupture|ventricular septal (defect|rupture) after|oxygen step-?up|Qp.?Qs|left.to.right shunt after/i,
+  src: [['What happens when the septum tears after an infarct (Eur Heart J 2014)', P('24970335')],
+    ['A patch on the left side, sewn into healthy muscle (Ann Thorac Surg 2019)', P('30403981')],
+    ['Who tears: a first anterior infarct, opened too late (Am J Cardiol 2000)', P('11024396')],
+    ['White cells clearing dead muscle, day by day (J Am Heart Assoc 2023)', P('36789837')]],
+  steps: [{t: 'The wall on day five', d: '<b>What you see:</b> a cut through the wall between the two lower chambers, near the tip. The muscle there died five days ago and is being cleared away: white cells are carrying the dead fibers off piece by piece, and only a few thin threads of new scar have been laid down so far.<br><b>Why day five:</b> the dead muscle is gone before the scar is strong. Days three to five are when the wall is at its weakest, and that is when it tears.<br><b>What is pushing on it:</b> <b>84 mmHg</b> on the left side against <b>48</b> on the right. That difference is across a wall that is now crumbs and a few threads.<br><b>Why her:</b> this was her first infarct, so she had no older vessels grown around the blockage to keep the edges alive, and it was opened too late. She came in on day two thinking it was the flu.'},
+    {t: 'It tears', d: '<b>What you see:</b> a ragged opening about <b>1.3 cm</b> across near the tip, with torn edges rather than a clean hole. With each beat a jet of blood crosses from the left side into the right.<br><b>What she felt:</b> she was suddenly breathless and grey five days in. Her heart is running at <b>118 a minute</b> and her blood pressure is <b>84/54</b>.<br><b>What you feel on her chest:</b> a new harsh sound through the whole of the beat at the lower left edge of the breastbone, with a buzz under the fingers. The buzz is this jet.<br><b>What the jet does not do:</b> none of the blood that crosses reaches her body. It has already been through the lungs once, and it is about to go again.'},
+    {t: 'The short way around', d: '<b>What you see:</b> the circuit she is now running. Blood leaves the left lower chamber, but part of it turns through the hole into the right lower chamber, goes out to the lungs, comes back to the left upper chamber, and starts again. The same blood keeps going round the lungs without ever reaching her.<br><b>The two numbers:</b> about <b>3.4 L a minute</b> is all that goes out to her body, while about <b>8.0 L a minute</b> is going through her lungs. Nearly two and a half times as much.<br><b>What that feels like:</b> the lungs are being flooded, so she is breathless with crackles, and the right side is overfilled, so her neck veins stand up and her liver is swollen and tender.<br><b>The trap in the numbers:</b> the cardiac output measured through a lung artery catheter is measuring the lung circuit, not her body. It reads high while she is in shock.'},
+    {t: 'Follow the oxygen', d: '<b>What you see:</b> a catheter threaded from a vein through the right side of the heart, taking a blood sample at each stop, and one sample from an artery.<br><b>The samples:</b> right upper chamber <b>52%</b> full of oxygen, which is what a body in shock sends back. Lung artery <b>81%</b>, far higher than it should be. Artery <b>92%</b>.<br><b>What the jump means:</b> between those two stops, something has added oxygen-rich blood to the right side. That is the hole. The step up in oxygen between the right upper chamber and the lung artery is the measurement that proves it, and the colour change behind the wall is what you are watching.<br><b>Turning it into a ratio:</b> (92 − 52) divided by (98 − 81) gives about <b>2.4</b>: for every liter reaching her body, two and a half liters go round her lungs.'},
+    {t: 'A balloon in the aorta', d: '<b>What you see:</b> a long balloon sitting in the aorta below the arch. It fills as soon as the valve shuts, which pushes blood back up into the heart\'s own arteries, and it empties <b>just before</b> the next beat.<br><b>Why emptying matters most here:</b> that sudden emptying leaves a space for the next beat to go into. The left side meets less resistance on the way out, so more of each beat goes forward into the aorta and less of it crosses through the hole. The jet gets smaller without anything touching the hole itself.<br><b>Where she is on it:</b> <b>110 a minute</b>, <b>88/46</b>, with an index of 2.2. Better, but this is a bridge and not a repair.<br><b>What it cannot do:</b> it cannot close the hole, and the hole is what is killing her. It buys the hours needed to get her to an operating room.'},
+    {t: 'The patch', d: '<b>What you see:</b> the repair, done from the left side. The surgeon opens the left lower chamber through the dead area, lays a large patch <b>over</b> the hole and the dead muscle around it, and sews the edge of the patch into healthy muscle well beyond the dead edge.<br><b>Why so large, and why on the left:</b> dead muscle will not hold stitches, and stitches placed in it tear out in the days after. Putting the patch on the high-pressure side means each beat presses it against the wall instead of pulling at the stitches. A patch sewn to the crumbling edge is how a repair comes apart.<br><b>Afterward:</b> <b>96 a minute</b>, <b>106/64</b>, and the pressure in her lung artery down from 48/22 to <b>32/14</b> now that the extra flow is gone.<br><b>What it does not undo:</b> the front wall and the tip are still dead, so her pumping strength stays low and she goes home on heart failure treatment.'}],
+  draw(G) { const c = G.ctx, T = G.TAU, D = this.D = this.D || {step: -1, at: 0};
+    if (D.step !== G.step) { D.step = G.step; D.at = G.t; } const since = G.t - D.at, n = G.step,
+      cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lp = (a, b, u) => a + (b - a) * u,
+      sh = (a, b) => G.narrow ? b : a, DEAD = '#6a5a62', OX = '#ff5a5a', LOW = '#7a4a7a';
+    G.bg('#131820', '#05060a');
+    const panel = (x, y, w, h, col, rows) => { c.fillStyle = 'rgba(8,14,20,.92)';
+      c.beginPath(); c.roundRect(x, y, w, h, 12); c.fill();
+      c.strokeStyle = G.rgba(col, .55); c.lineWidth = 1.5; c.stroke(); G.taken(x - 6, y - 6, w + 12, h + 12);
+      for (const r of rows) G.text(x + w / 2, y + r[0], r[1], {fs: r[2] || 13, col: r[3] || '#cfdbe4', raw: 1}); };
+    const cut = (holeY, holeH) => {                     // the two lower chambers with the wall between them
+      c.fillStyle = '#2a060c'; c.beginPath(); c.roundRect(28, 112, 152, 416, 18); c.fill();
+      c.strokeStyle = '#f0a89a'; c.lineWidth = 3.4; c.stroke();
+      c.fillStyle = '#1a0a16'; c.beginPath(); c.roundRect(292, 150, 120, 356, 16); c.fill();
+      c.strokeStyle = '#9a7ab0'; c.lineWidth = 3; c.stroke();
+      c.fillStyle = '#a83a46'; c.beginPath(); c.roundRect(180, 100, 112, 440, 10); c.fill();   // the wall itself
+      c.save(); c.beginPath(); c.roundRect(180, 100, 112, 440, 10); c.clip();
+      c.strokeStyle = 'rgba(255,200,190,.14)'; c.lineWidth = 3;
+      for (let i = 0; i < 12; i++) { c.beginPath(); c.moveTo(176, 112 + i * 38); c.lineTo(296, 104 + i * 38); c.stroke(); }
+      c.fillStyle = DEAD; c.fillRect(176, 318, 120, 226);                                      // the dead part, near the tip
+      c.fillStyle = 'rgba(0,0,0,.3)';
+      for (let i = 0; i < 26; i++) c.fillRect(178 + hash(i) * 112, 322 + hash(i + 9) * 212, 7, 5);
+      if (holeH) { c.save(); c.globalCompositeOperation = 'destination-out'; c.beginPath();     // the tear
+        c.moveTo(176, holeY); for (let i = 1; i <= 9; i++) c.lineTo(176 + i * 13, holeY + (hash(i) - .5) * 16);
+        c.lineTo(296, holeY + holeH); for (let i = 8; i >= 0; i--) c.lineTo(176 + i * 13, holeY + holeH + (hash(i + 4) - .5) * 16);
+        c.closePath(); c.fill(); c.restore(); }
+      c.restore();
+      c.strokeStyle = 'rgba(244,176,164,.4)'; c.lineWidth = 3; c.beginPath(); c.roundRect(180, 100, 112, 440, 10); c.stroke();
+      G.text(104, 566, sh('LEFT SIDE', 'LEFT'), {fs: 12, col: '#f0a89a', raw: 1}); G.taken(52, 552, 104, 26);
+      G.text(352, 566, sh('RIGHT SIDE', 'RIGHT'), {fs: 12, col: '#bfa0d4', raw: 1}); G.taken(300, 552, 104, 26);
+      { const X = 36, Y = 36;                                    // where this cut comes from
+        c.fillStyle = 'rgba(8,14,20,.9)'; c.beginPath(); c.roundRect(X - 8, Y - 8, 96, 86, 10); c.fill();
+        c.strokeStyle = 'rgba(159,179,194,.3)'; c.lineWidth = 1.2; c.stroke(); G.taken(X - 12, Y - 12, 104, 94);
+        c.fillStyle = '#7a2430'; c.beginPath(); c.moveTo(X + 10, Y + 22); c.bezierCurveTo(X + 2, Y + 54, X + 30, Y + 72, X + 44, Y + 66);
+        c.bezierCurveTo(X + 64, Y + 56, X + 74, Y + 22, X + 60, Y + 12); c.bezierCurveTo(X + 42, Y + 4, X + 18, Y + 8, X + 10, Y + 22); c.closePath(); c.fill();
+        c.strokeStyle = 'rgba(240,170,158,.5)'; c.lineWidth = 1.4; c.stroke();
+        c.strokeStyle = '#ffb03a'; c.lineWidth = 2; c.strokeRect(X + 26, Y + 36, 22, 28); } };
+
+    if (n === 0) {                                      // ---- the wall on day five
+      cut(0, 0);
+      for (let i = 0; i < 4; i++) { const u = (G.t * .12 + i / 4) % 1, x = 196 + hash(i) * 80, y = 350 + hash(i + 3) * 160;
+        G.wbc(x + Math.sin(u * T) * 10, y + Math.cos(u * T) * 8, 15, i);
+        c.fillStyle = '#4a3a42'; c.beginPath(); c.arc(x + 13 + Math.sin(u * T) * 10, y - 9 + Math.cos(u * T) * 8, 5, 0, T); c.fill(); }
+      c.strokeStyle = '#d8c89a'; c.lineWidth = 3; c.lineCap = 'round';                          // the few threads of new scar
+      for (let i = 0; i < 4; i++) { c.beginPath(); c.moveTo(186, 346 + i * 48);
+        c.quadraticCurveTo(236, 338 + i * 48 + (i % 2 ? 14 : -10), 288, 352 + i * 48); c.stroke(); }
+      { const bt = ((G.t * 118 / 60) % 1) < .32 ? 1 : 0;
+        G.arrow(62, 440, 172, 440, OX, 11, .55 + bt * .45);
+        G.arrow(404, 470, 300, 470, LOW, 6, .5 + bt * .3);
+        G.text(96, 414, '84 mmHg', {fs: 16, col: OX, raw: 1}); G.taken(44, 400, 104, 26);
+        G.text(368, 498, '48 mmHg', {fs: 15, col: '#bfa0d4', raw: 1}); G.taken(316, 484, 104, 26); }
+      panel(430, 96, 168, 164, '#ffb03a', [[38, sh('DAY FIVE', 'DAY FIVE'), 12, '#9fb3c2'], [74, 'The dead muscle', 13],
+        [98, 'is cleared away', 13], [122, 'before the scar', 13], [146, 'is strong', 13]]);
+      panel(430, 292, 168, 180, '#ff7a6a', [[38, sh('WHY HER', 'WHY HER'), 12, '#9fb3c2'], [74, 'First infarct:', 13, '#ff7a6a'],
+        [98, 'no older vessels', 13, '#ff7a6a'], [122, 'around the block', 13, '#ff7a6a'], [152, 'Opened too late', 13, '#ffb03a']]);
+      G.label(236, 420, sh('White cells carrying the dead fibers away', 'White cells clearing it'), 140, 574, {fs: 13, col: DEAD});
+      G.label2(236, 350, sh('A few threads of new scar', 'A few scar threads'), 120, 62, {fs: 13, col: '#d8c89a'});
+    } else if (n === 1) {                               // ---- it tears
+      const open = cl((since - .6) / 1.2), ph = (G.t * 118 / 60) % 1, sys = ph < .34;
+      cut(392, 46 * open);
+      if (open > .2) for (let i = 0; i < 7; i++) { const u = ((G.t * 1.1 + i / 7) % 1);
+        if (!sys && u > .5) continue;
+        G.rbc(lp(150, 380, u), 414 + Math.sin(u * 6 + i) * 16 * (1 - open * .4), 11, i, '#ff4a44', .9 * (1 - u * .3)); }
+      { c.strokeStyle = '#dfe6ee'; c.lineWidth = 2.4;                                           // how wide the tear is
+        c.beginPath(); c.moveTo(252, 392); c.lineTo(268, 392); c.lineTo(268, 438); c.lineTo(252, 438); c.stroke();
+        G.text(300, 420, '1.3 cm', {fs: 14, col: '#dfe6ee', raw: 1}); G.taken(264, 406, 76, 26); }
+      panel(430, 96, 168, 150, '#ff7a6a', [[36, sh('RIGHT NOW', 'RIGHT NOW'), 12, '#9fb3c2'], [72, '118 a minute', 16, '#ff7a6a'],
+        [104, '84/54', 16, '#ff7a6a'], [134, 'breathless and grey', 12, '#ffb03a']]);
+      panel(430, 276, 168, 196, '#ffb03a', [[36, sh('ON HER CHEST', 'ON HER CHEST'), 12, '#9fb3c2'], [72, 'A new harsh', 13],
+        [96, 'sound through', 13], [120, 'the whole beat,', 13], [144, 'with a buzz', 13], [174, 'The buzz is the jet', 12, '#ffb03a']]);
+      G.label(236, 414, sh('A ragged tear, not a clean hole', 'A ragged tear'), 130, 574, {fs: 14, col: '#ff7a6a'});
+      G.label2(352, 424, sh('None of this reaches her body', 'None of it reaches her'), 340, 62, {fs: 13, col: '#bfa0d4'});
+    } else if (n === 2) {                               // ---- the short way around
+      const box = (x, y, w, h, col, nm, sub) => { c.fillStyle = G.rgba(col, .2);
+        c.beginPath(); c.roundRect(x, y, w, h, 14); c.fill();
+        c.strokeStyle = col; c.lineWidth = 2.6; c.stroke();
+        G.text(x + w / 2, y + h / 2 - (sub ? 8 : -5), nm, {fs: 13, col: '#e6eef6', raw: 1});
+        if (sub) G.text(x + w / 2, y + h / 2 + 18, sub, {fs: 12, col: col, raw: 1}); G.taken(x, y, w, h); };
+      box(196, 34, 180, 62, '#8fb8ff', 'LUNGS', sh('8.0 L a minute', '8.0 L'));
+      box(58, 150, 150, 86, '#9a7ab0', sh('RIGHT LOWER', 'RIGHT'), 'chamber');
+      box(368, 150, 150, 86, '#ff7a6a', sh('LEFT LOWER', 'LEFT'), 'chamber');
+      box(428, 292, 150, 70, '#8fb8ff', sh('LEFT UPPER', 'LEFT UPPER'), 'chamber');
+      box(196, 448, 180, 62, '#5fe08a', 'HER BODY', sh('3.4 L a minute', '3.4 L'));
+      const u = (since * .42) % 1, at = q => (u + q) % 1;
+      c.lineWidth = 7; c.lineCap = 'round';
+      c.strokeStyle = G.rgba('#9a7ab0', .5); c.beginPath(); c.moveTo(133, 146); c.lineTo(133, 66); c.lineTo(192, 66); c.stroke();
+      c.strokeStyle = G.rgba('#8fb8ff', .5); c.beginPath(); c.moveTo(380, 66); c.lineTo(500, 66); c.lineTo(500, 288); c.stroke();
+      c.strokeStyle = G.rgba('#ff7a6a', .5); c.beginPath(); c.moveTo(466, 292); c.lineTo(466, 240); c.stroke();
+      c.strokeStyle = G.rgba('#ff7a6a', .7); c.beginPath(); c.moveTo(364, 194); c.lineTo(212, 194); c.stroke();
+      c.strokeStyle = G.rgba('#5fe08a', .5); c.beginPath(); c.moveTo(396, 240); c.lineTo(396, 479); c.lineTo(380, 479); c.stroke();
+      for (const A of [[133, 104, 133, 82], [246, 66, 272, 66], [500, 140, 500, 164], [340, 194, 308, 194], [396, 360, 396, 388]])
+        G.arrow(A[0], A[1], A[2], A[3], '#cfdbe4', 4, .5);
+      for (let i = 0; i < 5; i++) { const q = at(i / 5);                                        // the blood going round and round
+        let x, y; if (q < .18) { x = 133; y = lp(146, 70, q / .18); }
+        else if (q < .3) { x = lp(133, 196, (q - .18) / .12); y = 66; }
+        else if (q < .42) { x = lp(376, 500, (q - .3) / .12); y = 66; }
+        else if (q < .62) { x = 500; y = lp(66, 292, (q - .42) / .2); }
+        else if (q < .72) { x = lp(500, 466, (q - .62) / .1); y = lp(292, 240, (q - .62) / .1); }
+        else { x = lp(364, 208, (q - .72) / .28); y = 194; }
+        G.rbc(x, y, 11, i, q > .62 || q < .3 ? '#ff4a44' : '#ff4a44', .9); }
+      for (let i = 0; i < 2; i++) { const q = at(i / 2 + .3);
+        G.rbc(396, lp(244, 446, q), 11, i + 7, '#ff4a44', .85); }
+      { c.fillStyle = '#6a5a62'; c.fillRect(276, 148, 16, 90);                                   // the hole in the wall
+        c.fillStyle = '#2a060c'; c.fillRect(276, 182, 16, 26);
+        c.strokeStyle = 'rgba(255,122,106,.8)'; c.lineWidth = 1.6; c.strokeRect(276, 148, 16, 90);
+        G.text(284, 268, sh('through the hole', 'the hole'), {fs: 13, col: '#ff7a6a', raw: 1}); G.taken(224, 254, 124, 26); }
+      panel(24, 292, 170, 180, '#ffb03a', [[36, sh('THE TRAP', 'THE TRAP'), 12, '#9fb3c2'], [72, 'The catheter', 13],
+        [96, 'measures the lung', 13], [120, 'circuit, not her', 13], [150, 'It reads high', 13, '#ffb03a'], [172, 'while she is in shock', 11, '#ffb03a']]);
+      G.label2(286, 116, sh('Nearly two and a half times round the lungs', 'Nearly 2.5 times round'), 300, 574, {fs: 13, col: '#8fb8ff'});
+    } else if (n === 3) {                               // ---- follow the oxygen
+      const tip = cl((since - .4) / 3.4);
+      c.fillStyle = 'rgba(122,74,122,.34)'; c.beginPath(); c.ellipse(142, 196, 66, 54, -.1, 0, T); c.fill();
+      c.strokeStyle = '#9a7ab0'; c.lineWidth = 2.6; c.stroke();                              // the right upper chamber
+      c.fillStyle = 'rgba(166,70,64,.3)'; c.beginPath();                                     // the right lower chamber
+      c.moveTo(96, 300); c.bezierCurveTo(90, 420, 170, 500, 244, 476);
+      c.bezierCurveTo(292, 452, 296, 330, 272, 288); c.closePath(); c.fill();
+      c.strokeStyle = '#c0564e'; c.lineWidth = 2.6; c.stroke();
+      c.fillStyle = 'rgba(176,36,40,.42)'; c.beginPath();                                    // the left lower chamber, behind the wall
+      c.ellipse(356, 396, 62, 110, .08, 0, T); c.fill();
+      c.strokeStyle = '#f0a89a'; c.lineWidth = 3; c.stroke();
+      { c.fillStyle = '#a83a46'; c.fillRect(292, 292, 26, 208);                              // the wall, with its tear
+        c.fillStyle = DEAD; c.fillRect(292, 380, 26, 120);
+        c.save(); c.globalCompositeOperation = 'destination-out'; c.fillRect(292, 404, 26, 36); c.restore();
+        for (let i = 0; i < 4; i++) { const u = ((G.t * .85 + i / 4) % 1);
+          G.rbc(lp(348, 250, u), 422 + Math.sin(u * 6) * 7, 11, i, '#ff4a44', .92); }
+        G.text(214, 520, sh('oxygen-rich blood added here', 'added here'), {fs: 12, col: OX, raw: 1}); G.taken(120, 506, 190, 24); }
+      G.duct([[250, 300], [286, 232], [318, 160], [330, 92]], 21, {wall: '#c0808a', lum: '#c0443e', wt: 2.6});
+      for (let i = 0; i < 5; i++) G.rbc(326 + hash(i) * 62, 330 + hash(i + 6) * 140, 11, i, '#ff3a34', .9);
+      G.text(356, 302, sh('92% here', '92% here'), {fs: 12, col: '#ffd2d8', raw: 1}); G.taken(310, 288, 92, 24);
+      G.duct([[398, 308], [456, 250], [498, 180]], 16, {wall: '#c06a70', lum: '#7a0e18', wt: 2.4});
+      { const path = [[44, 44], [86, 106], [122, 158], [142, 196], [164, 264], [196, 344], [232, 412], [252, 398],
+          [266, 330], [288, 252], [310, 176], [326, 112]];
+        c.strokeStyle = '#dfe6ee'; c.lineWidth = 4.4; c.lineCap = 'round'; c.lineJoin = 'round';
+        c.beginPath(); c.moveTo(path[0][0], path[0][1]);
+        for (let i = 1; i < path.length; i++) { const q = cl(tip * (path.length - 1) - (i - 1));
+          c.lineTo(lp(path[i - 1][0], path[i][0], q), lp(path[i - 1][1], path[i][1], q)); if (q < 1) break; } c.stroke();
+        G.text(86, 36, sh('in from a vein in the neck', 'in from a neck vein'), {fs: 12, col: '#9fb3c2', raw: 1}); G.taken(18, 22, 184, 24); }
+      { const stops = [[142, 196, '52%', '#7a4a7a', sh('Right upper chamber', 'Right upper'), .3],
+          [232, 412, '80%', '#c0564e', sh('Right lower chamber', 'Right lower'), .62],
+          [310, 176, '81%', '#e0584e', sh('Lung artery', 'Lung artery'), .9]];
+        for (const [x, y, v, col, nm, at] of stops) { if (tip < at) continue;
+          c.fillStyle = col; c.beginPath(); c.arc(x, y, 20, 0, T); c.fill();
+          c.strokeStyle = '#dfe6ee'; c.lineWidth = 2.4; c.stroke();
+          G.text(x, y + 6, v, {fs: 14, col: '#fff', raw: 1}); G.taken(x - 24, y - 22, 48, 44);
+          G.text(x, y + 42, nm, {fs: 12, col: '#9fb3c2', raw: 1}); G.taken(x - 72, y + 28, 144, 24); } }
+      { c.fillStyle = '#ff3a34'; c.beginPath(); c.arc(498, 180, 20, 0, T); c.fill();
+        c.strokeStyle = '#dfe6ee'; c.lineWidth = 2.4; c.stroke();
+        G.text(498, 186, '92%', {fs: 14, col: '#fff', raw: 1}); G.taken(474, 158, 48, 44);
+        G.text(498, 222, sh('An artery', 'Artery'), {fs: 12, col: '#9fb3c2', raw: 1}); G.taken(448, 208, 100, 24); }
+      panel(426, 392, 172, 150, '#5fe08a', [[34, sh('TURN IT INTO A RATIO', 'THE RATIO'), 11, '#9fb3c2'],
+        [70, sh('(92 - 52) / (98 - 81)', '(92-52)/(98-81)'), 14, '#cfdbe4'], [102, 'about 2.4 times', 16, '#5fe08a'],
+        [132, sh('8.0 L round the lungs, 3.4 L to her', '8.0 L lungs, 3.4 L her'), 11, '#9fb3c2']]);
+      G.label2(310, 176, sh('Far higher than a lung artery should be', 'Far too high here'), 386, 62, {fs: 13, col: OX});
+    } else if (n === 4) {                               // ---- a balloon in the aorta
+      const per = 60 / 110, ph = ((G.t - D.at) % per) / per, up = ph > .4 && ph < .92 ? 1 : 0,
+        infl = up ? Math.min(1, (ph - .4) / .12) : Math.max(0, 1 - (ph - .92) / .05);
+      c.fillStyle = '#8e2430'; c.beginPath(); c.ellipse(120, 430, 74, 92, .1, 0, T); c.fill();   // the heart, from the left
+      c.strokeStyle = '#f0a89a'; c.lineWidth = 3; c.stroke();
+      G.duct([[128, 350], [150, 230], [214, 168], [286, 186], [300, 260], [296, 400], [290, 540]], 30,
+        {wall: '#c06a70', lum: '#7a0e18', wt: 3});                                               // the aorta and its arch
+      G.duct([[214, 168], [206, 112]], 11, {wall: '#c06a70', lum: '#7a0e18', wt: 2.2});
+      G.duct([[252, 172], [248, 112]], 11, {wall: '#c06a70', lum: '#7a0e18', wt: 2.2});
+      { c.fillStyle = 'rgba(200,226,255,.42)'; c.strokeStyle = '#bcd8ff'; c.lineWidth = 2.6;     // the balloon
+        c.beginPath(); c.ellipse(296, 400, 6 + infl * 19, 112, 0, 0, T); c.fill(); c.stroke();
+        c.strokeStyle = '#dfe6ee'; c.lineWidth = 2.4; c.beginPath(); c.moveTo(296, 512); c.lineTo(292, 572); c.stroke(); }
+      if (up) for (let i = 0; i < 3; i++) { const u = (G.t * 1.2 + i / 3) % 1;                   // up into the heart's own arteries
+        G.rbc(lp(250, 160, u) + 10, lp(180, 300, u) - 58, 10, i, '#ff4a44', .85 * (1 - u * .4)); }
+      if (!up) for (let i = 0; i < 4; i++) { const u = (G.t * 1.4 + i / 4) % 1;                  // forward, out of the heart
+        G.rbc(lp(132, 290, u * .8), lp(336, 520, u), 11, i, '#ff4a44', .9); }
+      { c.fillStyle = 'rgba(8,14,20,.92)'; c.beginPath(); c.roundRect(18, 370, 124, 178, 12); c.fill();
+        c.strokeStyle = 'rgba(95,224,138,.5)'; c.lineWidth = 1.5; c.stroke(); G.taken(12, 364, 136, 190);
+        G.text(80, 398, sh('THE JET NOW', 'THE JET NOW'), {fs: 11, col: '#9fb3c2', raw: 1});
+        c.fillStyle = '#2a060c'; c.fillRect(30, 412, 36, 112); c.fillStyle = '#1a0a16'; c.fillRect(102, 412, 30, 112);
+        c.fillStyle = '#a83a46'; c.fillRect(66, 412, 36, 112); c.fillStyle = DEAD; c.fillRect(66, 460, 36, 64);
+        c.save(); c.globalCompositeOperation = 'destination-out'; c.fillRect(66, 470, 36, 18); c.restore();
+        for (let i = 0; i < 2; i++) { const u = (G.t * .8 + i / 2) % 1;
+          G.rbc(lp(52, 120, u), 479, 7, i, '#ff4a44', .55); }
+        G.text(80, 544, sh('smaller', 'smaller'), {fs: 12, col: '#5fe08a', raw: 1}); }
+      panel(392, 96, 206, 176, '#5fe08a', [[36, sh('WHAT IT DOES', 'WHAT IT DOES'), 12, '#9fb3c2'],
+        [72, sh('Fills when the valve shuts', 'Fills on the pause'), 13, '#8fb8ff'],
+        [100, sh('Empties just before', 'Empties just before'), 13, '#5fe08a'], [124, 'the next beat', 13, '#5fe08a'],
+        [156, sh('so more goes forward', 'more goes forward'), 13, '#5fe08a']]);
+      panel(392, 300, 206, 150, '#ffb03a', [[36, sh('ON THE BALLOON', 'ON IT'), 12, '#9fb3c2'], [72, '110 a minute', 16, '#ffb03a'],
+        [104, '88/46, index 2.2', 15, '#ffb03a'], [134, sh('A bridge, not a repair', 'A bridge, not a repair'), 12, '#ff7a6a']]);
+      G.label2(296, 400, sh('The balloon sits below the arch', 'Below the arch'), 380, 520, {fs: 13, col: '#8fb8ff'});
+    } else {                                            // ---- the patch
+      cut(0, 0);
+      { const on = cl((since - .6) / 1.6);
+        c.fillStyle = 'rgba(224,232,240,.92)'; c.beginPath();                                    // the patch, on the left side
+        c.ellipse(186, 414, 18 + on * 10, 40 + on * 76, 0, 0, T); c.fill();
+        c.strokeStyle = '#8fb8ff'; c.lineWidth = 2.6; c.stroke();
+        c.strokeStyle = '#2a3a48'; c.lineWidth = 2;
+        for (let i = 0; i < 9; i++) { const a = -1.35 + i * .34, x = 186 + Math.cos(a) * (18 + on * 10), y = 414 + Math.sin(a) * (40 + on * 76);
+          c.beginPath(); c.moveTo(x - 9, y - 4); c.lineTo(x + 9, y + 4); c.stroke(); }
+        c.strokeStyle = G.rgba('#5fe08a', .8); c.lineWidth = 2; c.setLineDash([6, 5]);
+        c.beginPath(); c.moveTo(176, 318); c.lineTo(296, 318); c.stroke(); c.setLineDash([]);
+        c.fillStyle = 'rgba(8,14,20,.88)'; c.beginPath(); c.roundRect(112, 282, 252, 26, 8); c.fill();
+        G.text(238, 300, sh('sewn into healthy muscle beyond the dead edge', 'into healthy muscle'), {fs: 12, col: '#5fe08a', raw: 1});
+        G.taken(112, 282, 252, 26);
+        for (let i = 0; i < 3; i++) { const u = (G.t * .7 + i / 3) % 1;                           // each beat presses it on
+          G.arrow(lp(70, 160, u * .2) + 30, 380 + i * 44, 168, 380 + i * 44, '#8fb8ff', 5, .8 - u * .4); } }
+      panel(430, 96, 168, 186, '#5fe08a', [[36, sh('AFTERWARD', 'AFTERWARD'), 12, '#9fb3c2'], [72, '96 a minute', 16, '#5fe08a'],
+        [104, '106/64', 16, '#5fe08a'], [136, sh('Lung artery', 'Lung artery'), 12, '#9fb3c2'], [160, '48/22 down to 32/14', 13, '#5fe08a']]);
+      panel(430, 312, 168, 180, '#ffb03a', [[36, sh('NOT UNDONE', 'NOT UNDONE'), 12, '#9fb3c2'], [72, 'The front wall', 13, '#ffb03a'],
+        [96, 'and the tip are', 13, '#ffb03a'], [120, 'still dead: she', 13, '#ffb03a'], [144, 'goes home on', 13, '#ffb03a'], [168, 'heart failure pills', 13, '#ffb03a']]);
+      G.label(186, 414, sh('A large patch over the hole and the dead muscle', 'A large patch over it'), 120, 574, {fs: 13, col: '#dfe6ee'});
+    }
+    // ---------------------------------------------------------------- the strip
+    { const hr = n === 4 ? 110 : n === 5 ? 96 : 118, per = 60 / hr, beats = [], stv = [.1, .1, .1, .1, .08, .05][n];
+      for (let k = 0; k < 14; k++) { const tt = D.at + (Math.floor((G.t - D.at) / per) - k) * per; if (tt > 0) beats.push({t: tt, p: 1, st: stv}); }
+      G.ecg(620, 44, 356, 180, beats, ['EKG (V2): 118 a minute, day five after the infarct', 'EKG (V2): 118 a minute',
+        'EKG (V2): 118 a minute, and shock', 'EKG (V2): 118 a minute', 'EKG (V2): 110 a minute on the balloon',
+        'EKG (V2): 96 a minute after the patch'][n]); }
+    const rows = n === 0 ? [['Day five: the dead muscle is being cleared', '#cfdbe4'], ['Only a few threads of scar so far', '#ffb03a'],
+        ['84 mmHg on the left against 48 on the right', '#ff7a6a'], ['First infarct, no older vessels, opened late', '#ff7a6a']]
+      : n === 1 ? [['A ragged tear of 1.3 cm near the tip', '#ff7a6a'], ['A jet across with every beat', '#ff7a6a'],
+        ['118 a minute, 84/54, breathless', '#ffb03a'], ['A new harsh sound with a buzz under the hand', '#cfdbe4']]
+      : n === 2 ? [['Part of each beat turns through the hole', '#ff7a6a'], ['8.0 L a minute round the lungs', '#8fb8ff'],
+        ['3.4 L a minute to her body', '#5fe08a'], ['The catheter output reads high in shock', '#ffb03a']]
+      : n === 3 ? [['Right upper chamber 52%', '#bfa0d4'], ['Lung artery 81%: the step up', '#ff7a6a'],
+        ['Artery 92%', '#cfdbe4'], ['About 2.4 times round the lungs', '#ffb03a']]
+      : n === 4 ? [['Fills when the valve shuts, empties before the beat', '#8fb8ff'], ['Less resistance out, so less crosses the hole', '#5fe08a'],
+        ['110 a minute, 88/46, index 2.2', '#ffb03a'], ['A bridge to the operating room, not a repair', '#ff7a6a']]
+      : [['A large patch on the left side, over the dead area', '#cfdbe4'], ['Sewn into healthy muscle beyond the dead edge', '#5fe08a'],
+        ['96 a minute, 106/64', '#5fe08a'], ['Lung artery 48/22 down to 32/14', '#5fe08a']];
+    G.readout(620, 262, 356, G.clean ? rows.slice(0, 3) : rows, 15); }});
+
 })();
