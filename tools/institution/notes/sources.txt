@@ -1495,3 +1495,17 @@ supinehyp25 | How common supine hypertension is, 4,973 people (2025) | https://p
 headup11 | Six inches under the bed, 100 people (Age Ageing 2011) | https://pubmed.ncbi.nlm.nih.gov/21233091/
 headsup26 | Sleeping on a tilted bed, the Heads-Up trial (2026) | https://pubmed.ncbi.nlm.nih.gov/42143029/
 pdauto26 | How to treat failing nerves in Parkinson disease (2026) | https://pubmed.ncbi.nlm.nih.gov/41484430/
+potsjama26 | Postural tachycardia, a review (JAMA 2026) | https://pubmed.ncbi.nlm.nih.gov/42635998/
+potsdx26 | How this illness is found and missed, 26 studies (2026) | https://pubmed.ncbi.nlm.nih.gov/42573959/
+potsblood25 | How much blood is missing (Clin Auton Res 2025) | https://pubmed.ncbi.nlm.nih.gov/39614968/
+potspsych09 | Anxiety and attention in this illness (2009) | https://pubmed.ncbi.nlm.nih.gov/18977825/
+potsfog26 | Small beats, carbon dioxide and the brain (Clin Auton Res 2026) | https://pubmed.ncbi.nlm.nih.gov/41398115/
+potsalt21 | Much or little salt for six days (J Am Coll Cardiol 2021) | https://pubmed.ncbi.nlm.nih.gov/33926653/
+potsbelt26 | A belt around the belly (Can J Cardiol 2026) | https://pubmed.ncbi.nlm.nih.gov/41338488/
+potsreg16 | Training, 251 people in a registry (Heart Rhythm 2016) | https://pubmed.ncbi.nlm.nih.gov/26690066/
+potscov26 | Training after COVID-19, 60 people (JACC Adv 2026) | https://pubmed.ncbi.nlm.nih.gov/42868961/
+potsprop09 | Propranolol, less is more (Circulation 2009) | https://pubmed.ncbi.nlm.nih.gov/19687359/
+potsiva26 | Ivabradine, propranolol and a dummy tablet (JACC Adv 2026) | https://pubmed.ncbi.nlm.nih.gov/42132710/
+ivalab26 | US label of ivabradine (2026) | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=92018a65-38f6-45f7-91d4-a34921b81d0d
+potsface19 | 4,835 people tell about their illness (J Intern Med 2019) | https://pubmed.ncbi.nlm.nih.gov/30861229/
+potslong24 | Years later, 227 people (J Am Heart Assoc 2024) | https://pubmed.ncbi.nlm.nih.gov/38958137/
