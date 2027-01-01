@@ -911,6 +911,297 @@ why: A raised line says "open the artery". A lowered line says "ask why". The an
 - "Stop it today, then you will feel better tomorrow" || The direction may be right. But a sudden stop can make the heart race and hurt, so it takes one to two weeks.
 - "Take the double dose, then your heart can rest more" || At a pulse of 52 he has no need of more rest. He would be even more tired.
 
+=== heart:atypmi | 46
+# Only tired
+@patient
+
+## A day with the wrong name | g0=Her heart, 3D
+Since six in the morning she had been unusually tired. She was sweating, she felt sick, and her upper back ached. She called it "indigestion", and with this name the worry was gone, because nobody looks for a second reason once the first one sounds harmless. So ten hours went by.
+This is how it goes for most people. When 501 people were asked after a heart attack what they had thought at the beginning, those who thought of their heart had called for help early. Those who thought of indigestion, a sore muscle or plain tiredness had called later [respondinf95]. Her words are not strange either. Here is what 515 American women remembered after a heart attack [mcswomen03].
+table: What they felt | In the weeks before | On the day itself
+row: Unusual tiredness | 71 of 100 | 43 of 100
+row: Shortness of breath | 42 of 100 | 58 of 100
+row: Pain or discomfort in the chest | 30 of 100 | 57 of 100
+Tiredness alone means little, because everybody is tired now and then. It begins to mean something when it is new, when it comes with sweat and nausea, and when the person has had diabetes for 25 years.
+tip: The granddaughter did the most important thing of this day. She did not believe the name.
+
+## Numbers that do not shout | g4p=Her numbers
+If you walked past her bed and looked at the monitor, you would walk on. Read each number with her story in mind, and you will stop.
+table: What is measured | Your patient | Usual
+row: Heart rate | 54 a minute | 60 to 100
+row: Blood pressure, and the mean arterial pressure (MAP) | 108/66, MAP 80 mmHg | MAP 70 to 105 mmHg
+row: Oxygen saturation (SpO2) | 96% | 95 to 100%
+row: Breaths | 18 a minute | 12 to 20
+row: Central venous pressure (CVP) | 9 mmHg | 2 to 8 mmHg
+row: Cardiac index (CI) | 2.3 | 2.5 to 4.0
+A person who is sick and sweating has a fast pulse. Hers is slow, and this does not fit a spoiled stomach. Her pressure of 108 would be fine in you, but she takes a tablet for high blood pressure, so for her it is low.
+sum: Blood that reaches her body | 2.3 × 1.79 m² = 4.1 liters a minute | Cardiac index times body surface. She is 5 feet 3 inches tall (160 cm) and weighs 158 pounds (72 kg). Usual: 4 to 8 liters
+sum: Blood with each beat | 4,100 mL ÷ 54 beats = 76 mL | Usual: 60 to 100 mL. The slow pulse gives her heart more time to fill, and the large beats make up for the few
+So her body still receives just enough. This is good luck, and it is also the trap, because enough blood means a clear head, warm words and a place in the waiting room.
+
+## The word that is no longer used | g3=Her heart, 3D
+For a long time people wrote "atypical chest pain" into the chart when a story did not fit the picture of a man who grips his chest. The word was meant to say "it could still be the heart". Most readers took it to mean "it is not the heart". The American guideline of 2021 therefore asks everybody to drop it, and it offers three words that lead to an action [cpain21].
+table: Write this | When | What follows
+row: Cardiac | The story fits the heart | EKG within ten minutes, and everything that belongs to it
+row: Possibly cardiac | It could be the heart, for example in her | The same EKG within the same ten minutes
+row: Noncardiac | You have a good reason to think of something else | You look for that reason, and you write it down
+The guideline also says what counts as a warning sign. It is not only pain in the chest. Pressure, tightness or an ache in the shoulders, arms, neck, jaw, back or upper belly count as well, and so do shortness of breath and tiredness.
+warn: The wrong word is dangerous. In 43 studies with 1.7 million people 12 of 100 had a heart attack with other signs than chest pain, and their odds of dying were twice as high [othersigns25].
+
+## Ten minutes at the door | g1=Her heart, 3D
+how: EKG first, before the questions about her meals. It has to be finished and read within ten minutes ; One drop of blood from her finger for the glucose. She injects insulin, and sweat with nausea is also how a low glucose looks ; Blood pressure in both arms, because her back aches. A large difference makes you think of a tear in the aorta ; Two lines into the veins, blood for troponin, creatinine and potassium ; Pads within reach, since the pulse is already slow ; When the EKG shows the heart attack, and the two arms agree: aspirin to chew, and the call for the catheter team
+Her finger shows 312 mg/dL. This answers the question about low glucose, but do not stop here. A high glucose explains thirst and a full bladder. It does not explain a slow pulse, cold sweat and an aching back.
+
+? You are at the front desk. A colleague has written about your patient: "71, upset stomach, no chest pain, 108/66, pulse 54, can wait." What do you answer? | Can she wait? | g4@heart:normal=A healthy heart, to compare
++ "The pulse does not fit. She needs an EKG now" || Nausea and sweat usually drive the pulse up. A slow pulse together with diabetes, age and an aching back makes the heart a real possibility, and the test takes three minutes.
+- "Right. With these numbers nothing dangerous is going on" || Her numbers are kept up by large, slow beats. They tell you that her brain receives blood, and nothing about the arteries of her heart.
+- "Give her something against nausea, and ask again in an hour" || If she feels better, everybody will be satisfied, and another hour is gone. The reason would still be unknown.
+- "Take blood for troponin. If it is high, we do the EKG" || The laboratory needs up to an hour. The quicker test that decides about the treatment would come last.
+
+# A silent alarm
+## An artery closes without a sound | g1p=The clot
+At six in the morning a plaque cracks in her right coronary artery, the one that runs around the right edge of the heart to its bottom. Platelets stick to the crack, threads of fibrin hold them together, and within minutes a clot fills the channel. Behind it lie the bottom wall of the left ventricle and the small artery of the AV node.
+Muscle cells have no store of oxygen. They stop pulling within about a minute, and from now on they live on a little sugar that they burn without oxygen. This keeps them alive for a while, and it leaves acid behind.
+In another person this would be the moment of the great pain. She only notices that she is tired.
+
+## The starving muscle sounds the alarm | nervous-system/pain-sens/0=A healthy pain nerve
+How does a heart hurt? It cannot be cut or burned like a finger. Between its muscle cells lie thin nerve endings that sense the fluid around them. When cells starve, acid, potassium and a substance called bradykinin collect there, and the endings begin to fire.
+The signal runs along thin nerves, through a chain of knots beside the spine, into the spinal cord at the height of the chest, and from there up to the brain. Only the brain turns it into pain. So three things are needed: a muscle that calls, a wire that carries the call, and a brain that listens.
+This is how it should be, and it is shown here in a healthy nerve. In the picture the signal starts in the skin. In the heart it starts between the muscle cells, and the rest of the way is the same.
+watch: Follow one signal from the left to the right. It has to be handed over in the spinal cord before the brain hears anything.
+
+## The alarm is lost in worn nerves | g2@nervous-system:dpn=Worn nerves (example)
+Twenty-five years of high glucose have damaged her wires. Sugar that stays in the nerve cell draws in water and uses up what protects it, and the tiny vessels that supply the nerve grow thick and narrow. The longest and thinnest nerves die first. This is why her feet went numb years ago, and the nerves of the heart are thin as well.
+You can measure the loss. People with and without diabetes, all with a narrow heart artery, walked on a treadmill until their chest hurt. From the first sign of trouble on the EKG until the pain it took 63 seconds in those without diabetes, and 149 seconds in those with it. The weaker the nerves that steer the pulse were, the longer it took [angthres90].
+In her the time has become endless. The muscle calls, and the call dies on the way.
+why: Of people with diabetes who feel completely well, about one in five already has damaged nerves of the heart [dannerve03]. So numb feet are a message about the heart: this person may not feel the next attack.
+
+## What is left arrives in the wrong place | g4=Her heart from behind
+Some signals do get through. But the spinal cord has no separate line for the heart. The fibers from the heart end at the same cells as the fibers from the chest, the arm and the upper back, and the brain, which knows the skin much better than the heart, blames the skin.
+Therefore she feels an ache between her shoulder blades, where nothing is wrong. In 27 studies women had 2.15 times the odds of men for an ache at this place [womensym20].
+Other signals travel in the vagus nerve, the same nerve that reports from the stomach. They bring no pain. They bring nausea and the feeling of "something I ate". This second path is probably also the reason why some attacks are felt without any pain at all [cardpain15].
+
+## Hour after hour the muscle dies | g2p=The bottom wall
+Nobody has heard the alarm, so nothing interrupts what happens next. The inner layer of the wall, which is the farthest from the arteries on the surface, dies first. Then the damage walks outward, hour by hour, until it has reached the whole thickness of the wall.
+By four in the afternoon a large part of her bottom wall is lost. But not everything. Thin side branches from the other arteries have kept a border alive, and it is this border that you are still fighting for.
+Her blood shows how long it has been going on. Troponin I is at 6.4 ng/mL, 160 times the limit of 0.04. It needs hours to climb so high.
+
+>> Put the way from the clot to the lost muscle in the right order | Why she felt only tired | g2=Her heart, 3D
+
+? A 58-year-old man with diabetes walks on a treadmill. After two minutes the line of his EKG sinks. He keeps walking, smiles and says that he feels fine. His chest begins to hurt only after another two and a half minutes. What does this tell you? | He smiles and walks on | g1@heart:normal=A healthy heart, to compare
++ His heart was short of oxygen long before he noticed it || The EKG shows the trouble, and the pain follows late because the nerves that carry it are worn. In daily life he will often walk on through this time without knowing.
+- The EKG was wrong, because there was no pain || Pain is the less reliable of the two in a person with diabetes. The sunken line was the early and honest sign.
+- His heart is well trained, so it can bear more || Training does not make the line of an EKG sink. Something in the muscle ran short.
+- The pain comes from his muscles, because it came so late || It came with effort and followed a change in the EKG. Both point to the heart.
+
+# Who needs an EKG?
+## A rule for the front desk | g0=Her heart, 3D
+Everybody agrees that a person with chest pain needs an EKG within ten minutes. But who looks for the others? Among 3.6 million visits to American emergency rooms 6,464 people had a heart attack with a raised line, and 22 of 100 of them had not come because of chest pain. From these visits researchers made a short rule for the person at the front desk [ekgrule12].
+table: Age | An EKG at once with one of these | Your patient, 71
+row: 30 or older | Chest pain | No
+row: 50 or older | Short of breath, confused, pain in the arm, fainted, weak all over | Yes, weak all over
+row: 80 or older | Pain in the belly, nausea or vomiting | Too young for this line, but the line above is enough
+The rule needs no laboratory and no doctor. It found 92 of 100 people with this kind of heart attack. That also means that it missed 8 of 100, so your own doubt is a good enough reason for an EKG as well.
+
+## The line is raised at the bottom | x:leads/atypmi-II-III-aVF-st=Her lower leads
+Minutes after her arrival the paper comes out of the machine. Look at the three leads with the orange boxes, II, III and aVF. They look at the heart from the feet, so they see the bottom wall. In all three the line after the spike does not come back to where it started. It stays up by 2 to 3 mm, and each small square is 1 mm.
+One millimeter in two neighboring leads would already be enough to call the catheter team. She has three leads and more than double the height.
+An EKG does not ask whether anything hurts. It measures the current at the edge of the dying muscle, and this current flows with or without pain. This is why it is the right test for a person whose nerves are silent.
+tip: After a raised bottom wall take one more EKG with an electrode on the right side of the chest. It shows whether the right ventricle is part of the attack. You learn how in <a href="case.html?guide=heart:infstemi" target="_blank" rel="noopener">the case of the farmer with the low pressure</a>.
+
+## The lead that looks from above | x:leads/atypmi-aVL-I-st=The view from above
+Now find aVL. It looks at the heart from the left shoulder, which is almost the opposite side of the bottom wall. What is raised when you look from below is lowered when you look from above, like a seesaw. In her aVL the line is clearly sunken.
+This is more than a nice detail. Of 107 people with a fresh heart attack of the bottom wall all but three had a sunken line in aVL. In eight of them it was the <b>only</b> sign on the first EKG, because the lower leads had not risen yet [avlinf93].
+how: Read the three lower leads first ; Then look at aVL every single time ; If aVL is sunken and the lower leads look nearly normal, leave the electrodes on and repeat the EKG after 10 minutes. A beginning heart attack changes, and a harmless EKG stays as it is
+
+## A slow pulse that you leave alone | x:ekg/sbrady-march=Example of a slow pulse
+Why does her heart beat only 54 times a minute while she is in such danger? Most of the sensors of the vagus nerve lie in the bottom wall. When this wall starves, they fire, and the brainstem answers with an order that was made for quite another situation: slow down and open the vessels [reflexreperf83].
+It is tempting to correct the number. First ask whether it harms her.
+table: What you check | Leave it alone | Act
+row: Her head | Clear, she answers in full sentences | Confused, gray, about to faint
+row: Systolic pressure (the upper number) | 108 | Below 90
+row: The way from the atria to the ventricles | One P wave before each beat | P waves that are not followed by a beat
+In her everything is in the left column. A slow heart uses less oxygen, and while an artery is closed this even helps. So atropine is drawn up and stays on the tray.
+
+## What you find when you examine her | g3=Her heart, 3D
+find: Skin that is cold and wet | Since the morning, and she is sitting still | Sweat without effort comes from the nerves of alarm. A bad meal can do it too, but not for ten hours
+find: No feeling in both feet | She does not notice when you touch her toes | The longest nerves are damaged, so do not trust the absence of pain anywhere else in her body
+find: Normal heart sounds | No new murmur | After ten hours you listen on purpose, because a torn valve muscle would be heard here. Write down that it was quiet, so that the next person can compare
+find: Glucose 312 mg/dL, A1c 9.4% | Usual fasting glucose: 70 to 99 | Too high for months, and today higher still
+find: Creatinine 1.6 mg/dL | Filtration (eGFR) 34. Usual: above 60 | Dye, doses and potassium depend on it
+find: Potassium 5.0 mEq/L | Usual: 3.5 to 5.0 | At the upper edge, which is common with weak kidneys and lisinopril
+find: Ultrasound of the heart | The bottom wall hardly moves | The other walls work normally, and this is why her pressure holds
+
+@alike Tired, sweaty and sick, with diabetes | g1=Her heart, 3D
+dx: ! A heart attack without chest pain | A slow pulse, an aching back, a raised line in II, III and aVF and a sunken line in aVL | The EKG shows it within minutes, and the troponin of 6.4 tells you that it has been going on for hours
+dx: Low glucose | Sweat, trembling, hunger, confusion, a fast pulse, and the insulin was injected without a meal | A drop of blood from the finger decides. At 312 it is ruled out
+dx: Ketoacidosis | Deep fast breathing, a smell of fruit, thirst, a belly that hurts | Calm breaths of 18 a minute speak against it. Measure ketones all the same, because a heart attack can start it
+dx: Gallbladder or stomach | Pain in the upper belly that is worse when you press on it, often after a meal, sometimes a fever | No change of the EKG in neighboring leads. Examine the belly after the EKG, not in place of it
+dx: A tear in the aorta | A tearing pain in the back that was at its worst in the first minute, and a different pressure in the two arms | It can close the right coronary artery and look the same on the EKG. Ask for it before the blood thinner is given
+settle: The EKG, and right after it the glucose from the finger. Both are done before the first tube of blood has reached the laboratory.
+trap: The high glucose is so easy to see and so easy to treat that everybody is busy with it, and nobody asks what has driven it up today.
+
+## Was this really her first one? | g2p=The bottom wall
+If a person can have a heart attack without noticing, then perhaps it has happened before. This is not rare. In Iceland 936 people between 67 and 93 had pictures of their hearts taken with a strong magnet.
+table: People with a scar that nobody had known about | How many
+row: Found with the magnet, in everybody | 17 of 100
+row: Found with the magnet, in people with diabetes | 21 of 100
+row: Found with an ordinary EKG, in everybody | 5 of 100
+An EKG sees only the large scars [icelandmi12]. A scar that was never noticed is no smaller problem than a known one. After ten years 49 of 100 people with such a scar had died, 51 of 100 with a known heart attack, and 30 of 100 without any [icelandmi18].
+how: Ask for an old EKG and lay it beside the new one ; Look for deep, wide Q waves in leads that are not part of today's attack ; Let the ultrasound answer one more question: is there a second wall that does not move?
+
+? Four people reach the front desk in the same minute, and you have one EKG machine. Who is first? | One machine, four people | g3@heart:normal=A healthy heart, to compare
++ A 67-year-old woman who has been weak and short of breath for an hour, without any pain || She is over 50 and has two signs of the rule. That nothing hurts is no reason to let her wait, because 22 of 100 people with a closed artery come like this.
+- A 24-year-old man whose ribs hurt when you press on them, after he lifted a washing machine || The pain has a clear cause, it can be set off with a finger, and at his age a closed artery is very rare. He is seen later.
+- A 41-year-old man with cramps and diarrhea since a birthday party where five others fell ill too || Five people with the same illness point to the food. He needs fluid and a look at his belly.
+- A 35-year-old woman with a fever who burns when she passes urine || Her signs lead to the bladder and the kidneys. A test of her urine answers the question.
+
+? A 62-year-old man has felt pressure in his upper belly for 30 minutes. On his EKG the line in aVL is sunken by 1 mm. Leads II, III and aVF look normal, and the machine prints "no acute changes". What is best? | No acute changes, says the machine | g2@heart:normal=A healthy heart, to compare
++ Leave the electrodes on and repeat the EKG in ten minutes || A sunken aVL can be the first and only sign of a heart attack of the bottom wall. In the next minutes the lower leads either rise or stay as they are, and both answers help.
+- Trust the machine, because it has compared thousands of EKGs || Programs look mainly for raised lines. The early sign in a single lead is easily passed over, and it is your eye that has to find it.
+- Treat his stomach, and do an EKG again tomorrow || If an artery is closing, the muscle will be dead by tomorrow. The pressure has lasted only half an hour.
+- Call the catheter team at once, because aVL proves the closed artery || One sunken lead is a strong hint and no proof. The proof may be only ten minutes away.
+
+# Ten hours late
+## Is it still worth it? | g5p=Her artery
+"After ten hours everything is dead anyway." You will hear this sentence, and it is wrong. The border of the damaged area is still alive, and an open artery also helps the scar to become firm. The American guideline draws the lines like this [acs25].
+table: Time since it began | What is done
+row: Up to 12 hours | Open the artery as fast as possible. She is here, with two hours to spare
+row: 12 to 24 hours | Opening it is still reasonable
+row: More than 24 hours, and the artery is closed, nothing hurts, pressure and rhythm are good | The artery is left alone, because opening it brought no benefit
+row: More than 24 hours, with new pain, a failing heart or dangerous beats | Open it
+What do people gain who come even later than she did?
+num: 8 of 100 parts, not 13 | of the left ventricle were dead in the end | 365 people came 12 to 48 hours after the beginning. By lot one half had the artery opened at once, and the other half had tablets and waited | bravetwo05
+num: 2 deaths, not 7, in 100 people | within 30 days | 1,077 French people who came after 12 to 48 hours, with an opened artery or without. They were not chosen by lot, so the healthier ones may have been treated more often | latefr21
+
+## The door opens, and the pulse falls | g6p=The stent
+The wire slides through the clot, the balloon opens, and a stent keeps the channel wide. Everybody breathes out. This is exactly the moment when you have to look at the monitor.
+When fresh blood washes into the starved bottom wall, the sensors of the vagus nerve fire once more, all at the same time. In 41 people doctors watched the second in which a clot dissolved. Of 27 whose artery opened 17 suddenly had a slow pulse and a low pressure. It helped to give atropine or fluid, and in some it passed by itself [reflexreperf83].
+how: Before the balloon, say aloud: "Atropine is drawn up, the pads are on, fluid is running slowly" ; During the balloon one person looks at nothing but the pulse and the pressure ; If both fall, give what you have prepared, and tell the cardiologist. It usually means that the artery is open, and not that something went wrong ; Afterward her pulse is 72, her pressure is 118/70 mmHg, and her cardiac index has gone from 2.3 to 2.7
+
+## Each medicine held against her | blood/plug/4=Platelets hold hands
+The list for a heart attack is the same in every hospital. She is not. Go through it line by line, and put her numbers beside it.
+table: Medicine | For her | Why
+row: Aspirin 325 mg, to chew | Yes | It stops platelets from calling others. She feels sick, so stay until it is swallowed
+row: Heparin into the vein | Yes | It keeps the clot from growing while wires are in the artery. The dose follows her weight of 158 pounds (72 kg)
+row: Prasugrel or ticagrelor | Yes | The second brake for the platelets. For prasugrel she must be under 75, weigh at least 132 pounds (60 kg) and never have had a stroke
+row: Nitroglycerin | No | It takes away chest pain, and she has none. It would lower her 108 further
+row: Morphine | No | Nothing hurts. It slows the stomach, and then the tablets reach the blood late
+row: Oxygen | No | It helps below 90%. She has 96%
+row: A beta blocker | Not today | Her pulse is 54. The question is asked again when it is above 60 and no beats are stuck
+Four times "no" or "not today", and each has a reason that you can read from her monitor [acs25].
+
+## She will not call you | g3p=Her four chambers
+After a heart attack we tell people: "Ring the bell if the pain comes back." For her this sentence is useless. The next trouble will be just as quiet, and because she came late, trouble is more likely.
+table: What may happen | What she may say | What you will see
+row: The stent closes again | "My stomach again" | The line in II, III and aVF rises once more
+row: Beats get stuck in the AV node | "I am a little dizzy" | A pulse below 50, P waves without a beat
+row: A muscle of the valve tears, often between day 2 and day 7 | "I cannot lie flat tonight" | A new murmur, crackles, fast breaths
+row: The wall tears | "I feel strange" | The pressure falls, and the veins of the neck are full
+So turn it around. You do not wait for a complaint, you go and look.
+how: Say to her: "Tell me about anything new, even if it is silly. Nausea counts. Sweat counts." ; Do an EKG with every new complaint, and compare it with the one after the stent ; Listen to her heart at the beginning of every shift, and write down what you hear ; Keep her on the monitor, with the alarm for the slow pulse set at 45
+To see two of these dangers from close up, open <a href="case.html?guide=heart:rupture" target="_blank" rel="noopener">the case of the torn wall</a> and <a href="case.html?guide=heart:wenck" target="_blank" rel="noopener">the case of the beats that get stuck</a>.
+
+## Mistakes around a quiet heart attack | g2=Her heart, 3D
+err: "She has no pain, so it must be a small one" | Pain measures the nerves and not the damage. Her troponin is 160 times above the limit, and a whole wall stands still | Judge the size by the EKG, the ultrasound and the pressure
+err: The glucose is treated first, and the EKG comes "when she is stable" | Insulin does not open an artery. Every quarter of an hour costs muscle at the living border | The insulin can run while she is being driven to the catheter
+err: The dye is refused because of her kidneys | Her kidneys suffer more from a weak heart than from a small amount of dye. A closed artery can end her life today | Use as little dye as possible, give no painkillers of the ibuprofen kind, and measure the creatinine again on the next two days
+err: "Her pain is zero, so she is doing well" in the evening report | It is true, and it says nothing | Report pulse, pressure, rhythm, murmur and EKG
+
+? A 69-year-old man with diabetes felt sick 15 hours ago. Now he feels better and wants to go home. His EKG still shows a line raised by 3 mm in II, III and aVF, his pressure is 124/76 mmHg, and his lungs are clear. What is best? | He feels better now | g4@heart:normal=A healthy heart, to compare
++ The catheter now, although nothing hurts || Fifteen hours lie in the window in which opening the artery is still reasonable. Among people who came between 12 and 48 hours a smaller part of the heart was dead in the end.
+- Tablets and a bed, because the 12 hours are over || The border is not a wall. After 12 hours less is saved, but it is still more than nothing.
+- A medicine that dissolves the clot || It works best in the first hours, and after that an old clot resists it while the danger of bleeding stays. It is meant for places that no catheter can reach in time.
+- Wait until pain comes back, because this would show living muscle || He did not have much pain at the beginning either. You would wait for a signal that his nerves cannot send.
+
+? The balloon has just opened the artery of your patient. Within seconds her pulse falls from 54 to 36 and her pressure to 74/40 mmHg. She turns gray. What comes first? | Within seconds | g0=Her heart, 3D
++ Atropine and fluid, and tell the cardiologist || The fresh blood has set off the reflex of the vagus nerve. It was expected, the syringe is ready, and it usually passes within minutes.
+- Close the artery again with the balloon || The open artery is what she came for. The reflex can be treated while the blood flows.
+- A beta blocker, to protect the heart muscle || It would slow her pulse of 36 even more.
+- Nothing, because this always passes by itself || It passes in some people. At 74/40 and with a gray face she does not have the time to find out whether she is one of them.
+
+# Sugar and feet
+## 312: half old, half alarm | endocrine/insulin-dka/0=Sugar waits outside
+Is 312 mg/dL simply "her diabetes"? You can find out with one number that is already in the chart. The A1c shows how much sugar has stuck to the red blood pigment in the last three months, and it can be turned into an average glucose [eagluc08].
+sum: Her average in the last three months | 28.7 × 9.4 − 46.7 = 223 mg/dL | This is what she is used to
+sum: Today compared with her average | 312 ÷ 223 = 1.4 | 1.0 would be an ordinary day. Everything above it comes from today
+So about 90 mg/dL have been added by the heart attack itself. In danger the body sends out epinephrine and cortisol. They order the liver to release sugar, and they make the cells deaf to insulin.
+This second part is a measure of the alarm. In 41,096 people who were treated with a catheter, more died, and more had another heart attack or a stroke, the further the glucose was above their own average [stressr26].
+tip: Remember it for the time at home. A glucose that is suddenly high without a reason can be the only sign that something serious is going on.
+
+## Bring it down, but not too far | endocrine/insulin-dka/1=Insulin opens the gates
+Insulin through a pump is safe, if you respect two limits.
+num: 180 mg/dL | the value at which insulin is started or increased, when it was reached twice within a day | Above it, sugar pulls water into the urine and weakens the white blood cells | adahospital26
+num: 140 to 180 mg/dL | the goal in intensive care. On a normal ward it is 100 to 180 | A stricter goal brings more low values | adahospital26
+num: Below 70 mg/dL | too low. Stop the pump, give sugar, measure again after 15 minutes | The heart muscle and the brain run short, and the heart can fall out of rhythm | adahospital26
+Her kidneys add a danger. They normally remove a part of the insulin, and at one third of their strength each unit works longer. Insulin also pushes potassium into the cells, so her 5.0 will fall. Measure both, the glucose every hour and the potassium every four.
+Does a low value kill? In 7,820 people with a heart attack and a high glucose, a low value that came <b>without</b> insulin was a bad sign: 18 of 100 died, compared with 9 of 100. When insulin had caused it, about 10 of 100 died with a low value and without one [lowsugmi09]. So the low value is often the messenger of a very sick body. And remember that she may not feel it, because the same worn nerves give the warning of sweat and trembling.
+
+## Two kidneys with a third of their strength | renal/ckd/1=Lost filters (example)
+"Creatinine 1.6" sounds harmless, because the usual limit is close to 1. The number is misleading. It comes from muscle, and a woman of 71 has less muscle than a young man. Work out what it means for her.
+sum: What her filters still do (eGFR, formula of 2021) | 34 mL a minute for 1.73 m² | Usual: above 60, and about 100 when young. Between 30 and 44 is called stage 3b [kidform21]
+sum: For the dose of medicines (Cockcroft-Gault) | (140 − 71) × 72 kg × 0.85 ÷ (72 × 1.6) = 37 mL a minute | The labels of many medicines use this older formula
+table: What she takes | What to do now
+row: Gabapentin, for the burning in her feet | It leaves the body only through the kidneys. At 30 to 59 mL a minute the label allows 400 to 1,400 mg a day, divided into two doses [gabalab26]. Too much makes her sleepy and dizzy, and she falls
+row: Lisinopril | It protects heart and kidneys, and it raises potassium. It waits until pressure, creatinine and potassium have been measured again after the dye
+row: Atorvastatin | Up to 80 mg. The kidneys do not matter here
+row: Insulin | Less than at home while she eats little
+row: Ibuprofen and naproxen, from the drugstore | Never again. They narrow the vessel that feeds the filters
+The picture shows kidneys that are worse than hers, with a filtration of 20.
+
+## One tablet for heart, kidneys and sugar | x:mol/sglt2-3~heartkid=The pump is plugged
+Her filters let sugar through, and a pump in the next part of the tube carries it back into the blood. Empagliflozin plugs this pump. Sugar and some salt leave with the urine, the filters work under less pressure, and the heart has less fluid to move.
+Does it help after a heart attack? The study with 6,522 people missed its main goal, which was fewer deaths or first stays for a weak heart. But when all stays are counted, people with diabetes or weak kidneys, as she has, were in the hospital for a weak heart less often: 98 times with the tablet and 144 times without it [empactkid25].
+how: It starts when she eats and drinks normally again, in a dose of 10 mg once a day ; The insulin is lowered a little at the same time, because both together can bring the glucose too low ; She stops it on days when she cannot eat or is vomiting, and at least 3 days before an operation. Without food the body can turn sour, even with a glucose below 250 ; She looks at her feet every day, because infections of the feet have to be found early with this tablet [empalab26]
+why: There is a second tablet for weak kidneys with diabetes, finerenone. Its label forbids the start when potassium is above 5.0 [finelab26]. She stands exactly at this limit, so it has to wait for a better value.
+
+## Feet that do not complain | g1@nervous-system:dpn=Worn nerves (example)
+She could have a nail in her shoe and not notice it. In the hospital the danger is the mattress. Her heels carry the weight of both legs, a healthy person moves them every few minutes because they begin to hurt, and she does not.
+how: Put a pillow under her calves, so that both heels hang free ; Look at heels, soles and the spaces between the toes once a day, with a lamp and a mirror ; For the first steps on the ward she wears her own closed shoes, never socks alone ; Test the feeling with a thin nylon thread that bends at 10 grams, and with a second test such as a tuning fork. Everybody with diabetes needs this once a year, and she needs it more often, because feet without feeling are looked at on every visit [adafeet26]
+Walking is still one of her best medicines. After every walk she takes off shoes and socks and looks for red spots. A spot that does not fade means that the shoe is wrong.
+
+## What her family should know | g5p=Her artery
+She lost ten hours because nobody knew what to look for. Next time her granddaughter will know. Write it on a card for the door of the refrigerator.
+table: What happens | What they do
+row: Suddenly very tired, sweaty or sick, or an ache in the back, jaw or arm | Measure the glucose at once
+row: The glucose is below 70 | Juice or sugar. If she is not well again after 15 minutes, call 911
+row: The glucose is normal or high | Call 911. Say: "She has diabetes and had a heart attack without pain"
+row: The glucose is far above her usual values and nobody knows why | Call her clinic on the same day. If she also feels ill, call 911
+Nobody drives her. In the ambulance the EKG is done on the way, and it is read before she arrives.
+Relatives who have diabetes too will ask whether their hearts should be tested while they feel well. In 1,123 people after five years it made no difference: 2.7 of 100 with the test and 3.0 of 100 without it had a heart attack or died of the heart [diad09]. Five studies together came to the same result [screen26]. Their money is better spent on tablets for blood pressure and cholesterol.
+tip: Let her say it in her own words before she goes home. "What will you do if you feel sick and sweaty again?" The right answer is a number with three digits.
+
+? On the second day you measure a glucose of 58 mg/dL in your patient. She is awake, reads the newspaper and says: "I feel fine." What do you do? | "I feel fine" | g3=Her heart, 3D
++ Give her 15 grams of sugar, and measure again in 15 minutes || The number is too low, even if she does not feel it. Her worn nerves no longer send the warning. Afterward you look for the reason, and you lower the insulin.
+- Measure again at noon, because she has no signs of a low glucose || Her nerves cannot give the signs. By noon she may be unconscious.
+- Call it an error of the meter, because she can read and talk || The brain of a person who is used to low values can work for a while at 58. An error is possible, but you may not rely on it while treatment is so simple.
+- Leave out the next insulin and do nothing else || This prevents the next low value and does nothing for this one. The insulin from this morning is still working.
+
+? The 66-year-old brother of your patient also has diabetes. He walks five miles a day and has no complaints. Now he is afraid and wants a stress test of his heart. What do you tell him? | Her brother is afraid | g1@heart:normal=A healthy heart, to compare
++ "Not while you feel well. Let us look at your pressure and cholesterol" || As long as he has no complaints, the test does not protect him, while the treatment of pressure, cholesterol and sugar does. He also has to know which signs mean that he must come at once.
+- "Yes, everybody with diabetes needs this test once a year" || It sounds careful. But it was tried, and the people who were tested did not clearly live longer or have fewer attacks.
+- "You walk five miles, so your heart is healthy" || It is a good sign and no proof. He needs treatment of what harms his arteries, even while he feels well.
+- "Let us do a catheter at once, so that we can be completely sure" || A catheter has risks of its own, and nobody has shown that it helps people without complaints.
+
+# Remember
+## Her case in one minute | g7p=With an open artery
+At six in the morning the right coronary artery of a retired school janitor of 71 closes. Twenty-five years of diabetes have worn out the nerves of her heart, so the great pain never comes. What she feels is tiredness, sweat, nausea and an ache between the shoulder blades, and she calls it indigestion. Ten hours later an EKG shows a raised line in II, III and aVF and a sunken one in aVL. She is still within twelve hours. The artery is opened, the pulse falls for a moment and then climbs to 72, and a part of her bottom wall is saved.
+Everything you needed was there from the beginning: age, diabetes, sweat without effort, and a pulse that was too slow for a sick stomach.
+
+## What you hand over | x:leads/atypmi~after-II-III-aVF=After the stent
+how: "71 years old, heart attack of the bottom wall, ten hours old when she came. Stent in the right coronary artery." ; "She had no chest pain. It was tiredness, nausea, sweat and an aching upper back. With any of these: EKG, at once." ; "Pulse 72, pressure 118/70. No beta blocker yet." ; "No murmur today. Please listen in every shift, the dangerous days for the valve are still ahead." ; "Glucose goal 140 to 180. She does not feel a low one, so measure." ; "Filtration 34. Creatinine and potassium tomorrow morning, lisinopril waits until then." ; "Heels free. She feels nothing in her feet."
+The second sentence is the one that protects her tonight. Say it first if you have time for only one.
+
+## What to take with you | g1=Her heart, 3D
+Pain is a messenger, and messengers get lost. In this case you have seen what remains when he does not arrive: the sweat, the nausea, the slow pulse, the glucose that suddenly climbs, and the EKG, which never depended on him.
+Compare her with three others. <a href="case.html?guide=heart:infstemi" target="_blank" rel="noopener">The farmer with the low pressure</a> has the same artery closed, but nearer to its beginning, and she needs fluid. <a href="case.html?guide=heart:antstemi" target="_blank" rel="noopener">The truck driver</a> has all the pain that is missing here. And <a href="case.html?guide=heart:nstemi" target="_blank" rel="noopener">the woman whose pain came three times</a> also has diabetes and weak kidneys, and she still felt every attack.
+
+? A 78-year-old man had a new hip put in yesterday and receives strong painkillers through a pump. This morning he is pale, sweaty and sick. His pulse is 48, his pressure is 102/60 mmHg, and his glucose is 131 mg/dL. He says that nothing hurts. What do you do first? | Nothing hurts, one day after the operation | g3@heart:normal=A healthy heart, to compare
++ A 12-lead EKG within ten minutes || Here it is not diabetes that silences the nerves but the pump. Sweat, nausea and a slow pulse in a man of 78 can be a closed artery, and the EKG shows it without asking him.
+- A medicine against nausea, because painkillers often cause it || They do cause nausea. They do not make a person pale and sweaty with a pulse of 48, and the more dangerous reason has to be ruled out first.
+- A bag of fluid, because he has lost blood || Blood loss makes the pulse fast. His is slow, so this explanation does not fit.
+- Stop the pump and wait until he can feel pain again || It would take hours and bring him pain, and the test that gives the answer needs three minutes.
+
 === heart:wellens | 19
 # She wants to leave
 @patient
@@ -1368,17 +1659,17 @@ Two things in his history make the picture more serious than it looks. He has hi
 - "Wait, because a pulse of 88 shows that she is recovering" || Somebody who recovers becomes warm and dry as well, and she is neither.
 
 # One side is late
-## The left cable does not conduct | x:ekg/lbbb-heart=The left side is late
+## The left cable does not conduct | heart/lateside/0=Two cables, one silent
 Two cables switch the ventricles on. The right bundle runs to the right ventricle, and the left bundle runs to the larger left one. In a healthy heart the signal reaches both at the same time, so the whole pump is switched on within a tenth of a second.
 In him the left cable has not conducted for years. The signal takes the right cable alone, crosses the wall between the ventricles and then creeps through the left ventricle from one muscle cell to the next. That is far slower than a cable, and so his QRS is wide: about 0.15 seconds, while less than 0.12 is usual.
 This is called a left bundle branch block, and his old EKGs already show it. So the block is not what happened today. It is what hides the thing that happened today.
 
-## The right side starts, the left side follows | x:ekg/lbbb-pulse=The beat and the pulse
+## The right side starts, the left side follows | heart/lateside/1=Two halves of a beat
 Because the signal arrives from the right, the wall between the ventricles squeezes first, about 40 thousandths of a second after the QRS has begun [septum93]. At that moment the side wall of the left ventricle is still waiting, and it is pushed outward a little. When its own turn comes, the middle wall has already let go and gives way.
 So a part of each beat is lost between two walls that should have pulled together. A strong heart can afford this for many years. A heart that loses its front wall on the same day cannot.
 For you this has a second meaning. On the ultrasound the middle wall of such a person jerks strangely with every beat, also on a good day. That movement alone does not prove a heart attack. Look instead whether the front wall becomes thicker when it squeezes, because muscle without blood does not.
 
-## The aortic valve closes last | g3p=His four chambers
+## The aortic valve closes last | heart/lateside/2=The valves swap
 The second heart sound comes from two valves that close shortly after each other. Usually the aortic valve is first and the pulmonary valve second. A breath in draws more blood into the right heart, so the pulmonary valve closes later still, and the two sounds move apart.
 In him the left ventricle starts late and finishes late, which puts the aortic valve in second place. Now breathing does the opposite. When he breathes in, the two sounds melt into one, and when he breathes out, they separate.
 It is one of the few changes on an EKG that you can also hear. About two of three people with this block have it, and their QRS is wider than in the others [splits94].
@@ -1398,7 +1689,7 @@ So the question is no longer whether the line is raised. The question is whether
 - No P waves before the QRS || Missing P waves tell you about the atria. The second sound is made later, when the ventricles have finished.
 
 # Opposites
-## The rule of opposites | x:leads/r_lbbb-V1-V6=Only the block
+## The rule of opposites | heart/lateside/3=Opposites
 In this block the left ventricle is not only switched on in a strange order. It also recovers in a strange order, and that moves the line between the QRS and the T wave. The result is a rule that you can keep for life: the line lies on the side opposite to the QRS.
 table: Lead | The QRS in this block | The line after it, without a heart attack
 row: V1, V2, V3 | Deep, it points down | A little too high
@@ -1416,7 +1707,7 @@ Three points or more count as a heart attack. In the first two signs the line an
 num: 98 of 100 | people without a heart attack stayed below three points | So three points are almost never a false alarm | barcelo20
 num: 34 of 100 | people with a heart attack reached three points | So a low score does not clear anybody. This is the weak side of the old rule | barcelo20
 
-## Now his own EKG | x:leads/sgarb-I-aVL-V5-V6=His EKG
+## Now his own EKG | heart/lateside/4=Same side;x:leads/sgarb-I-aVL-V5-V6=His EKG
 Begin with the leads in which his QRS points up. These are I, aVL, V5 and V6. In a plain block the line behind it would lie low. In him it stands about 2 mm too high in I, aVL and V6, and more than 3 mm in V5. That is the first sign, and it alone is worth five points.
 how: Look at the QRS first and say it aloud: "up" or "down" ; Lay the edge of a sheet of paper on the flat piece between a T wave and the next P wave ; Go to the point where the QRS ends and the line begins ; Count the small boxes between the paper and the line. One box is 1 mm ; Do it in I, aVL, V5 and V6, and then in V1 to V4 ; One single lead with the first sign is enough to call. You do not need a second one, and you do not need the sum
 
@@ -1496,7 +1787,7 @@ row: Oxygen out of habit | His saturation is 94%. It is given below 90% [acs25]
 row: Nitroglycerin without a second look | It can dry his lungs, and it also lowers the blood pressure. So first ask for tablets against erection problems, and stop below a systolic pressure of 90
 Have an eye on his kidneys too. His creatinine of 1.2 mg/dL is good for 73, and the contrast dye will work on it today.
 
-## The artery opens, and the QRS stays wide | x:leads/sgarb~after-V1-V6=His EKG afterward
+## The artery opens, and the QRS stays wide | heart/lateside/5=Open, and still wide
 A wire passes the clot, a balloon presses it aside, and a stent holds the place open. Within minutes his pain fades. Compare what has changed.
 table: What you measure | Before | After
 row: Pulse | 96 | 84 a minute

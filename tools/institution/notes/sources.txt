@@ -1689,3 +1689,29 @@ milkasp17 | Datta, low-dose aspirin and breast milk, 7 women (J Hum Lact 2017) |
 milkasa26 | National Library of Medicine, LactMed: aspirin, low dose | https://www.ncbi.nlm.nih.gov/books/NBK501196/
 milkmeto26 | National Library of Medicine, LactMed: metoprolol | https://www.ncbi.nlm.nih.gov/books/NBK501156/
 sumalab26 | Sumatriptan tablets, US label | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1bf70380-8272-4c0d-8841-d39ef2772351
+respondinf95 | Burnett, who calls early and who calls late, 501 people (Am J Cardiol 1995) | https://pubmed.ncbi.nlm.nih.gov/7747681/
+mcswomen03 | McSweeney, what 515 women felt before a heart attack (Circulation 2003) | https://pubmed.ncbi.nlm.nih.gov/14597589/
+cpain21 | 2021 AHA/ACC guideline on chest pain | https://pubmed.ncbi.nlm.nih.gov/34709879/
+othersigns25 | Heart attacks with other signs, 43 studies, 1.7 million people (2025) | https://pubmed.ncbi.nlm.nih.gov/39584283/
+womensym20 | What women and men feel, 27 studies (J Am Heart Assoc 2020) | https://pubmed.ncbi.nlm.nih.gov/32363989/
+angthres90 | Ambepityia, pain that comes late in diabetes, 68 people (JACC 1990) | https://pubmed.ncbi.nlm.nih.gov/2295745/
+dannerve03 | Vinik, damaged nerves of the organs in diabetes (Diabetes Care 2003) | https://pubmed.ncbi.nlm.nih.gov/12716821/
+cardpain15 | Foreman, how the pain of the heart arises (Compr Physiol 2015) | https://pubmed.ncbi.nlm.nih.gov/25880519/
+ekgrule12 | Glickman, who needs an EKG at once, 3.6 million visits (Am Heart J 2012) | https://pubmed.ncbi.nlm.nih.gov/22424007/
+avlinf93 | Birnbaum, lead aVL in 107 heart attacks of the bottom wall (Eur Heart J 1993) | https://pubmed.ncbi.nlm.nih.gov/8432289/
+reflexreperf83 | Wei, a slow pulse when the artery opens, 41 people (Circulation 1983) | https://pubmed.ncbi.nlm.nih.gov/6825235/
+icelandmi12 | Schelbert, unknown scars in 936 hearts (JAMA 2012) | https://pubmed.ncbi.nlm.nih.gov/22948699/
+icelandmi18 | Acharya, ten years with an unknown scar, 935 people (JAMA Cardiol 2018) | https://pubmed.ncbi.nlm.nih.gov/30304454/
+bravetwo05 | BRAVE-2, an artery opened after 12 to 48 hours, 365 people (JAMA 2005) | https://pubmed.ncbi.nlm.nih.gov/15956631/
+latefr21 | Bouisset, people who come late in France, 1,077 people (JACC 2021) | https://pubmed.ncbi.nlm.nih.gov/34556314/
+eagluc08 | Nathan, from A1c to average glucose, 507 people (Diabetes Care 2008) | https://pubmed.ncbi.nlm.nih.gov/18540046/
+stressr26 | Glucose above the own average, 13 studies, 41,096 people (2026) | https://pubmed.ncbi.nlm.nih.gov/42674805/
+adahospital26 | American Diabetes Association, diabetes in the hospital, 2026 | https://diabetesjournals.org/care/article/49/Supplement_1/S339/163925/16-Diabetes-Care-in-the-Hospital-Standards-of-Care
+lowsugmi09 | Kosiborod, low glucose after a heart attack, 7,820 people (JAMA 2009) | https://pubmed.ncbi.nlm.nih.gov/19366775/
+gabalab26 | Gabapentin capsules, US label (Rising), 2026 | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=969cccfc-e56a-49da-9d36-47c0c3fad7f8
+empactkid25 | Empagliflozin after a heart attack, diabetes and kidneys, 6,522 people (2025) | https://pubmed.ncbi.nlm.nih.gov/40947857/
+empalab26 | Empagliflozin tablets (Jardiance), US label, 2026 | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=faf3dd6a-9cd0-39c2-0d2e-232cb3f67565
+finelab26 | Finerenone tablets (Kerendia), US label, 2026 | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=fc726765-5d5a-4d6e-b037-b847bda9fb7c
+adafeet26 | American Diabetes Association, nerves and feet, 2026 | https://pubmed.ncbi.nlm.nih.gov/41358886/
+diad09 | DIAD, a heart test without complaints, 1,123 people with diabetes (JAMA 2009) | https://pubmed.ncbi.nlm.nih.gov/19366774/
+screen26 | Heart tests without complaints in diabetes, 5 studies, 3,315 people (2026) | https://pubmed.ncbi.nlm.nih.gov/42831381/
