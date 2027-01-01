@@ -367,6 +367,9 @@ on: cabergoline | bromocriptine | dopamine agonist | ropinirole | pramipexole
 like: prolactin | pituit | hyperprolactin | hypogonad => In the pituitary gland the order means "make less prolactin". The level falls within days, and the tumor shrinks over weeks to months.
 like: neuroleptic | rigid => An antipsychotic has blocked these receptors, and the brain has lost control of the muscles and of the body heat. Bromocriptine switches them on again.
 
+= d2r-2~reward | Where dopamine docks | In the picture a medicine lies in the place of dopamine. Under cocaine, dopamine piles up here.
+see: The violet protein is a <b>receptor</b> for dopamine, the messenger that says "do this again". The medicine in the picture (risperidone) only holds the place. Cocaine blocks the pump that takes dopamine back, so dopamine returns to this place again and again. A small reward that comes at once speaks to the same place in a gentle way.
+
 = d2r-2~levodopa | The place of dopamine | In the picture a medicine fills the place of dopamine. In Parkinson disease this place stays empty.
 see: The violet protein is a <b>receptor</b> for the messenger dopamine, which the brain needs to start a movement. In Parkinson disease the cells that make dopamine die, and these places stay empty. Levodopa is the raw material: it gets into the brain, where dopamine is made from it. Carbidopa makes sure that this does not happen on the way, in the blood, where it only causes nausea. The medicine in the picture (risperidone) blocks the receptor. That is exactly what these patients must not get.
 on: levodopa
