@@ -75,7 +75,7 @@ no source was found or read, and places where the simulator and the text could d
 - That the ECMO tubes of a baby go in at the neck or at the heart has no cited source.
 - Wires, breastbone, central line, ECMO and the example strips belong to other, mostly grown-up patients. The pages say so where it matters.
 
-## heart:pmt
+## heart:pmt (pull request 620)
 
 - No cited source for: the usual ranges in the table, "a heart that leads itself is never perfectly even", the four jobs of the box as a table, the magnet rate of 85 to 100 with a full battery (simulator)
   and the lower rate with an old one, how to lay the magnet, a signal in the T wave as a small risk, Valsalva for 10 to 15 seconds, the clues of the look-alikes, how the specialist measures the way up,
@@ -89,3 +89,21 @@ no source was found or read, and places where the simulator and the text could d
 - The advice of six inches between a phone and the device was read through a web search only.
 - That his program against loops was switched off before is my reading of the simulator's treatment ("turn on PMT detection").
 - Pressures, cardiac index and SvO2 after the magnet and after the new settings come from the simulator.
+
+## heart:lvaneur
+
+- No cited source for: the usual ranges in the table, "a living outer layer holds the scar", the pull in the wall with its example numbers (the formula is pressure x radius ÷ (2 x thickness); his wall was never
+  measured), 15 mL for the part that stays in the bulge (example), "nothing can move a clot out of a scar faster", the smile, arms and sentence before the shock, the order of the steps of the shock,
+  the strained rim as the reason for the lifted ST segments (said as "one explanation"), the table "Five more witnesses", the clues of the look-alikes, why aspirin is the one that goes
+  ("his cardiologist says from which day"), no ibuprofen or naproxen, acetaminophen, the contrast of tiny bubbles, what he and his family have to know by heart.
+- Nobody counted how often a shock sets a clot in the left ventricle free: no study was found, and the page says so. "44 times" is an estimate that a review quotes.
+- His T waves and QRS complexes after the shock are drawn for this lesson (heart/ekg12.js, OLD): QS waves in V1 to V4, ST lifted by 1 to 2 mm, 9 ÷ 63 = 0.14. In the study of 2005 the average with a bulge was 0.16,
+  with a new heart attack 0.54. The rule was tested in only 16 people with a bulge.
+- How much of the wall is dead after 40 minutes to 24 hours comes from dogs (the page says so).
+- Rivaroxaban and apixaban for a clot in the left ventricle are outside the US label (the page says so for rivaroxaban; the label of apixaban was not read). The trial in the table was open and had 261 people.
+  An older study of 514 people found more strokes with the newer medicines than with warfarin (in the review lvtrev26); the page does not mention it.
+- The bleeding risk with aspirin on top comes from people who all had atrial fibrillation (the page says so).
+- "He should get the device before he goes home" follows the guideline of 2017 for VT without a passing cause. Whether the clot should be treated first for some days is not discussed.
+- The page on flecainide (CAST, 1991): the sums of the deaths (63 of 755, 26 of 743) are added up from the abstract. "Medicines that slow the signal make the circle close more easily" is said as one explanation; the study
+  calls the reason unknown. Moricizine, the third medicine of the trial, is not mentioned.
+- His body surface is taken as 1.8 m² (the picture shows 3.6 L a minute at a cardiac index of 2.0), so 4.3 L a minute after the shock is worked out, not given.
