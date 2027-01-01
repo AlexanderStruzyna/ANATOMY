@@ -13223,7 +13223,7 @@ S.push({id: 'emptyfist', sim: 'heart', lv: 'Organ', title: 'The empty fist: a bl
     ['Norepinephrine first in septic shock: the 2021 international guideline', P('34599691')],
     ['Drain the blocked bile duct: the Tokyo Guidelines 2018 bundles', P('29090868')],
   ],
-  steps: [{t: 'Years of pressure', d: '<b>What you see:</b> her heart before any of this began. Forty years of high blood pressure have made the walls evenly thick, and at the base, just under the aortic valve, the <b>septum</b> bulges into the way out. The room inside is small for her size. She has never had a symptom from it.<br><b>Why it matters:</b> this is the ground the whole thing is built on, and it is common in women in their seventies. The bulge does nothing at all until something makes the ventricle small and fierce.<br><b>Numbers:</b> the septum at the base is thicker than the rest of the wall; the chamber holds less than it should.'},
+  steps: [{t: 'Years of pressure', d: '<b>What you see:</b> her heart before any of this began. Twenty-five years of high blood pressure have made the walls evenly thick, and at the base, just under the aortic valve, the <b>septum</b> bulges into the way out. The room inside is small for her size. She has never had a symptom from it.<br><b>Why it matters:</b> this is the ground the whole thing is built on, and it is common in women in their seventies. The bulge does nothing at all until something makes the ventricle small and fierce.<br><b>Numbers:</b> the septum at the base is thicker than the rest of the wall; the chamber holds less than it should.'},
     {t: 'Slack and leaking', d: '<b>What you see:</b> what sepsis does to her blood vessels. A blocked, infected bile duct has filled her blood with the signals of infection. The small arteries let go and open wide, the capillaries leak fluid out into the tissues, and the veins, which normally hold most of the blood and hand it back, go slack and keep it.<br><b>Why it matters:</b> her pressure is low for three separate reasons at once, and only one of them is the heart. Filling the veins is what the first litre of fluid is for.<br><b>Numbers:</b> on arrival 72/44, pulse 132, central venous pressure 4 mmHg.'},
     {t: 'An almost empty fist', d: '<b>What you see:</b> the ventricle with little coming back into it. It fills badly, so at the end of each squeeze the walls come close to touching. The thick septum and the front <b>mitral leaflet</b>, which sit on opposite sides of the way out, are now only a few millimetres apart.<br><b>Why it matters:</b> an empty ventricle is the setting for everything that follows. The same heart, filled, has no blockage at all.<br><b>Numbers:</b> wedge pressure 17 mmHg but the ventricle still small; 21 mL leaves with each beat.'},
     {t: 'One step up on the epinephrine', d: '<b>What you see:</b> the drug reaching the <b>beta-1</b> receptors on the muscle cells. Calcium floods in, the walls squeeze harder and faster, and the chamber empties further and sooner. Everything the drug does is exactly what it is supposed to do.<br><b>Why it matters:</b> in almost every other shock this helps. Here it is the last thing the heart needs, and the team watching the monitor sees the pressure go the wrong way each time the rate goes up.<br><b>Numbers:</b> the rate climbs to 132 and the pressure falls.'},
@@ -13481,7 +13481,7 @@ S.push({id: 'emptyfist', sim: 'heart', lv: 'Organ', title: 'The empty fist: a bl
     const PX = sh(8, 630), PW = sh(242, 344), PY = sh(16, 252);
     if (n === 0) {                                                        // years of pressure
       const H = lax(374, 338, 1.45, {ef: .65, fill: 1, sept: 24, free: 13});
-      LB(H.sepx, H.Y(.34), sh('Evenly thick walls, from forty years of pressure', 'Thick walls'), 96, 500, {fs: 14, col: am});
+      LB(H.sepx, H.Y(.34), sh('Evenly thick walls, from years of pressure', 'Thick walls'), 96, 500, {fs: 14, col: am});
       LB(H.SCx + 4, H.SCy, sh('The septum bulges into the way out', 'The septum bulges'), 470, 126, {fs: 14, col: rd});
       LB(H.mid[0], H.mid[1] + 18, sh('A small room inside', 'A small room'), 466, 520, {fs: 14, col: bl});
       panel(PX, PY, PW, [[sh('Wall 14 mm, septum at the base 17 mm', 'Wall 14, septum 17 mm'), am],
@@ -13581,6 +13581,472 @@ S.push({id: 'emptyfist', sim: 'heart', lv: 'Organ', title: 'The empty fist: a bl
       [['Vasopressin 0.03 units/min', vi], ['Phenylephrine running', bl], ['108/66, pulse 102', g1], ['42 mL a beat, 4.3 L/min', g1], ['Gradient about 30 mmHg', am]],
       [['Esmolol, a small dose', g1], ['116/66, pulse 84', g1], ['56 mL a beat, 4.7 L/min', g1], ['Gradient about 10 mmHg', g1], ['Echo repeated after each change', wt]],
       [['Stent through the blocked duct', g1], ['Antibiotics running', g1], ['Lactate 1.4 mmol/L', g1], ['Pressors coming down', g1], ['Output 4.7 L/min', g1]]][n];
+    G.readout(620, 262, 356, G.clean ? R.slice(0, 3) : R, 15);
+  }
+});
+
+S.push({id: 'rustedwall', sim: 'heart', lv: 'Cell', title: 'The rusted wall: a lifetime of iron in the heart muscle',
+  zin: 'myo-ap', zout: 'organ',
+  kw: /h(a)?emochromatos|iron overload|C282Y|hepcidin|ferritin|T2\*|deferoxamine|deferiprone|phlebotom/i,
+  src: [['Why the gate stays open: hepcidin, ferroportin and the HFE gene (2026 review)', P('43079175')],
+    ['T2* on MRI measures the iron in the heart: under 20 ms is loaded, under 10 ms is severe', P('11913479')],
+    ['Deferoxamine and deferiprone together clear heart iron faster than either alone', P('17372174')],
+    ['Bleeding first, drugs added when the heart is failing: the European guideline', P('37409332')],
+  ],
+  steps: [{t: 'The gate, and the hand on it', d: '<b>What you see:</b> the lining of the gut. Iron from food is carried into the cell at the top and leaves at the bottom through a single door, <b>ferroportin</b>, the only way out of any cell in the body. The liver watches the stores and sends a small hormone, <b>hepcidin</b>, which sits on that door and takes it away.<br><b>Why it matters:</b> the body has no way to throw iron out. Absorption is the only tap, and hepcidin is the hand on it.<br><b>Numbers:</b> about 1 to 2 mg in a day, as much as is lost in skin, gut and blood.'},
+    {t: 'His gene: two copies of C282Y', d: '<b>What you see:</b> the same lining in a man who inherited the <b>C282Y</b> change in the HFE gene from both parents. One letter in the gene swaps a cysteine for a tyrosine, the sensing protein never folds properly, and the liver hardly makes hepcidin. With almost no hand on the door, the gate stays wide open.<br><b>Why it matters:</b> nothing about the food is unusual. The tap is simply never turned down.<br><b>Numbers:</b> 2 to 4 mg a day instead of 1 to 2. A small surplus, every day, for decades.'},
+    {t: 'Forty years of a small surplus', d: '<b>What you see:</b> where the surplus has gone. A few extra milligrams a day for forty years leave 15 to 20 grams too much iron in the body, against the 3 to 4 grams a healthy adult carries. It settles in the liver first, then the pancreas, the pituitary, the second and third <b>knuckles</b>, and the skin, which turns gray-bronze.<br><b>Why it matters:</b> the diabetes, the sore knuckles, the lost libido and the tan are all the same illness as his heart failure, and they usually arrive first.<br><b>Numbers:</b> ferritin 3,900 ng/mL. A healthy man carries 3 to 4 g of iron in all.'},
+    {t: 'The carrier is full', d: '<b>What you see:</b> iron travelling in the blood. It is meant to ride on <b>transferrin</b>, which has two seats and hands it over safely at the cell door. His transferrin is 88% full, so the spare iron rides free, and free iron slips into heart muscle cells through the <b>calcium channels</b> in their wall, by the same door calcium uses.<br><b>Why it matters:</b> this is why the heart fills up at all. Nothing is carrying the iron there on purpose; it gets in through a door meant for something else.<br><b>Numbers:</b> transferrin saturation 88%. Over 45% with a high ferritin is the signal to test the gene.'},
+    {t: 'Rust inside the cell', d: '<b>What you see:</b> a heart muscle cell with iron loose inside it. Free iron turns ordinary by-products into <b>radicals</b>, which tear the inner folds of the mitochondria, damage the store that handles calcium, and leave the fibers stiff and slow to let go. The outer layer of the wall loads first, which is why the earliest sign on MRI sits there.<br><b>Why it matters:</b> this is not scar, and at this stage it is not permanent. A cell that has its iron taken away can work again.<br><b>Numbers:</b> the damage begins long before the ejection fraction moves.'},
+    {t: 'His heart, the day he came in', d: '<b>What you see:</b> all four chambers. The walls are stiff and weak rather than wide and floppy, so the room inside is only a little bigger than it should be, while both collecting chambers are clearly stretched, and the rhythm has gone to <b>atrial fibrillation</b>.<br><b>Why it matters:</b> an iron-loaded heart starts stiff and becomes weak, and the wiring suffers alongside the muscle. The small, low complexes on the monitor belong to the same problem.<br><b>Numbers:</b> AF at 106, 102/62, ejection fraction 35%, 39 mL a beat from a chamber of 112 mL, CVP 14, wedge 22, output 4.2 L/min.'},
+    {t: 'A bright heart and a dark one', d: '<b>What you see:</b> the scan that settles it. Iron makes the MRI signal fade quickly, so the measurement is how long the signal takes to fall: <b>T2*</b>. A healthy heart stays bright past 20 milliseconds; his is dark by 8, and his liver is darker still.<br><b>Why it matters:</b> ferritin says how much iron is in the body; only this says how much is in the heart, and it is the number that follows the treatment.<br><b>Numbers:</b> T2* over 20 ms is normal, under 20 ms is loaded, under 10 ms is severe. His is 8 ms.'},
+    {t: 'One pint at a time', d: '<b>What you see:</b> the simplest treatment there is. A unit of blood carries about <b>250 mg</b> of iron out with it. Taking one a week leaves the marrow short, so it reaches into the stores for iron to build new red cells, and the stores come down.<br><b>Why it matters:</b> it costs almost nothing and it is the first treatment in every guideline. Fifteen to twenty grams at 250 mg a week is one to two years of weekly visits.<br><b>Numbers:</b> 500 mL a week until ferritin is 50 to 100 ng/mL.'},
+    {t: 'Two drugs, two places', d: '<b>What you see:</b> iron-binding drugs added because his heart is already failing and a year is too long to wait. <b>Deferoxamine</b> runs into a vein and mops up iron in the blood; it is too big to enter a cell. <b>Deferiprone</b> is small, goes inside the heart muscle cell, takes the loose iron there and hands it over. The urine turns reddish with the iron leaving.<br><b>Why it matters:</b> bleeding comes first and the drugs are added, not swapped in. Deferiprone can wipe out white cells, so the blood count is checked every week.<br><b>Numbers:</b> the two together clear heart iron faster than either alone.'},
+    {t: 'A year later', d: '<b>What you see:</b> the same heart after a year of weekly bleeding and chelation. The walls move again, the chambers are near normal, the collecting chambers have come down, and he is back in a normal rhythm.<br><b>Why it matters:</b> this is the part worth remembering. Of all the muscle diseases that fill a heart with something, this is the one that can be taken out again, and the heart recovers with it if it is caught before the scar sets in.<br><b>Numbers:</b> sinus 72, 116/70, ejection fraction 58%, 77 mL a beat from 133 mL, CVP 6, wedge 10, output 5.5 L/min.'},
+  ],
+  draw(G) { const c = G.ctx, T = G.TAU, D = this.D = this.D || {step: -1, at: 0};
+    if (D.step !== G.step) { D.step = G.step; D.at = G.t; }
+    const since = G.t - D.at, n = G.step, sh = (a, b) => G.narrow ? b : a,
+      cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lp = (a, b, u) => a + (b - a) * u,
+      hs = i => { const v = Math.sin(i * 127.1 + 11.7) * 43758.5; return v - Math.floor(v); },
+      ease = u => { const x = cl(u); return x * x * (3 - 2 * x); };
+    G.bg('#16110e', '#060403');
+    const LB = (x, y, t, lx, ly, o = {}) => G.label(x, y, t, lx, ly, G.clean ? Object.assign({}, o, {fs: (o.fs || 15) * 1.32}) : o);
+    const wt = '#e8eef4', g1 = '#5fe08a', rd = '#ff7a6a', am = '#ffd9a0', bl = '#9fd8ff', vi = '#c9a1e8',
+      IR = '#c9722f', IRD = '#7a3a12', MUS = '#a8303d';
+    const panel = (x, y, w, lines, ttl, col) => { const h = 22 + lines.length * 22 + (ttl ? 16 : 0);
+      c.fillStyle = 'rgba(8,10,18,.92)'; c.beginPath(); c.roundRect(x, y, w, h, 10); c.fill(); G.taken(x, y, w, h);
+      c.strokeStyle = G.rgba(col, .5); c.lineWidth = 1.5; c.stroke();
+      if (ttl) G.text(x + 12, y + 22, ttl, {al: 'left', fs: 12, col: col, raw: 1});
+      lines.forEach(([s, cc], i) => G.text(x + 12, y + (ttl ? 48 : 26) + i * 22, s, {al: 'left', fs: 13, col: cc || wt, raw: 1})); };
+    const tagt = (px, py, t, col, al, fs) => { const f = fs || 12,
+      bw = t.length * f * (G.clean ? .76 : .56) + 14, bh = f * (G.clean ? 1.5 : 1.25) + 8,
+      bx = al === 'right' ? px - bw + 7 : al === 'left' ? px - 7 : px - bw / 2;
+      c.fillStyle = 'rgba(6,8,16,.9)'; c.beginPath(); c.roundRect(bx, py - bh + 6, bw, bh, 6); c.fill();
+      G.text(px, py, t, {al: al, fs: f, col: col, raw: 1}); };
+    const arw = (x1, y1, x2, y2, col, w = 3) => { const a = Math.atan2(y2 - y1, x2 - x1), h = 7 + w;
+      c.strokeStyle = col; c.lineWidth = w; c.lineCap = 'round'; c.beginPath(); c.moveTo(x1, y1);
+      c.lineTo(x2 - Math.cos(a) * h * .6, y2 - Math.sin(a) * h * .6); c.stroke();
+      c.fillStyle = col; c.beginPath(); c.moveTo(x2, y2);
+      c.lineTo(x2 - Math.cos(a - .42) * h, y2 - Math.sin(a - .42) * h);
+      c.lineTo(x2 - Math.cos(a + .42) * h, y2 - Math.sin(a + .42) * h); c.closePath(); c.fill(); };
+    const ferr = (px, py, r, a = 1) => { const gd = c.createRadialGradient(px - r * .3, py - r * .3, r * .15, px, py, r);
+      gd.addColorStop(0, G.rgba('#ffb066', a)); gd.addColorStop(.55, G.rgba(IR, a)); gd.addColorStop(1, G.rgba(IRD, a));
+      c.fillStyle = gd; c.beginPath(); c.arc(px, py, r, 0, T); c.fill(); };
+    const hr = [106, 106, 106, 106, 106, 106, 106, 106, 106, 72][n], per = 60 / hr, ph = (G.t - D.at) % per,
+      sysT = Math.min(.3, per * .44), inSys = ph < sysT, sq = inSys ? Math.sin(cl(ph / sysT) * Math.PI) : 0;
+    // ---- the gut lining: iron in at the top, out through one door at the bottom ----
+    const gut = (x, y, w, h, hep) => {
+      c.fillStyle = '#23150f'; c.beginPath(); c.roundRect(x, y, w, h, 12); c.fill();
+      c.strokeStyle = 'rgba(200,170,140,.3)'; c.lineWidth = 1.6; c.stroke(); G.taken(x, y, w, h);
+      const cy0 = y + h * .30, cy1 = y + h * .76, cw = w * .52, cx0 = x + 42;
+      c.fillStyle = 'rgba(120,80,40,.18)'; c.fillRect(x + 1, y + 1, w - 2, cy0 - y - 14);      // the gut space
+      G.text(x + 16, y + 24, 'food in the gut', {al: 'left', fs: 12, col: '#d9c0a4', raw: 1});
+      const cell = (px, pw, main) => {
+        c.fillStyle = main ? '#6b4330' : '#53331f'; c.beginPath(); c.roundRect(px, cy0, pw, cy1 - cy0, 12); c.fill();
+        c.strokeStyle = main ? '#e3bb94' : 'rgba(200,160,120,.5)'; c.lineWidth = main ? 3 : 1.6; c.stroke();
+        c.fillStyle = 'rgba(40,20,12,.55)'; c.beginPath();
+        c.ellipse(px + pw * .8, (cy0 + cy1) / 2 + 6, 16, 12, 0, 0, T); c.fill();
+        for (let i = 0; i < 7; i++) { const bx = px + 10 + i * (pw - 20) / 6;                  // the brush border
+          c.strokeStyle = main ? '#e3bb94' : 'rgba(200,160,120,.5)'; c.lineWidth = 3; c.lineCap = 'round';
+          c.beginPath(); c.moveTo(bx, cy0 + 1); c.lineTo(bx + (hs(i) - .5) * 4, cy0 - 15); c.stroke(); }
+        if (main) for (let i = 0; i < 3; i++) { c.fillStyle = 'rgba(70,130,95,.6)'; c.beginPath();
+          c.ellipse(px + 26 + i * 34, cy1 - 26, 13, 8, .2, 0, T); c.fill(); } };
+      cell(cx0, cw, 1); cell(cx0 + cw + 10, 126, 0);
+      const DIN = cx0 + cw * .26, FP = cx0 + cw * .66;
+      c.fillStyle = '#7fb4d8'; c.beginPath(); c.roundRect(DIN - 17, cy0 - 7, 34, 15, 5); c.fill();
+      c.strokeStyle = 'rgba(10,30,48,.7)'; c.lineWidth = 1.6; c.stroke();
+      tagt(DIN, cy0 - 26, 'the way in', bl, 'center', 12);
+      const gap = lp(3, 15, 1 - hep);                                                          // the only way out
+      c.fillStyle = hep > .5 ? '#55685d' : '#7fe0a8';
+      c.beginPath(); c.roundRect(FP - gap - 15, cy1 - 9, 15, 20, 4); c.fill();
+      c.beginPath(); c.roundRect(FP + gap, cy1 - 9, 15, 20, 4); c.fill();
+      c.strokeStyle = 'rgba(10,40,24,.6)'; c.lineWidth = 1.4;
+      c.strokeRect(FP - gap - 15, cy1 - 9, 15, 20); c.strokeRect(FP + gap, cy1 - 9, 15, 20);
+      tagt(FP, cy1 + 34, sh('ferroportin, the only way out', 'ferroportin: the only way out'), g1, 'center', 12);
+      const lx = x + w - 88, ly = y + 50;                                                      // the liver, watching
+      c.fillStyle = '#7a5049'; c.beginPath();
+      c.moveTo(lx - 56, ly - 6); c.quadraticCurveTo(lx - 20, ly - 34, lx + 34, ly - 26);
+      c.quadraticCurveTo(lx + 58, ly - 20, lx + 52, ly + 6);
+      c.quadraticCurveTo(lx + 10, ly + 26, lx - 56, ly - 6); c.closePath(); c.fill();
+      c.strokeStyle = 'rgba(40,18,16,.8)'; c.lineWidth = 2; c.stroke();
+      tagt(lx, ly - 36, 'liver', am, 'center', 12);
+      const NH = hep > .5 ? 4 : 1;
+      for (let i = 0; i < NH; i++) { const u = cl((since - .2 - i * .32) / 1.3);                // hepcidin on the door
+        const hx = lp(lx - 10, FP + (i % 2 ? 22 : -22), u), hy = lp(ly + 16, cy1 + 16, u);
+        c.fillStyle = G.rgba('#c9a1e8', .45 + .55 * u); c.beginPath(); c.arc(hx, hy, 9, 0, T); c.fill();
+        c.strokeStyle = 'rgba(60,30,90,.7)'; c.lineWidth = 1.6; c.stroke(); }
+      tagt(lx, ly + 40, hep > .5 ? 'hepcidin' : 'almost no hepcidin', vi, 'center', 12);
+      const N = hep > .5 ? 7 : 15;                                                              // the iron moving through
+      for (let i = 0; i < N; i++) { const u = ((G.t * .24 + hs(i + 2)) % 1), px = lp(DIN, FP, u) + (hs(i) - .5) * 16;
+        const py = u < .4 ? lp(cy0 - 34, cy0 + 26, u / .4) : lp(cy0 + 26, cy1 + (u > .9 ? 34 : 4), (u - .4) / .6);
+        ferr(px, py, 6.5, u > .93 && hep > .5 ? .2 : 1); }
+      c.fillStyle = 'rgba(120,20,30,.55)'; c.fillRect(x + 1, cy1 + 36, w - 2, y + h - cy1 - 37); // the blood below
+      for (let i = 0; i < 5; i++) G.rbc(x + 54 + ((G.t * .12 + i / 5) % 1) * (w - 108), y + h - 20, 9, i, '#c0303a');
+      G.text(x + 16, y + h - 12, 'blood', {al: 'left', fs: 12, col: '#ff9e9e', raw: 1}); };
+
+    // ---- the gene: one letter, one amino acid ---------------------------------
+    const dna = (x, y, s, on) => {
+      c.save(); c.translate(x, y); c.scale(s, s);
+      for (let i = 0; i <= 40; i++) { const u = i / 40, a = u * 7 + G.t * .5, xx = -90 + u * 180;
+        c.strokeStyle = 'rgba(150,190,220,.55)'; c.lineWidth = 2;
+        if (i % 3 === 0) { c.beginPath(); c.moveTo(xx, Math.sin(a) * 22); c.lineTo(xx, -Math.sin(a) * 22); c.stroke(); }
+        c.fillStyle = '#8fc4e8'; c.beginPath(); c.arc(xx, Math.sin(a) * 22, 3, 0, T); c.fill();
+        c.beginPath(); c.arc(xx, -Math.sin(a) * 22, 3, 0, T); c.fill(); }
+      if (on) { c.fillStyle = '#ff7a6a'; c.beginPath(); c.arc(8, 0, 9, 0, T); c.fill();
+        c.strokeStyle = '#ffd9a0'; c.lineWidth = 2.4; c.beginPath(); c.arc(8, 0, 15, 0, T); c.stroke(); }
+      c.restore();
+      if (on) tagt(x + 8 * s, y - 26 * s, 'one letter changed', rd, 'center', 12); };
+
+    // ---- where the surplus settles --------------------------------------------
+    const body3 = (x, y, s, load) => {
+      const P = (a, b) => [x + a * s, y + b * s];
+      c.strokeStyle = 'rgba(190,210,230,.45)'; c.lineWidth = 2.2;
+      c.fillStyle = G.rgba('#a8764a', .12 + .3 * load);
+      c.beginPath(); c.arc(...P(0, -92), 22 * s, 0, T); c.fill(); c.stroke();                 // head
+      c.beginPath(); c.moveTo(...P(-10, -70)); c.lineTo(...P(10, -70)); c.stroke();           // neck
+      c.beginPath(); c.moveTo(...P(-36, -62));                                                 // trunk
+      c.quadraticCurveTo(...P(0, -74), ...P(36, -62));
+      c.quadraticCurveTo(...P(40, -10), ...P(31, 40)); c.lineTo(...P(-31, 40));
+      c.quadraticCurveTo(...P(-40, -10), ...P(-36, -62)); c.closePath(); c.fill(); c.stroke();
+      c.beginPath(); c.moveTo(...P(-36, -56)); c.quadraticCurveTo(...P(-56, -20), ...P(-60, 20)); c.stroke();
+      c.beginPath(); c.moveTo(...P(36, -56)); c.quadraticCurveTo(...P(56, -20), ...P(60, 20)); c.stroke();
+      c.beginPath(); c.moveTo(...P(-17, 40)); c.lineTo(...P(-21, 112)); c.stroke();
+      c.beginPath(); c.moveTo(...P(17, 40)); c.lineTo(...P(21, 112)); c.stroke();
+      const U = i => ease(cl((since - .4 - i * .28) / 1.1));
+      c.fillStyle = G.rgba(IR, .3 + .55 * U(0) * load); c.beginPath();                         // the liver
+      c.moveTo(...P(-31, -42)); c.quadraticCurveTo(...P(-14, -46), ...P(2, -38));
+      c.quadraticCurveTo(...P(4, -26), ...P(-10, -24)); c.quadraticCurveTo(...P(-27, -26), ...P(-31, -42));
+      c.closePath(); c.fill(); c.strokeStyle = G.rgba('#ffb066', .6 * U(0)); c.lineWidth = 1.6; c.stroke();
+      c.fillStyle = G.rgba(IR, .3 + .55 * U(1) * load); c.beginPath();                         // the pancreas
+      c.moveTo(...P(-2, -14)); c.quadraticCurveTo(...P(14, -18), ...P(26, -10));
+      c.quadraticCurveTo(...P(14, -6), ...P(-2, -8)); c.closePath(); c.fill(); c.stroke();
+      c.fillStyle = G.rgba(IR, .35 + .55 * U(2) * load); c.beginPath();                        // the pituitary
+      c.arc(...P(0, -86), 5 * s, 0, T); c.fill(); c.stroke();
+      c.strokeStyle = 'rgba(190,210,230,.45)'; c.lineWidth = 2.2;                              // the hand
+      c.beginPath(); c.ellipse(...P(-62, 28), 9 * s, 12 * s, .2, 0, T); c.stroke();
+      for (let i = 0; i < 2; i++) { c.fillStyle = G.rgba(IR, .35 + .55 * U(3) * load);
+        c.beginPath(); c.arc(...P(-65 + i * 7, 22), 3.6 * s, 0, T); c.fill(); c.stroke(); }
+      const LBL = [[-24, -34, 'liver', 'right', -54, -52], [22, -12, 'pancreas', 'left', 50, -4],
+        [0, -86, 'pituitary', 'left', 34, -100], [-64, 24, 'knuckles', 'right', -76, 48],
+        [0, -106, 'gray-bronze skin', 'left', 30, -126]];
+      LBL.forEach(([dx, dy, nm, al, lx, ly], i) => { c.strokeStyle = 'rgba(200,160,120,.35)'; c.lineWidth = 1.2;
+        c.beginPath(); c.moveTo(...P(dx, dy)); c.lineTo(...P(lx * .95, ly)); c.stroke();
+        tagt(...P(lx, ly + 4), nm, i === 4 ? '#d9a878' : am, al, 12); }); };
+
+    // ---- iron in the blood: transferrin full, the spare slips in ---------------
+    const carrier = (x, y, w, h) => {
+      const bh = h * .46;
+      c.fillStyle = 'rgba(96,16,24,.55)'; c.beginPath(); c.roundRect(x, y, w, bh, 12); c.fill();
+      c.strokeStyle = 'rgba(255,140,140,.3)'; c.lineWidth = 1.4; c.stroke(); G.taken(x, y, w, h);
+      G.text(x + 14, y + 22, 'blood', {al: 'left', fs: 12, col: '#ff9e9e', raw: 1});
+      for (let i = 0; i < 6; i++) G.rbc(x + 40 + ((G.t * .08 + i / 6) % 1) * (w - 80),
+        y + 30 + hs(i) * (bh - 60), 15, i, '#b0262f');
+      for (let i = 0; i < 4; i++) { const u = ((G.t * .09 + i / 4) % 1), px = x + 54 + u * (w - 108),
+        py = y + bh * .48 + Math.sin(u * 5 + i) * bh * .2, full = i < 3;
+        c.fillStyle = '#d8a86a'; c.beginPath();                                                // transferrin, two seats
+        c.moveTo(px - 32, py); c.bezierCurveTo(px - 32, py - 22, px - 8, py - 20, px, py - 14);
+        c.bezierCurveTo(px + 8, py - 20, px + 32, py - 22, px + 32, py);
+        c.bezierCurveTo(px + 32, py + 22, px + 8, py + 20, px, py + 14);
+        c.bezierCurveTo(px - 8, py + 20, px - 32, py + 22, px - 32, py); c.closePath(); c.fill();
+        c.strokeStyle = 'rgba(70,40,14,.6)'; c.lineWidth = 1.5; c.stroke();
+        c.fillStyle = 'rgba(30,18,10,.55)';
+        [[-14, 1], [14, full]].forEach(([dx, has]) => { c.beginPath(); c.arc(px + dx, py, 8, 0, T);
+          if (has) ferr(px + dx, py, 7.5); else c.fill(); }); }
+      tagt(x + w * .5, y + bh - 14, sh('88% of the seats are taken', '88% taken'), am, 'center', 12);
+      const my = y + h * .6;                                                                    // the heart cell below
+      c.fillStyle = '#7c1f29'; c.beginPath(); c.roundRect(x + 26, my, w - 52, h - (my - y) - 4, 18); c.fill();
+      c.strokeStyle = '#e0a0a0'; c.lineWidth = 3.4; c.stroke();
+      for (let i = 0; i < 4; i++) { const fy = my + 40 + i * 25;
+        c.strokeStyle = 'rgba(210,220,232,.45)'; c.lineWidth = 5.5; c.lineCap = 'round';
+        c.beginPath(); c.moveTo(x + 54, fy); c.lineTo(x + w - 116, fy); c.stroke();
+        c.fillStyle = 'rgba(91,134,196,.75)'; c.beginPath(); c.roundRect(x + w * .36, fy - 6, 74, 12, 6); c.fill(); }
+      c.fillStyle = 'rgba(40,10,14,.6)'; c.beginPath(); c.ellipse(x + w - 84, my + 62, 22, 15, 0, 0, T); c.fill();
+      G.text(x + 46, my + 22, 'heart muscle cell', {al: 'left', fs: 12, col: '#ffc9c9', raw: 1});
+      for (let i = 0; i < 3; i++) { const gx = x + 140 + i * (w - 280) / 2;                     // the calcium doors
+        c.fillStyle = '#6fc3ff'; c.beginPath();
+        c.moveTo(gx - 19, my + 16); c.lineTo(gx - 10, my - 14); c.lineTo(gx + 10, my - 14); c.lineTo(gx + 19, my + 16);
+        c.closePath(); c.fill(); c.strokeStyle = 'rgba(10,24,38,.7)'; c.lineWidth = 2; c.stroke();
+        for (let q = 0; q < 2; q++) { const u = ((G.t * .3 + i / 3 + q * .5) % 1);
+          ferr(gx + (hs(i + q) - .5) * 12, lp(my - 84, my + 62, u), 8.5, u > .92 ? .4 : 1); } }
+      tagt(x + w * .5, my - 34, sh('free iron, through the calcium doors', 'free iron: the calcium doors'), IR, 'center', 12); };
+
+    // ---- rust inside one cell --------------------------------------------------
+    const rust = (x, y, w, h) => {
+      c.fillStyle = '#7c1f29'; c.beginPath(); c.roundRect(x, y, w, h, 24); c.fill();
+      c.strokeStyle = '#e0a0a0'; c.lineWidth = 4; c.stroke(); G.taken(x, y, w, h);
+      for (let i = 0; i < 4; i++) { const fy = y + 34 + i * (h - 64) / 3;                      // the fibers
+        c.strokeStyle = 'rgba(210,220,232,.75)'; c.lineWidth = 6; c.lineCap = 'round';
+        c.beginPath(); c.moveTo(x + 26 + sq * 8, fy); c.lineTo(x + w - 150 - sq * 8, fy); c.stroke();
+        c.fillStyle = '#5b86c4'; c.beginPath(); c.roundRect(x + w * .3, fy - 6, 90, 12, 6); c.fill(); }
+      for (let i = 0; i < 3; i++) { const mx = x + 62 + i * 120, my = y + h - 56;              // torn mitochondria
+        c.fillStyle = '#3f6f52'; c.beginPath(); c.ellipse(mx, my, 34, 21, .1, 0, T); c.fill();
+        c.strokeStyle = '#9fe0b8'; c.lineWidth = 2; c.stroke();
+        const tear = ease(cl((since - .5 - i * .3) / 1.6));
+        c.strokeStyle = G.rgba('#9fe0b8', .8 - .5 * tear); c.lineWidth = 2;
+        for (let k = 0; k < 4; k++) { const fx = mx - 22 + k * 15;
+          c.beginPath(); c.moveTo(fx, my - 15 + tear * 4 * (k % 2 ? 1 : -1));
+          c.lineTo(fx + 7 * (1 - tear), my + 15 - tear * 4); c.stroke(); }
+        if (tear > .4) { c.strokeStyle = G.rgba(rd, tear); c.lineWidth = 2.6;
+          c.beginPath(); c.moveTo(mx - 16, my - 18); c.lineTo(mx + 6, my + 2); c.stroke(); } }
+      tagt(x + 92, y + h - 8, 'torn inner folds', g1, 'center', 12);
+      for (let i = 0; i < 16; i++) { const u = ((G.t * .2 + hs(i + 5)) % 1);                   // loose iron and radicals
+        const px = x + 30 + hs(i) * (w - 60), py = y + 24 + ((hs(i + 9) + u * .3) % 1) * (h - 48);
+        ferr(px, py, 5); if (i % 3 === 0) { c.strokeStyle = G.rgba('#ffd166', .5 + .5 * Math.sin(G.t * 7 + i));
+          c.lineWidth = 2; c.beginPath(); c.arc(px + 12, py - 9, 5, 0, T); c.stroke(); } }
+      const sr = x + w - 116;                                                                  // the calcium store
+      c.strokeStyle = '#c9a1e8'; c.lineWidth = 7; c.lineCap = 'round';
+      c.beginPath(); c.moveTo(sr, y + 30); c.quadraticCurveTo(sr + 52, y + h / 2, sr, y + h - 34); c.stroke();
+      for (let i = 0; i < 4; i++) { const u = i / 3, py = lp(y + 36, y + h - 40, u);
+        G.dot(sr + 30 + Math.sin(u * 3) * 14, py, 4, G.rgba('#e8d6ff', .45 + .3 * Math.sin(G.t * 3 + i))); }
+      tagt(x + w - 54, y + 18, 'calcium store', vi, 'center', 12); };
+
+    // ---- all four chambers -----------------------------------------------------
+    const fourch = (cx, cy, s, o) => {
+      const k = s * 2.2, ef = o.ef ?? .6, la = o.la ?? 1, fill = o.fill ?? 1,
+        yB = cy - 14 * k, yT = yB - (30 + 12 * (la - 1)) * k, yA = cy + 46 * k,
+        sw = 4.5 * k, tL = (o.tL ?? 10) * k, tR = 4.5 * k,
+        CLV = (o.clv ?? 24) * k * fill * (1 - .5 * sq * ef), CRV = (o.crv ?? 18) * k * fill * (1 - .42 * sq * ef),
+        g = u => Math.pow(Math.max(0, 1 - Math.pow(u, 2.7)), .5), Y = u => lp(yB, yA, u),
+        LVc = u => cx + sw + CLV * g(u), RVc = u => cx - sw - CRV * g(u) * (1 - .15 * u),
+        XR = LVc(0) + tL, XL = RVc(0) - tR, aR = XR - 3 * k, aL = XL + 3 * k, N = 24;
+      c.beginPath(); c.moveTo(aR, yB);                                                         // one silhouette
+      c.bezierCurveTo(aR + 2 * k, yT + (yB - yT) * .25, aR - 2 * k, yT, aR - 13 * k, yT);
+      c.quadraticCurveTo(cx, yT - 5 * k, aL + 13 * k, yT);
+      c.bezierCurveTo(aL + 2 * k, yT, aL - 2 * k, yT + (yB - yT) * .25, aL, yB);
+      c.lineTo(XL, yB);
+      for (let i = 1; i <= N; i++) c.lineTo(RVc(i / N) - tR, Y(i / N));
+      c.quadraticCurveTo(cx, yA + 13 * k, LVc(1) + tL, yA);
+      for (let i = N; i >= 0; i--) c.lineTo(LVc(i / N) + tL, Y(i / N));
+      c.closePath();
+      const mg = c.createLinearGradient(XL, 0, XR, 0);
+      mg.addColorStop(0, '#8e2531'); mg.addColorStop(.5, '#b6414b'); mg.addColorStop(1, '#8e2531');
+      c.fillStyle = mg; c.fill();
+      c.save(); c.clip();
+      for (let i = 0; i < 52; i++) { const u = hs(i), si = hs(i + 7) < .45,
+        px = si ? lp(RVc(u) - tR, RVc(u), hs(i + 13)) : lp(LVc(u), LVc(u) + tL, hs(i + 13)), L = 4.2 * k;
+        c.strokeStyle = 'rgba(70,14,22,.4)'; c.lineWidth = 1.1 * k;
+        c.beginPath(); c.moveTo(px - L, Y(u) - 1); c.lineTo(px + L, Y(u) + 1); c.stroke(); }
+      if (o.iron) for (let i = 0; i < 20; i++) { const u = .04 + hs(i + 21) * .88, si = hs(i + 3) < .3;
+        ferr(si ? lp(RVc(u) - tR, RVc(u), hs(i + 5)) : lp(LVc(u) + tL * .15, LVc(u) + tL * .95, hs(i + 5)),
+          Y(u), 2.6 * k * .5, .75); }
+      c.restore();
+      c.strokeStyle = 'rgba(250,190,180,.25)'; c.lineWidth = 1.6; c.stroke();
+      const room = (path) => { c.beginPath(); path();
+        const cg = c.createRadialGradient(cx, cy, 3, cx, cy, 58 * k);
+        cg.addColorStop(0, '#5c0f18'); cg.addColorStop(1, '#22040a'); c.fillStyle = cg; c.fill();
+        c.strokeStyle = 'rgba(255,214,200,.5)'; c.lineWidth = 1.05 * k; c.stroke(); };
+      room(() => { c.moveTo(cx + sw, yB); for (let i = 1; i <= N; i++) c.lineTo(cx + sw, Y(i / N));
+        for (let i = N; i >= 0; i--) c.lineTo(LVc(i / N), Y(i / N)); c.closePath(); });
+      room(() => { c.moveTo(cx - sw, yB); for (let i = 1; i <= N; i++) c.lineTo(cx - sw, Y(i / N));
+        for (let i = N; i >= 0; i--) c.lineTo(RVc(i / N), Y(i / N)); c.closePath(); });
+      const AT = 3.4 * k;
+      room(() => c.roundRect(cx + 1.4 * k, yT + AT, aR - AT - cx - 1.4 * k, yB - yT - AT - 1.6 * k, [11 * k, 11 * k, 3 * k, 3 * k]));
+      room(() => c.roundRect(aL + AT, yT + AT, cx - 1.4 * k - aL - AT, yB - yT - AT - 1.6 * k, [11 * k, 11 * k, 3 * k, 3 * k]));
+      c.strokeStyle = 'rgba(60,10,18,.5)'; c.lineWidth = 2.4 * k;                               // the groove
+      c.beginPath(); c.moveTo(XL, yB); c.lineTo(XR, yB); c.stroke();
+      const op = inSys ? 0 : cl((ph - sysT) / .09);                                             // the valves
+      [[cx + sw, LVc(0), 0], [cx - sw, RVc(0), 4 * k]].forEach(([hA, hB, dy]) => {
+        const mid = (hA + hB) / 2, tip = op > .5 ? 15 * k : 5 * k;
+        [[hA, 1], [hB, -1]].forEach(([bx, dir]) => { c.fillStyle = '#f2e4cc';
+          const ex = op > .5 ? bx + dir * (Math.abs(mid - bx) * .3) : mid - dir * 1.5 * k;
+          c.beginPath(); c.moveTo(bx, yB + dy); c.quadraticCurveTo(lp(bx, ex, .6), yB + dy + tip * .7, ex, yB + dy + tip);
+          c.quadraticCurveTo(lp(bx, ex, .5) + dir * 2.2 * k, yB + dy + tip * .5, bx + dir * 1.6 * k, yB + dy);
+          c.closePath(); c.fill(); c.strokeStyle = 'rgba(120,92,64,.6)'; c.lineWidth = 1.1; c.stroke(); }); });
+      if (!inSys) [[cx + sw, LVc(0), 0], [cx - sw, RVc(0), 4 * k]].forEach(([hA, hB, dy]) =>
+        G.flow(5, 3, u => [(hA + hB) / 2 + Math.sin(u * 5) * 2 * k, lp(yB + dy - 16 * k, yB + dy + 32 * k, u)], .9,
+          (px, py, i) => G.rbc(px, py, 2.6 * k, i, '#e8302e')));
+      return {k, yB, yA, lv: [cx + sw + CLV * .5, cy + 8 * k], rv: [cx - sw - CRV * .5, cy + 4 * k],
+        la: [(cx + aR) / 2, (yT + yB) / 2], ra: [(aL + cx) / 2, (yT + yB) / 2],
+        apex: [cx, yA + 10 * k], wall: [LVc(.45) + tL * .55, Y(.45)]}; };
+
+    // ---- the scan: a bright heart, a dark one, and the fall of the signal ------
+    const scan = (x, y, w, h, dark, ttl) => {
+      c.fillStyle = '#05070a'; c.beginPath(); c.roundRect(x, y, w, h, 8); c.fill(); G.taken(x, y, w, h + 22);
+      c.save(); c.beginPath(); c.roundRect(x, y, w, h, 8); c.clip();
+      const cx0 = x + w * .5, cy0 = y + h * .46, R = Math.min(w, h) * .3, br = dark ? .3 : 1;
+      for (let i = 0; i < 300; i++) { const a = hs(i) * T, r = R * (.62 + .38 * hs(i + 3));     // a ring of muscle
+        const px = cx0 + Math.cos(a) * r * 1.12, py = cy0 + Math.sin(a) * r;
+        G.dot(px, py, 3.4, G.rgba(dark ? '#4a4038' : '#d8cfc2', (.25 + .5 * hs(i + 7)) * br)); }
+      c.strokeStyle = G.rgba('#efe6d8', .55 * br + .1); c.lineWidth = 2;
+      c.beginPath(); c.ellipse(cx0, cy0, R * 1.12, R, 0, 0, T); c.stroke();
+      c.beginPath(); c.ellipse(cx0, cy0, R * .62, R * .55, 0, 0, T); c.stroke();
+      c.fillStyle = '#04070b'; c.beginPath(); c.ellipse(cx0, cy0, R * .6, R * .53, 0, 0, T); c.fill();
+      c.fillStyle = G.rgba(dark ? '#3a322a' : '#b9ad9c', .5);                                   // the liver beside it
+      c.beginPath(); c.ellipse(x + w * .17, y + h * .84, w * .22, h * .16, .2, 0, T); c.fill();
+      G.text(x + w * .17, y + h * .84 + 5, 'liver', {fs: 11, col: dark ? '#8a7a68' : '#e4dbcc', raw: 1});
+      c.restore(); c.strokeStyle = 'rgba(180,200,220,.4)'; c.lineWidth = 1.4;
+      c.beginPath(); c.roundRect(x, y, w, h, 8); c.stroke();
+      G.text(x + w / 2, y + h + (G.clean ? 26 : 17), ttl, {fs: 13, col: dark ? am : bl, raw: 1}); };
+    const decay = (x, y, w, h) => {
+      c.fillStyle = 'rgba(8,10,18,.9)'; c.beginPath(); c.roundRect(x, y, w, h, 8); c.fill(); G.taken(x, y, w, h);
+      c.strokeStyle = 'rgba(180,200,220,.35)'; c.lineWidth = 1.4; c.stroke();
+      c.strokeStyle = 'rgba(150,180,210,.25)'; c.lineWidth = 1;
+      c.beginPath(); c.moveTo(x + 34, y + 12); c.lineTo(x + 34, y + h - 26); c.lineTo(x + w - 12, y + h - 26); c.stroke();
+      const f = (t, T2) => Math.exp(-t / T2), TM = 40;
+      [[20, bl, 'healthy: over 20 ms'], [8, am, 'his heart: 8 ms']].forEach(([T2, col, nm], i) => {
+        G.wave(x + 34, y + h - 26, w - 46, h - 40, u => f(u * TM, T2), col, 2.8);
+        const px = x + 34 + (T2 / TM) * (w - 46), py = y + h - 26 - f(T2, T2) * (h - 40);
+        c.fillStyle = col; c.beginPath(); c.arc(px, py, 4, 0, T); c.fill();
+        tagt(px + (i ? -8 : 8), py - 8, sh(nm, i ? '8 ms' : 'over 20 ms'), col, i ? 'right' : 'left', 12); });
+      G.text(x + w - 16, y + h - 8, sh('time for the signal to fade', 'signal fades'), {al: 'right', fs: 11, col: '#9fb0c4', raw: 1}); };
+
+    // ---- a unit of blood, and the marrow reaching into the stores --------------
+    const bleed = (x, y, s) => {
+      const fillu = ease(cl((since - .4) / 3.4));
+      c.fillStyle = 'rgba(190,150,120,.5)'; c.beginPath();                                      // the arm above
+      c.roundRect(x - 78 * s, y - 150 * s, 150 * s, 36 * s, 18 * s); c.fill();
+      c.strokeStyle = 'rgba(230,200,175,.55)'; c.lineWidth = 2; c.stroke();
+      c.strokeStyle = '#5b6fa8'; c.lineWidth = 6 * s;
+      c.beginPath(); c.moveTo(x - 70 * s, y - 128 * s); c.lineTo(x + 62 * s, y - 136 * s); c.stroke();
+      c.strokeStyle = '#cdd6de'; c.lineWidth = 3 * s;
+      c.beginPath(); c.moveTo(x - 4 * s, y - 140 * s); c.lineTo(x + 18 * s, y - 120 * s); c.stroke();
+      c.strokeStyle = '#8a3a42'; c.lineWidth = 4.5 * s; c.lineCap = 'round';
+      c.beginPath(); c.moveTo(x + 14 * s, y - 118 * s); c.quadraticCurveTo(x + 40 * s, y - 80 * s, x, y - 56 * s); c.stroke();
+      c.fillStyle = 'rgba(210,225,240,.16)'; c.strokeStyle = 'rgba(220,235,250,.7)'; c.lineWidth = 2;
+      c.beginPath(); c.roundRect(x - 38 * s, y - 54 * s, 76 * s, 104 * s, 11 * s); c.fill(); c.stroke();
+      c.fillStyle = '#8e1d26'; c.beginPath();
+      c.roundRect(x - 35 * s, y + 47 * s - 98 * s * fillu, 70 * s, 98 * s * fillu, 9 * s); c.fill();
+      for (let i = 0; i < 8; i++) ferr(x - 26 * s + hs(i) * 52 * s, y + 42 * s - 90 * s * fillu * hs(i + 4), 6 * s);
+      tagt(x, y + 74 * s, sh('one unit: 250 mg of iron', '250 mg of iron'), IR, 'center', 12);
+      const bx = x + 214 * s, by = y - 16 * s;                                                  // the bone and its marrow
+      c.fillStyle = '#ded0bc'; c.beginPath();
+      c.moveTo(bx - 42 * s, by - 86 * s); c.quadraticCurveTo(bx - 58 * s, by - 96 * s, bx - 56 * s, by - 72 * s);
+      c.lineTo(bx - 40 * s, by + 72 * s); c.quadraticCurveTo(bx - 56 * s, by + 96 * s, bx - 34 * s, by + 92 * s);
+      c.lineTo(bx + 36 * s, by + 92 * s); c.quadraticCurveTo(bx + 58 * s, by + 96 * s, bx + 42 * s, by + 72 * s);
+      c.lineTo(bx + 42 * s, by - 72 * s); c.quadraticCurveTo(bx + 58 * s, by - 96 * s, bx + 36 * s, by - 86 * s);
+      c.closePath(); c.fill(); c.strokeStyle = 'rgba(120,100,76,.7)'; c.lineWidth = 2; c.stroke();
+      c.fillStyle = '#7c1b24'; c.beginPath(); c.roundRect(bx - 28 * s, by - 74 * s, 56 * s, 150 * s, 14 * s); c.fill();
+      for (let i = 0; i < 9; i++) { const u = ((G.t * .2 + hs(i)) % 1);
+        G.rbc(bx - 18 * s + hs(i + 2) * 36 * s, by + 66 * s - u * 136 * s, 8 * s, i, '#e8302e'); }
+      tagt(bx + 16 * s, by + 132 * s, sh('the marrow builds new red cells', 'new red cells'), rd, 'left', 12);
+      c.fillStyle = '#6b4a44'; c.beginPath();                                                    // the store
+      c.ellipse(x + 92 * s, y + 126 * s, 60 * s, 32 * s, -.1, 0, T); c.fill();
+      c.strokeStyle = 'rgba(40,18,16,.8)'; c.lineWidth = 2; c.stroke();
+      for (let i = 0; i < 10; i++) ferr(x + 92 * s + (hs(i) - .5) * 92 * s, y + 126 * s + (hs(i + 6) - .5) * 44 * s, 5.5 * s, .9);
+      tagt(x + 92 * s, y + 176 * s, sh('the stores are reached into', 'the stores come down'), am, 'center', 12);
+      for (let i = 0; i < 5; i++) { const u = ((G.t * .3 + i / 5) % 1);                           // iron out of the stores
+        ferr(lp(x + 130 * s, bx - 12 * s, u), lp(y + 112 * s, by + 40 * s, u) - Math.sin(u * 3.1) * 22 * s, 6.5 * s, 1 - u * .25); } };
+
+    // ---- the two drugs, in two places -----------------------------------------
+    const chel = (x, y, w, h) => {
+      const bh = h * .38, cy0 = y + h * .46;
+      c.fillStyle = 'rgba(96,16,24,.5)'; c.beginPath(); c.roundRect(x, y, w, bh, 12); c.fill();
+      c.strokeStyle = 'rgba(255,140,140,.3)'; c.lineWidth = 1.4; c.stroke(); G.taken(x, y, w, h);
+      G.text(x + 14, y + 22, 'blood', {al: 'left', fs: 12, col: '#ff9e9e', raw: 1});
+      for (let i = 0; i < 4; i++) G.rbc(x + 44 + ((G.t * .07 + i / 4) % 1) * (w - 88), y + 26 + hs(i) * (bh - 52), 13, i, '#a8242d');
+      const claw = (px, py, r, col, held) => { c.strokeStyle = col; c.lineWidth = r * .3; c.lineCap = 'round';
+        for (let i = 0; i < 6; i++) { const a = i / 6 * T + .25 * Math.sin(G.t * 1.6 + px * .05);
+          c.beginPath(); c.arc(px, py, r, a + .12, a + .92); c.stroke(); }
+        if (held) ferr(px, py, r * .46); else { c.fillStyle = 'rgba(10,14,22,.5)';
+          c.beginPath(); c.arc(px, py, r * .46, 0, T); c.fill(); } };
+      c.strokeStyle = '#9fd8ff'; c.lineWidth = 4; c.lineCap = 'round';                           // the drip line
+      c.beginPath(); c.moveTo(x + 18, y - 4); c.quadraticCurveTo(x + 52, y + 16, x + 86, y + bh * .45); c.stroke();
+      for (let i = 0; i < 4; i++) { const u = ((G.t * .14 + i / 4) % 1), px = x + 86 + u * (w - 150);
+        claw(px, y + bh * .45 + Math.sin(u * 6 + i) * bh * .22, 24, '#9fd8ff', u > .4); }
+      tagt(x + w * .5, y + bh - 12, sh('deferoxamine into a vein, too big to go in', 'deferoxamine: stays outside'), bl, 'center', 12);
+      c.fillStyle = '#7c1f29'; c.beginPath(); c.roundRect(x + 24, cy0, w - 48, h - (cy0 - y) - 6, 20); c.fill();
+      c.strokeStyle = '#e0a0a0'; c.lineWidth = 3.4; c.stroke();
+      G.text(x + 44, cy0 + 24, 'heart muscle cell', {al: 'left', fs: 12, col: '#ffc9c9', raw: 1});
+      for (let i = 0; i < 3; i++) { const fy = cy0 + 48 + i * 34;
+        c.strokeStyle = 'rgba(210,220,232,.5)'; c.lineWidth = 5.5; c.lineCap = 'round';
+        c.beginPath(); c.moveTo(x + 54, fy); c.lineTo(x + w - 150, fy); c.stroke();
+        c.fillStyle = 'rgba(91,134,196,.8)'; c.beginPath(); c.roundRect(x + w * .34, fy - 6, 70, 12, 6); c.fill(); }
+      for (let i = 0; i < 4; i++) { const u = ((G.t * .2 + i / 4 + .15) % 1), e = ease(cl(u * 1.7));
+        claw(x + 96 + hs(i) * (w - 230), lp(cy0 - 52, cy0 + h * .34, e), 16, '#ffd166', u > .45); }
+      for (let i = 0; i < 6; i++) ferr(x + 80 + hs(i + 11) * (w - 210), cy0 + 36 + hs(i + 2) * (h - (cy0 - y) - 70), 5, .8);
+      tagt(x + w * .42, y + h - 12, sh('deferiprone is small: it goes inside and grabs it', 'deferiprone goes inside'), am, 'center', 12);
+      const bx = x + w - 66, by = y + h - 52;                                                    // the urine
+      c.fillStyle = 'rgba(210,225,240,.14)'; c.strokeStyle = 'rgba(220,235,250,.6)'; c.lineWidth = 2;
+      c.beginPath(); c.roundRect(bx - 24, by - 34, 48, 68, 9); c.fill(); c.stroke();
+      c.fillStyle = 'rgba(186,72,38,.6)'; c.beginPath(); c.roundRect(bx - 21, by - 4, 42, 36, 7); c.fill();
+      for (let i = 0; i < 4; i++) ferr(bx - 12 + hs(i) * 24, by + 6 + hs(i + 3) * 22, 4.5, .8);
+      tagt(bx, by + 52, 'reddish urine', IR, 'center', 12); };
+
+    const PX = sh(8, 630), PW = sh(244, 344), PY = sh(16, 252);
+    if (n === 0) {                                                        // the gate, and the hand on it
+      gut(26, sh(150, 130), 562, sh(392, 420), 1);
+      panel(PX, PY, PW, [[sh('Iron in at the top, out through one door', 'In at the top, out one door'), bl],
+        [sh('Hepcidin from the liver takes the door away', 'Hepcidin takes it away'), vi],
+        [sh('About 1 to 2 mg a day, as much as is lost', '1 to 2 mg a day'), g1]], sh('The only tap the body has', 'The only tap'), g1);
+    } else if (n === 1) {                                                 // two copies of C282Y
+      dna(sh(420, 400), sh(92, 84), sh(1, .95), 1);
+      gut(26, sh(168, 146), 562, sh(376, 406), 0);
+      panel(PX, PY, PW, [[sh('C282Y from both parents: HFE never folds', 'C282Y twice: HFE misfolds'), rd],
+        [sh('Almost no hepcidin, so the door stays open', 'No hepcidin, door open'), vi],
+        [sh('2 to 4 mg a day instead of 1 to 2', '2 to 4 mg a day'), am]], sh('The same lining, no hand on it', 'No hand on the tap'), rd);
+    } else if (n === 2) {                                                 // forty years of a small surplus
+      body3(sh(238, 232), sh(306, 298), sh(1.9, 1.8), ease(cl((since - .3) / 2.2)));
+      const bx = sh(452, 452), by = sh(170, 168), bw = 54, bh = 230;      // 3 to 4 g against 15 to 20 g
+      [[0, 3.5, g1, sh('healthy', 'normal'), sh('3 to 4 g', '3-4 g')], [1, 17, IR, sh('his', 'his'), sh('15 to 20 g', '15-20 g')]].forEach(([i, v, col, nm, val]) => {
+        const hh = bh * v / 20, px = bx + i * 82;
+        c.fillStyle = 'rgba(8,10,18,.8)'; c.beginPath(); c.roundRect(px, by, bw, bh, 6); c.fill();
+        c.strokeStyle = 'rgba(160,180,200,.3)'; c.lineWidth = 1.2; c.stroke();
+        c.fillStyle = G.rgba(col, .75); c.beginPath(); c.roundRect(px + 3, by + bh - hh * ease(cl((since - .5) / 1.8)), bw - 6, hh * ease(cl((since - .5) / 1.8)), 5); c.fill();
+        G.text(px + bw / 2, by + bh + 18, nm, {fs: 12, col: col, raw: 1});
+        G.text(px + bw / 2, by - 8, val, {fs: 12, col: col, raw: 1}); });
+      G.taken(bx, by - 20, 136, bh + 40);
+      panel(PX, sh(470, 252), PW, [[sh('A few mg a day, every day, for forty years', 'A few mg a day, forty years'), am],
+        [sh('Diabetes, knuckles and skin usually come first', 'Diabetes and skin come first'), wt],
+        [sh('Ferritin 3,900 ng/mL', 'Ferritin 3,900'), rd]], sh('Where the surplus settles', 'Where it settles'), IR);
+    } else if (n === 3) {                                                 // the carrier is full
+      carrier(22, sh(130, 112), 566, sh(430, 456));
+      panel(PX, PY, PW, [[sh('Transferrin saturation 88%', 'Saturation 88%'), am],
+        [sh('Spare iron rides free and slips in', 'Free iron slips in'), IR],
+        [sh('Over 45% with a high ferritin: test the gene', 'Over 45%: test the gene'), wt]], sh('Iron in the blood', 'In the blood'), am);
+    } else if (n === 4) {                                                 // rust inside the cell
+      rust(22, sh(156, 136), 566, sh(368, 400));
+      LB(300, sh(180, 160), sh('Radicals from loose iron', 'Radicals'), 440, 96, {fs: 14, col: am});
+      panel(PX, PY, PW, [[sh('Torn mitochondria, less fuel', 'Torn mitochondria'), g1],
+        [sh('The calcium store handles it badly', 'Calcium handled badly'), vi],
+        [sh('Not scar: a cell emptied of iron works again', 'Not scar, and it can undo'), wt]], sh('What the iron does inside', 'Inside the cell'), IR);
+    } else if (n === 5) {                                                 // his heart on arrival
+      const H = fourch(336, 306, 1.52, {ef: .35, la: 1.4, clv: 23, crv: 18, iron: 1, tL: 10});
+      LB(H.la[0], H.la[1], sh('Both collecting chambers stretched', 'Both atria stretched'), 92, 500, {fs: 14, col: am});
+      LB(H.wall[0], H.wall[1], sh('Stiff and weak, not wide and floppy', 'Stiff and weak'), 470, 520, {fs: 14, col: rd});
+      panel(PX, PY, PW, [[sh('AF at 106, 102/62, CVP 14, wedge 22', 'AF 106, 102/62, CVP 14'), rd],
+        [sh('39 mL a beat from a chamber of 112 mL', '39 mL of 112'), rd],
+        [sh('Ejection fraction 35%, output 4.2 L/min', 'EF 35%, 4.2 L/min'), am]], sh('The day he came in', 'On arrival'), rd);
+    } else if (n === 6) {                                                 // a bright heart and a dark one
+      scan(26, sh(138, 120), 270, sh(216, 200), 0, sh('A healthy heart: still bright', 'Healthy: bright'));
+      scan(314, sh(138, 120), 270, sh(216, 200), 1, sh('His: dark, and the liver darker', 'His: dark'));
+      decay(26, sh(404, 380), 558, sh(172, 180));
+      panel(PX, PY, PW, [[sh('T2*: how long the signal takes to fade', 'T2*: how fast it fades'), bl],
+        [sh('Over 20 ms normal, under 10 ms severe', 'Under 10 ms is severe'), am],
+        [sh('His is 8 ms. Ferritin cannot tell you this', 'His is 8 ms'), rd]], sh('The number that follows treatment', 'The number to follow'), bl);
+    } else if (n === 7) {                                                 // one pint at a time
+      bleed(sh(214, 206), sh(330, 318), sh(1.44, 1.38));
+      panel(PX, PY, PW, [[sh('500 mL a week until ferritin is 50 to 100', '500 mL a week'), g1],
+        [sh('15 to 20 g at 250 mg a week: one to two years', 'One to two years of it'), am],
+        [sh('The first treatment in every guideline', 'First in every guideline'), wt]], sh('Bleeding him, on purpose', 'Taking blood'), g1);
+    } else if (n === 8) {                                                 // two drugs, two places
+      chel(22, sh(140, 124), 566, sh(420, 446));
+      panel(PX, PY, PW, [[sh('Added because his heart is already failing', 'Added: his heart is failing'), am],
+        [sh('Bleeding still comes first, nothing is swapped', 'Bleeding still comes first'), wt],
+        [sh('Deferiprone can wipe out white cells: count weekly', 'Weekly blood count'), rd]], sh('Why two, and why now', 'Two drugs'), am);
+    } else {                                                              // a year later
+      const H = fourch(336, 306, 1.52, {ef: .58, la: 1.05, clv: 20, crv: 15, iron: 0, tL: 9});
+      LB(H.wall[0], H.wall[1], sh('The walls move again', 'Moving again'), 470, 520, {fs: 14, col: g1});
+      LB(H.la[0], H.la[1], sh('The collecting chambers have come down', 'Atria smaller'), 92, 500, {fs: 14, col: g1});
+      panel(PX, PY, PW, [[sh('Sinus 72, 116/70, CVP 6, wedge 10', 'Sinus 72, 116/70'), g1],
+        [sh('77 mL a beat from 133 mL, output 5.5 L/min', '77 mL of 133, 5.5 L/min'), g1],
+        [sh('Ejection fraction 58%, from 35%', 'EF 58%, from 35%'), g1]], sh('A year of weekly visits', 'A year later'), g1);
+    }
+    const beats = [], Mi = Math.floor((G.t - D.at) / per), af = n < 9;
+    for (let kk = 0; kk < 30; kk++) { const tt = D.at + (Mi - kk) * per + (af ? (hs(kk + 3) - .5) * per * .34 : 0);
+      if (tt > 0) beats.push({t: tt, p: af ? 0 : 1, sm: af ? .55 : 1}); }
+    G.ecg(620, 44, 356, 180, beats, n < 9 ? sh('Atrial fibrillation 106, small complexes', 'AF 106, small complexes')
+      : sh('Sinus 72, a year later', 'Sinus 72'), af ? 1 : 0);
+    const R = [[['Iron in: 1 to 2 mg a day', g1], ['Iron out: no way at all', wt], ['Hepcidin closes the door', vi], ['Stores: 3 to 4 g', g1], ['The tap is the only control', wt]],
+      [['C282Y on both copies', rd], ['Hepcidin: almost none', vi], ['Iron in: 2 to 4 mg a day', am], ['Nothing unusual in the food', wt], ['1 in 200 of northern European descent', bl]],
+      [['15 to 20 g too much', IR], ['Healthy stores 3 to 4 g', g1], ['Ferritin 3,900 ng/mL', rd], ['Diabetes, knuckles, libido, tan', am], ['The heart is usually last', wt]],
+      [['Transferrin saturation 88%', rd], ['Over 45% is the signal to test', am], ['Free iron uses the calcium doors', IR], ['No carrier is taking it there', wt], ['Ferritin 3,900 ng/mL', rd]],
+      [['Radicals tear the inner folds', am], ['Calcium handling fails', vi], ['The outer layer loads first', IR], ['Stiff before it is weak', rd], ['Not scar: this can be undone', g1]],
+      [['AF at 106, 102/62', rd], ['39 mL a beat, 4.2 L/min', rd], ['Ejection fraction 35%', rd], ['Chamber 112 mL', am], ['CVP 14, wedge 22', am]],
+      [['T2* healthy: over 20 ms', bl], ['His heart: 8 ms', rd], ['Under 10 ms is severe', am], ['His liver is darker still', am], ['Ferritin cannot measure this', wt]],
+      [['500 mL a week', g1], ['250 mg of iron a unit', IR], ['Until ferritin is 50 to 100', g1], ['One to two years of it', am], ['No iron or vitamin C pills', wt]],
+      [['Deferoxamine into a vein', bl], ['Deferiprone by mouth, inside the cell', am], ['Phlebotomy first, these added', wt], ['White cell count every week', rd], ['Reddish urine', IR]],
+      [['Sinus 72, 116/70', g1], ['77 mL a beat, 5.5 L/min', g1], ['Ejection fraction 58%', g1], ['Chamber 133 mL', g1], ['CVP 6, wedge 10', g1]]][n];
     G.readout(620, 262, 356, G.clean ? R.slice(0, 3) : R, 15);
   }
 });
