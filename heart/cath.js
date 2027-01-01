@@ -46,7 +46,7 @@
   function lesions() {
     const S = H.sim(), id = S.cur?.id || '', vis = S.st?.vis || {}, L = {};
     for (const a of vis.clot || []) if (SITE[a]) L[a] = {type:'occ', sev:1};
-    const M = {wellens:{lad:{type:'sten', sev:0.92}}, dewinter:{lad:{type:'sten', sev:0.97}}, nstemi:{lcx:{type:'sten', sev:0.85}}, scad:{lad:{type:'scad', sev:0.8}},
+    const M = {wellens:{lad:{type:'sten', sev:0.92}}, dewinter:{lad:{type:'occ', sev:1}}, nstemi:{lcx:{type:'sten', sev:0.85}}, scad:{lad:{type:'scad', sev:0.8}},
       cocaine:{lad:{type:'spasm', sev:0.85}, rca:{type:'spasm', sev:0.7}}, vsr:{lad:{type:'occ', sev:1, old:true}}, lvaneur:{lad:{type:'occ', sev:1, old:true}}, rupture:{lad:{type:'occ', sev:1}},
       mrpap:{rca:{type:'occ', sev:1}}, pmvt:{lad:{type:'sten', sev:0.95}}, wenck:{rca:{type:'sten', sev:0.9}}, rosc:{lad:{type:'occ', sev:1}}, sgarb:{lad:{type:'occ', sev:1}}, aivr:{}};
     Object.assign(L, M[id] || {});
@@ -167,8 +167,8 @@
     const S = H.sim(), id = les.id, out = [];
     const nm = {lad:'proximal LAD', lcx:'proximal circumflex', rca:'proximal RCA'};
     for (const [a, l] of Object.entries(les.L)) {
-      if (l.type === 'occ') out.push(`<b>${nm[a]}: 100% occlusion, TIMI 0 flow.</b> The dye stops in a stump; everything beyond is starved.` + (id === 'vsr' ? ' Five days old and never opened. She grew no collaterals around it, which is why the septum tore rather than held.' : l.old ? ' Old occlusion: collaterals may fill the far vessel faintly.' : ' Fresh thrombus: this is the culprit. Open it now.'));
-      if (l.type === 'sten') out.push(`<b>${nm[a]}: about ${Math.round(l.sev * 100)}% narrowing, TIMI 2 flow</b> (fills slowly). ` + (id === 'wellens' ? 'Wellens pattern: the artery has opened again, but it will close: stent it before a stress test does harm.' : id === 'dewinter' ? 'de Winter T waves: treat as a STEMI equivalent.' : 'Culprit for the NSTEMI: early invasive strategy within 24 hours for high-risk patients.'));
+      if (l.type === 'occ') out.push(`<b>${nm[a]}: 100% occlusion, TIMI 0 flow.</b> The dye stops in a stump; everything beyond is starved.` + (id === 'vsr' ? ' Five days old and never opened. She grew no collaterals around it, which is why the septum tore rather than held.' : id === 'dewinter' ? ' And his chest leads never lifted: the line sank at the J point and climbed into tall T waves instead. The pattern, not the ST segment, is what sent him here.' : l.old ? ' Old occlusion: collaterals may fill the far vessel faintly.' : ' Fresh thrombus: this is the culprit. Open it now.'));
+      if (l.type === 'sten') out.push(`<b>${nm[a]}: about ${Math.round(l.sev * 100)}% narrowing, TIMI 2 flow</b> (fills slowly). ` + (id === 'wellens' ? 'Wellens pattern: the artery has opened again, but it will close: stent it before a stress test does harm.' : 'Culprit for the NSTEMI: early invasive strategy within 24 hours for high-risk patients.'));
       if (l.type === 'scad') out.push('<b>Long, smooth tapering narrowing</b> of the mid-distal LAD with no plaque: spontaneous coronary artery dissection (blood between the layers of the wall). Most heal by themselves: conservative care unless there is ongoing ischemia or the left main is involved; stenting can spread the tear.');
       if (l.type === 'spasm') out.push('<b>Diffuse, beaded narrowing</b> that changes from one picture to the next: coronary vasospasm. Give intracoronary nitroglycerin and watch it open. Treat cocaine chest pain with benzodiazepines, nitrates and calcium channel blockers; avoid beta-blockers in acute intoxication.');
     }
