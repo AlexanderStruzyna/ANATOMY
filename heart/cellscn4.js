@@ -9546,4 +9546,247 @@ S.push({id: 'wrongtrunk', sim: 'heart', lv: 'Organ', title: 'The wrong trunk: a 
   }
 });
 
+
+// ---------------------------------------------------------------- Kawasaki disease: one piece of a coronary artery, cut open
+S.push({id: 'balloonwall', sim: 'heart', lv: 'Cell', title: 'The wall that balloons: one coronary artery in Kawasaki disease',
+  zin: 'myo-ap', zout: 'organ',
+  kw: /kawasaki|aneurysm|coronary dilat|immune globulin|ivig|vasculitis|strawberry tongue/i,
+  src: [['Diagnosis, treatment and long-term care: immune globulin 2 g/kg, the Z-score, and 8 mm or a Z-score of 10 as giant (AHA 2017)', P('28356445')],
+    ['One infusion of 2 g/kg instead of four daily infusions: fewer coronary problems and a faster end to the fever (NEJM 1991)', P('1709446')],
+    ['What the wall looks like under the microscope: neutrophils destroy it from the lining outward in the first two weeks, and later a new inner layer of muscle-like cells narrows it (PLoS One 2012)', P('22723916')],
+  ],
+  steps: [{t: 'Before the fever', d: '<b>What you see:</b> a short piece of his left front coronary artery, cut open along its length. The channel is <b>2.4 mm</b> across, and the wall around it has four layers: a lining one cell thick, a springy <b>elastic sheet</b>, a ring of <b>muscle</b>, and an outer coat.<br><b>Why the layers matter:</b> the elastic sheet and the muscle are what hold the pressure in. The lining is what keeps blood from clotting, because nothing sticks to a whole lining.<br><b>What to do:</b> nothing yet. This is the artery a week before anyone was worried.'},
+    {t: 'The first days: white cells go into the wall', d: '<b>What you see:</b> day 3 of fever. White cells (<b>neutrophils</b>) roll along the lining, stick, and push between the lining cells into the wall itself. The wall swells.<br><b>Why it happens here:</b> this illness inflames medium-sized arteries, and the coronary arteries are the ones that matter. The attack starts at the lining and works outward.<br><b>What to do:</b> at this point the child has fever, red eyes, red lips and a rash. The artery looks normal on the echo. Nothing can be seen yet, which is why the diagnosis is made from the child, not the picture.'},
+    {t: 'Day 6: the wall gives way', d: '<b>What you see:</b> the white cells release enzymes that cut the <b>elastic sheet</b> and eat into the muscle. With its springs cut, the wall can no longer hold the pressure, and the artery balloons out from <b>2.4 mm to 4.2 mm</b>.<br><b>What the numbers mean:</b> for a child of his size that is a <b>Z-score of +4.5</b>: four and a half standard deviations above the expected size for his body surface. Size in millimeters alone means nothing in a child, because a 3-year-old and a teenager have different arteries.<br><b>What to do:</b> immune globulin now. The damage happens in the first two weeks and it is what treatment is racing.'},
+    {t: 'The antibodies arrive', d: '<b>What you see:</b> Y-shaped antibodies from the drip reach the wall and settle on the white cells. The cells quieten and leave.<br><b>His dose:</b> 2 g/kg, which for <b>14.5 kg</b> is <b>29 g</b>, given over 10 to 12 hours. Aspirin goes with it.<br><b>Why so fast:</b> given within the first ten days of fever it cuts the chance of coronary aneurysms from about 1 in 4 to about 1 in 25. Nobody is sure exactly how it works; the fever usually settles within a day or two.<br><b>What to do:</b> a child whose fever does not settle 36 hours after the drip gets a second dose or steroids.'},
+    {t: 'Slow blood in a wide place', d: '<b>What you see:</b> the same blood, but the channel is now three times wider across its cut surface, so the blood moves at about <b>a third of the speed</b> and swirls instead of running straight.<br><b>Why that is dangerous:</b> slow, swirling blood gives platelets time to touch the wall, and his platelet count has climbed to <b>640,000</b> (usual 150,000 to 450,000) in the second week, as it does in this illness. That is how a clot starts in an aneurysm.<br><b>What to do:</b> aspirin, so the platelets slide past instead of sticking. Bigger aneurysms need a blood thinner as well.'},
+    {t: 'Healed, but not new', d: '<b>What you see:</b> months later. The artery measures <b>2.4 mm</b> again, but not because the balloon shrank: a <b>new inner layer</b> of muscle-like cells has grown inward and filled it. The wall is thicker and stiffer than it was, and the elastic sheet is still cut.<br><b>What that means:</b> most small aneurysms come back to normal size on the echo within one to two years. The artery under them is not the artery he was born with, and it is followed for life.<br><b>What to do:</b> echo at 2 weeks, 6 weeks and then on a schedule; keep the aspirin while the artery is still wide.'},
+    {t: 'Another child: a giant one', d: '<b>What you see:</b> a different child, for comparison. This aneurysm is <b>9 mm</b> across. Blood barely moves inside it, a <b>clot</b> has formed against the wall, and the artery narrows where the blood leaves the balloon.<br><b>What counts as giant:</b> 8 mm or more, or a Z-score of 10 or more. These do not go back. They can clot or, rarely, tear.<br><b>What to do:</b> aspirin and a blood thinner for life, and a heart attack in a child with this history is treated as a heart attack.<br><b>Not this boy:</b> his is 4.2 mm, and he was treated on day 6.'},
+  ],
+  draw(G) { const c = G.ctx, T = G.TAU, D = this.D = this.D || {step: -1, at: 0};
+    if (D.step !== G.step) { D.step = G.step; D.at = G.t; D.P = null; }
+    const since = G.t - D.at, n = G.step, sh = (a, b) => G.narrow ? b : a,
+      cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lp = (a, b, u) => a + (b - a) * u,
+      ease = u => u * u * (3 - 2 * u), hs = i => { const v = Math.sin(i * 127.1 + 11.7) * 43758.5; return v - Math.floor(v); };
+    const dt = Math.min(.06, Math.max(0, G.t - (D.last == null ? G.t : D.last))); D.last = G.t;
+    G.bg('#17101a', '#070409');
+    const LB = (x, y, t, lx, ly, o = {}) => G.label(x, y, t, lx, ly, G.clean ? Object.assign({}, o, {fs: (o.fs || 15) * 1.32}) : o);
+    const wt = '#e8eef4', g1 = '#5fe08a', rd = '#ff7a6a', am = '#ffd9a0', bl = '#9fd8ff',
+      LUM = '#2d080e', INT = '#ffd9c8', IEL = '#ffcf5a', MED = '#a8454e', MEDD = '#6d2730', ADV = '#9a8270',
+      WBC = '#eaf4ff', PLT = '#f7d98a', NEO = '#b58c8c', CLOT = '#5e0f18';
+    const panel = (x, y, w, lines, ttl, col) => { const h = 22 + lines.length * 22 + (ttl ? 16 : 0);
+      c.fillStyle = 'rgba(8,16,22,.92)'; c.beginPath(); c.roundRect(x, y, w, h, 10); c.fill(); G.taken(x, y, w, h);
+      c.strokeStyle = G.rgba(col, .5); c.lineWidth = 1.5; c.stroke();
+      if (ttl) G.text(x + 12, y + 22, ttl, {al: 'left', fs: 12, col: col, raw: 1});
+      lines.forEach(([s, cc], i) => G.text(x + 12, y + (ttl ? 48 : 26) + i * 22, s, {al: 'left', fs: 13, col: cc || wt, raw: 1}));
+      return h; };
+    const tagt = (px, py, t, col, al, fs) => { const f = fs || 12,
+      bw = t.length * f * (G.clean ? .76 : .56) + 14, bh = f * (G.clean ? 1.5 : 1.25) + 8,
+      bx = al === 'right' ? px - bw + 7 : al === 'left' ? px - 7 : px - bw / 2;
+      c.fillStyle = 'rgba(6,12,18,.9)'; c.beginPath(); c.roundRect(bx, py - bh + 6, bw, bh, 6); c.fill();
+      G.text(px, py, t, {al: al, fs: f, col: col, raw: 1}); };
+
+    // ---- the piece of artery: x from X0 to X1, lumen half-height R(u), wall layers outside it
+    const X0 = sh(26, 18), X1 = sh(584, 592), L = X1 - X0, CY = sh(250, 290), MM = sh(34, 42), R0 = 1.2 * MM;
+    const grow = n === 2 ? ease(cl((since - .8) / 2.6)) : n < 2 ? 0 : 1;
+    const wide = n === 6 ? 4.5 * MM : n >= 2 ? lp(R0, 2.1 * MM, grow) : R0;
+    const hump = u => Math.exp(-Math.pow((u - .5) / .29, 2));
+    const R = u => { let r = R0 + (wide - R0) * hump(u); if (n === 6) r *= 1 - .5 * Math.exp(-Math.pow((u - .9) / .075, 2)); return r; };
+    const neo = n === 5 ? 1 : 0, RIN = u => neo ? Math.min(R(u), R0) : R(u);              // the new inner layer fills the balloon
+    const swell = n === 1 ? lp(1, 1.5, cl((since - .5) / 2.5)) : n === 2 ? 1.5 : n >= 3 && n <= 4 ? 1.2 : 1;
+    const thin = u => 1 - .66 * hump(u) * (n >= 2 ? 1 : 0) * (n === 6 ? 1 : grow);          // the muscle is stretched thin
+    const TI = 3.4, TM = u => (n === 5 ? 26 : 23) * swell * thin(u), TA = (n === 1 || n === 2 ? 12 : 9) * (n === 5 ? 1.35 : 1);
+    const band = (lo, hi, fill, line) => { for (const s of [-1, 1]) { c.beginPath();
+      for (let i = 0; i <= 64; i++) { const u = i / 64, x = lp(X0, X1, u); i ? c.lineTo(x, CY + s * lo(u)) : c.moveTo(x, CY + s * lo(u)); }
+      for (let i = 64; i >= 0; i--) { const u = i / 64, x = lp(X0, X1, u); c.lineTo(x, CY + s * hi(u)); }
+      c.closePath(); c.fillStyle = fill; c.fill(); if (line) { c.strokeStyle = line; c.lineWidth = 1.2; c.stroke(); } } };
+    const edge = (f, s) => { c.beginPath(); for (let i = 0; i <= 64; i++) { const u = i / 64, x = lp(X0, X1, u); i ? c.lineTo(x, CY + s * f(u)) : c.moveTo(x, CY + s * f(u)); } };
+    const A1 = u => R(u) + TI, A2 = u => A1(u) + 3, A3 = u => A2(u) + TM(u), A4 = u => A3(u) + TA;
+    // muscle behind the artery
+    c.save(); c.globalAlpha = .34; if (window.MyoSheet) { const im = window.MyoSheet({h: 76, seed: 9}); if (im) c.drawImage(im, 0, 0, 1010, 600); } c.restore();
+    c.fillStyle = 'rgba(10,6,10,.74)'; c.fillRect(0, 0, 1010, 600);
+    band(A3, A4, ADV, 'rgba(255,230,200,.25)');                                            // outer coat
+    c.save(); edge(A4, -1); c.lineTo(X1, CY + A4(1)); for (let i = 64; i >= 0; i--) { const u = i / 64; c.lineTo(lp(X0, X1, u), CY + A4(u)); } c.closePath(); c.clip();
+    c.strokeStyle = 'rgba(255,238,214,.34)'; c.lineWidth = 1.6;                            // collagen strands in the outer coat
+    for (let i = 0; i < 26; i++) { const x = X0 + i * L / 26; c.beginPath();
+      c.moveTo(x, CY - A4(i / 26) - 6); c.bezierCurveTo(x + 22, CY - A3(i / 26), x - 16, CY + A3(i / 26), x + 8, CY + A4(i / 26) + 6); c.stroke(); }
+    c.restore();
+    band(A2, A3, MED, null);                                                               // the ring of muscle
+    c.save(); c.beginPath(); for (const s of [-1, 1]) { for (let i = 0; i <= 64; i++) { const u = i / 64, x = lp(X0, X1, u); i ? c.lineTo(x, CY + s * A2(u)) : c.moveTo(x, CY + s * A2(u)); }
+      for (let i = 64; i >= 0; i--) { const u = i / 64; c.lineTo(lp(X0, X1, u), CY + s * A3(u)); } c.closePath(); } c.clip();
+    for (let i = 0; i < 46; i++) { const u = i / 46, x = lp(X0, X1, u + .005);              // muscle cells, wrapped around the tube
+      for (const s of [-1, 1]) { const y0 = CY + s * A2(u), y1 = CY + s * A3(u);
+        c.strokeStyle = G.rgba(MEDD, .9); c.lineWidth = 3.4; c.lineCap = 'round';
+        c.beginPath(); c.moveTo(x, y0); c.quadraticCurveTo(x + 7, (y0 + y1) / 2, x + 2, y1); c.stroke();
+        c.fillStyle = 'rgba(255,220,214,.5)'; c.beginPath(); c.ellipse(x + 4.5, (y0 + y1) / 2, 2.6, 4.2, .2, 0, T); c.fill(); } }
+    if (n === 1 || n === 2) { for (let i = 0; i < 26; i++) { const u = hs(i * 3 + n) , x = lp(X0, X1, u), s = hs(i * 7) > .5 ? 1 : -1;  // swelling
+        c.fillStyle = 'rgba(255,240,220,.16)'; c.beginPath(); c.ellipse(x, CY + s * lp(A2(u), A3(u), hs(i * 11)), 7, 5, 0, 0, T); c.fill(); } }
+    c.restore();
+    { const br = n >= 2 ? cl((n === 2 ? grow : 1)) : 0;                                     // the elastic sheet, cut into dashes once it gives
+      for (const s of [-1, 1]) { c.strokeStyle = IEL; c.lineWidth = 3.2; c.lineCap = 'round';
+        let i = 0; while (i < 64) { const u0 = i / 64, gap = br > .05 && hs(i * 5 + 3) < .45 * br;
+          const len = gap ? 1 : 2 + Math.floor(hs(i * 13) * 3); if (!gap) { c.beginPath();
+            for (let k = 0; k <= len && i + k <= 64; k++) { const u = (i + k) / 64, x = lp(X0, X1, u), y = CY + s * (A1(u) + 1.5 + Math.sin(u * 54) * (1.6 * (1 - br * hump(u))));
+              k ? c.lineTo(x, y) : c.moveTo(x, y); } c.stroke(); }
+          i += len + (gap ? 1 : 0); } } }
+    band(u => RIN(u), A1, INT, null);                                                       // the lining, one cell thick
+    if (neo) { band(u => R0, u => R(u), NEO, 'rgba(255,226,214,.55)');                      // the new inner layer
+      c.save(); c.beginPath(); for (const s2 of [-1, 1]) { for (let i = 0; i <= 64; i++) { const u = i / 64, x = lp(X0, X1, u); i ? c.lineTo(x, CY + s2 * R0) : c.moveTo(x, CY + s2 * R0); }
+        for (let i = 64; i >= 0; i--) { const u = i / 64; c.lineTo(lp(X0, X1, u), CY + s2 * R(u)); } c.closePath(); } c.clip();
+      for (let i = 0; i < 44; i++) { const u = i / 44, x = lp(X0, X1, u);                      // muscle-like cells, laid along the channel
+        for (const s2 of [-1, 1]) { const y = CY + s2 * lp(R0, R(u), .2 + hs(i * 7) * .6);
+          c.strokeStyle = 'rgba(96,56,54,.6)'; c.lineWidth = 2.4; c.lineCap = 'round';
+          c.beginPath(); c.moveTo(x, y); c.lineTo(x + 11, y + (hs(i * 3) - .5) * 5); c.stroke(); } }
+      c.restore(); }
+    { c.beginPath(); for (let i = 0; i <= 64; i++) { const u = i / 64, x = lp(X0, X1, u); i ? c.lineTo(x, CY - RIN(u)) : c.moveTo(x, CY - RIN(u)); }
+      for (let i = 64; i >= 0; i--) { const u = i / 64; c.lineTo(lp(X0, X1, u), CY + RIN(u)); } c.closePath();
+      c.fillStyle = LUM; c.fill(); }
+    for (const [xx, dir] of [[X0, 1], [X1, -1]]) {                                          // the cut faces at each end
+      const hgt = A4(xx === X0 ? 0 : 1); const g = c.createLinearGradient(xx, 0, xx + dir * 22, 0);
+      g.addColorStop(0, 'rgba(0,0,0,.62)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+      c.fillStyle = g; c.fillRect(dir > 0 ? xx : xx - 22, CY - hgt, 22, hgt * 2);
+      c.strokeStyle = 'rgba(255,228,210,.5)'; c.lineWidth = 2; c.beginPath(); c.moveTo(xx, CY - hgt); c.lineTo(xx, CY + hgt); c.stroke(); }
+    // ---- the blood in it
+    const V0 = sh(230, 200), SP = u => V0 * Math.pow(R0 / RIN(u), 2) * (n === 6 ? .9 : 1);
+    if (!D.P) D.P = Array.from({length: 54}, (_, i) => ({u: hs(i), v: (hs(i * 3 + 1) * 2 - 1) * .86, s: i}));
+    c.save(); { c.beginPath(); for (let i = 0; i <= 64; i++) { const u = i / 64, x = lp(X0, X1, u); i ? c.lineTo(x, CY - RIN(u) + 2) : c.moveTo(x, CY - RIN(u) + 2); }
+      for (let i = 64; i >= 0; i--) { const u = i / 64; c.lineTo(lp(X0, X1, u), CY + RIN(u) - 2); } c.closePath(); c.clip(); }
+    for (const q of D.P) { const rr = RIN(q.u), swirl = (n === 4 || n === 6) && hump(q.u) > .45, back = swirl && Math.abs(q.v) > .5;
+      q.u += dt * SP(q.u) / L * (back ? -.38 : 1);
+      if (back) q.v -= dt * .5 * Math.sign(q.v); else if (swirl) q.v += dt * .9 * Math.sign(q.v || (hs(q.s) - .5));
+      if (swirl) q.v += (hs(q.s * 17 + Math.floor(G.t * 3)) - .5) * dt * 2.6;
+      q.v = cl(q.v, -.86, .86);
+      if (q.u > 1) { q.u -= 1; q.v = (hs(q.s * 7 + G.step) * 2 - 1) * .86; } if (q.u < 0) q.u += 1;
+      G.rbc(lp(X0, X1, q.u), CY + q.v * (rr - 5), sh(8, 7), q.s, '#d2232c', .95); }
+    if (n === 6) { const cx = lp(X0, X1, .58), cyy = CY + R(.58) - 42;                        // the clot, lying against the wall
+      c.beginPath(); c.moveTo(cx - 146, CY + R(.58) + 4);
+      c.bezierCurveTo(cx - 100, cyy - 62, cx + 76, cyy - 68, cx + 146, CY + R(.58) + 4); c.closePath();
+      c.fillStyle = CLOT; c.fill(); c.strokeStyle = 'rgba(40,6,10,.9)'; c.lineWidth = 2; c.stroke();
+      c.save(); c.clip();
+      for (let i = 0; i < 46; i++) { c.fillStyle = G.rgba(hs(i) > .55 ? '#8e1620' : '#3d0910', .95); c.beginPath();
+        c.ellipse(cx - 112 + hs(i * 9) * 224, cyy - 40 + hs(i * 13) * 86, 7, 5.2, hs(i) * 3, 0, T); c.fill(); }
+      c.strokeStyle = 'rgba(240,210,200,.17)'; c.lineWidth = 1.3;                             // fibrin strands through it
+      for (let i = 0; i < 18; i++) { c.beginPath(); c.moveTo(cx - 116 + i * 13, cyy - 48);
+        c.quadraticCurveTo(cx - 100 + i * 13 + hs(i) * 22, cyy, cx - 120 + i * 13 + hs(i * 3) * 30, cyy + 54); c.stroke(); }
+      c.restore(); }
+    c.restore();
+    if (!G.clean) G.taken(sh(26, 22), sh(462, 460), sh(558, 560), 130);                    // the wide panel's place, before the labels
+    // ---- what this wall is doing, step by step
+    const cal = (u, txt, col) => { const x = lp(X0, X1, u), r = RIN(u);
+      c.strokeStyle = col; c.lineWidth = 2; c.setLineDash([5, 4]);
+      c.beginPath(); c.moveTo(x, CY - r); c.lineTo(x, CY + r); c.stroke(); c.setLineDash([]);
+      for (const s of [-1, 1]) { c.beginPath(); c.moveTo(x - 10, CY + s * r); c.lineTo(x + 10, CY + s * r); c.stroke(); }
+      tagt(x, Math.min(CY + A4(u) + 30, sh(448, 556)), txt, col, 'center', 13); };
+    const cells = (k, fn) => { for (let i = 0; i < k; i++) fn(i, ((since * .07 + hs(i * 5)) % 1)); };
+    if (n === 0) {
+      cal(.5, sh('2.4 mm across', '2.4 mm'), bl);
+      LB(lp(X0, X1, .22), CY - R0 - 2, sh('The lining: one cell thick, nothing sticks to it', 'The lining'),
+        sh(26, 22), sh(74, 70), {col: INT, fs: 14});
+      LB(lp(X0, X1, .74), CY - A2(.74), sh('The elastic sheet: the spring of the wall', 'The elastic sheet'),
+        sh(330, 330), sh(74, 70), {col: IEL, fs: 14});
+      G.label2(lp(X0, X1, .36), CY + A3(.36) - 6, 'The ring of muscle', 26, 560, {col: '#ffb9b0'});
+      G.label2(lp(X0, X1, .82), CY + A4(.82), 'The outer coat', 340, 560, {col: '#e6d8c4'});
+    }
+    else if (n === 1) {
+      cells(9, (i, u) => { const x = lp(X0, X1, u), s = hs(i * 9) > .5 ? 1 : -1, ph = hs(i * 3);
+        const y = ph < .45 ? CY + s * (RIN(u) - 12) : ph < .62 ? CY + s * (A1(u) + 2) : CY + s * lp(A2(u), A3(u), hs(i * 17) * .8 + .1);
+        G.wbc(x, y, sh(15, 13), .95); });
+      LB(lp(X0, X1, .3), CY - A1(.3), sh('White cells stick, then push between the lining cells', 'White cells push in'),
+        sh(26, 22), sh(74, 70), {col: WBC, fs: 14});
+      LB(lp(X0, X1, .72), CY + A3(.72), sh('The wall swells around them', 'The wall swells'),
+        sh(330, 330), sh(560, 556), {col: am, fs: 14});
+      tagt(sh(86, 78), sh(440, 500), 'DAY 3 OF FEVER', am, 'center', 13);
+    }
+    else if (n === 2) {
+      c.strokeStyle = G.rgba(bl, .75); c.lineWidth = 2; c.setLineDash([6, 5]);               // where the wall used to be
+      for (const s of [-1, 1]) { c.beginPath(); c.moveTo(X0, CY + s * R0); c.lineTo(X1, CY + s * R0); c.stroke(); } c.setLineDash([]);
+      for (let i = 0; i < 16; i++) { const u = .18 + hs(i * 7) * .64, s = hs(i * 5) > .5 ? 1 : -1,  // the enzymes, at work on the sheet
+          x = lp(X0, X1, (u + since * .04) % 1), y = CY + s * (A1(u) + 2 + Math.sin(since * 3 + i) * 3);
+        c.fillStyle = G.rgba('#ffe08a', .9); c.beginPath(); c.arc(x, y, 4.5, 0, T); c.fill();
+        c.strokeStyle = G.rgba('#ffe08a', .5); c.lineWidth = 1.2; c.beginPath(); c.arc(x, y, 9, 0, T); c.stroke(); }
+      cal(.5, sh('4.2 mm, usual 2.4 mm', '4.2 mm (usual 2.4)'), rd);
+      LB(lp(X0, X1, .3), CY - A1(.3), sh('Enzymes cut the elastic sheet', 'The sheet is cut'),
+        sh(26, 22), sh(74, 70), {col: IEL, fs: 14});
+      LB(lp(X0, X1, .62), CY - A4(.62), sh('With its springs cut, the wall balloons out', 'The wall balloons out'),
+        sh(330, 330), sh(74, 70), {col: rd, fs: 14});
+      tagt(sh(86, 78), sh(440, 500), 'Z-SCORE +4.5', rd, 'center', 13);
+    }
+    else if (n === 3) {
+      const gone = cl((since - 1) / 3.2);
+      { const bx = sh(54, 44), by = sh(50, 48);                                              // the drip
+        c.fillStyle = 'rgba(210,228,240,.9)'; c.beginPath(); c.roundRect(bx - 26, by, 52, 74, [10, 10, 15, 15]); c.fill();
+        c.fillStyle = G.rgba(bl, .8); c.fillRect(bx - 21, by + 24 + 16 * gone, 42, 45 - 16 * gone);
+        c.strokeStyle = 'rgba(200,220,235,.8)'; c.lineWidth = 2.5; c.beginPath();
+        c.moveTo(bx, by + 74); c.quadraticCurveTo(bx + 14, CY - R(.12) - 50, lp(X0, X1, .12), CY - R(.12) - 6); c.stroke();
+        tagt(bx + sh(6, 4), by + 92, sh('Immune globulin', '29 g'), bl, 'center', 12); }
+      cells(8, (i, u) => { const x = lp(X0, X1, u), s = hs(i * 9) > .5 ? 1 : -1, ph = hs(i * 3),
+          y = ph < .5 ? CY + s * (RIN(u) - 12) : CY + s * lp(A2(u), A3(u), hs(i * 17) * .8 + .1);
+        G.wbc(x, y, sh(13, 12), .95 * (1 - gone * .8));
+        if (gone > .15) { const a = since * .7 + i; c.save(); c.translate(x + Math.cos(a) * 17, y + Math.sin(a) * 15); c.rotate(Math.sin(a) * .6);
+          c.strokeStyle = G.rgba(bl, .95); c.lineWidth = 3; c.lineCap = 'round'; c.beginPath();
+          c.moveTo(0, 9); c.lineTo(0, 0); c.moveTo(0, 0); c.lineTo(-7, -8); c.moveTo(0, 0); c.lineTo(7, -8); c.stroke(); c.restore(); } });
+      for (let i = 0; i < 9; i++) { const a = since * .5 + i * .7, u = cl(.12 + ((since * .08 + hs(i)) % 1) * .8);   // antibodies in the blood
+        const x = lp(X0, X1, u), y = CY + (hs(i * 11) * 2 - 1) * (RIN(u) - 16);
+        c.save(); c.translate(x, y); c.rotate(Math.sin(a) * .5); c.strokeStyle = G.rgba(bl, .85); c.lineWidth = 2.6; c.lineCap = 'round';
+        c.beginPath(); c.moveTo(0, 8); c.lineTo(0, 0); c.moveTo(0, 0); c.lineTo(-6, -7); c.moveTo(0, 0); c.lineTo(6, -7); c.stroke(); c.restore(); }
+      LB(lp(X0, X1, .46), CY + A2(.46), sh('Antibodies settle on the white cells, which quieten and leave', 'The white cells leave'),
+        sh(26, 22), sh(560, 556), {col: bl, fs: 14});
+      LB(lp(X0, X1, .74), CY - A4(.74), sh('The wall is still 4.2 mm: what is saved is what comes next', 'Still 4.2 mm'),
+        sh(330, 330), sh(74, 70), {col: am, fs: 14});
+    }
+    else if (n === 4) {
+      for (let i = 0; i < 14; i++) { const u = (hs(i * 3) + since * .035) % 1, x = lp(X0, X1, u), wall = hs(i * 7) > .45;
+        const y = CY + (hs(i * 5) > .5 ? 1 : -1) * (RIN(u) - (wall ? 8 : 40) - Math.abs(Math.sin(since + i)) * 6);
+        c.fillStyle = G.rgba(PLT, .95); c.beginPath(); c.ellipse(x, y, 7, 5, hs(i) * 3, 0, T); c.fill();
+        if (wall) { c.strokeStyle = G.rgba(g1, .8); c.lineWidth = 2; c.beginPath();            // aspirin: they slide past
+          c.arc(x, y, 13, -.6, 1.2); c.stroke(); } }
+      { const ax = sh(520, 470), ay = sh(70, 62); c.fillStyle = '#eef2f6'; c.beginPath(); c.arc(ax, ay, 19, 0, T); c.fill();
+        c.strokeStyle = '#b8c4cf'; c.lineWidth = 2; c.beginPath(); c.moveTo(ax - 13, ay); c.lineTo(ax + 13, ay); c.stroke();
+        tagt(ax, ay + 40, sh('Aspirin: they slide past', 'Aspirin'), g1, 'center', 12); }
+      cal(.5, sh('Three times the room, a third of the speed', 'A third of the speed'), am);
+      LB(lp(X0, X1, .3), CY - RIN(.3) + 20, sh('Slow, swirling blood', 'Slow and swirling'),
+        sh(26, 22), sh(74, 70), {col: rd, fs: 14});
+      LB(lp(X0, X1, .68), CY + RIN(.68) - 14, sh('Platelets touch the wall: 640,000 in his blood', 'Platelets 640,000'),
+        sh(330, 330), sh(560, 556), {col: PLT, fs: 14});
+    }
+    else if (n === 5) {
+      cal(.5, sh('2.4 mm again, but not the same artery', '2.4 mm again'), g1);
+      LB(lp(X0, X1, .36), CY - R0 - 16, sh('A new inner layer has grown inward', 'A new inner layer'),
+        sh(26, 22), sh(74, 70), {col: NEO, fs: 14});
+      LB(lp(X0, X1, .7), CY - A1(.7) - 2, sh('The elastic sheet is still cut', 'The sheet is still cut'),
+        sh(330, 330), sh(560, 556), {col: IEL, fs: 14});
+      tagt(sh(100, 86), sh(440, 500), sh('Thicker and stiffer', 'Stiffer'), am, 'center', 13);
+    }
+    else {
+      cal(.5, sh('9 mm across', '9 mm'), rd);
+      LB(lp(X0, X1, .58), CY + R(.58) - 42, sh('A clot where the blood stands still', 'A clot forms'),
+        sh(26, 22), sh(74, 70), {col: rd, fs: 14});
+      LB(lp(X0, X1, .91), CY - R(.91), sh('Narrow where the blood leaves', 'Narrow at the exit'),
+        sh(348, 340), sh(74, 70), {col: am, fs: 14});
+      tagt(sh(110, 92), sh(440, 470), sh('GIANT: 8 MM OR MORE', 'GIANT: 8 MM+'), rd, 'center', 13);
+      tagt(sh(110, 92), sh(462, 496), 'Not this boy', g1, 'center', 12);
+    }
+    if (!G.clean) { const PN = [[['A channel 2.4 mm across, and four layers around it', wt], ['Lining, elastic sheet, muscle, outer coat', wt], ['Nothing sticks to a whole lining', g1]],
+      [['Day 3 of fever: white cells enter the wall itself', wt], ['The attack starts at the lining and works outward', am], ['The echo is still normal: the diagnosis is the child', g1]],
+      [['Enzymes cut the elastic sheet and eat the muscle', rd], ['2.4 mm becomes 4.2 mm: Z-score +4.5', rd], ['Millimeters alone mean nothing in a child', am]],
+      [['2 g/kg, which for 14.5 kg is 29 g, over 10 to 12 hours', bl], ['Within 10 days: about 1 in 4 becomes about 1 in 25', g1], ['Fever still there 36 hours later: a second dose or steroids', am]],
+      [['Three times the cut surface, a third of the speed', am], ['Platelets 640,000 (usual 150,000 to 450,000)', rd], ['Aspirin keeps them from sticking', g1]],
+      [['The balloon did not shrink: a new layer filled it', NEO], ['Most small ones measure normal within a year or two', g1], ['Thicker, stiffer, and followed for life', am]],
+      [['9 mm, or a Z-score of 10: giant', rd], ['These do not go back, and they can clot', rd], ['Aspirin and a blood thinner for life', am]]][n];
+      panel(sh(26, 22), sh(470, 468), sh(558, 560), PN, ['THE ARTERY BEFORE ANY OF IT', 'THE FIRST DAYS', 'DAY 6: THE WALL GIVES WAY', 'THE DRIP', 'SLOW BLOOD IN A WIDE PLACE', 'MONTHS LATER', 'ANOTHER CHILD'][n],
+        [g1, am, rd, bl, am, g1, rd][n]); }
+    { const hr = [130, 150, 150, 142, 124, 110, 112][n], per = 60 / hr, beats = [];
+      for (let k = 0; k < 26; k++) { const tt = D.at + (Math.floor((G.t - D.at) / per) - k) * per; if (tt > 0) beats.push({t: tt, p: 1}); }
+      G.ecg(620, 44, 356, 180, beats, 'EKG II, ' + hr + '/min'); }
+    const RW = [[['Lumen 2.4 mm', bl], ['Lining whole, blood runs straight', g1], ['Pulse 130, before the fever', wt]],
+      [['Day 3 of fever, pulse 150', am], ['White cells in the wall', am], ['The artery still measures 2.4 mm', g1]],
+      [['Day 6: 4.2 mm, Z-score +4.5', rd], ['The elastic sheet is cut', rd], ['Pulse 150, BP 96/56', wt]],
+      [['Immune globulin 29 g over 10 to 12 hours', bl], ['Aspirin with it', bl], ['Fever settles in a day or two', g1]],
+      [['Platelets 640,000', rd], ['A third of the speed in the wide part', am], ['Pulse 124 as the fever falls', wt]],
+      [['Back to 2.4 mm on the echo', g1], ['A new inner layer, not the old artery', NEO], ['Pulse 110, BP 98/58', wt]],
+      [['Another child: 9 mm', rd], ['Clot in the balloon', rd], ['Not this boy: his is 4.2 mm', g1]]][n];
+    G.readout(620, 262, 356, G.clean ? RW.slice(0, 3) : RW, 15);
+  }
+});
+
 })();

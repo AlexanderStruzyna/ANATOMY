@@ -75,12 +75,12 @@ export const SCEN3 = [
  tx:[{label:'Emergency thoracotomy, open the pericardium, suture the RV', set:{hr:104, mods:{}, vit:{rr:16, hr:104, sbp:108, dbp:66, cvp:9, pas:24, pad:11, paop:10, ci:2.5, svo2:62}, vis:{eff:0.05, col:0}, dev:['chest']}, note:'Releasing the clot lets the right heart fill at once; the wound is sutured and the pressure recovers.'}]},
 
 {id:'kawasaki', g:'Congenital heart disease', title:'Toddler with 6 days of fever, red eyes and peeling fingers: Kawasaki disease', rhythm:'stach', hr:150, kid:{hr:[80, 130], map:50, rr:'20-30'}, lead:'II',
- vit:V({hr:150, sbp:96, dbp:56, spo2:98, rr:30, ci:3.6}), vis:{inf:{lad:0.15}, kin:{lad:0.9}}, view:'front',
+ vit:V({hr:150, sbp:96, dbp:56, spo2:98, rr:30, ci:3.6, co:2.23, svr:''}), vis:{inf:{lad:0.15}, kin:{lad:0.9}}, view:'front',
  sum:'A 3-year-old has had a fever for 6 days with red eyes (no discharge), cracked red lips, a strawberry tongue, a rash, swollen hands and one large neck lymph node. Echo shows a dilated left anterior descending artery.',
  find:['Diagnosis: fever for 5 days or more plus 4 of 5: bilateral non-purulent conjunctivitis, oral changes, rash, swelling or later peeling of hands and feet, a cervical node over 1.5 cm', 'A vasculitis of medium-sized arteries: coronary artery aneurysms form in about 1 in 4 untreated children (about 1 in 25 with treatment)', 'High CRP, ESR and platelets (rise in the second week), low albumin, sterile pyuria'],
  mgmt:['IVIG 2 g/kg over 10 to 12 hours, ideally within 10 days of fever onset', 'Aspirin (this is one of the few times aspirin is used in children)', 'Steroids for high-risk children; repeat echo at 2 and 6 weeks'],
  watch:['Incomplete Kawasaki (fewer features) is common in infants, who have the highest aneurysm risk: echo if in doubt', 'Giant aneurysms (8 mm or more) can clot or rupture: long-term anticoagulation and follow-up into adulthood'],
- tx:[{label:'IVIG and aspirin', set:{hr:110, vit:{hr:110, sbp:98, dbp:58, ci:3.4, rr:24}, vis:{inf:{lad:0}, kin:{lad:1}}}, note:'The fever settles within a day or two; early IVIG greatly lowers the chance of coronary aneurysms.'}]},
+ tx:[{label:'IVIG and aspirin', set:{hr:110, vit:{hr:110, sbp:98, dbp:58, ci:3.4, co:2.11, svr:'', rr:24}, vis:{inf:{lad:0}, kin:{lad:1}}}, note:'The fever settles within a day or two; early IVIG greatly lowers the chance of coronary aneurysms.'}]},
 
 {id:'dressler', g:'Pericardium, valves and muscle', title:'Fever and pleuritic pain 3 weeks after an MI: Dressler syndrome', rhythm:'stach', hr:104, st:'peri', lead:'II',
  vit:V({hr:104, sbp:122, dbp:74, spo2:96, rr:20, ci:3.0}), mods:{prDep:true, qant:true}, vis:{eff:0.3, kin:{lad:0.7}}, view:'front', layers:{peri:true},
