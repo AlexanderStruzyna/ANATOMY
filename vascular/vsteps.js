@@ -10,7 +10,7 @@
 'use strict';
 const W = 600, H = 340, TAU = Math.PI * 2;
 let TX = {};
-import('./tx.js?v=931').then(m => { TX = m.TX || {}; }).catch(() => {});
+import('./tx.js?v=995').then(m => { TX = m.TX || {}; }).catch(() => {});
 const hash = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
 const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 const ease = u => { u = clamp(u); return u * u * (3 - 2 * u); };
@@ -716,7 +716,7 @@ const CUTTXT = {head:'You see the skull, the brain in it and the vessels that ru
 const cutKey = (c, l) => { const z = cutZone(c, l); return z === 'head' ? ['fat', 'bone', 'brain', 'artery', 'veinb'] : /chest|belly|pelvis/.test(z) ? ['fat', 'muscle', 'bone', z === 'chest' ? 'lung' : 'organ', ...(z === 'chest' ? [] : ['gut']), 'artery', 'veinb'] : ['fat', 'muscle', 'bone', 'artery', 'veinb']; };
 function cutSay(c, l) { const ob = S.vk[l.v], e = bigEmb(c), n = esc(vname(ob, cutAt(c, l).y).toLowerCase()), close = !ob.sick ? '' : e ? ` Then the picture goes close to the ${n}, where the clot came from, cut across and enlarged.` : ' Then the picture goes close to the vessel itself, cut across and enlarged.';
   return `The 3D body is cut straight across at the ${e ? 'lung arteries, where the clot is stuck' : n + ', where the problem is'}, and seen from above, front of the body at the bottom of the picture. ` + CUTTXT[cutZone(c, l)] + ' This is how the vessel lies on a CT slice.' + close + ' Turn the body to look from other angles.'; }
-let CL = null, near = null; import('./cutlook.js?v=931').then(m => { CL = m; }).catch(e => console.warn('cutlook', e));
+let CL = null, near = null; import('./cutlook.js?v=995').then(m => { CL = m; }).catch(e => console.warn('cutlook', e));
 function cutOn(st) {
   const X = window.__X3D, T = X.THREE, l = st.l, foc = !!UI.focus; if (foc && UI.unfocus) UI.unfocus(true); const p = cutAt(cs, l), at = p.y, z = zoneOf(p), root = C.get().root;
   if (!cut0) cut0 = {foc, layer:{...S.layer}, see:S.see, mats:new Map(), obs:[], sw:C.U.uSwell.value}; C.U.uSwell.value = 0;      // (a swollen skin is moved by its shader, the painted face is not)
@@ -730,7 +730,7 @@ function cutOn(st) {
   const pools = S.les.filter(q => q.t === 'bleed' && S.vk[q.v]).map(q => { const b = C.vPoint(q.v, q.u).add(new T.Vector3(...(q.off || [0, 0, 0]))), r = (q.size || [2, 2, 2])[1]; return Math.abs(b.y - at) < r * 0.8 ? ['Leaked blood', new T.Vector3(b.x, at, b.z)] : null; }).filter(Boolean).slice(0, 1);
   const wide = /chest|belly|pelvis/.test(z), ves = S.ves.map(v => ({c:v.kind === 'a' ? 'art' : 'vein', n:vname(v, at), mesh:v.mesh}));
   window.CutStep.show({id:cs.id, ax:'y', at, p:[p.x, at, p.z], R:wide ? 12 : z === 'head' ? 9 : 8, marks:[[cs.emb ? 'Clot in the lung artery' : vname(S.vk[l.v], at), new T.Vector3(p.x, at, p.z)], ...pools], parts:() => S.parts.filter(q => q.c !== 'ves').concat(ves)});
-  if (z !== 'head') window.CutMuscle?.show({unpack:() => import('./meshpack.js?v=931'), root, ax:'y', at}).catch(e => console.warn('muscles', e));
+  if (z !== 'head') window.CutMuscle?.show({unpack:() => import('./meshpack.js?v=995'), root, ax:'y', at}).catch(e => console.warn('muscles', e));
 }
 function cutOff() {
   if (!cut0) return; const o = cut0; cut0 = null; S.cutThru = null; window.CutStep?.off(); window.CutMuscle?.hide(); window.__X3D.renderer.clippingPlanes = []; window.CutCap?.set(false);

@@ -6,7 +6,7 @@
 //   spot(ob, l)                where along the vessel the lesion is at its worst: {w, p: [x, y, z]}
 //   big(ob, l)                 the same cut enlarged, for the step picture: {cv, k: picture points per cm, labs: [[name, x, y]], half}
 import * as THREE from './three.module.min.js';
-import {cross, reach, inner, place, flapAt, CAST, SAC, clamp, mix, ease} from './lesions3d.js?v=931';
+import {cross, reach, inner, place, flapAt, CAST, SAC, clamp, mix, ease} from './lesions3d.js?v=995';
 const hash = (x, y) => { const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return s - Math.floor(s); };
 const noise = (x, y) => { const i = Math.floor(x), j = Math.floor(y), u = ease(x - i), v = ease(y - j); return mix(mix(hash(i, j), hash(i + 1, j), u), mix(hash(i, j + 1), hash(i + 1, j + 1), u), v); };
 const fine = (x, y) => noise(x, y) * 0.6 + noise(x * 2.3 + 7, y * 2.3 + 3) * 0.4, step = (a, b, x) => ease((x - a) / (b - a)), bl = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
