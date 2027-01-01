@@ -3958,7 +3958,7 @@ S.push({id: 'wavefront', sim: 'heart', lv: 'Tissue', title: 'The wave of dying m
     ['Why the ST segment rises: the cell mechanisms (J Electrocardiol 2014)', P('24742586')],
     ['Small vessels that stay blocked after the artery is opened (Eur Heart J 2017)', P('29020248')],
     ["Myocardial stunning in man (Circulation 1992)", P('1451239')]],
-  steps: [{t: 'The door shuts', d: '<b>What you see:</b> the artery that runs down the front of his heart, and the clot that has closed it <b>50 minutes ago</b>. The block sits near the start, <b>before</b> the first branch into the septum and the first branch out to the side, so everything those branches feed is cut off with it.<br><b>Why that spot matters:</b> the same artery blocked a few centimetres lower would cost him the apex alone. Here it costs the front wall, the front of the septum and the apex together, which is about a third of the muscle of the left ventricle.<br><b>What is blocked:</b> not a narrowing, a clot. A cholesterol plaque in the wall split open, and the blood clotted over the tear within minutes.'},
+  steps: [{t: 'The door shuts', d: '<b>What you see:</b> the artery that runs down the front of his heart, and the clot that has closed it <b>50 minutes ago</b>. The block sits near the start, <b>before</b> the first branch into the septum and the first branch out to the side, so everything those branches feed is cut off with it.<br><b>Why that spot matters:</b> the same artery blocked a few centimeters lower would cost him the apex alone. Here it costs the front wall, the front of the septum and the apex together, which is about a third of the muscle of the left ventricle.<br><b>What is blocked:</b> not a narrowing, a clot. A cholesterol plaque in the wall split open, and the blood clotted over the tear within minutes.'},
     {t: 'The wall stops', d: '<b>What you see:</b> his heart cut open. The front wall, the front of the septum and the apex no longer move. The back and side walls are still squeezing, and they are doing all the work.<br><b>What it costs him:</b> the ejection fraction has fallen to about <b>35%</b>. Blood backs up behind the left side, so the pressure there is <b>22 mmHg</b> (normal 6 to 12), which is why there are crackles at both lung bases.<br><b>His numbers:</b> <b>104 a minute</b>, <b>98/64</b>, cardiac index <b>2.1</b>. The fast pulse and the cold hands are the body trying to make up for a pump that has lost a third of itself.<br><b>At his size</b>, 180 cm and 111 kg, a body surface of 2.35 m², that index means about <b>4.9 L a minute</b>: a big body needs a bigger flow for the same index.'},
     {t: 'From the inside outward', d: '<b>What you see:</b> a wedge of the front wall with a clock beside it. Muscle does not die all at once. It dies as a <b>wave that starts at the inner surface</b> and moves outward, because the inner layer is squeezed hardest during each beat and is fed last.<br><b>How fast:</b> in the classic dog experiments, after <b>40 minutes</b> about <b>38%</b> of the thickness was dead, after <b>3 hours</b> <b>57%</b>, and after <b>6 hours</b> <b>71%</b>.<br><b>Why the clock is the treatment:</b> every minute the artery stays shut, the wave moves further out. There is no drug that reverses a dead layer. Opening the artery only saves what the wave has not yet reached, which is why the time from the door to the balloon is measured and reported.'},
     {t: 'Why the line rises', d: '<b>What you see:</b> where the raised ST segment actually comes from. Injured muscle cells cannot hold their charge properly: they leak potassium and sit less negative than their healthy neighbors.<br><b>The current of injury:</b> between the injured patch and the normal muscle beside it, a current flows, through the beat and between beats. A lead facing the injured wall records that as the segment after the QRS sitting <b>above</b> the line.<br><b>On his tracing:</b> up <b>4 mm in V1 to V4</b>, which look straight at the front wall, and up <b>2 mm in I and aVL</b>, which look at its upper left shoulder.<br><b>And the mirror:</b> down in <b>II, III and aVF</b>. Those leads look at the heart from below and see the same current going away from them. It is one injury, not two.'},
@@ -4184,6 +4184,272 @@ S.push({id: 'wavefront', sim: 'heart', lv: 'Tissue', title: 'The wave of dying m
       : n === 3 ? [['Injured cells leak potassium', am], ['A current flows to the normal muscle', am], ['Up 4 mm V1 to V4, 2 mm I and aVL', rd], ['Down in II, III, aVF: the same injury', wt]]
       : n === 4 ? [['Wire, balloon, stent: the artery is open', g1], ['57 of 100 still have plugged small vessels', am], ['Speed is what reduces it', wt], ['The ST is coming down', g1]]
       : [['Inner layer: scar, and it stays', am], ['Outer layer: stunned, waking over weeks', g1], ['88 a minute, 112/70, index 2.5', g1], ['Measure the EF again at about 40 days', wt]];
+    G.readout(620, 262, 356, G.clean ? rows.slice(0, 3) : rows, 15); }});
+
+S.push({id: 'rightheart', sim: 'heart', lv: 'Organ', title: 'The right ventricle that stopped, and the left one that ran dry',
+  zin: 'myo-ap', zout: 'body',
+  kw: /inferior.{0,14}(stemi|infarct)|right ventric.{0,14}infarct|V4R|\bRCA\b/i,
+  src: [['Right heart ischemia: mechanism, course and management (Prog Cardiovasc Dis 1998)', P('9449958')],
+    ['Volume loading, dobutamine and nitroprusside in right ventricular infarction (Circulation 1985)', P('4064277')],
+    ['Opening the artery and what the right ventricle does afterwards (N Engl J Med 1998)', P('9521980')]],
+  steps: [{t: 'The door before the branches', d: '<b>What you see:</b> the artery that runs down the right side of her heart, closed near its start. Because the block is so early, <b>three</b> things lose their blood supply at once.<br><b>The branches to the right ventricle</b>, which come off first, so its free wall stops.<br><b>The bottom wall</b> of the left ventricle, fed by the branch that runs on to the back of the heart.<br><b>The little branch to the AV node</b>, which in most people comes from this artery. That is why her pulse is 48 and why she may go into complete block.<br><b>Where the pain was:</b> in the upper belly, with vomiting. An inferior infarct is mistaken for indigestion more often than any other.'},
+    {t: 'The right ventricle stretches', d: '<b>What you see:</b> her right ventricle, wide and pale, with its free wall hardly moving. It is a thin-walled pump built to push against the low pressure of the lungs, so it has little reserve when its own blood supply goes.<br><b>How it is measured:</b> the ring of the tricuspid valve normally travels <b>17 mm or more</b> toward the apex with each beat. Hers travels <b>11 mm</b>.<br><b>Where the blood goes instead:</b> it waits in front of the heart. The pressure in her right atrium is <b>16 mmHg</b>, her neck veins stand up to the earlobe, and they rise further when she breathes in rather than falling.<br><b>The good news in this picture:</b> the right ventricle often recovers well, because it is thin and is partly fed from the cavity itself.'},
+    {t: 'Nothing reaches the left side', d: '<b>What you see:</b> a slice across both ventricles. The right one is wide and slack. The left one is small, strong and half empty, because almost nothing is being handed to it.<br><b>The sac matters:</b> the whole heart sits in a tight bag that does not stretch quickly. When the right side swells inside it, the only way is inward: the wall between the two chambers bulges <b>into the left ventricle</b> and takes away what little room it had.<br><b>The finding that names it:</b> <b>84/52</b> with a mean of <b>63</b>, neck veins standing up, and <b>clear lungs</b>. The pressure behind the left side is only <b>8 mmHg</b>. Low pressure with a wet left side is a failing left ventricle; low pressure with a dry one and full neck veins is this.<br><b>What must not be given:</b> nitroglycerin, morphine or a diuretic, each of which takes away the filling she is living on.'},
+    {t: 'And too slow as well', d: '<b>What you see:</b> the small branch to the AV node, dark. Her rate is <b>48</b>.<br><b>Why that matters so much here:</b> what leaves the heart each minute is what leaves with each beat, times the number of beats. Each of her beats carries about <b>65 mL</b>, and she is only taking 48 of them: <b>65 x 48 = 3.1 litres a minute</b>. At 1.84 m² of body surface that is an index of <b>1.7</b>, well under the 2.5 a body needs.<br><b>Where it can go:</b> the atria and ventricles can part company completely. With a right ventricle that cannot fill itself, losing the atrial kick on top of that drops the pressure hard, which is why pacing here is often pacing both chambers rather than just the ventricle.'},
+    {t: 'A little fluid, not a flood', d: '<b>What you see:</b> <b>500 mL</b> going in, and what it buys: <b>96/58</b>, with the right atrial pressure up from 16 to <b>18</b> and the index from 1.7 to about <b>2.0</b>.<br><b>Why not more:</b> in the classic study, loading these patients with fluid raised the right atrial pressure from <b>11 to 15 mmHg</b> while the cardiac index moved only from <b>1.9 to 2.1</b>. Most of the fluid went into stretching a ventricle that was already stretched.<br><b>What too much does</b> is drawn beside it, smaller: the right ventricle widens further, the wall between them pushes further into the left, and the output falls again. The rule is a bolus at a time with the pressure and the neck veins checked after each, and dobutamine once fluid stops helping.'},
+    {t: 'The artery opens', d: '<b>What you see:</b> the artery and its branches to the right ventricle open again, with a stent holding the first part. The right free wall begins to move within hours.<br><b>What the study showed:</b> when the branches to the right ventricle were opened, the wall motion score of that ventricle improved from 3.0 to 1.4 within three days, and far fewer of those patients died or needed pacing. When they were not opened, it did not improve.<br><b>Her numbers now:</b> <b>72 a minute</b>, <b>110/68</b>, right atrial pressure down to <b>10</b>, index <b>2.6</b>. The AV conduction usually comes back with the blood supply.'}],
+  draw(G) { const c = G.ctx, T = G.TAU, D = this.D = this.D || {step: -1, at: 0};
+    if (D.step !== G.step) { D.step = G.step; D.at = G.t; } const since = G.t - D.at, n = G.step,
+      cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lp = (a, b, u) => a + (b - a) * u, beats = [],
+      sh = (a, b) => G.narrow ? b : a, DEAD = '#6a5a62', SAC = '#e8dcc4';
+    G.bg('#131820', '#05060a');
+    const v4r = (x, y, mm) => { c.fillStyle = 'rgba(4,10,12,.94)'; c.beginPath(); c.roundRect(x, y, 124, 74, 9); c.fill();
+      c.strokeStyle = 'rgba(255,176,58,.6)'; c.lineWidth = 1.4; c.stroke(); G.taken(x - 4, y - 4, 132, 82);
+      c.strokeStyle = '#ffd76a'; c.lineWidth = 2.4; c.beginPath();
+      for (let i = 0; i <= 60; i++) { const q = i / 60, d = q * .56 - .1;
+        let v = 0; if (d > -.04 && d < 0) v = -.1; if (d >= 0 && d < .03) v = .7; if (d >= .03 && d < .06) v = -.18;
+        v += (d > .05 && d < .34 ? mm / 10 : 0) + (d > .16 && d < .3 ? .16 * Math.sin((d - .16) / .14 * Math.PI) : 0);
+        c.lineTo(x + 8 + q * 108, y + 52 - v * 30); } c.stroke();
+      G.text(x + 62, y + 18, 'V4R: up ' + mm + ' mm', {fs: 12, col: '#9fb3c2', raw: 1}); };
+    const VENTS = (x, y, s, rvcol, sq, open0) => { c.save(); c.translate(x, y); c.scale(s, s);   // the two ventricles, side by side
+      c.fillStyle = '#a83a46'; c.beginPath(); c.ellipse(56, 0, 74, 146, 0, 0, T); c.fill();   // the left one
+      c.strokeStyle = '#f0a89a'; c.lineWidth = 3.4; c.stroke();
+      const w = 1 + open0 * .14;
+      c.fillStyle = rvcol; c.beginPath();   // the right one, wrapped around it
+      c.moveTo(44, -132); c.bezierCurveTo(-104 * w, -118, -124 * w, 86, -22, 142);
+      c.bezierCurveTo(8, 118, 28, 58, 32, 0); c.bezierCurveTo(30, -64, 20, -106, 44, -132); c.closePath(); c.fill();
+      c.strokeStyle = '#e8a8ae'; c.lineWidth = 3.4; c.stroke();
+      c.fillStyle = '#3a0a12'; c.beginPath();
+      c.moveTo(30, -104); c.bezierCurveTo(-80 * w, -92, -96 * w, 62, -24, 112);
+      c.bezierCurveTo(-2, 92, 14, 50, 18, 0); c.bezierCurveTo(16, -52, 10, -84, 30, -104); c.closePath(); c.fill();
+      for (let i = 0; i < 6; i++) { const a2 = hash(i) * T; G.rbc(-34 * w + Math.cos(a2) * 30, Math.sin(a2) * 64, 11, i, '#8e1a22', .85); }
+      c.fillStyle = '#2a060c'; c.beginPath(); c.ellipse(60, 6, 38 - sq * 20, 110 - sq * 28, 0, 0, T); c.fill();
+      c.strokeStyle = '#f0a89a'; c.lineWidth = 2.6; c.beginPath(); c.ellipse(60, 6, 38 - sq * 20, 110 - sq * 28, 0, 0, T); c.stroke();
+      c.restore(); };
+    const SLICE = (x, y, s, bow, rvw, sq) => { c.save(); c.translate(x, y); c.scale(s, s);   // a slice across both ventricles
+      c.strokeStyle = SAC; c.lineWidth = 7; c.beginPath(); c.ellipse(-16, 0, 150, 112, 0, 0, T); c.stroke();
+      c.fillStyle = '#9c2a36'; c.beginPath(); c.ellipse(-84, 0, 62 + rvw * 26, 86, 0, 0, T); c.fill();   // the right ventricle
+      c.strokeStyle = '#d8949a'; c.lineWidth = 3; c.stroke();
+      c.fillStyle = '#3a0a12'; c.beginPath(); c.ellipse(-86, 0, 46 + rvw * 26, 70, 0, 0, T); c.fill();
+      for (let i = 0; i < 5; i++) { const a = hash(i) * T; G.rbc(-86 + Math.cos(a) * (30 + rvw * 18), Math.sin(a) * 46, 10, i, '#8e1a22', .85); }
+      c.fillStyle = '#a83a46'; c.beginPath(); c.arc(40, 0, 74 - sq * 8, 0, T); c.fill();   // the left ventricle
+      c.strokeStyle = '#f0a89a'; c.lineWidth = 3; c.stroke();
+      c.save(); c.beginPath(); c.arc(40, 0, 74, 0, T); c.clip();
+      c.fillStyle = '#2a060c'; c.beginPath();
+      c.moveTo(-4 + bow * 30, -44); c.quadraticCurveTo(26 + bow * 46, 0, -4 + bow * 30, 44);
+      c.bezierCurveTo(70, 56, 86 - sq * 16, 22, 86 - sq * 16, 0); c.bezierCurveTo(86 - sq * 16, -24, 70, -56, -4 + bow * 30, -44); c.closePath(); c.fill();
+      c.restore();
+      c.fillStyle = '#b4414e'; c.beginPath();   // the wall between them, bowing into the left
+      c.moveTo(-26, -74); c.quadraticCurveTo(4 + bow * 42, 0, -26, 74); c.lineTo(-48, 62); c.quadraticCurveTo(-20 + bow * 34, 0, -48, -62); c.closePath(); c.fill();
+      c.strokeStyle = '#f0a89a'; c.lineWidth = 2.4; c.stroke(); c.restore(); };
+
+    if (n === 0) {   // ---- the block, and the three things behind it
+      const bt = ((G.t * 48 / 60) % 1) < .3 ? 1 : 0;
+      c.save(); c.translate(228, 330); c.scale(1.72, 1.72);
+      c.strokeStyle = '#9c2a36'; c.lineWidth = 20; c.lineCap = 'round';
+      c.beginPath(); c.moveTo(0, -64); c.quadraticCurveTo(22, -124, -40, -130); c.stroke();
+      c.fillStyle = G.mix('#7a1c28', '#a03a46', bt); c.beginPath(); c.ellipse(-34, -56, 40, 30, -.2, 0, T); c.fill();
+      c.beginPath(); c.ellipse(36, -54, 34, 28, .2, 0, T); c.fill();
+      c.fillStyle = G.mix('#8e2430', '#b84a58', bt); c.beginPath();
+      c.moveTo(-64, -30); c.bezierCurveTo(-96, 48, -38, 118, 8, 96); c.bezierCurveTo(66, 74, 82, -8, 54, -42); c.closePath(); c.fill();
+      c.strokeStyle = 'rgba(240,170,158,.3)'; c.lineWidth = 3; c.stroke(); c.restore();
+      const RCA = [[274, 212], [330, 252], [356, 330], [336, 424], [278, 478]];
+      G.duct(RCA, 20, {wall: '#c06a70', lum: '#7a0e18', wt: 3});
+      G.duct([[352, 318], [318, 392], [286, 452]], 13, {wall: '#c06a70', lum: '#7a0e18', wt: 2.5});   // to the right ventricle
+      G.duct([[286, 476], [216, 504], [148, 512]], 13, {wall: '#c06a70', lum: '#7a0e18', wt: 2.5});   // on to the bottom wall
+      G.duct([[296, 464], [292, 420], [298, 382]], 9, {wall: '#c06a70', lum: '#7a0e18', wt: 2});      // up to the AV node
+      { c.fillStyle = '#4a2a34'; c.beginPath(); c.ellipse(300, 230, 19, 30, -.5, 0, T); c.fill();
+        c.strokeStyle = '#ffd2d8'; c.lineWidth = 2.4; c.stroke();
+        for (let i = 0; i < 10; i++) { c.fillStyle = i % 2 ? 'rgba(210,130,140,.6)' : 'rgba(40,20,28,.85)';
+          c.beginPath(); c.arc(288 + hash(i) * 24, 208 + hash(i + 5) * 44, 4, 0, T); c.fill(); } }
+      for (let i = 0; i < 4; i++) { const u = ((G.t * .3 + i / 4) % 1) * .16, Pp = G.along(RCA, u); G.rbc(Pp[0], Pp[1], 8, i, '#8e1a22', .9); }
+      G.glow(298, 380, 28, '#8e8ea8', .3);
+      c.fillStyle = '#8e8ea8'; c.beginPath(); c.ellipse(298, 380, 16, 12, 0, 0, T); c.fill();
+      c.strokeStyle = '#b0b0c8'; c.lineWidth = 2; c.stroke();
+      { c.fillStyle = 'rgba(40,10,14,.88)'; c.beginPath(); c.roundRect(404, 330, 192, 212, 12); c.fill();
+        c.strokeStyle = 'rgba(255,122,106,.6)'; c.lineWidth = 1.6; c.stroke(); G.taken(398, 324, 204, 224);
+        G.text(500, 366, 'THREE THINGS AT ONCE', {fs: 12, col: '#9fb3c2', raw: 1});
+        G.text(500, 404, 'The right ventricle', {fs: 14, col: rd, raw: 1});
+        G.text(500, 442, 'The bottom wall', {fs: 14, col: rd, raw: 1});
+        G.text(500, 480, 'The AV node', {fs: 14, col: rd, raw: 1});
+        G.text(500, 518, 'so her pulse is 48', {fs: 13, col: am, raw: 1}); }
+      v4r(412, 150, 1.5);
+      G.label(300, 230, sh('Blocked before any of its branches', 'Blocked before the branches'), 250, 96, {fs: 14, col: rd});
+      G.label2(286, 452, 'To the right ventricle', 150, 420, {fs: 13, col: '#e8a0a8'});
+      G.label2(148, 512, 'On to the bottom wall', 130, 570, {fs: 13, col: '#e8a0a8'});
+      G.label(298, 380, sh('The little branch to the AV node', 'The AV node branch'), 340, 570, {fs: 13, col: '#b0b0c8'});
+    } else if (n === 1) {   // ---- the right ventricle, wide and still
+      const ph = (G.t * 48 / 60) % 1, sq = ph < .34 ? Math.sin(ph / .34 * Math.PI) : 0;
+      VENTS(250, 300, 1.05, DEAD, sq, 1);
+      { const tr = sq * 11, gh = sq * 17, X = 78, Y = 160;   // how far the valve ring travels
+        c.strokeStyle = 'rgba(159,179,194,.45)'; c.lineWidth = 1.6; c.setLineDash([6, 6]);
+        c.beginPath(); c.moveTo(X - 16, Y); c.lineTo(X + 112, Y); c.stroke(); c.setLineDash([]);
+        c.strokeStyle = 'rgba(159,179,194,.45)'; c.lineWidth = 1.6;
+        c.beginPath(); c.moveTo(X + 112, Y); c.lineTo(X + 112, Y + 17 * 3.6); c.stroke();
+        c.fillStyle = 'rgba(155,224,138,.25)'; c.fillRect(X - 10, Y, 52, gh * 3.6);
+        c.fillStyle = 'rgba(255,122,106,.3)'; c.fillRect(X + 46, Y, 52, tr * 3.6);
+        c.strokeStyle = g1; c.lineWidth = 5; c.beginPath(); c.moveTo(X - 10, Y + gh * 3.6); c.lineTo(X + 42, Y + gh * 3.6); c.stroke();
+        c.strokeStyle = rd; c.lineWidth = 6; c.beginPath(); c.moveTo(X + 46, Y + tr * 3.6); c.lineTo(X + 98, Y + tr * 3.6); c.stroke();
+        G.text(X + 16, Y - 14, '17', {fs: 13, col: g1, raw: 1}); G.text(X + 72, Y - 14, '11', {fs: 13, col: rd, raw: 1}); }
+      G.text(250, 486, sh('The ring of the tricuspid valve barely travels', 'The valve ring barely travels'), {fs: 14, col: rd, w: 400});
+      { c.fillStyle = 'rgba(8,14,20,.9)'; c.beginPath(); c.roundRect(398, 96, 198, 168, 12); c.fill();
+        c.strokeStyle = 'rgba(255,122,106,.5)'; c.lineWidth = 1.4; c.stroke(); G.taken(392, 90, 210, 180);
+        G.text(497, 130, 'HOW FAR THE RING MOVES', {fs: 12, col: '#9fb3c2', raw: 1});
+        G.text(497, 172, 'Usual: 17 mm or more', {fs: 14, col: g1, raw: 1});
+        G.text(497, 222, 'Hers: 11 mm', {fs: 22, col: rd, raw: 1});
+        G.text(497, 252, '(TAPSE)', {fs: 12, col: '#9fb3c2', raw: 1}); }
+      { c.fillStyle = 'rgba(10,14,20,.85)'; c.beginPath(); c.roundRect(398, 300, 198, 148, 12); c.fill();
+        c.strokeStyle = 'rgba(255,176,58,.5)'; c.lineWidth = 1.4; c.stroke(); G.taken(392, 294, 210, 160);
+        G.text(497, 336, 'IN FRONT OF THE HEART', {fs: 12, col: '#9fb3c2', raw: 1});
+        G.text(497, 382, 'CVP 16 mmHg', {fs: 19, col: am, raw: 1});
+        G.text(497, 418, 'Neck veins to the ear,', {fs: 13, col: '#cfdbe4', raw: 1});
+        G.text(497, 440, 'rising on breathing in', {fs: 13, col: '#cfdbe4', raw: 1}); }
+      v4r(412, 470, 1.5);
+      G.label(180, 340, sh('Wide, pale and hardly moving', 'Wide, pale, still'), 140, 96, {fs: 14, col: DEAD});
+      G.label2(316, 300, 'The left one still squeezes', 380, 560, {fs: 13, col: '#f0a89a'});
+    } else if (n === 2) {   // ---- the slice: the septum pushed into the left
+      const ph = (G.t * 48 / 60) % 1, sq = ph < .34 ? Math.sin(ph / .34 * Math.PI) : 0;
+      SLICE(214, 268, 1.12, cl((since - .5) / 2.6), cl((since - .4) / 3), sq);
+      G.text(214, 420, sh('The wall between them bulges into the left', 'The wall bulges into the left'), {fs: 14, col: am, w: 400});
+      { for (let i = 0; i < 2; i++) { const x = 92 + i * 96;   // clear lungs
+          c.fillStyle = 'rgba(120,150,180,.35)'; c.beginPath();
+          c.moveTo(x, 466); c.bezierCurveTo(x - 34, 500, x - 30, 552, x, 560); c.bezierCurveTo(x + 30, 552, x + 34, 500, x, 466); c.closePath(); c.fill();
+          c.strokeStyle = 'rgba(180,210,235,.6)'; c.lineWidth = 2; c.stroke(); }
+        G.text(140, 584, sh('Clear lungs: wedge 8 mmHg', 'Clear lungs, wedge 8'), {fs: 13, col: '#9fe8ff', raw: 1}); }
+      { c.fillStyle = 'rgba(40,10,14,.88)'; c.beginPath(); c.roundRect(392, 96, 204, 150, 12); c.fill();
+        c.strokeStyle = 'rgba(255,122,106,.6)'; c.lineWidth = 1.6; c.stroke(); G.taken(386, 90, 216, 162);
+        G.text(494, 130, 'WHAT REACHES THE BODY', {fs: 12, col: '#9fb3c2', raw: 1});
+        G.text(494, 176, '84/52', {fs: 26, col: rd, raw: 1});
+        G.text(494, 212, 'mean 63', {fs: 16, col: rd, raw: 1});
+        G.text(494, 238, 'a body needs 65', {fs: 12, col: am, raw: 1}); }
+      { c.fillStyle = 'rgba(10,14,20,.85)'; c.beginPath(); c.roundRect(392, 282, 204, 160, 12); c.fill();
+        c.strokeStyle = 'rgba(255,176,58,.5)'; c.lineWidth = 1.4; c.stroke(); G.taken(386, 276, 216, 172);
+        G.text(494, 318, 'NEVER HERE', {fs: 12, col: '#9fb3c2', raw: 1});
+        G.text(494, 354, 'Nitroglycerin', {fs: 15, col: rd, raw: 1});
+        G.text(494, 384, 'Morphine', {fs: 15, col: rd, raw: 1});
+        G.text(494, 414, 'A diuretic', {fs: 15, col: rd, raw: 1});
+        G.text(494, 438, 'each takes her filling away', {fs: 11, col: am, raw: 1}); }
+      v4r(412, 470, 1.5);
+      G.label(120, 268, sh('Wide and slack', 'Wide and slack'), 96, 96, {fs: 14, col: DEAD});
+      G.label2(290, 268, 'Small, strong, and half empty', 330, 96, {fs: 13, col: '#f0a89a'});
+    } else if (n === 3) {   // ---- and too slow
+      const bt = (since * 48 / 60) % 1;
+      c.fillStyle = '#8e3440'; c.beginPath(); c.ellipse(126, 196, 86, 62, -.1, 0, T); c.fill();   // right atrium
+      c.strokeStyle = '#d8949a'; c.lineWidth = 3; c.stroke();
+      c.fillStyle = '#8e3440'; c.beginPath(); c.ellipse(300, 192, 78, 56, .1, 0, T); c.fill();    // left atrium
+      c.stroke();
+      c.fillStyle = '#9c2a36'; c.beginPath();   // right ventricle
+      c.moveTo(48, 256); c.bezierCurveTo(30, 380, 140, 452, 206, 424); c.lineTo(206, 256); c.closePath(); c.fill();
+      c.strokeStyle = '#f0a89a'; c.lineWidth = 3; c.stroke();
+      c.fillStyle = '#a83a46'; c.beginPath();   // left ventricle
+      c.moveTo(216, 256); c.lineTo(216, 428); c.bezierCurveTo(300, 452, 370, 368, 356, 254); c.closePath(); c.fill();
+      c.stroke();
+      c.fillStyle = '#b4414e'; c.fillRect(204, 248, 16, 182);   // the wall between them
+      c.strokeStyle = '#f0a89a'; c.lineWidth = 2; c.strokeRect(204, 248, 16, 182);
+      c.fillStyle = 'rgba(232,220,196,.8)'; c.fillRect(44, 240, 320, 10);   // the valve plane
+      { G.glow(78, 158, bt < .14 ? 54 : 34, '#ffd76a', bt < .14 ? .5 : .2);
+        c.fillStyle = '#e8d28a'; c.beginPath(); c.ellipse(78, 158, 26, 18, -.2, 0, T); c.fill();
+        c.strokeStyle = '#fff0b8'; c.lineWidth = 2.4; c.stroke();
+        c.fillStyle = '#6a6a84'; c.beginPath(); c.ellipse(196, 232, 25, 18, 0, 0, T); c.fill();   // the AV node, starved
+        c.strokeStyle = '#9a9ab4'; c.lineWidth = 2.4; c.stroke();
+        c.strokeStyle = rd; c.lineWidth = 3;
+        for (let i = 0; i < 2; i++) { c.beginPath(); c.moveTo(186 + i * 20, 222); c.lineTo(198 + i * 20, 242);
+          c.moveTo(198 + i * 20, 222); c.lineTo(186 + i * 20, 242); c.stroke(); }
+        c.strokeStyle = 'rgba(232,220,196,.6)'; c.lineWidth = 5;   // the bundle, down the wall
+        c.beginPath(); c.moveTo(208, 250); c.lineTo(212, 330); c.stroke();
+        c.strokeStyle = '#c06a70'; c.lineWidth = 7; c.setLineDash([7, 8]);
+        c.beginPath(); c.moveTo(240, 330); c.lineTo(206, 250); c.stroke(); c.setLineDash([]);
+        if (bt < .45) { const u = bt / .45; G.dot(lp(78, 196, u), lp(158, 232, u), 7, '#ffd76a', 7, .9 * (1 - u * .5)); } }
+      G.text(196, 486, sh('The branch that feeds the AV node is shut', 'The AV node branch is shut'), {fs: 14, col: rd, w: 380});
+      { const X = 386, Y = 96, W = 210, H = 230;
+        c.fillStyle = 'rgba(8,14,20,.9)'; c.beginPath(); c.roundRect(X, Y, W, H, 14); c.fill();
+        c.strokeStyle = 'rgba(255,122,106,.5)'; c.lineWidth = 1.4; c.stroke(); G.taken(X - 6, Y - 6, W + 12, H + 12);
+        G.text(X + W / 2, Y + 30, 'WHAT LEAVES EACH MINUTE', {fs: 12, col: '#9fb3c2', raw: 1});
+        G.text(X + W / 2, Y + 76, '65 mL a beat', {fs: 17, col: '#cfdbe4', raw: 1});
+        G.text(X + W / 2, Y + 110, 'x 48 beats', {fs: 17, col: rd, raw: 1});
+        c.strokeStyle = 'rgba(159,179,194,.5)'; c.lineWidth = 1.4;
+        c.beginPath(); c.moveTo(X + 34, Y + 130); c.lineTo(X + W - 34, Y + 130); c.stroke();
+        G.text(X + W / 2, Y + 168, '3.1 L a minute', {fs: 21, col: rd, raw: 1});
+        G.text(X + W / 2, Y + 204, 'Index 1.7 at 1.84 m²', {fs: 13, col: am, raw: 1}); }
+      { c.fillStyle = 'rgba(10,14,20,.85)'; c.beginPath(); c.roundRect(386, 356, 210, 132, 12); c.fill();
+        c.strokeStyle = 'rgba(255,176,58,.5)'; c.lineWidth = 1.4; c.stroke(); G.taken(380, 350, 222, 144);
+        G.text(491, 392, 'IF THEY PART COMPANY', {fs: 12, col: '#9fb3c2', raw: 1});
+        G.text(491, 428, 'Losing the atrial kick', {fs: 13, col: '#cfdbe4', raw: 1});
+        G.text(491, 452, 'on top of this drops', {fs: 13, col: '#cfdbe4', raw: 1});
+        G.text(491, 476, 'the pressure hard', {fs: 13, col: '#cfdbe4', raw: 1}); }
+      v4r(412, 500, 1.5);
+      G.label(196, 232, sh('The AV node, starved', 'The AV node'), 150, 570, {fs: 14, col: '#b0b0c8'});
+      G.label2(78, 158, 'The sinus node, still firing at 48', 90, 96, {fs: 13, col: '#ffd76a'});
+    } else if (n === 4) {   // ---- 500 mL, and what too much does
+      const run = cl((since - .5) / 3.2);
+      { c.fillStyle = 'rgba(180,220,240,.35)'; c.beginPath(); c.roundRect(40, 96, 76, 126, 12); c.fill();   // the bag
+        c.strokeStyle = '#9fe8ff'; c.lineWidth = 2.4; c.stroke();
+        c.fillStyle = 'rgba(140,200,235,.6)'; c.fillRect(42, 98 + 122 * run * .8, 72, 122 * (1 - run * .8));
+        G.text(78, 252, '500 mL', {fs: 15, col: '#9fe8ff', raw: 1});
+        c.strokeStyle = 'rgba(159,179,194,.6)'; c.lineWidth = 2.4;
+        c.beginPath(); c.moveTo(78, 222); c.lineTo(78, 276); c.lineTo(132, 300); c.stroke();
+        for (let i = 0; i < 3; i++) { const u = (G.t * .7 + i / 3) % 1; G.dot(78, lp(226, 272, u), 5, '#9fe8ff', 5, .8); } }
+      SLICE(250, 360, .86, lp(.9, .64, run), lp(1, .84, run), .4);
+      G.text(250, 486, sh('Enough to fill it, not enough to stretch it', 'Enough to fill, not to stretch'), {fs: 14, col: g1, w: 380});
+      { const X = 386, Y = 96, W = 210, H = 210;
+        c.fillStyle = 'rgba(8,14,20,.9)'; c.beginPath(); c.roundRect(X, Y, W, H, 14); c.fill();
+        c.strokeStyle = 'rgba(95,224,138,.5)'; c.lineWidth = 1.4; c.stroke(); G.taken(X - 6, Y - 6, W + 12, H + 12);
+        G.text(X + W / 2, Y + 30, 'AFTER THE 500 mL', {fs: 12, col: '#9fb3c2', raw: 1});
+        const rows2 = [['84/52', '96/58'], ['CVP 16', 'CVP 18'], ['Index 1.7', 'Index 2.0']];
+        for (let i = 0; i < 3; i++) { const y = Y + 76 + i * 44;
+          if (G.narrow) { G.text(X + W / 2, y, rows2[i][1], {fs: 15, col: g1, raw: 1}); continue; }
+          G.text(X + 52, y, rows2[i][0], {fs: 14, col: '#9fb3c2', raw: 1});
+          G.text(X + 158, y, rows2[i][1], {fs: 15, col: g1, raw: 1});
+          G.arrow(X + 94, y - 5, X + 118, y - 5, '#9fb3c2', 3, .7); } }
+      { const X = 386, Y = 336, W = 210, H = 168;
+        c.fillStyle = 'rgba(40,10,14,.88)'; c.beginPath(); c.roundRect(X, Y, W, H, 12); c.fill();
+        c.strokeStyle = 'rgba(255,122,106,.6)'; c.lineWidth = 1.6; c.stroke(); G.taken(X - 6, Y - 6, W + 12, H + 12);
+        G.text(X + W / 2, Y + 28, 'WHAT TOO MUCH DOES', {fs: 12, col: '#9fb3c2', raw: 1});
+        c.save(); c.translate(X + 62, Y + 96); c.scale(.3, .3); SLICE(0, 0, 1, 1.5, 2, .2); c.restore();
+        G.text(X + 150, Y + 80, 'Wider right,', {fs: 12, col: rd, raw: 1});
+        G.text(X + 150, Y + 102, 'narrower left,', {fs: 12, col: rd, raw: 1});
+        G.text(X + 150, Y + 124, 'less output', {fs: 12, col: rd, raw: 1});
+        G.text(X + W / 2, Y + 156, '1985: 11 to 15 mmHg, index 1.9 to 2.1', {fs: 11, col: am, raw: 1}); }
+      v4r(40, 500, 1.5);
+    } else {   // ---- the artery open again
+      const run = cl((since - .4) / 2.2), ph = (G.t * 72 / 60) % 1, sq = ph < .34 ? Math.sin(ph / .34 * Math.PI) : 0;
+      VENTS(250, 320, 1.02, G.mix(DEAD, '#b4414e', run), sq, 1 - run * .6);
+      const RCA = [[214, 150], [152, 184], [118, 250], [128, 330], [176, 402]];
+      G.duct(RCA, 17, {wall: '#c06a70', lum: '#7a0e18', wt: 3});
+      { c.strokeStyle = '#cfdbe4'; c.lineWidth = 3;   // the stent in the first part
+        for (let i = 0; i < 6; i++) { const u = .06 + i * .07, Pp = G.along(RCA, u);
+          c.beginPath(); c.moveTo(Pp[0] - 11, Pp[1] - 9); c.lineTo(Pp[0] + 11, Pp[1] + 9); c.stroke(); } }
+      for (let i = 0; i < 7; i++) { const u = ((G.t * .3 + i / 7) % 1) * run, Pp = G.along(RCA, u); G.rbc(Pp[0], Pp[1], 8, i, '#8e1a22', .9); }
+      for (let i = 0; i < 3; i++) { const mv = Math.sin(G.t * 2.4) * .5 + .5;
+        G.arrow(148, 250 + i * 54, 148 + 10 + mv * run * 26, 250 + i * 54, g1, 4, .3 + run * .7); }
+      G.text(250, 500, sh('The right free wall begins to move within hours', 'The right wall moves again'), {fs: 14, col: g1, w: 420});
+      { c.fillStyle = 'rgba(8,14,20,.9)'; c.beginPath(); c.roundRect(396, 96, 200, 200, 12); c.fill();
+        c.strokeStyle = 'rgba(95,224,138,.5)'; c.lineWidth = 1.4; c.stroke(); G.taken(390, 90, 212, 212);
+        G.text(496, 130, 'NOW', {fs: 12, col: '#9fb3c2', raw: 1});
+        G.text(496, 170, '72 a minute', {fs: 17, col: g1, raw: 1});
+        G.text(496, 206, '110/68', {fs: 19, col: g1, raw: 1});
+        G.text(496, 242, 'CVP 10', {fs: 15, col: g1, raw: 1});
+        G.text(496, 276, 'Index 2.6', {fs: 15, col: g1, raw: 1}); }
+      { c.fillStyle = 'rgba(10,14,20,.85)'; c.beginPath(); c.roundRect(396, 330, 200, 160, 12); c.fill();
+        c.strokeStyle = 'rgba(255,176,58,.5)'; c.lineWidth = 1.4; c.stroke(); G.taken(390, 324, 212, 172);
+        G.text(496, 366, 'WHEN THE BRANCHES OPEN', {fs: 12, col: '#9fb3c2', raw: 1});
+        G.text(496, 404, 'Wall motion score', {fs: 13, col: '#cfdbe4', raw: 1});
+        G.text(496, 440, '3.0 to 1.4', {fs: 20, col: g1, raw: 1});
+        G.text(496, 472, 'in three days', {fs: 13, col: '#cfdbe4', raw: 1}); }
+      G.label(176, 402, sh('The branch to the right ventricle, open', 'The branch is open'), 200, 560, {fs: 13, col: '#e8a0a8'});
+    }
+    // ---------------------------------------------------------------- the strip
+    { const hr = n === 5 ? 72 : 48, stv = [.24, .24, .24, .24, .2, .04][n], per = 60 / hr;
+      for (let k = 0; k < 10; k++) { const tt = D.at + (Math.floor((G.t - D.at) / per) - k) * per; if (tt > 0) beats.push({t: tt, p: 1, st: stv}); }
+      G.ecg(620, 44, 356, 180, beats, ['EKG (III): ST up, and higher here than in II', 'EKG (III): 48 a minute, ST up',
+        'EKG (III): 48 a minute, ST up', 'EKG (III): 48 a minute: the node is starved',
+        'EKG (III): 48 a minute, after the fluid', 'EKG (III): 72 a minute, the ST settling'][n]); }
+    const rows = n === 0 ? [['Blocked before any of its branches', rd], ['The right ventricle, the bottom wall,', am], ['and the branch to the AV node', am], ['Pain in the upper belly, and vomiting', wt]]
+      : n === 1 ? [['The right free wall is pale and still', rd], ['The valve ring travels 11 mm, not 17', rd], ['CVP 16: the blood waits in front', am], ['The right ventricle often recovers well', g1]]
+      : n === 2 ? [['84/52, mean 63', rd], ['Clear lungs, wedge only 8 mmHg', am], ['The wall bulges into the left ventricle', am], ['No nitroglycerin, morphine or diuretic', rd]]
+      : n === 3 ? [['The AV node branch is shut: 48 a minute', rd], ['65 mL a beat x 48 = 3.1 L a minute', rd], ['Index 1.7 at 1.84 m² of body', am], ['Losing the atrial kick would drop it further', am]]
+      : n === 4 ? [['500 mL: 96/58, CVP 18, index 2.0', g1], ['1985: CVP 11 to 15, index only 1.9 to 2.1', am], ['Too much widens the right and squeezes the left', rd], ['A bolus at a time, then dobutamine', wt]]
+      : [['The artery and its branches are open', g1], ['Wall motion score 3.0 to 1.4 in three days', g1], ['72 a minute, 110/68, CVP 10, index 2.6', g1], ['AV conduction comes back with the blood', g1]];
     G.readout(620, 262, 356, G.clean ? rows.slice(0, 3) : rows, 15); }});
 
 })();
