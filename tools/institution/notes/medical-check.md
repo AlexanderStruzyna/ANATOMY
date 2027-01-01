@@ -232,7 +232,7 @@ No clinician has reviewed these pages. Points without a source that was read:
 - Metoprolol later: the two newer analyses were read as abstracts. His ultrasound is open in the story.
 - Nitroglycerin and water tablets when the right ventricle is hit, and atropine in sleep for athletes, are common teaching without a citation here.
 
-## heart:sss (retired violinist, 79, sick sinus), PR 669, 2027-01-01
+## heart:sss (retired violinist, 79, sick sinus), PR 670, 2027-01-01
 No clinician has reviewed these pages. Points without a source that was read:
 - Cardiac index and the numbers with the pacemaker come from the simulator. All usual ranges.
 - "A healthy node needs about a second", "one of the spare clocks answers within two seconds or so", and the explanation with the pumps.

@@ -868,4 +868,180 @@ S.push({id: 'tavrframe', sim: 'heart', lv: 'Organ', title: 'The new valve frame 
       : n === 3 ? [['P waves 88, beats 36, no relation', rd], ['84/48, pale and dizzy at breakfast', rd], ['One cell low in the septum keeps her going', am], ['Atropine works above this level, not here', wt]]
       : [['Every P followed 0.16 s later by a beat, 70', g1], ['118/66, the dizziness gone', g1], ['Wide beat: it starts in one spot', wt], ['10 to 20 in 100 need this with this valve', wt]];
     G.readout(620, 262, 356, rows, 15); }});
+// heart:lyme, 26 years: from a tick on the thigh to the AV node, and back again with antibiotics
+S.push({id: 'lymenode', sim: 'heart', lv: 'Tissue', title: 'From the tick to the AV node', zin: 'myo-ap', zout: 'conduct',
+  kw: /lyme|borrelia|tick|erythema migrans|carditis|spirochete|ceftriaxone|doxycycline/i,
+  src: [['Diagnosis and treatment of Lyme carditis, JACC 2019', P('30765038')],
+    ['Lyme carditis, review 2015', P('25999222')],
+    ['Transmission time after tick attachment, review 2015', P('25565881')],
+    ['Lyme borreliosis, Nature Reviews Disease Primers 2016', P('27976670')],
+    ['How the spirochete crosses a vessel wall, 2015', P('26684456')],
+    ['Suspicious Index in Lyme Carditis (SILC score), 2018', P('30350436')]],
+  steps: [
+    {t: 'A tick on his thigh, feeding', d: '<b>What you see:</b> a tick with its mouthparts held in the skin. The barbed shaft it drives in is not a needle; it is an anchor, and it sits there for days. Inside the tick, coiled spiral bacteria (<i>Borrelia burgdorferi</i>) leave the gut, travel to the salivary glands and go down into the skin with the saliva.<br><b>Why time matters:</b> the spirals have to wake up, change their coat and move through the tick before they can be passed on. The longer a tick feeds the greater the risk, and most infections follow more than a day of attachment. A short time is not a safe time: in animals it has happened faster, and the shortest time that can infect a person has never been pinned down.<br><b>What it looks like to him:</b> nothing. A feeding nymph is the size of a poppy seed and its saliva numbs the skin, which is why he never saw it.<br><b>In the skin:</b> the spirals do not swim in blood like most bacteria. They corkscrew through the thick gel between the collagen fibres of the skin, which is what they are built for.'},
+    {t: 'The ring on the skin', d: '<b>What you see:</b> the same patch of skin from above, days later. The spirals crawl outward from the bite in every direction. Where they arrive, white cells follow and the skin turns red; in the middle, where they have already gone, the skin calms down. A red ring spreads outward with a paler centre: <b>erythema migrans</b>.<br><b>How fast:</b> the edge moves a few centimetres a day, and the rash is often bigger than a hand before anyone notices. It is usually flat and barely itchy, which is why it is so easy to ignore.<br><b>What happened to his:</b> it faded on its own after a few weeks. The rash going away does not mean the infection has gone; it means the spirals have left the skin and are travelling.<br><b>The trap:</b> the blood test can still be negative while the rash is there. A typical ring in a place where the tick lives is enough on its own to treat.'},
+    {t: 'Out of a small vessel, beside the node', d: '<b>What you see:</b> a small vessel cut open lengthwise. A few spirals travel in the blood, but they do not float along: they catch on the inner wall with sticky surface proteins, let go, catch again, and so drag themselves slowly along against the flow.<br><b>Getting out:</b> where one finds a join between two lining cells it pushes its head in and screws its way through the wall into the tissue outside, which takes it only a minute or two. Very few spirals are ever in the blood at one time; it is this slow crawling and crossing that gets them everywhere.<br><b>Where they settle:</b> in the tissue they hold on to collagen fibres, exactly as they did in the skin, and move along them. Collagen is thick around the heart valves and through the little triangle of tissue that holds the AV node, which is one reason the node is hit so often.<br><b>What the ECG shows at this moment:</b> nothing at all. The spirals are there for days before anything changes.'},
+    {t: 'The node pushed apart', d: '<b>What you see:</b> the AV node itself. Its small pale cells normally lie woven together so that a wave can hand itself on from cell to cell. Here white cells (lymphocytes and plasma cells) have pushed in between them and fluid has widened every gap.<br><b>The important part:</b> the node cells are not dead. Nothing is burnt, nothing is scarred. The wave simply has further to jump and arrives late, and sometimes does not arrive at all.<br><b>His numbers:</b> P waves 69 a minute; the wait stretches 0.32, then 0.38, then 0.42 s, and then one wave is lost altogether. His pulse is 52 and the beats stay narrow, because the block is in the node and the wiring below it is healthy.<br><b>The frightening part:</b> for half an hour on the monitor nothing got through at all, and then it went back to a long wait. Lyme block changes level by the hour, which is why he is watched on telemetry and not sent home.<br><b>Why no pacemaker:</b> a box and a lead would be permanent; this block is not. Block at the node also answers to atropine, and a temporary wire covers the worst hours.'},
+    {t: 'Ceftriaxone, and the node opens again', d: '<b>What you see:</b> the antibiotic arrives in the same small vessel and spreads into the tissue. Ceftriaxone blocks the tool the spiral uses to stitch its own wall together, so the wall fails as the bacterium grows and the spiral falls apart. White cells stop being called in, the fluid drains away and the gaps between the node cells close.<br><b>What the strip does:</b> the wait shortens day by day until every P wave has its beat again: <b>72 a minute, 118/70</b>. Most people are back to normal conduction within a week, and high-grade block usually settles within days.<br><b>How long and with what:</b> IV ceftriaxone while the block is high-grade or the PR is over 0.30 s, then tablets (doxycycline) to finish two to three weeks in all.<br><b>The one that matters:</b> a young person with new heart block and no other reason is the picture of Lyme carditis. The SILC score, with the COSTAR mnemonic (constitutional symptoms, outdoor activity, sex male, tick bite, age under 50, rash), is the reminder to test before anyone implants a pacemaker they will never need.'}],
+  draw(G) { const c = G.ctx, T = G.TAU, D = this.D = this.D || {step: -1, at: 0};
+    if (D.step !== G.step) { D.step = G.step; D.at = G.t; } const since = G.t - D.at, n = G.step,
+      cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+    // one spiral bacterium: a flat wave, as it really moves
+    const spiro = (x, y, ang, len, col, w, ph, amp) => { c.save(); c.translate(x, y); c.rotate(ang); c.strokeStyle = col; c.lineWidth = w || 3.2; c.lineCap = 'round';
+      c.beginPath(); for (let i = 0; i <= 26; i++) { const u = i / 26, px = (u - .5) * len, py = Math.sin(u * Math.PI * 4 + (ph || 0)) * (amp == null ? 6 : amp); i ? c.lineTo(px, py) : c.moveTo(px, py); } c.stroke(); c.restore(); };
+    const wbc = (x, y, r, col) => { c.save(); c.fillStyle = col || '#bcd0e0'; c.strokeStyle = 'rgba(40,60,80,.5)'; c.lineWidth = 2;
+      c.beginPath(); for (let i = 0; i <= 26; i++) { const a = i / 26 * T, rr = r * (1 + .16 * Math.sin(a * 3 + x)); const px = x + Math.cos(a) * rr, py = y + Math.sin(a) * rr; i ? c.lineTo(px, py) : c.moveTo(px, py); } c.closePath(); c.fill(); c.stroke();
+      c.fillStyle = 'rgba(70,96,128,.75)'; c.beginPath(); c.ellipse(x - r * .2, y, r * .52, r * .46, .4, 0, T); c.fill(); c.restore(); };
+    if (n === 0) { G.bg('#1b1410', '#060406');
+      // skin: horny layer, epidermis, dermis with its collagen
+      c.save(); const dg = c.createLinearGradient(0, 330, 0, 604); dg.addColorStop(0, '#c98d72'); dg.addColorStop(1, '#8a4f44'); c.fillStyle = dg; c.fillRect(0, 330, 614, 274);
+      c.fillStyle = '#e8c4a4'; c.fillRect(0, 300, 614, 34); c.fillStyle = '#f3ddc4'; c.fillRect(0, 294, 614, 9);
+      c.strokeStyle = 'rgba(255,238,216,.4)'; c.lineWidth = 5; c.lineCap = 'round';
+      for (let i = 0; i < 9; i++) { const y = 368 + i * 26; c.beginPath(); c.moveTo(-10, y + 8); c.bezierCurveTo(160, y - 14, 340, y + 20, 624, y - 4); c.stroke(); }
+      c.strokeStyle = '#a23c3c'; c.lineWidth = 13; c.beginPath(); c.moveTo(-10, 520); c.bezierCurveTo(180, 542, 380, 498, 624, 524); c.stroke();
+      c.strokeStyle = '#d85a52'; c.lineWidth = 7; c.stroke(); c.restore();
+      G.label(96, 396, 'Collagen fibres of the skin', 110, 338, {fs: 14, col: '#ffd9bb'});
+      G.label(470, 516, 'A small vessel', 492, 584, {fs: 14, col: '#ff9a8a'});
+      // the tick: body, shield, legs, and the barbed mouthpart held in the skin
+      c.save(); c.strokeStyle = '#4a3322'; c.lineWidth = 7; c.lineCap = 'round';
+      for (let i = 0; i < 8; i++) { const s = i < 4 ? -1 : 1, k = i % 4, x0 = 300 + s * 70, y0 = 150 + k * 30;
+        c.beginPath(); c.moveTo(x0, y0); c.quadraticCurveTo(x0 + s * 70, y0 - 26 + k * 12, x0 + s * 112, y0 + 16 + k * 16); c.stroke(); }
+      const bg2 = c.createRadialGradient(272, 150, 12, 300, 186, 130); bg2.addColorStop(0, '#9a6e43'); bg2.addColorStop(1, '#4e3320');
+      c.fillStyle = bg2; c.beginPath(); c.ellipse(300, 186, 112, 84, 0, 0, T); c.fill(); c.strokeStyle = '#2d1d10'; c.lineWidth = 4; c.stroke();
+      c.fillStyle = '#6b4526'; c.beginPath(); c.ellipse(300, 144, 54, 34, 0, 0, T); c.fill();
+      c.fillStyle = '#3a2614'; c.beginPath(); c.moveTo(286, 262); c.lineTo(314, 262); c.lineTo(308, 352); c.lineTo(292, 352); c.closePath(); c.fill();
+      c.strokeStyle = '#3a2614'; c.lineWidth = 5; for (const s of [-1, 1]) { c.beginPath(); c.moveTo(300 + s * 22, 256); c.quadraticCurveTo(300 + s * 30, 290, 300 + s * 20, 320); c.stroke(); }
+      c.strokeStyle = '#2d1d10'; c.lineWidth = 3; for (let i = 0; i < 5; i++) { const y = 278 + i * 16; c.beginPath(); c.moveTo(292, y); c.lineTo(282, y + 9); c.moveTo(308, y); c.lineTo(318, y + 9); c.stroke(); }
+      // the gut and the salivary glands inside it
+      c.fillStyle = 'rgba(58,28,28,.85)'; c.beginPath(); c.ellipse(346, 196, 48, 40, .3, 0, T); c.fill();
+      c.fillStyle = 'rgba(226,216,188,.6)'; for (const p of [[250, 214], [238, 244], [262, 250]]) { c.beginPath(); c.ellipse(p[0], p[1], 20, 15, .4, 0, T); c.fill(); } c.restore();
+      G.label(346, 196, 'Its gut: the spirals wait here', 420, 92, {fs: 14, col: '#ffc9a8'});
+      G.label(250, 226, 'Salivary glands', 126, 78, {fs: 14, col: '#f0e4c4'});
+      G.label(300, 300, 'The mouthpart is an anchor, not a needle', 230, 584, {fs: 14, col: '#ffd9bb'});
+      // spirals: gut, glands, down the shaft, out between the fibres
+      const PATH = [[350, 200], [306, 218], [262, 232], [286, 286], [300, 340], [304, 392], [286, 440], [240, 470]];
+      for (let i = 0; i < 7; i++) { const u = (G.t * .1 + i / 7) % 1, p = G.along(PATH, u), p2 = G.along(PATH, Math.min(1, u + .02));
+        spiro(p[0], p[1], Math.atan2(p2[1] - p[1], p2[0] - p[0]), 30, '#9ef7b0', 3, G.t * 9 + i, 5); }
+      for (let i = 0; i < 4; i++) { const x = 120 + i * 96 + Math.sin(G.t * .5 + i) * 14, y = 420 + (i % 2) * 64;
+        spiro(x, y, .2 + Math.sin(G.t * .3 + i) * .4, 32, '#9ef7b0', 3, G.t * 9 + i * 2, 5); }
+      G.label(240, 470, 'Into the skin, between the fibres', 170, 514, {fs: 14, col: '#9ef7b0'}); }
+    if (n === 1) { G.bg('#1b1410', '#060406');
+      c.save(); const sg = c.createRadialGradient(300, 320, 40, 300, 320, 420); sg.addColorStop(0, '#e0b193'); sg.addColorStop(1, '#bd8468'); c.fillStyle = sg; c.fillRect(0, 0, 614, 604);
+      c.strokeStyle = 'rgba(120,70,50,.25)'; c.lineWidth = 2; for (let i = 0; i < 90; i++) { const x = hash(i) * 614, y = hash(i + 7) * 604, a = hash(i + 3) * T;
+        c.beginPath(); c.moveTo(x, y); c.lineTo(x + Math.cos(a) * 9, y + Math.sin(a) * 9); c.stroke(); }
+      const R = 72 + (since % 13) * 15, Rr = Math.min(R, 250);
+      const rg = c.createRadialGradient(300, 320, Math.max(1, Rr - 54), 300, 320, Rr + 16);
+      rg.addColorStop(0, 'rgba(196,72,60,0)'); rg.addColorStop(.6, 'rgba(206,64,54,.5)'); rg.addColorStop(1, 'rgba(206,64,54,0)');
+      c.fillStyle = rg; c.beginPath(); c.arc(300, 320, Rr + 16, 0, T); c.fill();
+      c.fillStyle = 'rgba(180,60,50,.35)'; c.beginPath(); c.arc(300, 320, 26, 0, T); c.fill(); c.restore();
+      for (let i = 0; i < 10; i++) { const a = i / 10 * T + G.t * .05, x = 300 + Math.cos(a) * (Rr + 6), y = 320 + Math.sin(a) * (Rr + 6);
+        spiro(x, y, a, 30, '#9ef7b0', 3, G.t * 9 + i, 5); }
+      for (let i = 0; i < 12; i++) { const a = i / 12 * T + .26, x = 300 + Math.cos(a) * (Rr - 26), y = 320 + Math.sin(a) * (Rr - 26); wbc(x, y, 11, '#cfe0ee'); }
+      G.label(300, 320, 'The bite, weeks ago', 150, 556, {fs: 14, col: '#ffd9bb'});
+      G.label(300 + (Rr + 6), 320, 'Spirals crawl outward', 470, 100, {fs: 14, col: '#9ef7b0'});
+      G.label(300, 320 - (Rr - 26), 'Red where they meet the white cells', 260, 58, {fs: 14, col: '#ffb0a4'});
+      G.label(300 - 40, 320 + 40, 'Calm skin in the middle', 120, 430, {fs: 14, col: '#ffd9bb'});
+      c.save(); c.strokeStyle = '#fff2dc'; c.lineWidth = 3; c.beginPath(); c.moveTo(430, 560); c.lineTo(550, 560); c.moveTo(430, 552); c.lineTo(430, 568); c.moveTo(550, 552); c.lineTo(550, 568); c.stroke(); c.restore();
+      G.text(490, 540, '5 cm', {fs: 14, col: '#fff2dc', w: 700}); }
+    if (n === 2) { G.bg('#140e12', '#050306');
+      // tissue with its collagen, and the corner of the node it leads to
+      c.save(); const tg = c.createLinearGradient(0, 200, 614, 604); tg.addColorStop(0, '#7e3a3c'); tg.addColorStop(1, '#4a1c22'); c.fillStyle = tg; c.fillRect(0, 150, 614, 454);
+      c.strokeStyle = 'rgba(255,240,214,.3)'; c.lineWidth = 5; c.lineCap = 'round';
+      for (let i = 0; i < 7; i++) { const y = 300 + i * 44; c.beginPath(); c.moveTo(-10, y + 10); c.bezierCurveTo(180, y - 16, 380, y + 24, 624, y - 6); c.stroke(); }
+      c.fillStyle = 'rgba(240,228,190,.5)'; c.beginPath(); c.ellipse(470, 520, 120, 62, -.2, 0, T); c.fill();
+      for (let i = 0; i < 40; i++) { const a = hash(i) * T, r = Math.sqrt(hash(i + 5)) * .88;
+        c.save(); c.translate(470 + Math.cos(a) * 106 * r, 520 + Math.sin(a) * 52 * r); c.rotate(-.2 + hash(i + 9) - .5);
+        c.fillStyle = G.rgba(G.mix('#fff4d8', '#d9b277', hash(i + 3)), .75); c.beginPath(); c.ellipse(0, 0, 13, 6, 0, 0, T); c.fill(); c.restore(); } c.restore();
+      G.label(470, 520, 'The AV node, a little further on', 420, 576, {fs: 14, col: '#f0e6cc'});
+      // the vessel, cut open along its length
+      c.save(); c.fillStyle = '#5d1420'; c.beginPath(); c.moveTo(-10, 96); c.bezierCurveTo(180, 120, 380, 74, 624, 104); c.lineTo(624, 252); c.bezierCurveTo(380, 226, 180, 272, -10, 248); c.closePath(); c.fill();
+      for (const sgn of [0, 1]) { c.strokeStyle = '#e8c6b4'; c.lineWidth = 12; c.beginPath();
+        if (!sgn) { c.moveTo(-10, 96); c.bezierCurveTo(180, 120, 380, 74, 624, 104); } else { c.moveTo(-10, 248); c.bezierCurveTo(180, 272, 380, 226, 624, 252); } c.stroke(); }
+      c.strokeStyle = 'rgba(120,70,60,.8)'; c.lineWidth = 2.5;
+      for (let i = 0; i < 9; i++) { const x = i * 70; c.beginPath(); c.moveTo(x, 90); c.lineTo(x + 8, 108); c.moveTo(x, 256); c.lineTo(x + 8, 238); c.stroke();
+        c.fillStyle = 'rgba(96,54,48,.8)'; c.beginPath(); c.ellipse(x + 34, 100 + Math.sin(i) * 6, 9, 5, 0, 0, T); c.fill(); c.beginPath(); c.ellipse(x + 34, 246 + Math.sin(i + 2) * 6, 9, 5, 0, 0, T); c.fill(); } c.restore();
+      G.label(300, 172, 'Blood: very few spirals are in it at any moment', 230, 58, {fs: 14, col: '#ffb0a4'});
+      for (let i = 0; i < 7; i++) { const u = (G.t * .16 + i / 7) % 1; G.rbc(u * 640 - 20, 150 + Math.sin(i * 2 + G.t) * 36, 17, i, '#c4402e', .85); }
+      // spirals: rolling along the wall, one through it, two out on the fibres
+      for (let i = 0; i < 3; i++) { const u = (G.t * .07 + i / 3) % 1, x = u * 620 - 10, y = 112 + Math.sin(u * 9 + i) * 5;
+        spiro(x, y, .08, 30, '#9ef7b0', 3, G.t * 9 + i, 5); }
+      const q = (G.t * .2) % 1, cx = 300, cy = 226 + q * 78;
+      spiro(cx, cy, 1.4, 34, '#9ef7b0', 3.4, G.t * 9, 5);
+      G.label(cx, cy, 'Out between two cells of the wall', 220, 330, {fs: 14, col: '#9ef7b0'});
+      for (let i = 0; i < 4; i++) { const u = (G.t * .05 + i / 4) % 1, p = [60 + u * 420, 388 + i * 48 + Math.sin(u * 7) * 8];
+        spiro(p[0], p[1], .1 + Math.sin(u * 6) * .2, 32, '#9ef7b0', 3, G.t * 9 + i, 5); }
+      G.label(300, 436, 'Along the collagen fibres, toward the node', 200, 554, {fs: 14, col: '#9ef7b0'}); }
+    if (n >= 3) { G.bg('#140e12', '#050306');
+      const heal = n === 4 ? cl((since - 1) / 8) : 0, gap = n === 3 ? 1 : 1 - heal;
+      c.save(); const tg = c.createLinearGradient(0, 80, 614, 604); tg.addColorStop(0, '#7e3a3c'); tg.addColorStop(1, '#4a1c22'); c.fillStyle = tg; c.fillRect(0, 0, 614, 604);
+      c.strokeStyle = 'rgba(255,200,176,.1)'; c.lineWidth = 6; for (let i = 0; i < 5; i++) { const y = 80 + i * 118; c.beginPath(); c.moveTo(-10, y + 12); c.bezierCurveTo(200, y - 18, 400, y + 26, 624, y - 8); c.stroke(); } c.restore();
+      // the vessel the drug comes in by
+      c.save(); c.strokeStyle = '#a23c3c'; c.lineWidth = 26; c.lineCap = 'round'; c.beginPath(); c.moveTo(-10, 78); c.bezierCurveTo(200, 104, 400, 58, 624, 92); c.stroke();
+      c.strokeStyle = '#d85a52'; c.lineWidth = 16; c.stroke(); c.restore();
+      // the node: small pale cells woven together, pushed apart while it is inflamed
+      c.save(); c.translate(300, 350); c.rotate(-.16);
+      const ng = c.createRadialGradient(-40, -20, 10, 0, 0, 230); ng.addColorStop(0, '#f6e6bc'); ng.addColorStop(1, '#c09a64');
+      c.fillStyle = ng; c.beginPath(); c.ellipse(0, 0, 232, 128, 0, 0, T); c.fill(); c.strokeStyle = 'rgba(120,84,40,.8)'; c.lineWidth = 4; c.stroke();
+      for (let i = 0; i < 124; i++) { const a = hash(i) * T, r = Math.sqrt(hash(i + 5)) * .94, bx = Math.cos(a) * 214 * r, by = Math.sin(a) * 112 * r,
+          push = gap * (hash(i + 2) - .5) * 24;
+        c.save(); c.translate(bx + push, by + push * .5); c.rotate(Math.sin(bx * .012) * .7 + (hash(i + 9) - .5) * .5);
+        c.fillStyle = G.mix('#fff4d8', '#d2a96e', hash(i + 3)); c.strokeStyle = 'rgba(100,70,34,.55)'; c.lineWidth = 1.1;
+        c.beginPath(); c.ellipse(0, 0, 13, 4.6, 0, 0, T); c.fill(); c.stroke(); c.restore(); }
+      c.strokeStyle = 'rgba(150,110,56,.22)'; c.lineWidth = 2; for (let i = 0; i < 5; i++) { c.beginPath(); c.ellipse(0, 0, 232 - i * 42, 128 - i * 23, 0, 0, T); c.stroke(); } c.restore();
+      G.label(300, 350, gap > .5 ? 'The node cells are alive: nothing is scarred' : 'The gaps close again', 150, 566, {fs: 14, col: '#ffe9a0'});
+      // the white cells and the fluid between them, and the spirals among them
+      const cells = 26;
+      for (let i = 0; i < cells; i++) { const a = hash(i * 3) * T, r = Math.sqrt(hash(i * 5 + 1)) * .92,
+          x = 300 + Math.cos(a) * 200 * r, y = 350 + Math.sin(a) * 104 * r, out = heal * (120 + hash(i) * 90);
+        c.save(); c.globalAlpha *= cl(1 - heal * 1.1); wbc(x + Math.cos(a) * out, y + Math.sin(a) * out, 8 + hash(i + 6) * 4, hash(i + 4) > .6 ? '#cfe0ee' : '#aec6dc'); c.restore(); }
+      for (let i = 0; i < 5; i++) { const a = hash(i * 7) * T, r = Math.sqrt(hash(i * 2 + 3)) * .8, x = 300 + Math.cos(a) * 180 * r, y = 350 + Math.sin(a) * 92 * r;
+        if (n === 3) spiro(x, y, a, 30, '#9ef7b0', 3, G.t * 9 + i, 5);
+        else { c.save(); c.globalAlpha *= cl(1 - heal * 1.4); spiro(x, y, a, 30, '#9ef7b0', 3, G.t * 9 + i, 5 * cl(1 - heal));
+          if (heal > .25) { c.globalAlpha *= .8; c.fillStyle = '#9ef7b0'; for (let k = 0; k < 4; k++) G.dot(x - 14 + k * 9, y + (hash(k + i) - .5) * 16, 3, '#9ef7b0', 3, .8); } c.restore(); } }
+      if (n === 3) G.label(300 + 150, 350 - 70, 'White cells and fluid push them apart', 420, 96, {fs: 14, col: '#bcd0e0'});
+      // the antibiotic arriving
+      if (n === 4) { for (let i = 0; i < 12; i++) { const u = cl((since - .4 - i * .12) / 3.2), x = 60 + hash(i) * 500, y = 92 + u * (220 + hash(i + 3) * 200);
+          if (u <= 0) continue; c.save(); c.globalAlpha *= .85; c.fillStyle = 'rgba(126,226,255,.75)'; c.strokeStyle = '#bff0ff'; c.lineWidth = 1.6;
+          c.beginPath(); for (let k = 0; k < 6; k++) { const a = k / 6 * T + .3, px = x + Math.cos(a) * 11, py = y + Math.sin(a) * 11; k ? c.lineTo(px, py) : c.moveTo(px, py); } c.closePath(); c.fill(); c.stroke(); c.restore(); }
+        G.label(180, 150, 'Ceftriaxone: the wall the spiral builds will not hold', 200, 96, {fs: 14, col: '#9fe0ff'});
+        if (heal > .3) G.label(470, 250, 'The white cells leave', 470, 200, {fs: 14, col: '#bcd0e0'}); }
+      // the wave crossing the node, with the wait it takes today
+      const pd = 60 / (n === 4 ? 72 : 69), cyc = since % 14, allBlock = n === 3 && cyc > 10 && cyc < 13.4,
+        k = Math.floor(G.t / pd), idx = ((k % 4) + 4) % 4,
+        wait = n === 4 ? .16 : [.32, .38, .42, 0][idx], lost = n === 3 && (idx === 3 || allBlock),
+        u = (G.t / pd) % 1, tSec = u * pd;
+      const IN = [[96, 214], [160, 256], [212, 292], [268, 320]], OUT = [[332, 380], [392, 424], [448, 470], [502, 520]];
+      c.save(); c.lineCap = 'round'; c.lineJoin = 'round';
+      for (const L of [IN, OUT]) { c.strokeStyle = 'rgba(40,24,12,.4)'; c.lineWidth = 11; c.beginPath(); c.moveTo(L[0][0], L[0][1]); for (const p of L.slice(1)) c.lineTo(p[0], p[1]); c.stroke();
+        c.strokeStyle = 'rgba(244,226,176,.75)'; c.lineWidth = 7; c.stroke(); c.strokeStyle = 'rgba(255,250,224,.5)'; c.lineWidth = 2.5; c.stroke(); } c.restore();
+      G.label(120, 230, 'From the atria', 60, 92, {fs: 14, col: '#ffe9a0'});
+      G.label(494, 512, 'On to the ventricles', 470, 566, {fs: 14, col: '#ffe9a0'});
+      if (tSec < .08) { const p = G.along(IN, cl(tSec / .08)); G.glow(p[0], p[1], 26, '#ffe88a', .8); G.dot(p[0], p[1], 9, '#fffbe0', 12); }
+      else if (!lost && tSec < wait) { const p = [268 + (332 - 268) * cl((tSec - .08) / (wait - .08)), 320 + 60 * cl((tSec - .08) / (wait - .08))];
+        G.glow(p[0], p[1], 22, '#ffd37a', .7); G.dot(p[0], p[1], 8, '#fff2c0', 10); }
+      else if (!lost && tSec < wait + .1) { const p = G.along(OUT, cl((tSec - wait) / .1)); G.glow(p[0], p[1], 26, '#ffe88a', .8); G.dot(p[0], p[1], 9, '#fffbe0', 12); }
+      else if (lost && tSec > .08) { c.save(); c.strokeStyle = '#ff6a5a'; c.lineWidth = 7; c.lineCap = 'round'; const x = 300, y = 350, s = 20;
+        c.beginPath(); c.moveTo(x - s, y - s); c.lineTo(x + s, y + s); c.moveTo(x + s, y - s); c.lineTo(x - s, y + s); c.stroke(); c.restore();
+        G.label(300, 350 + 30, allBlock ? 'For half an hour, nothing got through' : 'This wave is lost', 230, 96, {fs: 14, col: '#ff9a8a'}); }
+      // the wait, measured against a healthy 0.20 s
+      c.save(); const bx = 620, by = 236, bw = 356; c.fillStyle = 'rgba(12,18,26,.8)'; c.fillRect(bx, by, bw, 48);
+      c.fillStyle = lost ? '#ff6a5a' : wait > .3 ? '#ffb03a' : '#5fe08a'; c.fillRect(bx + 6, by + 22, (bw - 12) * cl((lost ? .5 : wait) / .5), 16);
+      c.strokeStyle = '#eaf2ff'; c.lineWidth = 2; c.beginPath(); c.moveTo(bx + 6 + (bw - 12) * .4, by + 18); c.lineTo(bx + 6 + (bw - 12) * .4, by + 44); c.stroke(); c.restore();
+      G.text(bx + 80, by + 12, lost ? 'no beat' : 'wait ' + wait.toFixed(2) + ' s', {fs: 14, col: '#eaf2ff', w: 700});
+      G.text(bx + 250, by + 12, 'healthy 0.20 s', {fs: 13, col: '#9fb3c2', w: 500}); }
+    // the strip
+    const B = [], t0 = G.t - 5;
+    if (n <= 2) { const pd = 60 / 69; for (let q2 = Math.ceil(t0 / pd); q2 * pd <= G.t; q2++) B.push({t: q2 * pd, p: 1}); }
+    else if (n === 4) { const pd = 60 / 72; for (let q2 = Math.ceil(t0 / pd); q2 * pd <= G.t; q2++) B.push({t: q2 * pd, p: 1}); }
+    else { const pd = 60 / 69, PR = [.32, .38, .42, 0], cyc = since % 14;
+      for (let q2 = Math.ceil(t0 / pd); q2 * pd <= G.t; q2++) { const t = q2 * pd, i2 = ((q2 % 4) + 4) % 4, blk = ((t - D.at) % 14) > 10 && ((t - D.at) % 14) < 13.4;
+        B.push({t, only: 1}); if (!blk && PR[i2]) B.push({t: t + PR[i2]}); } }
+    G.ecg(620, 44, 356, 180, B.filter(b => b.t > t0 - 1 && b.t <= G.t).sort((a, b) => a.t - b.t),
+      n === 3 ? 'EKG: each wait longer, then a gap' : n === 4 ? 'EKG: a P before every beat again' : 'EKG: still normal', 0);
+    const rows = n === 0 ? [['He never saw the tick', wt], ['A feeding nymph is the size of a poppy seed', wt], ['The longer it feeds, the greater the risk', am]]
+      : n === 1 ? [['The edge moves a few centimetres a day', am], ['It faded on its own after a few weeks', wt], ['The blood test can still be negative', am]]
+      : n === 2 ? [['Nothing on the ECG yet, for days', g1], ['They cross a vessel wall in a minute or two', wt], ['Collagen is thick around the node', wt]]
+      : n === 3 ? [['P waves 69, pulse 52, beats narrow', am], ['Waits 0.32, 0.38, 0.42, then one is lost', rd], ['112/68, light-headed on the trail', am], ['Block at the node, so atropine can help', wt]]
+      : [['A P before every beat again: 72 a minute', g1], ['118/70, cardiac index 2.8', g1], ['IV first, then tablets, two to three weeks', wt], ['No permanent pacemaker: this block goes', g1]];
+    G.readout(620, n >= 3 ? 300 : 262, 356, rows, 15); }});
 })();
