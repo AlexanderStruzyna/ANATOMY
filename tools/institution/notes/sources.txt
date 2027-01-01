@@ -2183,3 +2183,29 @@ tafalab26 | U.S. label: tafamidis (Vyndamax) | https://dailymed.nlm.nih.gov/dail
 acoralab26 | U.S. label: acoramidis (Attruby) | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=913552ef-875d-4cb7-bf05-a7d20a394c38
 vutrilab25 | U.S. label: vutrisiran (Amvuttra) | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8db0facb-81b6-4006-9239-27dc6409c5d3
 medicare27 | Medicare.gov, what Part D costs | https://www.medicare.gov/health-drug-plans/part-d/basics/costs
+hcmguide24 | 2024 AHA/ACC guideline on hypertrophic cardiomyopathy, slide set | https://professional.heart.org/-/media/PHD-Files-2/Science-News/2/2024/2024-Guideline-for-HCM-Slide-Set.pdf
+hcmlive23 | Lampert, hard exercise with this illness, 1,660 people (JAMA Cardiol 2023) | https://pubmed.ncbi.nlm.nih.gov/37195701/
+hcmelite23 | Martinez, 76 top athletes who went back to sport (J Am Coll Cardiol 2023) | https://pubmed.ncbi.nlm.nih.gov/37587576/
+hcmmava20 | EXPLORER-HCM trial of mavacamten, 251 people (Lancet 2020) | https://pubmed.ncbi.nlm.nih.gov/32871100/
+hcmafimet25 | MAPLE-HCM trial, aficamten or metoprolol, 175 people (NEJM 2025) | https://pubmed.ncbi.nlm.nih.gov/40888697/
+hcmmyec24 | SHARE registry, 1,832 people after septal operations (Circulation 2024) | https://pubmed.ncbi.nlm.nih.gov/39355918/
+hcmshare18 | SHaRe registry, a life with this illness (Circulation 2018) | https://pubmed.ncbi.nlm.nih.gov/30297972/
+hcmcauses20 | Sudden arrest in US athletes, 179 cases in two years (Clin J Sport Med 2020) | https://pubmed.ncbi.nlm.nih.gov/32639440/
+hcmaed26 | Arrest in young athletes with a heart muscle illness, 129 cases (JACC Adv 2026) | https://pubmed.ncbi.nlm.nih.gov/42593395/
+hcmncaa26 | Heart checks in 27,891 college athletes, a review (Br J Sports Med 2026) | https://pubmed.ncbi.nlm.nih.gov/41775513/
+hcmdrag00 | Sherrid, what moves the mitral leaflet (J Am Coll Cardiol 2000) | https://pubmed.ncbi.nlm.nih.gov/11028493/
+hcmathl14 | Caselli, 28 athletes and 25 patients with equally thick walls (Am J Cardiol 2014) | https://pubmed.ncbi.nlm.nih.gov/25217454/
+hcmpreval95 | CARDIA, heart ultrasound in 4,111 young adults (Circulation 1995) | https://pubmed.ncbi.nlm.nih.gov/7641357/
+hcmpenet24 | How often the gene leads to the illness, a review (Circulation 2024) | https://pubmed.ncbi.nlm.nih.gov/37929589/
+hcmchild19 | Heart checks in 1,198 children of affected families (Circulation 2019) | https://pubmed.ncbi.nlm.nih.gov/31006259/
+hcmicd21 | Defibrillators placed as a precaution, 302 people (Heart Rhythm 2021) | https://pubmed.ncbi.nlm.nih.gov/32800967/
+hcmrisk14 | HCM Risk-SCD, a score made from 3,675 people (Eur Heart J 2014) | https://pubmed.ncbi.nlm.nih.gov/24126876/
+murmur88 | Lembo, telling murmurs apart at the bedside (NEJM 1988) | https://pubmed.ncbi.nlm.nih.gov/2897627/
+hcmdelay23 | Delays and wrong names before the diagnosis, 3,888 people (J Med Econ 2023) | https://pubmed.ncbi.nlm.nih.gov/37170479/
+hcmblack21 | The illness in Black and White adults, 434 people (J Am Heart Assoc 2021) | https://pubmed.ncbi.nlm.nih.gov/34431363/
+hcmmeal26 | The narrow way out after a meal, a review (Echo Res Pract 2026) | https://pubmed.ncbi.nlm.nih.gov/42675515/
+hcmmind15 | Athletes after a heart diagnosis, how they coped (J Electrocardiol 2015) | https://pubmed.ncbi.nlm.nih.gov/25680944/
+mavalab26 | Mavacamten (Camzyos) capsules, US label | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=669c936b-3ee6-4e36-8a22-79dd11b1255b
+afilab26 | Aficamten (Myqorzo) tablets, US label | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=fd778507-1274-4d1a-a659-5431d55c543a
+athpit24 | Reading an athlete's EKG, common mistakes, a review (Card Electrophysiol Clin 2024) | https://pubmed.ncbi.nlm.nih.gov/38280813/
+hcmguidenew26 | US guideline on hypertrophic cardiomyopathy, 2026 version | https://pubmed.ncbi.nlm.nih.gov/43186068/
