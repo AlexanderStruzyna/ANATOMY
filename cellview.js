@@ -710,6 +710,9 @@
       if (!G.lab || (o.a ?? 1) < .05) return;
       const rw = G._rw; G._rw = false; try { G._label(x, y, text, tx, ty, o); } finally { G._rw = rw; }
     };
+    // a second-rank label: the background anatomy. Left out on a narrow stage, where five or six labels cover the part that matters
+    // (2027-01-01; heart/cellscn4.js uses it, and the lessons, the whole-body page and the device pages play it with this file).
+    G.label2 = (x, y, text, tx, ty, o = {}) => { if (!G.narrow) G.label(x, y, text, tx, ty, o); };
     // Small screens: the 1000 x 600 picture is drawn at well under half size on a phone, so the player can grow the words
     // (G.ts, set from the real canvas size). Words never run past the edge of the picture.
     G.ts = 1;
@@ -1133,7 +1136,7 @@ border:1px solid #3a5566;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.6
     ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = '#05090d'; ctx.fillRect(0, 0, cw, ch);
     const full = Math.min(cw / W, ch / H) * cv.clientWidth / cw, small = full < .66; frame(small); const s = Math.min(cw / VW, ch / H); if (zoom) zoom.set(ctx, s, (cw - VW * s) / 2, (ch - H * s) / 2); else ctx.setTransform(s, 0, 0, s, (cw - VW * s) / 2, (ch - H * s) / 2);
     const css = s * cv.clientWidth / cw; G.ts = small ? Math.max(1, Math.min(1.75, .66 / css)) : 1; G.zw = zoom ? 1 / zoom.words() : 1; G.ts *= G.zw;
-    ctx.save(); ctx.beginPath(); ctx.rect(0, 0, VW, H); ctx.clip(); G.fx = !!(window.TissueFX && window.TissueFX.on); G.clean = !!window.CellView.clean || small; G.rows = [];
+    ctx.save(); ctx.beginPath(); ctx.rect(0, 0, VW, H); ctx.clip(); G.fx = !!(window.TissueFX && window.TissueFX.on); G.narrow = small; G.clean = !!window.CellView.clean || small; G.rows = [];
     G.scene = cur.id; G.begin(cur.id + step + (txOn ? 't' : '') + G.ts.toFixed(2)); G.t = t; G.step = step; G.on = i => i < 0 ? 1 : ease(sv[i] ?? 0); G.only = i => ease(sv[i] ?? 0) * (1 - ease(sv[i + 1] ?? 0)); G.tx = ease(txv); G.n = cur.steps.length;
     if (zr) G.taken(...zr); if (zoom && zoom.k === 1) { const q = 44 / css; G.taken(VW - q, H - q, q, q); }
     G._rw = true; try { cur.draw(G); } catch (e) { console.warn('cellview', cur.id, e); } G._rw = false;
