@@ -704,3 +704,20 @@ No clinician has reviewed these pages. Points without a source that was read:
 - "He trains at a pulse that lies safely below 128": the usual rule is about 10 beats below the pulse at which the shortage begins. We found no source to cite for the exact number, so none is given.
 - The cold, the meal and the warm-up were tested in small groups (14 to 33 people) many years ago.
 - The look-alike table, the wallet card and the sentences for the patient are our own wording.
+
+## heart:stentthromb (rideshare driver, 58, clot in a stent on day 21), PR 726, 2027-01-01
+- Height 173 cm and weight 91 kg were chosen. Body surface 2.09 m², from which the liters a minute and the amount with each beat are calculated.
+- Why he received the stent three weeks ago is not in his record. The text leaves it open and uses the twelve months that hold after a heart attack.
+- "More than half of the wires were probably still bare": taken from 47 people with a heart attack (26 to 42 of 100 covered after two weeks). Nobody looked in him.
+- The narrow part of the mesh (2.8 of 3.5 mm) is an assumption ("Suppose that"). It stands again in the handover with "if the probe has shown this".
+- The numbers on risk (36 times without clopidogrel, diabetes 3.7 times) come from stents and tablets of 2004 to 2008. With today's stents a closed stent is rarer.
+- Registry from the Netherlands: "ended without a plan" is our wording for disruption (bleeding or not taking it). The study does not prove that the missing tablet was the cause.
+- Prasugrel after cangrelor: the text follows the US label (right after the drip). In a German study prasugrel worked well when it was given at the start of the drip, and some experts give it up to 30 minutes before the end.
+- Prasugrel for him is our choice. Clopidogrel would also be reasonable with nosebleeds. The simulator names both.
+- Aspirin 162 to 325 mg, 90 minutes, twelve months, protection of the stomach: guideline of 2025, read in its published summaries.
+- The guidelines of 2021 and 2024 were read in their official slide sets.
+- Ten minutes of pressure, and the emergency department after 20 minutes: MedlinePlus. The guideline of the nose specialists says five minutes of pressure or longer. MedlinePlus also names "blood thinners" as a reason of its own for emergency care. The lesson does not send him there for a small nosebleed that stops.
+- How people describe the breathlessness (at rest, a deep breath now and then, not worse on stairs) is clinical experience, and we found no study that counts it.
+- "Dull pain for some days after a stent": general knowledge, as the whole look-alike table.
+- "Call him after three days and after two weeks" is our suggestion.
+- The record says that up to 30% die of a closed stent. The newer numbers in the lesson are lower (7.9 of 100 in the hospital when it closes in the first month).
