@@ -476,3 +476,20 @@ No clinician has reviewed these pages. Points without a source that was read:
 - Driving a truck: from the handbook for medical examiners, read through a web search. The EF of 40% stands in an older edition. The examiner decides.
 - "More aspirin protects no better and makes the stomach bleed more often": general knowledge with the guideline as source.
 - The look-alike table is general knowledge.
+
+## heart:infstemi (retired dairy farmer, 67, closed right coronary artery with the right ventricle), PR 702, 2027-01-01
+- Height 163 cm and weight 75 kg were chosen (the story had none). Body surface 1.84 m², BMI 28. The outputs in liters a minute are calculated with it: 3.1 before, 3.7 after fluid, 4.8 after the stent.
+- V4R: the drawn EKG now shows the 1.5 mm of her story, and V1 is raised by about 1 mm.
+- "500 mL within 10 to 15 minutes, then measure again": usual practice. The study behind "a second liter does not help" has 10 people (1985).
+- The dobutamine start of 2.5 mcg/kg/min comes from the label's usual range (2.5 to 15).
+- Nitroglycerin: the lesson shows both sides (1989 study, ambulance data 2016, review 2023) and keeps the guideline's no for her. Please check the wording.
+- "Lay the patient flat, raise the legs, and give a portion of fluid" after a spray with falling pressure: usual practice, no source on the page.
+- Atropine numbers come from 56 people (1975). Repeat every 3 to 5 minutes and 3 mg at most: label and guideline on slow rhythms.
+- "A fall with a breathing tube within a minute", "norepinephrine running first": general knowledge.
+- Glipizide "up to a day, longer with weak kidneys": general knowledge, no source on the page.
+- Metformin pause of 48 hours with a filtration of 30 to 60: from the US label.
+- Aggressive fluid against kidney injury (560 people) was guided by the left ventricle. That it should be guided by the right side in her is our reasoning.
+- The order of her tablets (beta blocker and lisinopril later) is usual practice, no source on the page.
+- "The right ventricle needs less oxygen, and its arteries carry blood during the beat as well": textbook statement with one review as source.
+- V4R "can sink again within hours": general knowledge.
+- The look-alike table is general knowledge.
