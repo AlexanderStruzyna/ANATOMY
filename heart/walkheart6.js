@@ -265,7 +265,7 @@
       if (pda) { L(500, 150, 'Open duct: aorta to lung artery', 640, 70); L(436, 470, 'Left side carries the extra blood', 330, 545, a2); }
       if (tga) { L(330, 230, 'Aorta from the right ventricle: blue', 250, 116); L(424, 262, 'Lung artery from the left ventricle', 640, 440, a2); }
       if (k === 'ps') { L(334, 266, md === 'open' ? 'Narrow valve' : 'Balloon in the valve', 440, 240); L(210, 470, 'Thick wall', 110, 525, a2); if (md === 'open') L(412, 180, 'Artery stretched by the jet', 300, 116, a2); }
-      G.readout(640, 396, 290, (TXT[k][md] || TXT[k].open).map((t, i) => [t, i ? '#cfe0ec' : '#ffd34a']), 15);
+      G.readout(640, 396, 290, (p.say || TXT[k][md] || TXT[k].open).map((t, i) => [t, i ? '#cfe0ec' : '#ffd34a']), 15);
       G.title(p.title || HEAD[k] + ': ' + (MODE[md] || ''));
     };
     return A;
