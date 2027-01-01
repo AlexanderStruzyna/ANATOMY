@@ -27,13 +27,13 @@ export const SCEN = [
  mgmt:['Use Explore to cut the heart open and see each chamber and valve', 'Use Devices to float a PA catheter and watch the waveform change in each chamber'], watch:[]},
 
 {id:'antstemi', g:'Acute coronary syndromes', title:'Anterior STEMI (proximal LAD occlusion)', rhythm:'stach', hr:104,
- vit:V({hr:104, sbp:98, dbp:64, spo2:94, cvp:8, pas:34, pad:18, paop:22, co:4.0, ci:2.1, svr:1350, svo2:60, rr:22}), st:'lad', lead:'V2',
+ vit:V({hr:104, sbp:98, dbp:64, spo2:94, cvp:8, pas:34, pad:18, paop:22, co:4.9, ci:2.1, svr:1090, svo2:60, rr:22}), st:'lad', lead:'V2',
  vis:{inf:{lad:1}, kin:{lad:0.12}, clot:['lad']}, view:'front',
  sum:'A clot blocks the proximal left anterior descending artery. The front wall, front of the septum and the apex stop contracting.',
  find:['ST elevation V1 to V4 (often I and aVL), reciprocal ST depression in II, III, aVF', 'Anterior, septal and apical hypokinesis on echo', 'Raised PAOP and crackles if the LV is failing'],
  mgmt:['Activate the cath lab: primary PCI, first medical contact to device 90 minutes or less', 'Aspirin 162 to 325 mg chewed, a P2Y12 inhibitor and anticoagulation (heparin) per protocol', 'Nitroglycerin for ongoing pain if SBP is adequate and there is no RV infarct or recent PDE-5 inhibitor', 'Oxygen only if SpO₂ is under 90%', 'Fibrinolysis if PCI cannot happen within 120 minutes and there are no contraindications'],
  watch:['VF and VT in the first hours: defibrillator pads on', 'Cardiogenic shock, LV thrombus, ventricular septal rupture, free wall rupture (days 3 to 5)'],
- tx:[{label:'Primary PCI with stent', set:{rhythm:'nsr', hr:88, st:null, vit:{rr:16, hr:88, sbp:112, dbp:70, spo2:97, paop:16, ci:2.5, svo2:66}, vis:{inf:{lad:0.45}, kin:{lad:0.55}, clot:[], stent:['lad']}},
+ tx:[{label:'Primary PCI with stent', set:{rhythm:'nsr', hr:88, st:null, vit:{rr:16, hr:88, sbp:112, dbp:70, spo2:97, paop:16, co:5.9, ci:2.5, svr:1030, svo2:66}, vis:{inf:{lad:0.45}, kin:{lad:0.55}, clot:[], stent:['lad']}},
    note:'Flow is restored. The muscle is stunned and recovers over days to weeks; the pale area shows the part that may not recover.'}]},
 
 {id:'infstemi', g:'Acute coronary syndromes', title:'Inferior STEMI with RV infarct (proximal RCA)', rhythm:'sbrady', hr:48,
