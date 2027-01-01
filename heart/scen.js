@@ -279,13 +279,13 @@ export const SCEN = [
  tx:[{label:'Esmolol, then surgery', set:{rhythm:'sbrady', hr:58, vit:{rr:14, hr:58, sbp:112, dbp:62}, vis:{eff:0}, dev:[]}, note:'Rate and shear stress lowered, then the ascending aorta is replaced with a graft.'}]},
 
 {id:'mrpap', g:'Pericardium, valves and muscle', title:'Acute mitral regurgitation (papillary muscle rupture)', rhythm:'stach', hr:124,
- vit:V({hr:124, sbp:82, dbp:52, spo2:84, cvp:14, pas:58, pad:30, paop:30, co:3.0, ci:1.6, svr:1600, svo2:48, rr:32}), lead:'III', st:'rca', mods:{mr:true}, hide:['FMA7266'],
+ vit:V({hr:124, sbp:82, dbp:52, spo2:84, cvp:14, pas:58, pad:30, paop:30, co:3.0, ci:1.6, svr:1280, svo2:48, rr:32}), lead:'III', st:'rcaday4', mods:{mr:true, infq:true, invTI:true}, hide:['FMA7266'],
  vis:{inf:{rca:0.8}, kin:{rca:0.3}, mr:1}, view:'lax', see:false, flow:true,
  sum:'Days after an inferior MI, the posteromedial papillary muscle (single blood supply) tears. The mitral valve flails and blood surges back into the left atrium every beat.',
  find:['Sudden flash pulmonary edema and shock', 'Giant v waves on the wedge tracing', 'New murmur (can be soft or absent with severe acute MR)', 'Echo: flail leaflet'],
  mgmt:['Afterload reduction (nitroprusside) if BP allows, IABP or Impella to unload the LV', 'Non-invasive or invasive ventilation', 'Emergency surgical repair or replacement'],
  watch:['Hypotension with vasodilators; the papillary muscle head is hidden in this case to show the rupture'],
- tx:[{label:'IABP and urgent surgery', set:{hr:98, dev:['iabp'], mods:{}, vit:{cvp:9, pad:18, pas:34, hr:98, rr:18, sbp:104, dbp:62, spo2:96, paop:16, ci:2.4, svo2:62}, vis:{mr:0}}, note:'The balloon unloads the LV while the valve is replaced.'}]},
+ tx:[{label:'IABP and urgent surgery', set:{hr:98, dev:['iabp'], mods:{infq:true, invTI:true}, vit:{cvp:9, pad:18, pas:34, hr:98, rr:18, sbp:104, dbp:62, spo2:96, paop:16, ci:2.4, co:4.5, svr:1190, svo2:62}, vis:{mr:0}}, note:'The balloon unloads the LV while the valve is replaced.'}]},
 
 {id:'vsr', g:'Acute coronary syndromes', title:'Ventricular septal rupture after MI', rhythm:'stach', hr:118,
  vit:V({hr:118, sbp:84, dbp:54, spo2:92, cvp:15, pas:48, pad:22, paop:20, co:3.4, ci:1.9, svr:1150, svo2:81, rr:28}), lead:'V2', st:'lad',
