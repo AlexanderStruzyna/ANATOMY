@@ -710,9 +710,10 @@
       if (!G.lab || (o.a ?? 1) < .05) return;
       const rw = G._rw; G._rw = false; try { G._label(x, y, text, tx, ty, o); } finally { G._rw = rw; }
     };
-    // a second-rank label (2027-01-01): left out on a narrow stage, where five or six labels cover the part that matters.
+    // a second-rank label (2027-01-01): left out on a narrow stage (G.narrow), where five or six labels cover the part that matters.
+    // It asks G.narrow and not G.clean, because the lessons set CellView.clean on a computer too, and there the background labels should stay.
     // Use it for the words that name the background anatomy, and plain G.label for what is new in this step.
-    G.label2 = (x, y, text, tx, ty, o = {}) => { if (!G.clean) G.label(x, y, text, tx, ty, o); };
+    G.label2 = (x, y, text, tx, ty, o = {}) => { if (!G.narrow) G.label(x, y, text, tx, ty, o); };
     // Small screens: the 1000 x 600 picture is drawn at well under half size on a phone, so the player can grow the words
     // (G.ts, set from the real canvas size). Words never run past the edge of the picture.
     G.ts = 1;
@@ -982,7 +983,7 @@
       ctx.fillStyle = 'rgba(4,10,12,.92)'; ctx.fillRect(x, y, w, h); G.taken(x, y, w, h); ctx.save(); ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip(); ctx.strokeStyle = 'rgba(95,224,138,.11)'; ctx.lineWidth = 1; const sec = w / 105, now = G.t; ctx.beginPath(); for (let k = 0; k < sec * 5 + 1; k++) { const px = x + w - ((now * 5) % 1 + k) * 21; ctx.moveTo(px, y); ctx.lineTo(px, y + h); } for (let yy = y + 16; yy < y + h; yy += 21) { ctx.moveTo(x, yy); ctx.lineTo(x + w, yy); } ctx.stroke();
       const g = (d, c, s) => Math.exp(-((d - c) * (d - c)) / (2 * s * s)), base = y + h * .7, A = h * .42; ctx.strokeStyle = '#6cf09a'; ctx.lineWidth = 2.6; ctx.lineJoin = 'round'; ctx.beginPath();
       const dt = .006, k0 = Math.ceil((now - w / 105) / dt), k1 = Math.floor(now / dt); for (let q = k0 - 1; q <= k1 + 1; q++) { const t = Math.min(now, Math.max(now - w / 105, q * dt)), px = w - (now - t) * 105;   // always the same moments of the beat, so a spike keeps its height while it moves
-        let v = af ? .05 * Math.sin(t * 41) + .04 * Math.sin(t * 57 + Math.sin(t * 7) * 2) + .03 * Math.sin(t * 33 + 1) : 0; for (const b of beats) { const d = t - b.t; if (d < -.3 || d > .6) continue; if (b.spike && d >= 0 && d < .016) v += 1.15; if (b.only) { v += .17 * b.only * g(d, .05, .026); continue; } const k = b.wide ? 2 : 1; if (b.p) v += .16 * g(d, -.17, .024); v += -.1 * g(d, -.028 * k, .008 * k) + g(d, 0, .011 * k) - .24 * g(d, .03 * k, .011 * k) + .24 * g(d, .25, .042); } const yy = base - v * A; q >= k0 ? ctx.lineTo(x + px, yy) : ctx.moveTo(x + px, yy); }
+        let v = af ? .05 * Math.sin(t * 41) + .04 * Math.sin(t * 57 + Math.sin(t * 7) * 2) + .03 * Math.sin(t * 33 + 1) : 0; for (const b of beats) { const d = t - b.t; if (d < -.3 || d > .6) continue; if (b.spike && d >= 0 && d < .016) v += 1.15; if (b.only) { v += .17 * b.only * g(d, .05, .026); continue; } const k = b.wide ? 2 : 1; if (b.p) v += .16 * g(d, -.17, .024); v += -.1 * g(d, -.028 * k, .008 * k) + g(d, 0, .011 * k) - .24 * g(d, .03 * k, .011 * k) + (b.tall ? .5 : .24) * g(d, .25, b.tall ? .028 : .042); } const yy = base - v * A; q >= k0 ? ctx.lineTo(x + px, yy) : ctx.moveTo(x + px, yy); }
       ctx.stroke(); ctx.restore(); if (name) G.text(x + 10, y + 15, name, {al: 'left', fs: 15, w: 700, col: '#a8f0c0', raw: 1}); });
     // a curve on its own dark screen
     G.screen = (x, y, w, h, fn, name, col = '#6cf09a') => G.later(() => { ctx.fillStyle = 'rgba(4,10,12,.92)'; ctx.fillRect(x, y, w, h); G.taken(x, y, w, h); G.wave(x + 8, y + h * .68, w - 16, h * .42, fn, col, 2.6); if (name) G.text(x + 10, y + 15, name, {al: 'left', fs: 15, w: 700, col: '#a8f0c0', raw: 1}); });
@@ -1136,7 +1137,7 @@ border:1px solid #3a5566;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.6
     ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = '#05090d'; ctx.fillRect(0, 0, cw, ch);
     const full = Math.min(cw / W, ch / H) * cv.clientWidth / cw, small = full < .66; frame(small); const s = Math.min(cw / VW, ch / H); if (zoom) zoom.set(ctx, s, (cw - VW * s) / 2, (ch - H * s) / 2); else ctx.setTransform(s, 0, 0, s, (cw - VW * s) / 2, (ch - H * s) / 2);
     const css = s * cv.clientWidth / cw; G.ts = small ? Math.max(1, Math.min(1.75, .66 / css)) : 1; G.zw = zoom ? 1 / zoom.words() : 1; G.ts *= G.zw;
-    ctx.save(); ctx.beginPath(); ctx.rect(0, 0, VW, H); ctx.clip(); G.fx = !!(window.TissueFX && window.TissueFX.on); G.clean = !!window.CellView.clean || small; G.rows = [];
+    ctx.save(); ctx.beginPath(); ctx.rect(0, 0, VW, H); ctx.clip(); G.fx = !!(window.TissueFX && window.TissueFX.on); G.clean = !!window.CellView.clean || small; G.narrow = small; G.rows = [];
     G.scene = cur.id; G.begin(cur.id + step + (txOn ? 't' : '') + G.ts.toFixed(2)); G.t = t; G.step = step; G.on = i => i < 0 ? 1 : ease(sv[i] ?? 0); G.only = i => ease(sv[i] ?? 0) * (1 - ease(sv[i + 1] ?? 0)); G.tx = ease(txv); G.n = cur.steps.length;
     if (zr) G.taken(...zr); if (zoom && zoom.k === 1) { const q = 44 / css; G.taken(VW - q, H - q, q, q); }
     G._rw = true; try { cur.draw(G); } catch (e) { console.warn('cellview', cur.id, e); } G._rw = false;
