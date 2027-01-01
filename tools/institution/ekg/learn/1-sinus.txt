@@ -11,7 +11,7 @@ why: A muscle cell at rest is like a charged battery. To fire means that this ch
 ## The sinus node starts the beat | right | sa*=Sinus node ; svc=Large vein from the upper body
 strip: nsr p p-.1 p+.05 6
 High up in the right atrium, where the large vein from the upper body enters, lies a small patch of special cells: the sinus node. It is the pacemaker you were born with.
-These cells need no order from a nerve. Between two beats their charge creeps up by itself until it reaches a limit, and then they fire [sinus26]. The nerves only change the pace: adrenaline lets the charge rise faster, and the vagus nerve, the brake, lets it rise more slowly.
+These cells need no order from a nerve. Between two beats their charge creeps up by itself until it reaches a limit, and then they fire [sinus26]. The nerves only change the pace: epinephrine lets the charge rise faster, and the vagus nerve, the brake, lets it rise more slowly.
 ekg: You see nothing yet. The sinus node is too small to move the line. You only know that it has fired because a P wave comes next.
 why: Other parts of the heart can fire on their own too, but more slowly. The sinus node is the fastest, with 60 to 100 beats a minute at rest. Its wave reaches all the others before their own turn comes and sets them back to zero. That is why it leads.
 

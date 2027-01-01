@@ -68,7 +68,7 @@ This is the most effective treatment, and it takes five minutes. Show him the st
 - <b>"Then it takes a short rest,</b> and the next beat is stronger. That is the thump."
 - <b>"Nearly everybody has them.</b> Most people do not notice. In bed it is quiet, you lie on your left side, and so you feel every one."
 - <b>"They do not turn into a heart attack.</b> Your heart is healthy, we have looked at it."
-why: Fear pours out adrenaline, and adrenaline makes more early beats. So a good explanation really makes fewer of them.
+why: Fear pours out epinephrine, and epinephrine makes more early beats. So a good explanation really makes fewer of them.
 ? He is still worried and asks whether his heart will stop one night. What do you say? | A good answer | x:ekg/pac-step7
 + It does not stop, it gives one beat too early and then a strong one || Right. Say it in simple words, and show it on the strip. He has seen his own beat now, and that calms more than any tablet.
 - Only a specialist can tell you that, so do not worry until then || He will worry until then, every night. You have all you need to explain it now.
@@ -81,13 +81,13 @@ table: Trigger | What he can do | What is known
 row: Alcohol | None for some months | In people with atrial fibrillation two or more drinks went with more than three times the odds of an attack in the next four hours [drinks21]
 row: Energy drinks | Stop them for two weeks, then see | They bring caffeine and other stimulants together
 row: Coffee | No need to stop, unless he notices a difference | In 100 adults coffee made no clear difference: 58 early beats a day with it, 53 without [coffee23]
-row: Sleep | Seven hours, at regular times | Lack of sleep means more adrenaline the next day
+row: Sleep | Seven hours, at regular times | Lack of sleep means more epinephrine the next day
 row: Low potassium and magnesium | Food, water, and no vomiting after parties | 22 women ate food with little magnesium, and they had more early beats than with enough of it [lowmag02]
 why: Alcohol comes first in his case. It has already started atrial fibrillation once. The early beats are the sparks, and alcohol makes the wood dry.
 
 ## A medicine: when, and when not | x:mol/b1ar-2~blocker=A beta blocker
 Not for him. A medicine is a choice when somebody has a thousand or more a day and cannot work or sleep because of them, although the triggers are gone.
-- <b>A beta blocker</b> holds adrenaline back. It works best in people whose beats come with stress. It can make tired, cold and dizzy.
+- <b>A beta blocker</b> holds epinephrine back. It works best in people whose beats come with stress. It can make tired, cold and dizzy.
 - <b>Something new:</b> a medicine for memory problems (memantine) halved the number in 52 of 100 people, a dummy drug in 23 of 100. 241 people took part for six weeks [pactrial26]. It is a first study, and no medicine is approved for early beats of the atria so far.
 err: Flecainide for a few harmless beats | It is a strong medicine that can start dangerous rhythms in a damaged heart | Only specialists use it, for severe complaints and with a healthy heart
 ? A woman of 35 years has about 40 of these beats in a day and hardly feels them. Her heart is healthy. What does she need? | Treat or leave | x:ekg/pac
@@ -296,7 +296,7 @@ table: What you find | What it means | What it does to the atria
 row: Oxygen 86%, PaO2 52 mmHg | The blood gets too little oxygen | The cells run out of energy and leak calcium
 row: Carbon dioxide 62 mmHg, pH 7.31 | She cannot breathe out enough. The blood gets acid | Acid makes the cells restless. The carbon dioxide also makes her drowsy
 row: Potassium 3.2, magnesium 1.5 | Both are low. Albuterol every hour pushes potassium out of the blood into the cells | The cells of the atria fire more easily
-row: Theophylline 22 mcg/mL | She took extra tablets. The usual upper limit is 20 | It works like adrenaline on the heart
+row: Theophylline 22 mcg/mL | She took extra tablets. The usual upper limit is 20 | It works like epinephrine on the heart
 row: Swollen ankles | The right heart is weak, and blood backs up in front of it | The right atrium is stretched
 row: X-ray: a shadow at the bottom of the right lung | Pneumonia | It is the reason why everything got worse this week
 why: Now the treatment is clear. You do not need a medicine against the rhythm. You need to take away these six things, one after the other.
@@ -353,7 +353,7 @@ why: This is what the comparison with a smoke alarm means. When the fire is out,
 table: The clue | Think of | The first step
 row: Under 100 a minute, feels well | A wandering pacemaker, harmless | Nothing
 row: After a large operation, low oxygen | Fluid in the lungs, a clot in the lungs, pain | Oxygen, then find the reason
-row: Severe infection | Fever, adrenaline, acid blood | Antibiotics and fluid
+row: Severe infection | Fever, epinephrine, acid blood | Antibiotics and fluid
 row: Takes theophylline and got a new antibiotic (ciprofloxacin) | The antibiotic slows the way out of the body, and the level rises by about a third [theocip88] | Stop theophylline, and measure the level
 row: P waves all of one shape, very fast | One single spot fires, an atrial tachycardia | See the lesson <a href="case.html?case=ekg-atach" target="_blank" rel="noopener">Atrial tachycardia</a>
 
@@ -465,7 +465,7 @@ err: Stopping it when the rhythm is normal again | Atrial fibrillation comes bac
 ## Slow enough, but not too slow | x:mol/b1ar-2~blocker=A beta blocker;g5
 Her ventricle is thick and stiff. A stiff ventricle fills slowly, like a new balloon. If the gap between two beats is short, it stays half empty, and the blood backs up into the lungs. So a slower pulse helps her more than others.
 table: Medicine | How it slows the AV node | When it fits
-row: Metoprolol (a beta blocker) | It takes the place of adrenaline | The usual first choice, and the one she gets. Take care with asthma
+row: Metoprolol (a beta blocker) | It takes the place of epinephrine | The usual first choice, and the one she gets. Take care with asthma
 row: Diltiazem or verapamil | It closes the gates for calcium | Good when the squeeze is strong. Harmful when the heart is weak
 row: Digoxin | It makes the vagus nerve stronger, the brake of the heart | For people who move little, or together with one of the others. The dose depends on the kidneys
 num: Under 110 | a resting pulse that is slow enough for most people | In 614 people it was as good as a pulse under 80: after three years 12.9 and 14.9 of 100 had had a serious event. If she still gets short of breath, aim lower | race10
@@ -575,7 +575,7 @@ row: Alcohol, missed tablets, no sleep | Ask | Two glasses of wine every evening
 num: 41 against 7 of 100 | acutely ill people who were harmed when the rate or the rhythm was treated, and when it was left alone | 416 people had this rhythm together with another severe illness. In only 19 of 100 did the attempt slow the heart. So first treat what stands behind it | illaf15
 err: Slowing a heart that is fast because of a severe infection or a bleeding | The fast beats keep the blood moving. Without them the pressure breaks down | Fluid, antibiotics or blood first. The pulse comes down by itself, or you slow it afterward
 ? Another patient has the same strip at 150, pneumonia, a temperature of 102.9 °F and a pressure of 88/50. What comes first? | Answer or cause | g3
-+ Fluid and antibiotics, because the infection is driving the rate || Right. Fever and adrenaline hold the AV node open. If the pulse stays high after the fluid and does harm, you can still slow it, with care.
++ Fluid and antibiotics, because the infection is driving the rate || Right. Fever and epinephrine hold the AV node open. If the pulse stays high after the fluid and does harm, you can still slow it, with care.
 - Diltiazem into a vein, because the resting rate is far above 110 || It would weaken the squeeze and open the vessels. The pressure of 88 would fall further.
 - A synchronized shock, because the systolic pressure (the upper number) is below 90 mmHg || The pressure is low because of the infection. After a shock the atria would fibrillate again within minutes, since nothing has changed.
 - A beta blocker as a tablet, because it works slowly and gently || Slow does not mean harmless. The body lives from these fast beats now, and the tablet would take them away for hours.
@@ -595,7 +595,7 @@ watch: The pressure can fall for a few minutes. Hers starts at 98. Keep the legs
 ## The numbers behind the choice | g7;g7p
 num: 14 studies, 1,732 people | in which diltiazem was compared with metoprolol | The goal was reached in time more often with diltiazem, and the pressure did not fall more often | dilt22
 num: 33 instead of 15 of 100 | people with a weak heart whose heart failure got worse with diltiazem, compared with metoprolol | This is why you look at the squeeze first, with an old report or an ultrasound at the bedside | af23
-num: 2.5 to 5 mg | metoprolol into a vein over 2 minutes, up to three times | The other first choice. It is the better one when adrenaline is the reason, for example with too much thyroid hormone | af23
+num: 2.5 to 5 mg | metoprolol into a vein over 2 minutes, up to three times | The other first choice. It is the better one when epinephrine is the reason, for example with too much thyroid hormone | af23
 num: 63 instead of 40 of 100 | people who reached the goal when magnesium was given as well | It also slows the AV node, costs little, and her magnesium is low anyway | af23
 num: Under 100 to 110 | the pulse to aim for at rest | It does not have to be 70. The danger lies in chasing a beautiful number with too much medicine | race10
 err: Giving diltiazem and a beta blocker into the vein one right after the other | Both slow the same node and lower the pressure. Together they can stop the beats that get through | Choose one, give the full dose, and wait until it works
@@ -804,7 +804,7 @@ why: The pulse is what he feels. The atria are what makes the clot. The medicine
 
 ## His pulse can jump | x:ekg/flutter-crr=Two laps;x:ekg/flut4-crr=Four laps
 In the afternoon he climbs the stairs, and the alarm rings: 150. He sits down, and after some minutes it is 75 again.
-why: Adrenaline shortens the sleep of the AV node. It can only change by whole laps, from four to two. So the pulse doubles within one beat. A sinus node would speed up step by step.
+why: Epinephrine shortens the sleep of the AV node. It can only change by whole laps, from four to two. So the pulse doubles within one beat. A sinus node would speed up step by step.
 table: What you see | What it means | What you do
 row: 75, with effort for a short time 150 | The dose is enough at rest, but not for work | Ask how he feels. Perhaps a little more medicine until the flutter is ended
 row: Always 75 | The node is well slowed | Leave it as it is

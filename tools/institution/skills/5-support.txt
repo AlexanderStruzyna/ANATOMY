@@ -214,7 +214,7 @@ Foam in the lungs, 212/118 => Nitroglycerin in high doses
 -2 It slows a heart that already struggles, and it does not empty the lungs fast enough.
 -4 It would block the part that opens the vessels, and the other part narrows them even more.
 Cocaine, 220/130, wide pupils => Lorazepam
-+ It calms the brain, and that turns the adrenaline down.
++ It calms the brain, and that turns the epinephrine down.
 -1 Calm helps, but it does not take the force out of each beat.
 -2 It takes away the drive to breathe, and the lungs are full of water.
 -3 Another drug works better against this kind of seizure.

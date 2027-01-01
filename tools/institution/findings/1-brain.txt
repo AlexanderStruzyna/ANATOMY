@@ -60,7 +60,7 @@ ask: A patient with a head injury gets sleepier, and now the left pupil is wide.
 - The right side of the brain is bleeding, because everything crosses || The path for movement crosses, but this nerve does not. It runs straight to the eye on its own side.
 
 === /(both pupils|pupils are|her pupils|his pupils)[^.]{0,40}(wide|large|do not react|fixed)/i | name: Both pupils are wide
-why: Light makes a pupil small through a short path in the upper brainstem. If both stay wide and do not react, this path is silent on both sides: from pressure, from lack of oxygen, or from a drug. Adrenaline, amphetamine, serotonin drugs and atropine widen pupils too, but then they usually still react a little. So look at the whole patient before you think the worst.
+why: Light makes a pupil small through a short path in the upper brainstem. If both stay wide and do not react, this path is silent on both sides: from pressure, from lack of oxygen, or from a drug. Epinephrine, amphetamine, serotonin drugs and atropine widen pupils too, but then they usually still react a little. So look at the whole patient before you think the worst.
 
 === /pinpoint|pupils are (very )?(small|tiny)|as small as/i | name: Pinpoint pupils
 why: Two nerves pull at the pupil: one makes it small, one makes it wide. The fibers that widen it run down through the pons, the middle of the brainstem. A bleed there cuts them, and the pupils become as small as pinpoints, but with a magnifying glass you can still see them react. The same picture comes from opioids. Naloxone tells the two apart within minutes: it wakes up the second patient and not the first.
