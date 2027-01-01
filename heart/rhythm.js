@@ -58,6 +58,7 @@ const W_RVP = nrm([0.35, 0.75, -0.6]), W_BIV = nrm([-0.6, 0.35, 0.6]), W_VT = nr
 export const ST_SETS = {
   lad:{v:nrm([0.35, 0.42, 0.92]), m:0.35, name:'anterior (proximal LAD)'},
   ladday4:{v:nrm([0.35, 0.42, 0.92]), m:0.1, name:'anterior, four days old: only a few millimeters are left'},   // a front wall that died days ago still lifts the line a little, nothing like the first day
+  scadwall:{v:nrm([0.35, 0.42, 0.92]), m:0.05, name:'the front wall, about 1.5 mm: blood in the wall of the artery, not a plaque'},   // a tear narrows the channel without closing it, so the line barely lifts
   sgarbown:{v:[0.415, 0.051, -0.043], m:1, name:'on top of a left bundle branch block: 2 mm up in I, aVL and V6, and far more than a quarter of the S wave in V4'},   // the farmer's own injury vector, the one the 12-lead uses, so the monitor and the pictures agree
   rca:{v:nrm([-0.28, -0.95, 0.15]), m:0.3, name:'inferior (RCA)'},
   lcx:{v:nrm([0.85, 0.05, -0.55]), m:0.26, name:'lateral and posterior (circumflex)'},

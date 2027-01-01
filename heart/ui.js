@@ -1891,6 +1891,7 @@ function buildDefects() {
     defTags.push({g, tag:e, at:() => { if (g.userData.at) return g.userData.at; const b = new THREE.Box3().setFromObject(ms[0]); return b.getCenter(new THREE.Vector3()); }}); };
   for (const [k, col, name] of DEFECTS) add(X[k], col, name);
   for (const [k, g] of Object.entries(X.clot || {})) add(g, 0xff4a3d, 'Clot (' + k.toUpperCase() + ')');
+  for (const [k, g] of Object.entries(X.wallblood || {})) add(g, 0xff4a3d, 'Blood in the wall (' + k.toUpperCase() + ')');
   for (const [k, g] of Object.entries(X.peSide || {})) add(g, 0xff4a3d, k === 'L' ? 'Clot, left lung artery' : 'Clot, right lung artery');
 }
 function defectFrame() {
