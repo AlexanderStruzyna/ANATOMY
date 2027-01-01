@@ -1725,3 +1725,526 @@ Now three things are treated at once: the clumps with prednisone and methotrexat
 - Has he taken too much of a medicine that slows the heart? || This is asked in everybody, and it takes a minute. But no tablet makes lumps on the shins and a tattoo swell.
 - Is his tattoo infected, and has the germ reached his valve? || An infected valve can cause a block. But a tattoo that has been swollen since spring, without fever, speaks for something slow.
 - Did his father have a pacemaker too? || It is a good question for the gene of lamin. It would explain his heart, and it would leave his skin without an answer.
+
+=== heart:icimyo | 37
+# On the stairs
+@patient
+
+## What the monitor does not show | x:leads/icimyo-II-V1=Her 12 leads
+Everybody in the room looks at the 44. In this woman the force of her breath and two values from her blood are just as important, and no monitor shows them. Cardiac index and the pressure in her right atrium come from the simulator.
+table: Number | In her, and what is usual | What it tells you
+row: P waves and pulse | 82 P waves and 44 beats a minute, without any relation to each other | Her sinus node gives its orders in peace, and none of them arrives
+row: Blood pressure and mean arterial pressure (MAP) | 92/54 mmHg, MAP 67. Usual MAP: 70 to 105 | Just below the border. It explains the dizziness on the stairs
+row: Cardiac index | 1.8 L/min/m². Usual: 2.5 to 4 | Her body receives about two thirds of what it needs
+row: Central venous pressure (CVP) | 12 mmHg. Usual: 2 to 8 | Blood waits in front of a slow and tired heart
+row: Breaths | 24 a minute, and shallow. Usual: 12 to 20 | Each breath is small, so she takes more of them
+row: Force of a breath in (negative inspiratory force, NIF) | −24 cmH2O. Usual: −60 or stronger | Less than half of a healthy pull
+row: Troponin I | 9.8 ng/mL. Usual: below 0.04 | Muscle cells of her heart are dying
+row: Creatine kinase (CK) | 6,400 U/L. Usual: below about 200 | Muscle cells in her arms and thighs are dying as well
+
+## Is every beat too small, or are there too few? | g2p=Her heart in numbers
+The cardiac index is given for one square meter of skin, so you need her size first. She is 5 feet 6 inches (168 cm) tall and weighs 149 pounds (68 kg).
+sum: Her body surface | √(168 × 68 ÷ 3,600) = 1.78 m² | The square root turns height and weight into an area
+sum: Blood in one minute | 1.8 × 1.78 = 3.2 liters | This is all that her heart sends out
+sum: Blood in one beat | 3,200 ÷ 44 = 73 mL | A healthy amount. Usual are 60 to 100
+So each beat is large enough, and the beats are too few. But the 73 mL hide something. At 44 a minute there are 1.4 seconds from one beat to the next, so her ventricle fills to the brim, and then even a tired muscle throws out a good portion. On the ultrasound her ejection fraction is 45%, where 55 to 70% is usual. Keep the 73 in mind. You will calculate it again when a wire makes her heart faster.
+
+## Fourteen | lungs/vent-breath/0=How a breath begins
+There is a test for the breath that needs no device. The person sits up, breathes in as deeply as possible, and counts aloud, two numbers every second, until the next breath is needed. Try it now, and you will probably come far beyond 25.
+num: 25 or more | is what people with healthy breathing muscles reach | Six studies in people with weak muscles agree on this border. She comes to 14 | breathct23
+sum: How long her breath lasts | 14 ÷ 2 = 7 seconds | At 25 it would be more than 12 seconds
+The second test is just as simple. Ask her to lift her head from the pillow and hold it. The strength of the neck rises and falls together with the strength of the breath [neckct16]. She can hardly do it. Both tests say the same: her breath is in danger, although she has never complained about it.
+
+? A 58-year-old man had his second double infusion for melanoma four weeks ago. For three days both eyelids have been drooping, and his voice sounds as if he had a cold. His pulse is 76, and his EKG is normal. In one breath he counts to 16. Where does he belong? | Lids and a normal EKG | g0=His kind of heart
++ In the hospital today, with a test of his breath and his troponin || Lids, voice and breath grow weak in the same days. All of them can fail within a week, and the heart may follow although its EKG is still clean.
+- At the eye doctor, with the next free appointment || An eye doctor can describe the lids, but not the count of 16. The appointment would come later than the trouble with his breath.
+- At home, with a call to the cancer team after the weekend || The days are what matters in this illness. A count of 16 on Friday can be a tube in the windpipe on Sunday.
+- In the next infusion chair, because his EKG is normal || The infusion is the reason for his lids. One more would take away the last brakes.
+
+# Brakes off
+## A T cell touches a healthy cell and lets go | heart/tcellbrake/0=The brake locks in
+T cells are the hunters of the immune system. All day long they touch other cells and check whether something is wrong with them. Now and then one of them takes a healthy cell for an enemy, so every T cell carries brakes.
+One brake is called PD-1. A healthy heart muscle cell holds out the matching part, PD-L1, and when both lock into each other, the T cell calms down and moves on. A second brake, CTLA-4, works earlier and decides how many T cells are woken at all.
+
+## Two infusions take the brakes off | heart/tcellbrake/1=The brake is covered
+Her melanoma had learned the same trick. It pressed the brake, and the hunters left it alone. Nivolumab is an antibody that sits on PD-1, so the brake can no longer lock in, and ipilimumab does the same with CTLA-4. Now the T cells attack the tumor.
+That is why these infusions exist, and they have changed this cancer. But nobody can tell a T cell that only the melanoma is meant.
+num: 72 months, and 20 months | is how long half of the people with advanced melanoma lived: with both infusions, and with ipilimumab alone | The trial followed them for ten years. So she chose a treatment with a high price and a real chance | melten25
+num: 53 of 2,893 | people got an inflammation of their muscles or their heart from such infusions | Everybody in the south of Denmark was counted for eleven years. It is rare, about 2 in 100, and it is never harmless | icidk26
+num: 34 of 100, against 2 of 100 | had received two kinds of infusion at once: people with an inflamed heart, and people without | Both brakes off is the greater risk, and she had both | icimah18
+
+## T cells push in between the fibers | heart/tcellbrake/2=Between the fibers
+Which part of the heart do they attack? In mice the answer was a protein called α-myosin, a part of the motor that makes heart muscle shorten. T cells from the blood of three patients answered to it as well [icimyos22]. In a later study of 28 patients the T cells from the heart ignored it [iciblum24]. So the target is still being looked for, and there may be more than one.
+What they do is clear. They slip between the fibers, call large eating cells (macrophages) for help, and kill one muscle cell after the other. Each dying cell spills its troponin. This is what the 9.8 in her blood means, and it is what the small piece of her heart showed under the microscope.
+
+## Lids, arms and neck grow weak | heart/tcellbrake/4=Lid, neck and diaphragm
+The same happens in the muscles that she moves herself. The muscle that lifts the eyelid is small and works all day without a break, so it gives up first, and it is worst in the evening. Then came the arms above her head, then the neck. The diaphragm is a muscle too, and it can never take a rest.
+num: 28 of 53 | people had it in the heart and in other muscles at the same time | All five who died of it belonged to these 28, and all five were short of breath | icidk26
+
+## Yesterday the wiring gave way | heart/tcellbrake/3=The wiring fails
+The AV node and the bundle below it are made of muscle cells as well, special ones that carry orders instead of pulling. T cells make no difference between them. The cells swell, some die, and yesterday the last order was lost on its way down. Since then a spot in her ventricles beats on its own, 44 times a minute, and its wave creeps through the muscle. That is why her beats are wide.
+num: 25 of 147 | people with this illness lost the whole connection, as she did | 22 of 147 had dangerous racing from the ventricles, and 11 had both. So the pads stay on, even when the pulse is slow | icipow21
+
+>> Put the way from the infusion to the stairs in the right order | Brakes off | g2=Her heart, 3D
+
+? A 71-year-old man received his first infusion of nivolumab 16 days ago. Now he is tired, and his troponin is raised. His son has read that side effects take months. What do you tell him? | Sixteen days | g3=His kind of heart
++ In the heart they often come early, so 16 days fit well || Half of the people become ill within about five weeks after the first infusion. A quarter of them need no more than three weeks.
+- He is right, so the infusion cannot be the reason || Bowel, glands and lungs can take months. The heart is faster, and nobody should wait for a better date.
+- It would be too early after one, but not after two infusions || One infusion is enough. The antibody stays on the T cells for weeks.
+- The troponin comes from the cancer and needs no test || A tumor does not make troponin. It always asks a question about muscle.
+
+? A 60-year-old woman with advanced melanoma is offered both infusions. She asks: "If they can attack my heart, why does anybody take them?" Which answer is honest? | A fair question | g0=A heart, 3D
++ They can hold it for years, and about 2 in 100 pay for it || Those two get an inflamed heart or inflamed muscles. So she hears the benefit and the price in numbers, and she learns which signs mean that she must call at once.
+- The heart is attacked only in people who were already ill there || Most of them had a healthy heart before. She would not watch for the signs if she believed this.
+- It is so rare that she does not need to know about it || The first signs are drooping lids and tired arms. Somebody who does not know this will wait too long.
+- She should take tablets for the heart to be safe || No tablet is known that keeps T cells out of the heart. Good information protects her better.
+
+# Three organs
+## Look at her from the lids to the thighs | nervous-system/nmj-mg/0=Where nerve meets muscle
+Three organs are ill at the same time, and each of them leaves a sign that you can see, feel or find in a tube of blood. Go from top to bottom, and ask yourself at every sign which muscle is meant.
+find: Her eyelids | Both hang low, more in the evening than in the morning. | Ask her to look up at the ceiling for a minute. When the lids sink during this minute, the muscle tires from use, and that is the pattern of this weakness
+find: Her neck veins | They jump now and then. | Atria and ventricles no longer wait for each other. Whenever the right atrium squeezes against a closed valve, the blood shoots back up into the neck
+find: Her thighs | Sore when you press them. | A weakness that comes from the nerves does not hurt. The pain says that the muscle itself is inflamed
+find: Her breath | 24 a minute and shallow, with an oxygen saturation (SpO2) of 94%. | In a weak chest the oxygen looks good for a long time, and carbon dioxide rises first. No device at her bed shows it, so a blood gas is needed. Her chart does not contain one
+find: AST, a value that is often called a liver test | 410 U/L. Usual: below about 40. | Muscle contains AST as well. Together with a CK of 6,400 it comes from her arms and thighs, and the liver needs no biopsy
+find: Creatinine | 1.2 mg/dL, a little above the usual range for a woman. | Her kidneys receive too little blood, and dying muscle sends them a protein that can clog them. So watch how much urine she makes, and what color it has
+find: Thyroid hormone signal (TSH) | 9.1 mIU/L. Usual: 0.4 to 4. | Her thyroid was the first victim, weeks ago, after the first infusion. Nobody was worried, because a tablet can replace it. It was the first sign that her T cells had lost their brakes
+
+## Two kinds of troponin, and only one is hers | renal/rhabdo/1=Dying muscle (example)
+Some laboratories measure troponin T and others troponin I, and when somebody comes with chest pain, both will do. In a woman whose arms and thighs are inflamed the choice matters, because ill skeletal muscle can raise troponin T, while troponin I comes almost only from the heart.
+num: 98, 88 and 75 of 100 | people with this illness had a high troponin T, a high troponin I and a high CK in the first three days | So none of the three finds everybody, and a normal CK excludes nothing | icilehm23
+num: 38 of 100, and 2 of 100 | had a raised troponin T, and a raised troponin I, before their very first infusion | 433 people with cancer and without this illness. Age and weak kidneys are enough to raise troponin T | icidis26
+sum: Her troponin I | 9.8 ÷ 0.04 = 245 times the limit | This does not come from her thighs. Her heart is hit
+Two things follow. Somebody should measure a troponin before the first infusion, so that a later value can be compared. And from one day to the next you compare T with T and I with I, never one with the other.
+
+## A good ultrasound does not clear the heart | g2=Her heart, 3D;g1p=T cells
+Her ejection fraction is 45%, a little low. It could just as well have been normal. The T cells work in small patches, and the fibers between them pull harder to make up for it.
+num: 61 of 101 | people with this illness had a normal ejection fraction when they came | So nobody is sent home because of a good one. The shortening of the fibers, called strain, was already down from 20 to 14% | icigls20
+num: 95 of 100, and 53 of 100 | showed injured muscle, and swollen muscle, on the MRI | 136 people. Her MRI shows both, in patches in the outer half of the wall. A heart attack would begin at the inner lining | icimri21
+The last word has the biopsy. In the small piece of her heart there are T cells and macrophages, and between them dying muscle. In many hospitals this takes days, and the treatment cannot wait for it.
+
+@alike What else brings heavy lids or a slow pulse? | g4=Her heart, 3D
+dx: ! A heart attack | Changes in the leads above one single artery, and a clot in that artery on the heart catheter | It can block the AV node within minutes. That is why her arteries are looked at on the first day, even when everything points to the infusion
+dx: Myasthenia gravis without the heart | Drooping lids in the evening, a normal troponin I, a normal CK, and a beat after every P wave | Here antibodies block the signal between nerve and muscle. The muscle itself is healthy
+dx: ! Lyme disease of the heart | A summer in the woods, a red ring on the skin, one half of the face hangs, and the CK is normal | Bacteria and white cells make the AV node swell. An antibiotic heals it
+dx: Muscle damage from a statin | Sore thighs and a high CK some weeks after a new tablet, with a normal troponin I and a normal EKG | The tablet harms skeletal muscle and leaves the heart alone
+dx: A virus in the heart muscle | A cold a week or two earlier, no treatment for cancer, and lids that open well | The same cells attack for a different reason. It often heals by itself
+settle: The calendar decides. Two infusions, the last one three weeks ago, and then lids, arms and heart within days. Troponin I, MRI and the small piece of muscle prove what the calendar suggests
+trap: The antibody in her blood. The test for myasthenia gravis is weakly positive, and it would be easy to stop there. But it explains only her lids. It does not explain the block, the 9.8 or the sore thighs
+
+? A 66-year-old man receives pembrolizumab for lung cancer. His AST is 300 U/L, his bilirubin is normal, and he says that stairs have become hard for his thighs. A biopsy of his liver is planned. What should be measured first? | A liver that is not ill | g5=His kind of heart
++ CK and troponin, together with an EKG || Hard stairs and a high AST fit muscle far better than liver. If the CK is high, the next question is his heart, and it takes ten minutes to answer.
+- Nothing, the biopsy is the surest way || A needle in the liver can bleed, and it would find healthy tissue. The stairs have already told where to look.
+- The virus tests for hepatitis, and then the biopsy || These tests are part of a liver workup. But a bilirubin that stays normal and weak thighs lead away from the liver.
+- His weight, because the cancer makes him weak || Cancer can make people thin and tired. It does not raise the AST to 300 by itself.
+
+# Wire and breath
+## The first hour | g6p=Who waits for blood
+Two dangers run side by side: the next beat may not come, and her breath may fail. So she belongs in an intensive care unit, and three teams work at the same time, for the heart, for the breath and for the cancer.
+how: Put the pads on and keep the monitor in sight. Her backup beats are wide, and such a backup can stop without a warning ; Print 12 leads, and draw troponin I, CK, potassium, creatinine and a blood gas ; Ask for the day of every infusion, and call the cancer team. For a severe myocarditis the label says: stop for good [nivolab26] ; Look at her heart with ultrasound, and let the heart team decide how her arteries are checked today ; Give the first dose of methylprednisolone today. Nobody waits for the MRI or for the biopsy ; Plan the wire for this day, and not for this night
+
+## Smaller beats, and still more blood | g8p=Eighty beats a minute
+A thin wire goes through a vein into the right ventricle, and its tip gives a small pulse 80 times a minute. Her pressure rises to 106/62 mmHg, which is a mean arterial pressure (MAP) of 77, and her cardiac index from 1.8 to 2.3. Now calculate the single beat again.
+sum: Blood in one minute | 2.3 × 1.78 = 4.1 liters | Almost a liter more than before
+sum: Blood in one beat | 4,100 ÷ 80 = 51 mL | Before the wire it was 73
+The beats have become smaller, because there is less time to fill, and because the muscle is ill. That was hidden behind the slow pulse. So the wire repairs the number of beats and nothing else, and the T cells are still at work.
+num: 20 of 146 | people received a permanent pacemaker within 30 days because of such a block | Most did not. A temporary wire gives the medicines time, and the decision for a device in the chest comes later | icipow21
+
+## Measure her breath twice a day | g2@lungs:mg=Her kind of breath
+Weak breathing muscles do not announce themselves with a fight for air. She becomes quiet, her voice gets thin, and then she is tired. So you measure. The borders come from 114 people with another illness of nerves and muscles [gbsvent01], because nobody has counted them for hers.
+table: What you measure | When it is dangerous | In her
+row: Force of a breath in (NIF) | Weaker than −30 cmH2O | −24. She is past the border
+row: Force of a breath out | Weaker than 40 cmH2O | Not measured yet
+row: Air in one deep breath (vital capacity) | Below 20 mL for each kilogram | 20 × 68 = 1,360 mL is her border. Not measured yet
+row: Each of these, compared with yesterday | 30% less | −24 would become −17
+She needs a place where a ventilator stands ready, and for this reason alone. A mask can carry the breath for some time. If the numbers fall further, the tube is placed by day, calmly, and not at three in the morning.
+
+## Medicines that a weak muscle cannot bear | nervous-system/nmj-mg/3=A weak signal (example)
+In her the signal between nerve and muscle is weak. Several ordinary medicines make it weaker still, and somebody will want to order one of them in the next days.
+table: The order | What it can do to her | Instead
+row: Ciprofloxacin or a relative for a urinary infection | It can worsen the weakness. The strongest kind of warning stands on its label [ciprolab26] | An antibiotic from another family
+row: Magnesium into a vein | It holds back the messenger that the nerve sends to the muscle, and her breath can stop | Only for a danger to her life, and with a ventilator beside her
+row: Succinylcholine before a breathing tube | Dying muscle can pour out potassium, and with a CK of 6,400 the heart may stop | Another muscle relaxant, in a smaller dose
+row: Sleeping pills and strong opioids | They take away the last will to breathe deeply | The smallest dose, and only with a monitor
+<a href="case.html?guide=lungs:mg" target="_blank" rel="noopener">Here you meet a 44-year-old museum guide</a> with myasthenia gravis who was given ciprofloxacin for a cough. Three days later she could no longer lift her head.
+
+## Mistakes that are made with a woman like her | g6=Her heart, 3D
+err: Trusting the 94% on the finger | Oxygen falls last when the muscles of breathing are weak. Carbon dioxide rises hours earlier, and it makes her sleepy | Count with her, measure the force of her breath, and draw a blood gas
+err: Giving atropine and waiting for it to work | It speeds up the sinus node and the AV node. Her P waves are fast enough already, and the wide beats come from far below the node | Pads now, and a wire today
+err: Seeing a troponin of 9.8 and thinking only of a clot | Then she receives blood thinners and a catheter, and nobody asks about the infusions | Check the arteries, and give methylprednisolone on the same day
+err: Sending her to three clinics, for the lids, the thighs and the heart | Every clinic finds its own small problem, and each visit costs days | One illness, one team, one bed
+
+? A 70-year-old man with the same illness has a pacing wire, and his pulse is a steady 80. His blood pressure is 114/70 mmHg, and his SpO2 is 96%. Yesterday he counted to 19 in one breath, and today to 9. What worries you most? | Nineteen, then nine | g5=His kind of heart
++ His breath, which has become much weaker || He has lost half of his breath in one day. He needs a blood gas and the ventilator team now, because the good 96% will be the last number to change.
+- His heart, because the wire may slip || The wire should be watched, and at this moment it works. The count is what has changed since yesterday.
+- Nothing, because all three numbers are good || The three numbers on the monitor do not measure his muscles. The fourth number does, and somebody took the trouble to count.
+- His hearing, so the test should be repeated tomorrow || Repeat it at once, if you are in doubt. Tomorrow he may be too tired to count at all.
+
+? A 62-year-old woman has drooping lids and weak arms since her infusions of pembrolizumab. She now has a urinary infection, and ciprofloxacin is on her list for this evening. What do you do? | A tablet for the evening | g0=A heart, 3D
++ You call and ask for another antibiotic || The call takes three minutes. Several antibiotics treat a urinary infection without touching the signal between nerve and muscle.
+- You give it, because an infection must be treated || The infection must be treated, and this can be done just as well with a medicine that does not take away her breath.
+- You give half of the dose || Half a dose weakens the muscles too, and it may not cure the infection.
+- You leave it out without telling anybody || Then she is protected from one danger and exposed to the other, and nobody knows it.
+
+# Calm the T cells
+## One gram of methylprednisolone, today | g9p=The steroid at work
+Cortisol is the body's own signal to end a fight, and methylprednisolone is a strong copy of it. It enters every T cell, switches off the genes for the messengers that call for more helpers, and after some days many of the cells die. She receives 1 gram into a vein each day, for three to five days.
+num: 7 of 100, then 34, then 85 | had a severe event of the heart: first dose within one day, within three days, and later | 126 people. Nobody drew lots, so those who were treated late may also have been recognized late. Still, no other number in this lesson argues so strongly for today | iciste20
+num: 22 of 100, and 62 of 100 | had such an event after a first dose above 500 mg, and after one below 60 mg | This is why she receives a gram and not a tablet | iciste20
+Her body answers. The pressure is 112/66 mmHg, the cardiac index 2.6, and she breathes 18 times a minute. But the block is still there, and the wire still gives every single beat.
+
+## Two more brakes | heart/tcellbrake/5=The brake is back
+Two more medicines are added now, and together they close the circle that the infusions opened. A T cell needs two signals to attack. The first is the target, and the second comes from a neighbor that shows it. Abatacept lies over this second signal (CD80 and CD86), so the T cell stays calm. This is exactly the place where CTLA-4 would have done its work. Ruxolitinib is a tablet that closes the line inside the cell on which the messengers report.
+num: 6 of 10, and then 1 of 30 | died from the damage to their muscles | After the first 10 people a team in Paris changed two things: they measured the breath of everybody, and they gave both medicines early. The groups came one after the other, so this is a strong hint and no proof | iciaba23
+num: 12 of 28 | died in the reports that were collected from everywhere | Here mostly the worst cases were treated. Trials are still running, and until they end, a team decides for each person | icimet26
+For her lids and her breath there is a third way: antibodies from healthy people, or a machine that washes her own antibodies out of the blood. Among 65 people with such drooping lids 95 of 100 improved when this was given first, and 63 of 100 with steroids alone [icimga19].
+warn: Infliximab calms many illnesses of the immune system. In this one more people died of their hearts after it [iciinf20]. Remind the team when it is suggested
+
+## What came back | g11p=Three treatments, one chart
+After the two new medicines her own rhythm returns. Every P wave is followed by a beat again, and the wire has nothing left to do.
+table: Number | On the first day | At the end
+row: P waves and pulse | 82 and 44, without a relation | 82 and 82, one beat after each P wave
+row: Blood pressure and mean arterial pressure (MAP) | 92/54 mmHg, MAP 67 | 118/68 mmHg, MAP 85
+row: Cardiac index | 1.8 L/min/m² | 2.9 L/min/m²
+row: Breaths and SpO2 | 24 a minute, 94% | 16 a minute, 97%
+row: Oxygen left in the returning blood (SvO2) | 54%. Usual: 65 to 75% | 71%
+sum: Blood in one beat | 2.9 × 1.78 = 5.2 liters, and 5,200 ÷ 82 = 63 mL | With the wire it was 51 mL at almost the same pulse. The difference is healed muscle
+
+## And the melanoma? | g5=Her heart, 3D
+This is the question behind all her other questions. After such an illness of the heart the infusions are not given again [nivolab26]. Does the cancer grow now?
+num: 58 of 100, and 50 of 100 | saw their melanoma shrink: people who had to stop both infusions early because of side effects, and people who went on | 96 people stopped early, 233 went on. The T cells that have learned their target stay awake for a long time | meldisc17
+So she has lost the next infusions, and not what the first two have done. One thing remains uncertain. The medicines that protect her heart also calm the hunters of her tumor, and nobody can say today how much. The next scan answers it better than any statistic, and the cancer team has other treatments if they are needed.
+
+## Six weeks of small steps | endocrine/thyroid/0=A thyroid gland (example)
+The prednisone goes down slowly, over four to six weeks at least [icasco21]. Before each step her troponin I and CK are measured, because the T cells may wake up again.
+how: Ask for fever and cough every week. Of 112 people who took such doses for a month 22 caught an infection [iciinfe22], and a tablet against one kind of pneumonia is discussed with her ; Measure the blood sugar in the afternoon, when prednisone in the morning raises it most ; Protect her stomach and her bones, and let her walk a little every day, since prednisone weakens muscles too ; Replace the thyroid hormone. Her TSH is 9.1, and a heart that has just recovered begins with a small dose ; Think of two more glands. After both infusions the pituitary gland is hit more often [iciendo24], and then cortisol is missing as soon as the prednisone ends. Tiredness and low pressure in that week are an alarm ; Give her a card: both infusions, the date, the words "heart and muscle", and the number of the team
+Every new doctor will ask for it, and some side effects appear months after the last infusion.
+
+## What she asks before she goes home | g0=Her heart, 3D
+table: Her question | The answer | Why
+row: Do I need a pacemaker? | Not now. Her own beats have been coming for days, and she wears a monitor for some weeks | The wiring was ill and has recovered. A scar could still make trouble later
+row: When may I show houses again? | When she climbs two flights and counts beyond 25, and after the heart team has said yes | An inflamed heart does not tolerate sport for some months
+row: Will my eyelids open again? | Yes, in most people, slowly and over weeks | The signal between nerve and muscle recovers later than the heart
+row: What must I never ignore? | Lids that sink again, a voice that gets thin, a faint, dark urine | The same illness, in the same order, can come back while the dose goes down
+
+## What you hand over | g3=Her heart, 3D
+- <b>Who she is.</b> A 63-year-old realtor with melanoma in lymph nodes and a lung. Ipilimumab and nivolumab, the second infusion three weeks before she came.
+- <b>What happened.</b> Drooping lids and tired arms, then a complete block with 44 wide beats. Troponin I 9.8 ng/mL, CK 6,400 U/L, ejection fraction 45%.
+- <b>What is behind it.</b> T cells in the heart and in other muscles, proven by MRI and a small piece of her heart.
+- <b>What was done.</b> A pacing wire, methylprednisolone 1 gram a day, then abatacept and ruxolitinib.
+- <b>How she is now.</b> 82 a minute with her own beats, 118/68 mmHg, 16 breaths a minute.
+- <b>What must not happen.</b> No further infusion of this kind, no ciprofloxacin, no fast end of the prednisone.
+- <b>What is still open.</b> The force of her breath this week, the next scan, the thyroid dose, and whether the pituitary gland still works.
+
+? A 68-year-old man has the same inflammation of the heart. His troponin I was 12 ng/mL on the first day. After three days with 1 gram of methylprednisolone it is 11.6, and single beats from the ventricles appear. What comes next? | Twelve, then 11.6 | g4=His kind of heart
++ A second medicine against the T cells, chosen today by the team || Three days are a fair chance. A troponin that stays up means that cells keep dying, and every day costs muscle that does not grow back.
+- Another week of the same dose, because steroids need time || In this illness the steroid shows its effect within days. In a week the single beats may have become a racing.
+- The end of the steroid, because it does not work || Without it the T cells would lose the only brake that they have at the moment. New medicines are added to it.
+- Infliximab, because it helps in rheumatism || In people with this inflammation more died of their hearts after it. There are better choices.
+
+? A 57-year-old woman has recovered from a severe inflammation of the heart that came after both infusions. Her lung cancer is stable. She asks for nivolumab alone, "only the milder one." What do you tell her? | Only the milder one | g7=Her kind of heart
++ It takes off one of the same brakes, so no || Her T cells have already found her heart once, and the next attack could kill her. The team looks for a treatment that works in another way, and a stable cancer gives it time.
+- One is safer than two, so it is a good compromise || One is safer for people who start. She is no beginner, and most people with this illness in the large lists had received only one.
+- Yes, if she takes prednisone with it from the start || Nobody knows whether this protects the heart, and prednisone may weaken what the infusion does to the cancer.
+- Yes, if the EKG is normal on that morning || The first illness also began with a normal EKG. One morning says nothing about the weeks that follow.
+
+# Remember
+## Her case in one minute | g7=Her heart, 3D
+Two infusions took the brakes off her T cells, so that they would attack a melanoma. Some of them found muscle instead. First the thyroid had suffered, then the lids grew heavy in the evening, then the arms, and yesterday the wiring of her heart gave way.
+A wire brought the beats back and showed how weak the muscle was. One gram of methylprednisolone began to calm the T cells, and two more medicines finished it. Her breath was measured twice a day all this time, because it could have killed her before the heart did.
+Now every P wave has its beat again. The infusions are over, and what they have done to the melanoma goes on.
+
+## What to take with you | g5=Her heart, 3D
+- <b>Ask everybody with a new block</b> about infusions for cancer in the last months.
+- <b>Lids, voice, neck and breath</b> belong to one illness. Who finds one of them looks for the others.
+- <b>Count aloud with her.</b> Fewer than 25 in one breath is a reason to measure, and a count that falls is an alarm.
+- <b>Troponin I speaks for the heart.</b> Troponin T, CK and AST can come from the thighs.
+- <b>A normal ejection fraction</b> does not clear the heart.
+- <b>The first gram is given today,</b> before the MRI, and the third day shows whether it is enough.
+- <b>No ciprofloxacin and no quick magnesium</b> for weak muscles.
+
+? A 61-year-old man with kidney cancer had his first double infusion five weeks ago. His shoulders are sore, his CK is 3,900 U/L, and his EKG shows a left bundle branch block that was not there before. The ultrasound shows an ejection fraction of 60%. The next infusion is planned for tomorrow. What do you do? | Tomorrow at the infusion center | g6=His kind of heart
++ No infusion, a bed with a monitor, and his troponin today || Sore muscles, a high CK and a new change in the wiring are three of the signs of this lesson. The strong ultrasound comforts nobody who knows them.
+- The infusion as planned, because his heart is strong || Six of ten people with this illness had a normal ejection fraction. His wiring has already changed.
+- The infusion, and an appointment with a heart doctor next month || Within a month he could lose the whole connection, or his breath. The appointment is today.
+- Painkillers for the shoulders, and a new EKG in two weeks || They would quiet the sign that could save him. In two weeks nobody may be there to read it.
+
+=== heart:brady-drugs | 36
+# Too weak to stand
+@patient
+
+## No single number looks terrible | x:leads/brady-drugs-II-V1=His 12 leads
+Read this table line by line, and ask yourself each time whether this one value could put a man on the floor. Most of the answers are no. Cardiac index and the pressure in his right atrium come from the simulator.
+table: Number | In him, and what is usual | What it tells you
+row: Pulse | 38 a minute. Usual: 60 to 100 | Slow, but some athletes sleep with such a pulse
+row: Potassium in the blood | 6.3 mEq/L. Usual: 3.5 to 5.0 | High. Many people with sick kidneys walk into the clinic with this value
+row: Creatinine | 2.9 mg/dL, and 1.4 on a good day | His kidneys do about half of their usual work
+row: Blood pressure and mean arterial pressure (MAP) | 82/48 mmHg, MAP 59. Usual MAP: 70 to 105 | Too low for his brain, his gut and his kidneys
+row: Cardiac index | 1.7 L/min/m². Usual: 2.5 to 4 | Blood for about two thirds of his needs
+row: Oxygen left in the returning blood (SvO2) | 54%. Usual: 65 to 75% | His organs take more out of every drop, because too little comes by
+row: Glucose | 108 mg/dL. Usual: 70 to 100 before breakfast | Harmless now. Remember it, because it decides over his safety in an hour
+Together these values are an emergency. In a review of 131 published patients like him, more than half had a potassium below 6.5 [brash25]. The single values were mild, and the people were in shock.
+
+## Five letters for one illness | g3p=Stuck at 38 a minute
+His condition has had a name of its own for only a few years. It is called <b>BRASH</b>, and each letter stands for one thing that you can check at his bed.
+table: Letter | What it stands for | In him
+row: B | Bradycardia, a slow heart | 38 beats a minute
+row: R | Renal failure, kidneys that work too little | Creatinine from 1.4 to 2.9 mg/dL
+row: A | AV node blocker, a tablet that slows the heart | Metoprolol succinate 100 mg a day
+row: S | Shock, too little blood for the organs | 82/48 mmHg, cool hands, drowsy
+row: H | Hyperkalemia, too much potassium | 6.3 mEq/L
+The word is useful because it stops you from treating only one letter. Somebody who sees the pulse calls for a pacemaker, and somebody who sees the creatinine calls for a kidney doctor. Both are right, and both miss that the letters push each other.
+
+## His beats are large, and there are too few | g2p=His heart in numbers
+The simulator gives the blood flow for one square meter of his skin. Divide it by the beats, and you see what one single beat brings.
+sum: One beat now | 1,700 ÷ 38 = 45 mL for each square meter | Usual are about 33 to 47, so the beat itself is fine
+sum: The time between two beats | 60 ÷ 38 = 1.6 seconds | Twice as long as at a pulse of 75
+His heart muscle is a little weak, and even so each beat is good, because a long pause fills the ventricle well. What he lacks is the number of beats. A healthy man who has lost water would answer with a pulse of 110. His heart cannot do that, and the next chapter shows who forbids it.
+
+? A 74-year-old woman takes carvedilol for her heart. After a week with a stomach bug her pulse is 36, her blood pressure is 84/50 mmHg, and her potassium is 6.1 mEq/L. A colleague says: "I have seen people with 6.8 who came in on foot. The potassium can't be the reason." What do you answer? | Is 6.1 enough? | g1=Her kind of heart
++ It is not the only reason: carvedilol and potassium slow her heart together || Each of them alone might be harmless. They press on the same cells at the same time, so their effects add up, and a potassium near 6 is then enough.
+- The laboratory has probably mixed up two blood samples || A second sample is sensible. But her slow pulse and her low pressure fit the value well, and they do not wait for a laboratory.
+- Then her pulse of 36 must come from worn wiring, and she needs a pacemaker || Worn wires are common at her age, but a week without water and two things that slow the heart explain the pulse much better.
+- People differ, and nobody knows why || People do differ. In her, however, there is a reason that you can read on her list of medicines.
+
+# The circle
+## He loses water for three days | heart/brashloop/0=A filter on a good day
+A kidney cleans the blood by pressing water through very fine filters. For this it needs pressure, as a coffee machine does. Each filter has a vessel that brings blood in and a vessel that lets it out, and the kidney can make both of them wider or narrower.
+Vomiting and diarrhea have taken water and salt out of his blood vessels, so less blood arrives at the filters. A healthy kidney has a good answer to that. It makes a messenger called <b>angiotensin II</b>, which narrows the way out. The blood backs up a little in front of the narrow place, the pressure in the filter stays, and the cleaning goes on.
+This is what keeps most people out of trouble in a bad week. He went on swallowing tablets that take this answer away.
+
+## The filter loses its pressure | heart/brashloop/1=The filter without pressure
+<b>Lisinopril</b> blocks the making of angiotensin II. On a normal day this protects his heart and his kidneys. On a dry day it means that the way out of the filter stays wide open, the blood runs through, and hardly any water is pressed out. The US label names this danger: people with a weak heart, sick kidneys or too little water can lose their kidney function suddenly on this medicine [lislab25].
+sum: His creatinine | 2.9 ÷ 1.4 = 2.1 | It has doubled within days
+sum: What his filters cleaned before | creatinine 1.4, man, 80 years = 51 mL a minute | Calculated with the formula that US laboratories use [ckdepi21]
+sum: What they clean now | creatinine 2.9, man, 80 years = 21 mL a minute | In truth it is even less, because the creatinine is still rising
+The formula is made for people whose creatinine is steady. In a man who becomes sicker from hour to hour it is too friendly, so treat his 21 as the best case.
+
+## Potassium stays in his blood | heart/brashloop/2=The door for potassium
+Almost every meal brings potassium, and most of it has to leave through the kidneys. At the very end of each kidney tube there is a small door for it, and a hormone called <b>aldosterone</b> opens this door.
+<b>Spironolactone</b> sits on the place where aldosterone should sit, so the door stays shut. That is useful for a weak heart, because aldosterone also brings salt and scars. But potassium now has one exit less. Lisinopril lowers the aldosterone itself, and the dry kidney sends only a trickle of water past the door. Three causes meet at one door, and the potassium climbs to 6.3.
+num: 2.4 to 11 in 1,000 a year | Older people with a weak heart and a tablet like lisinopril who came into the hospital because of potassium, in Canada before and after spironolactone became popular | The tablet is good. What was missing were blood tests after the start | ralesk04
+
+## Two hands press on the same brake | heart/brashloop/3=Two brakes on one cell
+Look at one cell that sets the pace of his heart. Two things slow it down, and each works in its own way.
+The first is <b>metoprolol</b>. It sits on the switch for epinephrine, the stress hormone of the body, so his heart cannot hear the call to beat faster. Many people believe that weak kidneys let metoprolol pile up in the body. That is not so. The liver breaks it down, and its US label says that level and duration hardly change when the kidneys fail [metoxl26]. So he has about the same amount in his blood as on a good day. What has changed is the company it keeps.
+The second is <b>potassium</b>. When too much of it lies around a heart cell, the cell can no longer charge itself fully between two beats. Its entrances for sodium stay half shut, and the wave runs slowly or dies out. The muscle of the atria is the first to fall silent, so the P waves are gone from his EKG.
+On a good day the metoprolol gives him a calm pulse. With potassium beside it, the same tablet leaves him with 38.
+tip: Not every beta blocker behaves like metoprolol. Atenolol leaves the body through the kidneys, and it does pile up when they fail [atenlab26].
+
+## The slow heart dries the kidney further | heart/brashloop/4=The circle
+Now the end touches the beginning. A heart that beats 38 times a minute sends little blood, the pressure falls, and the kidney receives even less than before.
+sum: His mean arterial pressure | (82 + 48 + 48) ÷ 3 = 59 mmHg | The diastolic pressure counts twice, because the heart rests longer than it pumps
+sum: What pushes blood through the kidney | 59 − 8 = 51 mmHg | The 8 is the pressure in his veins, which pushes back
+So the potassium rises, the heart slows down, the pressure falls, and the kidney holds back more potassium. Each round makes the next one worse. Nobody did anything wrong on a single day, and no value looked frightening. This is why he can be too weak to stand after a stomach bug that his neighbor got over in bed.
+
+>> Put the circle of this illness in the right order, from the first day on | The circle | g2=His heart, 3D
+
+? An 81-year-old woman takes atenolol 50 mg for her blood pressure, and no other medicine. She has had diarrhea for five days. Her creatinine has doubled, her pulse is 40, and her potassium is 4.9. How is her story different from his? | Another tablet, another way out | g1=Her kind of heart
++ Her tablet itself has piled up || Atenolol leaves the body through the kidneys, and its US label warns that it builds up when they fail. In him the level of metoprolol is normal, and potassium is the partner.
+- There is no difference, because all beta blockers behave alike || They block the same switch. But they leave the body by different doors, and that decides what happens when the kidneys stop.
+- Her potassium of 4.9 explains the slow pulse || This value is still within the usual range. Something else has to hold her heart back.
+- Atenolol harms the kidneys, and metoprolol does not || Neither of them is known for harming the kidneys. It was the lost water that did this.
+
+? A 66-year-old man with a weak heart takes the same three medicines as your patient. He is well, his potassium is 4.6, and his creatinine is 1.1. He has read about BRASH and wants to stop all of them today. What is the best advice? | I want to stop them all | g7=His kind of heart
++ Keep them, and learn a plan for days of illness || These medicines help him to live longer. The danger comes when he loses water, and for such days he needs a plan and a phone number.
+- Stop only spironolactone, because it is the most dangerous one || His values are good, and the tablet protects his heart. A test of his blood now and then shows early when this changes.
+- Stop all three, because the risk grows with every year || Without them his heart would grow weaker. His risk is small as long as he drinks, eats and has his blood checked.
+- Take them every second day || Half a treatment gives half of the protection, and a day of vomiting would still find him without a plan.
+
+# Find it
+## Look at him from head to foot | g7=His heart, 3D
+He answers when you speak to him, and then his eyes close again. Four things can be found in a minute, and each of them belongs to one part of the circle.
+find: Drowsy, but he knows where he is | He gives the right answers, slowly | His brain receives too little blood. It is the first organ that shows it, and the first that recovers
+find: A dry mouth | His tongue sticks, and the skin of his mouth is dull | The water that is missing there is missing in his vessels too. It started the circle
+find: Cool hands and feet | The fingers are pale and cool | With so little flow the body closes the vessels of the skin and keeps the blood for heart and brain
+find: A slow, even pulse | 38 a minute, each beat easy to feel | Even beats speak against fibrillation, and easy to feel means that the single beat is good
+
+## What is missing on his EKG? | g4p=1.6 seconds a beat
+People look for pointed T waves when they hear "potassium". Look for what is absent first.
+how: Put your finger in front of a narrow beat and search for a small hill. There is none, in no lead. His atria do not answer ; Measure from beat to beat: 1.6 seconds each time, so it is regular ; Look at the width of the beats. They are narrow, so the order starts above the ventricles, at the AV node or the bundle of His ; Now look at the T waves. They are a little taller and more pointed than usual, and nobody would call for help because of them
+A slow, regular and narrow rhythm without P waves is called a <b>junctional rhythm</b>. The junction is the spare clock of the heart, and it usually beats 40 to 60 times a minute. His is slower, because metoprolol and potassium reach the spare clock as well. The EKG lesson on <a href="case.html?case=ekg-junc" target="_blank" rel="noopener">junctional rhythm</a> lets you measure one yourself.
+
+## The pointed T wave is the wrong alarm | blood/hyperk/1=Pointed T waves (example)
+Doctors in Rhode Island looked at 188 people with a potassium of 6.5 or more, and asked which EKG announced trouble within the next six hours [kekg17].
+num: 12 to 1 | Trouble with a pulse below 50, compared with a faster pulse | The slow pulse is the strongest warning. He has it | kekg17
+num: 7 to 1 | Trouble with a junctional rhythm, compared with other rhythms | The second warning. He has this one as well | kekg17
+num: 0.8 to 1 | Trouble with pointed T waves, compared with none | No warning at all. The famous sign did not tell who was in danger | kekg17
+num: 28 of 188 | People who had trouble within six hours, most of them a heart that became very slow | All of it came before they had been given calcium | kekg17
+So nobody should be calmed by a T wave that looks harmless. And a normal EKG proves little: in up to half of the people with very high potassium it shows nothing [khyper26].
+
+## Is the 6.3 real? | blood/sample/1=Broken cells in the tube
+Red cells are full of potassium. When they break in the tube, because the needle was thin or the arm was squeezed for too long, the potassium runs into the sample and the value rises, although the patient is well. This happens often, so a high value without any other sign is measured again before anybody treats it.
+In him nobody waits for that. His pulse, his EKG, his kidneys and his list of medicines all point in the same direction. The second sample is taken, and the calcium is prepared at the same time. The newest review says the same: with a changed EKG or a low pressure the treatment starts at once [khyper26].
+tip: A drop of blood in the blood gas machine gives a potassium within minutes. It reads about 0.2 to 0.3 lower than the laboratory.
+
+@alike What else makes an old man slow and gray? | g1=His heart, 3D
+dx: ! A heart attack of the lower wall | Chest pressure or nausea, sweat, and raised ST segments in II, III and aVF | The artery to the lower wall also supplies the AV node. His ST segments are flat
+dx: ! Too many tablets by mistake | An empty pill box for the whole week, or a new helper who fills it | The pulse is slow with a normal potassium and normal kidneys. Ask about every single tablet
+dx: ! Worn wiring: complete heart block | P waves march through the strip and have nothing to do with the beats | The atria are awake and the gate is shut. In him the atria themselves are silent
+dx: An infection of the blood | Fever or a very low temperature, and a source such as the bladder | The pulse would be fast. Metoprolol can hide that, so his temperature is taken and his urine is looked at
+dx: An underactive thyroid | Months of tiredness, cold skin and a puffy face | It slows everything, but over months. His illness began three days ago
+dx: A weak heart that drowns the kidneys | Swollen legs, full neck veins and wet lungs | Here the kidneys fail because blood backs up. He needs water out, not in, so look at his neck before you hang up fluid
+settle: The list of medicines beside the list of the laboratory. One tablet that slows the heart, two that hold potassium back, and a dry kidney between them: this fits no other illness here.
+trap: To find one answer and stop. An old man with BRASH may have fallen ill because of an infection in the first place, so the search for the trigger goes on while he is treated.
+
+? A 77-year-old man with weak kidneys feels well. A routine blood test shows a potassium of 6.2. His pulse is 74 with P waves, his EKG is the same as last year, and the laboratory notes that many red cells in the tube were broken. What comes first? | A high value in a well man | x:ekg/nsr-still=His kind of strip
++ A new sample, measured at once || Broken red cells can raise the value by themselves, and nothing else in him speaks for danger. The answer is there within minutes.
+- Calcium into a vein, because 6.2 is above 6 || Calcium helps a heart whose EKG has changed. His has not, and the value itself is in doubt.
+- Insulin with sugar, to be on the safe side || If the true value is 4.5, insulin would push it too low and could drop his blood sugar as well.
+- Home, with a date in a month || The value is probably wrong, but only a second sample can show that. He has weak kidneys, so it may be right.
+
+# Break it
+## Where the circle can be cut | heart/brashloop/5=The circle is broken
+Each part of his illness pushes the next one. So it is enough to cut the circle in several places at the same time, and no single cut has to be perfect. Learn how fast each of them works, and how long it lasts.
+table: What he receives | What it does | It starts | It lasts
+row: Calcium | The wave runs through the heart again. The potassium stays the same | Within minutes | 30 to 60 minutes
+row: Insulin with sugar | Pulls potassium into the cells | Clear in the blood after one hour | A few hours
+row: Albuterol as a mist | Pulls potassium into the cells by another way | Within half an hour | A few hours
+row: Fluid into a vein | Gives the kidney its pressure back, so that potassium can leave | Within hours | As long as he drinks
+row: Epinephrine as a drip | Speeds up the heart, and pulls potassium into the cells | Within minutes | As long as it runs
+The times for calcium and albuterol come from a review of the year 2026 [khyper26]. Only the fluid, and the kidney behind it, takes potassium out of his body. Everything else buys time.
+
+## Calcium brings the wave back | blood/hyperk/4=Calcium at the cell
+Think of the heart cell as a house with two kinds of doors. The fast doors for sodium are stuck because of the potassium. Calcium uses the other doors, and when there is more of it around the cell, the wave can run through them. Older books say that calcium "calms the membrane". Experiments have shown that this is not how it works [hyperkca24].
+num: 30 mL | of calcium gluconate 10%, over 5 to 10 minutes into a good vein | The old dose of 10 mL was often too little. It may be given once more after 10 minutes if the EKG does not change | khyper26
+num: 9 of 79 | disturbed rhythms that became better after calcium, in 111 people | This is less than most of us believe. Calcium opens a door, and it does not replace the other steps | cagl22
+how: Check that the needle lies well in a big vein, because calcium burns the tissue beside it ; Print his EKG before you start, and let the monitor run ; Give it slowly, over at least 5 minutes, and watch the strip, not the clock ; Look at his arm after every few milliliters ; Print the EKG again, and write the time on it. Your half hour starts now
+
+## Insulin hides the potassium in the cells | blood/kshift/3=Back into the cells
+Nearly all the potassium of the body lives inside the cells. Insulin makes their pumps work harder, and so potassium moves from his blood back to where it belongs. In a French trial 398 people with a potassium of about 6.2 received insulin, albuterol or both, and the blood was measured after one hour [kemerg26].
+sum: With albuterol alone | 6.3 − 0.8 = 5.5 mEq/L | The average fall in the trial, taken from his value
+sum: With insulin and sugar | 6.3 − 1.1 = 5.2 mEq/L | A stronger effect
+sum: With both | 6.3 − 1.3 = 5.0 mEq/L | The best of the three, by a small step
+These people had received 10 units. With half of it, which is safer for him, the fall may be a little smaller.
+Albuterol works in him although he takes a beta blocker. Metoprolol mainly blocks the switches of the heart, and albuterol needs the other kind, which sits on muscle cells. Carvedilol or propranolol block both kinds, and then it does less.
+warn: None of this potassium has left his body. When insulin and albuterol wear off, it comes back into the blood.
+
+## The sugar that falls two hours later | endocrine/insulin-dka/1=Insulin opens the door
+Insulin does not only move potassium. It also lowers the sugar in his blood, and weak kidneys remove insulin slowly, so it works longer than planned. Now look again at the harmless value from the first page: his glucose is 108. Below about 126 mg/dL before the insulin, the danger is greatest [khyper26]. He belongs to this group, and he also has the other marks on the list: an old man with sick kidneys.
+num: up to 30 in 100 | people whose sugar falls too low after insulin for potassium | Usually about two hours later, when the alarm is over and nobody looks | khyper26
+num: 20 to 6 in 100 | people whose sugar fell below 70, before and after a hospital halved the insulin and added a slow sugar drip | They all had weak kidneys, as he has | kdex24
+how: 5 units of regular insulin into the vein is a good choice for him, because his kidneys are weak ; Give 25 g of dextrose together with it ; Then let another 25 g run in over five hours, because his sugar was below 126 to begin with ; Prick his finger every 30 minutes for two hours, then every hour until at least six hours have passed ; Ask him how he feels each time. A drowsy man cannot tell you that he is sweating and hungry
+
+## Water for a man with a weak heart | blood/buffer/0=Acid and bicarbonate
+He is dry, and his heart is weak. Many people hold back the fluid for this reason, and then the circle cannot be broken. His neck and the pressure of 8 mmHg in his right atrium say that there is room.
+So the fluid is given in small portions. After each one you listen to his lungs, feel his hands and look at his pressure, and then you decide about the next.
+Which fluid? <b>Lactated Ringer's</b> contains 4 mEq of potassium in a liter, and so people are afraid of it. Salt water contains none. But a lot of salt water makes the blood sour, and sour blood draws potassium out of the cells. In 51 people who received a new kidney this was tested: a potassium above 6 had to be treated in 5 of 26 after salt water, and in none of 25 after Ringer's [lrkid05]. A fluid with 4 cannot push a man with 6.3 higher.
+His bicarbonate is 18, a little low. Bicarbonate into the vein is no longer given to everybody with high potassium. It is kept for people whose blood is clearly sour [khyper26].
+
+? A 69-year-old woman has a potassium of 7.0 and a slow, wide rhythm. Five minutes after 30 mL of calcium gluconate her beats are narrow, and her pulse is 64. The team is relieved. Her potassium is measured again at this moment. What will the laboratory report? | Five minutes after the calcium | g1=Her kind of heart
++ About 7.0, as before || Calcium helps the heart to live with the potassium. It moves none of it, so the half hour that it gives must be used for insulin, albuterol and the kidneys.
+- About 5.5, because the EKG is better || A better EKG feels like a better value. But nothing has pulled the potassium into the cells yet.
+- About 4.5, because calcium pushes potassium out through the kidneys || Calcium has no such effect, and sick kidneys would need hours for it.
+- Above 8, because calcium drives potassium out of the cells || The two do not change places in this way. Her value stays where it was.
+
+? A 72-year-old woman with sick kidneys received 10 units of insulin and 25 g of dextrose for her potassium. Before that her glucose was 96. Two hours later her potassium is 5.3. She is sweating, and she does not answer clearly. What do you check first? | Two hours after the insulin | g7=Her kind of heart
++ Her blood sugar, at once || Two hours after insulin is the typical time for a low sugar, and with 96 at the start and weak kidneys she was in the group with the highest risk.
+- Her potassium once more || It was 5.3 a moment ago, and that value does not explain sweat and confusion.
+- Her head in the scanner, for a stroke || It is a fair thought, and it takes half an hour. A drop of blood from her finger takes ten seconds and may give the answer.
+- Her pressure, lying and standing || She would faint if she stood up now. There is a much more likely cause after her last medicine.
+
+## Epinephrine works in two places | x:leads/brady-drugs~after-II-V1=After the treatment
+If his pulse does not rise within minutes, <b>epinephrine</b> runs as a drip. It presses on the same switch that metoprolol covers, and with enough of it the heart can hear the call again. At the same time it pulls potassium into the muscle cells, so one medicine pushes at two places of the circle.
+num: 2 to 10 mcg a minute | The dose in the guideline for a slow heart with a low pressure | Start low, and raise it every few minutes until his pulse and his pressure answer | als25
+num: 4.1 to 3.2 | Potassium in nine healthy volunteers, before and during epinephrine | With a tablet that blocks only the heart's switches it still fell, to 3.7. With one that blocks all of them it rose, to 4.25 | epibb86
+In his case, in the simulator, calcium, insulin with sugar, fluid and epinephrine are started together. His pulse rises to 72, the P waves return, and his pressure reaches 116/68.
+sum: The blood flow for one square meter | 2.6 ÷ 1.7 = 1.5 | Half as much again
+sum: What pushes blood through his kidney now | 84 − 8 = 76 mmHg | It was 51. The circle turns the other way
+
+## Atropine and the pacemaker do not reach the cause | x:ins/pacer-1=The wire
+The guideline for slow hearts begins with <b>atropine</b> 1 mg [als25]. You may give it, because it does no harm. But atropine only takes away the brake of the vagus nerve, and his brakes are metoprolol and potassium, so often nothing happens.
+Pacing works better and can save his life when he fades. Keep two things in mind. A heart full of potassium may not answer to the current: the spike is there, and no beat follows it. This is known from people with pacemakers, mostly above 7 [kpace14]. And a pacemaker makes the heart faster, while the potassium goes on rising.
+num: 33 in 100 | people with BRASH who were paced for a while, through the skin or a vein | It bridges the time until the potassium has come down | brash23
+num: none | of them needed a pacemaker for good | The wiring is healthy. It was only held down | brash23
+num: 20 in 100 | needed dialysis | It is the way out when the kidneys do not start again | brash23
+
+## Five mistakes with a man like him | g4=His heart, 3D
+err: To treat the pulse and wait for the blood values | The pacemaker team comes, and an hour is lost while the potassium climbs | Measure the potassium in the blood gas machine in the first minutes of every slow pulse
+err: To be calmed by "only 6.3" | In him it acts together with metoprolol | Judge the value by the pulse and the EKG beside it
+err: To give insulin and go to the next patient | The sugar falls two hours later, when he is already asleep | Write the times for his finger pricks on the board before you give it
+err: To hold back the fluid because of his weak heart | The kidney stays dry, and the potassium has no way out | Give small portions, and listen to his lungs after each
+err: To write "allergic to metoprolol" or "never again" into his record | He loses tablets that protect his heart | Write down what happened, and who decides about each tablet, and when
+
+? A 75-year-old man takes propranolol for a tremor, and he has sick kidneys. His potassium is 7.4, and his pulse is 28. The pads on his chest send 70 spikes a minute at full current, and no wide beat follows any of them. What helps him most now? | Spikes without beats | g2=His kind of heart
++ Calcium at once, and then insulin with sugar || The potassium has made the muscle deaf to the current. Calcium lets the wave run again, and afterward the same spikes may be answered.
+- A higher number of spikes, 100 a minute || The muscle does not answer to 70. More calls do not make it hear better.
+- A new pair of pads, because these must be broken || Check that they stick well, which takes seconds. His potassium of 7.4 explains the silence far better.
+- A second dose of atropine || Atropine removes the brake of a nerve. In him the muscle itself is held down.
+
+## The first day, hour by hour | renal/dialysis/1=Dialysis (example)
+The danger does not end when his pulse is 72. All the quick helpers wear off, and the potassium that was hidden in the cells comes back.
+table: When | What is checked | What it tells you
+row: After 1 to 2 hours | Potassium | Did insulin and albuterol do their work?
+row: After 2 to 4 hours | Potassium again | Is it coming back?
+row: Every 30 minutes, then every hour, for six hours | Sugar | Is the insulin still pulling?
+row: Every hour | Urine | The best sign that his kidneys have woken up
+row: After 24 hours | Potassium and creatinine | Has the change lasted?
+The times for potassium and sugar follow the review [khyper26]. If no urine comes, or if the potassium climbs again and again, the kidney team is called for dialysis. It takes potassium out of the blood within hours, whatever the kidneys do.
+
+# Back home
+## Which tablet comes back, and when? | x:ekg/nsr-still=His rhythm again
+Let us say that on the third day his creatinine is 1.5 and he drinks by himself. Then somebody says: "He did so well without his tablets. Let us leave them off." It sounds careful, and it would harm him. Each of the three has a reason.
+table: Tablet | Why he takes it | What has to be true before it comes back
+row: Metoprolol | It protects his weak heart. Its US label warns that stopping suddenly can bring chest pain and heart attacks back in people with narrow arteries [metoxl26] | A pulse that stays above 60, a good pressure, warm hands
+row: Lisinopril | It rests his heart and protects his kidneys | Potassium below 5.5, a creatinine near his usual 1.4, and a belly that has calmed down
+row: Spironolactone | It lowers the risk of dying when the heart is very weak | The last of the three. Potassium and kidneys are steady with lisinopril, and a date for the next blood test is fixed
+The review of 2026 gives the rule: one after the other, and only when the potassium is below 5.5 [khyper26]. With one tablet at a time you can see which one his body does not tolerate.
+num: twice the odds | of dying within a year, for people with a weak heart who left the hospital without a tablet like lisinopril after their kidneys had failed for a while, compared with people who kept it | 512 people were compared. Some of those without it were sicker, so the number is a hint and no proof | raas25
+His spironolactone deserves an extra thought. His ejection fraction is only a little low, and for such a heart the gain is smaller. His doctor may decide that the risk is no longer worth it. That would be a decision with a reason, and not one that was forgotten.
+
+## A plan for the next stomach bug | renal/atn/3=A kidney recovers (example)
+He will be sick again one day. What he needs for that day is a sheet of paper on the refrigerator.
+how: On a day with vomiting, diarrhea or fever, when he can hardly eat and drink: pause lisinopril and spironolactone ; Do not stop metoprolol on his own. Count the pulse. Below 50, or dizzy when he stands up: call the same day ; Drink small amounts often ; No ibuprofen and no naproxen against fever or pain, because they take blood from the kidneys. Acetaminophen is the better choice ; Call after one day, not after three, and ask for a blood test ; When he has been eating and drinking normally for a day or two, the two tablets come back, and the call tells him when
+Specialists for kidneys disagree about such plans. They sound right, and nobody has proven yet that they prevent failing kidneys. Some people stay off their tablets for too long [sickday26]. So the plan needs two halves: when to pause, and when to start again. The second half is the one that is forgotten.
+
+## What else can lift his potassium? | endocrine/aldo/0=A healthy gate (example)
+Before he goes home, somebody looks through his kitchen cabinet with him. Four things could start the circle again.
+table: What it is | Why it matters to him
+row: An antibiotic for the bladder: trimethoprim-sulfamethoxazole | It shuts the same small door in the kidney. In older people on spironolactone the odds of a hospital stay for high potassium were 12 times those after amoxicillin [tmpk11]
+row: Tablets against pain: ibuprofen, naproxen | Together with lisinopril they can make old or dry kidneys fail [lislab25]
+row: Salt substitutes from the grocery store | Many are made of potassium. One spoon brings a lot of it
+row: Eye drops with timolol | It is a beta blocker too. A little of it reaches the blood and slows the heart
+He does not have to give up bananas and tomatoes. As long as his kidneys work, fruit and vegetables do him good, and a strict diet is no longer advised for everybody [khyper26].
+
+? A 78-year-old woman takes losartan and spironolactone for her heart. She has a bladder infection, and she has never had an allergy. The doctor on call wants to prescribe trimethoprim-sulfamethoxazole. What do you say? | An antibiotic for the bladder | g3=Her kind of heart
++ Ask for another antibiotic || This one can raise her potassium within days. Trimethoprim closes the door that spironolactone already holds half shut, and in older people with both, hospital stays for high potassium were far more frequent.
+- Give it, and let her drink a lot of water || Water helps the bladder. It does not open the small door in the kidney.
+- Give it, and stop spironolactone forever || A tablet for her heart would be lost for an infection of a few days. There is a simpler way.
+- Give half the dose for twice as long || Half a dose may not cure the infection, and the potassium would still rise.
+
+? A 70-year-old man with a weak heart was in the hospital with a dry kidney and a potassium of 6.0. That was five weeks ago. His lisinopril was paused. His potassium is now 4.4 and his creatinine is back to normal, but nobody has started it again. What do you do? | Five weeks without it | x:ekg/nsr-hide=His kind of strip
++ Ask his doctor for a date to start again || Paused tablets are easily forgotten, and his heart needs this one. His values allow it now, and a blood test a week or two later shows whether it stays that way.
+- Leave it off, because it caused the problem || The lost water caused the problem. The tablet only made it worse, and it protects his heart on all other days.
+- Tell him to take the tablets that he still has at home || The idea is right. But the dose and the blood test have to be planned, and that needs his doctor.
+- Wait for the next yearly visit || Five weeks are already long. In people like him a year without it is not harmless.
+
+## What you hand over | g5=His heart, 3D
+He moves from the intensive care unit to the ward. Read it aloud, and check whether anything is missing.
+- <b>Who he is.</b> An 80-year-old retired restaurant cook with high blood pressure, a slightly weak heart and weak kidneys. His usual creatinine is 1.4.
+- <b>What happened.</b> Three days of vomiting and diarrhea, all tablets taken. Then a junctional rhythm of 38, 82/48, potassium 6.3, creatinine 2.9. It was BRASH.
+- <b>What was done.</b> Calcium, insulin with sugar, fluid and epinephrine. Now 72 with P waves, 116/68.
+- <b>What is still running.</b> When he had insulin, and until when his sugar is checked. When his next potassium is due.
+- <b>What is paused.</b> Metoprolol, lisinopril and spironolactone, and who decides about each of them.
+- <b>When you have to act.</b> A pulse below 50, P waves that disappear again, a potassium above 5.5, less urine than half a milliliter for each kilogram in an hour.
+- <b>What is still open.</b> Which germ it was, whether spironolactone comes back, and the sheet for his refrigerator.
+
+# Remember
+## His case in one minute | heart/brashloop/4=The circle
+A stomach bug took his water, and his tablets took the answer that a kidney has for dry days. Potassium stayed behind. It was only 6.3, but metoprolol was already there, and the two together silenced his atria and left him with 38 beats. So little blood reached the kidneys that even more potassium stayed.
+Nobody had to cut the circle with one big stroke. Calcium let the wave run again, insulin and epinephrine hid the potassium, and fluid woke the kidneys. Then somebody sat down with him and wrote on a sheet of paper what he should do next time.
+
+## What to take with you | g6=His heart, 3D
+- <b>A slow pulse in an old man: read his list of medicines and measure his potassium</b>, in the same minute.
+- <b>A mild value can be a dangerous one</b> when it has company.
+- <b>Look for what is missing.</b> P waves that are gone, and a pulse below 50, warn you. A pointed T wave does not.
+- <b>Calcium first, and it moves no potassium.</b> It gives you half an hour.
+- <b>Insulin has an echo.</b> The sugar falls two hours later.
+- <b>Dry kidneys need water</b>, also when the heart is weak. Give it in small portions.
+- <b>Every pause needs an end.</b> Write down who starts which tablet again, and when.
+
+? An 83-year-old woman in a nursing home has hardly eaten or drunk for four days because of a cough. She takes bisoprolol, ramipril and spironolactone. This morning she is sleepy, her hands are cold, and her pulse is 42. What do you measure first, beside her pressure? | Sleepy, cold and slow | g4=Her kind of heart
++ Potassium, creatinine and an EKG || Four days without water, a beta blocker and two tablets that hold potassium back: this is the same circle. With these values you know within minutes whether it is turning.
+- An ultrasound of her heart || It will be useful later. It does not show what the potassium does to her pulse.
+- The level of bisoprolol in her blood || Few laboratories measure it, and the answer comes after days. What you can treat now is something else.
+- A chest X-ray for the cough || She needs one soon. But a pulse of 42 with cold hands has its own reason, and it will not wait for the picture.
