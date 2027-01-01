@@ -432,7 +432,7 @@
       c.restore(); });
     L.forEach((ld, j) => { G.text(46, B.y[j] - 8, ld, {fs: 24, w: 800, col: '#c8ffd8', raw: 1}); if (B.g < 1) G.text(46, B.y[j] + 20, 'half size', {fs: 12, w: 600, col: '#9fd8b4', raw: 1}); });
     const v = p.vit || {};
-    G.readout(30, 450, 940, [[`HR ${v.hr ?? '--'}   BP ${v.sbp ?? '--'}/${v.dbp ?? '--'}   SpO₂ ${v.spo2 ?? '--'}%   CVP ${v.cvp ?? '--'}   PAOP ${v.paop ?? '--'}`, '#e6eef4'], [`CI ${v.ci ?? '--'}   SVR ${v.svr ?? '--'}   SvO₂ ${v.svo2 ?? '--'}%   ${p.sub || ''}`, '#cfe0ec']], 17);
+    G.readout(30, 450, 940, [[`HR ${v.hr ?? '--'}   BP ${v.sbp ?? '--'}/${v.dbp ?? '--'}   SpO₂ ${v.spo2 ?? '--'}%   CVP ${v.cvp ?? '--'}   PAOP ${v.paop ?? '--'}`, '#e6eef4'], [`CI ${v.ci ?? '--'}   ${v.svr === '' ? '' : 'SVR ' + (v.svr ?? '--') + '   '}SvO₂ ${v.svo2 ?? '--'}%   ${p.sub || ''}`, '#cfe0ec']], 17);
     G.title(p.title || 'EKG and numbers');
   };
   // ---------------------------------------------------------------- treatment animations
@@ -873,8 +873,17 @@
   function stageScene(id, i, s, c) {
     const x = H6.prog?.[id]?.[i], title = short(c.when + ': ' + c.text.split('.')[0]), v = Object.assign({}, s.vit, c.set?.vit);
     if (!x) return {anim: 'heart4', p: Object.assign({}, h4From(s, c.set), {title})};
-    return {anim: x[0], p: Object.assign({v: c.set?.vit || x[0] === 'pump8' ? v : undefined, title}, x[0] === 'pump8' ? {h: h4From(s, c.set), kid: s.kid} : x[0] === 'organs8' ? {kid: s.kid} : {}, x[1])};
+    return {anim: x[0], p: Object.assign({v: c.set?.vit || x[0] === 'pump8' ? v : undefined, title, age: ageBand(id, s)},
+      x[0] === 'pump8' ? {h: h4From(s, c.set), kid: s.kid} : x[0] === 'organs8' ? {kid: s.kid} : {}, x[1])};
   }
+  // how old this patient is, so a picture never shows adult normals to a baby: '' adult, 'inf' under a year, 'child' 1 to 12
+  function ageBand(id, s) {
+    const who = window.__heartPT?.[id]?.who || '';
+    if (s?.kid || /\b\d+[- ]?(day|week|month)s?[- ]old|newborn|\bbaby\b|\binfant\b/i.test(who)) return 'inf';
+    const y = who.match(/\b(\d{1,2})[- ]year[- ]old/i);
+    return y && +y[1] <= 12 ? 'child' : '';
+  }
+  H6.ageBand = ageBand;
   // ---------------------------------------------------------------- move the 3D heart with the steps
   function sync(steps, i, w) {
     const sim = window.__sim; if (!sim || sim.cur?.id !== w.id) return;
