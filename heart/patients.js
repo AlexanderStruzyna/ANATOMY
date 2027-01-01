@@ -519,7 +519,7 @@ oversense:{who:'79-year-old woman, retired shop teacher who still builds furnitu
  ex:'HR 30 during a test with a vibrating tool held near the device, BP 82/48. At rest the pacemaker paces normally at 60. Pocket healthy.',
  labs:'Electrolytes normal, troponin normal.',
  img:'Rhythm strip: long pauses with no pacing spikes, timed with electrical noise on the baseline (the device mistakes noise or muscle activity for heartbeats and inhibits itself). Chest X-ray: insulation break where the lead passes under the clavicle (subclavian crush). Device interrogation: lead impedance 240 ohms (620 before), capture threshold 1.0 V, sensitivity 2 mV, her own beats 9 mV, noise up to 4 mV. Placing a magnet over the device switches to asynchronous pacing (VOO) and stops the pauses.'},
-undersense:{who:'70-year-old man, retired Korean War historian and author',
+undersense:{who:'70-year-old man, 5\'7", 152 lb (69 kg), retired Korean War historian and author',
  story:'Palpitations and a "fluttering" for 2 days. Noticed his smartwatch shows a very irregular rhythm.',
  hx:'Sick sinus syndrome, single-chamber VVI pacemaker 6 years ago. Recent heart attack 2 weeks ago, which changed the size of his own QRS signal. Takes aspirin, clopidogrel, atorvastatin.',
  ex:'HR 72, irregular, BP 124/74. Pocket healthy. No signs of heart failure.',

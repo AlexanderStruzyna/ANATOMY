@@ -2744,3 +2744,473 @@ tip: Noise together with a low resistance means a worn coat, and a worn coat mea
 - Nothing, because every spike has a beat || It worked at rest in your 79-year-old patient too. Between two faints such a device looks perfect.
 - A higher rate, just in case || A rate of 80 is silenced by the same noise as a rate of 60. She would faint again and would have lost time.
 - A tilt table test before everything else || It looks for vessels that give way. For a woman who depends on a device the device comes first, and it can be read in ten minutes.
+
+=== heart:undersense | 32
+# The watch was right
+@patient
+
+## A strip with two clocks in it | x:leads/undersense-II-V1=His 12 leads
+Look at lead II in the orange box, and then at lead V1 in the blue one. At first it looks like disorder, but there is a plan in it, and you find it with a strip of paper. Mark three of the tall thin lines on the edge of the paper and slide it along. The lines stay in step with each other from the first to the last, whatever his heart does in between.
+table: What you see | How many in a minute | Who makes it
+row: Small round waves (P waves) | 72, evenly spaced | His own sinus node. Today it works well
+row: Narrow beats | About 60 | His own beats, which run down his own wiring
+row: Tall thin lines (spikes) | 60, one every second | His pacemaker. It is set to 60, and it follows nobody
+row: Wide beats | About 12, and they come too early | The pacemaker too. These are the spikes that caught the muscle awake
+sum: His own clock | 60 ÷ 72 = 0.83 seconds from wave to wave | 6 × 0.83 = 5 seconds
+sum: The clock of the device | 60 ÷ 60 = 1 second from spike to spike | 5 × 1 = 5 seconds
+So every five seconds the two clocks meet again, and the pattern starts anew. An irregular pulse that repeats itself is never an accident. It tells you that two regular things are running side by side.
+
+## Why a normal pulse can feel wrong | g2p=His heart in numbers
+Count his pulse, and you find 60 narrow beats and 12 wide ones, which makes 72. This number is normal, and so are the next ones.
+sum: Mean arterial pressure (MAP) | (124 + 2 × 74) ÷ 3 = 91 mmHg | Usual: 70 to 105
+sum: Blood that the heart moves in a minute | 2.8 × 1.81 = 5.1 liters | Cardiac index times his body surface of 1.81 m². Usual: 4 to 8 liters
+sum: Blood in an average beat | 5,100 ÷ 72 = 71 mL | Some beats carry less, and the next ones carry more
+What he feels is hidden in the last line. A beat that comes too early finds a ventricle that is only half full, so little blood leaves it. The next wave from his sinus node meets a muscle that is still tired, and it is lost. During this gap the ventricle fills to the top, and the following beat hits his chest from inside like a knock. So people rarely feel the extra beat. They feel the big one after it.
+
+## What a watch can see, and what it cannot | g0=His heart, 3D
+His watch shines a green light into the skin of his wrist and notices how much of it comes back. With every wave of blood a little less returns, so the watch can measure the time from one pulse to the next. It knows that the pulse is uneven. It knows nothing about P waves, spikes or wide beats, because none of them ever reaches his wrist.
+Most watches then suggest atrial fibrillation, since this is the most frequent reason at his age. How good is such a guess? More than 455,000 people took part in a study with their own watches, and those who were warned received an EKG patch by mail.
+num: 32 in 100 | people with atrial fibrillation on the patch in the week after the warning | The others had no such rhythm in that week. It can come and go, and some pulses are uneven for another reason, as in him | watchaf22
+num: 98 in 100 | warnings that were true when the watch and the patch were worn at the same moment | So the watch should be believed when it says "uneven". For the name of the rhythm you need an EKG | watchaf22
+He did the right thing. He saw the warning, and he came.
+
+? A 66-year-old woman without a pacemaker shows you her watch. Yesterday evening it warned her of an irregular pulse for an hour. Today her EKG shows a calm rhythm with a P wave before each beat. She asks: "So the watch was wrong?" What do you answer? | Was the watch wrong? | g5=Her kind of heart
++ Not necessarily. A rhythm can come and go, so keep looking || An EKG of ten seconds speaks only for these ten seconds, and a recorder that she wears for a week or two can answer her question. In the big study of watches a patch that was worn for a week found atrial fibrillation in about one of three people who had been warned.
+- Yes, because the EKG is always right || It is right about today. What happened yesterday evening it cannot know, and that is exactly her question.
+- No, she has atrial fibrillation and needs a blood thinner today || A warning is a reason to look, and not a diagnosis. A blood thinner has risks of its own, and nobody has seen the rhythm yet.
+- It does not matter, because she feels well || Atrial fibrillation can cause a stroke in people who feel nothing at all. This is why a warning deserves an answer.
+
+# A deaf device
+## The wire hears his own beats | heart/missedbeat/0=The wire listens
+The wire in his right ventricle works in both directions. It brings the spike to the muscle, and it also brings back the small voltage that the muscle makes whenever it beats. With his old, healthy muscle under the tip, each of his own beats arrived as a signal of 11 thousandths of a volt (millivolts, mV).
+The device must know which signals count. For this there is a border, the <b>sensitivity</b> (the picture calls it a fence), and his has stood at 2.8 mV since the operation six years ago. Everything above it is a heartbeat, and everything below it is ignored like whispering in a library.
+sum: Reserve before the attack | 11 ÷ 2.8 = 3.9 times | Almost four times as loud as needed
+As long as the device hears him, it stays silent. That was its whole work for six years: to wait, and to help in the rare moments when his sinus node paused.
+
+## The attack makes the signal small | heart/missedbeat/1=The signal shrinks
+Two weeks ago an artery of his heart closed, and a piece of muscle near the tip of the wire died. Dead muscle makes no electricity. The fibers around it are alive, but they are swollen and slow, so their small voltages no longer arrive together. What used to be one loud call has become a murmur of 2.4 mV.
+sum: Reserve now | 2.4 ÷ 2.8 = 0.86 times | Below 1, so the beat does not count any more
+Nobody has touched the device, and nothing in it is broken. The world around its tip has changed, and the old setting no longer fits. This has been known for a long time. As early as 1980 a report described two people whose pacemakers stopped hearing them in the first phase of a heart attack [senseami80].
+
+## His beats pass unheard | heart/missedbeat/2=Below the border
+A pacemaker that is set to 60 gives the heart one second to beat by itself. If a beat comes, the second starts again from the beginning. In him the beats come, one every 0.83 seconds, and none of them rings the bell. So the second runs to its end each time.
+This is called <b>undersensing</b>, or failure to sense. The device believes that his heart is standing still, and it does what it was built for.
+
+## A spike goes out that nobody needs | x:ekg/undersense-heart=Spikes and his own beats
+Now watch the strip under the heart, and use the slow motion. The spike is sent into a heart that is already working. It is a helper who pushes a swing without looking: sometimes the push hits the swing at the right moment, sometimes it hits nothing, and sometimes it hits the child.
+One thing still works well, and it is easily overlooked. Whenever a spike meets muscle that is awake, a beat follows at once. So the wire can still speak. It has only lost its hearing.
+
+>> Put the way from the heart attack to the needless spike in the right order | How a device goes deaf | g2=His heart, 3D
+
+## Three places where a spike can land | heart/missedbeat/3=Three places
+What a spike does depends only on the moment in which it arrives. In one minute his device sends 60 of them, and they spread over three places.
+table: Where it lands | About how many in a minute | What happens
+row: Inside one of his own narrow beats | 24 | Nothing. The muscle is busy at this moment
+row: In the first 0.4 seconds after the beat | 24 | No beat follows, because the cells are still asleep. But some of them are about to wake up, and here lies the danger
+row: Later than 0.4 seconds | 12 | The cells are awake, and a wide beat starts at the tip of the wire
+sum: Together | 24 + 24 + 12 = 60 | Exactly the number that was set
+Keep the middle line in mind. The spikes that seem to do nothing are the ones that you have to worry about.
+
+? A nurse compares four people who have a pacemaker. For each she knows how high the person's own beats are and where the sensitivity stands. Which device misses the beats? | Four settings | g6=A heart, 3D
++ Own beats 3 mV, sensitivity 4 mV || The signal must be higher than the border, and 3 is lower than 4. This device believes that nobody is beating, and it sends spikes into the person's own rhythm.
+- Own beats 3 mV, sensitivity 1 mV || The signal is small, but the border is smaller still. Three times is enough to be heard.
+- Own beats 9 mV, sensitivity 4 mV || A high border does no harm as long as the beats are higher. Here they are more than twice as high.
+- Own beats 12 mV, sensitivity 2 mV || This is the best pair of all four, six times higher than needed. Look for the pair in which the first number is the smaller one.
+
+? A student looks at the strip of your patient. She sees that some spikes are followed at once by a wide beat, and she says: "Then the wire has come loose." What do you answer? | Has the wire come loose? | x:leads/undersense-II-V1=His 12 leads
++ A spike that starts a beat has reached the muscle || So the tip probably still lies where it should. Hearing and speaking are two different tasks. A tip that has slipped away usually loses both. In him one of them still works, which points to the muscle around the tip or to the setting.
+- Yes, because a wide beat is always the sign of a loose wire || Every beat that starts at the tip of a wire is wide, because the wave creeps through the muscle. That is normal for a paced beat.
+- Yes, because otherwise all spikes would start a beat || Most of them arrive while the muscle is busy or asleep. No wire in the world could start a beat then.
+- The wide beats have nothing to do with the device || Each of them follows directly behind a spike. Two things that always come together in this order belong together.
+
+# A bad moment
+## When half of the cells are awake | heart/missedbeat/4=Half of them awake
+After each beat the cells of the ventricle have to recover, and they do not all finish at the same time. On the EKG you see this as the T wave. In the middle of the T wave some cells are awake again while their neighbors are still asleep.
+A spike that arrives now can start a wave, but the wave finds only some doors open. It runs around the sleeping cells, and when it comes back, these have woken up, so it runs again, and again. Out of one small spike a storm can grow that no longer needs the device, and this storm is ventricular tachycardia or ventricular fibrillation. The name for a spike in this moment is <b>R on T</b>.
+
+## Why it counts more in him than in others | heart/mi-cell/4=Hurt muscle (example)
+It sounds as if every blind spike were deadly. That is not true. Each day somebody lays a magnet on a pacemaker to test it, and for half a minute the device fires without listening. Almost never does anything happen, because healthy muscle wakes up in good order, and a small spike is too weak to disturb it.
+His muscle is not healthy. Where the attack took place, dead fibers lie beside living ones, and they wake up at very different times. A report from 2026 shows how the two problems can meet. In one patient the blood flow in a heart artery fell suddenly after a stent. The suffering muscle made the pacemaker deaf, and the same muscle let a blind spike turn into ventricular fibrillation [rcavf26].
+num: 2 | patients in coronary care units whose ventricular fibrillation was started by their temporary pacemaker, in a warning from 2004 | The wire had been placed to protect them. It is a small number, and it is the reason why each coronary care unit watches where the spikes land | pmvfib04
+Nobody has counted how large the danger is for a man like him. So you say it honestly: it is small in any single hour, it can kill, and it can be ended in ten minutes.
+
+## The first ten minutes | g4=His heart, 3D
+You do not need to know the whole story in order to make him safe. Begin with what protects him, and let the questions follow.
+how: Lay him down and connect the monitor. Turn the sound up, and do not let him walk to the X-ray alone ; Stick the defibrillator pads on his chest, at least a hand's width away from the device. If a fast rhythm takes his pulse, he is shocked at once ; Write 12 leads and ask about chest pain. A new heart attack can be the reason why the signal became small ; Take blood for potassium, magnesium and troponin ; Call the specialist with the programmer, and say the sentence: "It fires through his own beats, and he had a heart attack two weeks ago" ; Keep the magnet in the drawer
+warn: A magnet makes each pacemaker deaf on purpose. His is deaf already, and that is the whole problem. In the woman who fainted in her workshop the magnet was the rescue (<a href="case.html?guide=heart:oversense" target="_blank" rel="noopener">her lesson</a>). In him it would only make the wrong thing certain.
+
+? A 64-year-old woman had heart surgery yesterday. Two thin wires lead from her heart to a small box that is set to 80 a minute. Her own pulse is 92, and you see spikes that fall on her T waves. What do you do first? | A box beside the bed | g4=Her kind of heart
++ Turn its rate far below her own pulse, then repair its hearing || She does not need the box at the moment, because her own heart is faster. With fewer spikes the danger falls at once. Then the sensitivity is set until the box sees each of her beats. In three people after heart surgery blind spikes of such a box had started dangerous rhythms, and the right setting ended them [tempvt26].
+- Turn up the strength of the spikes, so that each of them starts a beat || Then even more of them would reach cells that are half awake. The strength is not the problem. She does not need any of these spikes.
+- Give amiodarone and leave the box as it is || A medicine cannot make a box hear. The source of the danger stands beside her bed, and it has buttons.
+- Lay a magnet on the box || The box outside her body has no switch for a magnet. And pacing without listening is exactly what you want to end.
+
+? A 72-year-old man with a healthy pacemaker comes for his yearly check. The technician lays a magnet on his chest, and for ten seconds spikes march through his own beats at 85 a minute. The student beside her is frightened. What is right? | Ten seconds with a magnet | g3=His kind of heart
++ This is expected. The magnet makes the device deaf for a moment || The test shows the state of the battery and whether the spikes work. Afterward it listens again. His muscle is healthy and the time is short, so the risk is very small. It is done with a monitor running, and not at home.
+- The device is broken and must be replaced || It does exactly what a magnet tells it to do. When the magnet is taken away, it will hear his beats again.
+- He has had a heart attack that nobody noticed || A heart attack can make a device deaf, as in your patient. Here there is a simpler reason, and it lies on his chest.
+- It would only be dangerous if the spikes came at 60 a minute || The number does not decide. What matters is where a spike lands, and whether the muscle is ill.
+
+# The reason
+## Look at him before you look at the machine | g3=His heart, 3D
+find: His pulse at the wrist | It stumbles about every fifth beat | An early beat can be too weak to reach the wrist. So count at the heart with a stethoscope, and compare
+find: The skin over the device | Calm, with a thin old scar | No infection, and nobody has hit or moved the device
+find: His neck veins, lungs and legs | Nothing unusual | The attack has not left him with a failing heart. An ultrasound will show how much muscle was lost
+find: Potassium 4.2 mEq/L, magnesium 2.0 mg/dL | Both normal | Low values make the cells wake up more unevenly, and then a blind spike becomes more dangerous. In him nothing has to be corrected
+find: Troponin | Falling since the attack | If it rose again, a new piece of muscle would be dying, and the small signal would have a fresh reason
+find: His tablets | Aspirin, clopidogrel, atorvastatin | None of them makes a pacemaker deaf. But the first two protect his heart artery, and they will matter as soon as somebody speaks of an operation
+
+## What the device tells, and what it gets wrong | g1=His heart, 3D
+The specialist lays the programmer on his chest and reads two things: what the device has measured, and what it believes. A historian knows the difference.
+table: The question | The answer | What it means
+row: How high are his own beats? | 11 mV in spring, 4 mV after the attack, 2.4 mV since two days ago | The signal fell in two steps. The second one carried it below the border, and this is why he felt nothing for twelve days
+row: Where is the border? | 2.8 mV, unchanged for six years | It was right for the old signal
+row: How many volts does the muscle ask for? | 0.9, as always | The tip still touches living muscle
+row: What is the resistance of the wire? | 540 ohms, as always | The metal and its coat are whole
+row: Who has done the work in the last two days? | "All beats paced" | The device says so because it heard nobody else. The strip on the monitor proves the opposite
+On the chest X-ray, from the front and from the side, the tip lies where it lay six years ago. So the wire has not moved. The muscle has changed.
+
+## Three questions for the strip of any pacemaker | x:ekg/undersense-still=Read it in order
+You do not have to be a specialist to read such a strip. You only need an order, and a guide for reading pacemakers suggests this one [pmecg26].
+table: Ask | How you look | In him
+row: Is the timing right? | Does a spike come only after a pause, and is this pause as long as the set rate? | No. Spikes come although his own beats are there
+row: Does the shape fit? | A paced beat is wide, and all paced beats look alike | Yes. The wide beats are all the same
+row: Which of the three faults is it? | No spikes where they are needed: it hears too much. Spikes without an answer from awake muscle: it does not capture. Spikes that ignore his beats: it hears too little | It hears too little
+The word "awake" in the last line is important. A spike that falls into a beat or just behind it cannot be answered, so it says nothing about the strength of the device. Judge the strength only by the spikes that come late.
+
+@alike An uneven pulse in somebody with a pacemaker | g5=His heart, 3D
+dx: ! Undersensing | Spikes at an even distance that march through narrow beats and T waves | The device does not hear the heart and keeps its own time
+dx: Atrial fibrillation | No P waves and no order at all, and a spike only after a real pause | The rhythm is uneven by itself. The device hears it well and helps in the gaps
+dx: Extra beats from a ventricle | Wide early beats with no spike in front of them | Hurt muscle fires by itself, which is frequent in the weeks after a heart attack
+dx: Failure to capture | Spikes at the right time, after a pause, and nothing behind them | The device hears well, but its call does not reach the muscle
+dx: Two clocks of the same speed | Now and then a spike stands on top of a narrow beat, and the heart's own rate is close to the set rate | Both wanted to begin in the same moment. This is normal and needs nothing
+settle: Take a strip of paper and mark three spikes on it. If the marks fit every spike on the whole strip, although beats lie in between, then the device is not listening.
+
+? A 75-year-old woman has a pacemaker set to 60. Her own pulse is 61. On her strip a spike stands on top of every tenth narrow beat or so, and never on a T wave. She feels well. What do you think? | A spike on top of a beat | g5=Her kind of heart
++ Both clocks have started in the same moment, which is normal || When both clocks run at nearly the same speed, one of them is sometimes a blink faster. Her beat was already on its way, but it had not yet reached the tip of the wire when the spike left. Nothing has to be changed.
+- The device is deaf, and the pads must be stuck on at once || A deaf device would also fire into the T waves and would not care about her beats. Her spikes come only when a second has really passed.
+- Each of these spikes has failed to start a beat, so the output must go up || The muscle was already being woken by her own wave. Nobody can test the strength of a spike in this moment.
+- She has atrial fibrillation || Then there would be no P waves and no steady pulse of 61.
+
+? A 68-year-old woman received her first pacemaker five days ago. Spikes march through her own beats, and even the spikes that come long after a beat never start one. What is the most likely reason? | Five days after the operation | g2=Her kind of heart
++ The tip has slipped away from the muscle || It has to be put back. The wire has lost its hearing and its voice together, and it is still new, so it has not grown in. An X-ray and the programmer will confirm it. A change of the settings cannot do that.
+- The same as in your patient, so the border must be lowered || In him the late spikes start beats. In her no spike does, and this one difference leads to another treatment.
+- The battery is empty || After five days that would be very unusual, and an empty battery would not send spikes at an even pace.
+- A new wire always needs some weeks until it begins to work || A wire works from the first minute. It is tested before the skin is closed.
+
+# Open its ears
+## A smaller number, a lower border | heart/missedbeat/5=A lower border
+The specialist changes one setting. The sensitivity goes from 2.8 to 1.0 mV, and with the next beat the device falls silent. Here almost everybody makes the same mistake in the first weeks: to make a pacemaker <b>more</b> sensitive, you choose a <b>smaller</b> number, because the number is the height of the border and not the quality of the ears.
+sum: Reserve with the new setting | 2.4 ÷ 1.0 = 2.4 times | Each of his beats passes the border with room to spare
+sum: The loudest foreign signal in him | 0.5 ÷ 1.0 = 0.5 times | His chest muscle while he pressed his palms together. It stays below
+Why not simply 0.2 mV? Because then his chest muscle would be taken for a heartbeat, and the device would hold back its spikes in the moment in which his sinus node pauses. Too deaf and too wakeful are both dangerous, and the right border lies between the two.
+how: Find out how high his own beats are, lying and sitting, and during a deep breath ; Set the border to less than half of the smallest value ; Let him press his palms together and cough while you watch the strip. No spike may be missing afterward, and none may come too early ; Turn the rate of the device up for a moment to see that each late spike still starts a beat ; Write the old and the new number into his papers, with the reason
+
+## One clock again | x:leads/undersense~after-II-V1=One clock again
+The strip has become quiet. Lead II shows a small P wave, a narrow beat and a T wave, 72 times a minute, and nothing else.
+table: What you compare | Before | After
+row: Spikes in a minute | 60 | 0
+row: Wide beats in a minute | About 12 | 0
+row: Pulse | 72, uneven | 72, even
+row: Blood pressure, with the mean arterial pressure (MAP) | 124/74 mmHg, MAP 91 | 124/74 mmHg, MAP 91
+row: Cardiac index | 2.8 L/min/m² | 2.8 L/min/m²
+Look at the last three lines. No number on the monitor has become better, and yet the danger is gone. This is the lesson of his case: a monitor can show five good numbers beside a strip that should frighten you.
+The silence of the device is now a good sign, because it has a reason. If his sinus node pauses tonight, the second will run to its end, and the spike will come.
+
+## When the dial is not enough | x:ins/ppm-0=The way for a new wire
+What if his own beats were only 0.6 mV high? Then a border below them would let every noise pass. The dial would have reached its end, and a wire in a new place would be needed, away from the scar.
+For him this would be a bad moment. He takes aspirin and clopidogrel, and two weeks after a heart attack neither of them may be paused, because the artery could close again.
+num: 3.9 times the odds | of a large bruise over the device in people who take aspirin and clopidogrel together | 5,918 operations in Denmark. On average it happened in 2.5 of 100. So the dial comes first, and the knife only if the dial fails | hemat22
+This is also the reason why the clinic wants to see him again in two weeks. Around a fresh scar the signal can still fall, and it can also recover.
+
+## Mistakes that are made with a man like him | g4=His heart, 3D
+err: Sending him home because 72 and 124/74 are normal | The numbers describe how he is now. The strip describes what can happen in the next minute | Look at the strip of everybody who says "it flutters"
+err: Laying a magnet on the device "to calm it down" | A magnet switches off the rest of its hearing, and the spikes come faster | Keep the magnet for a device that hears too much
+err: Choosing a larger number, because he needs more sensitivity | The border rises, and his beats disappear behind it completely | Say aloud what you want: "It should hear more, so the number goes down"
+err: Giving a blood thinner because the watch wrote "atrial fibrillation" | Each beat has its P wave. Together with aspirin and clopidogrel a third medicine would make him bleed | Read the 12 leads before you read the watch
+err: Treating the wide beats with amiodarone or lidocaine | They do not come from sick muscle. They come from a device that somebody can set | Look for the spike in front of each wide beat
+
+? Your patient's border now stands at 1.0 mV. A colleague says: "Take 0.2 mV, then surely nothing will escape it." What speaks against it? | As sensitive as possible? | g0=His heart, 3D
++ It would take his chest muscle for heartbeats || In the test his own muscle reached 0.5 mV. With a border of 0.2 each push with his arm would look like a beat, and during a pause of his sinus node no spike would come. He would faint.
+- It costs so much battery that the device would be empty within a week || Listening costs very little. The spikes need the power.
+- It would make each spike weaker || The strength of the spikes is another setting. The border decides only what the device hears.
+- Nothing. The lowest number is the safest for everyone || It would be safe if only his heart made electricity. His muscles make it as well, and so does many a machine.
+
+# The weeks after
+## Where the watch belongs at night | g7=His heart, 3D
+He loves his watch now, and he asks whether it can disturb the pacemaker. The answer has two halves.
+num: 0 of 684 | tests in which a smartwatch or its charger disturbed a heart device | 171 people with pacemakers and defibrillators were tested. So he may wear the watch and take an EKG with it | watchsafe21
+num: 36 of 120 | tests in which the back of a watch, laid directly over the device, closed the magnet switch | This was done with devices under the skin of a pig's chest, not in people. With the watch on its charger it happened in 28 of 120 tests | watchmag26
+In the back of many watches sits a small magnet that holds the charger. On his wrist it is far away. But if he falls asleep with the wrist under his chest, or lays the watch into the pocket of his shirt, the device could begin to fire without listening. For most people this is a small matter. For a man with a fresh scar it is a good reason to charge the watch on the nightstand, and not on the bed.
+
+? A 59-year-old woman with a pacemaker reads in bed each night. She takes off her watch and lays it on her chest, with its back on the small bump below her collarbone. Sometimes her heart "gallops" for as long as it lies there. What do you advise? | The watch on her chest | g6=Her kind of heart
++ Keep the watch on the wrist or on the nightstand || The magnet in the back of the watch can close the switch of her pacemaker, and then it paces at its fixed fast rate. The gallop should end when she takes the watch away. The diary of the device can confirm it, so it should be read.
+- Sell the watch, because people with a pacemaker must not own one || On the wrist no test has shown a disturbance. She only needs another place for it at night.
+- Wear the watch on her ankle || It is not the arm that disturbs the device. It is a magnet directly above it.
+- Nothing, because a watch is too weak to disturb a device || At a distance this is true. Laid directly on the device it was strong enough in 3 of 10 tests.
+
+## After forty days, a second look at the pump | heart/remodel/0=The pump (example)
+Right after an attack nobody can say how strong his heart will be. Some of the muscle is dead, and some of it is only stunned and will work again in a few weeks. So the ejection fraction that was measured in the hospital is a first draft. The US guideline on dangerous rhythms asks for a new measurement more than 40 days after the attack, and it decides only then about a defibrillator [va17].
+table: Ejection fraction after 40 days of good treatment | What the guideline advises | Why
+row: 35% or less, and short of breath on walking | A defibrillator | The larger the scar, the more often it starts a deadly rhythm by itself
+row: 30% or less, even without any complaint | A defibrillator | The same reason
+row: Above 40% | No defibrillator for this reason | The danger from the scar is now small
+There is a second reason to wait for this day. If he needed a defibrillator, he would receive a new wire with it, and its tip would be placed in healthy muscle. So nobody should plan an operation for his old wire before the ultrasound is done.
+
+## One wire or two? | x:ekg/ddd-heart=Two wires (example)
+His pacemaker has a single wire, and it ends in the ventricle. Six years ago this was enough for a man whose sinus node only paused now and then. But such a wire has a weakness: when it starts a beat, the atria do not know about it, and now and then they squeeze against a closed valve.
+num: 12.7 and 7.9 in 100 | people with a sick sinus node who developed lasting atrial fibrillation in less than two years, with 99% and with 9% of their ventricular beats paced | 1,065 people drew lots, and all of them had two wires. So it was not the number of wires that helped them. It was the silence of the lower one | savepace07
+When 35 studies were put together, a single wire in the ventricle was followed by atrial fibrillation more often than two wires were [sssaf23]. In him the device had paced only 3 of 100 beats before the attack. As long as it stays like this, one wire does him no harm. If his sinus node becomes lazier, the clinic will talk with him about a wire in the atrium when the battery is changed.
+
+## What he asks before he goes home | g6=His heart, 3D
+table: His question | The answer | Why
+row: Did the pacemaker cause my heart attack? | No. It was the other way round | The attack changed the muscle, and the changed muscle made the device deaf
+row: Could the hospital have known it two weeks ago? | Yes, if somebody had read the device after the attack | Ask for this check after each heart attack in somebody with a pacemaker. It takes ten minutes
+row: What do I do if it flutters again? | Sit down, take an EKG with your watch, and call the clinic on the same day | With chest pain, or if you faint or nearly faint, call 911 and not the clinic
+row: May I go back to the archive? | Yes, as soon as your heart program has started, and begin with half days | After a heart attack the training under supervision is part of the treatment. The boxes with old papers can be heavy, so let somebody lift them
+row: Will the signal become smaller again? | It can, and the clinic looks for it | The device measures his beats every day. With a small box at home it can send the curve
+
+## What you hand over | g5=His heart, 3D
+how: "70 years old, a pacemaker with one wire in the right ventricle for six years, because his sinus node paused. Heart attack 16 days ago" ; "Uneven pulse for two days. Spikes at 60 ran through his own rhythm of 72, and some fell on T waves" ; "His own beats had fallen from 11 to 2.4 mV, and the border stood at 2.8. It is now 1.0. The late spikes start beats, and the X-ray shows the tip at its old place" ; "On the monitor until tomorrow, with the pads beside the bed. If you see a spike on a T wave, call the specialist at once. No magnet" ; "Aspirin and clopidogrel go on without a gap" ; "The clinic in two weeks, and an ultrasound after day 40"
+
+## His case in one minute | g1=His heart, 3D
+A man of 70 had a heart attack, and the muscle around the tip of his pacing wire fell almost silent. His own beats reached the device as 2.4 mV, which was less than the border of 2.8, so it believed that his heart stood still. Sixty times a minute it sent a spike. Most of them did nothing, some made an early beat that he felt as a flutter, and some fell on the T wave, where a hurt heart is easy to upset.
+One setting was changed. Now the device hears him again, it waits, and it will speak only if his heart does not.
+
+## What to take with you | g2=His heart, 3D
+tip: Spikes at an even distance that run through somebody's own beats mean a device that does not hear.
+tip: To make it hear more, choose the smaller number. The number is the height of a border.
+tip: After a heart attack have each pacemaker read. The signal can shrink while the device is in perfect order.
+tip: Judge the strength of a spike only by the ones that arrive late, when the muscle is awake.
+tip: The spike that seems to do nothing, on the T wave, is the dangerous one. Pads on, monitor on, magnet away.
+tip: Good numbers can stand beside a dangerous strip. Look at both.
+
+? A 61-year-old man had a large heart attack ten days ago. His ejection fraction is 32%, he has no dangerous rhythm, and he has no pacemaker. A colleague wants to implant a defibrillator this week. What does the guideline say? | Ten days after the attack | g3=His kind of heart
++ Treat him well, and measure again after more than 40 days || Part of his muscle is only stunned. With good medicines the value can rise above the border, and then he does not need the device at all.
+- He is right, because 32% is below 35% || The number fits, but the day does not. So early after an attack it does not yet show how the heart will be.
+- He will never need one, because he has had no dangerous rhythm || The device is meant to protect people before the first such rhythm. In six weeks the question comes back.
+- He needs a pacemaker with one wire instead || A pacemaker helps a slow heart. He has no slow heart, and a pacemaker cannot end a fast rhythm.
+
+? A 77-year-old man with a pacemaker had a heart attack yesterday. His monitor sounds an alarm because of wide early beats. A colleague draws up lidocaine. You see a thin line directly in front of each wide beat, and the same lines also stand in the middle of T waves. What do you say? | An alarm at night | g7=His kind of heart
++ "These beats come from his device, and it must hear him again" || The line in front of each wide beat names the one who made it. Lidocaine would be treating the muscle for something that the machine does. So the pads go on, and somebody with the programmer is called.
+- "Yes, hurt muscle fires by itself, so give it" || This is the most common reason for wide beats on the day after an attack, and then no line stands in front of them. Here each of them has one.
+- "Lay a magnet on it, then the device will stop" || A magnet does not stop a pacemaker. It makes the spikes come without any listening, and more of them would fall on his T waves.
+- "His pacemaker works too weakly, so turn up the strength" || The late spikes start beats, so they are strong enough. They come at the wrong time, and strength does not change that.
+
+=== heart:leadperf | 31
+# Hiccups in time
+@patient
+
+## Count three things at the same time | x:leads/leadperf-II-V1=Her 12 leads
+Put one hand flat on her lower left ribs and look at the strip while you count. You will find the answer before any machine does, because two of the three numbers are the same.
+table: What you count | In one minute | What it means
+row: Spikes on the strip | 60 | Her pacemaker is set to 60, and it sends one each second
+row: Hiccups, and the twitch under your hand | 60 | The muscle that answers the spikes is her diaphragm
+row: Beats of her heart | 58 | They come from her own sinus node, and they do not follow the spikes
+Yesterday each of these spikes started a beat of her heart. Today each of them starts a hiccup. So the spike is as strong as before, and only the place where it arrives has changed.
+An ordinary hiccup comes at its own pace and stops when somebody frightens her. A hiccup that keeps time with a machine is made by the machine.
+
+## Small numbers that fit together | heart/tamp/0=A healthy sac
+None of her numbers would bring anybody running. Together they tell you that something is pressing on her heart from outside.
+sum: Mean arterial pressure (MAP) | (92 + 2 × 66) ÷ 3 = 75 mmHg | Usual: 70 to 105. Still enough for her brain
+sum: Pulse pressure | 92 − 66 = 26 mmHg | Less than a third of the systolic pressure. Each beat throws out little blood
+sum: Her pressure when she breathes in | 92 − 16 = 76 mmHg | The systolic pressure may fall by up to 10 with a breath. Hers falls by 16 (paradoxical pulse)
+sum: Her blood | 12.1 − 10.4 = 1.7 g/dL less hemoglobin in one day | Blood has left her vessels, and no drop of it can be seen
+Now look at her neck. Somebody who loses blood has empty neck veins. Hers are full, with a pressure of 15 mmHg in the right atrium, when about 2 to 6 is usual. So the blood is not missing. It has collected in the one place where it blocks the way into her heart. The picture shows a healthy sac with its thin film of fluid, so that you can compare.
+
+## The next fifteen minutes | g7=Her heart, 3D
+She is awake, she answers, and hiccups sound harmless. So it would be easy to send her for an X-ray and to wait. Do the following first.
+how: Leave her half sitting, as she likes it. Lying flat makes the veins fill even more and can take her breath ; Stick the pacing and defibrillator pads on her chest. Her wire can no longer be trusted, and her own heart made long pauses only two days ago ; Put a second line into a vein, and let fluid run if her pressure falls. A heart that is pressed needs full veins to open at all ; Call for an ultrasound of the heart now, at the bedside, and not for an appointment ; Stop the apixaban, write down the hour of the last tablet, and send blood for a cross-match ; Call the team that put in the device, and a heart surgeon, so that both know her name before they are needed
+warn: No tablets for her blood pressure, no water tablets and no strong sedation. Her heart lives on the pressure in her veins, and each of these three takes it away.
+
+? A 70-year-old man received a pacemaker three days ago. He has hiccups only when he lies on his left side, and they come in step with his pulse. The X-ray and the ultrasound look normal. What do you suggest? | Hiccups on the left side | g5=His kind of heart
++ Have the numbers of the device read || They can show what the pictures miss. A tip that stands just a little too deep may not be visible. In a man like him the volts that the muscle asked for had risen day by day, and after the wire had been moved the twitching was gone [microperf26].
+- Let him go home, because both of his pictures are normal || The pictures answer one question only, whether much has happened yet. His diaphragm has already answered the other one.
+- Give him a medicine against hiccups || It would quiet the alarm and leave the cause where it is. Whoever hiccups in step with a device needs somebody who looks at the device.
+- Tell him to sleep on his right side || When he turns, the heart sinks toward the diaphragm, and this is why he notices it. The wire lies in the same place on both sides.
+
+# Through the wall
+## The screw sits in a thin wall | heart/throughwall/0=A screw in a thin wall
+At its lowest point, the apex, the right ventricle is only about 3 mm thick. That is enough for its work, since it only has to push blood through the lungs. Yesterday a wire with a tiny screw at its end was turned into this wall, and 0.6 volts started a beat. Everything was as it should be.
+The screw holds the wire where the doctor wants it. But a screw also goes deeper if it is turned once too often, and nobody can see the wall from inside.
+num: 1.2 in 100 | people with a new pacemaker who had blood around the heart and complaints from it | 4,280 operations at one hospital from 1995 to 2003. Rare, and yet every busy hospital sees it each year | perfmayo05
+
+## It works its way out during the night | heart/throughwall/1=The tip stands outside
+A heart does not lie still. It beats about 80,000 times a day, and with each beat the wall pushes against the stiff end of the wire. Her wall could not hold it. Around midnight the tip stood outside, 6 mm beyond the muscle, in the sac that surrounds the heart. That was the moment of the sharp pain.
+Why in her, and not in the man in the next bed? Look at what the same hospital found when it compared 50 people with such a bleeding with 100 without.
+num: 3.2 times the risk | in people who had taken a steroid during the week before the operation | Prednisone makes tissue thin and slow to heal. She has taken it for two years | perfmayo05
+num: 2.5 times the risk | with a screw at the tip instead of small soft hooks | She has a screw. It holds better, and that is its advantage | perfmayo05
+Thin people and old people were also affected more often. She is 83, and with 5 feet and 105 pounds her body mass index (BMI) is 20.5.
+
+## The spike arrives in the wrong place | heart/throughwall/2=The diaphragm answers
+A spike jumps to whatever lies nearest. Inside the wall this was heart muscle. Now the tip has hardly any contact with it, and it would take more than 5 volts to start a beat. But a few millimeters away lies the diaphragm, the thin dome of muscle that draws in her breath. It twitches with each spike, and she hiccups.
+So one wire gives you two signs at the same time: a heart that does not answer, and a diaphragm that does.
+
+## Blood seeps into the sac | heart/throughwall/3=Blood in the sac
+Along the wire blood seeps out, drop by drop, and last night's tablet of apixaban keeps it from clotting. The sac around the heart is made of tough tissue. When fluid collects over months, it slowly stretches and can hold a liter. In one night it does not stretch at all.
+So a layer of 1.4 cm is already too much for her. The blood presses on the thinnest wall first, and the right ventricle is pushed in just when it should fill. When she breathes in, the right side takes what little space there is, the left side receives less, and her pulse grows weak for a moment. This is cardiac tamponade at its beginning.
+
+>> Put the way from the operation to the low pressure in the right order | One night | g2=Her heart, 3D
+
+? A team plans pacemakers for four people. In which of them should it think hardest about where the tip will be placed? | Four people | g0=A heart, 3D
++ A woman of 84 who weighs 99 pounds and takes prednisone || Age, a small body and a steroid all make the wall easier to pass. For her the thick wall between the two ventricles is a better place than the tip of the right one.
+- A man of 62 with lungs so ill that his right ventricle has become thick || A thick wall is harder to pass. In the study a high pressure in the right ventricle was even a protection.
+- A man of 58 who weighs 260 pounds and has diabetes || His weight makes the operation more laborious, but people with a BMI above 30 had this bleeding less often.
+- A woman of 66 who had a bypass operation five years ago || After an operation on the heart the sac has often grown together with the surface, so there is less room for blood.
+
+? Another patient, a man of 75, has had fluid around his heart for eight months because of a slow cancer. It is 3 cm deep, and his pressure is 128/76 mmHg. Your patient has 1.4 cm and 92/66. How can the smaller amount do more harm? | More fluid, less harm | g3=A heart, 3D
++ His sac had eight months to stretch || Hers had one night. The sac is tough but not fixed. If it is given time, it grows with the fluid. The speed decides, and not the number of centimeters.
+- Blood is heavier than most other fluids || The difference in weight is tiny. It plays no part in how a heart fills.
+- He has a stronger heart than she has || A strong heart cannot fill through closed doors either. If his fluid had come overnight, he would be lying in intensive care.
+- His measurement must be wrong || Large amounts that are borne well are not rare when they come slowly. It is a reason to watch him and no reason to doubt the picture.
+
+# Prove it
+## Which picture can you trust? | g3p=What they find
+Four examinations are on offer, and each one sees something else. Two hospitals asked how often each of them was right in people in whom a wire had gone through the wall.
+table: The examination | What it shows in her | How often it was right
+row: Ultrasound of the heart | 1.4 cm of blood, and the right ventricle bends inward | 63 of 100 for the wire itself [perfct17]. For the blood it is the best test, and it comes to her bed
+row: Chest X-ray, front and side | The tip lies outside the shadow of the heart. Both lungs are open | 61 of 100 [perfct17]
+row: CT of the chest | The tip stands 6 mm beyond the wall | 93 of 100 [perfct17], and 98 of 100 when it was timed with the EKG [perfct19]
+row: Reading the device | 0.6 volts yesterday, more than 5 today | In 16 of 18 people the numbers of the wire were off [perfct17]
+So the order is clear. The ultrasound answers the urgent question, whether her heart is pressed. The CT answers the calm one, where the tip lies. If her pressure falls on the way, the CT can wait, and the needle cannot.
+
+## Look at her, and listen | g1=Her heart, 3D
+find: Her hiccup | In step with the spikes, 60 a minute | If you turn the output of the device down for a moment, it stops. That is the proof at the bedside
+find: The sound over her heart | A dry scratching, like two sheets of paper | The two layers of the sac rub against each other, because the blood irritates them
+find: Her neck veins | Full, even though she sits | The way into the right atrium is blocked. This separates her from everybody who bleeds to the outside
+find: Her pulse when she breathes in | It becomes weak and nearly disappears | With a cuff you measure a fall of 16 mmHg. Even the curve of the oxygen clip becomes smaller with each breath, and in a study of 74 people this sign was as good as the cuff or better [oxipara19]
+find: The pain | Sharp, under the left breast, worse with a deep breath | It is the sac that hurts and not the heart muscle
+find: Both lungs | The same sound on both sides | The vein under the collarbone was punctured yesterday. A collapsed lung would be quiet on one side, and it must be ruled out in the same minute
+
+## A wide beat can change its face | x:leads/leadperf-V1=Lead V1 in her
+Look at the lead V1 in the blue box. When the tip lies in the right ventricle, the wave runs from right to left, and the paced beat points mostly downward in V1. If a wire has passed through the wall between the ventricles or lies on the outside of the left one, the wave runs the other way, and the beat suddenly points up.
+In her hardly any spike starts a beat, so this sign does not help today. In others it is the first hint. So compare the 12 leads after each new pacemaker with the ones from the day of the operation. A beat that has changed its face has changed its place.
+
+@alike Chest pain on the day after a pacemaker | g5=Her heart, 3D
+dx: ! Perforation by the wire | Hiccups or twitches in step with the spikes, a threshold that has jumped, blood in the sac | The tip stands outside the wall
+dx: A collapsed lung (pneumothorax) | Short of breath, and one side is silent. The X-ray shows an edge without lung beyond it | The needle under the collarbone has touched the lung
+dx: A tip that has slipped back | Spikes without beats, no pain and no blood in the sac | The wire lies loose inside the ventricle
+dx: A clot in the lungs | Oxygen falls much more than the blood pressure, and the ultrasound shows a large right ventricle | The right ventricle is stretched and not pressed in
+dx: A heart attack | Pressure in the chest that does not change with a breath, and a troponin that rises hour by hour | An artery is closed
+settle: Three questions sort this out within minutes. Does she twitch with the spikes? Are both lungs open? Is there fluid around the heart? An ultrasound at the bedside answers the last two.
+
+? A 79-year-old woman has had a pacemaker for two days. She has chest pain with each breath. The chest X-ray is normal, and the resident says: "So it is not the wire." What do you answer? | A normal X-ray | g6=Her kind of heart
++ An X-ray misses most of them. Do an ultrasound now || In one hospital the X-ray had recognized only 28 of 100 wires that stood outside the wall. It shows a shadow, and a tip that is a few millimeters too far lies inside this shadow. So the device is read as well, and a CT follows if doubt remains.
+- He is right, because metal is easy to see on an X-ray || The metal is easy to see. The wall is not, and the question is which of the two lies further out.
+- Repeat the X-ray tomorrow || If blood is collecting, tomorrow is too late. The ultrasound takes five minutes.
+- Pain with a breath always comes from the lungs || The sac around the heart is moved by each breath as well, and it is rich in nerves.
+
+? A 68-year-old man collapses in the recovery room one hour after a pacemaker. His neck veins are full, his left chest is silent, and his oxygen saturation (SpO2) is 79%. The ultrasound shows no fluid around the heart. What is the matter? | One silent side | g4=His kind of heart
++ Air presses on his left lung and must be let out at once || Full neck veins and a falling pressure can come from the sac or from the chest. The silent side, the low oxygen and the empty sac tell you which one it is.
+- The wire has gone through the wall, and the sac must be drained || The sac is empty. A needle would find nothing but his heart.
+- He is bleeding into the pocket of the device || A bleeding would empty his neck veins, and it would not silence a lung.
+- He has reacted to the local anesthetic || Then you would expect a rash, wheezing on both sides or a seizure, and not one silent side.
+
+# Drain, then move
+## Why nobody pulls the wire in her room | g1p=The wire in the hole
+It is tempting. The pocket is fresh, the wire is in the wrong place, and it could be drawn back by two centimeters in a few seconds. But at the moment the wire sits in the hole like a cork in a bottle. If it is pulled out while her blood is thinned and nobody stands ready with a needle, the blood that only seeps now could pour.
+Therefore the order is fixed, and each step makes the next one safe: first her blood must be able to clot again, then the sac is emptied, and then the wire is moved, in a room where a surgeon could open her chest within minutes.
+table: The step | In her | Why in this order
+row: Blood that clots | No more apixaban. The team decides about clotting factors | A needle and a wire both leave small wounds
+row: An empty sac | A tube under the breastbone, guided by ultrasound | Her pressure comes back before anybody touches the wire
+row: A new place for the tip | The wire is drawn back and screwed into the septum | The cork is pulled while the drain is still lying and would show fresh blood
+
+## Apixaban has to leave the scene | x:mol/fxa-2=Apixaban in its place
+Last night she took one tablet. Apixaban blocks one of the factors that build a clot, and about half of it is gone after 12 hours. Waiting would be the gentlest way, but a pressed heart cannot always wait. So the team can give the missing factors back as a concentrate (prothrombin complex concentrate, PCC), which does not remove the medicine and only outnumbers it.
+num: 6 of 8 | people on apixaban who received this concentrate before the sac around their heart was drained | They were 84 years old on average, and all of them left the hospital alive. It was a small group at one hospital, without a comparison | doacsac23
+num: 80 in 100 | large bleedings on such a medicine that stopped after the concentrate | 33 studies with 2,568 people, most of whom bled into the brain. In 3 of 100 a clot formed somewhere else, and this is the price | pccmeta21
+What speaks for waiting in her: she bleeds slowly, and her pressure still holds. What speaks against it: she has only a little reserve. Ask the team aloud which of the two it has chosen, so that the concentrate is not ordered when the needle is already in.
+
+## A tube empties the sac | heart/throughwall/4=The sac is drained
+The doctor looks for the spot with the thickest layer of fluid and the shortest way, mostly just below the breastbone. A needle goes in under the eye of the ultrasound, then a soft wire, and over it a tube. What comes out is dark blood that hardly clots, because the beating heart has stirred it for hours.
+table: Number | Before | With the tube
+row: Blood pressure, with the mean arterial pressure (MAP) | 92/66 mmHg, MAP 75 | 110/68 mmHg, MAP 82
+row: Pressure in the right atrium | 15 mmHg | 8 mmHg
+row: Cardiac index | 1.9 L/min/m² | 2.3 L/min/m²
+row: Blood in one beat | 2.7 liters ÷ 58 = 47 mL | 3.3 liters ÷ 58 = 57 mL
+Even the first 50 mL can bring most of this back. It is the same law as in the night, only backward: when the sac is as tight as a drum, a small amount decides.
+Her spikes still find no answer, and she still hiccups. The tube has treated the pressure, and not the cause.
+
+## Back through the hole, into thick muscle | heart/throughwall/5=Into the septum
+In the operating room the screw is turned back, and the wire is drawn into the ventricle while everybody watches the tube and the ultrasound. In most people the hole closes by itself. The fibers of the muscle run in several layers and directions, and as soon as nothing stands between them any more, they slide together like the fibers of a sweater when you pull out the needle.
+num: 38 of 38 | wires that had gone through the wall and could be moved through the vein, without opening the chest | 3 of these people needed a drain, and nobody had a serious complication in the following 16 months. These were experienced hands, with a surgeon next door | perfout25
+num: 4 of 503 and 1 of 1,420 | wires that went through the wall, with the tip at the apex and with the tip elsewhere | This is why hers now lies in the septum, the thick wall between the ventricles. Behind it there is no sac | perfapex26
+In the past surgery was needed more often. In 153 published cases it was almost half [perfrev25], but doctors write reports about the worst cases and not about the quiet ones.
+
+## Mistakes that are made with a woman like her | g3=Her heart, 3D
+err: Smiling at the hiccups and giving a tablet against them | The tablet makes her sleepy, and the only loud sign falls silent | Count the hiccups, and count the spikes
+err: Turning up the output because the spikes find no answer | The diaphragm then jumps harder, and the heart still does not hear | Turn it down until the twitching stops, and pace her through the pads if she needs it
+err: Giving a water tablet because her neck veins are full | The veins are full because the door is closed. With less pressure even less blood would pass through it | Give fluid, and open the sac
+err: Stopping prednisone because it has softened the wall | After two years her own adrenal glands are asleep. Without the tablet her pressure could break down in the middle of the operation [steradr24] | Go on with it, and ask how much more she needs for the operation
+err: Pulling the wire before the drain and the surgeon are ready | The cork leaves the bottle | One room, one team, one order of steps
+
+? An 80-year-old man has blood around his heart after a new pacemaker. The tube has drained 250 mL, and his pressure is 118/70 mmHg. The wire has not been moved yet. A tired colleague says: "Done. He can go to the ward, and the wire can wait until next week." What speaks against it? | Next week? | g7=His kind of heart
++ The cause is still there, and his wire cannot be trusted || The tube has bought time. Until the wire has been moved he needs a monitor, pads, and the drain in its place, and this should happen within a day or so and not in a week.
+- The tube must come out first, because it irritates the heart || As long as the wire is in the hole, the tube is his safety. It shows new blood before his pressure does.
+- The remaining fluid has to be sucked out with force || Small remains are taken up by the body. The danger comes from new blood and not from the old rest.
+- Nothing. A good pressure means that the danger is over || His pressure is good because the sac is empty at this moment. It can fill again within an hour.
+
+? A 66-year-old man has had a pacemaker for five years. A CT for another reason shows that the tip of one wire reaches slightly beyond the wall. He has no complaints, there is no fluid, and the numbers of the device are the same as always. What is best? | Found by accident | g2=His kind of heart
++ Leave it alone, and keep checking the device || In a study of 100 people with devices 15 had such a wire without knowing it, and the devices worked normally [perfct07]. He should know about it. But an old wire has grown in, and moving it would bring the danger that he does not have now.
+- Move the wire today, as in your patient || She had blood in the sac, pain, and a wire that no longer worked. He has none of these, and a picture alone is no reason for an operation.
+- Hide it from him, so that he does not worry || It belongs to him, and it matters before every later operation. Explained calmly it frightens less than an accidental line in a report.
+- Drain the sac as a precaution || There is nothing to drain. A needle would be the first real danger in this story.
+
+# The days after
+## The tube tells you when it may go | c:pericard/3=The tube
+For one or two days the tube stays in and writes its own diary. In the first hours it should bring a little old, dark blood, then thin pink fluid, and then almost nothing.
+how: Write down every hour how much has come out and what color it has ; If nothing comes at all, do not be glad too early. A clot can block the tube, so look at her neck veins and her pressure, and ask for an ultrasound ; If fresh red blood appears, call the team at once, because the hole may be open again ; When less than about 50 mL has come in a day and the ultrasound shows an empty sac, the tube is pulled ; Repeat the ultrasound the next day, without the tube ; Give her something for the pain before she is asked to breathe deeply. Somebody who takes only shallow breaths after such a day gets pneumonia
+Her new numbers are good: 70 beats a minute, 124/70 mmHg with a mean arterial pressure (MAP) of 88, a cardiac index of 2.8, and 6 mmHg in the right atrium. And nobody in the room hiccups.
+
+## A little blood is not a catastrophe | g6=Her heart, 3D
+After such a story one would like to do an ultrasound on everybody. One hospital did exactly this, 24 hours after the operation, in 968 people in a row.
+num: 98 of 968 | people with some fluid around the heart on the next day | Most of it was a narrow line that nobody would have noticed | perfech13
+num: 14 of 968 | people in whom it became dangerous | Women had fluid more often, and danger was more frequent in people who took medicines against platelets | perfech13
+Of the 84 people with a small or medium amount nobody needed a tube. So a narrow line alone is a reason to look again after some hours, and not a reason for a needle. What counts is the company it keeps: pain, hiccups, full neck veins, a falling pressure, or a wire that no longer works.
+
+## When does apixaban come back? | g0=Her heart, 3D
+Two fears stand against each other. If it returns too early, the sac can fill again. If it stays away for long, a clot can form, and this is why she takes it at all.
+For patients like her no trial gives a date. The closest numbers come from 17 people whose heart had been pierced during a catheter treatment. Their tube was pulled 12 hours after the bleeding had stopped, the blood thinner came back 12 hours later, and no one bled again [thinback15]. They were treated on the table, within minutes, and they did not take prednisone. So for her a few more days are reasonable, with an ultrasound before the first tablet and another one after it.
+Write the date on her chart, and not "until further notice". A tablet without a date is easily forgotten, and she would pay for it with a stroke.
+
+## Would a pacemaker without a wire have been better? | x:ins/ppm-3=The wire in place
+There are pacemakers as small as a vitamin capsule. They are brought through a vein in the groin and sit entirely inside the right ventricle. No wire, no pocket, and nothing that can be worn through.
+num: 0.8 and 0.4 in 100 | people with blood around the heart or a pierced wall within 30 days, without a wire and with one | 15,408 people on Medicare, 81 years old on average. Here the capsule was worse | leadless21
+num: 0.77 times the risk | of all problems of the device within six months, without a wire compared with one | Here it was better, because wires slip, break and become infected | leadless21
+For a small woman with a thin wall the first line counts more. Her own wire works now and lies in a good place, so nobody exchanges it. But if somebody asks you why she did not receive "the modern one", this is the honest answer.
+
+## What she asks before she goes home | g2=Her heart, 3D
+table: Her question | The answer | Why
+row: Did I do something wrong in the night? | No. You could have lain perfectly still | The heart itself did it, with 80,000 beats a day
+row: What if the hiccups come back? | Count them with a hand on your pulse, and come at once if they are in step | An ordinary hiccup after a meal has its own pace, and it goes away
+row: May I stop the prednisone now? | Never on your own. Your doctor can lower it slowly | Your body has forgotten how to make enough of its own
+row: How long do I keep my arm down? | Some weeks with the elbow below the shoulder. But move it every day | The tip has to heal in again. A stiff shoulder would be a new problem
+row: Could it happen again? | It can, and mostly in the first weeks. So you have a date for an ultrasound, and the device is read before you leave | A wire that has healed in rarely moves
+
+## What you hand over | x:leads/leadperf~after-II-V1=After the operation
+how: "83 years old, 5 feet, 105 pounds. Prednisone for two years. A pacemaker for sinus pauses" ; "On the day after the operation pain and hiccups in step with the spikes. The tip had gone 6 mm through the wall, and 1.4 cm of blood pressed on the right ventricle" ; "Drained, and then the wire was moved to the septum. 0.7 volts now. 70 a minute, 124/70" ; "The tube is out since this morning. An ultrasound tomorrow, and before the first apixaban. The date for it stands on the chart" ; "Prednisone goes on without a gap, with more of it around the operation" ; "Hiccups, full neck veins, or a systolic pressure below 100: ultrasound first, and then the phone calls"
+
+? A 74-year-old woman had a pacemaker yesterday. A routine ultrasound shows a thin line of fluid, 4 mm, around her heart. She has no pain, her pressure is 136/78 mmHg, and the wire works perfectly. Her daughter has read about perforations and asks for a drain. What do you explain? | A thin line | g5=Her kind of heart
++ It is common, and it will be looked at again today || About one of ten people has it, and a drain would be riskier than the line. In a layer of 4 mm a needle would hardly find room between the sac and the heart.
+- The daughter is right, because every amount can grow || It can, and for this reason the ultrasound is repeated after some hours. Growing would be the reason for a drain, and not being there.
+- The line is unimportant, so nobody has to look at it again || Most of them stay small, but 14 of 968 people became seriously ill. A second look costs little.
+- The wire must be moved to the septum today || It works, it does not hurt, and nothing shows that it has gone through. An operation without a reason can cause what it is meant to prevent.
+
+# Remember
+## Her case in one minute | g4=Her heart, 3D
+A small woman of 83 received a pacemaker. Two years of prednisone had softened the thin wall at the tip of her right ventricle, and during the night the screw worked its way through. From then on her spikes reached the diaphragm and no longer the heart, so she hiccuped 60 times a minute, in step with the machine. Apixaban kept the small wound open, and 1.4 cm of blood pressed on the heart.
+The ultrasound proved it, a tube emptied the sac, and then, in this order, the wire was moved to a thick wall. The hole closed by itself. What saved her was somebody who counted the hiccups.
+
+## What to take with you | g1=Her heart, 3D
+tip: Hiccups or twitches in step with a pacemaker mean that the tip lies too deep, until the opposite is proven.
+tip: Full neck veins and a falling pressure on the day after a device: think of blood in the sac and of air in the chest.
+tip: A normal X-ray does not clear the wire. Ultrasound for the pressure, CT for the place, and the device for its own numbers.
+tip: A sac that fills overnight needs very little to press on the heart.
+tip: Nobody pulls the wire at the bedside. Clotting first, then the drain, then the wire.
+tip: Age, a small body and a steroid: ask before the operation where the tip will lie.
+
+? An 86-year-old woman received a pacemaker four days ago and is back in her nursing home. She takes a steroid for her lungs. Since this morning her belly "jumps", and she feels weak. Her pulse is 48, and her pressure is 94/70 mmHg. The home wants to wait for the doctor's visit tomorrow. What do you say on the phone? | A call from the nursing home | g3=Her kind of heart
++ "Call 911, because the wire may have gone through" || A new device, a steroid, a belly that jumps and a narrow pressure belong together. A pulse of 48 also means that the device no longer does its work. She needs an ultrasound within the hour.
+- "Give her a warm tea and something against cramps" || The jumping comes from her diaphragm, and it has a rhythm. Nobody has counted it yet.
+- "Bring her to the pacemaker clinic tomorrow morning" || The clinic can read the wire, but it cannot drain a heart. And the night lies in between.
+- "Lay a magnet on the device until the doctor comes" || Then it would send even more spikes to the wrong place. A magnet does not move a wire.
