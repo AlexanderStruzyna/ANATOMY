@@ -903,6 +903,9 @@ see: When the baby drinks, the brain of the mother releases <b>oxytocin</b>. In 
 = er-2~birth | Estrogen softens tissue | Estrogen lies down in this protein and switches on genes. (In the picture: a relative.)
 see: Estrogen lies down in this violet protein inside the cell, and a small arm (yellow) folds over it and switches on genes. In the picture a relative, tamoxifen, lies in the pocket. The cells in the wall of a heart artery have this protein too. During a pregnancy much more estrogen arrives than at any other time, and researchers suspect that the wall becomes softer in this way, just as the ligaments do.
 
+= sglt2-3~four | One of the four groups at work | An SGLT2 inhibitor plugs the pump that takes sugar and salt back from the urine.
+see: This green protein sits in the first part of the kidney tube and carries sugar and sodium back into the blood. In the picture <b>empagliflozin</b>, a close relative of his dapagliflozin, sits in the middle of it, and the pump stands still. Salt and water leave with the urine, and the heart has less to carry.
+
 = sglt2-3~heartkid | The pump is plugged | Empagliflozin sits in the pump that carries sugar back from the urine into the blood.
 see: The filters of the kidney let sugar through, and this green protein in the next part of the tube carries it back into the blood, always together with sodium. In the picture <b>empagliflozin</b> sits in the middle of it, and the pump stands still. Sugar and sodium stay in the tube and leave with the urine. The tube feels the sodium passing by and tells the filter to work under less pressure, and this is what protects worn kidneys. The heart has a little less fluid to move.
 

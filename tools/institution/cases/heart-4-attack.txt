@@ -2417,6 +2417,315 @@ The EKG and the troponin are the same as in everybody else, and therefore the fi
 - You wait for the troponin, because she has no risk at all || One in three people with a split artery has no risk either. The raised lines are enough for the call.
 - You ask for a CT of the chest on the next day || By then the muscle behind the artery may have been lost.
 
+=== heart:cocaine | 42
+
+# An honest answer
+@patient
+
+## Two minutes that decide | g0=His heart, 3D
+He told you that he had taken cocaine. This was brave, and it was the most useful sentence of the whole night, because it changes what he needs. Many people do not say it. They are ashamed, or they are afraid of the police, or of what you will think.
+So ask everyone with chest pain in the same calm way in which you ask about allergies: "Have you taken anything tonight? Cocaine, pills, something to stay awake? I ask because some medicines would be dangerous together with it. I am not the police."
+The American guideline on chest pain says it too: cocaine and methamphetamine belong to the causes that you think of in everyone [cpain21]. And when he has answered, thank him. What you say in this moment decides whether he will tell the truth the next time.
+how: Help to a stretcher, upright, and a monitor with pads within reach ; An EKG with twelve leads within ten minutes ; A line into an arm vein, and blood for troponin, potassium, glucose, kidneys and creatine kinase (CK) ; Temperature, because nobody thinks of it, and it can kill ; Blood pressure in both arms
+
+## A body at full speed | g4p=His strip and his numbers
+He is 5 ft 9 in (175 cm) tall and weighs 154 pounds (70 kg), which gives a body surface of 1.84 square meters.
+table: Measured | In him | Usual at rest
+row: Heart rate (HR) | 132 | 60 to 100
+row: Blood pressure | 178/104 mmHg | about 120/80
+row: Breaths | 24 a minute | 12 to 20
+row: Oxygen saturation | 97% | 95% or more
+row: Temperature | 100.4 °F (38.0 °C) | 97 to 99
+row: Cardiac index | 3.4 liters a minute and square meter | 2.5 to 4
+Now work out how hard his heart has to work. A good measure for it is the heart rate times the systolic pressure, because each beat has to be pushed against this pressure.
+sum: His heart's work now | 132 × 178 = about 23,500 | Like someone who runs up several flights of stairs
+sum: At rest, in a healthy man | 70 × 120 = 8,400 | So his heart works almost three times as hard, while he lies on a stretcher
+sum: Blood in one minute | 3.4 × 1.84 = 6.3 liters | With 132 beats, each one moves only 47 mL, because there is so little time to fill
+His heart burns three times the oxygen. Keep this in mind, because in the next chapter you will see that its supply becomes smaller at the same moment.
+
+## What you find | g4=His heart, 3D
+find: His eyes | The pupils are wide, and they become smaller only a little in the light | The same signal that drives his heart opens the pupils
+find: His skin | Wet with sweat | Sweat together with wide pupils and a fast pulse is the picture of a body in alarm
+find: His behavior | Restless. He cannot lie still | Each movement makes heat and raises his pulse
+find: His heart sounds | Fast and loud, without a murmur. A fourth sound comes just before each beat | The left ventricle has become stiff, because it lacks oxygen
+find: Both arms | Pulses and blood pressures are the same | In a tear of the aorta one arm is often weaker
+find: His nose and his arms | Look for small bleeding in the nose and for marks of needles | They tell you about the way, and about other dangers such as an infection
+watch: Opioids slow a person down. Cocaine speeds a person up. If someone took cocaine and is sleepy, with small pupils and few breaths, something else was in it. Think of fentanyl, help with breathing, and give naloxone.
+
+## What his blood tells | renal/atn/0=A healthy kidney tubule
+table: Test | In him | What it says
+row: Troponin T | 44 ng/L and rising (usual: below 14) | Heart muscle is being damaged right now
+row: Creatine kinase (CK) | 1,200 U/L (usual: below 200 or so) | His body muscles suffer too, from heat and restlessness
+row: Potassium | 3.5 mEq/L (usual: 3.5 to 5) | At the lower edge. The storm pushes it into the cells
+row: Creatinine | 1.2 mg/dL | Still good. Broken muscle can block the fine tubes of the kidneys, as in the picture, so he needs fluid
+row: Alcohol | 120 mg/dL | Six beers. Together with cocaine this matters more than it seems
+row: Urine | Positive for cocaine | It shows cocaine from the last two to three days, not only from tonight
+In young people with this pain the troponin is normal in most cases. In him it rises, and his EKG has changed as well. So he belongs to the smaller group whose heart really is in danger.
+num: 6 of 100 | people who came with chest pain after cocaine had a real heart attack | 250 people, and the average age was 33. Nobody could see from the outside who the six were | cocained00
+err: To take the positive urine test as the end of the search | It only says that he used cocaine in the last days. His chest pain can still come from a torn aorta or a clot | Use the test to choose the medicines, and the EKG and troponin to find the cause
+
+? A 29-year-old woman has had chest pain for an hour. She says "nothing" when you ask about drugs, but her pupils are wide, and her heart rate is 128. Her friend stands beside the bed. What do you do? | The friend beside the bed | g1@heart:normal=A healthy heart, to compare
++ I ask the friend to wait outside. Then I ask again and say why I need to know || Nobody likes to answer such a question before an audience. Alone, and with a reason, most people tell it.
+- I write down "nothing" and treat her like every other patient with chest pain || Some usual medicines may be harmful with cocaine. An answer that you doubt is not enough.
+- I tell her that I will have to call the police if she does not tell the truth || A threat closes her mouth, and it is not true. You have to protect what she tells you.
+- I wait for the urine test and do nothing until the laboratory has called me || The test needs time, and the EKG and her pain cannot wait for it.
+
+? A 35-year-old man used cocaine with friends. Now he can hardly be woken. His pupils are very small, and he breathes six times a minute. What does he need first? | Six breaths a minute | g4@heart:normal=A healthy heart, to compare
++ Help with his breathing, and naloxone. Something else was mixed into the powder || Small pupils and slow breaths belong to an opioid, for example fentanyl. Cocaine alone does the opposite.
+- Lorazepam, because it is the first medicine for everyone who has used cocaine || It would take away the last of his breath. It helps against a body in alarm, and his is asleep.
+- Rest and a dark room. He is tired after the long night and has to sleep it off || Six breaths a minute are not sleep. He could be dead within minutes.
+- Nitroglycerin under the tongue, so that the arteries of his heart open again || He has no chest pain, and nitroglycerin does not help him to breathe.
+
+# The nerve storm
+## A messenger that is taken back | heart/nervestorm/0=The messenger returns
+The muscle ring of each heart artery has nerve endings on it. When a nerve ending fires, it lets out a messenger called <b>norepinephrine</b>. The messenger docks on the muscle, and the ring tightens a little. Other nerve endings reach the heart muscle itself and make it beat faster and harder.
+Such a signal must be able to end. So each nerve ending has small pumps, which take the messenger back within a moment. Most of it is used again. This is why your pulse calms down a few minutes after a fright.
+
+## Cocaine plugs the pump | heart/nervestorm/1=The pump is plugged
+Cocaine fits into this pump like a key that breaks off in the lock. Now the messenger cannot return. Each new signal adds to the one before it, and in the gap between nerve and muscle the norepinephrine piles up.
+The same happens everywhere at once: in the heart, in the arteries, in the pupils and in the sweat glands. In the brain the messenger that piles up is dopamine, and this is the part that people take it for. His body behaves as if a tiger stood in front of him, for hours.
+
+## The ring clamps down | heart/nervestorm/2=The ring clamps down
+The muscle ring of his front artery receives this order without a pause. It clamps down until only a thread of blood passes. People call this a <b>spasm</b>. It is a cramp of the artery wall, and no plaque is needed for it.
+num: 8 to 12 of 100 | parts of its width were lost by the left heart artery after a small medical dose of cocaine in the nose | 45 people were studied during a heart catheter. Less blood flowed, although the heart worked harder. None of them had pain at this dose | cocspasm89
+He took much more than such a medical dose, and he took it for three hours.
+
+## Platelets wake up | heart/nervestorm/3=Platelets wake up
+Platelets are the small cells that close a wound. Norepinephrine excites them, and cocaine does this on its own as well [cocplate93]. In the narrow place they bump into each other and begin to stick. So a cramp can turn into a clot, and a clot does not go away when the cramp ends.
+num: 38 of 100 | people with a heart attack after cocaine had completely smooth arteries | 92 people were examined. Those with smooth arteries were 32 years old on average, and most of them smoked. In 9 of 11 who were examined within 12 hours a clot was found | cocclot91
+
+## More work, less blood | heart/nervestorm/4=The pale front wall
+Now put the two halves together. His heart works almost three times as hard as at rest, and for this it needs three times the oxygen. At the same moment the artery of the front wall lets less blood through.
+The front wall runs out of fuel within seconds. It becomes pale and moves less. It also becomes stiff, which you hear as the fourth heart sound. On the EKG the line lifts by 1.5 mm in V2 to V4. And because the cells begin to leak, his troponin climbs.
+So his heart attack is not a question of old age, and not of fat in his arteries. It is a question of demand and supply in one single night.
+
+>> From the nerve ending to the pale wall | How cocaine hurts a young heart | g3@heart:normal=A healthy heart, to compare
+
+## Beer and cigarettes make it worse | blood/plug/0=Platelets at rest
+He also drank six beers, and he smokes. Many people believe that alcohol takes the edge off cocaine. The opposite is true. When both are in the blood, the liver joins them to a new substance with the name <b>cocaethylene</b>. It works like cocaine, and it stays longer. In a study the pulse rose more with both than with either of the two alone [cocethyl93].
+table: What was measured | Cocaine | One cigarette | Both
+row: The heart's work (pulse times pressure) | 11% more | 12% more | 45% more
+row: Width of a healthy piece of artery | 7% less | 7% less | 6% less
+row: Width of a piece with plaque | 9% less | 5% less | 19% less
+These numbers come from 42 smokers during a heart catheter [cocsmoke94]. Look at the last column. 11 and 12 would make 23, but the heart's work rose by 45. And the artery became narrowest where a plaque was already sitting. And most people smoke more when they use cocaine.
+
+## The dangerous hour | g3p=His pump, beat by beat
+num: 24 times | as high as usual was the risk of a heart attack in the first hour after cocaine | 3,946 people were asked a few days after their heart attack. The risk fell quickly after this hour, but it was not gone | cochour99
+This does not mean that 24 of 100 have a heart attack. For a healthy man of 32 the risk in any single hour is tiny, and 24 times tiny is still small. But he pays this price on most weekends, year after year, and each time it is a new draw in the same lottery. Nobody can tell him which weekend will be the one.
+Use numbers in this way when you talk to him. Exaggeration helps nobody, because he has friends who use cocaine and who are well. He will believe the person who tells him the truth.
+
+? A 38-year-old man asks why his heart hurts after cocaine, although his cholesterol is good and a scan of his arteries showed no plaque last year. Which answer explains it best? | Clean arteries | g2@heart:normal=A healthy heart, to compare
++ "Your artery had a cramp. This can happen in a wall that is completely healthy" || The muscle ring clamps down because its messenger piles up. Plaque makes it worse but is not needed.
+- "The scan must have been wrong, because without plaque no heart can ever hurt" || About four in ten people with a heart attack after cocaine had smooth arteries.
+- "Cocaine turns into small crystals, and these get stuck in the heart arteries" || Cocaine is dissolved in the blood. It works on nerve endings and not as a plug.
+- "It is only your stomach. Cocaine makes acid, and acid feels just like the heart" || Before anyone says this, the heart has to be ruled out with an EKG and troponin.
+
+? A 26-year-old woman says: "I only use cocaine together with wine, because the wine protects my heart." What do you tell her? | The wine | g5@heart:normal=A healthy heart, to compare
++ "Together they form a new substance that stays longer and drives the pulse higher" || It is called cocaethylene, and it is found only when both are in the blood.
+- "That is right for one or two glasses, but not for a whole bottle in one evening" || There is no protective amount. The new substance forms with small amounts too.
+- "The wine makes no difference at all, because the two never meet in the body" || They do meet, in the liver, and the liver joins them.
+- "Wine opens the arteries, so you need less nitroglycerin if you have chest pain" || Wine protects nobody from a cramp of the heart arteries, and the pair is more dangerous than cocaine alone.
+
+# Only a cramp?
+## Read the tracing twice | x:leads/cocaine-V2-V3-V4=His EKG on arrival
+Open the twelve leads and look at V2, V3 and V4. The line behind the big spike begins higher than the line before it, by about one and a half small boxes. These leads look at the front wall, and the front wall is supplied by the artery that has the cramp.
+Two things make his tracing difficult. At 132 beats a minute the waves stand close together. And young men often have a slightly raised line there all their lives, because their hearts repolarize early.
+table: Question | A harmless, early line | His line
+row: Is there pain? | No | Yes, crushing
+row: Did it look the same before? | Yes, on an old tracing | No old tracing is at hand
+row: Does it change within minutes? | No | This is what you have to find out
+row: Does the troponin rise? | No | Yes
+So one tracing is only a photograph, and you need a film. Record a new one every 10 to 15 minutes, and one more each time something changes: when the pain goes, and when it returns.
+tip: Write on each tracing how strong the pain is at this moment, from 0 to 10. Later this tells everybody whether line and pain went away together, as they do in a cramp.
+
+## The tear that hides behind it | g1@heart:typeb=A torn aorta (example)
+One illness must not be missed, because aspirin and a thinner blood would make it worse. When the pressure jumps to 178 within minutes, the inner layer of the aorta can tear. The picture shows such a tear in another patient.
+num: 1.8 of 100 | people with a torn aorta had used cocaine | They came from a large international register, and most of them were rather young. So it is rare, but it is the one that kills | coctear14
+table: Ask and look | A torn aorta | In him
+row: How did the pain begin? | All at once, as strong as it can be | It came during three hours of cocaine, and it is crushing
+row: Where does it go? | Often between the shoulder blades | Ask him
+row: Pulses and pressures in both arms | Often different | The same
+row: A new murmur of the aortic valve | Sometimes | None
+None of these lines is a proof. If one of them is on the left side, he goes into the CT scanner before he receives anything that thins his blood.
+
+@alike A young person with chest pain after cocaine | g4@heart:normal=A healthy heart, to compare
+dx: ! Torn aorta | Sudden pain as strong as it can be, one arm with a weaker pulse, a wide shadow on the chest picture | The jump in pressure tears the inner layer
+dx: ! Clot on a broken plaque | The line stays raised although the cramp was treated | Cocaine wakes up platelets, and in a smoker plaques come early
+dx: ! Air beside the lung | One side of the chest is quiet, and the oxygen falls | It can follow hard coughing after someone has inhaled a drug
+dx: Inflamed heart muscle | Pain and troponin for days, often after a cold | Cocaine can also inflame the heart muscle directly
+dx: Panic attack | Tingling fingers, fast breathing, and a normal EKG and troponin | Cocaine causes panic as well. It is the last diagnosis, never the first
+settle: Equal arms and no murmur speak against the tear. His oxygen saturation is 97%, and a picture of the chest answers the question about air. The raised line with a rising troponin shows that the heart itself is in trouble. Whether it is a cramp or a clot, only the next half hour will tell.
+trap: "He is only 32, and it is the cocaine." This sentence is true, and still it has ended the search too early for many young people. Cocaine is a reason for a heart attack and not a reason against it.
+
+## The fever that kills faster than the heart | x:ekg/stach-ask=A fast pulse, sinus rhythm
+His temperature is 100.4 °F. This is not an infection. It is the heat of his own muscles, and the vessels of his skin are too tight to give it away. In a hot, crowded room, with little water and much movement, it can climb to 106 °F.
+A very high temperature destroys muscle, liver and brain within an hour. So measure it again and again, inside the body if it rises.
+how: Under 101 °F: cool room, light clothes, fluid, and a medicine that calms him ; Rising or above 102 °F: cool him with water and a fan, and calm him more ; Above 104 °F (40 °C): a tub or a body bag with ice water, at once. The American Heart Association gives this its strongest recommendation [toxupdate23] ; Medicines against fever do not help, because the thermostat in his brain is not the problem
+watch: Never tie a restless, hot person down and wait. He will fight against it, and each minute of fighting makes more heat and more acid. Calm him with medicine.
+
+? A 24-year-old man used cocaine at a festival. He is confused, his skin is hot, and his temperature is 105.8 °F (41 °C). His chest does not hurt. What comes first? | 105.8 °F | g1@heart:normal=A healthy heart, to compare
++ Ice water around his body now, and lorazepam into a vein at the same time || Above 104 °F each minute counts. Cooling and calming belong together, because his muscles make the heat.
+- Acetaminophen and ibuprofen into a vein, and then wait for half an hour || These medicines move the thermostat in the brain. His heat comes from his muscles.
+- An EKG, troponin and a picture of the chest, because cocaine harms the heart || All of this is right, but later. The heat kills first.
+- A search for an infection, with blood cultures and two antibiotics at once || It can be done afterward. Nothing can be as urgent as his temperature.
+
+? A 41-year-old woman has pain between her shoulder blades since she used cocaine an hour ago. Her blood pressure is 196/110 mmHg on the right arm and 148/90 mmHg on the left. What is the next step? | Two arms, two pressures | g3@heart:normal=A healthy heart, to compare
++ A CT of the aorta with contrast, before anything that thins her blood || Pain in the back and a difference of 48 between the arms point to a torn aorta. Heparin could be deadly.
+- Aspirin and heparin at once, because it is a heart attack from cocaine || This is the one mistake that cannot be taken back if the aorta is torn.
+- Nitroglycerin, and home if the pain is gone within the next ten minutes || Even if the pain became less, the difference between her arms would still need an answer.
+- I measure the left arm again tomorrow, because such a difference is normal || A difference of up to about 10 is common. 48 together with this pain is an alarm.
+
+# Calm first
+## The first medicine works on his brain | heart/nervestorm/5=Calm, and open again
+It sounds strange that someone with a raised line on the EKG first receives a medicine against restlessness. But look at where the storm begins. His brain sends the alarm, and the nerves carry it to the heart. <b>Lorazepam</b> makes the nerve cells of the brain harder to excite, so fewer alarms are sent. His pulse falls, his pressure falls, he makes less heat, and the artery receives fewer orders to clamp down.
+num: from 6.5 to 1.5 points | the pain fell within ten minutes with lorazepam and nitroglycerin. With nitroglycerin alone it fell from 6.9 to 4.6 | 27 people with chest pain after cocaine. They received 1 mg into a vein, and once more after five minutes | lorapain03
+how: 1 mg slowly into a vein ; Wait five minutes, speak calmly, and keep the light low ; Once more if he is still restless, and again if needed ; Watch his breathing and his oxygen all the time, because alcohol makes the medicine stronger ; The goal: he is calm and opens his eyes when you speak to him
+watch: With 120 mg/dL of alcohol in his blood, he needs small steps. A large dose at once could take away his breath.
+
+## Nitroglycerin and aspirin | vascular/athero/0=A healthy artery wall
+<b>Nitroglycerin</b> tells the muscle ring of the artery to let go. It answers the cramp directly, and it also lowers the pressure against which his heart has to push. One tablet of 0.4 mg goes under the tongue, and it can be repeated after five minutes, up to three times.
+<b>Aspirin</b> keeps the platelets from sticking. He chews 324 mg, as everyone with a possible heart attack does [acs25]. It comes only after you have compared both arms and thought of the aorta.
+table: Before the first dose | Why you ask
+row: "Did you take something for erections, such as sildenafil or tadalafil?" | Together with nitroglycerin the pressure can fall to the floor. These tablets are often used at parties, and nobody mentions them on his own
+row: "Did you ever faint when you were given this medicine?" | Then start with him lying down
+row: Systolic pressure above 100? | His is 178, so there is enough room
+err: To give nitroglycerin again and again while he is still pulling at his cables | It opens the artery, but the storm closes it again. And it makes the heart even faster | First calm, then open. Most of the time the second goes better after the first
+
+## The tablet that is missing on purpose | x:mol/b1ar-3=The receptor that speeds him up
+In almost every heart attack a beta blocker is one of the usual medicines. It slows the heart down, and his heart is fast. So why does nobody give him <b>metoprolol</b>?
+Norepinephrine has two kinds of docking places. At the <b>beta</b> places it makes the heart fast, and in some arteries it also opens them. At the <b>alpha</b> places it closes arteries. If you block only beta, the whole messenger is left for alpha. Then the cramp could become worse and the pressure could rise.
+How often does this really happen? Nobody knows exactly.
+num: no clear difference | in heart attacks and deaths was found between people who had received a beta blocker and people who had not | Five studies with 1,794 people. None of them was decided by lot, and the sickest may have been left out | cocbeta18
+So this is a case where caution and numbers do not quite agree. The advice of two American groups fits both:
+- Use something else first, because it works and is safer: lorazepam, nitroglycerin, a calcium channel blocker, or phentolamine, which closes the alpha places [toxupdate23].
+- If a beta blocker is needed at all, take one that blocks alpha as well, such as labetalol or carvedilol [stimguide24].
+tip: Read the order set for heart attacks before you sign it. Metoprolol often stands there with a check mark that someone set years ago.
+
+## Half an hour later | g6p=After the first medicines
+He is calm, and the pain is gone. Now measure everything again, and compare.
+table: Measured | On arrival | After half an hour
+row: Heart rate (HR) | 132 | 104
+row: Blood pressure | 178/104 mmHg | 142/86 mmHg
+row: Breaths | 24 a minute | 18 a minute
+row: ST line in V2 to V4 | 1.5 mm up | Flat
+sum: His heart's work | 104 × 142 = about 14,800 | More than a third less than before
+sum: Blood with each beat | 3.0 × 1.84 × 1,000 ÷ 104 = 53 mL | It was 47, because his heart has more time to fill again
+Line, pain and pulse came down together. This is how a cramp behaves that lets go. A clot would not have cared about lorazepam.
+He is not healthy yet. The troponin will climb for some more hours, because it tells about the damage that has already been done.
+
+## If it had stayed closed | heart/nervestorm/6=If it stays closed
+Suppose that the line were still up after these medicines. Then the cramp has turned into a clot, or there was a clot from the beginning. Now he is a man with a heart attack like any other, and the clock runs. He goes to the catheter laboratory.
+There two things can happen. If the artery is only tight, nitroglycerin is given straight into it, and it opens before everyone's eyes. If a clot is in it, a stent holds it open.
+num: 90 minutes | is the goal from the first contact to the open artery | It is the same for everyone, no matter what he has taken | acs25
+The stent brings a new question, and it has to be asked before, not after: will he take two medicines against platelets every day for a year? If you doubt it, say so in the laboratory. There are ways to treat him that depend less on tablets.
+err: To wait for hours because "it is only the cocaine" | Muscle dies in the same way, with or without cocaine | If the line is still up after the first medicines, call the laboratory at once
+
+## When the spikes become wide | x:ekg/vt-hide=A wide, fast rhythm (example)
+Cocaine is also a medicine that numbs nerves, and in old times it was used for this in the nose and the eye. It closes the gates for sodium. In a very high dose it closes them in the heart too, and then each spike on the EKG becomes wide. The picture shows such a rhythm in another patient.
+His spikes are narrow, so he does not need what follows. But you should know it before it happens.
+how: Look at the width of the spike in each new tracing ; Wider than 0.12 seconds: call for help, and give sodium bicarbonate into a vein ; If it does not help, lidocaine is the next step ; A seizure, a wide spike and a low pressure together mean a severe poisoning. Call the poison center at 1-800-222-1222
+The American Heart Association calls both medicines reasonable for this [toxupdate23]. A swallowed packet that breaks open in the belly can cause such a picture hours after someone arrives.
+
+? A 36-year-old man has chest pain after cocaine. His heart rate is 138, and his blood pressure is 186/108 mmHg. He walks up and down the room. Which medicine comes first? | Up and down the room | g2@heart:normal=A healthy heart, to compare
++ Lorazepam into a vein, in small steps, and nitroglycerin right after it || The storm begins in the brain. When it becomes calm there, pulse, pressure, heat and cramp all go down.
+- Metoprolol into a vein, since his heart is too fast and has too much work || It blocks only half of the messenger's docking places. The other half closes arteries.
+- Ibuprofen and a cold drink, and then a quiet place outside, away from people || His heart could be in danger at this moment. He needs an EKG, a line and a monitor.
+- A strong medicine against psychosis, as he cannot stay in his bed for a minute || Calming medicines like lorazepam come first. Others can disturb the rhythm and the heat of the body.
+
+? A 44-year-old woman received metoprolol for a fast heart rate. Ten minutes later she tells you that she used cocaine two hours ago. Her chest pain is worse now. What helps? | Ten minutes too late | g5@heart:normal=A healthy heart, to compare
++ Nitroglycerin, or a calcium channel blocker, to open the arteries again || Experts advise exactly this after an unopposed beta blocker: a medicine that widens the heart arteries.
+- A second dose of metoprolol, because the first one was obviously too small || More of it would leave even more of the messenger for the places that close arteries.
+- Nothing. Metoprolol leaves the blood within a few minutes without any help || It works for hours. Her pain is a reason to act now.
+- Epinephrine, because it opens all the places that metoprolol has just blocked || It is a close relative of the messenger that causes the storm.
+
+# Before he leaves
+## The night on the monitor | g8p=Hours on the monitor
+Most people with chest pain after cocaine do not need a bed upstairs. If the tracing and the troponin stay normal, a few hours of watching are enough.
+num: 0 of 302 | people who had been watched for 9 to 12 hours and were then sent home died of their heart in the next 30 days | 4 of 256 who could be reached had a heart attack and survived it, and all four had gone on using cocaine | cocwatch03
+He does not belong to this group, because his line was raised and his troponin rises. So he stays.
+table: What is done | When | Why
+row: Troponin | Every 3 hours until it falls | The highest value shows how much muscle was lost
+row: EKG | With each pain, and in the morning | The cramp can return
+row: Ultrasound of the heart | The next morning | Does the front wall move again?
+row: CK, kidneys, color of the urine | Every 6 to 8 hours | Dark urine means that broken muscle reaches the kidneys
+row: Look into the arteries | Before he goes home | Is there a plaque at the place of the cramp?
+For the last line there are two ways, a catheter or a CT with contrast. In a man of 32 with a raised line and a rising troponin, most teams choose the catheter.
+
+## The artery decides about the tablets | g5p=His artery on the screen
+table: What they find | What he takes home
+row: Smooth arteries | Nitroglycerin to carry with him. Often a calcium channel blocker for some months
+row: A plaque that does not close | Aspirin every day and a statin in addition
+row: A clot that received a stent | Two medicines against platelets for a year and a statin
+This is why "it was the cocaine" is not a sufficient diagnosis. The same night can end with one tablet or with five.
+A beta blocker is not on the list. If he used cocaine again while he takes one, he would be in the situation that the team has just avoided.
+tip: Do not forget the cigarettes. They close the same arteries, and in contrast to cocaine he uses them every day. Varenicline helps people after a heart attack to stop [varenmi18], and he can begin with it in the hospital.
+
+## Talk to him like to a grown man | g0p=The morning after
+Now he is sober, tired and frightened. This is the best hour for a talk, and five minutes are enough. Sit down for it. Begin with a question and not with a lecture.
+how: "What do you remember of last night?" ; "What do you like about cocaine, and what do you not like about it?" Listen, and say it again in your own words ; "May I tell you what I saw in your heart?" Show him his two tracings, before and after ; "On a scale from 0 to 10, how much would you like to change something? Why not less?" ; "What could be a first step for the next weekend?" Write it down, and let him keep the paper
+This way of asking makes people speak about their own reasons, and only their own reasons last longer than the fear of this night.
+num: 24 times | is a number that he can understand: the risk in the first hour | Tell him also that it falls quickly again. Honesty is the reason why he will believe the rest | cochour99
+
+## What really helps to stop | x:mol/d2r-2~reward=Where dopamine docks
+There is no tablet that takes away the wish for cocaine. Many have been tried. But there is a treatment that works better than all others, and hardly anyone knows it. It is called <b>contingency management</b>. Two times a week he gives a urine sample. If it is clean, he receives a small reward at once, such as a voucher, and it grows from week to week.
+It sounds like a game, but it speaks to the same part of the brain that cocaine has captured: the part that wants something now. The American guideline of 2024 calls it the standard of care [stimguide24].
+table: Which step fits | For whom
+row: A short talk and a phone number | Someone who uses it rarely and wants to stop
+row: Talks each week, together with rewards for clean samples | Someone who has tried to stop and could not
+row: A clinic for some weeks | Someone who needs more, or who cannot be safe at home
+He uses it on most weekends. He may not call this a problem, and you need not give it a name. Ask whether he has ever planned a weekend without it, and how that went.
+
+## If he is not ready to stop | x:mol/mor-2~naloxone=Where naloxone works
+Then your work is not over. It is now about keeping him alive until he is ready.
+num: 29,449 | people in the United States died in 2023 with cocaine in their blood | In the same year more than half of all deaths with fentanyl also involved a stimulant such as cocaine. So the two are often found together, and many people do not know it | cocdeath25
+how: Give him naloxone as a nose spray, and show his friends how to use it. The guideline says this for everyone who uses stimulants ; Fentanyl test strips for each new powder ; Never alone. Alone, nobody can call for help ; No alcohol with it, and no cigarette in the first hours ; A break and water when it becomes hot ; Chest pain, a heart that stumbles, or one side that is weak: 911 at once, and say what he took
+This is not permission. It is the same as a seat belt: nobody wears it in order to have an accident.
+watch: After a long night with cocaine comes a fall: days of sleep, hunger, and a dark mood. Tell him about it beforehand, and ask who will be with him. If the mood does not lift within a few days, he should call.
+
+? A 30-year-old woman had chest pain after cocaine. Her EKG and three troponin values are normal, and she has been free of pain for ten hours. She wants to go home. What is right? | Ten hours later | g3@heart:normal=A healthy heart, to compare
++ She may go, with a talk about the risk, a phone number, and naloxone to take along || People like her almost never have a heart problem in the next month. Those who do have used cocaine again.
+- She has to stay for three days, because a cramp can come back at any moment || After 9 to 12 quiet hours with normal tests, this is very rare.
+- She may go, but only if she signs that she will never use any cocaine again || A signature helps nobody. She would only not come back if her chest hurts.
+- She may go with metoprolol for three months, so that her heart stays slower || It is the one tablet that could harm her if she uses cocaine again.
+
+? A 33-year-old man says after his heart attack: "I will go on using it, I know myself." What is the most helpful answer? | "I know myself" | g4@heart:normal=A healthy heart, to compare
++ "Thank you for being honest. Then let us talk about how you can stay alive" || Naloxone, test strips and never being alone save lives. And whoever is taken seriously comes back.
+- "Then I cannot do anything for you. Please come back when you are ready for it" || He may not live to see that day. There is a lot that you can do now.
+- "Then you will be dead within a year. I have seen it with many others before you" || It is not true in this form, and he knows people who are living proof of it.
+- "I did not hear that. Officially you have stopped, and I will write it down so" || The next team would choose its medicines on a lie.
+
+# Remember
+## Tell it to the night team | x:leads/cocaine~after-V2-V3-V4=His EKG after the medicines
+how: <b>Who:</b> "32 years old, 154 pounds, healthy until tonight. Smokes" ; <b>What:</b> "Cramp of the front heart artery after three hours of cocaine and six beers. Line 1.5 mm up in V2 to V4, flat again after the medicines" ; <b>Numbers:</b> "On arrival 132 and 178/104, now 104 and 142/86. Troponin 44 and rising. Temperature 100.4, measured each hour" ; <b>He received:</b> "Lorazepam, nitroglycerin, 324 mg of aspirin" ; <b>He must not have:</b> "No metoprolol" ; <b>If the pain returns:</b> "New EKG within five minutes, nitroglycerin, and a call to the catheter laboratory if the line stays up" ; <b>Open:</b> "Next troponin, ultrasound and catheter in the morning. He wants to talk"
+Say all of this outside the room or with a low voice. He told you something that could cost him his job.
+
+## Seven things to keep | g7=His heart, 3D
+<b>1.</b> Ask everyone about drugs, in private, with a reason, and without a raised eyebrow.
+<b>2.</b> Cocaine keeps the messenger of alarm in the gap. The heart needs more, and its artery gives less.
+<b>3.</b> Alcohol and cigarettes do not soften it. They make it stronger.
+<b>4.</b> Equal arms first, then aspirin.
+<b>5.</b> Calm the brain, then open the artery. No beta blocker on its own.
+<b>6.</b> A line that stays up is a clot until the catheter says something else. Heat above 104 °F needs ice water.
+<b>7.</b> The best protection is not to use it again. The second best is naloxone and a friend beside him.
+
+? A 31-year-old man has chest pain after cocaine and beer. After lorazepam and two tablets of nitroglycerin he is calm, and his pressure is 138/84. But the line in V2 to V4 is still 3 mm up, and the pain is 7 of 10. What now? | Still up | g1@heart:normal=A healthy heart, to compare
++ I call the catheter laboratory. A clot may be in the artery || Calm and a good pressure did not change line and pain. A cramp alone would have let go.
+- I wait two more hours, because cocaine stays in the blood for some time || In two hours a large part of the front wall could be dead.
+- I give a third, a fourth and a fifth tablet of nitroglycerin and then decide || Three are the limit at home and in the ambulance. Each one costs five minutes of muscle.
+- I give him more lorazepam until he sleeps, since he feels no pain in his sleep || Then the pain would be hidden, and the artery would still be closed.
+
+? A new colleague reads the chart and asks: "A heart attack with a pulse of 132, and nobody gave him metoprolol?" What do you answer? | The new colleague | g5@heart:normal=A healthy heart, to compare
++ "On purpose. After cocaine it can leave the arteries to the signal that closes them" || Lorazepam lowers the pulse from above, and nitroglycerin opens the artery. Both avoid this risk.
+- "You are right. We forgot it, and I will give him 5 mg into the vein right away" || It was not forgotten. Within hours of cocaine, other medicines come first.
+- "He is too young for it. Under the age of 40 it is not allowed for anyone" || Age has nothing to do with it. Young people take it for many reasons.
+- "He is allergic to it, and so he may never receive a beta blocker in his life" || Nobody has said anything about an allergy. The reason is what he took tonight.
+
+## Where to go from here | g1=His heart, 3D
+You have seen how a single evening can bring a healthy heart into danger, and how a calm voice and two medicines lead out of it. If you want to go on:
+<a href="/heart/?case=cocaine" target="_blank" rel="noopener">Open him in the heart simulator</a> and watch the line come down after the first medicines.
+<a href="case.html?guide=heart:prinz" target="_blank" rel="noopener">Read the lesson on a cramp without any drug</a>, which comes at four in the morning.
+<a href="case.html?guide=heart:dissection" target="_blank" rel="noopener">Read the lesson on a torn aorta</a>, the illness that you had to rule out first.
+
 === heart:stableangina | 43
 # Uphill
 @patient
