@@ -334,7 +334,7 @@ export const STUDY = {
     {when:'Mild (89.6 to 95 °F, 32 to 35 °C)', text:'Shivering, tachycardia, then slowing.'},
     {when:'Moderate (82.4 to 89.6 °F, 28 to 32 °C)', text:'Shivering stops, bradycardia, Osborn (J) waves, AF, confusion.'},
     {when:'Severe (under 82.4 °F, 28 °C)', text:'VF or asystole; rough handling can trigger VF.', set:{rhythm:'vf', hr:0, vit:{sbp:20, dbp:10}, vis:{qv:1}}}],
-    use:['Gentle handling, active rewarming (warm IV fluids, forced air, ECMO for arrest)', 'In arrest below 86 °F (30 °C): CPR, up to 3 shocks; hold drugs until 86 °F (30 °C), then double the interval until 95 °F (35 °C)'],
+    use:['Gentle handling, active rewarming (warm IV fluids, forced air, ECMO for arrest)', 'In arrest below 86 °F (30 °C): CPR, and one shock; if it fails, wait for 86 °F before shocking again (2025 AHA; the European text allows up to three)', 'Epinephrine may wait until 86 °F (30 °C); between 86 and 95 °F (30 to 35 °C) give it at double the usual interval'],
     avoid:['Treating the bradycardia with atropine or pacing (it is physiological for the temperature)', 'Declaring death before rewarming ("not dead until warm and dead")']},
 
   digoxin:{course:[
