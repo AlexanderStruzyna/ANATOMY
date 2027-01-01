@@ -539,12 +539,12 @@ export const SCEN = [
  tx:[{label:'Gentle diuresis and rate control', set:{hr:80, vit:{rr:16, hr:80, cvp:11, paop:18, pas:38, pad:18, spo2:97}}, note:'Small diuretic doses relieve congestion; overdoing it drops output in a stiff heart.'}]},
 
 {id:'peripartum', g:'Pericardium, valves and muscle', title:'Peripartum cardiomyopathy', rhythm:'stach', hr:118,
- vit:V({hr:118, sbp:96, dbp:62, spo2:89, cvp:12, pas:44, pad:26, paop:26, ci:1.9, svo2:54, rr:28}), lead:'V5', vis:{dil:[0.04, 0.06, 0.14, 0.3], kin:{lad:0.45, lcx:0.45, rca:0.5}}, view:'4ch',
+ vit:V({hr:118, sbp:96, dbp:62, spo2:89, cvp:12, pas:44, pad:26, paop:26, ci:1.9, co:3.7, svo2:54, rr:28}), lead:'V5', vis:{dil:[0.04, 0.06, 0.14, 0.3], kin:{lad:0.45, lcx:0.45, rca:0.5}}, view:'4ch',
  sum:'New heart failure in the last month of pregnancy or the first months after delivery, with an EF under 45% and no other cause. Thought to involve a cleaved prolactin fragment toxic to the endothelium and muscle. Risk factors: older maternal age, multiple pregnancy, pre-eclampsia, African ancestry.',
  find:['Breathlessness, orthopnea and edema that are easy to dismiss as normal late pregnancy', 'S3 gallop, functional MR, crackles; BNP raised', 'Dilated, globally hypokinetic LV; LV thrombus risk'],
  mgmt:['Standard HF care adjusted for pregnancy: diuretics, nitrates; hydralazine and nitrates instead of ACE inhibitors before delivery', 'After delivery: ACE inhibitor or ARB, beta blocker, MRA, SGLT2 inhibitor', 'Bromocriptine (with anticoagulation) may help recovery; anticoagulate for very low EF', 'Shock: inotropes, early mechanical support, transfer to a center with ECMO'],
  watch:['ACE inhibitors, ARBs, ARNI, MRA, SGLT2 inhibitors and warfarin are teratogenic: avoid before delivery', 'Recurrence risk in future pregnancies, especially if the EF has not recovered'],
- tx:[{label:'Diuretics, then GDMT after delivery', set:{hr:96, vit:{cvp:8, rr:18, hr:96, sbp:104, dbp:66, spo2:95, paop:18, pas:34, pad:18, ci:2.3, svo2:62}, vis:{dil:[0.02, 0.04, 0.1, 0.24], kin:{lad:0.6, lcx:0.6, rca:0.65}}}, note:'About half recover a normal EF within 6 months.'}]},
+ tx:[{label:'Diuretics, then GDMT after delivery', set:{hr:96, vit:{cvp:8, rr:18, hr:96, sbp:104, dbp:66, spo2:95, paop:18, pas:34, pad:18, ci:2.3, co:4.5, svo2:62}, vis:{dil:[0.02, 0.04, 0.1, 0.24], kin:{lad:0.6, lcx:0.6, rca:0.65}}}, note:'About half recover a normal EF within 6 months.'}]},
 
 {id:'contusion', g:'Shock and hemodynamics', title:'Blunt cardiac injury (myocardial contusion)', rhythm:'pvc', hr:112,
  vit:V({hr:112, sbp:92, dbp:58, spo2:93, cvp:14, pas:28, pad:12, paop:10, ci:2.2, svo2:58, rr:24}), lead:'II', mods:{rbbb:true}, vis:{kin:{rca:0.35}, dil:[0.08, 0.16, 0, 0], blood:1, eff:0.15}, view:'front',
