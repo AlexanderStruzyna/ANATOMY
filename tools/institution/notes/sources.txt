@@ -1455,3 +1455,21 @@ fludvvs16 | Fludrocortisone against fainting, POST 2 (J Am Coll Cardiol 2016) | 
 metovvs26 | Beta blockers against fainting after 40, POST 5 (CJC Open 2026) | https://pubmed.ncbi.nlm.nih.gov/42609753/
 vvspace21 | Pacemaker against fainting, BIOSync (Eur Heart J 2021) | https://pubmed.ncbi.nlm.nih.gov/33279955/
 vvsreview26 | From mechanism to treatment of fainting, a review (J Clin Med 2026) | https://pubmed.ncbi.nlm.nih.gov/42881822/
+amnesfall15 | A fall or a faint, and who remembers it (J Cardiovasc Med 2015) | https://pubmed.ncbi.nlm.nih.gov/24838038/
+neckmus96 | The neck muscle in carotid sinus syndrome (Circulation 1996) | https://pubmed.ncbi.nlm.nih.gov/8641031/
+neckblock17 | Numbing the neck muscle does not change the reflex (Physiol Rep 2017) | https://pubmed.ncbi.nlm.nih.gov/29038360/
+csvaso85 | Almquist, the vessels in the carotid sinus reflex (Circulation 1985) | https://pubmed.ncbi.nlm.nih.gov/3986982/
+cshist11 | Krediet, where the 3 seconds come from (Europace 2011) | https://pubmed.ncbi.nlm.nih.gov/21088002/
+csolder06 | Kerr, the carotid test in healthy older people (Arch Intern Med 2006) | https://pubmed.ncbi.nlm.nih.gov/16534037/
+csreview14 | Carotid sinus syndrome, a review (Glob Cardiol Sci Pract 2014) | https://pubmed.ncbi.nlm.nih.gov/25405171/
+npcsync23 | A faint as the first sign of throat cancer (BMC Cardiovasc Disord 2023) | https://pubmed.ncbi.nlm.nih.gov/36918774/
+vvics90 | One wire for carotid sinus syndrome, 29 people (Arch Mal Coeur 1990) | https://pubmed.ncbi.nlm.nih.gov/2106306/
+vasopill98 | Medicines that open vessels and the carotid reflex (Am Heart J 1998) | https://pubmed.ncbi.nlm.nih.gov/9704688/
+midocss05 | Midodrine in carotid sinus syndrome, 10 people (J Am Geriatr Soc 2005) | https://pubmed.ncbi.nlm.nih.gov/15667387/
+csstrip10 | Peeling the nerves off the carotid artery (Eur J Vasc Endovasc Surg 2010) | https://pubmed.ncbi.nlm.nih.gov/19828336/
+selfmass21 | Strokes after massaging his own neck (BMJ Case Rep 2021) | https://pubmed.ncbi.nlm.nih.gov/34920996/
+syncar16 | Fainting and car accidents in Denmark (JAMA Intern Med 2016) | https://pubmed.ncbi.nlm.nih.gov/26927689/
+safepace01 | SAFE PACE, a pacemaker against falls (J Am Coll Cardiol 2001) | https://pubmed.ncbi.nlm.nih.gov/11691528/
+safepace10 | SAFEPACE 2, the blinded study (Heart 2010) | https://pubmed.ncbi.nlm.nih.gov/19933747/
+exfall20 | Exercise against falls, 116 studies for the WHO (2020) | https://pubmed.ncbi.nlm.nih.gov/33239019/
+uspfall24 | US Preventive Services Task Force, preventing falls (JAMA 2024) | https://pubmed.ncbi.nlm.nih.gov/38833246/
