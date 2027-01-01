@@ -2374,7 +2374,7 @@ S.push({id: 'coldheart', sim: 'heart', lv: 'Cell', title: 'A heart in the cold, 
         c.beginPath(); c.moveTo(u * 660 - 70, 120 + i * 40); c.lineTo(u * 660 + 54, 116 + i * 40); c.stroke(); }
       tcol();
       G.label(292, 370, sh('Heat goes into the air, the wet bench and the wind', 'Heat leaves him four ways'), 270, 118, {fs: 14, col: WRM});
-      G.label(262, 524, sh('Alcohol keeps the skin vessels open, and keeps him asleep', 'Alcohol: 210 mg/dL'), 240, 576, {fs: 14, col: '#9be08a'});
+      G.label(262, 524, sh('Alcohol hides the cold, and keeps him asleep', 'Alcohol: 210 mg/dL'), 240, 576, {fs: 14, col: '#9be08a'});
       G.label2(140, 410, 'Wet clothes carry the heat away fastest of all', 120, 178, {fs: 13, col: CLD});
     } else if (n === 1) {   // ---- shivering, and the point where it stops
       const shiv = temp > 86.4 ? 1 : temp > 85.4 ? (temp - 85.4) : 0, amp = shiv * 6;
@@ -2544,7 +2544,7 @@ S.push({id: 'myxheart', sim: 'heart', lv: 'Cell', title: 'Myxedema: the hormone 
     ['A diagnostic scoring system for myxedema coma (2014)', P('24518183')],
     ['Thyroid hormone receptor at the DNA: the phospholamban gene (2010)', P('20392835')],
     ['ATA guidelines for the treatment of hypothyroidism (2014)', P('25266247')]],
-  steps: [{t: 'The store runs dry', d: '<b>What you see:</b> her thyroid on the left, scarred and shrunken by years of Hashimoto disease, and a vessel carrying thyroxine (T4). Almost all of the T4 in blood rides on carrier proteins; only a tiny free fraction can enter a cell.<br><b>Why it took months:</b> T4 lasts about a week in the body, so when she stopped her levothyroxine the level fell slowly. The calendar below follows it: at day 10 she felt only a little slower, at day 30 constipated and cold, at day 60 there is almost nothing left.<br><b>The numbers:</b> TSH <b>98 mIU/L</b>, free T4 <b>0.2 ng/dL</b>. The pituitary is shouting at a gland that cannot answer.'},
+  steps: [{t: 'The store runs dry', d: '<b>What you see:</b> her thyroid on the left, scarred and shrunken by years of Hashimoto disease, and a vessel carrying thyroxine (T4). Almost all of the T4 in blood rides on carrier proteins; only a tiny free fraction can enter a cell.<br><b>Why it took months:</b> half of the T4 in the body is still there after 9 to 10 days, so when she stopped her levothyroxine the level fell slowly. The calendar below follows it: at day 10 she felt only a little slower, at day 30 constipated and cold, at day 60 there is almost nothing left.<br><b>The numbers:</b> TSH <b>98 mIU/L</b>, free T4 <b>0.2 ng/dL</b>. The pituitary is shouting at a gland that cannot answer.'},
     {t: 'Switches in the nucleus', d: '<b>What you see:</b> one heart muscle cell. T4 is the storage form; inside the cell an enzyme takes one iodine off it and makes <b>T3</b>, the active form.<br><b>Where T3 works:</b> not on the surface. It goes into the nucleus and sits on a receptor that is already holding the DNA. With T3 on it, that receptor turns genes <b>on</b>: the calcium pump of the store (SERCA2a) and the fast form of the motor protein myosin, among others.<br><b>Her cell:</b> the receptors sit empty. An empty receptor does not simply do nothing; it actively holds those genes quiet. So she makes fewer calcium pumps and slower myosin, and every heart cell works the way the genes now tell it to.'},
     {t: 'Calcium goes home slowly', d: '<b>What you see:</b> one unit of heart muscle. Each beat, calcium floods out of the store and the filaments pull. To relax, the calcium must be pumped back, and that pump is the one her genes have stopped making enough of.<br><b>What follows:</b> the squeeze is weaker and, more noticeably, the <b>relaxation is slow</b>. The same slow relaxation shows in her ankle: the reflex kicks normally and then creeps back, which is the classic bedside sign.<br><b>On the strip:</b> <b>46 a minute</b>, small QRS complexes, flat T waves and a long QT. The slow rate is not a block in the wiring; the sinus node itself has lost its drive.'},
     {t: 'Fluid in the sac', d: '<b>What you see:</b> a large ring of fluid around the heart. Without thyroid hormone the small vessels leak a protein-rich fluid, and sugar chains in the tissues hold water; the same process puffs her face and hands.<br><b>Why it is not tamponade:</b> the fluid came over <b>months</b>. A sac filled that slowly stretches as it goes, so the pressure inside stays on the flat part of its curve. The chambers keep their shape, the right side still fills, and the top number of the blood pressure sinks by <b>less than 10 mmHg</b> on breathing in. The same volume arriving in an hour would kill her.<br><b>What it does do:</b> it muffles the heart sounds, and with the low voltage of myxedema it makes the QRS small in every lead. It is not drained for its size alone.'},
@@ -2579,17 +2579,21 @@ S.push({id: 'myxheart', sim: 'heart', lv: 'Cell', title: 'Myxedema: the hormone 
           for (let k = 0; k < keep; k++) G.dot(Pp[0] - 12 + k * 12, Pp[1], 5, T4C, 5, .95); }
         for (let i = 0; i < 3; i++) { const u = ((G.t * .16 + i / 3) % 1), Pp = G.along(VS, u);
           if (i / 3 < left) G.dot(Pp[0], Pp[1] + 26, 6, T4C, 7, .9); } }
-      { const days = [0, 10, 30, 60], mk = cl((since - .4) / 4);
-        for (let i = 0; i < 4; i++) { const x = 34 + i * 144, hgt = [1, .72, .34, .06][i];
+      { const days = [0, 10, 30, 60], pct = [1, .48, .12, .01], mk = cl((since - .4) / 4);
+        c.fillStyle = 'rgba(10,14,20,.85)'; c.beginPath(); c.roundRect(292, 374, 300, 32, 9); c.fill();
+        c.strokeStyle = 'rgba(143,184,255,.5)'; c.lineWidth = 1.2; c.stroke(); G.taken(288, 370, 308, 40);
+        G.text(442, 396, 'Half of the T4 is gone after 9 to 10 days', {fs: 13, col: T4C, raw: 1});
+        for (let i = 0; i < 4; i++) { const x = 34 + i * 144, hgt = pct[i], col = i > 2 ? '#ff7a6a' : i > 1 ? '#ffb03a' : T4C;
           c.fillStyle = 'rgba(10,14,20,.85)'; c.beginPath(); c.roundRect(x, 420, 124, 150, 12); c.fill();
           c.strokeStyle = mk * 3 >= i ? 'rgba(255,215,106,.8)' : 'rgba(150,170,190,.3)'; c.lineWidth = mk * 3 >= i ? 2.4 : 1.2; c.stroke();
-          G.text(x + 62, 444, 'Day ' + days[i], {fs: 14, col: '#cfdbe4', raw: 1});
-          c.fillStyle = 'rgba(255,255,255,.1)'; c.fillRect(x + 44, 458, 36, 96);
-          c.fillStyle = i > 2 ? '#ff7a6a' : i > 1 ? '#ffb03a' : T4C; c.fillRect(x + 44, 458 + 96 * (1 - hgt), 36, 96 * hgt);
+          G.text(x + 62, 442, 'Day ' + days[i], {fs: 14, col: '#cfdbe4', raw: 1});
+          c.fillStyle = 'rgba(255,255,255,.1)'; c.fillRect(x + 44, 452, 36, 86);
+          c.fillStyle = col; c.fillRect(x + 44, 452 + 86 * (1 - hgt), 36, Math.max(3, 86 * hgt));
+          G.text(x + 62, 562, Math.round(hgt * 100) + '%', {fs: 15, col: col, raw: 1});
           G.taken(x - 4, 414, 132, 162); } }
       G.label(132, 168, sh('Hashimoto: the gland is scarred and cannot answer', 'The gland is scarred'), 210, 72, {fs: 14, col: '#ff9a8a'});
       G.label(300, 322, sh('Almost all T4 rides on carrier proteins', 'T4 rides on carriers'), 330, 242, {fs: 14, col: T4C});
-      G.label2(300, 348, 'Only the free part can enter a cell', 300, 396, {fs: 13, col: T4C});
+      G.label2(300, 348, 'Only the free part can enter a cell', 134, 396, {fs: 13, col: T4C});
     } else if (n === 1) {   // ---- T4 to T3, and the switch at the DNA
       c.fillStyle = '#3a2430'; c.beginPath(); c.roundRect(20, 96, 572, 420, 44); c.fill();
       c.strokeStyle = '#e8c0a8'; c.lineWidth = 8; c.stroke();
@@ -2768,7 +2772,7 @@ S.push({id: 'myxheart', sim: 'heart', lv: 'Cell', title: 'Myxedema: the hormone 
       for (let k = 0; k < 10; k++) { const tt = D.at + (Math.floor(el / per) - k) * per; if (tt > 0) beats.push({t: tt, p: 1}); }
       G.ecg(620, 44, 356, 180, beats, n === 5 ? 'EKG: 64 a minute, and the QRS is taller' : n === 2 ? 'EKG: 46 a minute, flat T, long QT' :
         n === 3 ? 'EKG: a small QRS in every lead' : n === 4 ? 'EKG: 46 a minute, and no fever with it' : 'EKG: 46 a minute, low and flat'); }
-    const rows = n === 0 ? [['TSH 98 mIU/L, free T4 0.2 ng/dL', rd], ['She stopped her levothyroxine', am], ['T4 lasts about a week in the body', wt], ['Day 60: almost nothing left', am]]
+    const rows = n === 0 ? [['TSH 98 mIU/L, free T4 0.2 ng/dL', rd], ['She stopped her levothyroxine', am], ['Half the T4 is gone in 9 to 10 days', wt], ['Day 60: almost nothing left', am]]
       : n === 1 ? [['T4 becomes T3 inside the cell', wt], ['T3 works at the DNA, not at the surface', wt], ['Her receptors sit empty', rd], ['Calcium pump and fast myosin stay quiet', am]]
       : n === 2 ? [['46 a minute, 102/76', rd], ['Small QRS, flat T, long QT', am], ['Calcium goes back into the store slowly', wt], ['The ankle reflex creeps back', wt]]
       : n === 3 ? [['A large ring of fluid in the sac', am], ['It grew over months, and the sac stretched', wt], ['The chambers keep their shape', g1], ['The top number falls under 10 mmHg', g1]]
@@ -3234,6 +3238,236 @@ S.push({id: 'neckgauge', sim: 'heart', lv: 'Organ', title: 'The gauge in his nec
       : n === 3 ? [['The brainstem answers along the vagus', rd], ['The sinus node goes silent', rd], ['A pause of 5.2 seconds', rd], ['Three seconds from the razor to the floor', am]]
       : n === 4 ? [['The second answer: the vessels open', am], ['They stay open after the heart restarts', rd], ['78/46, then creeping up', rd], ['Measured apart from the pause on his test', wt]]
       : [['A dual chamber pacemaker', g1], ['The same press: longest gap 1 second', g1], ['The vessels still open a little', am], ['104/60, then 128/72', g1]];
+    G.readout(620, 262, 356, G.clean ? rows.slice(0, 3) : rows, 15); }});
+
+S.push({id: 'silentnerve', sim: 'heart', lv: 'Cell', title: 'The nerve ending that never answers', zin: 'myo-ap', zout: 'body',
+  kw: /orthostat|standing.{0,20}(press|dizzy)|parkinson.{0,20}(press|faint)|midodrine|autonomic failure/i,
+  src: [['Cardiac sympathetic denervation and the stages of Parkinson disease (2008)', P('18442129')],
+    ['Tyrosine hydroxylase and alpha-synuclein in chronic autonomic failure (2018)', P('29396794')],
+    ['Midodrine in neurogenic orthostatic hypotension: a placebo-controlled study (1993)', P('7687093')],
+    ['Splanchnic venous compression for orthostatic hypotension (2016)', P('27271310')]],
+  steps: [{t: 'Lying flat', d: '<b>What you see:</b> him lying down, with his blood spread evenly along him, and one small artery of his belly beside him. That artery is half tightened, which is where a small artery normally sits: never fully open, never shut.<br><b>His numbers lying down:</b> <b>146/82</b>, pulse <b>76</b>. That pressure is <b>high</b>, and that is part of this illness rather than a separate one. Nerves that cannot adjust the vessels leave them over-tightened when he is flat, which is why the head of his bed is raised and why no midodrine is given near bedtime.<br><b>The background:</b> six years of Parkinson disease, and tamsulosin started two months ago for his prostate.'},
+    {t: 'He stands up', d: '<b>What you see:</b> the moment he gets up. Blood has weight, and standing hands about <b>700 mL</b> of it to the veins of his belly and legs within seconds. The splanchnic veins of the belly hold most of it; this is why knee-high stockings alone do so little.<br><b>What a working body does next:</b> inside one or two heartbeats it tightens those veins and the small arteries, and speeds the heart a little. Nothing is lost.<br><b>What happens to him:</b> <b>104/60</b> after a minute, and his vision grays at the edges.'},
+    {t: 'The order is sent', d: '<b>What you see:</b> the sensing half of the reflex, which works perfectly in him. The stretch sensors in his neck feel the pressure fall and send <b>fewer</b> signals up. The brainstem reads that correctly and writes the right order: tighten the vessels.<br><b>Where the order goes:</b> down the spinal cord, out to a chain of relay stations beside the spine, and on along thin nerves to every small artery and vein of the belly and legs.<br><b>Where it fails:</b> at the very end. The order is sent. Nothing answers it.'},
+    {t: 'Inside the ending', d: '<b>What you see:</b> the last millimetre of that nerve, swollen against the muscle of a vessel wall, and this is where his illness lives.<br><b>Inside the ending:</b> clumps of <b>alpha-synuclein</b>, the same protein that clumps in the brain in Parkinson disease. It clumps in these peripheral nerve endings too. The machinery that makes and packs norepinephrine is largely gone with it: there are hardly any full vesicles left, and when the order arrives almost nothing is released.<br><b>On the muscle opposite:</b> the <b>alpha-1 receptors</b> that would have caught it. Some of them are plugged by his <b>tamsulosin</b>, which was prescribed for his prostate and blocks exactly this receptor. The vessel stays wide.'},
+    {t: 'The heart, half empty', d: '<b>What you see:</b> his heart with much less blood coming back to it. The muscle is normal and squeezes normally; there is simply less in it, so each beat carries less and the pressure falls further. <b>88/52</b> after three minutes.<br><b>The clue in the pulse:</b> <b>82</b>. A healthy person losing 58 mmHg would be running at 110 or more. His rose by 6 beats for a fall of 58, about 0.1 beats per mmHg; under 0.5 points to failing nerves rather than an empty circulation.<br><b>Why even the heart will not answer:</b> the same protein clumps in the sympathetic endings on the heart itself. In Parkinson disease these endings are lost early, often before the movement problems are obvious.'},
+    {t: 'Something to fill the gap', d: '<b>What you see:</b> the same receptor, no longer plugged: his tamsulosin was stopped, and a urologist can offer something that does not open vessels.<br><b>Midodrine</b> is swallowed as a prodrug and turned in the blood into the active form drawn here. It sits directly on the alpha-1 receptor and does the job the missing nerve signal would have done: the muscle shortens and the vessel narrows. It lasts about four hours, which is why it is taken in the morning and early afternoon and never within four hours of lying down.<br><b>The binder</b> presses the belly, where most of the pooled blood sits, and pushes it back toward the heart.<br><b>Standing: 122/72, pulse 78.</b> The aim is to stand up safely, not a perfect number.'}],
+  draw(G) { const c = G.ctx, T = G.TAU, D = this.D = this.D || {step: -1, at: 0};
+    if (D.step !== G.step) { D.step = G.step; D.at = G.t; } const since = G.t - D.at, n = G.step, el = since,
+      cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lp = (a, b, u) => a + (b - a) * u, beats = [],
+      sh = (a, b) => G.narrow ? b : a, NRV = '#f0e2b4', SYN = '#c86ab0', NE = '#8fd0ff', MID = '#6cf09a';
+    G.bg('#131820', '#05060a');
+
+    if (n === 0) {   // ---- lying flat, and the blood spread along him
+      c.fillStyle = '#2a3240'; c.beginPath(); c.roundRect(34, 232, 560, 34, 10); c.fill();   // the bed
+      c.strokeStyle = '#3c4858'; c.lineWidth = 2; c.stroke();
+      c.strokeStyle = '#46566f'; c.lineWidth = 74; c.lineCap = 'round';   // trunk
+      c.beginPath(); c.moveTo(168, 176); c.lineTo(336, 180); c.stroke();
+      c.lineWidth = 46; c.beginPath(); c.moveTo(336, 186); c.lineTo(470, 196); c.stroke();   // thighs
+      c.lineWidth = 34; c.beginPath(); c.moveTo(470, 196); c.lineTo(566, 204); c.stroke();   // lower legs
+      c.lineWidth = 22; c.beginPath(); c.moveTo(204, 214); c.quadraticCurveTo(280, 244, 344, 224); c.stroke();   // arm
+      c.lineWidth = 34; c.beginPath(); c.moveTo(130, 178); c.lineTo(170, 176); c.stroke();   // neck
+      c.fillStyle = '#c89a82'; c.beginPath(); c.arc(96, 172, 36, 0, T); c.fill();
+      c.fillStyle = '#6a5a4a'; c.beginPath(); c.arc(96, 166, 36, Math.PI * .92, Math.PI * 2.02); c.fill();
+      c.fillStyle = '#3a2a22'; c.beginPath(); c.arc(84, 176, 3.4, 0, T); c.fill();
+      c.fillStyle = '#20282f'; c.fillRect(0, 266, 610, 10);
+      for (let i = 0; i < 14; i++) { const x = 164 + (i % 7) * 26, y = 164 + Math.floor(i / 7) * 30;   // blood, inside him
+        G.rbc(x + Math.sin(G.t * .6 + i) * 5, y, 10, i, '#8e1a22', .9); }
+      for (let i = 0; i < 4; i++) G.rbc(352 + i * 30 + Math.sin(G.t * .6 + i) * 4, 188, 9, i + 7, '#8e1a22', .9);
+      for (let i = 0; i < 3; i++) G.rbc(486 + i * 28 + Math.sin(G.t * .6 + i) * 4, 200, 8, i + 2, '#8e1a22', .9);
+      { c.fillStyle = 'rgba(8,14,20,.9)'; c.beginPath(); c.roundRect(40, 300, 256, 240, 14); c.fill();
+        c.strokeStyle = 'rgba(159,179,194,.4)'; c.lineWidth = 1.4; c.stroke(); G.taken(34, 294, 268, 252);
+        G.text(168, 330, sh('ONE SMALL ARTERY OF HIS BELLY', 'A BELLY ARTERY'), {fs: 12, col: '#9fb3c2', raw: 1});
+        G.artery(168, 424, 76, .45, {seed: 4});
+        G.text(168, 522, sh('Half tightened, as it should be', 'Half tightened'), {fs: 14, col: '#cfdbe4', raw: 1}); }
+      { c.fillStyle = 'rgba(10,14,20,.85)'; c.beginPath(); c.roundRect(330, 300, 250, 240, 14); c.fill();
+        c.strokeStyle = 'rgba(255,176,58,.5)'; c.lineWidth = 1.4; c.stroke(); G.taken(324, 294, 262, 252);
+        G.text(455, 334, 'LYING DOWN', {fs: 13, col: '#9fb3c2', raw: 1});
+        G.text(455, 388, '146/82', {fs: 30, col: am, raw: 1});
+        G.text(455, 430, 'pulse 76', {fs: 18, col: '#cfdbe4', raw: 1});
+        if (!G.narrow) { G.text(455, 486, 'High when he is flat:', {fs: 13, col: am, raw: 1});
+          G.text(455, 510, 'part of the same illness', {fs: 13, col: am, raw: 1}); }
+        else G.text(455, 492, 'High when flat', {fs: 14, col: am, raw: 1}); }
+      G.label2(330, 180, 'Blood spread evenly along him', 330, 86, {fs: 13, col: '#ff9a8a'});
+    } else if (n === 1) {   // ---- he stands, and 700 mL sinks
+      const sink = cl((since - .5) / 3.4);
+      c.strokeStyle = '#46566f'; c.lineWidth = 52; c.lineCap = 'round';
+      c.beginPath(); c.moveTo(156, 120); c.lineTo(156, 290); c.stroke();
+      c.lineWidth = 34; c.beginPath(); c.moveTo(150, 290); c.lineTo(140, 480); c.stroke();
+      c.beginPath(); c.moveTo(166, 290); c.lineTo(182, 480); c.stroke();
+      c.fillStyle = '#c89a82'; c.beginPath(); c.arc(156, 74, 32, 0, T); c.fill();
+      c.fillStyle = '#6a5a4a'; c.beginPath(); c.arc(156, 68, 32, Math.PI * .95, Math.PI * 2.05); c.fill();
+      c.fillStyle = '#20282f'; c.fillRect(0, 504, 610, 12);
+      { c.fillStyle = G.rgba('#7a1a38', .35 + sink * .45); c.beginPath(); c.ellipse(158, 268, 54, 46, 0, 0, T); c.fill();
+        c.strokeStyle = G.rgba('#c86a8a', .6); c.lineWidth = 2.5; c.stroke();
+        for (let i = 0; i < 9; i++) { const u = cl(sink * 1.4 - i * .1); if (u <= 0) continue;
+          G.rbc(126 + (i % 3) * 32, lp(168, 252 + (i % 3) * 10, u), 10, i, '#6a2a58', .9); }
+        for (let i = 0; i < 8; i++) { const u = cl(sink * 1.2 - i * .12); if (u <= 0) continue;
+          G.rbc(i % 2 ? 146 - i : 172 + i, lp(300, 340 + i * 17, u), 9, i + 3, '#6a2a58', .85); } }
+      for (let i = 0; i < 4; i++) { const u = (G.t * .4 + i / 4) % 1; G.arrow(240, lp(150, 400, u), 240, lp(176, 426, u), '#7aa8d8', 4, .7); }
+      { c.fillStyle = 'rgba(8,14,20,.9)'; c.beginPath(); c.roundRect(284, 150, 168, 210, 14); c.fill();
+        c.strokeStyle = 'rgba(159,179,194,.4)'; c.lineWidth = 1.4; c.stroke(); G.taken(278, 144, 180, 222);
+        G.text(368, 180, 'WHAT SINKS', {fs: 12, col: '#9fb3c2', raw: 1});
+        c.fillStyle = 'rgba(255,255,255,.1)'; c.fillRect(342, 198, 52, 120);
+        c.fillStyle = '#6a2a58'; c.fillRect(342, 318 - 120 * sink, 52, 120 * sink);
+        c.strokeStyle = 'rgba(255,255,255,.35)'; c.lineWidth = 1.4; c.strokeRect(342, 198, 52, 120);
+        G.text(368, 344, Math.round(700 * sink) + ' mL', {fs: 18, col: '#c86a8a', raw: 1}); }
+      { c.fillStyle = 'rgba(10,14,20,.85)'; c.beginPath(); c.roundRect(284, 386, 296, 154, 14); c.fill();
+        c.strokeStyle = 'rgba(255,122,106,.5)'; c.lineWidth = 1.4; c.stroke(); G.taken(278, 380, 308, 166);
+        G.text(432, 420, sh('STANDING, AFTER ONE MINUTE', 'AFTER ONE MINUTE'), {fs: 12, col: '#9fb3c2', raw: 1});
+        G.text(432, 476, '104/60', {fs: 30, col: rd, raw: 1});
+        G.text(432, 514, sh('and his vision grays', 'vision grays'), {fs: 14, col: am, raw: 1}); }
+      G.label(158, 268, sh('Most of it waits in the veins of the belly', 'Most of it in the belly'), 170, 596 - 28, {fs: 14, col: '#c86a8a'});
+    } else if (n === 2) {   // ---- the order is written, and sent
+      c.fillStyle = '#c8a890'; c.beginPath(); c.ellipse(118, 112, 64, 50, -.16, 0, T); c.fill();
+      c.fillStyle = '#b89480'; c.beginPath(); c.roundRect(90, 142, 52, 74, 18); c.fill();
+      G.text(118, 48, 'BRAINSTEM', {fs: 12, col: '#9fb3c2', raw: 1});
+      { c.fillStyle = '#c06a70'; c.beginPath(); c.ellipse(240, 146, 26, 40, .2, 0, T); c.fill();   // the sensor in his neck
+        c.fillStyle = '#5a0e16'; c.beginPath(); c.ellipse(240, 146, 15, 28, .2, 0, T); c.fill();
+        c.strokeStyle = NRV; c.lineWidth = 3;
+        for (let i = 0; i < 6; i++) { const a = -1.2 + i * .42; c.beginPath();
+          c.moveTo(240 + Math.cos(a) * 24, 146 + Math.sin(a) * 38); c.lineTo(240 + Math.cos(a) * 38, 146 + Math.sin(a) * 52); c.stroke(); }
+        const NU = [[216, 130], [178, 116], [150, 112]];
+        c.strokeStyle = NRV; c.lineWidth = 7; c.beginPath();
+        for (let i = 0; i <= 14; i++) { const Pp = G.along(NU, i / 14); c.lineTo(Pp[0], Pp[1]); } c.stroke();
+        if ((el * .5) % 1 < .16) { const Pp = G.along(NU, ((el * .5) % 1) / .16); G.dot(Pp[0], Pp[1], 6, '#ffd76a', 7, .9); }
+        G.text(256, 206, sh('Fewer signals from the neck', 'Fewer signals'), {fs: 13, col: NRV, w: 240}); }
+      { c.fillStyle = '#e4d8c0'; c.beginPath(); c.roundRect(96, 216, 42, 330, 16); c.fill();   // the spinal cord in its column
+        c.fillStyle = '#d0c4a8'; for (let i = 0; i < 8; i++) { c.beginPath(); c.roundRect(90, 226 + i * 40, 54, 30, 7); c.fill();
+          c.strokeStyle = 'rgba(120,108,88,.5)'; c.lineWidth = 1.4; c.stroke(); }
+        c.fillStyle = '#f0e6d0'; c.fillRect(110, 216, 14, 330);
+        const run = (el * .5) % 1;
+        if (run > .16 && run < .62) G.dot(117, lp(216, 470, (run - .16) / .46), 8, '#ffd76a', 9, 1);
+        G.text(118, 576, 'Spinal cord', {fs: 13, col: '#9c9280', raw: 1}); }
+      { for (let i = 0; i < 3; i++) { const y = 300 + i * 80;   // the chain beside the spine, and a thin nerve out
+          c.fillStyle = NRV; c.beginPath(); c.ellipse(186, y, 22, 17, 0, 0, T); c.fill();
+          c.strokeStyle = 'rgba(150,134,102,.7)'; c.lineWidth = 1.6; c.stroke();
+          c.strokeStyle = NRV; c.lineWidth = 4; c.beginPath(); c.moveTo(144, y - 4); c.lineTo(166, y); c.stroke(); }
+        c.strokeStyle = NRV; c.lineWidth = 4; c.beginPath(); c.moveTo(186, 300); c.lineTo(186, 460); c.stroke();
+        const NO = [[206, 380], [300, 392], [400, 404], [470, 414]];
+        c.strokeStyle = NRV; c.lineWidth = 6; c.beginPath();
+        for (let i = 0; i <= 18; i++) { const Pp = G.along(NO, i / 18); c.lineTo(Pp[0], Pp[1]); } c.stroke();
+        const run = (el * .5) % 1;
+        if (run > .62) { const Pp = G.along(NO, cl((run - .62) / .3)); G.dot(Pp[0], Pp[1], 7, '#ffd76a', 8, 1); }
+        G.text(300, 350, sh('Out to every small artery and vein', 'Out to the vessels'), {fs: 13, col: NRV, w: 300}); }
+      G.artery(520, 414, 64, .45, {seed: 6});
+      { c.fillStyle = 'rgba(10,14,20,.85)'; c.beginPath(); c.roundRect(330, 490, 256, 86, 12); c.fill();
+        c.strokeStyle = 'rgba(255,122,106,.5)'; c.lineWidth = 1.4; c.stroke(); G.taken(324, 484, 268, 98);
+        G.text(458, 524, 'The order is sent.', {fs: 16, col: '#cfdbe4', raw: 1});
+        G.text(458, 554, 'Nothing answers it.', {fs: 16, col: rd, raw: 1}); }
+      G.label2(118, 112, 'The brainstem writes the right order', 200, 72, {fs: 13, col: '#ffd76a'});
+    } else if (n === 3) {   // ---- the ending itself: clumps inside, plugged receptors opposite
+      const fire = (el * .45) % 1;
+      c.fillStyle = '#e8dcc4'; c.beginPath();   // the swollen ending
+      c.moveTo(20, 96); c.lineTo(180, 96); c.bezierCurveTo(300, 96, 330, 140, 330, 208);
+      c.bezierCurveTo(330, 276, 260, 300, 176, 300); c.lineTo(20, 300); c.closePath(); c.fill();
+      c.strokeStyle = '#b8a880'; c.lineWidth = 3; c.stroke();
+      for (let i = 0; i < 7; i++) { const x = 70 + (i % 4) * 66, y = 136 + Math.floor(i / 4) * 72;   // alpha-synuclein clumps
+        c.save(); c.translate(x, y); c.rotate(hash(i) * T);
+        c.strokeStyle = SYN; c.lineWidth = 5; c.lineCap = 'round';
+        for (let k = 0; k < 5; k++) { c.beginPath();
+          for (let q = 0; q <= 12; q++) c.lineTo(-24 + q * 4, Math.sin(q * 1.1 + k * 1.7) * 11 + k * 4 - 8); c.stroke(); }
+        c.restore(); }
+      for (let i = 0; i < 3; i++) { const x = 250 - i * 16, y = 236 + i * 22;   // the few vesicles that are left
+        c.fillStyle = 'rgba(143,208,255,.25)'; c.beginPath(); c.arc(x, y, 15, 0, T); c.fill();
+        c.strokeStyle = NE; c.lineWidth = 2.5; c.stroke();
+        for (let k = 0; k < 2; k++) G.dot(x - 5 + k * 10, y, 4, NE, 4, .9); }
+      { const sent = fire < .2; if (sent) for (let i = 0; i < 2; i++) G.dot(lp(300, 330, fire / .2), 300 + i * 14, 4, NE, 5, 1 - fire / .2); }
+      c.fillStyle = '#8e4450'; c.beginPath(); c.roundRect(20, 372, 570, 150, 36); c.fill();   // the muscle cell of the wall
+      c.strokeStyle = '#d8949a'; c.lineWidth = 4; c.stroke();
+      for (let i = 0; i < 20; i++) { c.strokeStyle = 'rgba(255,198,188,.14)'; c.lineWidth = 3; c.beginPath();
+        c.moveTo(40 + i * 28, 378); c.lineTo(30 + i * 28, 516); c.stroke(); }
+      c.fillStyle = '#51306f'; c.beginPath(); c.ellipse(120, 446, 34, 18, 0, 0, T); c.fill();
+      for (let i = 0; i < 6; i++) { const x = 120 + i * 80, plug = i % 2 === 1;   // alpha-1 receptors, some plugged
+        c.fillStyle = '#e8c0a8'; c.beginPath(); c.roundRect(x - 20, 356, 40, 32, 9); c.fill();
+        c.fillStyle = '#3a2430'; c.beginPath(); c.roundRect(x - 8, 356, 16, 18, 5); c.fill();
+        if (plug) { c.fillStyle = '#7fb0ff'; c.beginPath(); c.roundRect(x - 11, 348, 22, 22, 7); c.fill();
+          c.strokeStyle = '#cfe4ff'; c.lineWidth = 1.6; c.stroke(); } }
+      G.text(396, 468, sh('The muscle stays long: the vessel stays wide', 'It stays long: the vessel stays wide'), {fs: 15, col: rd, w: 330});
+      G.label(120, 170, sh('Clumps of alpha-synuclein fill the ending', 'Alpha-synuclein clumps'), 210, 64, {fs: 14, col: SYN});
+      G.label(250, 236, sh('Hardly any norepinephrine left to send', 'Almost nothing left to send'), 300, 330, {fs: 13, col: NE});
+      G.label2(200, 356, 'Alpha-1 receptors, some plugged by tamsulosin', 330, 560, {fs: 13, col: '#7fb0ff'});
+    } else if (n === 4) {   // ---- the heart: normal muscle, too little in it, and its own nerves quiet
+      const ph = (G.t * 82 / 60) % 1, sq = ph < .34 ? Math.sin(ph / .34 * Math.PI) : 0;
+      { c.save(); c.translate(216, 296); c.scale(1.5, 1.5); c.rotate(.16);
+        c.strokeStyle = '#9c2a36'; c.lineWidth = 22; c.lineCap = 'round';
+        c.beginPath(); c.moveTo(-4, -64); c.quadraticCurveTo(14, -118, -42, -124); c.stroke();
+        c.strokeStyle = '#4a6a9a'; c.lineWidth = 18;
+        c.beginPath(); c.moveTo(-34, -70); c.quadraticCurveTo(-64, -102, -98, -88); c.stroke();
+        c.fillStyle = G.mix('#7a1c28', '#a03a46', sq); c.beginPath(); c.ellipse(-30, -56, 40, 30, -.2, 0, T); c.fill();
+        c.beginPath(); c.ellipse(36, -54, 33, 27, .2, 0, T); c.fill();
+        c.fillStyle = G.mix('#8e2430', '#c05060', sq); c.beginPath();
+        c.moveTo(-62, -30); c.bezierCurveTo(-92, 44, -38, 112, 8, 92); c.bezierCurveTo(62, 70, 78, -8, 52, -42); c.closePath(); c.fill();
+        c.strokeStyle = 'rgba(240,170,158,.35)'; c.lineWidth = 3; c.stroke();
+        c.save(); c.beginPath(); c.ellipse(-2, 22, 44 - sq * 16, 54 - sq * 16, .1, 0, T); c.clip();
+        c.fillStyle = '#3a060c'; c.fillRect(-60, -40, 120, 140);
+        c.fillStyle = '#9c1a26'; c.fillRect(-60, 22 + 54 * .44, 120, 140); c.restore();
+        c.strokeStyle = '#f0a89a'; c.lineWidth = 4; c.beginPath(); c.ellipse(-2, 22, 44 - sq * 16, 54 - sq * 16, .1, 0, T); c.stroke();
+        c.setLineDash([5, 6]); c.strokeStyle = G.rgba(SYN, .75); c.lineWidth = 3;   // its own endings, quiet
+        for (let i = 0; i < 4; i++) { c.beginPath(); c.moveTo(-70 + i * 34, -34 + i * 14); c.lineTo(-40 + i * 34, 24 + i * 12); c.stroke(); }
+        c.setLineDash([]); c.restore(); }
+      G.text(216, 466, sh('Normal muscle, normal squeeze, less in it', 'Normal muscle, less in it'), {fs: 15, col: '#ff9a8a', w: 380});
+      { c.fillStyle = 'rgba(10,14,20,.85)'; c.beginPath(); c.roundRect(388, 110, 202, 172, 14); c.fill();
+        c.strokeStyle = 'rgba(255,122,106,.5)'; c.lineWidth = 1.4; c.stroke(); G.taken(382, 104, 214, 184);
+        G.text(489, 144, sh('AFTER THREE MINUTES', 'AT THREE MINUTES'), {fs: 12, col: '#9fb3c2', raw: 1});
+        G.text(489, 196, '88/52', {fs: 30, col: rd, raw: 1});
+        G.text(489, 240, 'pulse only 82', {fs: 16, col: am, raw: 1}); }
+      { const X = 388, Y = 530, W = 202, H = 180;
+        c.fillStyle = 'rgba(8,14,20,.9)'; c.fillRect(X, Y - H, W, H); G.taken(X - 6, Y - H - 24, W + 12, H + 30);
+        c.strokeStyle = 'rgba(159,179,194,.4)'; c.lineWidth = 1.4; c.strokeRect(X, Y - H, W, H);
+        G.text(X + W / 2, Y - H + 22, sh('BEATS PER mmHg LOST', 'BEATS PER mmHg'), {fs: 12, col: '#9fb3c2', raw: 1});
+        for (let i = 0; i < 2; i++) { const v = i ? .1 : .6, y = Y - 92 + i * 58;
+          c.fillStyle = 'rgba(255,255,255,.1)'; c.fillRect(X + 16, y, 170, 22);
+          c.fillStyle = i ? rd : g1; c.fillRect(X + 16, y, 170 * cl(v / .8), 22);
+          G.text(X + 16, y - 14, i ? 'Him: 0.1' : 'Healthy: over 0.5', {fs: 13, col: i ? rd : g1, al: 'left', raw: 1}); }
+        G.text(X + W / 2, Y - 18, sh('Under 0.5: failing nerves', 'Under 0.5: nerves'), {fs: 13, col: am, raw: 1}); }
+      G.label2(180, 256, 'Its own sympathetic endings are quiet too', 190, 92, {fs: 13, col: SYN});
+    } else {   // ---- the receptor filled from outside, and a belt on the belly
+      const on = cl((since - .8) / 2.6);
+      c.fillStyle = '#8e4450'; c.beginPath(); c.roundRect(20, 300, 420, 150 + on * 40, 36); c.fill();
+      c.strokeStyle = '#d8949a'; c.lineWidth = 4; c.stroke();
+      for (let i = 0; i < 15; i++) { c.strokeStyle = 'rgba(255,198,188,.16)'; c.lineWidth = 3; c.beginPath();
+        c.moveTo(40 + i * 27, 306); c.lineTo(30 + i * 27, 444 + on * 40); c.stroke(); }
+      c.fillStyle = '#51306f'; c.beginPath(); c.ellipse(110, 372, 34, 18, 0, 0, T); c.fill();
+      for (let i = 0; i < 5; i++) { const x = 104 + i * 80;
+        c.fillStyle = '#e8c0a8'; c.beginPath(); c.roundRect(x - 20, 284, 40, 32, 9); c.fill();
+        c.fillStyle = '#3a2430'; c.beginPath(); c.roundRect(x - 8, 284, 16, 18, 5); c.fill();
+        if (on > .2 + i * .1) { c.fillStyle = MID; c.beginPath(); c.roundRect(x - 11, 276, 22, 22, 7); c.fill();
+          c.strokeStyle = '#dff6e6'; c.lineWidth = 1.6; c.stroke(); G.glow(x, 290, 36, MID, .2); }
+        else { const u = cl((on - i * .1) / .2); G.dot(x, lp(180, 286, u), 9, MID, 8, .9); } }
+      for (let i = 0; i < 3; i++) { const x = 160 + i * 110, u = cl((since - .3) / 1.4);   // the plugs leaving
+        if (u < 1) { c.fillStyle = G.rgba('#7fb0ff', 1 - u); c.beginPath(); c.roundRect(x - 11, lp(276, 150, u), 22, 22, 7); c.fill(); } }
+      G.text(230, 390, sh('The muscle shortens: the vessel narrows', 'It shortens: the vessel narrows'), {fs: 15, col: MID, w: 380});
+      { c.strokeStyle = '#46566f'; c.lineWidth = 34; c.lineCap = 'round';   // him, with the binder
+        c.beginPath(); c.moveTo(512, 112); c.lineTo(512, 236); c.stroke();
+        c.lineWidth = 22; c.beginPath(); c.moveTo(506, 236); c.lineTo(498, 340); c.stroke();
+        c.beginPath(); c.moveTo(518, 236); c.lineTo(530, 340); c.stroke();
+        c.fillStyle = '#c89a82'; c.beginPath(); c.arc(512, 84, 22, 0, T); c.fill();
+        c.fillStyle = '#6a5a4a'; c.beginPath(); c.arc(512, 80, 22, Math.PI * .95, Math.PI * 2.05); c.fill();
+        c.fillStyle = 'rgba(200,170,120,.85)'; c.beginPath(); c.roundRect(478, 186, 70, 46, 10); c.fill();
+        c.strokeStyle = '#8a7450'; c.lineWidth = 2.5; c.stroke();
+        for (let i = 0; i < 3; i++) { c.beginPath(); c.moveTo(478, 196 + i * 14); c.lineTo(548, 196 + i * 14); c.stroke(); }
+        G.arrow(474, 209, 494, 209, '#e0c878', 4); G.arrow(552, 209, 532, 209, '#e0c878', 4);
+        G.text(512, 270, sh('A binder on the belly', 'A binder'), {fs: 13, col: '#e0c878', raw: 1}); }
+      { c.fillStyle = 'rgba(10,14,20,.85)'; c.beginPath(); c.roundRect(452, 420, 144, 134, 12); c.fill();
+        c.strokeStyle = 'rgba(95,224,138,.5)'; c.lineWidth = 1.4; c.stroke(); G.taken(446, 414, 156, 146);
+        G.text(524, 452, 'STANDING', {fs: 12, col: '#9fb3c2', raw: 1});
+        G.text(524, 496, '122/72', {fs: 24, col: g1, raw: 1});
+        G.text(524, 532, 'pulse 78', {fs: 16, col: g1, raw: 1}); }
+      G.label(216, 284, sh('Midodrine sits where the signal should have landed', 'Midodrine sits on the receptor'), 230, 92, {fs: 14, col: MID});
+      G.label2(160, 200, 'The tamsulosin plugs are gone', 150, 156, {fs: 13, col: '#7fb0ff'});
+    }
+    // ---------------------------------------------------------------- the strip
+    { const hr = [76, 81, 82, 82, 82, 78][n], per = 60 / hr;
+      for (let k = 0; k < 12; k++) { const tt = D.at + (Math.floor((G.t - D.at) / per) - k) * per; if (tt > 0) beats.push({t: tt, p: 1}); }
+      G.ecg(620, 44, 356, 180, beats, ['EKG: 76 a minute, lying flat', 'EKG: 81 a minute after one minute up',
+        'EKG: 82 a minute: the rise that should be 30 is 6', 'EKG: 82 a minute, unchanged', 'EKG: 82 a minute, with 88/52', 'EKG: 78 a minute, standing at 122/72'][n]); }
+    const rows = n === 0 ? [['Lying flat: 146/82, pulse 76', wt], ['High when he lies down: the same illness', am], ['His small arteries sit half tightened', wt], ['Parkinson disease for six years', wt]]
+      : n === 1 ? [['He stands up', wt], ['About 700 mL sinks into belly and legs', am], ['104/60 after one minute', rd], ['His vision grays at the edges', rd]]
+      : n === 2 ? [['Fewer signals from the sensors in his neck', am], ['The brainstem writes the right order', wt], ['Down the cord, out along thin nerves', wt], ['The order is sent. Nothing answers it.', rd]]
+      : n === 3 ? [['Clumps of alpha-synuclein fill the ending', rd], ['Hardly any norepinephrine left to send', rd], ['Tamsulosin plugs some of the receptors', am], ['The vessel stays wide', rd]]
+      : n === 4 ? [['88/52 after three minutes', rd], ['Pulse only 82: 6 beats for a fall of 58', rd], ['0.1 a beat per mmHg, under 0.5', am], ['Its own endings are quiet too', am]]
+      : [['Tamsulosin stopped: the plugs are gone', g1], ['Midodrine sits on the receptor itself', g1], ['A binder holds the belly', g1], ['Standing 122/72, pulse 78', g1]];
     G.readout(620, 262, 356, G.clean ? rows.slice(0, 3) : rows, 15); }});
 
 })();
