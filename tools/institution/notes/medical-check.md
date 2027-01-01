@@ -129,3 +129,23 @@ no source was found or read, and places where the simulator and the text could d
   simulator, so "12 + 9 = 21 mm" shows what the simulator draws.
 - Shock, pressures, cardiac index, SVR and SvO2 come from the simulator.
 - The close-up of the cell joints (heart/desmosome) says two things without a source: a small sample from the inside can look normal, and less epinephrine means fewer early beats.
+
+
+## heart:hypoca (choir director, low calcium after his thyroid was removed), PR 647, 2027-01-01
+No clinician has reviewed these pages. Points without a source that was read:
+- Usual laboratory ranges, the correction of calcium for albumin (0.8 for each 1 g/dL), "about half of the calcium clings to proteins".
+- The position of the hand in carpal spasm, the explanation of the cuff test (nerves without fresh blood become more irritable), and that the cuff test should be done once only.
+- The first steps in stridor after a neck operation (sit up, oxygen, emergency team, IV calcium), the table of three emergencies, and opening the wound at the bedside.
+- The look-alikes except the ones with a code (low magnesium alone, hungry bones, tetanus, stroke).
+- Ondansetron, haloperidol and some antibiotics as medicines that lengthen the QT interval (well known, no source cited on the page).
+- That calcium carbonate needs stomach acid and citrate does not, and that carbonate with a meal is the way out.
+- The day plan for the tablets (only the four hours between calcium and levothyroxine have a source), splitting calcium into doses, the lower edge of the normal range as the goal.
+- The care of the vein: large forearm vein, looking every hour, leaving the tube in after a leak, drawing fluid back, an antidote.
+- Magnesium: no dose is given on the page ("as ordered"). That bones and kidneys respond poorly to PTH without magnesium has no source here.
+- When he may go home, the list when to call, the bracelet, directing without singing in the first weeks.
+- The record gives no weight, no dose of levothyroxine, no time of the first cramps, and does not say how long he has taken omeprazole. The pages say so or leave it out.
+Points to weigh:
+- The first dose is given as 1 to 2 g over ten minutes (British guidance). 2 g in ten minutes is exactly the fastest rate that the US label allows.
+- The repeat infusion recipe (100 mL of 10% in 1 liter at 50 to 100 mL an hour) is British as well, and its dose per hour does not use his weight.
+- The survey on the Chvostek sign found it more often with a higher calcium. The page says that the sign proves little, and that the blood test decides.
+- PubMed 42791097 (bleeding and low calcium) counts events before discharge, and its two percentages come from people with and without a bleed.

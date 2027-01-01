@@ -108,6 +108,9 @@ like: hypocalc | low calcium | hungry bone | hypopara | parathyroid | thyroidect
 like: blocker => The overdose keeps many of these gates shut. More calcium outside pushes harder through the gates that still open.
 like: magnesium (drip|toxicity) => Magnesium looks like calcium and stands in its way at this gate. Extra calcium pushes it aside. That makes calcium the antidote.
 
+= cav-2~lowca | The gate for calcium in the heart | The gate is open. The less calcium (white) comes through, the later it closes.
+see: This is the gate for <b>calcium</b> in the wall of a heart muscle cell, drawn from its real structure. It opens with every beat, and the small white balls of calcium stream through its middle into the cell. What has come in helps to close the gate again. With little calcium outside, less comes in, the gate closes late, and the heart cell stays switched on longer.
+
 = cav-2~magnesium | Magnesium stands in the way here | This is the gate for calcium. Magnesium stands in its way, and less calcium gets in.
 see: This is a gate for <b>calcium</b> in the wall of a muscle cell. Calcium (the small white balls) streams in, and that is the order to squeeze. Magnesium looks so much like calcium that it stands in the way at this gate. Less calcium gets in, and the muscle lets go.
 on: magnesium
