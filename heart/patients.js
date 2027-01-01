@@ -743,7 +743,7 @@ orthohypo:{who:'76-year-old man, retired high school band teacher, with Parkinso
  img:'ECG: sinus rhythm, no block. Echo last year normal.'},
 pots:{who:'22-year-old woman, barista and evening college student',
  story:'For 8 months, since a viral illness, her heart races and her head feels foggy when she stands behind the counter. Showers are the worst. She has sat down on the floor to avoid fainting, and has cut her work hours by half.',
- hx:'Migraine. Very flexible joints as a child dancer. No medicines. Was told twice that it was anxiety.',
+ hx:'Migraine. Very flexible joints as a child dancer. No medicines. Was told twice that it was anxiety. 5 ft 6 in (168 cm), 128 lb (58 kg).',
  ex:'Lying 10 minutes: pulse 76, BP 114/70. Standing: pulse 112 at 2 minutes and 124 at 8 minutes, BP 112/74. Feet turn purple when she stands. Heart and lungs normal.',
  labs:'Hemoglobin 13.2 g/dL, ferritin 28 ng/mL, TSH 1.9 mIU/L, morning cortisol normal, pregnancy test negative.',
  img:'ECG: sinus tachycardia 118 standing, otherwise normal. Echo normal. 24-hour monitor: sinus rhythm throughout, pulse 58 asleep.'},
