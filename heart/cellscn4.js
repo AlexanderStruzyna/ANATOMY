@@ -8992,4 +8992,304 @@ S.push({id: 'nightcramp', sim: 'heart', lv: 'Cell', title: 'The cramp at four in
   }
 });
 
+S.push({id: 'wrongdoor', sim: 'heart', lv: 'Organ', title: 'The wrong door: a left artery that starts at the right pocket',
+  zin: 'myo-ap', zout: 'organ',
+  kw: /anomalous|wrong sinus|aaoca|intramural|unroof|sinus of valsalva|between the great arteries|slit|athlete collapse/i,
+  src: [['27 young athletes who died suddenly of an artery from the wrong pocket: 23 of them the left artery from the right pocket, every one during or right after hard exertion, with resting and exercise EKGs normal in all who had them', P('10807452')],
+    ['The stretch inside the aortic wall is flattened from the side, and the flattening gets worse in systole (ultrasound from inside the artery)', P('12947211')],
+    ['61 repairs: the stretch inside the wall measured 5 to 6 mm, and 93% went back to sport with no restriction', P('33541731')],
+    ['63 unroofings in children, median age 13 years, with no deaths from the operation', P('29246546')],
+  ],
+  steps: [{t: 'The right door', d: '<b>What you see:</b> an aorta cut open and seen from above, the way a surgeon sees it. Three pockets sit above the three leaflets of the valve. In almost everybody the left artery leaves the <b>left pocket</b> through a <b>round mouth</b>, straight out of the wall, and the right artery leaves the right pocket.<br><b>What to do:</b> hold this picture beside his. Everything that is dangerous about his heart is the difference between this door and that one.'},
+    {t: 'His door', d: '<b>What you see:</b> his left artery starts at the <b>right pocket</b>, next to the right artery. Its mouth is a <b>slit</b> rather than a circle, it leaves at a sharp angle instead of straight out, and the first stretch runs <b>inside the wall of the aorta</b> before it comes out and passes through the gap between the aorta and the lung artery.<br><b>What to do:</b> four things make it dangerous and they come together: the wrong pocket, the slit, the sharp angle and the stretch inside the wall. The same artery from the left pocket with a round mouth would be harmless.'},
+    {t: 'Sitting still', d: '<b>What you see:</b> at a pulse of <b>58</b> the aorta is quiet. The stretch inside the wall is narrow, flattened from the side, but the heart is asking for little and enough blood gets through. His EKG, his echo and even his treadmill test are normal.<br><b>What to do:</b> this is why he passed every test. A normal resting and exercise EKG does not rule this out: in 27 athletes who died of it, every test done in life was normal.'},
+    {t: 'The last sprint', d: '<b>What you see:</b> a pulse near <b>195</b>. With every beat the aorta swells and presses the flat stretch shut inside its own wall, and the lung artery swells against it from the other side. The pauses between beats, when the left side is fed, have shrunk to about a tenth of a second. The inner layer of the left ventricle runs short, and the rhythm breaks up into <b>fibrillation</b>.<br><b>What to do:</b> this is why it happens at full effort and not in the clinic. Ultrasound from inside the artery shows the flattening is there all the time and gets worse with each squeeze.'},
+    {t: 'Ten steps past the line', d: '<b>What you see:</b> no pulse. A teammate\u2019s hands on his chest within half a minute, an AED on at two minutes and <b>one shock at three</b>, and the rhythm comes back at <b>112</b> a minute with a pressure of <b>104/66</b>.<br><b>What to do:</b> hard, fast, uninterrupted compressions and the first shock as early as anyone can fetch it. Everything that follows, the CT and the operation, only happens because those two things happened first.'},
+    {t: 'The roof comes off', d: '<b>What you see:</b> the wall shared by the artery and the aorta is cut open from inside. The slit becomes a <b>wide mouth</b> that now opens in the left pocket, the stretch inside the wall is gone, and the <b>hinge of the valve is left untouched</b>.<br><b>What to do:</b> in 61 repairs the stretch inside the wall measured 5 to 6 mm, and 93 of every 100 went back to sport with no restriction. A stress test at three months comes first, then a gradual return.'},
+  ],
+  draw(G) { const c = G.ctx, T = G.TAU, D = this.D = this.D || {step: -1, at: 0};
+    if (D.step !== G.step) { D.step = G.step; D.at = G.t; }
+    const since = G.t - D.at, n = G.step, sh = (a, b) => G.narrow ? b : a,
+      cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lp = (a, b, u) => a + (b - a) * u;
+    G.bg('#151b24', '#070b10');
+    const LB = (x, y, t, lx, ly, o = {}) => G.label(x, y, t, lx, ly, G.clean ? Object.assign({}, o, {fs: (o.fs || 15) * 1.32}) : o);
+    const AOW = '#a03a44', AOL = '#230a0e', SIN = '#4e141c', CUSP = '#d2b9a4', ART = '#c4444c', ARTL = '#2a0b0f',
+      PAW = '#5a6ea8', PAL = '#161e38', PALE = '#cbb0a8', BLADE = '#cfd9e2';
+    const panel = (x, y, w, lines, ttl, col) => { const h = 22 + lines.length * 22 + (ttl ? 16 : 0);
+      c.fillStyle = 'rgba(8,16,22,.92)'; c.beginPath(); c.roundRect(x, y, w, h, 10); c.fill(); G.taken(x, y, w, h);
+      c.strokeStyle = G.rgba(col, .5); c.lineWidth = 1.5; c.stroke();
+      if (ttl) G.text(x + 12, y + 22, ttl, {al: 'left', fs: 12, col: col, raw: 1});
+      lines.forEach(([s, cc], i) => G.text(x + 12, y + (ttl ? 48 : 26) + i * 22, s, {al: 'left', fs: 13, col: cc || wt, raw: 1}));
+      return h; };
+    const tagt = (px, py, t, col, al, fs) => { const f = fs || 12,
+      bw = t.length * f * (G.clean ? .76 : .56) + 14, bh = f * (G.clean ? 1.5 : 1.25) + 8,
+      bx = al === 'right' ? px - bw + 7 : al === 'left' ? px - 7 : px - bw / 2;
+      c.fillStyle = 'rgba(6,12,18,.9)'; c.beginPath(); c.roundRect(bx, py - bh + 6, bw, bh, 6); c.fill();
+      G.text(px, py, t, {al: al, fs: f, col: col, raw: 1}); };
+    const hrs = [62, 62, 58, 195, 112, 80], hr = hrs[n];
+    const cyc = (G.t * hr / 60) % 1, beat = cyc < .34 ? Math.sin(cyc / .34 * Math.PI) : 0;
+    // the aorta cut open and seen from above, the lung artery beside it
+    const root = (cx, cy, R, o = {}) => {
+      const sw = R * .2, aR = -2.094, aL = 2.094, aN = 0,                       // right, left and third pocket
+        P = (a, r) => [cx + Math.cos(a) * r, cy + Math.sin(a) * r],
+        swell = 1 + (o.sw || 0) * beat, RR = R * swell, RRi = (R - sw) * swell,
+        scal = a => RRi * (1 + .085 * Math.cos(3 * (a - aN)));                  // the three pockets bulge outward
+      if (o.pa) { const pr = R * .84 * (1 + (o.sw || 0) * beat * 1.2), pc = P(Math.PI, R * 2.02);
+        c.fillStyle = PAW; c.beginPath(); c.arc(pc[0], pc[1], pr, 0, T); c.fill();
+        c.fillStyle = PAL; c.beginPath(); c.arc(pc[0], pc[1], pr * .82, 0, T); c.fill();
+        c.strokeStyle = G.rgba('#9fb3c2', .45); c.lineWidth = 1.4; c.beginPath(); c.arc(pc[0], pc[1], pr, 0, T); c.stroke();
+        o.paC = pc; o.paR = pr; }
+      c.fillStyle = AOW; c.beginPath(); c.arc(cx, cy, RR, 0, T); c.fill();       // the wall of the aorta, cut across
+      c.strokeStyle = '#6d2028'; c.lineWidth = 2; c.stroke();
+      c.beginPath();                                                             // the inside, scalloped into three pockets
+      for (let i = 0; i <= 160; i++) { const a = i / 160 * T, r = scal(a); c.lineTo(cx + Math.cos(a) * r, cy + Math.sin(a) * r); }
+      c.closePath(); c.fillStyle = SIN; c.fill();
+      c.fillStyle = AOL; c.beginPath(); c.arc(cx, cy, RRi * .84, 0, T); c.fill();
+      const CA = RRi * .84;                                                      // the cusps hang inside the pockets
+      const cusp = (a) => { const a0 = a - 1.047 + .06, a1 = a + 1.047 - .06, m = P(a, CA * -.5);
+        c.beginPath(); const p0 = P(a0, CA); c.moveTo(p0[0], p0[1]);
+        c.quadraticCurveTo(m[0], m[1], P(a1, CA)[0], P(a1, CA)[1]);
+        c.arc(cx, cy, CA, a1, a0, true); c.closePath();
+        const gp = P(a, CA * .5), g = c.createRadialGradient(gp[0], gp[1], CA * .05, gp[0], gp[1], CA * 1.1);
+        g.addColorStop(0, CUSP); g.addColorStop(1, G.mix(CUSP, '#5a3c31', .5));
+        c.fillStyle = g; c.fill(); c.strokeStyle = '#6b4a3e'; c.lineWidth = 2; c.stroke();
+        c.strokeStyle = G.rgba('#fff0e2', .5); c.lineWidth = 1.4; c.beginPath();       // the free edge
+        c.moveTo(p0[0], p0[1]); c.quadraticCurveTo(m[0], m[1], P(a1, CA)[0], P(a1, CA)[1]); c.stroke(); };
+      for (const a of [aR, aL, aN]) cusp(a);
+      c.strokeStyle = G.rgba('#ffd9a0', .8); c.lineWidth = 2.6;                  // the three hinges
+      for (const a of [aR + 1.047, aL + 1.047, aN + 1.047]) { const p = P(a, RRi * .88), q = P(a, RR - sw * .2);
+        c.beginPath(); c.moveTo(p[0], p[1]); c.lineTo(q[0], q[1]); c.stroke(); }
+      const mouth = (a, slit) => { const p = P(a, scal(a) + R * .03);
+        c.save(); c.translate(p[0], p[1]); c.rotate(a);
+        c.fillStyle = '#12050a'; c.beginPath(); c.ellipse(0, 0, R * .1, slit ? R * .026 : R * .1, 0, 0, T); c.fill();
+        c.strokeStyle = slit ? '#ffb03a' : '#ffd0c8'; c.lineWidth = 2.6; c.stroke();
+        if (!slit) { c.strokeStyle = G.rgba('#ffd0c8', .35); c.lineWidth = 1.4;
+          c.beginPath(); c.ellipse(0, 0, R * .135, R * .135, 0, 0, T); c.stroke(); }
+        c.restore(); return p; };
+      const tube = (pts, w, col) => { for (const pass of [0, 1]) { c.strokeStyle = pass ? ARTL : (col || ART);
+          c.lineWidth = pass ? Math.max(1.6, w - R * .06) : w; c.lineCap = 'round'; c.lineJoin = 'round';
+          c.beginPath(); c.moveTo(pts[0][0], pts[0][1]);
+          for (let i = 1; i < pts.length - 1; i++) { const mx = (pts[i][0] + pts[i + 1][0]) / 2, my = (pts[i][1] + pts[i + 1][1]) / 2;
+            c.quadraticCurveTo(pts[i][0], pts[i][1], mx, my); }
+          c.lineTo(pts[pts.length - 1][0], pts[pts.length - 1][1]); c.stroke(); } };
+      const out = {cx, cy, R: RR, Ri: RRi, P, sw};
+      out.rca = mouth(-2.62, 0);                                                 // the right artery, from the right pocket
+      tube([out.rca, P(-2.5, RR + R * .3), P(-2.26, RR + R * .66)], R * .14);
+      if (!o.anom) {
+        out.lm = mouth(aL - .1, 0);                                              // the usual left artery
+        const e = P(aL - .1, RR + R * .34);
+        tube([out.lm, e], R * .16);
+        tube([e, P(aL + .3, RR + R * .66), P(aL + .42, RR + R * 1.0)], R * .12);
+        tube([e, P(aL - .5, RR + R * .62), P(aL - .66, RR + R * .96)], R * .12);
+        out.lad = P(aL + .42, RR + R * 1.0); out.cxb = P(aL - .66, RR + R * .96);
+      } else {
+        const sq = cl(o.sq || 0), cut = cl(o.cut || 0), A0 = 3.44, A1 = 2.86;     // the stretch inside the wall
+        c.save(); c.beginPath(); c.arc(cx, cy, RR, 0, T); c.clip();
+        const rr = RRi + sw * .46;
+        c.strokeStyle = '#ff9a8a'; c.lineWidth = R * .15 * lp(1, 1.3, cut);
+        c.beginPath(); c.arc(cx, cy, rr, A1 - .05, A0 + .05, false); c.stroke();
+        c.strokeStyle = ARTL; c.lineWidth = R * .115 * lp(1, .22, sq) * lp(1, 2.6, cut);
+        c.beginPath(); c.arc(cx, cy, rr, A1 - .05, A0 + .05, false); c.stroke();
+        if (!cut) { c.strokeStyle = G.rgba('#ffd9d4', .65); c.lineWidth = 1.6; c.setLineDash([6, 5]);   // the roof over it
+          c.beginPath(); c.arc(cx, cy, rr + R * .1, A1 - .1, A0 + .1, false); c.stroke(); c.setLineDash([]); }
+        c.restore();
+        out.mid = P(Math.PI, RRi + sw * .42);
+        out.lm = cut ? mouth(2.96, 0) : mouth(A0 + .08, 1);
+        const ex = P(A1, RR + R * .02);
+        tube([ex, P(A1 - .16, RR + R * .3), P(A1 - .34, RR + R * .6)], R * .15 * lp(1, .55, sq * .8));
+        tube([P(A1 - .34, RR + R * .6), P(A1 - .64, RR + R * .88), P(A1 - .8, RR + R * 1.16)], R * .12);
+        tube([P(A1 - .34, RR + R * .6), P(A1 + .1, RR + R * .86), P(A1 + .24, RR + R * 1.12)], R * .12);
+        out.lad = P(A1 - .8, RR + R * 1.16); out.cxb = P(A1 + .24, RR + R * 1.12);
+        out.gap = P(Math.PI - .02, RR + R * .34);
+      }
+      if (o.flow) { const k = o.flow === 2 ? 3 : 6;
+        for (let i = 0; i < k; i++) { const u = ((G.t * .5 + i / k) % 1),
+            a = o.anom ? lp(2.86, 2.1, u) : lp(aL - .1, aL + .35, u), r = RR + R * (.06 + u * .95), p = P(a, r);
+          G.rbc(p[0], p[1], R * .055, i, '#d2232c', .95); } }
+      return out; };
+    // a slice across the stretch that runs inside the aortic wall
+    const slice = (x, y, r, sq, ttl) => {
+      c.fillStyle = '#0d1116'; c.beginPath(); c.arc(x, y, r, 0, T); c.fill();
+      c.strokeStyle = G.rgba('#9fb3c2', .5); c.lineWidth = 1.5; c.stroke(); G.taken(x - r, y - r, r * 2, r * 2 + 30);
+      c.save(); c.beginPath(); c.arc(x, y, r, 0, T); c.clip();
+      c.fillStyle = PAW; c.fillRect(x - r, y - r, r * 2, r * .42);                       // the lung artery on the other side
+      c.fillStyle = AOW; c.fillRect(x - r, y - r * .46, r * 2, r * .92);                 // the wall of the aorta, cut
+      c.fillStyle = AOL; c.fillRect(x - r, y + r * .46, r * 2, r * .6);                  // the inside of the aorta
+      c.strokeStyle = '#6d2028'; c.lineWidth = 1.4;
+      c.beginPath(); c.moveTo(x - r, y - r * .46); c.lineTo(x + r, y - r * .46);
+      c.moveTo(x - r, y + r * .46); c.lineTo(x + r, y + r * .46); c.stroke();
+      c.fillStyle = ART; c.beginPath(); c.ellipse(x, y, r * .36 * lp(1, 1.5, sq), r * .36 * lp(1, .16, sq), 0, 0, T); c.fill();
+      c.fillStyle = ARTL; c.beginPath(); c.ellipse(x, y, r * .23 * lp(1, 1.6, sq), r * .23 * lp(1, .12, sq), 0, 0, T); c.fill();
+      if (sq > .5) { c.fillStyle = rd; for (const sg of [-1, 1]) { c.beginPath();
+        c.moveTo(x, y + sg * r * .12); c.lineTo(x - r * .11, y + sg * r * .33);
+        c.lineTo(x + r * .11, y + sg * r * .33); c.closePath(); c.fill(); } }
+      c.restore();
+      tagt(x, y + r + 22, ttl, sq > .5 ? rd : '#9fb3c2', 'center', 12); };
+    // his own strip: fibrillation, one shock, then a rhythm again
+    const arrest = (x, y, w, h) => { const SHK = 5.4, REST = 6.3, cy6 = since % 14,
+      gq = (d, cc2, s2) => Math.exp(-((d - cc2) * (d - cc2)) / (2 * s2 * s2)),
+      val = t => { if (t < 0) return 0;
+        if (t < SHK) return .34 * Math.sin(t * 16.4) + .2 * Math.sin(t * 25.7 + 1.2) + .12 * Math.sin(t * 39 + .4);
+        if (t < SHK + .07) return 1.1;
+        if (t < REST) return .02 * Math.sin(t * 8);
+        const per = 60 / 112, d = (t - REST) % per;
+        return .12 * gq(d, .05, .022) + 1.02 * gq(d, .2, .009) - .2 * gq(d, .162, .012) - .22 * gq(d, .228, .014) + .22 * gq(d, .37, .042); };
+      G.screen(x, y, w, h, u => val(cy6 - (1 - u) * 3.3),
+        G.narrow ? (cy6 < SHK ? 'EKG II, no pulse' : cy6 < REST ? 'EKG II, one shock' : 'EKG II, 112/min')
+          : cy6 < SHK ? 'EKG (II): fibrillation, and no pulse' : cy6 < REST ? 'EKG (II): one shock at three minutes'
+            : 'EKG (II): back at 112 a minute'); };
+    const RX = sh(396, 424), RY = sh(232, 250), RAD = sh(112, 122);
+
+    if (n === 0) {
+      const R = root(RX, RY, RAD, {pa: 1, flow: 1});
+      LB(R.lm[0], R.lm[1], sh('A round mouth in the left pocket', 'Round mouth, left pocket'),
+        sh(30, 30), sh(74, 70), {col: g1, fs: 14});
+      LB(R.rca[0], R.rca[1], sh('The right artery, out of the right pocket', 'The right artery'),
+        sh(330, 330), sh(74, 70), {col: wt, fs: 14});
+      G.label2(R.cx + R.Ri * .6, R.cy, 'The third pocket: no artery', 330, 560, {col: '#cfdbe4'});
+      if (R.paC) tagt(R.paC[0], R.paC[1] + 6, sh('THE LUNG ARTERY', 'LUNG ARTERY'), '#b9c6ea', 'center', 12);
+      if (!G.clean) panel(26, 470, 560, [['Three pockets sit above the three leaflets of the valve', wt],
+        ['The left artery leaves the left pocket through a round mouth, straight out of the wall', g1],
+        ['The right artery leaves the right pocket; the third pocket has none', wt],
+        ['Hold this picture beside his: every difference matters', '#9fb3c2']], 'THE RIGHT DOOR', g1);
+    }
+    else if (n === 1) {
+      const R = root(RX, RY, RAD, {pa: 1, anom: 1, sq: .55, flow: 1});
+      LB(R.lm[0], R.lm[1], sh('His left artery starts here, at the right pocket', 'Starts at the right pocket'),
+        sh(30, 30), sh(74, 70), {col: am, fs: 14});
+      LB(R.mid[0], R.mid[1], sh('The first stretch runs inside the aortic wall', 'Inside the aortic wall'),
+        sh(330, 330), sh(74, 70), {col: rd, fs: 14});
+      if (R.gap) LB(R.gap[0], R.gap[1], sh('Then out through the gap beside the lung artery', 'Through the gap'),
+        sh(30, 30), sh(560, 556), {col: '#b9c6ea', fs: 14});
+      if (!G.clean) panel(26, 470, 560, [['The wrong pocket: his left artery starts beside the right one', am],
+        ['A slit, not a round mouth, and a sharp angle instead of straight out', am],
+        ['A first stretch that runs inside the wall of the aorta itself', rd],
+        ['The same artery from the left pocket, with a round mouth, would be harmless', '#9fb3c2']], 'FOUR THINGS, TOGETHER', am);
+    }
+    else if (n === 2) {
+      const R = root(RX, RY, RAD, {pa: 1, anom: 1, sq: .55, flow: 1, sw: .015});
+      slice(sh(150, 130), sh(446, 470), sh(84, 88), .55, sh('Cut across: narrow, and open', 'Narrow, and open'));
+      LB(R.mid[0], R.mid[1], sh('Narrow, and enough gets through at 58 a minute', 'Enough gets through'),
+        sh(30, 30), sh(74, 70), {col: g1, fs: 14});
+      if (!G.clean) panel(270, 470, 316, [['Pulse 58: the aorta is quiet', g1],
+        ['EKG, echo and treadmill all normal', g1],
+        ['In 27 athletes who died of this,', '#9fb3c2'],
+        ['every test done in life was normal', rd]], 'SITTING STILL', g1);
+    }
+    else if (n === 3) {
+      const R = root(RX, RY, RAD, {pa: 1, anom: 1, sq: lp(.55, .97, beat), flow: 2, sw: .085});
+      slice(sh(150, 130), sh(430, 454), sh(82, 86), lp(.55, .97, beat), sh('At full effort: pressed shut', 'Pressed shut'));
+      LB(R.mid[0], R.mid[1], sh('Every beat swells the aorta and presses it shut', 'Swells and presses it shut'),
+        sh(30, 30), sh(74, 70), {col: rd, fs: 14});
+      { const bx = sh(240, 250), by = sh(450, 480), bw = sh(346, 330);              // how little time is left to fill
+        c.fillStyle = 'rgba(8,16,22,.92)'; c.beginPath(); c.roundRect(bx, by, bw, 96, 10); c.fill(); G.taken(bx, by, bw, 96);
+        c.strokeStyle = G.rgba(am, .5); c.lineWidth = 1.5; c.stroke();
+        G.text(bx + 12, by + 22, sh('THE PAUSE THAT FEEDS THE LEFT SIDE', 'THE PAUSE'), {al: 'left', fs: 12, col: am, raw: 1});
+        const bar = (yy, frac, col, lab) => { c.fillStyle = 'rgba(255,255,255,.08)'; c.fillRect(bx + 12, yy, bw - 24, 14);
+          c.fillStyle = col; c.fillRect(bx + 12, yy, (bw - 24) * frac, 14);
+          G.text(bx + 14, yy + 30, lab, {al: 'left', fs: 12, col: col, raw: 1}); };
+        bar(by + 32, .92, g1, sh('at 58 a minute: 0.68 seconds', '58/min: 0.68 s'));
+        bar(by + 68, .16, rd, sh('at 195 a minute: 0.12 seconds', '195/min: 0.12 s')); }
+      if (!G.clean) panel(26, sh(98, 98), sh(180, 180), [['Pulse 195', rd], ['The aorta swells', rd],
+        ['The lung artery too', rd], ['The inner layer runs short', rd]], 'THE LAST SPRINT', rd);
+    }
+    else if (n === 4) {
+      const cy2 = since % 14, vf = cy2 < 5.4, hx = sh(250, 270), hy = sh(232, 240), s = sh(1.35, 1.5),
+        jx = vf ? Math.sin(G.t * 41) * 2.6 : 0, jy = vf ? Math.cos(G.t * 37) * 2.6 : 0;
+      { c.fillStyle = 'rgba(38,48,58,.5)'; c.beginPath();                           // his chest, to press on
+        c.roundRect(hx - 190 * s, hy - 128 * s, 360 * s, 268 * s, [70 * s, 70 * s, 34 * s, 34 * s]); c.fill();
+        c.strokeStyle = G.rgba('#9fb3c2', .3); c.lineWidth = 1.5; c.stroke(); }
+      const sil = () => { c.beginPath(); c.moveTo(hx - 84 * s + jx, hy - 44 * s + jy);
+        c.bezierCurveTo(hx - 80 * s, hy - 112 * s, hx + 8 * s, hy - 118 * s, hx + 40 * s, hy - 72 * s);
+        c.bezierCurveTo(hx + 92 * s, hy - 36 * s, hx + 80 * s, hy + 56 * s, hx + 14 * s, hy + 106 * s);
+        c.bezierCurveTo(hx - 44 * s, hy + 76 * s, hx - 98 * s, hy + 26 * s, hx - 84 * s + jx, hy - 44 * s + jy); c.closePath(); };
+      c.fillStyle = vf ? '#6d2129' : '#8a2733'; sil(); c.fill();
+      c.save(); sil(); c.clip();
+      c.fillStyle = '#2a0b10'; c.beginPath();                                      // the two cavities
+      c.ellipse(hx - 14 * s, hy - 4 * s, 40 * s, 58 * s, -.12, 0, T); c.fill();
+      c.beginPath(); c.ellipse(hx + 44 * s, hy - 12 * s, 22 * s, 44 * s, .2, 0, T); c.fill();
+      c.strokeStyle = G.rgba('#ffb9b0', .3); c.lineWidth = 2; c.beginPath();
+      c.moveTo(hx + 18 * s, hy - 74 * s); c.lineTo(hx + 4 * s, hy + 72 * s); c.stroke();
+      if (vf) { c.strokeStyle = G.rgba('#ffd0c8', .45); c.lineWidth = 2.4;          // fibrillation: no wave, only quiver
+        for (let i = 0; i < 40; i++) { const a = hash(i) * T, r0 = (18 + hash(i + 7) * 96) * s,
+            px = hx + Math.cos(a) * r0 * .78, py = hy + Math.sin(a) * r0 * .78, w2 = 5 + hash(i + 3) * 7,
+            an = hash(i + 11) * T + Math.sin(G.t * 17 + i) * .9;
+          c.beginPath(); c.moveTo(px - Math.cos(an) * w2, py - Math.sin(an) * w2);
+          c.lineTo(px + Math.cos(an) * w2, py + Math.sin(an) * w2); c.stroke(); } }
+      else { c.strokeStyle = 'rgba(255,190,180,.16)'; c.lineWidth = 2;
+        for (let i = 0; i < 9; i++) { const yy = hy - 96 * s + i * 26 * s;
+          c.beginPath(); c.moveTo(hx - 96 * s, yy); c.lineTo(hx + 96 * s, yy + 10 * s); c.stroke(); } }
+      c.restore(); c.strokeStyle = G.rgba('#cfdbe4', .45); c.lineWidth = 1.5; sil(); c.stroke();
+      { const pad = (px, py, lab) => { c.fillStyle = '#dfe9f0'; c.beginPath(); c.roundRect(px - 26, py - 19, 52, 38, 8); c.fill();
+          c.strokeStyle = '#8fd8ff'; c.lineWidth = 2; c.stroke();
+          c.strokeStyle = G.rgba('#8fd8ff', .7); c.lineWidth = 3; c.beginPath();
+          c.moveTo(px, py + (lab ? -19 : 19)); c.lineTo(px + (lab ? -34 : 34), py + (lab ? -54 : 48)); c.stroke(); };
+        pad(hx - 132 * s, hy - 66 * s, 1); pad(hx + 112 * s, hy + 52 * s, 0);
+        tagt(hx - 132 * s - 34, hy - 66 * s - 62, 'AED', '#8fd8ff', 'center', 12); }
+      if (cy2 > 5.2 && cy2 < 5.9) { c.strokeStyle = '#ffe07a'; c.lineWidth = 5; c.globalAlpha = cl((5.9 - cy2) / .6);
+        c.beginPath(); c.arc(hx, hy, 160 * s * cl((cy2 - 5.2) / .3), 0, T); c.stroke(); c.globalAlpha = 1; }
+      { const press = cy2 < 5.2 || (cy2 > 6.3 && cy2 < 7.6), dep = press ? Math.max(0, Math.sin(G.t * 11.5)) * 18 : 0;
+        if (press) { const px = hx - 4 * s, py = hy - 116 * s + dep;               // a teammate's hands
+          c.fillStyle = '#e8c8a8'; c.beginPath(); c.ellipse(px, py, 36, 21, -.18, 0, T); c.fill();
+          c.beginPath(); c.ellipse(px + 11, py - 21, 33, 20, -.18, 0, T); c.fill();
+          c.strokeStyle = '#a8845e'; c.lineWidth = 1.6; c.stroke();
+          tagt(px, py - 46, sh('110 a minute, and let the chest come all the way back', 'Hands, 110 a minute'),
+            '#ffd9a0', 'center', 12); } }
+      tagt(hx, hy + 150 * s, vf ? sh('Fibrillation: no pulse at all', 'No pulse') : sh('A rhythm again: 112 a minute, 104/66', '112 a minute'),
+        vf ? rd : g1, 'center', 13);
+      { const tx = sh(26, 24), ty = sh(476, 500), tw = sh(560, 566);                // the clock
+        c.fillStyle = 'rgba(8,16,22,.92)'; c.beginPath(); c.roundRect(tx, ty, tw, 76, 10); c.fill(); G.taken(tx, ty, tw, 76);
+        c.strokeStyle = G.rgba('#8fd8ff', .5); c.lineWidth = 1.5; c.stroke();
+        c.strokeStyle = G.rgba('#9fb3c2', .5); c.lineWidth = 2;
+        c.beginPath(); c.moveTo(tx + 44, ty + 44); c.lineTo(tx + tw - 44, ty + 44); c.stroke();
+        const mark = (u, lab, clk, col, on) => { const px = tx + 44 + (tw - 88) * u;
+          c.fillStyle = on ? col : G.rgba(col, .35); c.beginPath(); c.arc(px, ty + 44, on ? 9 : 5, 0, T); c.fill();
+          G.text(px, ty + 28, lab, {fs: 12, col: on ? col : G.rgba(col, .6), raw: 1});
+          G.text(px, ty + 66, clk, {fs: 11, col: '#9fb3c2', raw: 1}); };
+        mark(0, sh('collapse', 'down'), '0:00', rd, cy2 < 1);
+        mark(1 / 3, sh('hands on', 'hands'), '0:30', am, cy2 >= .6 && cy2 < 5.2);
+        mark(2 / 3, 'AED', '2:00', '#8fd8ff', cy2 >= 4 && cy2 < 5.2);
+        mark(1, sh('one shock', 'shock'), '3:00', g1, cy2 >= 5.2); }
+    }
+    else {
+      const cut = cl(((since % 11) - 1.2) / 2.4);
+      const R = root(RX, RY, RAD, {pa: 1, anom: 1, sq: lp(.55, 0, cut), cut: cut, flow: 1});
+      if (cut < .98) { const p = R.P(3.1, R.Ri + R.sw * .5);                        // the blade, opening the shared wall
+        c.save(); c.translate(p[0], p[1]); c.rotate(3.1 + 1.57);
+        c.fillStyle = BLADE; c.beginPath(); c.moveTo(-5, 0); c.lineTo(5, 0); c.lineTo(3, -58); c.lineTo(-3, -58); c.closePath(); c.fill();
+        c.fillStyle = '#39454f'; c.fillRect(-7, -124, 14, 66); c.restore(); }
+      LB(R.lm[0], R.lm[1], sh('A wide mouth, and it opens in the left pocket now', 'A wide mouth now'),
+        sh(30, 30), sh(74, 70), {col: g1, fs: 14});
+      { const p = R.P(2.094 + 1.047, R.Ri * .94);
+        LB(p[0], p[1], sh('The hinge of the valve is not touched', 'The hinge is not touched'),
+          sh(330, 330), sh(74, 70), {col: '#ffd9a0', fs: 14}); }
+      if (!G.clean) panel(26, 470, 560, [['The wall shared by the artery and the aorta is opened from inside', g1],
+        ['The slit becomes a wide mouth, and the stretch inside the wall is gone', g1],
+        ['In 61 repairs that stretch measured 5 to 6 mm', '#9fb3c2'],
+        ['93 of every 100 went back to sport with no restriction', g1]], 'THE ROOF COMES OFF', g1);
+    }
+    if (n === 4) arrest(620, 44, 356, 180);
+    else { const per = 60 / hr, beats = [];
+      for (let k = 0; k < 26; k++) { const tt = D.at + (Math.floor((G.t - D.at) / per) - k) * per;
+        if (tt > 0) beats.push({t: tt, p: 1, st: n === 3 ? .1 : 0}); }
+      G.ecg(620, 44, 356, 180, beats, G.narrow ? 'EKG V4, ' + hr + '/min'
+        : ['EKG (V4): a normal heart, to compare', 'EKG (V4): his own, and it is normal',
+          'EKG (V4): 58 a minute, nothing to see', 'EKG (V4): 195 a minute, and the line lifts',
+          '', 'EKG (V4): after the operation'][n]); }
+    { const rows = [[['Three pockets above three leaflets', wt], ['The left artery leaves the left pocket', g1],
+        ['A round mouth, straight out of the wall', g1], ['This is the picture to compare with', '#9fb3c2']],
+      [['His left artery starts at the right pocket', am], ['Its mouth is a slit, not a circle', am],
+        ['The first stretch runs inside the aortic wall', rd], ['Then out between the aorta and the lung artery', rd]],
+      [['Pulse 58, and enough blood gets through', g1], ['EKG, echo and treadmill all normal', g1],
+        ['A normal test does not rule this out', rd], ['Body surface 1.78, output 4.6 L/min', '#9fb3c2']],
+      [['Pulse about 195 at the finish', rd], ['Each beat swells the aorta and shuts the stretch', rd],
+        ['The pause that feeds the left side: 0.12 s', rd], ['The inner layer runs short, then fibrillation', rd]],
+      [['Fibrillation, and no pulse', rd], ['Hands on within half a minute', am],
+        ['One shock at three minutes', g1], ['Back at 112 a minute, 104/66', g1]],
+      [['The shared wall is opened from inside', g1], ['A wide mouth in the left pocket', g1],
+        ['The hinge of the valve is untouched', '#ffd9a0'], ['Output 5.3 L/min, resistance 1,140', '#9fb3c2']]][n];
+      G.readout(620, 262, 356, G.clean ? rows.slice(0, 3) : rows, 15); }
+  }
+});
+
 })();

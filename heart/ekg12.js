@@ -9,7 +9,7 @@
 //   qt                            together with big: the flat ST segment and the whole QT interval of this beat, measured in seconds
 // "lvaneur~after": the patient of this case after the first treatment that the case names
 import {Engine, EXTRA, RHYTHMS, LEADS, ST_SETS, leadOf} from './rhythm.js?v=1197';
-import {SCEN} from './scen.js?v=1201';
+import {SCEN} from './scen.js?v=1207';
 import {BY} from './ekgrhythms.js?v=1197';
 
 const D2R = Math.PI / 180, unit = a => { const n = Math.hypot(...a); return a.map(x => x / n); };
