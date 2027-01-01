@@ -73,7 +73,7 @@
   // ECG strips. The curve comes from the rhythm engine of this simulator (rhythm.js), so every lead has its own true shape and the beats are
   // those of the monitor. RH: pattern key -> rhythm, ST segment (st) and changes (mods)
   const RH = {vf: {rhythm: 'vf'}, tdp: {rhythm: 'tdp'}, asys: {rhythm: 'asys'}, af: {rhythm: 'af'}, flutter: {rhythm: 'flutter'}, svt: {rhythm: 'svt'}, vt: {rhythm: 'vt'}, vtfa: {rhythm: 'vt', mods: {fasc: 1, pdis: 95}}, chb: {rhythm: 'chb'}, jetp: {rhythm: 'junc', mods: {pdis: 148}}, mob2: {rhythm: 'mob2'}, wenck: {rhythm: 'mob1'}, stemi: {st: 'rca'}, stdep: {st: 'isch'},
-    peak: {mods: {peakedT: 1}}, u: {mods: {uWave: 1}}, longqt: {mods: {longQT: 1}}, longst: {mods: {longST: 1}}, shortqt: {mods: {shortQT: 1}}, delta: {mods: {delta: 1}}, osborn: {mods: {jwave: 1}}, lbbb: {mods: {lbbb: 1}}, paced: {rhythm: 'vpace'}, nocap: {rhythm: 'vpacefail'}, lowv: {mods: {lowVolt: 1}}, pea: {rhythm: 'pea'}, mat: {rhythm: 'mat'}, bigem: {rhythm: 'bigem'}, bidir: {rhythm: 'bidir'}, inv: {mods: {invT: 1}}};
+    peak: {mods: {peakedT: true}}, u: {mods: {uWave: 1}}, longqt: {mods: {longQT: true}}, longst: {mods: {longST: 1}}, shortqt: {mods: {shortQT: 1}}, delta: {mods: {delta: 1}}, osborn: {mods: {jwave: 1}}, lbbb: {mods: {lbbb: 1}}, paced: {rhythm: 'vpace'}, nocap: {rhythm: 'vpacefail'}, lowv: {mods: {lowVolt: 1}}, pea: {rhythm: 'pea'}, mat: {rhythm: 'mat'}, bigem: {rhythm: 'bigem'}, bidir: {rhythm: 'bidir'}, inv: {mods: {invT: 1}}};
   const ENG = new Map(), MAIN = new Map();   // one rhythm for each picture and pattern; MAIN: the one whose strip stands beside the heart
   function rhythmOf(G, key, o) {
     const k = G.scene + '|' + key; let r = ENG.get(k);

@@ -256,7 +256,7 @@ function beat(b, eng, at) {
   // S1 loudness follows how far open the AV valves are when the ventricle contracts: short PR loud, long PR soft
   let pr = b.p != null ? b.q - b.p : null;
   if (pr == null) { let lp = null; for (const x of eng.beats) if (x.p != null && x.p < b.q && b.q - x.p < 0.7 && (lp == null || x.p > lp)) lp = x.p; if (lp != null) pr = b.q - lp; }
-  const r = eng.rhythm, irr = ['af', 'wpwaf', 'mat'].includes(r) || !!b.afib;
+  const r = eng.rhythm, irr = ['af', 'preaf', 'afchb', 'mat'].includes(r) || !!b.afib;
   const f1 = irr ? 0.55 + Math.random() * 0.8 : pr == null ? 1 : pr < 0.1 ? 1.55 : pr < 0.13 ? 1.2 : pr > 0.26 ? 0.55 : pr > 0.2 ? 0.8 : 1;
   const g1 = 0.5 * pf.s1 * f1 * W.s1[site] * sf; thump(at(tS1), 72, 0.1, g1, 170); log(tS1, tS1 + 0.1, 'th', g1, 'S1');
   // S2: A2 then P2; the gap widens breathing in (more blood returns to the right heart); wide QRS or severe AS reverse it

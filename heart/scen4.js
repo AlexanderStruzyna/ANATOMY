@@ -11,7 +11,7 @@ const V = o => { const v = Object.assign({}, N, o);
 
 export const SCEN4 = [
 
-{id:'neoresus', g:'Cardiac arrest', title:'Newborn not breathing at birth: neonatal resuscitation', rhythm:'sbrady', hr:48, lead:'II',
+{id:'neoresus', g:'Cardiac arrest', title:'Newborn not breathing at birth: neonatal resuscitation', rhythm:'sbrady', hr:48, kid:{hr:[110, 170], map:35, rr:'30-60'}, lead:'II',
  vit:V({hr:48, sbp:42, dbp:24, spo2:40, cvp:5, ci:1.1, svo2:30, rr:0}), mods:{pulseless:false}, view:'front',
  sum:'A 3.2 kg baby is born at 39 weeks after a long second stage with thick meconium in the amniotic fluid. The mother is 29 and well. At 60 seconds the baby is floppy, blue and making no effort to breathe; the heart rate counted over 6 seconds is about 48 a minute.',
  find:['The three questions at birth: term? good tone? breathing or crying? Any "no" starts the resuscitation steps', 'Heart rate is the single most important sign: under 100 means start positive pressure ventilation, under 60 after 30 seconds of effective ventilation means start compressions',
@@ -50,8 +50,8 @@ export const SCEN4 = [
   'What else could it be? Shock in a burn patient is burn shock until about 24 hours, but check for bleeding from another injury, carbon monoxide and cyanide, tension pneumothorax, abdominal compartment syndrome, myocardial contusion in blast or electrical injury, and sepsis if it starts after day 3',
   'Do not use the burn formula to replace blood loss from other trauma: look for the other injury'],
  tx:[{label:'Catch up the lactated Ringer and titrate to urine output', set:{rhythm:'stach', hr:112, vit:{hr:112, sbp:112, dbp:66, cvp:8, pas:24, pad:11, paop:12, ci:3.0, svo2:66, rr:20}}, note:'Filling restores preload: cardiac index and SvO2 rise, lactate falls and urine output reaches 0.5 mL/kg/h. Reassess hourly and come back down as the leak closes.'},
-  {label:'Add albumin after 8 to 12 hours', set:{vit:{cvp:9, paop:13, ci:3.2, svo2:68}}, note:'Colloid holds volume inside the vessels once the capillary leak begins to close, and lowers the total crystalloid needed.'},
-  {label:'Start norepinephrine instead of filling', set:{rhythm:'stach', hr:128, vit:{hr:128, sbp:106, dbp:70, cvp:4, paop:7, ci:1.8, svo2:48}}, note:'The blood pressure looks better while the cardiac output does not: vasopressors on an empty circulation raise the number and starve the tissues, including the burn wound.'}]},
+  {label:'Add albumin after 8 to 12 hours', set:{hr:110, vit:{dbp:66, sbp:112, hr:110, rr:18, cvp:9, paop:13, ci:3.2, svo2:68}}, note:'Colloid holds volume inside the vessels once the capillary leak begins to close, and lowers the total crystalloid needed.'},
+  {label:'Start norepinephrine instead of filling', set:{rhythm:'stach', hr:128, vit:{rr:24, hr:128, sbp:106, dbp:70, cvp:4, paop:7, ci:1.8, svo2:48}}, note:'The blood pressure looks better while the cardiac output does not: vasopressors on an empty circulation raise the number and starve the tissues, including the burn wound.'}]},
 
 {id:'dtaf', g:'Arrhythmias', title:'Delirium tremens: autonomic storm with fast atrial fibrillation', rhythm:'af', hr:148, lead:'II',
  vit:V({hr:148, sbp:168, dbp:96, spo2:95, cvp:4, pas:26, pad:12, paop:11, ci:3.6, svo2:68, rr:28}), mods:{}, view:'front',

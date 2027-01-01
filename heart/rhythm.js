@@ -47,6 +47,8 @@ const Q_LB1 = [0.35, -0.12, -0.3], Q_LB2 = [0.95, -0.25, -0.95], Q_LB3 = [0.5, 0
 const P_LOW = [-0.03, 0.06, 0.05], P_LEFT = [-0.06, -0.05, -0.04], P_HIGH = [0.09, -0.11, 0.02], P_VEIN = [-0.03, -0.12, 0.08];   // ectopic atrial foci: low (inverted in II), left atrial, high crista, the mouth of an upper left lung vein
 const Q_DELTA = [-0.25, -0.35, 0.65], Q_J = [0.5, -0.75, 0.25];
 const T_NORM = [0.32, -0.3, 0.17], T_INV = [-0.42, 0.4, -0.22], T_WELL = [0.25, -0.15, -0.5], T_RVS = [0.35, 0.22, -0.3];
+const T_PE = [0.3, 0.2, -0.45], T_LATINV = [-0.3, -0.25, 0.25];   // right heart strain: inverted in III and V1 to V4. Lateral: inverted in I, aVL, V5 and V6
+const Q_RVH = [-0.95, -0.42, 0.8], Q_NA = [-0.42, 0.3, 0.04], Q_LATQ = [-0.72, -0.1, 0.02];   // thick right ventricle; the late sodium-channel vector (R in aVR, S in I); lost side wall (Q in I, aVL, V5, V6)
 const U_VEC = [0.043, -0.072, 0.128], U_ST = [-0.061, 0.066, -0.052];   // low potassium
 const T_STRAIN = [-0.3, 0.15, 0.32], T_LBBB = [-0.35, 0.12, 0.42], T_RBBB = [0.12, 0, -0.18], DIG = [-0.45, 0.32, 0.22];
 const OLD_ST = nrm([-0.12, 0.05, 1]), T_OLD = [0.28, -0.3, -0.1], AVR_ST = nrm([-0.7, 0.6, 0]), DEW_ST = nrm([0.25, -0.35, 0.9]), DEW_T = nrm([0.2, -0.2, 0.95]);
@@ -60,6 +62,8 @@ export const ST_SETS = {
   lbmi:{v:nrm([0.97, 0.12, 0.1]), m:0.46, name:'anterior and lateral, on top of a left bundle branch block'},   // strong enough to lift the ST segment in leads where the block pulls it down (I, aVL, V5, V6)
   isch:{v:nrm([-0.55, 0.65, 0.15]), m:0.15, name:'diffuse subendocardial ischemia'},
   peri:{v:nrm([0.55, -0.7, 0.45]), m:0.13, name:'diffuse (pericarditis)'},
+  myoc:{v:nrm([0.55, -0.7, 0.45]), m:0.12, name:'diffuse (myocarditis)'},
+  tako:{v:nrm([0.5, -0.29, 0.8]), m:0.19, name:'across the front, without the mirror image in II, III and aVF (stress cardiomyopathy)'},
 };
 
 const g = (x, c, w) => Math.exp(-((x - c) * (x - c)) / (2 * w * w));
@@ -84,6 +88,8 @@ export class Engine {
     this.cal();
     if (o.prefill) { this.beats = []; this.fib = []; this.nextBeat = this.t - 10; this.nextP = this.t - 10.1; this.cycle = 0; while (this.t + 1.5 > Math.min(this.nextBeat, this.nextP)) this.schedule(); }
   }
+  // flutter waves a minute: a whole number of them to every QRS, near 300 (138 a minute with 2:1 conduction means 276)
+  flRate() { const X = EXTRA[this.rhythm]; if (X?.fr || X?.sched) return X.fr || 300; const h = Math.max(this.hr || 150, 30); return h * Math.max(2, Math.round(300 / h)); }
   // the atria fibrillate for a while inside another rhythm: a list of {a, z}, from and to (the stories of the EKG section)
   fibAt(t) { for (const w of this.fib || []) if (t >= w.a && t < w.z) return true; return false; }
   setVitals(v) { Object.assign(this.vit, v); this.cal(); }
@@ -97,7 +103,7 @@ export class Engine {
   // top and bottom of the summed pulse shapes. A steady rhythm of full beats is worked out directly. Weak, slow or dropped beats are
   // measured on the rhythm's own beat list (its stronger beats, its usual low point), so the line reaches the case's own pressures in VT or heart block too
   pulseRange() {
-    const r = this.rhythm, tard = !!this.mods.tardus, hr = Math.round(this.hr || 75), own = r === 'junc' && !!this.mods.pdis, key = r + '|' + hr + '|' + tard + own; if (RANGE.has(key)) return RANGE.get(key);
+    const r = this.rhythm, tard = !!this.mods.tardus, hr = Math.round(this.hr || 75), own = r === 'junc' && !!this.mods.pdis, m = this.mods, key = r + '|' + hr + '|' + tard + own + [m.esc, m.own, m.pause, m.set].join(); if (RANGE.has(key)) return RANGE.get(key);
     const rr = 60 / Math.max(40, Math.min(hr, 260)), sh = tard ? artShapeT : x => artShape(x, rr); let mx = -1e9, mn = 1e9;
     if (UNEVEN.has(r) || own) {
       const e = Object.assign(Object.create(this), {beats:[], fib:[], t:0, nextBeat:0.3, nextP:0.2, cycle:0, flOff:0, ext:null}); while (Math.min(e.nextBeat, e.nextP) < 14) e.schedule();
@@ -131,7 +137,7 @@ export class Engine {
     if (EXTRA[r]?.sched) { EXTRA[r].sched(this, push, rr, resp); return; }
     if (r === 'vf' || r === 'asys') { this.nextBeat += 0.5; this.nextP = this.nextBeat; return; }
     if (r === 'chb') {           // atria and ventricles independent
-      if (this.nextP <= this.nextBeat) { push({p:this.nextP, q:null}); this.nextP += 60 / 82 + rnd(-.02, .02); }
+      if (this.nextP <= this.nextBeat) { push({p:this.nextP, q:null}); this.nextP += 60 / (this.mods.prate || 82) + rnd(-.02, .02); }
       else { push({q:this.nextBeat, wide:true, stroke:0.75}); this.nextBeat += rr + rnd(-.03, .03); }
       return;
     }
@@ -143,15 +149,32 @@ export class Engine {
     if (r === 'sss') {           // tachy-brady: a burst of AF at ~140, a long sinus pause when it stops, then slow sinus beats; repeats every 16 s
       const T = 16, ph = ((this.nextBeat % T) + T) % T;
       if (ph < 6) { const ar = 60 / 140, n = ar * rnd(0.6, 1.4); push({q:this.nextBeat, stroke:Math.min(1, 0.5 + 0.5 * n / ar), afib:1});
-        this.nextBeat += n; if ((((this.nextBeat % T) + T) % T) >= 6) this.nextBeat = Math.floor(this.nextBeat / T) * T + 6 + 3.4; }
+        this.nextBeat += n; if ((((this.nextBeat % T) + T) % T) >= 6) this.nextBeat = Math.floor(this.nextBeat / T) * T + 6 + (this.mods.pause || 3.4); }   // mods.pause: how long the sinus node sleeps
       else { const q = this.nextBeat; push({p:q - 0.18, q, pr:0.18}); this.nextBeat += 60 / 44 + rnd(-.03, .03); }
       this.nextP = this.nextBeat; return;
     }
-    if (r === 'undersense') {      // sinus rhythm at 60 continues; the pacemaker ignores it and fires at a fixed 72
-      if (this.nextP <= this.nextBeat) { const lastQ = Math.max(-1e9, ...this.beats.filter(b => b.q !== null).map(b => b.q)); const q = this.nextP + 0.16;
-        if (q - lastQ > 0.3) push({p:this.nextP, q, pr:0.16}); else push({p:this.nextP, q:null}); this.nextP += 1.0 + rnd(-.02, .02); }
+    if (r === 'undersense') {      // the patient's own sinus beats at hr; the pacemaker ignores them and fires at its own fixed 60. A spike only captures when the muscle has recovered
+      if (this.nextP <= this.nextBeat) { const L = this.beats.filter(b => b.q !== null).reduce((a, b) => b.q > a.q ? b : a, {q:-1e9}), q = this.nextP + 0.16;
+        if (q - L.q > (L.pace ? 0.6 : 0.3)) push({p:this.nextP, q, pr:0.16}); else push({p:this.nextP, q:null}); this.nextP += rr + rnd(-.02, .02); }
       else { const lastQ = Math.max(-1e9, ...this.beats.filter(b => b.q !== null).map(b => b.q)), q = this.nextBeat;
-        if (q - lastQ > 0.36) push({q, wide:true, pace:1, stroke:0.9}); else push({spike:q - 0.01}); this.nextBeat += rr; }
+        if (q - lastQ > 0.4) push({q, wide:true, pace:1, stroke:0.9}); else push({spike:q - 0.01}); this.nextBeat += 60 / (this.mods.set || 60); }
+      return;
+    }
+    if (r === 'vpacefail' && this.mods.esc) {   // no spike captures: complete block with a slow ventricular escape (mods.esc a minute). The pacemaker sees each escape beat, waits its set time and fires again, in vain
+      if (this.nextP <= this.nextBeat) { push({p:this.nextP, q:null}); this.nextP += 60 / (this.mods.prate || 82) + rnd(-.02, .02); return; }
+      const q = this.nextBeat, gap = 60 / this.mods.esc + rnd(-.04, .04); push({q, wide:true, stroke:0.9, esc:'Escape'});
+      for (let k = 1; k * rr < gap - 0.12; k++) push({spike:q + k * rr}); this.nextBeat += gap; return;
+    }
+    if (r === 'vpacefail' && this.mods.own) {   // the wire neither senses nor captures: the patient's own sinus beats (hr) and the spikes (mods.own a minute) run past each other
+      if (this.nextP <= this.nextBeat) { push({p:this.nextP, q:this.nextP + 0.16, pr:0.16}); this.nextP += rr + rnd(-.02, .02); } else { push({spike:this.nextBeat}); this.nextBeat += 60 / this.mods.own; }
+      return;
+    }
+    if (r === 'mob1') {            // Wenckebach: the sinus node keeps perfect time and the PR grows, by less each time. So the R to R gaps shorten, and the pause is shorter than two P to P gaps. hr = atrial rate
+      const PR = this.mods.prs || [0.2, 0.3, 0.36], k = this.cycle++ % (PR.length + 1), p = this.nextBeat, pr = PR[k];
+      push({p, q:pr ? p + pr : null, pr:pr || 0.36, stroke:pr ? 1 : 0}); this.nextBeat += rr; this.nextP = this.nextBeat; return;
+    }
+    if (r === 'vpace' && this.mods.prate) {   // one wire in the ventricle: the atria go on beating at their own rate (mods.prate) and their P waves march through the paced beats
+      if (this.nextP <= this.nextBeat) { push({p:this.nextP, q:null}); this.nextP += 60 / this.mods.prate + rnd(-.02, .02); } else { push({q:this.nextBeat, wide:true, pace:1}); this.nextBeat += rr; }
       return;
     }
     if (r === 'tcp') {             // complete heart block underneath; the external pacer captures the ventricle
@@ -175,7 +198,7 @@ export class Engine {
     if (r === 'flutter') { hasP = false; next = rr; if (!this.cycle++) this.flOff = q - 0.1; }   // the same place in the sawtooth for every QRS
     if (r === 'svt' || r === 'junc') hasP = false;
     if (r === 'avb1') pr = 0.34;
-    if (r === 'mob1') { const k = this.cycle % 4; pr = [0.18, 0.28, 0.34][k] ?? 0; drop = k === 3; this.cycle++; if (drop) next = rr; }
+    if (this.mods.pr) pr = this.mods.pr;   // a PR interval of its own for a case
     if (r === 'mob2') { const k = this.cycle % 3; drop = k === 2; this.cycle++; }
     if (r === 'pac') { const k = this.cycle % 5; this.cycle++; if (k === 3) { const eq = q - rr * 0.32;   // early beat from an ectopic atrial focus; the sinus node resets, so the pause is not compensatory
         push({p:eq - 0.14, q:eq, pr:0.14, pv:1, stroke:0.6}); this.nextBeat = eq + rr + jit(); this.nextP = this.nextBeat; return; } if (k === 4) stroke = 1.1; }   // little time to fill, then a stronger beat
@@ -185,7 +208,7 @@ export class Engine {
     if (r === 'vpace') { hasP = false; wide = true; pace = 1; }
     let aspike = false, biv = false;
     if (r === 'apace') { aspike = true; pr = this.mods.apr || 0.2; }   // mods.apr: a shorter wait, as in a baby
-    if (r === 'ddd') { aspike = true; pr = 0.17; wide = true; pace = 1; }
+    if (r === 'ddd') { aspike = !this.mods.asense; pr = 0.17; wide = true; pace = 1; }   // mods.asense: the atria beat on their own and the device follows them, so no spike stands before the P wave
     if (r === 'biv') { pr = 0.12; wide = true; pace = 1; biv = true; }
     if (r === 'vpacefail') { hasP = true; pace = 1; const k = this.cycle % 3; this.cycle++; drop = k !== 0; wide = true; }
     if (r === 'pea') stroke = 0;
@@ -235,7 +258,7 @@ export class Engine {
       if (retro && b.q !== null) { const x = t - (b.q + 0.02); if (x > 0 && x < 0.2) A = Math.max(A, 0.8 * Math.sin(Math.PI * x / 0.2) ** 2); }
     }
     // atrial flutter: the atria contract weakly with every flutter wave (about 300 a minute), not just with each QRS
-    if (r === 'flutter') A = 0.45 * Math.pow(Math.max(0, Math.sin(Math.PI * (t - (this.flOff || 0)) * (X?.fr || 300) / 60)), 2);
+    if (r === 'flutter') A = 0.45 * Math.pow(Math.max(0, Math.sin(Math.PI * (t - (this.flOff || 0)) * this.flRate() / 60)), 2);
     // AF (and the AF bursts of sick sinus syndrome): no organised atrial contraction, only a quiver
     const lastQ = [...this.beats].reverse().find(b => b.q !== null && b.q <= t);
     const af = r === 'af' || (r === 'sss' && lastQ?.afib) || this.fibAt(t);
@@ -257,8 +280,9 @@ export class Engine {
       if (b.tcp && x > -0.02 && x < 0.14) v += 2.6 * g(x, -0.01, 0.006) - 0.9 * (x > -0.004 ? Math.exp(-(x + 0.004) / 0.035) : 0);
     }
     // patterns confined to one or two leads (an electrode-local effect the single-vector model cannot place by itself)
-    if ((this.mods.brugada || this.mods.wellA) && (lead === 'V1' || lead === 'V2' || lead === 'V3')) v += this.local(t, lead);
+    if ((this.mods.brugada || this.mods.wellA || this.mods.eps) && (lead === 'V1' || lead === 'V2' || lead === 'V3')) v += this.local(t, lead);
     if (this.mods.artifact) v += artifact(t, LEADS.indexOf(lead));
+    if (this.mods.myo) { const k = LEADS.indexOf(lead); v += this.mods.myo * (0.07 * Math.sin(t * 190 + k) + 0.06 * Math.sin(t * 271 + 3 * Math.sin(t * 9) + k) + 0.05 * Math.sin(t * 349 + k * 2)); }   // muscle or drill noise that a pacemaker can take for heartbeats
     return v + 0.015 * Math.sin(t * 2 * Math.PI * this.vit.rr / 60);
   }
   local(t, lead) {
@@ -266,6 +290,8 @@ export class Engine {
     for (const b of this.beats) { if (b.q === null || b.wide) continue; const x = t - b.q; if (x < 0.05 || x > 0.7) continue;
       // type 1 Brugada: J point raised 2 mm or more, coved ST falling into an inverted T, in V1 and V2 (right ventricular outflow tract)
       if (m.brugada && lead !== 'V3') { const k = lead === 'V1' ? 1 : 0.9; v += k * (0.5 * smooth(x, 0.045, 0.07) * Math.exp(-Math.max(0, x - 0.075) / 0.16) - 0.36 * g(x, tc, 0.055)); }
+      // epsilon wave: the last strands of the scarred right ventricle fire after the QRS has ended
+      if (m.eps) v += (lead === 'V1' ? 1 : lead === 'V2' ? 0.8 : 0.5) * (0.11 * g(x, 0.113, 0.0055) - 0.04 * g(x, 0.127, 0.005));
       // Wellens type A: biphasic T in V2 and V3, up then down (critical proximal LAD stenosis, pain-free)
       if (m.wellA && lead !== 'V1') v += 0.28 * g(x, tc - 0.06, 0.035) - 0.42 * g(x, tc + 0.05, 0.045) - 0.3 * g(x, tc - 0.02, 0.06);
     }
@@ -283,9 +309,11 @@ export class Engine {
     if (r === 'asys') { D[1] = -0.02 * Math.sin(t * 2.1) - 0.01 * Math.sin(t * 13); return D; }
     // fibrillatory atrial activity is largest in V1 and the inferior leads; flutter waves are negative in II, III, aVF and positive in V1
     if (r === 'af' || (r === 'sss' && (((t % 16) + 16) % 16) < 6.2) || this.fibAt(t)) add(F_AF, 0.12 * (Math.sin(t * 41) + 0.7 * Math.sin(t * 53 + 1.3) + 0.5 * Math.sin(t * 37 + Math.sin(t * 5))));
-    if (r === 'flutter') { const ph = ((((t - (this.flOff || 0)) * (X?.fr || 300) / 60) % 1) + 1) % 1; add(F_FL, 0.48 * (ph < 0.8 ? ph / 0.8 : (1 - ph) / 0.2) - 0.2); }
-    const rr = 60 / Math.max(this.hr, 30), qt = Math.min(0.48, 0.4 * Math.sqrt(rr)) * (m.longQT ? 1.35 : 1) * (m.dig ? 0.85 : 1) * (m.shortQT ? 0.74 : 1);
+    if (r === 'flutter' && m.iart) { const T = 60 / this.flRate(), x = ((((t - (this.flOff || 0) + 0.06) % T) + T) % T); add(P_LOW, 1.5 * g(x, 0.06, 0.018)); add(P_LA, 0.6 * g(x, 0.075, 0.018)); }   // iart: re-entry around a surgical scar, small separate P waves with a flat line between them
+    else if (r === 'flutter') { const ph = ((((t - (this.flOff || 0)) * this.flRate() / 60) % 1) + 1) % 1; add(F_FL, 0.48 * (ph < 0.8 ? ph / 0.8 : (1 - ph) / 0.2) - 0.2); }
+    const rr = 60 / Math.max(this.hr, 30), qt = Math.min(0.48, 0.4 * Math.sqrt(rr)) * (m.longQT === true ? 1.35 : m.longQT || 1) * (m.dig ? 0.85 : 1) * (m.shortQT ? 0.74 : 1);   // longQT and peakedT may be a number: how much
     const st = this.st && this.st.v ? this.st : null;
+    if (m.p2) { const T = 60 / m.p2, x = ((t % T) + T) % T; add(P_RA, 0.55 * g(x, 0.05, 0.018)); add(P_LA, 0.5 * g(x, 0.08, 0.018)); }   // p2: the cuff of the patient's own old atrium keeps its own rate after a transplant
     for (const b of this.beats) {
       if (b.p !== null) { const x = t - b.p; if (x > -0.05 && x < 0.16) { const pa = m.peakedT ? 0.35 : 1, pp = m.ppulm ? 2.3 : 1;   // ppulm: P pulmonale, a tall peaked P (over 2.5 mm in II) from a loaded right atrium
         if (b.pv) { const u = [P_LOW, P_LEFT, P_HIGH, P_VEIN][b.pv - 1]; add(u, 1.3 * (m.ppulm ? 1.5 : 1) * g(x, 0.04, 0.022)); add(P_LA, 0.5 * pa * g(x, 0.07, 0.02)); }
@@ -300,10 +328,13 @@ export class Engine {
       if (m.lbbb) { add(Q_LB1, amp * g(x, 0.03, 0.016)); add(Q_LB2, amp * 1.5 * g(x, 0.075, 0.03)); add(Q_LB3, amp * 0.5 * g(x, 0.115, 0.016)); }
       else {
         // oldant: scar of an old anterior infarct (left ventricular aneurysm). No forces toward the front: QS waves in V1 to V4, with a small ST elevation and low T waves that stay
-        if (m.oldant) { add([-0.06, -0.12, -0.86], amp * g(x, 0.02, 0.011)); add([0.34, -0.66, -0.42], amp * g(x, 0.033, 0.009)); }
-        else { add(m.lafb ? Q_SEPT_LAF : Q_SEPT, amp * g(x, 0.012 * w, 0.006 * w)); add(m.lafb ? Q_APEX_LAF : Q_APEX, amp * g(x, 0.03 * w, 0.009 * w)); }
-        add(m.lafb ? Q_LVF_LAF : Q_LVF, amp * lv * (m.rad ? 0.4 : 1) * g(x, 0.047 * w, 0.0105 * w));
+        if (m.oldant || m.qant) { add([-0.06, -0.12, -0.86], amp * g(x, 0.02, 0.011)); add([0.34, -0.66, -0.42], amp * g(x, 0.033, 0.009)); }
+        else { add(m.lafb ? Q_SEPT_LAF : Q_SEPT, amp * (m.sepq ? 2.1 : 1) * g(x, 0.012 * w, 0.006 * w)); add(m.lafb ? Q_APEX_LAF : Q_APEX, amp * g(x, 0.03 * w, 0.009 * w)); }
+        add(m.lafb ? Q_LVF_LAF : Q_LVF, amp * lv * (m.lvhv ? 1.3 : 1) * (m.rvh ? 0.3 : m.rad ? 0.4 : m.latq ? 0.6 : 1) * g(x, 0.047 * w, 0.0105 * w));
         if (m.rad) add([-0.85, -0.6, 0.25], amp * g(x, 0.05 * w, 0.011 * w));   // rad: right axis from a loaded right ventricle (I negative, aVF positive, taller R in V1)
+        if (m.rvh) add(Q_RVH, amp * (m.lafb ? 0.55 : 1) * g(x, 0.05 * w, 0.012 * w));   // rvh: thick right ventricle: tall R in V1, deep S in V5 and V6, right axis
+        if (m.latq) add(Q_LATQ, amp * g(x, 0.016, 0.011));                             // latq: deep, wide Q waves in I, aVL, V5 and V6
+        if (m.naR) add(Q_NA, g(x, 0.108, 0.016));                                     // naR: sodium channel block: the last 40 ms point up and to the right
         add(Q_BASE, amp * (rb ? 0.4 : 1) * g(x, 0.068 * w, 0.01 * w));
         if (rb) add(Q_RBBB, amp * g(x, 0.1, 0.022));
         if (m.s1q3t3) { add([0, 0.4, 0], g(x, 0.012, 0.006)); add([-0.6, 0, 0.15], g(x, 0.072, 0.013)); }
@@ -311,19 +342,20 @@ export class Engine {
       }
       // retrograde P: inverted in II, III, aVF. Junctional rhythm shows it after the QRS; AVNRT hides it at the end of the QRS (pseudo r' in V1)
       if (r === 'junc' && !m.pdis) add(P_RETRO, 0.13 * g(x, 0.1, 0.02));
-      if (r === 'svt') add(P_RETRO, 0.12 * g(x, 0.075, 0.012));
+      if (r === 'svt') { if (m.avrt) add(P_RETRO, 0.17 * g(x, 0.13, 0.018)); else add(P_RETRO, 0.12 * g(x, 0.075, 0.012)); }   // avrt: up through an extra pathway, so the P wave stands in the ST segment, about 90 ms after the QRS begins
       if (b.rp) add(P_RETRO, 0.16 * g(x, b.rp, 0.018));
       // ST segment and T wave. longST (low calcium): the T keeps its height and width and only comes later, after a longer flat ST. It ends at a QTc of 510 ms (0.42 s at 88 a minute)
       const tc = m.longST ? 0.51 * Math.sqrt(rr) - 0.11 : qt * 0.78, tw = m.peakedT ? 0.034 : 0.055, plat = smooth(x, 0.07, 0.1) * (1 - smooth(x, tc + 0.02, tc + 0.12));
       let tv = T_NORM;
-      if (m.oldant) tv = T_OLD; else if (m.lbbb) tv = T_LBBB; else if (m.lvh) tv = T_STRAIN; else if (m.invT) tv = T_INV; else if (m.invTV) tv = T_WELL; else if (m.s1q3t3) tv = T_RVS;
-      let ta = (m.peakedT ? 2.6 : m.oldant ? 0.4 : 1) * (m.dig ? 0.45 : m.uWave ? 0.25 : 1);
+      if (m.oldant) tv = T_OLD; else if (m.lbbb) tv = T_LBBB; else if (m.lvh) tv = T_STRAIN; else if (m.s1q3t3) tv = m.invTV ? T_PE : T_RVS; else if (m.invTL) tv = T_LATINV; else if (m.invT) tv = T_INV; else if (m.invTV) tv = T_WELL;
+      let ta = (m.peakedT === true ? 2.6 : m.peakedT ? m.peakedT : m.oldant ? 0.4 : 1) * (m.dig ? 0.45 : m.uWave ? 0.25 : m.flatT ? 0.3 : m.lvh && m.invT ? 1.7 : 1);
       if (rb) add(T_RBBB, plat * 0.6 + g(x, tc, tw));
       if (m.lvh || m.lbbb) add(tv, 0.45 * plat);                 // strain / secondary ST depression in the leads with tall R waves
       if (m.oldant) { add(OLD_ST, 0.15 * plat); add(OLD_ST, 0.05 * g(x, tc, tw)); }
       else if (st) { add(st.v, st.m * plat); add(st.v, st.m * 0.5 * g(x, tc, tw)); }   // injury current points at the injured wall
       if (m.dig) add(DIG, 0.16 * Math.pow(Math.sin(Math.PI * Math.max(0, Math.min(1, (x - 0.07) / (tc - 0.02)))), 0.7));
-      add(tv, ta * g(x, tc, tw));
+      if (m.notchT) { add(tv, 0.5 * ta * g(x, tc - 0.055, 0.042)); add(tv, 0.44 * ta * g(x, tc + 0.055, 0.04)); }   // notchT: low T waves with two humps (long QT type 2)
+      else add(tv, ta * g(x, tc, tw));
       // low potassium: flat T (a quarter of its height), ST sagging about 1 mm, then a U wave taller than the T. At 92 a minute the U peaks 0.42 s and ends 0.50 s after the QRS begins
       if (m.uWave) { add(U_ST, smooth(x, 0.06, 0.15) * (1 - smooth(x, tc - 0.06, tc + 0.05))); add(U_VEC, g(x, qt * 1.3, 0.036)); }
       // de Winter: 1 to 3 mm upsloping ST depression at the J point in V1 to V6 running into tall symmetric T waves, with ST elevation in aVR (proximal LAD occlusion)

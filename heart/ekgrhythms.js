@@ -4,7 +4,7 @@
 // Sources: 2025 AHA adult advanced life support guideline and algorithms, 2018 ACC/AHA/HRS bradycardia guideline,
 // 2015 ACC/AHA/HRS SVT guideline, 2017 AHA/ACC/HRS ventricular arrhythmia guideline, 2023 ACC/AHA/ACCP/HRS AF guideline,
 // AHA/ACCF/HRS ECG standardization statements, and StatPearls (NIH Bookshelf) for junctional and escape rates.
-import {EXTRA, RHYTHMS, PACED} from './rhythm.js?v=1027';
+import {EXTRA, RHYTHMS, PACED} from './rhythm.js?v=1030';
 
 const rnd = (a, b) => a + Math.random() * (b - a);
 const adv = (E, d) => { E.nextBeat += d; E.nextP = E.nextBeat; };
@@ -16,7 +16,7 @@ const freeP = (E, push, rate, o) => { if (E.nextP > E.nextBeat) return false; pu
 
 Object.assign(EXTRA, {
   sarr:{name:'Sinus arrhythmia', hr:70, sched:(E, push, rr, resp) => { sinus(E, push); adv(E, rr * (1 - 0.2 * resp)); }},
-  spause:{name:'Sinus pause (sinus arrest)', hr:76, sched:(E, push, rr) => { sinus(E, push); adv(E, E.cycle++ % 5 === 4 ? 3.5 : rr + jit(rr)); }},
+  spause:{name:'Sinus pause (sinus arrest)', hr:76, sched:(E, push, rr) => { const pr = E.mods.pr || 0.16; push({p:E.nextBeat - pr, q:E.nextBeat, pr}); adv(E, E.cycle++ % 5 === 4 ? E.mods.pause || 3.5 : rr + jit(rr)); }},
   saexit:{name:'Sinoatrial exit block (second degree, type II)', hr:74, sched:(E, push, rr) => { sinus(E, push); adv(E, E.cycle++ % 4 === 3 ? rr * 2 : rr); }},
   pacnc:{name:'Blocked (non-conducted) PACs', hr:76, sched:(E, push, rr) => { const q = E.nextBeat; sinus(E, push);
     if (E.cycle++ % 5 === 3) { push({p:q + 0.29, q:null, pv:3, ect:'Early P'}); adv(E, 0.29 + rr + 0.16); } else adv(E, rr + jit(rr)); }},
