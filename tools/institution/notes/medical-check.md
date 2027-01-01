@@ -928,3 +928,18 @@ No clinician has reviewed these pages. Points without a source that was read:
 - "Potassium above 4, magnesium above 2": a common goal, without a source in this lesson.
 - Ultrasound after four and eight weeks, EKG after one and four weeks, phone call after two days: ours.
 - In the alike table: a tear in a heart artery "around 50", myocarditis "one to two weeks after a cold": common teaching, no source.
+
+## heart:peripartum (33-year-old woman, social worker, three weeks after twins), PR 758, 2027-01-01
+- Height, weight, body surface (5 ft 6 in, 180 lb, 1.96 m²), the chamber width of 5.8 cm, "no clot today" and "right ventricle not wide" are ours. The full volume (about 165 mL) is worked out from the width, and the leak of 9 mL follows from it.
+- The table "what is normal after a birth" (tired, swollen feet, short of breath, lying flat) is common teaching, without a source in the lesson.
+- Milk hormone theory: the page says that it comes from mice and blood samples and is not proven.
+- Nitroglycerin "only well above a systolic pressure of 110": common teaching.
+- Order and pace of enalapril, metoprolol and spironolactone with 104/66 mmHg: label doses, but the order is ours.
+- Bromocriptine: shown as an open question (guideline: uncertain, label: warning, REBIRTH trial running). Is the tone right?
+- Blood thinner with an ejection fraction of 25% until week 6 to 8: weak recommendation, and no dose is given. Three weeks after a cesarean the two teams decide together.
+- Dobutamine "may harm": one study, as reported in a review.
+- No dapagliflozin and no sacubitril-valsartan while nursing: too few data. Would you decide differently?
+- Contraception follows the CDC criteria of 2024 for this illness. The lesson calls the shot "less suitable" (category 2, and 3 when the heart is strongly impaired).
+- Plan: ultrasound after 6 weeks, 3, 6 and 12 months, potassium one week after each dose, visit within one to two weeks: ours, close to the usual practice.
+- The two questions about mood are the usual short screen (PHQ-2), in our own words.
+- In the alike table: "hemoglobin often below 7" and "160/110 or more": common teaching.
