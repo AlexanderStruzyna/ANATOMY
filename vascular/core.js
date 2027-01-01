@@ -5,11 +5,11 @@
 import {closer} from '../fitview.js?v=1';
 import {smooth} from '../lump.js?v=1';
 import {plan, samples, tube, girth, place, STEP} from '../vesseltree.js?v=5';
-import * as LES from './lesions3d.js?v=931';
-import {envelope} from './blood3d.js?v=931';
-import * as STENT from './stent3d.js?v=931'; import * as WEAR from './wear3d.js?v=931';
-import * as SK from './skinfx.js?v=931';
-import {makeCells, cellGeo, CELL} from './cells.js?v=931';
+import * as LES from './lesions3d.js?v=995';
+import {envelope} from './blood3d.js?v=995';
+import * as STENT from './stent3d.js?v=995'; import * as WEAR from './wear3d.js?v=995';
+import * as SK from './skinfx.js?v=995';
+import {makeCells, cellGeo, CELL} from './cells.js?v=995';
 import * as H3 from '../heart3d.js?v=5';
 import * as THREE from './three.module.min.js';
 
@@ -17,7 +17,7 @@ import * as THREE from './three.module.min.js';
 let GLOW = null;
 export function glow(x, o) { if (!GLOW && window.SelGlow) GLOW = window.SelGlow(THREE); if (!GLOW) return; if (x) GLOW.show(x, o); else GLOW.clear(); }
 const glowHit = (o, skin) => glow(o && !skin ? o : null, o && /ves|nerve|duct|vessel|art|vein/.test(JSON.stringify(Object.keys(o.userData || {}))) ? {px:4.5} : undefined);
-import {OrbitControls} from './OrbitControls.js?v=931';
+import {OrbitControls} from './OrbitControls.js?v=995';
 export {THREE};
 
 export const S = {parts:[], ves:[], vk:{}, layer:{}, listeners:{}, skin:null, brain:[], organs:[], heart:null, lungs:[], pa:null, pv:null,
@@ -167,7 +167,7 @@ export const COL = {art:[0.62, 0.035, 0.03], artTB:[0.92, 0.1, 0.08], vein:[0.17
 export function init(el) {
   stage = el;
   renderer = new THREE.WebGLRenderer({antialias:true, powerPreference:'high-performance', preserveDrawingBuffer:true});
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); import('./perf.js?v=931').then(m => m.tune(renderer)).catch(() => {});
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); import('./perf.js?v=995').then(m => m.tune(renderer)).catch(() => {});
   renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
   el.prepend(renderer.domElement);
   scene = new THREE.Scene(); scene.background = new THREE.Color(0x0b0e12);
@@ -211,13 +211,13 @@ export async function load(onProgress) {
   const meta = await (await fetch('meta.json?v=5')).json();
   let buf = null;
   // compressed pack first (about half the download); the .bin and the packed .js stay as fallbacks
-  try { buf = await (await import('./meshpack.js?v=931')).unpackMesh('vasc.mpk?v=8', onProgress); } catch (e) { console.warn('mesh pack', e); buf = null; }
+  try { buf = await (await import('./meshpack.js?v=995')).unpackMesh('vasc.mpk?v=8', onProgress); } catch (e) { console.warn('mesh pack', e); buf = null; }
   if (!buf) {
     let res = null;
     try { res = await fetch('vasc.bin?v=5'); if (!res.ok || /html/.test(res.headers.get('content-type') || '')) res = null; } catch (e) { res = null; }
     if (!res) {   // the same pack as text, for hosts that cannot serve .mpk or .bin files
       onProgress(0.2); const b64 = (await import('./vascbin.js?v=20')).default; onProgress(0.6);
-      buf = await (await import('./meshpack.js?v=931')).unpackMesh(Uint8Array.from(atob(b64), c => c.charCodeAt(0)));
+      buf = await (await import('./meshpack.js?v=995')).unpackMesh(Uint8Array.from(atob(b64), c => c.charCodeAt(0)));
       if (!buf) throw new Error('this browser is too old to unpack the model (needs Safari 16.4+, Chrome 80+)');
     }
     const total = res && +res.headers.get('content-length') || 4355624;
@@ -743,7 +743,7 @@ export function setLayer(id, v) { S.layer[id] = v; applyLayers(); emit('layers')
 export function applyLayers() {
   // focus mode (S.iso = set of vessel keys): only those vessels, a faint skeleton for orientation, and any part layers in S.isoKeep
   const iso = S.iso, keep = S.isoKeep || new Set(['bone']);
-  const cover = !!(S.woundOn || S.onSkin) && S.see === 0 && !iso;   // see below
+  const cover = !!(S.woundOn || S.onSkin) && S.see === 0 && !iso && !S.cutThru;   // see below
   for (const p of S.parts) if (p.mesh) p.mesh.visible = (!cover || p.c === 'skin') && !!S.layer[p.layer] && !(iso && p.c === 'pv' && S.dev?.emboli) && !(p.c === 'skin' && S.see === 2) && (!iso || ((keep.has(p.layer) || keep.has(p.n) || keep.has('~' + p.n)) && p.c !== 'skin') || (p.c === 'ves' && iso.has(p.ves)));
   // a surgical wound looked at on solid skin (built cases): nothing under the skin is drawn, because the limb vessels lie close
   // enough to the surface of this skin model to poke through it
@@ -756,12 +756,12 @@ export function applyLayers() {
   for (const p of S.organs) if (p.mesh) p.mesh.material.opacity = iso && keep.has('~' + p.n) ? 0.29 : 0.35;      // an organ as glass, for what lies in it
   // skin: 0 solid, 1 see-through, 2 hidden
   MAT.skin.opacity = S.see === 1 ? 0.13 : 1; MAT.skin.transparent = S.see !== 0; MAT.skin.depthWrite = S.see === 0; MAT.skin.needsUpdate = true;      // (solid skin is drawn with the solid parts: otherwise the soft shade in the creases of what lies under it shows on it)
-  brainLook();
+  brainLook(); if (S.cutThru) S.cutThru();      // vsteps.js cuts the body through: everything stays solid for that step
 }
 // the brain is solid, like a specimen with its vessels on it; it turns to glass for a vessel that runs under it or inside, and in the focus mode of a case
 const INNER = /^(mca|mcai|mcas|aca|acom|pcom|achor|pca|lstr|thal|heub|icerv|bvr|galen|strs|iss|cma|acb\d+|scb|sca|pcb\d+)(_[RL])?$/;
 function brainLook() {
-  const m = MAT.brain, g = !!S.iso || [...S.hl].some(k => INNER.test(k)) || S.les.some(l => INNER.test(l.v)); if (!m || m.userData.see === g) return; m.userData.see = g;
+  const m = MAT.brain, g = !S.cutThru && (!!S.iso || [...S.hl].some(k => INNER.test(k)) || S.les.some(l => INNER.test(l.v))); if (!m || m.userData.see === g) return; m.userData.see = g;
   m.opacity = g ? 0.48 : 1; g ? m.color.setRGB(1.95, 1.3, 1.4) : m.color.setScalar(1); m.depthWrite = !g; for (const p of S.brain) p.mesh.renderOrder = g ? 6.6 : 1;
   // as glass only its outermost surface is seen, not all gyri one behind the other: after everything that may lie inside, the depth of that surface is laid down first
   if (g && !shell) {

@@ -1,19 +1,19 @@
 // UI for the reproductive simulator: tabs, info cards (movable, resizable), cases, cycle and pregnancy controls,
 // exam points, review and questions, and the bedside monitor with a fetal heart (CTG) strip.
 import {names, spot} from '../names.js?v=2';
-import * as C from './core.js?v=977';
+import * as C from './core.js?v=995';
 window.__simC = C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
-import {INFO, keyFor} from './info.js?v=977';
-import {CASES, GROUPS, caseById} from './cases.js?v=977';
-import {EXAMS, REVIEW} from './exam.js?v=977';
-import {QB} from './qbank.js?v=977';
-import {IMG, IMGP} from './images.js?v=977';
-import {initTreat} from './treat.js?v=977';
-import {initLearn} from './learn.js?v=977';
-import * as PGX from './pregui.js?v=977';
-import './travel.js?v=977';
-import * as LAB from './labour.js?v=977';
-import * as TLM from './timeline.js?v=977';
+import {INFO, keyFor} from './info.js?v=995';
+import {CASES, GROUPS, caseById} from './cases.js?v=995';
+import {EXAMS, REVIEW} from './exam.js?v=995';
+import {QB} from './qbank.js?v=995';
+import {IMG, IMGP} from './images.js?v=995';
+import {initTreat} from './treat.js?v=995';
+import {initLearn} from './learn.js?v=995';
+import * as PGX from './pregui.js?v=995';
+import './travel.js?v=995';
+import * as LAB from './labour.js?v=995';
+import * as TLM from './timeline.js?v=995';
 const {S, THREE} = C;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'}[c]));
@@ -24,7 +24,7 @@ export const UI = {caseId:null, vit:{...NORMAL}, vitNow:null, fhr:null};
 window.__sim = {C, UI};
 const stage = $('#stage');
 const err = m => { const e = $('#err'); e.style.display = 'block'; e.textContent = m; };
-addEventListener('error', e => err('Error: ' + e.message));
+addEventListener('error', e => { if (!/ResizeObserver/.test(e.message)) err('Error: ' + e.message); });      // (a resize that takes two frames is not a fault)
 addEventListener('unhandledrejection', e => err('Error: ' + (e.reason?.message || e.reason)));
 
 C.init(stage);
@@ -117,6 +117,11 @@ function setLabels(ids) {
   for (const ov of S.ov) { const n = ov.userData.ov?.n2 || ov.userData.ov?.n; if (!n || typeof n !== 'string' || ov.userData.ov.t === 'xf') continue; const el = document.createElement('div'); el.className = 'lbl dev'; el.textContent = n.length > 42 ? n.slice(0, 40) + '…' : n; $('#labels').appendChild(el); labs.push({o:ov, el}); }
 }
 UI.setLabels = setLabels;
+// the names on the face of the body cut through (cutview.js); null: the names of the case come back
+UI.cutLabels = L => {
+  if (!L) { setLabels((UI.caseId && caseById(UI.caseId)?.hl) || []); return; } $('#labels').innerHTML = ''; labs = [];
+  L.forEach((q, i) => { const el = document.createElement('div'); el.className = 'lbl cutn'; el.textContent = q.t; el.style.borderColor = q.c; $('#labels').appendChild(el); labs.push({o:C.get().root, el, at:q.p, pri:i ? 0.2 + i * 0.05 : 0}); });
+};
 const tmpB = new THREE.Box3(), tmpV = new THREE.Vector3(), NM = names($('#labels')), BODY = [-28, 0, -4, 28, 172, 22];
 // nothing picked, no case: the view is named like the plate of an atlas. [part, name, near which place [x, y, z] (null: any)]; the first ones stay when there is not room for all
 const PLATE = {
@@ -181,7 +186,7 @@ function buildBars() {
 function syncTools() {
   $('#tF').setAttribute('aria-pressed', S.sex === 'F'); $('#tM').setAttribute('aria-pressed', S.sex === 'M');
   $('#tNames').setAttribute('aria-pressed', !!UI.names);
-  $('#tCut').textContent = '✂ Cut: ' + ['none', 'midline (side)', 'front half'][S.cut]; $('#tCut').setAttribute('aria-pressed', S.cut > 0);
+  $('#tCut').textContent = '✂ Cut: ' + ['none', 'midline (side)', 'front half', 'at the problem'][S.cut]; $('#tCut').setAttribute('aria-pressed', S.cut > 0);
   $('#tSkin').textContent = 'Skin: ' + ['off', 'see-through', 'solid'][UI.skin || 0];
   const pr = !!S.preg && !S.preg.pp; $('#tP').setAttribute('aria-pressed', pr); $('#tNP').setAttribute('aria-pressed', !pr); $('#pregSw').style.display = S.sex === 'F' ? '' : 'none';
   $('#tIso').textContent = '◎ Focus: ' + (!S.focus ? 'off' : S.focus.mode === 'ghost' ? 'faint surroundings' : 'on its own'); $('#tIso').setAttribute('aria-pressed', !!S.focus);
@@ -428,7 +433,7 @@ function caseQs() {   // questions generated from the cases: pearl and managemen
   return out;
 }
 let TXN = k => k, TXW = () => '';
-import('./tx.js?v=977').then(m => { TXN = k => m.TX[k]?.n || k; TXW = k => m.TX[k]?.why || ''; });
+import('./tx.js?v=995').then(m => { TXN = k => m.TX[k]?.n || k; TXW = k => m.TX[k]?.why || ''; });
 function startQuiz(topic, only) {
   let pool = only || (topic === 'cases' ? caseQs() : QB.filter(q => !topic || q.t === topic).concat(topic ? [] : caseQs().slice(0, 20)));
   pool = pool.slice().sort(() => Math.random() - 0.5);

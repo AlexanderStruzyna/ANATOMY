@@ -2,38 +2,38 @@
 // cases, the live lab strip and monitor, the labs and gas calculators, and the tabs. Treat, Dialysis and Exam review
 // live in their own modules.
 import {names} from '../names.js?v=2';
-import * as C from './core.js?v=977';
-import {woman, female, NAMES_F} from './woman.js?v=977';
+import * as C from './core.js?v=995';
+import {woman, female, NAMES_F} from './woman.js?v=995';
 window.__simC = C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
-import {buildNephron, setNephState, N} from './nephron.js?v=977';
-import {buildLobule, L as LOB} from './lobule.js?v=977';
-import {initTravel, travelToPoint, stopTravel, goStop, drugList, drugCard, STOPS, T as TRV} from './travel.js?v=977';
+import {buildNephron, setNephState, N} from './nephron.js?v=995';
+import {buildLobule, L as LOB} from './lobule.js?v=995';
+import {initTravel, travelToPoint, stopTravel, goStop, drugList, drugCard, STOPS, T as TRV} from './travel.js?v=995';
 const travelIdx = () => TRV.idx || 0;
 // which cell close-up and which travel stop belong to each nephron info key
 const CELL_OF = {n_pct:'pct', n_pst:'pct', n_tdl:'tdl', n_tal_thin:'atl', n_tal:'tal', n_md:'md', n_dct:'dct', n_cnt:'pc', n_cd:'pc', n_glom:'glom', n_bc:'glom', n_crescent:'glom', n_aff:'jga', n_eff:'jga', n_jg:'jga', n_mes:'jga', l_glom:'glom', l_aff:'jga', l_cd:'pc', l_bell:'imcd', l_jux_tal:'tal', l_sup_tal:'tal', l_jux_pct:'pct', l_sup_pct:'pct', l_jux_dct:'dct', l_sup_dct:'dct', l_jux_thin:'tdl', l_sup_thin:'tdl', l_jux_pst:'pct', l_sup_pst:'pct'};
 const STOP_OF = {n_art:'art', n_aff:'aff', n_jg:'aff', n_glom:'glom', n_bc:'glom', n_pct:'pct', n_pst:'pst', n_tdl:'tdl_o', n_tal_thin:'tal_thin', n_tal:'tal_m', n_md:'md', n_mes:'md', n_dct:'dct', n_cnt:'cnt', n_cd:'ccd'};
-import {openCell, CELLS} from './cell.js?v=977';
-import {buildPins, KP} from './kpins.js?v=977';
-import {P, reset, step, drawMonitor, ECG, NORMAL, derive} from './phys.js?v=977';
-import {CASES, GROUPS, caseById} from './cases.js?v=977';
-import {INFO, infoKey, cellSVG} from './info.js?v=977';
-import {IMG, imgFig} from './images.js?v=977';
-import {initRail} from './rail.js?v=977';
-import {LABINFO} from './labinfo.js?v=977';
-import {initTreat} from './treat.js?v=977';
-import {initQuiz} from './quiz.js?v=977';
-import {initDial} from './dial.js?v=977';
-import {openDemo, DEMOS} from './devdemo.js?v=977';
-import {openCut, hasCut} from './cutaway.js?v=977';
-import {initDevBest, devBest} from './devbest.js?v=977';
-import {initSteps, openSteps, closeSteps, TL} from './casestep.js?v=977';
-import './casesmore.js?v=977';
-import './cases3.js?v=977';
-import './cases4.js?v=977'; import './cases5.js?v=977';
-import './tl1.js?v=977';
-import './tl2.js?v=977';
-import './tl3.js?v=977';
-import './tl4.js?v=977';
+import {openCell, CELLS} from './cell.js?v=995';
+import {buildPins, KP} from './kpins.js?v=995';
+import {P, reset, step, drawMonitor, ECG, NORMAL, derive} from './phys.js?v=995';
+import {CASES, GROUPS, caseById} from './cases.js?v=995';
+import {INFO, infoKey, cellSVG} from './info.js?v=995';
+import {IMG, imgFig} from './images.js?v=995';
+import {initRail} from './rail.js?v=995';
+import {LABINFO} from './labinfo.js?v=995';
+import {initTreat} from './treat.js?v=995';
+import {initQuiz} from './quiz.js?v=995';
+import {initDial} from './dial.js?v=995';
+import {openDemo, DEMOS} from './devdemo.js?v=995';
+import {openCut, hasCut} from './cutaway.js?v=995';
+import {initDevBest, devBest} from './devbest.js?v=995';
+import {initSteps, openSteps, closeSteps, TL} from './casestep.js?v=995';
+import './casesmore.js?v=995';
+import './cases3.js?v=995';
+import './cases4.js?v=995'; import './cases5.js?v=995';
+import './tl1.js?v=995';
+import './tl2.js?v=995';
+import './tl3.js?v=995';
+import './tl4.js?v=995';
 const {S} = C;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'}[c]));
@@ -137,7 +137,7 @@ const LBL = {body:[['kidR', 'Right kidney'], ['kidL', 'Left kidney'], ['ureR', '
 const lblEls = new Map(), NM = names($('#labels')), BODY = [-28, 0, -4, 28, 172, 22], _nv = new C.THREE.Vector3();      // names left and right of the body, each with a thin line to its part (../names.js)
 C.on('frame', () => {
   const host = $('#labels'); const want = [];
-  if (UI.labels) {
+  if (UI.labels && !window.CutStep?.on()) {      // on the cut body the names are those of cutstep.js
     if (S.level === 'nephron') { for (const l of N.labels) if (l.cls === 'zone' || UI.over[l.cls]) want.push([l.p, l.txt, l.cls]); for (const [k, n] of [['glom', 'Glomerulus'], ['pct', 'PCT'], ['tdl', 'Thin descending'], ['tal', 'TAL'], ['dct', 'DCT'], ['cd', 'Collecting duct'], ['md', 'Macula densa']]) { const m = N.segs[k]?.[0]; if (m) { const p = k === 'glom' ? N.glomC.clone().add(new C.THREE.Vector3(0, 1.6, 0)) : posOf(m, k); want.push([p, n, 'p']); } } }
     else if (S.level === 'kidney' && UI.pins !== false) { for (const [k, n] of LBL.kidney) want.push([new C.THREE.Vector3(...k), n, '']); for (const q of KP) want.push([q.p, q.n, 'les']); }
     else if (S.level === 'lobule') { const g = C.get(), far = stage.clientWidth < 700 && g.camera.position.distanceTo(g.controls.target) > 24; for (const l of LOB.labels) if (!(far && l.minor)) want.push([l.p, l.txt, l.cls]); }
@@ -545,7 +545,7 @@ initSteps({UI, P, derive, popup, focusKey,
 
 // ---------------- 🎬 Step by step (shared walkgen.js + casewalk.js): every step animates and moves the 3D view ----------------
 {
-  let RTX = {}; import('./tx.js?v=977').then(m => { RTX = m.TX; }).catch(() => {});
+  let RTX = {}; import('./tx.js?v=995').then(m => { RTX = m.TX; }).catch(() => {});
   const targets = c => (TL[c.id] || []).map(s => Array.isArray(s) ? s[4] : s.go).filter(Boolean).map(String);
   const show = () => document.querySelector('#cshow')?.click();
   const stop = id => { const i = STOPS.findIndex(x => x.id === id); if (i >= 0) { C.setLevel('nephron', true); goStop(i, {open:false}); return true; } return false; };
@@ -559,8 +559,44 @@ initSteps({UI, P, derive, popup, focusKey,
     if (S.level !== 'nephron') { nephPhase(c, 'case'); return; }
     nephPhase(c, 'normal'); NACT.timer = setTimeout(() => { if (UI.caseId === c.id) nephPhase(c, 'case'); }, 3200); };
   const nephHold = c => { clearTimeout(NACT.timer); if (c.neph && (NACT.id !== c.id || NACT.phase !== 'case')) nephPhase(c, 'case'); };
+  // ---- the cut step (../cutstep.js): the body cut straight across at the kidney, the stone, the bladder or the prostate, seen from above ----
+  let cut0 = null;
+  const cutSpot = c => { const v = c.vis || {}, K = k => S.byK[k]?.mesh?.visible !== false && S.byK[k]?.c0, side = v.kid?.side || v.hydro || v.abscess || v.haematoma || v.rvt || v.stones?.[0]?.side, mid = o => new C.THREE.Box3().setFromObject(o).getCenter(new C.THREE.Vector3());
+    const f = C.findings().filter(o => !/^(aaa|dev)$/.test(o.userData.info?.k || '')), far = f.length ? mid(f[0]) : null;
+    if (v.graft && S.graft) return {p:mid(S.graft), n:'graft', mark:['Transplanted kidney', mid(S.graft)]};
+    if (v.stones?.length && far) return {p:far, n:'stone', mark:[f[0].userData.info?.n || 'Stone', far]};
+    if (/^b_(tz|pz)$/.test(c.focus || '') && K('prostate')) return {p:far && f[0].userData.info?.k === 'pca' ? far : K('prostate').clone(), n:'prostate'};
+    if (c.level === 'bladder' || c.focus === 'bladder' || v.bladder) return {p:far && far.y < 92 ? far : K('bladder').clone(), n:'bladder', mark:far && far.y < 92 ? [f[0].userData.info?.n, far] : null};
+    if (v.pelvicMass && far) return {p:far, n:'mass', mark:[f[0].userData.info?.n || 'Mass', far]};
+    if ((v.kid?.tumor || v.abscess || v.haematoma) && far) return {p:far, n:'kidney', side, mark:[f[0].userData.info?.n, far]};
+    const R = S.byK.kidR.c0, L = S.byK.kidL.c0; if (side === 'R' || side === 'L') return {p:(side === 'R' ? R : L).clone(), n:'kidney', side};
+    return {p:R.clone().lerp(L, 0.5), n:'both kidneys', both:1}; };
+  let mats0 = null;   // liver, spleen and bowel are thin glass in this simulator: solid while the body is cut
+  const glass = on => { if (!on && !mats0) { mats0 = new Map(); for (const p of S.parts) if (p.c === 'organ' && p.mesh && !mats0.has(p.mesh.material)) { const m = p.mesh.material; mats0.set(m, [m.opacity, m.depthWrite]); m.opacity = 1; m.depthWrite = true; } }
+    else if (on && mats0) { for (const [m, o] of mats0) [m.opacity, m.depthWrite] = o; mats0 = null; } };
+  const cutHere = c => {
+    stopTravel(); if (!cut0) cut0 = {layer:{...S.layer}, focus:S.focus && S.focus.src}; C.setLevel('body', true); if (S.focus) C.setFocus(null); C.outline([]); C.highlight(null); C.glow(null);
+    for (const k of Object.keys(S.layer)) S.layer[k] = true; C.applyLayers(); glass(false); const q = cutSpot(c), at = q.p.y, T3 = C.THREE; cut0.q = q;
+    C.get().renderer.clippingPlanes = [new T3.Plane(new T3.Vector3(0, -1, 0), at)]; for (const q of S.parts) if (q.mesh && /kidney/i.test(q.n || '') && (q.mesh.userData.cysts || false) !== (UI.caseId === 'adpkd')) { q.mesh.userData.cysts = UI.caseId === 'adpkd'; window.CutCap?.forget(q.mesh); }
+    window.CutCap?.set(true);
+    const low = at < 92, t = new T3.Vector3(q.both || low ? 0 : q.p.x * 0.35, at, low ? 5 : 8), d = (q.both || low ? 48 : 45) * (C.get().camera.aspect < 1.1 ? 1.35 : 1);
+    C.flyTo(t, t.clone().add(new T3.Vector3(0, 0.9, 0.52).normalize().multiplyScalar(d)), false);
+    window.CutStep.show({id:c.id, ax:'y', at, p:[q.p.x, at, q.p.z], R:q.both ? 15 : 11, marks:q.mark ? [[q.mark[0], new T3.Vector3(q.mark[1].x, at, q.mark[1].z)]] : [], parts:() => S.parts.filter(p => !p.kz && p.c !== 'gerota')});
+    window.CutMuscle?.show({unpack:() => import('./meshpack.js?v=995'), root:C.G.body, ax:'y', at, own:/oblique|latissimus|rectus abdominis|iliacus|obturator internus|psoas major|transversus abdominis|quadratus lumborum|multifidus|diaphragm/i}).catch(e => console.warn('muscles', e)); };
+  const cutSpot0 = c => { const v = c.vis || {}; return /^b_(tz|pz)$/.test(c.focus || '') ? 'prostate' : c.level === 'bladder' || c.focus === 'bladder' || v.bladder && !v.stones ? 'bladder' : v.graft ? 'graft' : v.stones?.length ? 'stone' : 'kidney'; };
+  const cutSay = c => { const w = cutSpot0(c), k = c.vis?.kid || {}, both = !(k.side === 'R' || k.side === 'L');
+    return 'The 3D body is cut straight across at the level of the ' + ({prostate:'prostate', bladder:'bladder', graft:'transplanted kidney', stone:'stone', kidney:both ? 'kidneys' : (k.side === 'R' ? 'right' : 'left') + ' kidney'})[w] + ' and seen from above, front of the body at the bottom of the picture. '
+      + (/bladder|prostate/.test(w) ? 'You see the pelvis as on a CT slice: the hip bones at the sides, the pubic bone in front, the rectum behind, and the vessels to the legs.' : w === 'graft' ? 'A transplanted kidney lies low in front, in the pelvis, close to the vessels to the leg and just under the abdominal wall, so it is easy to feel and to scan.' : 'The kidneys lie far back, beside the spine, on the big back muscles and wrapped in fat. That is why kidney pain is felt in the flank, and why a biopsy needle goes in from behind.' + (c.neph ? ' The filters of the nephrons (glomeruli) sit in the outer band, the cortex; the loops run down into the darker pyramids.' : ''))
+      + (c.id === 'adpkd' ? ' Here both are far too big and packed with cysts: some hold clear fluid, some old blood, and only scraps of working kidney are left between them.' : '') + ' Turn it to look at the cut from other angles.'; };
+  const uncut = () => { if (!cut0) return false; const o = cut0; cut0 = null; window.CutStep?.off(); window.CutMuscle?.hide(); C.get().renderer.clippingPlanes = []; window.CutCap?.set(false); glass(true); Object.assign(S.layer, o.layer); C.applyLayers(); if (o.focus) C.setFocus(...o.focus); return true; };
+  const cutLeave = () => { if (uncut() && UI.case) show(); };
+  { const w = setInterval(() => { if (window.CutCap) { clearInterval(w); if (!cut0) window.CutCap.set(false); } }, 200); }   // the painted cut faces are for this step only: the kidney close-ups have faces of their own
+  window.__CUTCAP = {empty:1, kind:m => { const p = m.userData.part; if (!p) return /graft/.test(m.userData.info?.k || '') ? ['kidney', 0x9a4a38, 0x6a2220] : null; if (p.kz) return false; const n = p.n || ''; if (UI.caseId === 'adpkd' && /kidney/i.test(n) && !/fat|fascia/i.test(n)) return ['kidney', 0x9a4a38, 0x222a6a];      // polycystic: cutcap.js draws cysts when the second color is blue
+    return p.c === 'uro' ? (/kidney/i.test(n) ? ['kidney', 0x9a4a38, 0x6a2220] : /ureter/i.test(n) ? ['hollow', 0xe0c0a8, 0x7a6a40] : /bladder/i.test(n) ? ['hollow', 0xd8b0a0, 0xd4c58a] : /urethra/i.test(n) ? ['hollow', 0xe0b0a8, 0x6a4a40] : /prostate/i.test(n) ? ['lob', 0xd8b0a0, 0xb08878] : /adrenal/i.test(n) ? ['organ', 0xd8a24a, 0x7a4a2a] : ['organ', 0xd8b89a, 0xb08a70])
+      : p.c === 'organ' ? (/liver/i.test(n) ? ['organ', 0x7c2f24, 0x4a1a16] : /spleen/i.test(n) ? ['organ', 0x5a2238, 0x3a1424] : /pancreas/i.test(n) ? ['lob', 0xe0b98c, 0xb98a5a] : /gallbladder/i.test(n) ? ['hollow', 0x7d9a45, 0x33501a] : ['hollow', 0xd9938c, 0x5a2326])
+      : p.c === 'pfat' ? ['fat', 0xe8c77a, 0xd9c08a] : p.c === 'gerota' ? false : p.c === 'pvein' ? ['hollow', 0xa98ab8, 0x3a1038] : null; }};
   window.__WALKACT = {
-    labels:() => { const c = UI.case, n = c && c.neph, out = []; if (!n || S.level !== 'nephron' || !N.tuft) return out;
+    labels:kind => { if (kind === 'cut') return window.CutStep ? window.CutStep.labels() : []; const c = UI.case, n = c && c.neph, out = []; if (!n || S.level !== 'nephron' || !N.tuft) return out;
       const T3 = window.__X3D.THREE, W = v => () => N.tuft.parent.localToWorld(v.clone()), norm = () => NACT.phase === 'normal';
       const mid = m => { if (!m) return null; if (!m.geometry.boundingSphere) m.geometry.computeBoundingSphere(); return m.localToWorld(m.geometry.boundingSphere.center.clone()); };
       const seg = k => { const m = (N.segs[k] || [])[0]; return m ? () => mid(m) : null; };
@@ -590,8 +626,10 @@ initSteps({UI, P, derive, popup, focusKey,
         find:c.find || [], signs:c.find || [], dx:c.dx || [], pearl:c.pearl,
         labs:Object.entries(c.lab || {}).map(([k, v]) => [({cr:'Creatinine', bun:'BUN', na:'Sodium', k:'Potassium', hco3:'HCO3', cl:'Chloride', glu:'Glucose', ca:'Calcium', phos:'Phosphate', mg:'Magnesium', hgb:'Hgb', ph:'pH', lac:'Lactate', ck:'CK', alb:'Albumin', wbc:'WBC', osm:'Osm', uo:'Urine mL/h'})[k] || k, v]),
         tx:(c.tx?.steps || []).map(s => s.filter(k => RTX[k])).filter(s => s.length).map(s => ({n:RTX[s[0]].n, why:RTX[s[0]].why || '', k:s[0], more:s.length > 1 ? ' At the same step: ' + s.slice(1).map(k => (window.TXFIT?.[c.id]?.[k]?.[0]) || RTX[k].n).join('; ') + '.' : ''})).map(t => ({...t, why:t.why + t.more}))}),
+      tune:(steps, c, raw) => { if (window.CutStep && raw && S.byK.kidR) window.CutStep.add(steps, raw.id, {d:cutSay(raw), key:/bladder|prostate/.test(cutSpot0(raw)) ? ['fat', 'muscle', 'bone', 'gut', 'vein'] : ['kidney', 'fat', 'muscle', 'bone', 'organ', 'vein']}); },
+      unfollow:cutLeave, close:cutLeave,
       sync:(sy, c) => {
-        if (UI.caseId !== c.id) return; const T = targets(c), first = re => T.find(g => re.test(g)); if (sy.k !== 'cause') nephHold(c);
+        if (UI.caseId !== c.id) return; if (sy.k === 'cut') { nephHold(c); cutHere(c); return; } uncut(); const T = targets(c), first = re => T.find(g => re.test(g)); if (sy.k !== 'cause') nephHold(c);
         if (sy.k === 'wide' || sy.k === 'after') { stopTravel(); C.setLevel('body', true); show(); if ((c.level || 'body') !== 'body') C.setLevel('body', true); }
         else if (sy.k === 'cause') { const g = first(/^stop:/); if (!(g && stop(g.split(':')[1])) && !(c.focus && stop(c.focus))) show(); nephCause(c); }
         else if (sy.k === 'organ') { const g = first(/^(k|lv):/); stopTravel(); if (g) { const [k, v] = g.split(':'); if (k === 'k') focusKey(v); else C.setLevel(v); } else { C.setLevel('kidney', true); } }
