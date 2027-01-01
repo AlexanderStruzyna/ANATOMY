@@ -566,3 +566,40 @@ No clinician has reviewed these pages. Points without a source that was read:
 - The handover names example times and amounts.
 - The look-alike table is general knowledge.
 - The raised line of 2 to 3 mm on day four was chosen for the picture (the story only says "persistent").
+
+## heart:dewinter (firefighter, 46, closed front artery without a raised line), PR 711, 2027-01-01
+- Height 185 cm and weight 108 kg were chosen (the story had none). BMI 32, body surface 2.36 m². The outputs are calculated with it.
+- "Sudden cardiac death 42 of 100 deaths on duty", "1 of 100 parts of the working time" and "80 of 100 with narrow arteries and a large heart": abstract of 2019.
+- Odds of 12 to 136 during a fire: three estimates of the working time, 2007.
+- Carbon monoxide: the story does not say that he was in smoke. The lesson treats it as a question to ask.
+- "Pure oxygen whatever the finger sensor says" after smoke: usual rule.
+- Why the line is not raised: unknown. The ideas on the page come from a review in a case report (2026).
+- "114 minutes" until the usual raised line appears: read in the same case report, which cites other work. Please check.
+- The 2025 guideline names this pattern among the equals of a raised line: read in the same report and in search results, not in the guideline itself.
+- The simulator shows a high potassium, an early heart attack and the healthy young heart only in words on the look-alike page.
+- Normal heart sounds in the story, a soft extra sound in the simulator. The page says both.
+- AIVR: 42 of 100 (2009). Another study of 2025 found 19 of 100.
+- The pressure fell from 130 to 98 in the study and in him only from 122 to 116. The explanation on the page is our reasoning.
+- "One of about 78 men": calculated from the two rates of the first year.
+- Thick blood pushes platelets to the edge: general physiology, no source on the page.
+- Usual hematocrit for a man 41 to 50%.
+- Stopping testosterone: 7 of 24 men with a severe depression (2015), a small group of long-term users. The appointments and the blood tests after one and three months are our suggestion.
+- Sleep apnea and testosterone as two reasons for the thick blood: general knowledge.
+- Return to duty: the criteria are quoted from a report on a firefighter's death (2017) as shown in search results. The written standard itself was not read, and it has newer editions. Please check.
+- Light duty, training three times a week, ultrasound after six weeks: usual practice.
+- The look-alike table is general knowledge.
+
+## heart:wellens (taxi driver, 55, tight narrowing at the beginning of the LAD), PR 711, 2027-01-01
+- Height 163 cm and weight 77 kg were chosen (the story had none). Body surface 1.87 m², BMI 29. The output of 5.2 liters a minute is calculated with it.
+- "Usual: below 0.04 ng/mL" for troponin I: common limit of the older test, differs from laboratory to laboratory.
+- 95% of the width and 1 of 400 parts of the area: calculated for a round opening. Real narrow places are rarely round.
+- The T waves that turn over after the pain: a study of 8 people (1992). Why they turn (late recharging, water in the muscle) is a simplified explanation.
+- 12 of 16 people with a large heart attack (1982): without statins, stents and today's medicines against clots. The lesson says so.
+- "T wave deeper than 5 mm deserves a phone call": general knowledge, no source on the page.
+- Upright T waves during new pain (pseudo-normalization): textbook, no source on the page. Please check the sentence "pain with a normal looking EKG means the catheter lab at once".
+- Early picture of the arteries: 14 studies of all people with this kind of attack. People with these T waves were not looked at on their own.
+- Beta blocker in a small dose, heparin, nitroglycerin for new pain: usual practice, see the guideline 2025.
+- Glucose 104 mg/dL "slightly above the usual limit of 99": for a fasting value. The story does not say whether she had eaten.
+- Nitroglycerin once, 911 after five minutes: usual advice. Driving for money after a stent: the lesson only says that she has to ask.
+- The cigarette plan for the taxi is our idea.
+- The look-alike table is general knowledge.

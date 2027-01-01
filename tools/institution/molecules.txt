@@ -881,3 +881,6 @@ see: This is <b>calcineurin</b>, a protein inside his T cells. Think of it as a 
 
 = actomyosin-2~dobutamine | A stronger pull | Dobutamine lets more calcium into the cell, so more heads hold on and pull.
 see: You are inside a fiber of her right ventricle. The pink strand above is the track, the heads below want to pull it toward them. In a wall without enough oxygen only a few of them take hold, and the squeeze is weak. <b>Dobutamine</b> sits down on the receptors outside the cell, and then more calcium (white) arrives here. It binds to <b>troponin</b>, the cable over the track moves aside, and more heads can pull. This costs oxygen, so the artery still has to be opened.
+
+= ar-2~gym | Testosterone at work | Testosterone lies in its receptor and switches genes on, also the ones for red blood cells.
+see: This blue protein inside the cell waits for <b>testosterone</b>, which is slipping into its pocket in the picture. Together they switch on the genes for muscle, for the sex drive and for more red blood cells. The cell cannot tell whether the testosterone comes from his own body, from a pharmacy or from a bottle on the internet. It only follows the order, and the more testosterone there is, the longer the order lasts.
