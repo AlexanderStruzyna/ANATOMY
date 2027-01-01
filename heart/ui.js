@@ -4,8 +4,8 @@ import * as __C from './core.js?v=1224'; window.__simC = __C;   // shared bodyct
 import {Engine, Monitor, Live12, RHYTHMS, LEADS, ST_SETS, draw12, PACED, EXTRA as EKX} from './rhythm.js?v=1224';
 import './ekgrhythms.js?v=1224';   // adds the extra rhythms (bigeminy, bidirectional VT, pre-excited AF and others) that cases use
 import {RX, DX} from './explain.js?v=1224';
-import {SCEN, GROUPS} from './scen.js?v=1253';
-import {PT} from './patients.js?v=1248';
+import {SCEN, GROUPS} from './scen.js?v=1256';
+import {PT} from './patients.js?v=1256';
 window.__heartPT = PT;   // patient stories, also read by walkheart.js
 // words the shared case search (casefind.js) also matches: summary, story, findings, diagnosis
 const _cfT = v => typeof v === 'string' ? v : Array.isArray(v) ? v.map(_cfT).join(' ') : v && typeof v === 'object' ? Object.values(v).map(_cfT).join(' ') : '';
@@ -17,7 +17,7 @@ import {initDevBest, devBest, hasBest, devExit} from './devbest.js?v=1224';
 import * as FLOW from './flow.js?v=1224';
 import {MEDS, MED_GROUPS, applyMeds, rhythmEffect} from './meds.js?v=1224';
 import {IMG} from './images.js?v=1224';
-import {STUDY} from './study.js?v=1253';
+import {STUDY} from './study.js?v=1256';
 import * as L3 from './leads3d.js?v=1224';
 import {PEARL, together} from './pearls.js?v=1224';
 import {LEADDIR, leadOf} from './rhythm.js?v=1224';
