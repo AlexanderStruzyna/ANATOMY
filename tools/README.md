@@ -605,3 +605,13 @@ each one does is written there). `heart3d.js` in the root paints it and can be u
 - `node --check file.js` does not find faults in module files: use `node --input-type=module --check < file.js`.
 - Lungs: after a change of `lungs.bin` run `lungs/tools/marks.py` (fissures, tube radius, shade), then `meshpack.mjs`.
 - Switches for a test: `?sharp=0|1|3` full sharpness on phones, `?line=0` thin lines, `?far=0`, `?fine=0`, `?r3d=0`.
+
+## Reproductive: what the 3D model acts out (reproductive/acts3d.js)
+
+Every step of every reproductive case is cut into sentences, and each sentence becomes a short scene on the 3D model.
+
+- `RULES` (words -> acts) decides what a sentence shows; the first two lines that fit play together. A sentence that names nothing falls back on the illness of the case (`ill`) or its recovery (`heal`).
+- New act: add it to `FX.B` as `{tick(t, u), done()}`. An act that moves parts must take them with `hold()`, so that the next scene can take over softly (`blends` in stepfx.js).
+- `todo()` writes "What to do" and "Do not" from the treatment plan of the case. The simulator shows them in the step bar, the guided lesson beside the model.
+- In a lesson the camera stands at its place at once (`__still`), and the last picture melts into the next one (`swap` in institution/case.js). Keep it so: a flying camera under a fading picture looks like a glitch.
+- `window.__acts.scenes(stage, case)` gives the scenes of a step for tests.

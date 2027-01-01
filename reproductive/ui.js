@@ -1,19 +1,19 @@
 // UI for the reproductive simulator: tabs, info cards (movable, resizable), cases, cycle and pregnancy controls,
 // exam points, review and questions, and the bedside monitor with a fetal heart (CTG) strip.
 import {names, spot} from '../names.js?v=2';
-import * as C from './core.js?v=995';
+import * as C from './core.js?v=1112';
 window.__simC = C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
-import {INFO, keyFor} from './info.js?v=1036';
-import {CASES, GROUPS, caseById} from './cases.js?v=1036';
-import {EXAMS, REVIEW} from './exam.js?v=1036';
-import {QB} from './qbank.js?v=1036';
-import {IMG, IMGP} from './images.js?v=995';
-import {initTreat} from './treat.js?v=1036';
-import {initLearn} from './learn.js?v=995';
-import * as PGX from './pregui.js?v=995';
-import './travel.js?v=995';
-import * as LAB from './labour.js?v=995';
-import * as TLM from './timeline.js?v=1036';
+import {INFO, keyFor} from './info.js?v=1112';
+import {CASES, GROUPS, caseById} from './cases.js?v=1112';
+import {EXAMS, REVIEW} from './exam.js?v=1112';
+import {QB} from './qbank.js?v=1112';
+import {IMG, IMGP} from './images.js?v=1112';
+import {initTreat} from './treat.js?v=1112';
+import {initLearn} from './learn.js?v=1112';
+import * as PGX from './pregui.js?v=1112';
+import './travel.js?v=1112';
+import * as LAB from './labour.js?v=1112';
+import * as TLM from './timeline.js?v=1112';
 const {S, THREE} = C;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'}[c]));
@@ -344,13 +344,13 @@ function ctxFor(c) {
   return c.view === 'perineum' ? CTX.ext.concat(CTX.F) : CTX.F;
 }
 // best view for a case: the preset's direction, framed on the highlighted parts and the overlays (bleeding, clots, masses)
-function caseView(c) {
+function caseView(c, stay) {   // stay: only the outlines are laid anew (the parts of a stage have another size), the camera stays
   const pg = C.pregGroup(), pv = !!(c.preg && pg && pg.g.visible);
   const pgMap = pv ? {gravid:pg.wall, placenta:pg.plac, fetus:pg.fet, ucord:pg.cord, clot:pg.clot.visible ? pg.clot : null, cervix_lab:pg.ring} : {};
   const hlObj = h => h in pgMap ? pgMap[h] : (S.byId[h] || S.lineK?.[h])?.mesh;
   const found = (c.hl || []).map(hlObj).filter(o => o && o.visible);
   const ovF = (S.ov || []).filter(o => !o.userData?.stream);   // falling droplets would stretch the frame; frame their source organ instead
-  C.frameObjs(found.concat(ovF, pv ? C.pregObjs() : []), c.view || 'pelvis', c.view === 'belly' ? 26 : 14);
+  if (!stay) C.frameObjs(found.concat(ovF, pv ? C.pregObjs() : []), c.view || 'pelvis', c.view === 'belly' ? 26 : 14);
   // the whole pregnant uterus is context, never outlined (it is cut open in side views); findings inside it are
   const objs = found.filter(o => !pv || o !== pg.wall).concat(ovF, pgMap.clot ? [pgMap.clot] : []);
   if (pv && found.includes(pg.wall) && objs.length === ovF.length) objs.push(pg.plac);
@@ -433,7 +433,7 @@ function caseQs() {   // questions generated from the cases: pearl and managemen
   return out;
 }
 let TXN = k => k, TXW = () => '';
-import('./tx.js?v=1036').then(m => { TXN = k => m.TX[k]?.n || k; TXW = k => m.TX[k]?.why || ''; });
+import('./tx.js?v=1112').then(m => { TXN = k => m.TX[k]?.n || k; TXW = k => m.TX[k]?.why || ''; });
 function startQuiz(topic, only) {
   let pool = only || (topic === 'cases' ? caseQs() : QB.filter(q => !topic || q.t === topic).concat(topic ? [] : caseQs().slice(0, 20)));
   pool = pool.slice().sort(() => Math.random() - 0.5);
