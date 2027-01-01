@@ -56,7 +56,7 @@ export const MORE = [
 {id:'opioid-pca', grp:'Breathing control and muscles', t:'Sleepy after surgery, oxygen saturations "fine"', sum:'68-year-old woman (retired professor) with sleep apnea, day 1 after a lumbar fusion on a morphine PCA and 4 L oxygen. Hard to wake.',
   exam:['RR 7, SpO2 95% on 4 L, GCS 10', 'Pinpoint pupils, snoring with pauses', 'EtCO2 (nasal capnography) 68 mmHg'],
   cxr:'Low lung volumes, nothing new.', labs:'VBG pH 7.21, PCO2 72.',
-  pat:{sex:'F', ht:163, drive:0.3, gcs:10, RR0:8, ht:172, wt:112, upper:0.4}, start:{dev:'nc', devSet:{L:4}}, vs:{posture:'supine'},
+  pat:{sex:'F', drive:0.3, gcs:10, RR0:8, ht:170, wt:112, upper:0.4}, start:{dev:'nc', devSet:{L:4}}, vs:{posture:'supine'},
   dx:{opioid:true}, img:'opioid',
   key:['naloxone', 'situp', 'o2down'], harm:{intubate:'Reverse the opioid first; most respond within minutes.', sedate:'More sedation stops the breathing altogether.'},
   pearls:['Oxygen keeps the SpO2 normal while the CO2 climbs: on supplemental oxygen, pulse oximetry misses hypoventilation. Count the breaths and use capnography.', 'Opioid-induced respiratory depression: highest risk in the first 24 hours, with sleep apnea, obesity, older age and added sedatives (gabapentinoids, benzodiazepines).', 'Naloxone in small doses (40 to 100 µg) to reverse breathing without full pain relapse; observe because naloxone wears off first.']},

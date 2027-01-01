@@ -323,7 +323,7 @@ export const MORE8 = [
   cxr:'Faint nodular opacities next to both heart borders; the heart borders are blurred.',
   labs:'Three morning sputum samples: acid-fast bacilli seen in one; cultures grow Mycobacterium avium complex in two of three (at 12 and 15 days). TB PCR negative. Susceptibility: macrolide-sensitive. HIV negative, immunoglobulins normal, CF gene test: one mild variant. ESR 44.',
   ct:'CT chest: bronchiectasis and many small tree-in-bud nodules in the right middle lobe and the lingula, with no cavity (nodular bronchiectatic form). The pattern is called Lady Windermere syndrome.',
-  pat:{sex:'F', age:68, ht:172, wt:49, C:0.06, R:7, Rexp:9, vq:0.12, shunt:0.05, secretions:0.6, HR0:84, MAP0:84, RR0:17, temp:37.3},
+  pat:{sex:'F', age:68, ht:172, wt:55, C:0.06, R:7, Rexp:9, vq:0.12, shunt:0.05, secretions:0.6, HR0:84, MAP0:84, RR0:17, temp:37.3},
   start:{}, vs:{posture:'upright', muc:[0, 0.6, 0.15, 0.55, 0.1, 0, 0, 0], les:[{lobe:RML, dir:[-0.3, -0.2, 1], r:2.2, ty:7, k:0.8}, {lobe:LUL, dir:[0.3, -0.9, 0.8], r:2.2, ty:7, k:0.8}]},
   dx:{ntm:true, infection:true, secretions:true, clinic:true},
   key:['airclear', 'macrx'],
