@@ -6165,7 +6165,7 @@ The first picture shows him, the second one another patient with a new heart att
 sum: His four T waves | 1 + 2 + 3 + 3 = 9 mm | Leads V1 to V4
 sum: His four QRS complexes | 16 + 20 + 17 + 10 = 63 mm | The same leads
 sum: His result | 9 ÷ 63 = 0.14 | Below 0.22. This fits an old bulge
-sum: The new heart attack in the second picture | 35 ÷ 64 = 0.55 | Far above 0.22
+sum: The new heart attack in the second picture | 28 ÷ 64 = 0.44 | Far above 0.22
 num: 0.22 | is the limit for the sum of the four leads. Above it, think of a new heart attack | It found 92 of 100 new heart attacks. In old bulges it gave a false alarm in 31 of 100, and only 16 people with a bulge were tested | lvaqrs15
 num: 0.36 | is the limit for a single lead. One lead is enough | It found 92 of 100 as well, with 19 false alarms in 100 old bulges. His highest lead is V4 with 3 ÷ 10 = 0.30 | lvaqrs15
 warn: The T wave becomes flat again after some hours. In the first study two new heart attacks were missed like this, and the people had been in pain for 6 and for 11.5 hours [lvaqrs05]. So the ruler helps most in the first hours.

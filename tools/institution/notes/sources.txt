@@ -1509,3 +1509,41 @@ potsiva26 | Ivabradine, propranolol and a dummy tablet (JACC Adv 2026) | https:/
 ivalab26 | US label of ivabradine (2026) | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=92018a65-38f6-45f7-91d4-a34921b81d0d
 potsface19 | 4,835 people tell about their illness (J Intern Med 2019) | https://pubmed.ncbi.nlm.nih.gov/30861229/
 potslong24 | Years later, 227 people (J Am Heart Assoc 2024) | https://pubmed.ncbi.nlm.nih.gov/38958137/
+htatrop04 | Atropine after a heart transplant (Transplantation 2004) | https://pubmed.ncbi.nlm.nih.gov/15114081/
+htadeno17 | Adenosine after a heart transplant (Circulation 2017) | https://pubmed.ncbi.nlm.nih.gov/28450351/
+htnerve22 | When nerves return to a new heart (J Heart Lung Transplant 2022) | https://pubmed.ncbi.nlm.nih.gov/34924265/
+htkin21 | How the pulse of a new heart starts (ESC Heart Fail 2021) | https://pubmed.ncbi.nlm.nih.gov/33417294/
+htlow20 | Low levels and rejection in children (Pediatr Transplant 2020) | https://pubmed.ncbi.nlm.nih.gov/31820529/
+dsadna26 | Donor antibodies and donor DNA together (J Heart Lung Transplant 2026) | https://pubmed.ncbi.nlm.nih.gov/42933547/
+stjohn00 | Rejection after St. John's wort (Lancet 2000) | https://pubmed.ncbi.nlm.nih.gov/10683008/
+taclab25 | Tacrolimus, US label (2025) | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7f667de1-9dfa-4bd6-8ba0-15ee2d78873b
+htbx24 | What biopsies find and what they cost (Transplantation 2024) | https://pubmed.ncbi.nlm.nih.gov/38098137/
+htgrade05 | The grades of rejection, 0R to 3R (2005) | https://pubmed.ncbi.nlm.nih.gov/16297770/
+dnagraft24 | Donor DNA in men and women, GRAfT (2024) | https://pubmed.ncbi.nlm.nih.gov/38460620/
+imagegep10 | Blood test or biopsy, IMAGE (NEJM 2010) | https://pubmed.ncbi.nlm.nih.gov/20413602/
+htjama26 | Heart transplant, a review (JAMA 2026) | https://pubmed.ncbi.nlm.nih.gov/42862549/
+amraha15 | Rejection by antibodies, AHA statement (Circulation 2015) | https://pubmed.ncbi.nlm.nih.gov/25838326/
+htacs23 | Heart attacks in people with a new heart (Int J Cardiol 2023) | https://pubmed.ncbi.nlm.nih.gov/36075461/
+htsrtr26 | US heart transplant report 2024 (Am J Transplant 2026) | https://pubmed.ncbi.nlm.nih.gov/42276700/
+htprava05 | Pravastatin after a heart transplant, 10 years (2005) | https://pubmed.ncbi.nlm.nih.gov/16297773/
+htcancer26 | Cancers after a transplant (JAMA Netw Open 2026) | https://pubmed.ncbi.nlm.nih.gov/42658495/
+ischtime22 | Minutes to the opened artery and deaths, 114,871 people (JAMA 2022) | https://pubmed.ncbi.nlm.nih.gov/36335474/
+stunstami25 | How fast a front wall moves again, women with a STEMI (Clin Res Cardiol 2025) | https://pubmed.ncbi.nlm.nih.gov/40111441/
+tinyplug17 | Blocked tiny vessels after the artery is open (Eur Heart J 2017) | https://pubmed.ncbi.nlm.nih.gov/29020248/
+efagain18 | Ejection fraction after a first heart attack (JACC Clin Electrophysiol 2018) | https://pubmed.ncbi.nlm.nih.gov/29798797/
+chewasp99 | Chewed or swallowed aspirin, 12 volunteers (Am J Cardiol 1999) | https://pubmed.ncbi.nlm.nih.gov/10468077/
+isisten98 | ISIS-2, ten years after aspirin (BMJ 1998) | https://pubmed.ncbi.nlm.nih.gov/9563981/
+isarfive19 | Ticagrelor or prasugrel, ISAR-REACT 5 (N Engl J Med 2019) | https://pubmed.ncbi.nlm.nih.gov/31475799/
+prasulab25 | Prasugrel, US prescribing information (DailyMed) | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=69ea2d58-5353-4222-b61f-cab976fa7e5e
+tnklab25 | Tenecteplase (TNKase), US prescribing information (DailyMed) | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e647640d-c395-4b4b-a0be-1162f9c21d84
+wristgroin22 | Wrist or groin as the way in, 21,600 people (Circulation 2022) | https://pubmed.ncbi.nlm.nih.gov/36036610/
+oxymi17 | Oxygen in a heart attack, 6,629 people (N Engl J Med 2017) | https://pubmed.ncbi.nlm.nih.gov/28844200/
+morphtica16 | Morphine slows the tablet against clots (Eur Heart J 2016) | https://pubmed.ncbi.nlm.nih.gov/26491112/
+killipnew26 | Killip classes today (Eur Heart J Open 2026) | https://pubmed.ncbi.nlm.nih.gov/41958748/
+fifthmi26 | Fifth universal definition of myocardial infarction (Circulation 2026) | https://pubmed.ncbi.nlm.nih.gov/42661421/
+statinezet26 | A statin alone or with ezetimibe after 12 weeks (J Assoc Physicians India 2026) | https://pubmed.ncbi.nlm.nih.gov/41818100/
+rehabcare26 | Cardiac rehabilitation, data of single persons (Eur J Prev Cardiol 2026) | https://pubmed.ncbi.nlm.nih.gov/41077559/
+carvemi04 | Carvedilol after a heart attack with a weak ventricle (Am J Cardiol 2004) | https://pubmed.ncbi.nlm.nih.gov/15144931/
+eplemi05 | Eplerenone in the first 30 days (J Am Coll Cardiol 2005) | https://pubmed.ncbi.nlm.nih.gov/16053953/
+truckmi24 | Medical examiner's handbook for drivers (FMCSA 2024) | https://www.fmcsa.dot.gov/sites/fmcsa.dot.gov/files/2024-01/Medical%20Examiner%27s%20Handbook%202024%20Edition_0.pdf
+lungscan21 | Yearly lung scan for people who smoke (US Preventive Services Task Force 2021) | https://pubmed.ncbi.nlm.nih.gov/33687470/

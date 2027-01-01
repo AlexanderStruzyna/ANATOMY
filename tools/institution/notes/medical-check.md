@@ -443,3 +443,36 @@ No clinician has reviewed these pages. Points without a source that was read:
 - Breathing out slowly against the fog follows from the carbon dioxide study of 2026 (15 women). It was not tested as a treatment.
 - Employers and a stool: general remark on US law (reasonable accommodation), no legal source.
 - The look-alike table is general knowledge. "Above 90 on average over the day" belongs to the usual definition of an inappropriate sinus tachycardia.
+
+## heart:transplant (architect, 47, rejection two years after a heart transplant), PR 700, 2027-01-01
+- Height 5 feet 8 inches, 168 lb and body surface 1.9 m² were chosen for this case. Liters and milliliters follow from them (2.8 × 1.9 = 5.3 L/min, 52 mL a beat at 102).
+- The ISHLT guideline of 2023 was not readable in full. Methylprednisolone 1,000 mg a day for 3 days is the usual scheme (a report of 1990 names "about 3 g per treatment"). Antithymocyte globulin when the circulation suffers or nothing improves within a day: from a JAMA review of 2026 (abstract) and a review of 2026, the exact limit is judgment.
+- Values after treatment (EF 58%, pulse 96, 128/80, cardiac index 3.2, tacrolimus 9.2, biopsy 0R after two weeks) were chosen for this case.
+- "Two missed doses do not explain a level of 3.1": calculated with a half-life of 48 hours from the US label (healthy volunteers). In transplant patients it can be much shorter. The lesson calls the calculation rough and asks for other reasons. Please check.
+- Grades 0R to 3R in plain words: after the consensus of 2005, whose abstract does not give the definitions.
+- "Atropine is forbidden": the authors of the study of 2004 write "contraindicated". Other texts only call it useless.
+- Adenosine: smaller first dose, without a number. The study covers people from 6 months to 25 years only.
+- Nerves that return: groups of 50 and 58 people. That his have not returned is read from his pulse.
+- Prevention against pneumocystis and cytomegalovirus after the steroid, insulin, stomach protection: usual practice without a source on the page.
+- Target 8 to 10 ng/mL from the simulator. The US label gives 5 to 15 from the fourth month on.
+- Vaccines without living viruses, no raw meat or eggs: general advice. The new guideline of 2026 allows some living vaccines in selected young patients.
+- Look-alike table, side effects, travel advice: general knowledge.
+
+## heart:antstemi (truck driver, 58, closed LAD near its beginning), PR 700, 2027-01-01
+- Height 180 cm and weight 111 kg come from the introduction, body surface 2.35 m² is calculated from them. The output in liters a minute is calculated with it (4.9 before, 5.9 after the stent). The simulator shows the same value since its output uses the height and weight of each patient.
+- "Usual filling pressure of the heart arteries about 70 mmHg" and "water leaves the lung vessels from about 18 mmHg on": textbook values, no source on the page.
+- Troponin T 412 ng/L after 50 minutes is early. The lesson says so, and gives no reason beyond a large injury.
+- The wavefront numbers (38, 57, 71, 85 of 100 parts) come from dogs. Said on the page.
+- The Killip numbers come from one hospital (288 people). Class III has no number in the abstract.
+- EKG limits: from the fifth universal definition (August 2026) as read in abstracts and search results, not in the full text. They match the fourth definition.
+- Prasugrel before the angiogram: the lesson gives it before the wrist puncture, as is usual in a clear STEMI. Practice differs between hospitals. Please check.
+- "Nitroglycerin: 98 mmHg is most likely far below his usual pressure": an inference from his stopped tablets.
+- Nitroglycerin after a tablet for erections: one to two days, depending on the tablet.
+- Tenecteplase: dose by weight and the list of reasons against it come from the label. Half the dose from 60 or 75 years on is not mentioned, because he is 58.
+- "The raised line should sink by half within an hour after the stent, and within 60 to 90 minutes after tenecteplase": usual rule, no source on the page.
+- ICD: at least 40 days after the attack and 90 days after the stent (guideline 2017, source va17).
+- Carvedilol with crackles on the first day: the lesson says "begun with a small dose" and "later, when his lungs are clear".
+- LDL sums use the mean fall of one study from India (42 and 61 of 100 parts after 12 weeks). One person can differ a lot.
+- Driving a truck: from the handbook for medical examiners, read through a web search. The EF of 40% stands in an older edition. The examiner decides.
+- "More aspirin protects no better and makes the stomach bleed more often": general knowledge with the guideline as source.
+- The look-alike table is general knowledge.
