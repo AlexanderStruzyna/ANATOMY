@@ -94,7 +94,7 @@
       called: ref => /-(heart|step\d+)\b/.test(ref) ? 'Heart, large' : /-(near|cpr|cqrs|cqt)\b/.test(ref) ? 'Strip, large' : 'Heart and strip',
       go: (w, ref) => w.__ekg.view(ref), on: d => !!d.defaultView.__ekg?.at, shut: w => w.__ekg.leave() },
     // all 12 leads on paper: a case of the heart ("antstemi-ant-st") or a rhythm ("r_vt"), with leads lit (the words: heart/ekg12.js)
-    leads: { name: '12 leads', ok: (sim, ref) => { const [id, ...w] = ref.split('-'); return sim === 'heart' && (id.startsWith('r_') ? RHY.includes(id.slice(2)) : (window.CASEINDEX?.heart || [[id.split('~')[0]]]).some(c => c[0] === id.split('~')[0])) && w.every(x => /^(inf|sep|ant|lat|avr|rv|back|st|tq|big|qt|I|II|III|aVR|aVL|aVF|V[1-9]|V4R)$/.test(x)); },
+    leads: { name: '12 leads', ok: (sim, ref) => { const WORD = /^(inf|sep|ant|lat|avr|rv|back|st|tq|big|qt|I|II|III|aVR|aVL|aVF|V[1-9]|V4R)$/, w = ref.split('-'); let id = w.shift(); while (w.length && !WORD.test(w[0])) id += '-' + w.shift();   /* a case id may hold a hyphen: brady-drugs */ return sim === 'heart' && (id.startsWith('r_') ? RHY.includes(id.slice(2)) : (window.CASEINDEX?.heart || [[id.split('~')[0]]]).some(c => c[0] === id.split('~')[0])) && w.every(x => WORD.test(x)); },
       go: (w, ref) => w.__ekg.twelve(ref), on: d => !!d.defaultView.__ekg?.twelveAt, shut: w => w.__ekg.twelve(null) },
     // a medicine at work on its real protein, from the molecule window of the simulator: "b2ar-3" is step 3 of the scene of that receptor
     mol: { name: 'The medicine at work, 3D', panel: '#m3pan', cls: 'g-mol', ok: (sim, ref) => { const [id, n] = ref.split('~')[0].split('-'); return MOLSIM.includes(sim) && +n < MOL[id]; }, called: ref => window.GUIDE_KNOW?.mol?.[ref]?.n,

@@ -44,11 +44,13 @@ const stOf = (E, b, L) => { const j = b.q + (b.wide ? 0.17 : E.mods.lbbb || E.mo
 export const tqOf = (E, b, L) => { const y0 = volt(E, b.q - 0.035, L); let hi = y0, lo = y0, tx = 0, ty = -9, qx = 0; for (let x = -0.02; x <= 0.085; x += 0.0025) { const v = volt(E, b.q + x, L); if (v > hi) hi = v; if (v < lo) { lo = v; qx = x; } } for (let x = 0.2; x <= 0.44; x += 0.005) { const v = volt(E, b.q + x, L); if (v > ty) { ty = v; tx = x; } } return {t:10 * (ty - y0), q:10 * (hi - lo), tx, ty, y0, hi, lo, qx}; };
 
 let box = null, cv = null, at = '', from = 0;
+/** A picture name in its parts: the case (its id may hold a hyphen, as in brady-drugs) and the words. */
+const partsOf = ref => { const a = ref.split('-'), two = a.slice(0, 2).join('-'); const id = two.split('~')[0]; return id.includes('-') && SCEN.some(s => s.id === id) ? [two, ...a.slice(2)] : a; };
 /** Shows the leads over the heart, or takes them away (null). */
 export function twelve(ref, host) {
   if (!ref) { at = ''; document.body.classList.remove('ek12'); return; }
   if (!box) { box = document.createElement('div'); box.id = 'ek12'; cv = document.createElement('canvas'); cv.setAttribute('role', 'img'); box.append(cv); host.append(box); new ResizeObserver(() => at && draw(1)).observe(box); }
-  document.body.classList.add('ek12'); if (ref === at) return; at = ref; const [id] = ref.split('-');
+  document.body.classList.add('ek12'); if (ref === at) return; at = ref; const [id] = partsOf(ref);
   cv.setAttribute('aria-label', '12-lead EKG: ' + (id.startsWith('r_') ? BY[id.slice(2)].name : SCEN.find(s => s.id === id.split('~')[0]).title)); engineOf(id);
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches; from = performance.now(); const me = ref, go = () => { if (at !== me) return; const k = still ? 1 : Math.min(1, (performance.now() - from) / 1500); draw(k); if (k < 1) requestAnimationFrame(go); }; go();
 }
@@ -58,7 +60,7 @@ function draw(k) {
   const r = box.getBoundingClientRect(), W = r.width, H = r.height, dpr = Math.min(devicePixelRatio || 1, 2); if (W < 60 || H < 60) return;
   if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
   const c = cv.getContext('2d'); c.setTransform(dpr, 0, 0, dpr, 0, 0);
-  const [id, ...w] = at.split('-'), E = engineOf(id), rv = w.includes('rv'), back = w.includes('back'), lit = new Set(w.flatMap(x => WALL[x]?.[2] || (LEADS.includes(x) || MORE[x] ? [x] : []))), wide = W > 620, low = H < 300;
+  const [id, ...w] = partsOf(at), E = engineOf(id), rv = w.includes('rv'), back = w.includes('back'), lit = new Set(w.flatMap(x => WALL[x]?.[2] || (LEADS.includes(x) || MORE[x] ? [x] : []))), wide = W > 620, low = H < 300;
   const chest = back ? ['V1', 'V2', 'V3', 'V7', 'V8', 'V9'] : rv ? ['V1', 'V2', 'V3', 'V4R', 'V5', 'V6'] : ['V1', 'V2', 'V3', 'V4', 'V5', 'V6'];
   const grid = wide ? [['I', 'aVR', chest[0], chest[3]], ['II', 'aVL', chest[1], chest[4]], ['III', 'aVF', chest[2], chest[5]]] : [['I', chest[0]], ['II', chest[1]], ['III', chest[2]], ['aVR', chest[3]], ['aVL', chest[4]], ['aVF', chest[5]]];
   const cols = grid[0].length, foot = 20, strip = wide && !low, rows = grid.length + (strip ? 0.86 : 0), cw = W / cols, rh = (H - foot) / rows, slow = E.hr > 0 && E.hr < 55;
