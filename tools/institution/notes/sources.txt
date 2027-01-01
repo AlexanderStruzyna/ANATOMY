@@ -1473,3 +1473,25 @@ safepace01 | SAFE PACE, a pacemaker against falls (J Am Coll Cardiol 2001) | htt
 safepace10 | SAFEPACE 2, the blinded study (Heart 2010) | https://pubmed.ncbi.nlm.nih.gov/19933747/
 exfall20 | Exercise against falls, 116 studies for the WHO (2020) | https://pubmed.ncbi.nlm.nih.gov/33239019/
 uspfall24 | US Preventive Services Task Force, preventing falls (JAMA 2024) | https://pubmed.ncbi.nlm.nih.gov/38833246/
+ohdef11 | What counts as orthostatic hypotension (Clin Auton Res 2011) | https://pubmed.ncbi.nlm.nih.gov/21431947/
+ohratio18 | Pulse and pressure on standing in 402 people (Ann Neurol 2018) | https://pubmed.ncbi.nlm.nih.gov/29405350/
+ohtime26 | When to measure after standing up, 863 people (Hypertension 2026) | https://pubmed.ncbi.nlm.nih.gov/42554057/
+coathang99 | What people with failing nerves feel on standing (J Neurol 1999) | https://pubmed.ncbi.nlm.nih.gov/10552235/
+pdheart19 | The nerves of the heart in Parkinson disease (Brain Res 2019) | https://pubmed.ncbi.nlm.nih.gov/29030055/
+levoh23 | Pressure on standing after levodopa, 490 people (2023) | https://pubmed.ncbi.nlm.nih.gov/37742502/
+acarb07 | Sugar and the fall in pressure after a meal (Hypertension 2007) | https://pubmed.ncbi.nlm.nih.gov/17515447/
+tamsbmj13 | Tamsulosin and very low pressure (BMJ 2013) | https://pubmed.ncbi.nlm.nih.gov/24192967/
+osmowater11 | How drinking water raises the pressure (Am J Physiol 2011) | https://pubmed.ncbi.nlm.nih.gov/21048076/
+watersoup10 | Water against clear soup (Eur J Neurol 2010) | https://pubmed.ncbi.nlm.nih.gov/20412295/
+denqsuit97 | Which part of the body to squeeze (Clin Auton Res 1997) | https://pubmed.ncbi.nlm.nih.gov/9430805/
+beltmido16 | An inflatable belt against midodrine (Hypertension 2016) | https://pubmed.ncbi.nlm.nih.gov/27271310/
+crosslegs92 | Crossing the legs and squatting (Lancet 1992) | https://pubmed.ncbi.nlm.nih.gov/1348300/
+midolab26 | US label of midodrine (2026) | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=60d5a132-9cfc-48e2-aa71-1949aeb255c3
+droxlab25 | US label of droxidopa (2025) | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2179f02c-48d7-48eb-8007-5ae43d8d16bc
+fludcoch21 | Fludrocortisone, Cochrane review (2021) | https://pubmed.ncbi.nlm.nih.gov/34000076/
+droxfalls16 | Droxidopa and falls in Parkinson disease (2016) | https://pubmed.ncbi.nlm.nih.gov/27332626/
+supdef18 | What counts as supine hypertension (Clin Auton Res 2018) | https://pubmed.ncbi.nlm.nih.gov/29766366/
+supinehyp25 | How common supine hypertension is, 4,973 people (2025) | https://pubmed.ncbi.nlm.nih.gov/40406920/
+headup11 | Six inches under the bed, 100 people (Age Ageing 2011) | https://pubmed.ncbi.nlm.nih.gov/21233091/
+headsup26 | Sleeping on a tilted bed, the Heads-Up trial (2026) | https://pubmed.ncbi.nlm.nih.gov/42143029/
+pdauto26 | How to treat failing nerves in Parkinson disease (2026) | https://pubmed.ncbi.nlm.nih.gov/41484430/

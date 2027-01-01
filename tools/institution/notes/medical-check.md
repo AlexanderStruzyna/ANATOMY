@@ -417,3 +417,16 @@ No clinician has reviewed these pages. Points without a source that was read:
 - Bone density after a broken wrist in a man of 74: general advice, no guideline was read on this.
 - "No central line on the right side of the neck without a monitor": judgment, no source.
 - The look-alike table is general knowledge.
+
+## heart:orthohypo (retired band teacher, 76, pressure falls on standing in Parkinson disease), PR 696, 2027-01-01
+- Height, weight and body surface (1.9 m²) were chosen for this case. The third cause of his falls, the hour of each tablet and the plan of the day are examples.
+- The pulse rule (below 0.5 beats for each mmHg) comes from people with sinus rhythm and without beta blockers in mind. The lesson names beta blockers only in one answer. Please check.
+- "About 700 mL sinks down": from the simulator and teaching texts, no source on the page.
+- Stopping tamsulosin after agreement with the urologist, another kind of tablet that needs months (5-alpha-reductase inhibitor), bladder scan before and after the first midodrine tablets: judgment from the label (caution with urinary retention, contraindicated in it). The simulator shows 98/58 after stopping.
+- Levodopa is never stopped suddenly (fever, rigid muscles): general knowledge, no source on the page.
+- Water 16 oz: the numbers come from 7 people with multiple system atrophy, not Parkinson disease. Said on the page as "a related illness". In the same way the mechanism comes from a review.
+- The label of midodrine studied 10 mg three times a day. The case starts with 5 mg, last tablet 3:30 in the afternoon. The label says 3 to 4 hours before bed.
+- Bed tilt: the trial of 2011 (6 inches, no benefit) and the Heads-Up trial of 2026 (20 people) are shown side by side. The sums for the bed are calculated (sine of the angle).
+- A snack before bed and little water in the evening: review of 2026.
+- "Help him to sit up" at 184/98 in bed without complaints: judgment. The panel of 2017 treats above 180 with short-acting tablets in the evening in chosen people.
+- The look-alike table is general knowledge.
