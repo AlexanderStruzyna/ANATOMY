@@ -78,7 +78,7 @@
     cpvt: [['pump8', {note: 'At rest: normal', v: {hr: 64, sbp: 106, dbp: 64, co: 3.8, paop: 8}, h: {kin: 1, dil: [0, 0, 0, 0]}}], cell('spill'), out(['Age 10', 'Age 25', 'Age 40'], ['Nadolol and flecainide stop most events', 'No sports alone, no swimming alone'], {y: 'Free of fainting or arrest (sketch)', good: [.95, .82], bad: [.95, .2]})],
     hlhs: [loop('fetal', 1, 1, {hole: 'Opening between the atria', small: 1}), loop('duct', 1, 1.8, {small: 1, sys: 1}), out(['Birth', '20 years', '40 years'], ['About 7 in 10 reach adulthood', 'Some need a new heart later'], {y: 'Survival (sketch)', good: [.95, .65], bad: [.95, .02], gn: 'Three operations'})],
     triatresia: [['lung8', {dry: 1}], re('volume'), out(['Birth', '15 years', '30 years'], ['8 to 9 in 10 alive 20 to 30 years after Fontan', 'Liver, rhythm and clot checks for life'], {y: 'Survival (sketch)', good: [.95, .8], bad: [.95, .08], gn: 'After Fontan'})],
-    ebstein: [valve('leak', {l1: 'Leaflets stay stuck to the wall', l2: 'Gap: blood leaks back'}), ['lung8', {dry: 1}], lad('svt')],
+    ebstein: [valve('leak', {l1: 'Leaflets stay stuck to the wall', l2: 'Gap: blood leaks back'}), ['lung8', {dry: 1}], lad('avrt')],
     truncus: [loop('l2r', 1, 1.15, {pvr: [.95, .9], hole: 'One artery feeds body and lungs'}), lung(28), art('pah')],
     tapvr: [loop('fetal', 1, 1, {hole: 'Opening between the atria'}), lung(33), out(['Surgery', '1 year', '10 years'], ['Most lead normal lives', 'Vein narrowing shows in the first year'], {y: 'Health (sketch)', good: [.3, .9], bad: [.3, .45], gn: 'Usual course', bn: 'Veins narrow again', gh: 'Usual', bh: 'Narrow veins'})],
     avcanal: [loop('l2r', 1, 1.15, {pvr: [.95, .85], hole: 'Hole in the middle of the heart'}), lung(27), art('pah')],
