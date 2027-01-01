@@ -647,3 +647,23 @@ No clinician has reviewed these pages. Points without a source that was read:
 - A woman can become pregnant before her first period after a birth, and babies of four weeks mostly weigh less than 12 pounds: general knowledge.
 - The IUD with a hormone is named in the 2018 statement. It names tubal ligation too.
 - The look-alike table is general knowledge, except for the odds of a clot (2014).
+
+## heart:atypmi (retired school janitor, 71, heart attack of the bottom wall without chest pain), PR 719, 2027-01-01
+- Height 160 cm and weight 72 kg were chosen (the story had none). BMI 28, body surface 1.79 m². The outputs are calculated with it.
+- The story said 2 mm in II, III and aVF. The 12 leads of the lesson show 2, 3 and 2.5 mm, and the story now says 2 to 3 mm.
+- "Muscle cells stop pulling within about a minute", "acid, potassium and bradykinin make the nerve endings fire", "the fibers of the heart end at the same cells as those of the chest, arm and upper back": general physiology (review of 2015).
+- Worn nerves through sugar that draws in water and through narrowed small vessels: general knowledge.
+- "The second path is probably the reason why some attacks are felt without pain": the review says that vagal fibers "likely" contribute.
+- The guideline of 2021 was read in search results, not in full.
+- The EKG rule of 2012 comes from visits in 2007 and 2008. Its words are "altered mental status", "upper extremity pain", "syncope" and "generalized weakness". Unusual tiredness is counted here as weakness.
+- "Usual troponin I below 0.04 ng/mL": an older test in ng/mL, as in the story.
+- Atropine is held back at 54 a minute and 108/66: clinical judgment, with the limits of the table (systolic pressure below 90 mmHg, confusion, stuck beats) as usual practice.
+- The beta blocker waits until the pulse is above 60: clinical judgment. The guideline names severe bradycardia as a reason to wait.
+- Insulin: limits of 2026 (start at 180, goal 140 to 180 in intensive care, 100 to 180 on the ward), read in search results. Glucose every hour and potassium every four hours: usual practice.
+- "Each unit of insulin works longer with weak kidneys", "insulin lowered a little when empagliflozin starts": label and general knowledge.
+- Filtration of 34 is calculated with the 2021 formula, 37 with Cockcroft-Gault and her full weight.
+- Lisinopril waits until creatinine and potassium have been measured after the dye: usual practice, not a rule of the guideline.
+- Empagliflozin: 98 against 144 are all hospital stays for heart failure among people with type 2 diabetes or kidney disease, a later analysis of a trial that missed its main goal.
+- Free heels, own closed shoes, looking at the feet after each walk: usual practice.
+- The plan for the family (juice, 15 minutes, 911) is our own wording.
+- The look-alike table is general knowledge.
