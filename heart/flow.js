@@ -4,7 +4,7 @@
 // chamber to its wall, jets through the open valve, swirls under the mitral leaflets, waits near the apex, and turns up into
 // the outflow. Separate solutions exist for a leaking or narrow valve. Each cell moves with the same squeeze as the walls
 // (core.js deform) and is cut by the same plane, so it stays lined up in every view and every cutaway.
-import {THREE, S, U, get} from './core.js?v=931';
+import {THREE, S, U, get} from './core.js?v=1030';
 
 const FILES = 'flow/', VER = '?v=1';
 const LITE = !!(window.__lite && window.__lite.on) || (navigator.hardwareConcurrency || 8) < 4;
@@ -84,7 +84,7 @@ const T = 0.857;
 function clock(e, t) {
   let q = null, nq = null; for (const b of e.beats) if (b.q !== null && b.stroke > 0) { if (b.q <= t && (q === null || b.q > q.q)) q = b; if (b.q > t && (nq === null || b.q < nq)) nq = b.q; }
   if (!q) return null; const rr = 60 / Math.max(e.hr || 60, 30), sd = Math.min(0.36, 0.3 * Math.sqrt(rr) + 0.05), x = t - (q.q + 0.03), len = Math.max(0.05, (nq ?? (q.q + rr)) + 0.03 - (q.q + 0.03 + sd + 0.07));
-  const kick = !['af', 'vt', 'flutter', 'junc', 'svt', 'tdp', 'pmvt', 'mat'].includes(e.rhythm), end = kick ? T : 0.7;
+  const kick = !['af', 'vt', 'flutter', 'junc', 'svt', 'tdp', 'pmvt', 'mat', 'bidir', 'preaf', 'afchb', 'vtcap', 'flut4', 'flutv'].includes(e.rhythm), end = kick ? T : 0.7;
   if (x < 0) return {tau:end - 0.01, k:0, b:q}; if (x < 0.05) return {tau:0.03 * x / 0.05, k:0.6, b:q};
   if (x < sd) return {tau:0.03 + 0.3 * (x - 0.05) / (sd - 0.05), k:0.3 / (sd - 0.05), b:q, ej:true}; if (x < sd + 0.07) return {tau:0.33 + 0.05 * (x - sd) / 0.07, k:0.7, b:q};
   // filling: a slow heart rests in mid-diastole, a fast one loses that rest first
