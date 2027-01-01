@@ -4719,6 +4719,347 @@ A stent is finished for the team on the day when it is placed. For the patient i
 So think of three things whenever you meet somebody with a stent. Ask which tablet is missing, and ask it kindly. If one of them causes trouble, change it and never simply end it. And do not let anybody go home who cannot tell you in his own words what he will do on the first evening with a nosebleed.
 Most people who stop their tablet are not careless. They have a reason, and they are waiting for somebody who asks.
 
+=== heart:cabg | 45
+
+# Two hours after
+@patient
+
+## What happened while he slept | g4=Three new roads;x:dev/swires=The closed chest
+This morning the surgeon cut his breastbone lengthwise and opened it like a book. Behind the left half of it runs an artery that nobody needs very much. It is called the <b>left internal mammary artery (LIMA)</b>, and it supplies the chest wall. The surgeon loosened it, left its beginning where it was, and kept the lower end for later. At the same time an assistant took a long piece of vein out of his left thigh.
+Then a heart-lung machine took over, and a cold solution full of potassium stopped his heart. On the resting heart three new roads were sewn. The end of the mammary artery went to the left front artery, the <b>LAD</b> (left anterior descending artery), behind its narrow place. Two pieces of vein lead from the aorta to the right heart artery and to a side branch on the left. This operation is called <b>coronary artery bypass grafting (CABG)</b>.
+The old narrow places are still there. Nobody removed them. The blood simply takes another way around.
+why: A vein from the leg can be given away, because other veins take over its work. And it is long, so that one leg holds enough for two or three roads.
+
+## Every line has a job | g6=Drains, wires and lines
+At first you see only tubes. Follow each one from his body to its end, always in the same order, and it becomes simple. What you cannot explain, you ask about before you touch it.
+table: What leaves his body | What it is for | The first thing to look at
+row: Tube in his mouth | The ventilator breathes for him | How deep it is at the teeth, and that both sides of the chest rise
+row: Two thick drains below the breastbone | Blood must not stay behind the bone | How much, which color, and that nothing is kinked
+row: Thin wires through the skin below them | They end on the outside of his heart and lead to a pacemaker box | The number on the box, and dry, covered ends
+row: Thin line in his wrist | It measures the blood pressure with each beat | That the sensor stands at the height of his heart
+row: Long catheter in his neck | It lies in the lung artery and measures pressures and flow | That the balloon at its tip is empty
+row: Tube from his bladder | Urine shows whether the kidneys receive enough blood | How much since the last hour
+tip: Do this round with your hand on each tube. It takes two minutes, and it finds the closed clamp before the alarm does.
+
+## What his numbers say | g6p=His numbers and strip
+He is 5 ft 7 in (170 cm) tall and weighs 168 pounds (76 kg), which gives a body surface of 1.89 square meters.
+table: Measured | In him | What the team wants tonight
+row: Heart rate (HR) | 90, set by the pacemaker | 80 to 90
+row: Blood pressure | 112/64 mmHg | Not high, because the seams are fresh
+row: Central venous pressure (CVP) | 9 mmHg | 6 to 12
+row: Pulmonary artery occlusion pressure (PAOP) | 11 mmHg | 10 to 15
+row: Cardiac index | 2.6 liters a minute and square meter | More than 2.2
+row: Oxygen left in the mixed venous blood | 66% | More than 60%
+row: Temperature | 97.2 °F (36.2 °C) | 98.6 °F
+sum: Mean arterial pressure (MAP) | (112 + 2 × 64) ÷ 3 = 80 mmHg | Between 65 and 90 the organs have enough and the seams are safe
+sum: Blood in one minute | 2.6 × 1.89 = 4.9 liters | All of his blood once around
+sum: Blood with one beat | 4,910 ÷ 90 = 55 mL | At rest a healthy man of his size moves 70 to 80
+His heart was stopped for the sewing, and it is still a little stunned. It moves less with each beat, and it cannot hurry on its own yet. This is why the box sets the pace at 90: more beats make up for smaller ones.
+
+## What you find | g3=His heart from above
+No alarm rings, and he lies still. Everything that he cannot tell you has to be seen, felt or measured.
+find: His hands and feet | Still cool. Press on a nail and count until it is pink again. More than three seconds is slow | His vessels are tight because he is cold. With warmth this gets better. If it stays, his heart moves too little
+find: The cloth over his breastbone | Dry | Blood that soaks through comes from the skin or the bone and is rarely the dangerous one. The dangerous one runs behind it
+find: The drains | 80 mL in the last hour, thin and pink | It is washed-out blood with water. Thick, dark and warm blood would be a fresh bleeding
+find: His left thigh | A closed wound | The vein came from here. A hard and growing swelling would be blood
+find: His pupils | They should be small and equal, and both should react to light | The strong pain medicine makes them small. Different sizes would be an alarm, because a clot or a bubble can reach the brain during the operation
+find: His monitor | A sharp line stands before each P wave, and the heart does the rest itself | The box pushes only the atria. The way from there to the ventricles works
+
+## The drains tell a story | g3p=When it bleeds too much
+During the operation his blood was made unable to clot, or it would have turned solid in the machine. Afterwards this was undone, but the machine has also used up platelets, and his are at 128,000. So a little bleeding is normal tonight. The question is how much, and which way it goes. In the picture the box holds 520 mL, and this would be far too much for his first hours.
+num: 300, 200 and 100 mL | in the first, second and third hour: who lost more than this was compared with patients with dry drains | Even with a good blood pressure, 37 of 100 had a serious problem afterwards, and only 13 of 100 of the others | bleedhour17
+sum: How much has he lost since he came? | 80 × 2 = 160 mL | Far below these limits
+sum: How much would be too much? | 200 mL or more in each of two hours | Call the surgeon then, and call before the third hour is full
+His hemoglobin is 9.8 g/dL, when 13 or more would be usual for a man. This looks low, but he needs no blood today.
+num: 11.4 and 12.5 of 100 | patients died or had a stroke, a heart attack or a dialysis when blood was given below 7.5 g/dL, and when it was given below 9.5 | Almost 5,000 people after heart operations with a raised risk took part. Less blood did no harm | trics17
+err: To be glad because the drain has suddenly become dry | After 80 mL an hour, zero does not mean that the bleeding has ended. A clot may sit in the tube, and the blood stays behind the bone | Feel along the tube for a clot, and look at his blood pressure and his central venous pressure (CVP) in the same minute
+
+? A 70-year-old woman had a bypass operation three hours ago. Her drains brought 110, 120 and then 5 mL an hour. Now her pressure falls from 118/66 to 88/60, and her central venous pressure (CVP) climbs from 8 to 17. What do you think of first? | The dry drain | g1@heart:normal=A healthy heart, to compare
++ The drain is blocked, and blood now presses on her heart || The bleeding did not end, it only lost its way out. A falling blood pressure together with a rising pressure in front of the heart is the sign that the heart cannot fill.
+- The bleeding has ended, and now she needs a blood pressure medicine || Then the pressure in front of her heart would not double. Something keeps the blood from entering.
+- She has lost too much blood, and two units of red cells will help her || A heart without enough blood has a low pressure in front of it. Hers is high.
+- This is the usual fall of the pressure when a patient becomes warm || Warm vessels widen, and then the pressure in front of the heart falls as well. Hers went the other way.
+
+? A visitor asks: "Now that the operation is over, are the narrow places in my father's heart arteries gone?" What do you answer? | Old and new roads | g3@heart:normal=A healthy heart, to compare
++ "No. They are still there, and the blood now flows around them" || A bypass is a detour. The sick place stays, and the same disease can go on in the old arteries and in the new roads. So the tablets and the way of life matter as much as before.
+- "Yes. The surgeon cut them out and sewed the healthy ends together" || Nobody cuts pieces out of a heart artery. The new road is sewn on behind the narrow place.
+- "Yes. They were opened with a balloon at the end of the operation" || A balloon belongs to the heart laboratory and to a stent. In this operation the surgeon leaves the narrow place alone.
+- "No. They will now become wider by themselves, month after month" || Nothing pulls them open. Often they even close completely, because less blood flows through them now.
+
+# Vein as artery
+## Yesterday it lay in his leg | heart/borrowedvein/0=In his leg
+Look at the vein in its old place. Its wall is thin and soft, and the blood in it is dark and slow. The pressure is about 10 mmHg when he lies down. Its only hard work was to bring blood back up when he stood, and for this it has small valves that let blood pass in one direction.
+The inside is covered with the same smooth lining as an artery, and nothing sticks to it. But one part is missing. An artery has two firm elastic sheets in its wall, which catch each beat and spring back. A vein has only loose fibers there [veinaging18]. Nobody ever asked it to stand a pulse.
+why: The valves are the reason why the surgeon turns the vein around before sewing it on. Otherwise the first valve would stop the blood on its way to the heart.
+
+## The first beat at high pressure | heart/borrowedvein/1=The first beat
+Then the clamp on the aorta opens. Within one second the pressure inside the vein jumps, and from now on it goes up and down 90 times a minute, day and night.
+sum: How much more pressure is this? | 80 ÷ 10 = 8 | His mean arterial pressure (MAP) against the pressure in a leg vein at rest. Eight times as much
+The thin wall is stretched wide. Some cells of the lining lose their hold and float away. Others have already suffered on the table, because the vein lay without blood for a while and was filled with pressure to look for leaks. Under the lost cells lies bare tissue, and for the blood this looks exactly like a wound.
+This cannot be avoided. But it can be made smaller: with gentle hands, with little pressure during the test, and with a blood pressure that is not too high in the first night.
+
+## Platelets stick to the bare places | heart/borrowedvein/2=The first hours
+The blood does what it always does at a wound. Platelets catch on the bare tissue, open up and call others. In a cut finger this saves you. In a vein that leads to the heart muscle, it can close the whole road within hours.
+Whether this happens depends on three things: the wall, the blood and the speed. His wall is hurt. His blood is ready to clot after an operation. And the speed depends on where the vein ends, because behind it lies a small artery that takes only as much blood as it can use. The smaller it is, the slower the blood moves.
+num: 10 of 100 | vein roads close in the first month, mostly by a clot | This is the time in which aspirin has the most to win | veinaging18
+num: 88 and 55 of 100 | veins were open after ten years when they led to an artery wider than 2 mm, and to a smaller one | So the place where a road ends matters as much as the road itself | graftten04
+
+## For a year, cells grow inward | heart/borrowedvein/5=One year
+Within some weeks a new lining covers most of the bare places. That is the good news. But the wall has understood the message of the high pressure, and it starts to build. Muscle cells divide and wander to the inside, where they lay down fibers. At first this is useful, because a thicker wall can carry the pressure.
+Sometimes it does not stop. The new layer grows, and the opening becomes narrow from year to year. In an artery the elastic sheets would hold these cells back. In the vein almost nothing stands in their way.
+num: 25 of 100 | veins had failed when patients were examined 12 to 18 months after the operation | 4,343 veins were looked at. The risk was higher after long operations and when the heart artery behind it was poor | veinfail14
+why: An inspection after one year would find this, but most people feel nothing, because the other roads share the work. So nobody does it without a reason.
+
+## Ten years later: soft plaque | heart/borrowedvein/6=Ten years
+Now the old disease comes back at a new place. LDL cholesterol enters the thick wall, white cells eat it and die, and a soft yellow core grows. In his own heart arteries this took decades. In a vein it can take ten years or less, and the cap above the core is thin.
+Look at the second vessel in the picture. It is the mammary artery, and it is clean. This was not luck.
+num: 85 and 61 of 100 | mammary arteries and veins were open ten years after the operation in American veterans | The road to his most important artery is the one that lasts | graftten04
+So why does not everybody receive only arteries? There are not enough of them, they take longer to prepare, and taking both mammary arteries slows the healing of the breastbone, above all in diabetes. In a trial with more than 3,000 people, two mammary arteries instead of one did not save lives in 15 years [artfifteen26].
+
+>> Put the life of his vein in the right order | From the leg to the heart | g2@heart:normal=A healthy heart, to compare
+
+## Why the artery stays clean | g1p=The roads on his heart
+The mammary artery was born for this pressure. It has a firm elastic sheet, and its lining makes more nitric oxide than others do. This small gas keeps the vessel wide, and it tells platelets and white cells to move on [mammary25]. It also was not cut out. It still hangs on its stem, with its own small vessels and nerves in the coat around it.
+But it has one weakness, and you need to know it tonight. It has a strong ring of muscle, and this ring can cramp. Then the best of his three roads closes for minutes or hours, although nothing is wrong with its wall. In the chapter about the first night you will watch it happen.
+num: 4 to 5 of 1,000 | patients had a proven cramp of a road or of a heart artery around the operation | It is rare, but the authors believe that many are never recognized | graftspasm16
+warn: A cramp of the mammary artery hits the front wall of the left ventricle, and this is the largest piece of muscle that one road can supply.
+
+? A 58-year-old man had a bypass ten years ago. Now he has pressure in his chest again. An angiogram shows one clean road and one that is nearly closed by soft plaque. Which one is most likely the clean one? | Ten years later | g5@heart:normal=A healthy heart, to compare
++ The artery from behind his breastbone || Its wall was made for high pressure, and it makes more of the gas that keeps platelets away. After ten years it is open far more often.
+- The vein from his leg, because it is wider than the artery || It is wider, but this does not protect it. Slow blood and a stretched wall are its problem.
+- Both look the same, because they carry the same blood || The blood is the same, and the walls are not. This is what makes the difference.
+- The old heart artery itself, because it was relieved || Relief does not clean an artery. Behind the new road, the old narrow place often closes completely.
+
+? A student says: "In the leg this vein was healthy for 60 years. Why does it become ill within ten years on the heart?" What is the best answer? | Sixty and ten | g3@heart:normal=A healthy heart, to compare
++ "Here it carries the pressure of an artery, and its wall was not built for it" || In the leg the pressure was about 10 mmHg, on the heart it is about 80, and it pulses. The wall is hurt, grows thick and collects fat.
+- "The heart moves all the time and rubs the vein against the breastbone until it tears" || The vein lies on the front of the heart and moves with it. Rubbing is not what closes it.
+- "The body sees it as foreign tissue, and the immune system destroys it" || It is his own vein. Rejection happens with organs of other people.
+- "It receives too little oxygen there, because the blood in it is dark" || It is the other way round. On the heart it carries red blood from the aorta for the first time.
+
+# Low pressure
+## Ask three numbers, not one | c:ijswan/3=The catheter in the lung
+Suppose that the alarm rings at midnight and his blood pressure is 82/48. Many people now reach for a medicine that raises it. Wait one minute, because the same pressure can have five different causes, and what saves him in one case harms him in the next.
+His catheter in the lung artery makes this easier than anywhere else in the hospital. Read the numbers together. The central venous pressure (CVP) shows how full it is in front of his right heart, the pulmonary artery occlusion pressure (PAOP) shows the same for the left heart, and the cardiac index shows how much leaves it.
+table: What went wrong | CVP | PAOP | Cardiac index
+row: Nothing, he is stable | 9 | 11 | 2.6
+row: He bleeds | Falls to 2 to 4 | Falls to 4 to 6 | Falls
+row: Blood presses on the heart | Rises above 15 | Rises, and both come close together | Falls
+row: The muscle is weak or a road is closed | The same or higher | Rises above 18 | Falls
+row: The vessels are wide open | The same or lower | The same or lower | Normal or high
+You see the pattern. Two causes empty the heart, two fill it, and only the wide vessels leave the flow high. For this last case there is a fourth number, and you can work it out at the bed.
+sum: His resistance tonight | (80 − 9) ÷ 4.9 × 80 = 1,160 | Mean arterial pressure (MAP) minus central venous pressure (CVP), divided by the liters per minute. Usual: 800 to 1,200. Below 800 the vessels are too wide
+err: To give fluid to every low pressure | It helps when he bleeds or when the vessels are wide. A weak or squeezed heart only becomes fuller | Look at the two filling pressures first. High means: no fluid until somebody has looked with ultrasound
+
+## A clot behind the bone | g7=The place behind the breastbone
+After this operation the sac around his heart is not closed again, and so many people think that blood can no longer press on the heart. It can. Blood that does not run off turns solid, and a clot the size of a plum beside the right atrium is enough. There the wall is as thin as paper and the pressure is low.
+This kind hides well. The textbook signs are often missing, because the clot presses only on one place. On an ultrasound through the chest wall, the drains, the wires and the air are in the way. The best look is from behind, through the esophagus.
+num: 15 patients | with too little blood flow soon after a heart operation had a clot in front of the right ventricle or beside it | The left ventricle was small and squeezed well, so the muscle was not the problem. Seven were opened again at once, with good results | clotpress93
+num: 58 of 100 | patients with an unstable circulation after a heart operation received another treatment after an ultrasound through the esophagus | In more than half, the first idea of the team had been wrong or incomplete | teeicu01
+how: The pressure falls, the two filling pressures rise, and the drains are dry: call the surgeon while you look ; Check the tubes for kinks and clots from the skin to the box ; Give a little fluid and keep the pulse fast, because a squeezed heart lives from many small beats ; Do not put him deeper to sleep and do not raise the pressure of the ventilator ; Make the operating room ready. If there is no time, the chest is opened here at the bed
+
+## Wide vessels after the machine | vascular/sepsis-endo/2=Wide vessels (example)
+His blood ran for some time over plastic, pumps and filters. The body answers with a storm of messengers, as if it had met an army of germs, and sometimes the vessels lose their tone. Then the skin is warm, the heart pumps a lot, and still the pressure is low. This is called <b>vasoplegia</b>, and it happens in 9 to 44 of 100 patients, depending on who counts and how [vasoplegia21].
+Here a medicine that narrows the vessels is right, and it is the only one of the five causes in which it treats the problem itself.
+num: 32 and 49 of 100 | patients died or had a severe problem within a month, with vasopressin and with norepinephrine | 300 patients with wide vessels after a heart operation. With vasopressin fewer of them had atrial fibrillation as well | vancs17
+In the United States most teams still start with norepinephrine and add vasopressin early. What counts is that the flow was measured before, because in a cold and weak heart the same medicine makes a bad night worse.
+watch: He takes an ACE inhibitor or a similar tablet against high blood pressure at home? These medicines make wide vessels after the operation more likely. It is one of the first questions to his wife or to his chart.
+
+## If his heart stops | x:ekg/vf-ask=An arrest (example)
+It happens to 1 to 5 of 100 patients after a heart operation [arrestrate19], and it is unlike every other arrest in the hospital. The cause is nearly always near: a clot, a bleeding, a closed road or a dangerous rhythm. And the chest can be opened again in minutes. So the American heart surgeons have written rules of their own [stsarrest17].
+table: What you see | First | Then
+row: Ventricular fibrillation | Three shocks, one right after the other, before anybody presses on the chest | Open the chest again
+row: No beat at all, or a very slow one | Turn on his pacemaker box with the highest output | Open the chest again
+row: A rhythm but no pulse | Look for a reason that can be removed in seconds | Open the chest again
+The chest should be open within five minutes. And the usual full dose of epinephrine is left out, because if the heart starts again in the next moment, the pressure shoots up, and the fresh seams tear.
+why: Pressing on the chest pushes the cut bone and the new roads against the heart. One minute without it is allowed here, if the shock or the box can bring the heartbeat back faster. If they cannot, you press like everywhere else.
+tip: Know before midnight where the cart with the saw and the wire cutter stands. Nobody finds it while the alarm rings.
+
+@alike The pressure falls in the first night | g5@heart:normal=A healthy heart, to compare
+dx: ! Bleeding | Full drains or a growing belly or thigh, both filling pressures low, a fast pulse | It needs blood and clotting help, and above 200 mL an hour for two hours it needs the surgeon
+dx: ! Blood that presses on the heart | The drains fall silent, the filling pressures rise and come close together | The chest must be opened. Fluid only wins minutes
+dx: ! A closed or cramped road | New high ST lines in neighboring leads, and the pressure in front of the left heart rises | Twelve leads at once. A cramp needs medicines, a clot needs the heart laboratory
+dx: A stunned muscle | No new lines in the EKG, cool skin, the wall squeezes weakly everywhere | It wakes up within a day or two, and until then a medicine or a pump helps
+dx: Wide vessels | Warm skin, a high flow, resistance below 800 | Norepinephrine and vasopressin narrow them
+dx: ! Air around a lung | The ventilator alarm for high pressure rings, and one side does not rise | A chest drain or a needle. An X-ray takes too long
+dx: The pacemaker loses its grip | Sharp lines without a beat behind them | Raise the output and check every plug
+settle: Three looks take one minute: the drains, the twelve leads and the two filling pressures. Then ask for the ultrasound.
+trap: A low pressure after warming up is often called normal. It is, when it comes slowly and ends with a little fluid. It is not, when the flow falls with it.
+
+? A 66-year-old man had a bypass five hours ago. His pressure is 84/40, his skin is warm and pink, and his cardiac index is 3.6. His central venous pressure (CVP) is 6, and his drains bring 40 mL an hour. What helps him most? | Warm and low | g4@heart:normal=A healthy heart, to compare
++ A medicine that narrows his vessels, such as norepinephrine || His heart moves plenty of blood, and nothing bleeds. The vessels are too wide, so they have to be narrowed.
+- Opening his chest again, because a clot presses on his heart || A squeezed heart cannot pump 3.6 liters for each square meter. And the pressure in front of it would be high.
+- Dobutamine, because his heart muscle needs to squeeze harder || It already moves more than usual. Dobutamine opens vessels as well and would lower the pressure further.
+- Two units of red cells, because he must have lost much blood || With 40 mL an hour and a high flow, a loss of blood does not explain this pressure.
+
+? A 72-year-old woman had a bypass operation this afternoon. Suddenly the monitor shows ventricular fibrillation, and she has no pulse. The defibrillator stands next to her bed. What comes first? | No pulse, chest just closed | g1@heart:normal=A healthy heart, to compare
++ Three shocks in a row, before anyone presses on her chest || The machine is ready, and a shock can bring the beat back within seconds. Pressing on a freshly closed chest can tear seams, so it waits this one minute.
+- Thirty compressions, and then the first look at her rhythm || This is right on the street and in every other ward. Here the rhythm is known, and the chest has just been closed.
+- One milligram of epinephrine, and then a shock two minutes later || If the heart starts after this dose, the pressure shoots up and the new seams can burst. The surgeons' rules advise against it.
+- A quick transport to the operating room, because only there she is safe || The minutes on the way are lost. Her chest can be opened where she lies.
+
+# The first night
+## Warm, then awake | x:dev/epi=His pacing wires
+The heart-lung machine cooled him, and he arrived with 97.2 °F. This sounds close to normal. But the number was measured deep inside, and his arms and legs are colder. As they warm up, they take heat from the middle, and his vessels open. So expect it: within the next hours his pressure will fall a little, and he will need fluid although he does not bleed.
+Cold has three effects that you do not want. It slows the clotting, so he bleeds longer. It makes the vessels tight, so his stunned heart pushes against a wall. And when the anesthesia fades, he shivers. Then his muscles burn oxygen like on a hard run, and his heart cannot deliver it yet.
+how: Cover him with a blanket that blows warm air, also over the legs ; Measure the temperature in the same place each hour, because mouth, bladder and blood differ ; If he shivers: warm the skin, treat the pain, and ask for a small dose of a medicine against it ; Stop the warm air at 98.6 °F. A fever in the first night is not good for his brain ; Have fluid ready before he becomes warm, not after
+num: 149 patients | after a bypass were warmed with blown air or with a mattress full of warm water | With the air their skin was warmer, and fewer of them needed a strong medicine to open tight vessels | warmair00
+
+## Out with the breathing tube | lungs/vent-wake/3=A breathing trial (example)
+Formerly people slept until the next morning after such an operation. Today the goal is to let them breathe alone within six hours, if nothing speaks against it [fastsix25]. The tube is not harmless: it hurts, it needs sedation, and the pressure of the machine makes it harder for blood to return to his heart.
+Many people fear this step, and so it is late for no reason. The studies speak clearly.
+num: 4 to 9 hours | earlier did patients breathe alone when the team had a plan with a fixed goal for it | 28 trials with more than 4,000 people. They did not die more often, and the tube did not have to go back more often | fastcard16
+table: Before the tube comes out | In him now | Ready?
+row: Awake, squeezes a hand, lifts his head | Still asleep | Not yet
+row: Temperature above 96.8 °F (36 °C) | 97.2 °F | Yes
+row: Less than 100 to 150 mL an hour from the drains | 80 mL | Yes
+row: The circulation is steady with little help | 112/64 mmHg, cardiac index 2.6 | Yes
+row: Enough oxygen with 40 to 50% in the air | 96% | Yes
+So only one line is missing. Stop the sleeping medicine, treat his pain before he feels it, and tell him where he is as soon as his eyes open: "The operation is over, it went well. You cannot speak, because the tube is still in. Squeeze my hand."
+tip: His wife may hold his hand at this moment. A known voice makes him calmer than any medicine.
+
+## Aspirin before midnight | heart/borrowedvein/3=With aspirin
+He came at the end of the operation, and he still bleeds a little. And yet he receives aspirin tonight, through the thin tube in his nose. This sounds wrong, so you should know the reason.
+Remember the bare places in his two veins. Platelets catch on them in the first hours, and aspirin keeps those platelets from calling others. Whoever waits until all is dry has missed the time in which it helps the most.
+num: Within 6 hours | after the operation aspirin should start, 100 to 325 mg a day, and it continues for life | It is a strong recommendation of the American guideline, to keep the veins open | revasc21
+num: 1.3 and 4.0 of 100 | patients died in the hospital, with aspirin in the first 48 hours and without it | 5,022 people in 17 countries. Strokes and heart attacks were about half as common, and bleeding was not more common. They were not drawn by lot, so a part of the difference may have other reasons | aspcabg02
+Would a second medicine against platelets be even better? It keeps more veins open [ticagraft26]. But people did not live longer or have fewer heart attacks with it, and so for him the surgeon decides with a look at his veins.
+err: To skip the dose because 80 mL an hour come from his drains | This amount is no reason. Above 200 mL an hour it would be one | Ask the surgeon for a number: "From how many milliliters on shall we wait?"
+
+## His sugar tonight | endocrine/beta-cell/0=Where insulin is made
+He has had type 2 diabetes for 12 years, and tonight his glucose is 168 mg/dL with insulin in a vein. Why so much effort for a number that he sometimes had at home?
+An operation is an alarm for the whole body. Adrenaline and cortisol call for sugar, and the insulin works badly. In sugar-rich blood white cells are slow, and his breastbone is an open gate for germs for some days. So the goal is a clear line.
+num: Below 180 mg/dL | with insulin in a vein, without letting it fall too low | The American guideline recommends this after every bypass, because it prevents infections of the breastbone | revasc21
+num: 49 and 48 of 100 | people with diabetes had complications, with a goal of 100 to 140 and with 141 to 180 | 302 people after a bypass took part. In those with diabetes, tighter was not better | glucocabg15
+sum: How far is he from the line? | 180 − 168 = 12 mg/dL | Close. So measure each hour, and do not wait for the second high value
+err: To stop the insulin because he does not eat | He makes sugar himself tonight, more than a meal would bring | Lower the rate with the values, and let sugar run beside it when he falls below 100
+
+## A cramp in his best road | heart/borrowedvein/4=The cramp;g7p=His numbers
+It is the second hour of the night. He has been stable, and now his pulse is 108, the box has nothing to do anymore, and his pressure falls. The monitor shows that the line behind the sharp wave has risen.
+table: Measured | Before | Now
+row: Heart rate (HR) | 90 a minute | 108 a minute
+row: Blood pressure | 112/64 mmHg | 92/56 mmHg
+row: Pulmonary artery occlusion pressure (PAOP) | 11 mmHg | 16 mmHg
+row: Cardiac index | 2.6 | 2.0
+row: Oxygen left in the mixed venous blood | 66% | 58%
+sum: Blood with one beat | 2.0 × 1.89 = 3.8 liters, and 3,780 ÷ 108 = 35 mL | An hour ago it was 55 mL
+The twelve leads show high lines in V2 to V4. This is the front wall, the land of the mammary artery. It can be a cramp, a clot or a kink, and nobody can tell them apart from the outside. So do two things at once: treat the cramp, and call the heart laboratory.
+how: Twelve leads, and compare them with those from his arrival ; Call the surgeon and the heart laboratory now, not after the first dose ; Nitroglycerin in a vein, in small steps, because 92/56 does not leave much room. A calcium channel blocker such as nicardipine is the second choice ; If the pressure falls below a mean arterial pressure (MAP) of 65, a little norepinephrine goes with it ; Are the lines still high after some minutes? Then he needs pictures of his roads
+num: 118 of 5,427 | patients needed an angiogram in the first hours after a bypass, because the EKG or the blood showed dying muscle | In 67 of them a road really was closed or narrow. In the others it was something else | graftfail06
+
+## The box at the foot of the bed | x:ekg/junc-heart=Slow rhythm;g9p=The box helps
+So far the box has pushed only his atria, and the rest went by itself. In the next days his own heart should take over, and so the box is paused now and then to see what is underneath. Suppose that his sinus node is still asleep at this moment. Then a slow rhythm comes from the knot between atria and ventricles, and in the strip no P wave stands before the sharp lines. The atria do nothing, or they squeeze at the wrong time.
+For a healthy heart this would be a small loss. His is stiff after the operation, and it needs the last push of the atria to become full. This push can be a quarter of each beat.
+table: What the box does | Letters on the box | When it is right
+row: It pushes the atria only | AAI | The way to the ventricles is open, as in him now
+row: It pushes the ventricles only | VVI | An emergency. The push of the atria is lost
+row: It pushes the atria, waits a moment, and pushes the ventricles | DDD | The way is blocked or slow, and he needs every milliliter
+Nobody knows yet whether the way to his ventricles will stay open, and so the box is set to DDD at 90 a minute. His pressure comes to 114/64 mmHg and his cardiac index to 2.7, which is a little more than before.
+num: 17 of 1,000 | patients had a problem when the wires were pulled out some days later, and 1 of 1,000 had blood around the heart | 18,453 people. So they are pulled in the morning, when enough people are there, and he stays in bed for an hour afterwards | wirepull23
+err: To leave the output of the box where it was on the first evening | The tissue around the wires swells, and every day it needs a stronger push | Test it each day, and set it to twice the smallest working value
+
+? A 59-year-old man had a bypass four hours ago. His drains bring 60 mL an hour. The aspirin is due, and a colleague says: "Not while he still bleeds." What is right? | The evening tablet | g2@heart:normal=A healthy heart, to compare
++ Give it now, because the veins are in the greatest danger tonight || Platelets settle on the bare places in the first hours. The guideline wants aspirin within six hours, and 60 mL is a usual amount.
+- Wait until the drains have been dry for a whole day, then give it || By then a vein may be closed. The drains of most patients never become completely dry on the first day.
+- Give clopidogrel instead, because it causes less bleeding than aspirin || It does not bleed less, and aspirin is the medicine with the best proof in the first hours.
+- Give nothing, because the new roads are his own tissue and cannot clot || It is his own vein, but its lining is hurt. This is exactly where clots begin.
+
+? A 64-year-old woman has high lines in V2 to V4 three hours after a bypass. Her pressure is 100/60. Nitroglycerin runs, and after ten minutes nothing has changed. What now? | Nothing has changed | g1@heart:normal=A healthy heart, to compare
++ An angiogram at once, because the road may be closed by a clot || A cramp usually opens under the medicine. If it does not, only pictures show what is wrong, and every minute costs muscle.
+- Double the medicine every hour until the morning and look again then || In these hours the front wall could die. A medicine cannot open a clot or a kink.
+- Nothing more, because high lines are normal after every heart operation || An irritated sac can lift the lines in most leads. Three neighbors in the front are something else.
+- Take the blood test for troponin and decide when it comes back || Troponin is high after every bypass. It costs time and answers nothing.
+
+? He has been awake for ten minutes, and the tube is still in. He breathes 34 times a minute, his pulse is 118, and his eyes are wide. His drains are quiet and his EKG is unchanged. What do you do first? | Wide eyes | g3=His heart from above
++ You ask him about pain, and you tell him what has happened || Pain and fear are the most common reasons, and both can be treated in minutes. He can answer with a nod.
+- You give him the sleeping medicine again and try it tomorrow || This would cost him a whole night with the tube. First look for the reason.
+- You take the tube out at once, because it obviously disturbs him || With 34 breaths a minute he could tire within an hour. First he has to calm down.
+- You tie his hands, so that he cannot reach the tube || This makes fear larger. A hand that is held does the same work better.
+
+# Days and years
+## Every day something leaves | g9=His heart on day three
+The first night is over, and from now on the best sign is that things disappear. Each tube that goes makes him freer and takes away one door for germs.
+table: Day | What goes | What comes
+row: 1 | The catheter in his neck, the line in his wrist, the tube in his bladder | He sits in a chair and drinks. The first steps beside the bed
+row: 2 | The drains, when they bring little and nothing red | A walk to the door. Tablets instead of pumps
+row: 3 to 4 | The pacemaker wires, when his own rhythm is steady | The stairs, with somebody beside him
+row: 5 to 7 | The hospital | A letter, his tablets and a date for the heart program
+num: 8.8 and 3.6 of 100 | patients had blood around the heart after days, when the drains came out on the first day and when they stayed until the second or longer | 484 people after heart operations. A day more with an annoying tube can be worth it | drainlong19
+watch: Around day five to ten a feeling of weakness, a fast pulse and a low pressure can still be blood or water around the heart. It comes slowly then, and it is easily taken for tiredness.
+
+## An irregular pulse on day two | g8p=His rhythm breaks up
+On the second day his pulse jumps to 128 and becomes irregular. His pressure is 98/60 mmHg, and his cardiac index is 2.2. This is <b>atrial fibrillation (AF)</b>, and it is the most common trouble after this operation. His atria are swollen and irritated, and at this speed his stiff ventricle has too little time to fill.
+It frightens him more than you, and you can tell him that it mostly passes within weeks. His heart rate is slowed first. A shock is needed only when his pressure falls further or when he becomes confused.
+num: 32 and 17 of 100 | patients had it without and with a small window at the back of the heart sac | The window lets blood run off to the left lung. 420 people were drawn by lot, and nobody was harmed by it | palacs21
+You find each step, with the doses and the question of a blood thinner, in <a href="case.html?guide=heart:postopaf" target="_blank" rel="noopener">the lesson of the woman who had it on her first walk</a>.
+tip: A beta blocker that is started again on the first morning makes it less likely [revasc21]. Look whether his is on the list.
+
+## A cut bone and a cut leg | musculoskeletal/fx-heal/0=A fresh break (example)
+His breastbone is held by steel wires, and it heals like any broken bone, in six to eight weeks or a little more. During this time a strong pull to both sides is bad for it. What is not bad, is movement.
+For many years people were told to lift nothing heavier than a bag of milk and never to use their arms. Nobody had tested this. Today many hospitals teach a simpler rule: <b>keep your arms in the tube</b>. Imagine a narrow barrel around your chest. Elbows close to the ribs, you may push, pull and lift what you can lift without pain. Elbows far away, you stay light.
+num: 12 studies with 2,853 people | compared strict and loose rules for the arms | With loose rules the wound did not open more often, pain was the same, and people were fitter | sternloose26
+num: 3.7 of 100 | patients had a serious problem with the breastbone in a trial with 3,102 people | The odds were almost three times as high with diabetes. This is why his sugar and his skin are looked at every day | sternart22
+how: Cough with a pillow pressed to the chest ; Roll to the side, let the legs fall, then sit up ; Report a click in the bone, new pain, fever or fluid at once, also after weeks ; The leg: put it up when he sits, and look at the wound each day, because it becomes infected as often as the chest
+
+## Not himself for a few days | lungs/vent-wake/1=Awake and calm, the goal
+In the second night he may see ants on the wall or think that he is at his office. This is called <b>delirium</b>. It comes and goes within a day, and it is not the beginning of dementia. But it lengthens his stay, and it can be made less likely.
+Diabetes, a long time on the ventilator and a depression before the operation raise the risk [posdelir21]. He has the first, and the second is in your hands.
+how: Glasses and hearing aids back on his head, as soon as he opens his eyes ; A clock, daylight, and quiet and darkness at night ; People he knows, and the same faces in the team ; Move him every day, and take away tubes ; Ask for a check when he is suddenly confused AND weak on one side, because this is a stroke and not delirium
+Later, at home, many people feel low. They cry easily, sleep badly and are afraid of each pulse beat. For a week or two this is normal. When it stays, it is an illness of its own, and it can be treated.
+num: 73 and 35 of 100 | people with a depression after a bypass were well again after nine months, with and without talks that train new ways of thinking | 123 people were drawn by lot | cbtcabg09
+
+## Why it was worth the cut | g10=His new roads from behind
+In the worst hour he will ask: "Why did I not take the stents?" He deserves a real answer, and it lies in his diabetes. His arteries are narrow in many places, and new ones come every year. A stent treats one place. A road that ends far down covers all places in front of it, also those which do not exist yet.
+num: 24.3 and 18.3 of 100 | people with diabetes and several narrow arteries died during the years after stents and after a bypass | 1,900 people, some followed for up to 13 years | freedom19
+So the operation gives him time, and the tablets decide how much. They protect the old arteries and the new veins alike.
+table: What he takes | What it does for his roads | Until when
+row: Aspirin | Keeps platelets from the walls | For life
+row: A strong statin, and more if it is not enough | Less cholesterol for the thick vein walls. The goal for his LDL cholesterol is below 55 mg/dL [dysl26] | For life
+row: A beta blocker | Fewer attacks of an irregular pulse | Weeks to months, then it is discussed
+row: Medicines for diabetes and blood pressure | Gentle pressure and less sugar in the wall | For life
+In families from India heart disease often starts earlier than in others. So ask him about his children and his brothers. They should have their cholesterol, blood pressure and glucose measured now and not at 60.
+
+## Back to the desk | g1@heart:normal=A healthy heart, to compare
+He works at a computer, and he wants to know when he can start again. Be honest, and do not frighten him.
+num: 30 weeks | was the average time until people were back at work after a heart operation, and 34 of 100 never went back | 45 studies. A low mood before the operation was one of the strongest reasons, not the heart | backwork21
+For a desk job, six to twelve weeks are realistic, at first with half days. The best bridge is the exercise program for the heart. The guideline wants it prescribed before he leaves the hospital [revasc21], and the first date should be on paper.
+table: He asks | You answer
+row: When may I drive? | Mostly after four to six weeks, when he can brake hard and turn his chest without pain
+row: May I fly? | After about two weeks for a short flight, if he can climb a flight of stairs without stopping
+row: And lie with my wife? | When two flights of stairs are easy. The weight of the body should not rest on the arms at first
+row: My grandchild weighs 20 pounds | Sit down and let it climb onto your lap
+num: 15 of 100 | patients did not wear a seat belt after the operation because it hurt | A small towel under the belt solves it. He must wear it | drivecabg07
+
+? A 67-year-old man comes to the emergency room nine days after his bypass. He is tired and short of breath, his pulse is 112, and his pressure is 94/76. His drains came out on the first day. What must be ruled out today? | Day nine | g4@heart:normal=A healthy heart, to compare
++ Blood or fluid around the heart, with an ultrasound || It can collect slowly after the drains are gone. A fast pulse and a small distance between the two pressures fit.
+- Nothing, because everybody is tired in the second week || Tired, yes. But a pulse of 112 with 94/76 does not belong to normal healing.
+- A cold, because he was among many people at home || A cold does not press the two blood pressure values together.
+- Too much exercise, so he should stay in bed for a week || Rest would not help him, and it would cost the time in which the fluid can be drained.
+
+? A woman tells you on the telephone: "Since his operation six weeks ago my husband cries every day, he does not sleep, and he no longer goes to the exercise program." What do you say? | He no longer goes | g5@heart:normal=A healthy heart, to compare
++ "This can be a depression, and it can be treated. Let us find a date this week" || After six weeks it is no longer the usual low mood. Talks that train new ways of thinking helped most people in a trial, and medicines can help as well.
+- "This is normal. After heart operations it lasts a year and then ends by itself" || The first two weeks are normal. Waiting a year would harm his heart, because he no longer moves and may forget his tablets.
+- "He should stay away from the program until he feels better again" || Movement is one of the best helpers against a low mood. He needs support to go there.
+- "The heart is too weak. He needs an ultrasound, and then his mood will follow" || A look at the heart does no harm, but it does not explain or treat his tears.
+
+? A 55-year-old woman with diabetes has narrow places in all three heart arteries. She asks: "Three stents on one morning or a cut through my chest, which is better for me?" What do the studies say? | Three stents or a cut | g3@heart:normal=A healthy heart, to compare
++ With diabetes and three sick arteries, people live longer after a bypass || In the long study fewer of them died after the operation. A road that ends far down also covers the narrow places that come later.
+- Stents, because newer ones are as good as an operation for everybody || For one or two places this is often true. With diabetes and many places it was not.
+- Both end the same way, so she can simply take the one that frightens her less || Her wish counts, but she should know that the two ways did not end alike.
+- Neither, because tablets alone do the same with diabetes || Tablets are needed in any case. With narrow places in all three arteries they are often not enough.
+
+# Remember
+## His case in one minute | g0=His heart, cut open
+A man of 61 with diabetes had three narrow heart arteries. This morning a surgeon laid three new roads around them: one artery from behind his breastbone, and two veins from his leg. The artery was made for high pressure, and it lasts. The veins were not, so their lining is hurt, and platelets settle on it in the first night.
+Two hours later his pressure was 112/64 mmHg, his cardiac index 2.6, and his drains brought 80 mL an hour. He had to become warm, wake up, breathe alone and receive his aspirin before midnight.
+Then his best road cramped. The lines in V2 to V4 rose, and the flow fell to 2.0. Nitroglycerin opened it again. On day two his pulse was irregular for a while, and on day six he walked up the stairs. What his roads look like in ten years depends on his tablets, his sugar and his own feet.
+
+## What you hand over | g2=His ventricles, cut across
+how: "61 years old, 168 pounds (76 kg), three roads this morning: mammary artery to the left front artery, veins to the right artery and to a side branch. Type 2 diabetes" ; "Box on AAI at 90, his own pulse underneath is slower. Blood pressure 112/64, mean arterial pressure (MAP) 80 mmHg, goal 65 to 90" ; "Central venous pressure (CVP) 9, pulmonary artery occlusion pressure (PAOP) 11, cardiac index 2.6" ; "Drains 80 mL in the last hour, thin. Call at 200 mL, call at zero" ; "97.2 °F, warm air is on. Glucose 168, insulin in a vein, next value in an hour" ; "Aspirin is due before midnight" ; "Twelve leads from his arrival hang at the bed. New high lines: call the surgeon and the heart laboratory" ; "His wife is in the waiting room. She has seen him once, and she knows why he is cold"
+
+## What to take with you | g8=His heart, with wires and roads
+how: A bypass is a detour. The old narrow places stay, and the disease can go on ; The mammary artery lasts, because its wall was made for this pressure. A vein has to learn it and is hurt on the first day ; Aspirin within six hours protects the veins, even when the drains still bring a little ; Silent drains, a falling pressure and rising filling pressures mean: blood presses on the heart ; Low pressure has five causes. Read the two filling pressures, the flow and the resistance before you treat ; New high lines after a bypass are a closed or cramped road, until pictures show something else ; If his heart stops: three shocks or the box first, then open the chest, and no full dose of epinephrine ; Diabetes and many narrow places: the bypass gives more years than stents
+You can practice his case in <a href="/heart/?case=cabg" target="_blank" rel="noopener">the heart simulator</a>. If you want to know how a team decides between a stent and this operation, go on with <a href="case.html?guide=heart:lmain" target="_blank" rel="noopener">the bus driver with the narrow left main artery</a>.
+
 === heart:mrpap | 45
 # Pink foam
 @patient
