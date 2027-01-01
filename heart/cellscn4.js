@@ -1769,4 +1769,134 @@ S.push({id: 'leadtip', sim: 'heart', lv: 'Tissue', title: 'The tip of a pacing w
       : n === 4 ? [['Output 7.5 V: every spike catches', g1], ['70 a minute, 110/66, awake', g1], ['The battery drains far faster', am], ['A patch: the wire still has to be moved', wt]]
       : [['Threshold 0.8 V, output 3.5 V', g1], ['70 a minute, 110/66', g1], ['The septum is thick and moves less', wt], ['No reaching overhead for six weeks', am]];
     G.readout(620, 262, 356, G.clean ? rows.slice(0, 3) : rows, 15); }});
+S.push({id: 'hearsnoise', sim: 'heart', lv: 'Tissue', title: 'A pacemaker that hears the wrong thing', zin: 'myo-ap', zout: 'conduct',
+  kw: /oversens|myopotential|subclavian crush|insulation break|magnet.{0,20}pacemaker|pacemaker.{0,20}(noise|pause)/i,
+  src: [['Subclavian crush, where a lead is squeezed between the collarbone and the first rib, 1995', P('7659570')],
+    ['Going in through the axillary vein instead, further out from the bones, 2016', P('25252042')],
+    ['How much muscle signal a unipolar setting hears, and how sensitivity is chosen, 1998', P('9869994')],
+    ['What a magnet does to a pacemaker and to a defibrillator, 2025', P('41022207')]],
+  steps: [{t: 'Listen, then act', d: '<b>What you see:</b> her pacemaker under the skin below the left collarbone, and its one wire running up into the vein, across the gap between the <b>collarbone and the first rib</b>, and down to the right ventricle. On the right is the clock the device keeps, and the fence it listens over.<br><b>How a demand pacemaker works:</b> after every beat it starts a clock of <b>one second</b> (its lower rate of 60). If a beat of her own arrives before the clock runs out, the clock starts again and nothing is paced. If the clock runs out, it fires. That is why a healthy pacemaker is silent in someone with a good rhythm of their own.<br><b>The fence:</b> the device only counts a signal as a beat if it is bigger than the sensitivity setting, here <b>2 mV</b>. One of her own beats measures about <b>9 mV</b>, well over it.<br><b>Where she is:</b> paced at 60, every spike followed by a wide beat, and her own P waves marching past at their own rate, because she is in complete heart block.'},
+    {t: 'The worn coat', d: '<b>What you see:</b> every time she lifts that arm, the collarbone and the first rib close on the wire like a pair of scissors. Nine years of that has rubbed the insulation through.<br><b>The name for it:</b> <b>subclavian crush</b>. It happens when the wire was put in through the vein close to the breastbone, where it has to pass through the narrow gap between the bones and the ligament there. Going in further out, nearer the shoulder, avoids it.<br><b>What it does electrically:</b> the wire is a conductor in a coat. With the coat worn through, current leaks out into the tissue and signals leak in. The device measures that as a fall in <b>lead impedance</b>, here from about <b>620 to 240 ohms</b>.<br><b>What the numbers mean:</b> a sudden drop means the insulation has failed; a sudden rise, often over 2,000 ohms, means the metal itself has broken. Either way the next step is a chest film and a device check, and usually a new lead.'},
+    {t: 'The motor and the muscle', d: '<b>What you see:</b> the drill she is holding against her chest, and the big chest muscle under the device working as she presses. Both make electrical noise, and at the worn place it gets into the wire.<br><b>The two sources:</b> <b>myopotentials</b>, the signals of her own chest muscle, which a single-wire device with a unipolar setting picks up easily, and <b>interference</b> from the motor. The signals are small and fast, up to about <b>4 mV</b>.<br><b>Why that is enough:</b> the fence is at 2 mV. Anything above it is counted as a heartbeat, and 4 is above 2. The device cannot tell the shape of a beat from the shape of noise; it only measures size.<br><b>At the bedside:</b> this is why the test is to have her use the tool, or to press her hands together hard, while the monitor runs. The pauses appear exactly when the muscle works.'},
+    {t: 'The clock that never runs out', d: '<b>What you see:</b> each burst of noise crosses the fence, and each time the device says "that was a beat" and sets its clock back to zero. The clock never reaches one second, so <b>no spike is ever sent</b>.<br><b>What is left:</b> nothing from the pacemaker at all, her P waves marching on at 82 because of the complete block, and a slow wide <b>escape</b> beat every two seconds, <b>30</b> a minute, with a pressure of <b>82/48</b>. That is why she faints at the bench and feels fine again on the floor, once the drill is out of her hand.<br><b>What it is not:</b> this is not failure to capture (spikes with no beat after them) and not failure to pace from a flat battery. The clue is <b>pauses with no spikes at all</b> while the rate is far below the set rate.<br><b>What the device check shows:</b> sensed events recorded where there was no beat, at the exact moments the noise came.'},
+    {t: 'A magnet on the skin', d: '<b>What you see:</b> a magnet laid on the skin over the device. Inside, a small switch closes, and the device stops listening altogether: no sensing, no inhibition.<br><b>What that gives:</b> <b>asynchronous pacing</b>, called VOO in a single-chamber device: a spike at a fixed rate whatever else is happening. Most pacemakers use a set magnet rate, often <b>85</b> a minute in a device with a good battery, and a lower rate as the battery ages, which is one way the battery is checked.<br><b>Her numbers:</b> 85 a minute, <b>114/66</b>, awake, and the noise no longer matters.<br><b>The risk to know:</b> a spike that lands on a T wave can start a dangerous rhythm. In a heart that is pacemaker dependent and has no rhythm of its own, as hers is, that risk is small and the magnet is the right answer.<br><b>The trap:</b> a magnet over a <b>defibrillator</b> is a different thing entirely. It suspends shock therapy and does <b>not</b> make it pace asynchronously.'},
+    {t: 'A new wire, in a better place', d: '<b>What you see:</b> a new wire entering the vein further out, near the shoulder, where no bone can close on it. The old wire is capped and left where it is.<br><b>Why it is left:</b> after nine years a lead is held by scar along the vein wall. Pulling it out is a bigger operation than putting a new one in, so unless it is infected it is capped and abandoned.<br><b>Her numbers:</b> the fence back at 2 mV with a clean wire, paced at <b>70</b>, <b>118/70</b>.<br><b>The other way to fix it:</b> reprogramming the device to be <b>less sensitive</b>, so that a 4 mV signal no longer counts as a beat, and switching a unipolar setting to bipolar, which hears much less muscle. That can be done in the clinic in minutes and is often the first move. It does not mend the wire, and a wire with a broken coat will go on getting worse.<br><b>What she is told:</b> the workshop is fine; the device is not harmed by the tools, it is the worn wire that let their noise in.'}],
+  draw(G) { const c = G.ctx, T = G.TAU, D = this.D = this.D || {step: -1, at: 0};
+    if (D.step !== G.step) { D.step = G.step; D.at = G.t; } const since = G.t - D.at, n = G.step,
+      cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lp = (a, b, u) => a + (b - a) * u, beats = [];
+    G.bg('#1a1218', '#05060a');
+    const pinch = n === 1 ? .5 + .5 * Math.sin(since * 1.5) : n >= 2 && n <= 4 ? .45 + .25 * Math.sin(G.t * 2.4) : 0,
+      worn = n >= 1 ? 1 : 0, noisy = n === 2 || n === 3 || n === 4, mag = n === 4 ? cl((since - .8) / 1) : 0, fresh = n === 5;
+    // ---- the chest: skin, the big chest muscle, the two bones and the vein between them
+    c.fillStyle = '#2a1a1e'; c.fillRect(0, 0, 610, 600);
+    c.save(); c.globalAlpha = n === 2 ? .85 : .4;   // the big chest muscle, working when she presses
+    const push = n === 2 ? .5 + .5 * Math.sin(G.t * 3.4) : 0;
+    for (let i = 0; i < 16; i++) { const y = 300 + i * 20; c.strokeStyle = G.mix('#8e4450', '#d06a68', push * (i % 3 ? .4 : .8));
+      c.lineWidth = 7 + (i % 3) * 3; c.lineCap = 'round'; c.beginPath(); c.moveTo(0, y); c.quadraticCurveTo(170, y - 30 - push * 8, 340, y - 76 - push * 14); c.stroke(); } c.restore();
+    const BONE = (pts, w, sh) => { c.save(); c.translate(0, sh); G.duct(pts, w, {wall: '#efe4cc', lum: '#d8c8a8', wt: 3});
+      c.restore(); };
+    BONE([[112, 176], [180, 158], [252, 154], [318, 160], [360, 176]], 17, pinch * 16);
+    BONE([[146, 286], [212, 278], [272, 264], [322, 246], [352, 224]], 15, -pinch * 14);
+    // the vein, and the wire inside it
+    const VEIN = [[0, 224], [100, 222], [206, 220], [286, 230], [322, 290], [336, 420], [330, 560]];
+    G.duct(VEIN, 22, {wall: '#7a86c8', lum: '#2a2f5e', wt: 4});
+    // the device under the skin, and the wire from it
+    const DEV = [118, 452], LEAD = [[DEV[0] + 34, DEV[1] - 26], [150, 380], [168, 300], [192, 244], [230, 222], [300, 236], [326, 300], [338, 420], [332, 560]];
+    G.duct(LEAD, 9, {wall: fresh ? '#8b9198' : '#cbd2d8', lum: fresh ? '#4e545a' : '#6d747c', wt: 3});
+    c.fillStyle = '#b8bfc6'; c.strokeStyle = '#eef3f7'; c.lineWidth = 2;
+    c.beginPath(); c.roundRect(DEV[0] - 52, DEV[1] - 34, 104, 68, 16); c.fill(); c.stroke();
+    const dg = c.createLinearGradient(DEV[0] - 52, 0, DEV[0] + 52, 0); dg.addColorStop(0, 'rgba(255,255,255,.35)'); dg.addColorStop(.5, 'rgba(255,255,255,0)');
+    c.fillStyle = dg; c.beginPath(); c.roundRect(DEV[0] - 52, DEV[1] - 34, 104, 68, 16); c.fill();
+    c.fillStyle = '#8b939b'; c.beginPath(); c.roundRect(DEV[0] + 16, DEV[1] - 30, 34, 26, 7); c.fill(); c.stroke();
+    // the ear: what the device listens with
+    { const ex = DEV[0] - 22, ey = DEV[1] + 4; c.strokeStyle = mag > .4 ? '#ff7a6a' : '#3a4048'; c.lineWidth = 3;
+      for (let i = 1; i <= 3; i++) { c.beginPath(); c.arc(ex, ey, i * 7, -1.1, 1.1); c.stroke(); }
+      c.fillStyle = mag > .4 ? '#ff7a6a' : '#3a4048'; c.beginPath(); c.arc(ex - 4, ey, 4, 0, T); c.fill();
+      if (mag > .4) { c.strokeStyle = G.rgba('#ff7a6a', mag); c.lineWidth = 4.5; c.beginPath(); c.moveTo(ex - 20, ey - 20); c.lineTo(ex + 24, ey + 20); c.stroke(); } }
+    // the worn place, where the bones close on the wire
+    const WP = G.along(LEAD, .42);
+    if (worn && !fresh) { c.save(); c.strokeStyle = '#ffd37a'; c.lineWidth = 3; c.beginPath(); c.arc(WP[0], WP[1], 17 + pinch * 4, 0, T); c.stroke();
+      c.fillStyle = '#e8eef4'; for (let i = 0; i < 3; i++) { const a = -.6 + i * .6; c.beginPath(); c.ellipse(WP[0] + Math.cos(a) * 3, WP[1] + Math.sin(a) * 3, 6, 2.5, a, 0, T); c.fill(); }
+      if (noisy) for (let i = 0; i < 5; i++) { const ph = (G.t * .9 + i / 5) % 1, a = i * 1.3 + G.t;
+        G.dot(WP[0] + Math.cos(a) * ph * 52, WP[1] + Math.sin(a) * ph * 52, 5, '#ffd37a', 5, 1 - ph); }
+      c.restore(); }
+    if (fresh) { // the old wire, capped, and a new one that enters the vein further out
+      const CAP = G.along(LEAD, .18); c.fillStyle = '#6a7078'; c.strokeStyle = '#cbd2d8'; c.lineWidth = 2;
+      c.beginPath(); c.arc(CAP[0], CAP[1], 11, 0, T); c.fill(); c.stroke();
+      const NEW = [[DEV[0] + 20, DEV[1] - 34], [110, 370], [86, 300], [82, 252], [104, 228], [206, 226], [292, 240], [324, 304], [340, 430], [334, 560]];
+      G.duct(NEW, 9, {wall: '#dfe6ec', lum: '#7d848c', wt: 3});
+      G.label(86, 286, 'The new wire goes in further out, clear of the bones', 210, 584, {fs: 14, col: '#dfe6ec'});
+      G.label(CAP[0], CAP[1], 'The old wire, capped and left', 30, 406, {fs: 14, col: '#9aa2aa'}); }
+    if (n === 2) { // the drill she holds against her chest
+      c.save(); c.translate(150, 476); c.rotate(-.5); c.scale(.8, .8);
+      c.fillStyle = '#2f3a46'; c.strokeStyle = '#9fb3c2'; c.lineWidth = 2; c.beginPath(); c.roundRect(-46, -26, 92, 52, 12); c.fill(); c.stroke();
+      c.fillStyle = '#ffb03a'; c.beginPath(); c.roundRect(-30, 16, 34, 54, 9); c.fill(); c.stroke();
+      c.strokeStyle = '#cbd2d8'; c.lineWidth = 6; c.beginPath(); c.moveTo(46, 0); c.lineTo(96, 0); c.stroke();
+      c.restore();
+      for (let i = 0; i < 3; i++) { const ph = (G.t * 1.6 + i / 3) % 1; c.strokeStyle = G.rgba('#ffd37a', .8 * (1 - ph)); c.lineWidth = 3;
+        c.beginPath(); c.arc(168, 444, 26 + ph * 54, -1.6, .3); c.stroke(); }
+      G.label2(150, 476, 'The drill, held against her chest', 130, 584, {fs: 14, col: '#cbd2d8'}); }
+    if (mag > .3) { // the magnet on the skin over the device
+      c.save(); c.globalAlpha = mag; c.translate(DEV[0], DEV[1] - 92); c.fillStyle = '#c0c6cc'; c.strokeStyle = '#eef3f7'; c.lineWidth = 2;
+      c.beginPath(); c.arc(0, 0, 34, Math.PI, 0); c.lineTo(34, 22); c.lineTo(12, 22); c.lineTo(12, 0); c.arc(0, 0, 12, 0, Math.PI, true); c.lineTo(-12, 22); c.lineTo(-34, 22); c.closePath(); c.fill(); c.stroke();
+      c.fillStyle = '#ff7a6a'; c.fillRect(-34, 10, 22, 12); c.fillStyle = '#9fd0ff'; c.fillRect(12, 10, 22, 12); c.restore();
+      G.label(DEV[0], DEV[1] - 92, 'A magnet on the skin closes a switch inside', 180, 96, {fs: 14, col: '#cbd2d8'}); }
+    G.label2(252, 154, 'Collarbone', 190, 96, {fs: 14, col: '#efe4cc'});
+    G.label2(240, 272, 'First rib', 120, 330, {fs: 14, col: '#efe4cc'});
+    G.label2(DEV[0], DEV[1], 'The pacemaker, nine years old', 40, 560, {fs: 14, col: '#cbd2d8'});
+    G.label2(120, 222, 'The vein, and the wire inside it', 60, 112, {fs: 14, col: '#9aa6e0'});
+    if (n === 1) { G.label(WP[0], WP[1], 'The coat is rubbed through here', 230, 112, {fs: 14, col: '#ffd37a'});
+      G.text(300, 584, 'Impedance ' + Math.round(lp(620, 240, cl((since - 1) / 3))) + ' ohms', {fs: 16, col: '#ff9a8a', w: 300}); }
+    if (n === 2) G.label(WP[0], WP[1], 'Noise gets in at the hole', 250, 112, {fs: 14, col: '#ffd37a'});
+    if (n === 3) { G.label(WP[0], WP[1], 'Every burst counts as a beat', 240, 112, {fs: 14, col: '#ff9a8a'});
+      c.strokeStyle = '#9fb3c2'; c.lineWidth = 4; c.lineCap = 'round';
+      c.beginPath(); c.moveTo(262, 520); c.lineTo(262, 560); c.stroke();
+      c.strokeStyle = '#ff7a6a'; c.lineWidth = 5; c.beginPath(); c.moveTo(244, 522); c.lineTo(280, 558); c.stroke();
+      G.label(262, 540, 'Nothing is sent to the heart', 180, 584, {fs: 14, col: '#ff9a8a'}); }
+
+    // ---------------------------------------------------------------- the clock the device keeps
+    { const CX = 486, CY = 136, R = 56, per = n === 4 ? 60 / 85 : n === 5 ? 60 / 70 : 1,
+        hits = n === 3 ? .26 : 0, el = since, u = hits ? (el % hits) / per : (el % per) / per, fired = !hits && (el % per) < .14;
+      c.fillStyle = 'rgba(8,14,20,.9)'; c.strokeStyle = '#9fb3c2'; c.lineWidth = 2.5; c.beginPath(); c.arc(CX, CY, R, 0, T); c.fill(); c.stroke();
+      for (let i = 0; i < 12; i++) { const a = i / 12 * T - Math.PI / 2; c.strokeStyle = 'rgba(159,179,194,.6)'; c.lineWidth = 2;
+        c.beginPath(); c.moveTo(CX + Math.cos(a) * (R - 9), CY + Math.sin(a) * (R - 9)); c.lineTo(CX + Math.cos(a) * (R - 3), CY + Math.sin(a) * (R - 3)); c.stroke(); }
+      c.strokeStyle = G.rgba(hits ? '#ff7a6a' : '#5fe08a', .9); c.lineWidth = 8; c.lineCap = 'round';
+      c.beginPath(); c.arc(CX, CY, R - 18, -Math.PI / 2, -Math.PI / 2 + cl(u) * T); c.stroke();
+      const a2 = -Math.PI / 2 + cl(u) * T; c.strokeStyle = '#e8eef4'; c.lineWidth = 3;
+      c.beginPath(); c.moveTo(CX, CY); c.lineTo(CX + Math.cos(a2) * (R - 14), CY + Math.sin(a2) * (R - 14)); c.stroke();
+      c.fillStyle = '#e8eef4'; c.beginPath(); c.arc(CX, CY, 5, 0, T); c.fill();
+      if (fired) G.glow(CX, CY, 74, '#5fe08a', .4);
+      G.text(CX, CY + R + 24, n === 4 ? 'No clock now: a spike every ' + (60 / 85).toFixed(2) + ' s' : hits ? 'Set back to zero, again and again' : 'It waits ' + per.toFixed(2) + ' s, then fires', {fs: 13, col: hits ? '#ff9a8a' : '#cfdbe4', w: 230});
+      G.label2(CX, CY - R, 'The clock inside the device', 470, 40, {fs: 13, col: '#9fb3c2'}); }
+
+    // ---------------------------------------------------------------- the fence: how big a signal has to be to count
+    { const x = 392, y0 = 498, H = 160, mv = v => y0 - v / 10 * H, fence = 2;
+      c.fillStyle = 'rgba(8,14,20,.85)'; c.fillRect(x, mv(10), 54, H); c.strokeStyle = 'rgba(159,179,194,.5)'; c.lineWidth = 1.4; c.strokeRect(x, mv(10), 54, H);
+      // her own beat, and the noise that comes in at the worn place
+      const own = 9, nz = noisy ? 2.4 + 1.6 * Math.abs(Math.sin(G.t * 6.2)) : 0;
+      if (own) { c.fillStyle = '#5fe08a'; c.fillRect(x + 6, mv(own), 18, y0 - mv(own)); }
+      if (nz) { c.fillStyle = '#ff7a6a'; c.fillRect(x + 30, mv(nz), 18, y0 - mv(nz)); }
+      c.strokeStyle = '#ffd37a'; c.lineWidth = 3; c.setLineDash([8, 5]); c.beginPath(); c.moveTo(x - 10, mv(fence)); c.lineTo(x + 64, mv(fence)); c.stroke(); c.setLineDash([]);
+      G.text(x + 64, mv(fence) + 5, 'Fence: 2 mV', {fs: 13, col: '#ffd37a', al: 'left', raw: 1});
+      G.text(x + 64, mv(9.2) + 5, 'Her own beat: 9 mV', {fs: 13, col: '#5fe08a', al: 'left', raw: 1});
+      if (nz) G.text(x + 64, mv(4.6) + 5, 'Noise: up to 4 mV', {fs: 13, col: '#ff9a8a', al: 'left', raw: 1});
+      G.text(x + 27, y0 + 22, 'WHAT IT HEARS', {fs: 12, col: '#9fb3c2', raw: 1}); G.taken(x - 14, mv(10) - 10, 210, H + 44); }
+
+    // ---------------------------------------------------------------- the strip
+    { const t0 = D.at, el = G.t - t0, pr = 60 / 82,
+        per = n === 3 ? 0 : n === 4 ? 60 / 85 : n === 5 ? 60 / 70 : 1;
+      if (per) for (let k = 0; k < 8; k++) { const tt = t0 + (Math.floor(el / per) - k) * per; if (tt > 0) beats.push({t: tt, spike: 1, wide: 1}); }
+      else for (let k = 0; k < 4; k++) { const tt = t0 + (Math.floor(el / 2) - k) * 2; if (tt > 0) beats.push({t: tt, wide: 1}); }
+      for (let k = 0; k < 14; k++) { const tt = t0 + (Math.floor(el / pr) - k) * pr; if (tt > 0) beats.push({t: tt, only: 1}); }
+      G.ecg(620, 44, 356, 180, beats, n === 0 ? 'EKG: paced at 60, every spike catches' : n === 1 ? 'EKG: still paced at 60' :
+        n === 2 ? 'EKG: noise on the baseline, still paced' : n === 3 ? 'EKG: no spikes at all, escape at 30' :
+        n === 4 ? 'EKG: a fixed 85, whatever the noise does' : 'EKG: paced at 70, a clean wire', noisy ? 1 : 0); }
+
+    const rows = n === 0 ? [['Paced at 60, every spike catches', g1], ['It listens one second, then fires', wt], ['Fence 2 mV; her own beat is 9 mV', wt], ['One wire, nine years old', wt]]
+      : n === 1 ? [['Lead impedance 620 down to 240 ohms', rd], ['The coat is worn through under the bones', am], ['Worse each time she lifts that arm', am], ['A sudden rise instead would mean a broken wire', wt]]
+      : n === 2 ? [['Noise of up to 4 mV gets in', rd], ['The drill and her own chest muscle', am], ['Her own beat is 9 mV, the fence is 2', wt], ['The test: use the tool while the monitor runs', wt]]
+      : n === 3 ? [['Pauses with no spikes at all', rd], ['30 a minute, 82/48', rd], ['P waves march at 82', wt], ['Device check: sensed events with no beat', wt]]
+      : n === 4 ? [['Magnet on: a fixed 85 a minute', g1], ['114/66, awake, noise or no noise', g1], ['No sensing at all while it is on', am], ['On a defibrillator a magnet stops shocks instead', wt]]
+      : [['New wire: 70 a minute, 118/70', g1], ['It enters the vein clear of the bones', wt], ['The old wire is capped and left', wt], ['Less sensitive programming is the other fix', am]];
+    G.readout(620, 262, 356, G.clean ? rows.slice(0, 3) : rows, 15); }});
 })();
