@@ -12,9 +12,9 @@ import * as VK from '../vesselkit.js?v=2';
 let GLOW = null;
 export function glow(x, o) { if (!GLOW && window.SelGlow) GLOW = window.SelGlow(THREE); if (!GLOW) return; if (x) GLOW.show(x, o); else GLOW.clear(); }
 const glowHit = (o, skin) => glow(o && !skin ? o : null, o && /ves|nerve|duct|vessel|art|vein/.test(JSON.stringify(Object.keys(o.userData || {}))) ? {px:4.5} : undefined);
-import {OrbitControls} from './OrbitControls.js?v=995';
-import {LINES, NODES} from './lines.js?v=995';
-import {smoothBack} from './babyback.js?v=995';
+import {OrbitControls} from './OrbitControls.js?v=1110';
+import {LINES, NODES} from './lines.js?v=1110';
+import {smoothBack} from './babyback.js?v=1110';
 
 export const S = {parts:[], byId:{}, lines:[], lineK:{}, nodes:[], layer:{}, listeners:{}, sex:'F', t:0, hr:78, preg:null, cut:0, ov:[], zones:false,
   cycleDay:0, endo:1, see:2};
@@ -140,7 +140,7 @@ function ownMat(c) { const m = mkMat(c); return m; }   // per-mesh copy (for tin
 export function init(el) {
   stage = el;
   renderer = new THREE.WebGLRenderer({antialias:true, powerPreference:'high-performance', preserveDrawingBuffer:true, stencil:true});
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); import('./perf.js?v=995').then(m => m.tune(renderer)).catch(() => {}); renderer.localClippingEnabled = true;
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); import('./perf.js?v=1110').then(m => m.tune(renderer)).catch(() => {}); renderer.localClippingEnabled = true;
   renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
   el.prepend(renderer.domElement);
   scene = new THREE.Scene();
@@ -189,7 +189,7 @@ export async function load(onProgress) {
   const [meta, vkt] = await Promise.all([fetch('meta.json?v=2').then(r => r.json()), VK.tree('../vascular/')]); VKT = vkt;
   let buf = null;
   // compressed pack first (about half the download); the .bin and the packed .js stay as fallbacks
-  try { buf = await (await import('./meshpack.js?v=995')).unpackMesh('repro.mpk?v=4', onProgress); } catch (e) { console.warn('mesh pack', e); buf = null; }
+  try { buf = await (await import('./meshpack.js?v=1110')).unpackMesh('repro.mpk?v=4', onProgress); } catch (e) { console.warn('mesh pack', e); buf = null; }
   if (!buf) {
     let res = null;
     try { res = await fetch('repro.bin?v=5'); if (!res.ok || /html/.test(res.headers.get('content-type') || '')) res = null; } catch (e) { res = null; }
@@ -672,7 +672,8 @@ export function setZones(v) { S.zones = v; const p = S.byId.FMA9600; if (p) (p.m
 
 // ---------------- camera ----------------
 let fly = null;
-export function flyTo(target, pos, ms = 900) { fly = {t0:performance.now(), ms, a:controls.target.clone(), b:camera.position.clone(), ta:V3(target), pb:V3(pos)}; }
+export function flyTo(target, pos, ms = 900) { if (performance.now() < (window.__still || 0)) ms = 1;   // a guided lesson changes the picture softly itself (institution/drive.js)
+  fly = {t0:performance.now(), ms, a:controls.target.clone(), b:camera.position.clone(), ta:V3(target), pb:V3(pos)}; }
 export function frameBox(min, max, dir = [0, 0, 1], pad = 1.3) {
   const c = V3(min).add(V3(max)).multiplyScalar(0.5); const size = Math.max(3, V3(max).sub(V3(min)).length() * pad);
   const d = closer(size / (2 * Math.tan(camera.fov * Math.PI / 360)) * (camera.aspect < 1 ? 1.2 / Math.max(0.45, camera.aspect) : 1), min, max, dir, pad, camera);
@@ -685,12 +686,13 @@ export function frameBox(min, max, dir = [0, 0, 1], pad = 1.3) {
 }
 // best view of a set of objects: frame their joint box from the direction of a preset view, never tighter than minSize
 export function frameObjs(objs, viewKey, minSize = 16, pad = 1.08) {
+  root.updateMatrixWorld(true);   // the baby and the womb may have just been moved: measure them where they are now
   const b = new THREE.Box3(); for (const o of objs) if (o && o.visible) { o.traverse(x => { if (x.isMesh && x.geometry?.attributes?.position) x.geometry.computeBoundingBox(); }); const ob = new THREE.Box3().setFromObject(o); if (!ob.isEmpty()) b.union(ob); }
   const v = VIEWS[viewKey] || VIEWS.pelvis; if ((v.cut || 0) !== (S.cut || 0)) setCut(v.cut || 0);
   if (S.viewHide?.size) { S.viewHide = null; applyLayers(); }
   if (b.isEmpty()) return flyTo(v.t, v.p);
   const diag = b.getSize(new THREE.Vector3()).length(); if (diag < minSize) b.expandByScalar((minSize - diag) / 3.4);
-  const dg = b.getSize(new THREE.Vector3()).length(), sh = dg < 26 ? dg * 0.07 : -dg * 0.03; b.min.y -= sh; b.max.y -= sh;   // sit the finding a little above centre, clear of the caption bar
+  const dg = b.getSize(new THREE.Vector3()).length(), sh = (dg < 26 ? dg * 0.07 : -dg * 0.03) + (S.capOn ? dg * 0.06 : 0); b.min.y -= sh; b.max.y -= sh;   // sit the finding a little above centre, clear of the caption bar
   frameBox(b.min.toArray(), b.max.toArray(), V3(v.p).sub(V3(v.t)).toArray(), pad);
 }
 export function objBox(o) { const b = new THREE.Box3().setFromObject(o); return [b.min.toArray(), b.max.toArray()]; }

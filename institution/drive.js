@@ -112,19 +112,19 @@ window.GuideDrive = (() => {
     go(w, i) { w.VSteps.go(i); },
   };
   const womb = {
-    stageKeep: '#labels,#lay,.lbl', css: '.gd body.tlon #labels>.lbl.les{visibility:visible!important}',   // the simulator hides these names behind its own step bar and leaves their lines: here both stay
+    stageKeep: '#labels,#lay,.lbl,#fxlab,#actcap', 
     ready: w => !!w.__tl && !!w.__simBuild?.ready() && !!w.CellView,
     async open(w, id) {
       for (let i = 0; i < 90 && w.__tl.id() !== id; i++) { if (i > 40 && i % 10 === 0) try { w.__simBuild.load(id); } catch { /* still starting */ } await wait(300); }
       const T = w.__tl; if (T.id() !== id) throw Error('no case');
       T.branch('t'); const list = T.stages().map((s, i) => ({ s, i, br: 't' })), un = T.all().filter(s => s.br === 'u');
-      const mk = ({ s, i, br }) => ({ kind: i === 0 && br === 't' ? 'patient' : s.br === 't' ? 'tx' : s.br === 'u' ? 'harm' : /test|scan|ultrasound|exam|lab|find/i.test(s.t + ' ' + s.h) ? 'test' : 'cause', tag: s.t, t: s.h, html: esc(s.d), li: [], watch: s.w, at: i, br,
+      const mk = ({ s, i, br }) => ({ kind: i === 0 && br === 't' ? 'patient' : s.br === 't' ? 'tx' : s.br === 'u' ? 'harm' : /test|scan|ultrasound|exam|lab|find/i.test(s.t + ' ' + s.h) ? 'test' : 'cause', tag: s.t, t: s.h, html: esc(s.d), li: [], watch: s.w, at: i, br, ...T.todo?.(s, i, br),
         vit: s.v ? vitOf({ hr: s.v.hr, bp: s.v.sbp ? s.v.sbp + '/' + s.v.dbp : null, spo2: s.v.spo2, rr: s.v.rr, temp: s.v.t }) : null, table: s.lab ? Object.entries(s.lab) : null, cell: T.scene(s), pic: !!T.scene(s) });
       const steps = list.map(mk); if (un.length) { const before = T.all().filter(s => !s.br).length; steps.push(...un.map((s, k) => mk({ s, i: before + k, br: 'u' }))); }
       const nth = {}; for (const s of steps) if (s.cell) { const k = s.cell + (s.kind === 'tx'); s.nth = nth[k] = (nth[k] ?? -1) + 1; }   // several stages share one close-up: each one shows a further step of it
       return { name: T.name(), steps };
     },
-    go(w, i, C) { const s = C.steps[i]; w.CellView.close(); w.__tl.branch(s.br); w.__tl.go(s.at); if (!s.cell) return; w.CellView.open(s.cell);
+    snap: true, go(w, i, C) { const s = C.steps[i]; w.__still = w.performance.now() + 600; w.CellView.close(); w.__tl.branch(s.br); w.__tl.go(s.at); w.__tl.front?.(); if (!s.cell) return; w.CellView.open(s.cell);
       const q = x => w.document.querySelectorAll('#cvpan ' + x), dots = q('.dots i'), tx = q('button.tx')[0], n = dots.length; dots[s.kind === 'tx' ? Math.max(0, n - 1 - s.nth % 2) : Math.min(s.nth, n - 1)]?.click(); if (s.kind === 'tx' && tx && !tx.disabled && !tx.classList.contains('on') && tx.getAttribute('aria-pressed') !== 'true') tx.click(); },
   };
   const senses = {
@@ -195,8 +195,11 @@ window.GuideDrive = (() => {
     C.show = async (i, mode, page = i) => {
       if (C.hand || C.odd) { C.handsOff(); C.alive(); C.now = null; const turn = C.turn = {}; await (C.busy = H.open(w, id)); if (C.turn !== turn || C.hand || C.odd) return; }   // back from a device to the case, as it was
       const same = C.now === i; C.now = i; C.mode(mode); if (!frame.contentWindow || frame.contentDocument !== d) return;   // the lesson has ended and the frame is empty
-      if (!same) H.go(w, i, C); if (mode !== 'pic' || !C.steps[i]?.pic) eye?.page(page, !same); else eye?.stop();
+      if (!same) H.go(w, i, C); if (mode !== 'pic' || !C.steps[i]?.pic) eye?.page(page, !same, H.snap); else eye?.stop();
     };
+    /** The 3D picture as it is now, as an image that case.js lays over the frame and fades away while the next one takes its place. */
+    if (H.snap) C.snap = () => new Promise(done => { const X = w.__X3D, t = setTimeout(() => done(null), 400); if (!X) return done(null); w.requestAnimationFrame(() => w.requestAnimationFrame(() => { clearTimeout(t); try { const a = X.renderer.domElement, c = document.createElement('canvas'), k = Math.min(1, 1600 / a.width); c.width = a.width * k; c.height = a.height * k; c.getContext('2d').drawImage(a, 0, 0, c.width, c.height); done(c.width ? c : null); } catch { done(null); } })); });
+    C.drawn = () => new Promise(done => { let n = 8; const t = setTimeout(done, 5000), f = () => --n ? w.requestAnimationFrame(f) : (clearTimeout(t), done()); w.requestAnimationFrame(f); });
     C.mode = mode => { const s = C.steps[C.now ?? 0]; if (mode !== '3d' && s && !s.pic) mode = '3d'; R.classList.toggle('g-3d', mode === '3d'); R.classList.toggle('g-pic', mode === 'pic'); R.classList.toggle('g-both', mode === 'both'); R.style.setProperty('--g3', '100%'); nudge(); setTimeout(nudge, 350); };
     C.replay = () => { const i = C.now; if (sim === 'surgery') return H.go(w, i, C); if (w.CaseWalk?.replay && H.go === walk.go) w.CaseWalk.replay(); else H.go(w, i, C); };
     /** Slow motion for the beating heart (heart and vessels): the step picture, the 3D model and the strip together. The simulator opens a racing heart in slow motion by itself. */
