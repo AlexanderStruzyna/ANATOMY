@@ -1665,3 +1665,27 @@ lbbswan87 | Morris, lung artery catheters in people with this block (Arch Intern
 stentlate20 | Madhavan, trouble later than one year after a stent, 25,032 people (JACC 2020) | https://pubmed.ncbi.nlm.nih.gov/32057373/
 crtqrs13 | Cleland, QRS width and pacing of both ventricles, 3,782 people (Eur Heart J 2013) | https://pubmed.ncbi.nlm.nih.gov/23900696/
 smithq12 | Smith, a quarter instead of 5 mm, 162 EKGs (Ann Emerg Med 2012) | https://pubmed.ncbi.nlm.nih.gov/22939607/
+scadaha18 | American Heart Association, torn heart arteries (Circulation 2018) | https://pubmed.ncbi.nlm.nih.gov/29472380/
+scadcan19 | Saw, Canadian study of torn heart arteries, 750 people (Eur Heart J 2019) | https://pubmed.ncbi.nlm.nih.gov/30698711/
+scadrecur17 | Saw, second tears and beta blockers, 327 people (JACC 2017) | https://pubmed.ncbi.nlm.nih.gov/28838364/
+scadheal19 | Hassan, healing of torn heart arteries, 156 people (JACC Interv 2019) | https://pubmed.ncbi.nlm.nih.gov/30826233/
+iscad26 | iSCAD registry, tears around a pregnancy, 907 women (2026) | https://pubmed.ncbi.nlm.nih.gov/41904991/
+scadpci26 | Stent or not in a closed torn artery, 88 matched people (2026) | https://pubmed.ncbi.nlm.nih.gov/43094246/
+scadpol26 | SCAD-POL, pictures from head to pelvis, 109 people (2026) | https://pubmed.ncbi.nlm.nih.gov/41842830/
+scadlysis26 | McAlister, clot-dissolving medicine in a torn artery, 64 of 351 people (2026) | https://pubmed.ncbi.nlm.nih.gov/41173456/
+disco21 | DISCO registry, one or two platelet medicines, 199 people (Eur Heart J 2021) | https://pubmed.ncbi.nlm.nih.gov/34338759/
+scadpci21 | Kotecha, stents in torn heart arteries, 215 people (Heart 2021) | https://pubmed.ncbi.nlm.nih.gov/34006503/
+scadearly18 | Waterbury, the first two weeks after a tear, 240 people (2018) | https://pubmed.ncbi.nlm.nih.gov/30354594/
+scaded22 | Johnson, torn heart arteries in the emergency room, 1,196 people (2022) | https://pubmed.ncbi.nlm.nih.gov/34897898/
+scadscore26 | Tweet, who has a second tear, 1,042 people (Eur Heart J 2026) | https://pubmed.ncbi.nlm.nih.gov/43168233/
+scadmig24 | iSCAD registry, migraines and torn arteries, 773 people (Vasc Med 2024) | https://pubmed.ncbi.nlm.nih.gov/38898631/
+scadptsd24 | iSCAD registry, trauma after a tear, 859 people (J Am Heart Assoc 2024) | https://pubmed.ncbi.nlm.nih.gov/38533943/
+scadrehab16 | Chou, a training group after a tear, 70 women (Can J Cardiol 2016) | https://pubmed.ncbi.nlm.nih.gov/26923234/
+virgo18 | VIRGO, how young women and men feel a heart attack, 2,985 people (Circulation 2018) | https://pubmed.ncbi.nlm.nih.gov/29459463/
+edwait22 | Banco, chest pain in young adults in US emergency rooms (2022) | https://pubmed.ncbi.nlm.nih.gov/35506534/
+postclot14 | Kamel, clots after a birth, 1.7 million women (NEJM 2014) | https://pubmed.ncbi.nlm.nih.gov/24524551/
+fmdreg12 | US registry for fibromuscular dysplasia, 447 people (Circulation 2012) | https://pubmed.ncbi.nlm.nih.gov/22615343/
+milkasp17 | Datta, low-dose aspirin and breast milk, 7 women (J Hum Lact 2017) | https://pubmed.ncbi.nlm.nih.gov/28418802/
+milkasa26 | National Library of Medicine, LactMed: aspirin, low dose | https://www.ncbi.nlm.nih.gov/books/NBK501196/
+milkmeto26 | National Library of Medicine, LactMed: metoprolol | https://www.ncbi.nlm.nih.gov/books/NBK501156/
+sumalab26 | Sumatriptan tablets, US label | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1bf70380-8272-4c0d-8841-d39ef2772351
