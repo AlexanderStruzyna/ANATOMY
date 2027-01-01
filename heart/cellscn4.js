@@ -9789,4 +9789,232 @@ S.push({id: 'balloonwall', sim: 'heart', lv: 'Cell', title: 'The wall that ballo
   }
 });
 
+
+// ---------------------------------------------------------------- a leg vein asked to work as an artery, beside the mammary artery
+S.push({id: 'borrowedvein', sim: 'heart', lv: 'Cell', title: 'The borrowed vein: a leg vein asked to do an artery\u2019s work',
+  zin: 'myo-ap', zout: 'organ',
+  kw: /vein graft|saphenous|bypass|cabg|mammary|lima|graft spasm|graft (disease|failure)/i,
+  src: [['What happens to a vein graft, step by step: the lining is hurt at the first beat, platelets land, then the wall thickens, and years later it grows its own soft plaque (Circulation 1998)', P('9521341')],
+    ['The mammary artery to the front artery, and what it was worth at ten years, compared with a vein (NEJM 1986)', P('3484393')],
+    ['Aspirin started in the first hours after the operation, and what it changed (NEJM 2002)', P('12397188')],
+  ],
+  steps: [{t: 'In his leg, yesterday', d: '<b>What you see:</b> a piece of the great saphenous vein, cut open along its length, the day before it was taken. The wall is <b>thin</b> because it has never had to hold more than about <b>10 mmHg</b>, the blood inside is dark and slow, and there is a <b>valve</b>: two little pockets that stop blood falling back down the leg.<br><b>The lining:</b> one unbroken layer of cells. Nothing sticks to it, which is why blood does not clot in a vein that is left alone.<br><b>What to do:</b> the vein is taken with care, handled gently and not over-stretched, because every bit of lining that is lost matters later.'},
+    {t: 'The first beat on the heart', d: '<b>What you see:</b> the same vein, now sewn from the aorta to his right coronary artery. The blood in it is bright and arterial at <b>112/64</b>, a mean of about <b>80 mmHg</b>: eight times the pressure it was built for.<br><b>What that does:</b> the wall is stretched wide in one beat, and in places the lining cells <b>lift off</b> and leave bare patches.<br><b>Why the valve is gone:</b> the vein is sewn in upside down relative to the leg, so the valves cannot block the flow. The surgeon checks them.<br><b>What to do:</b> keep his pressure in the middle range. A high pressure strains the new joins; a low one leaves the graft barely filled.'},
+    {t: 'The first hours', d: '<b>What you see:</b> platelets find the bare patches. They are built to stick to anything that is not lining, so they land, flatten and pile into a thin <b>white clot</b> along the wall.<br><b>Why it matters:</b> this is how a graft closes in the first days, and it is the one moment where a few hours of treatment change the next ten years.<br><b>What to do:</b> aspirin. In his notes it is due within <b>6 hours</b> of the operation.'},
+    {t: 'Aspirin, within six hours', d: '<b>What you see:</b> aspirin has blocked the platelets\u2019 thromboxane, so they bump the wall and slide past instead of sticking. The thin white layer stops growing and the channel stays open.<br><b>Why so early:</b> aspirin started in the first hours after the operation, rather than days later, is the thing that keeps these early grafts open.<br><b>What to do:</b> aspirin for life, a statin, and his blood pressure and glucose controlled, because the vein now lives in an artery\u2019s world.'},
+    {t: 'Beside it, the mammary artery', d: '<b>What you see:</b> the second graft, under the vein: his <b>left internal mammary artery</b>, lifted off the inside of the chest wall and joined to the front artery. It is still on its own stalk, with its own small branches tied off, and it has what the vein has not: a <b>thick elastic sheet</b> and a whole lining used to arterial pressure.<br><b>And then this:</b> watch it. The ring of muscle in its wall can cramp down to a string. That is <b>his</b> problem today: new ST elevation in the front leads a few hours after the operation, with pulse <b>108</b> and pressure <b>92/56</b>.<br><b>What to do:</b> nitroglycerin or a calcium channel blocker opens it. If the ST change does not settle, it is not spasm and he goes to the cath lab.'},
+    {t: 'Weeks to a year', d: '<b>What you see:</b> the vein has answered the pressure the only way it can: muscle cells from its wall move inward and multiply under the lining, so the wall is thicker and the channel is narrower than the day it was sewn in.<br><b>Why it happens:</b> a vein in an artery\u2019s pressure is stretched with every beat, and a stretched wall thickens. It is the same repair that happens in a stent, in slow motion.<br><b>What to do:</b> nothing new. This is expected, and it is not a reason to re-open the chest.'},
+    {t: 'Ten years on', d: '<b>What you see:</b> the vein has grown its own disease: soft, yellow, fatty plaque filling the wall, with a thin cap over it. This plaque is softer and more crumbly than the plaque in a native artery, which is why touching it with a wire can shower debris downstream.<br><b>Beside it:</b> the mammary artery, still clean and open. That is why it goes to the most important artery, the LAD.<br><b>What to do:</b> a blocked vein graft years later is usually treated by going after the <b>native</b> artery instead.'},
+  ],
+  draw(G) { const c = G.ctx, T = G.TAU, D = this.D = this.D || {step: -1, at: 0};
+    if (D.step !== G.step) { D.step = G.step; D.at = G.t; D.P = null; D.Q = null; }
+    const since = G.t - D.at, n = G.step, sh = (a, b) => G.narrow ? b : a,
+      cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lp = (a, b, u) => a + (b - a) * u,
+      ease = u => u * u * (3 - 2 * u), hs = i => { const v = Math.sin(i * 127.1 + 11.7) * 43758.5; return v - Math.floor(v); };
+    const dt = Math.min(.06, Math.max(0, G.t - (D.last == null ? G.t : D.last))); D.last = G.t;
+    G.bg('#151018', '#070409');
+    const LB = (x, y, t, lx, ly, o = {}) => G.label(x, y, t, lx, ly, G.clean ? Object.assign({}, o, {fs: (o.fs || 15) * 1.32}) : o);
+    const wt = '#e8eef4', g1 = '#5fe08a', rd = '#ff7a6a', am = '#ffd9a0', bl = '#9fd8ff',
+      LUM = '#2a0910', INT = '#ffe2d2', IEL = '#ffcf5a', MEDV = '#8e5a62', MEDA = '#a8454e', MEDD = '#5e2128',
+      ADV = '#9a8270', PLT = '#f7d98a', NEO = '#c09a98', FAT = '#c9a855', DARK = '#7e1b2a';
+    const panel = (x, y, w, lines, ttl, col) => { const h = 22 + lines.length * 22 + (ttl ? 16 : 0);
+      c.fillStyle = 'rgba(8,16,22,.92)'; c.beginPath(); c.roundRect(x, y, w, h, 10); c.fill(); G.taken(x, y, w, h);
+      c.strokeStyle = G.rgba(col, .5); c.lineWidth = 1.5; c.stroke();
+      if (ttl) G.text(x + 12, y + 22, ttl, {al: 'left', fs: 12, col: col, raw: 1});
+      lines.forEach(([s, cc], i) => G.text(x + 12, y + (ttl ? 48 : 26) + i * 22, s, {al: 'left', fs: 13, col: cc || wt, raw: 1})); };
+    const tagt = (px, py, t, col, al, fs) => { const f = fs || 12,
+      bw = t.length * f * (G.clean ? .76 : .56) + 14, bh = f * (G.clean ? 1.5 : 1.25) + 8,
+      bx = al === 'right' ? px - bw + 7 : al === 'left' ? px - 7 : px - bw / 2;
+      c.fillStyle = 'rgba(6,12,18,.9)'; c.beginPath(); c.roundRect(bx, py - bh + 6, bw, bh, 6); c.fill();
+      G.text(px, py, t, {al: al, fs: f, col: col, raw: 1}); };
+    const X0 = sh(26, 18), X1 = sh(584, 592), L = X1 - X0, two = n === 4 || n === 6;
+    c.save(); c.globalAlpha = .3; if (window.MyoSheet) { const im = window.MyoSheet({h: 76, seed: 4}); if (im) c.drawImage(im, 0, 0, 1010, 600); } c.restore();
+    c.fillStyle = 'rgba(8,6,12,.76)'; c.fillRect(0, 0, 1010, 600);
+    if (!G.clean) G.taken(sh(26, 22), sh(462, 460), sh(558, 560), 130);                     // the wide panel's place, before the labels
+
+    // one vessel, cut open along its length: cy, the lining line Rw(u), the open channel inner(u)
+    const vessel = (cy, Rw, inner, o) => {
+      const ti = o.art ? 3.2 : 2.8, tm = (o.art ? 22 : 14) * (o.tm || 1), ta = o.art ? 9 : 12,
+        A1 = u => Rw(u) + ti, A2 = u => A1(u) + (o.art ? 3.2 : 1.4), A3 = u => A2(u) + tm, A4 = u => A3(u) + ta;
+      const band = (lo, hi, fill, line) => { for (const s of [-1, 1]) { c.beginPath();
+        for (let i = 0; i <= 64; i++) { const u = i / 64, x = lp(X0, X1, u); i ? c.lineTo(x, cy + s * lo(u)) : c.moveTo(x, cy + s * lo(u)); }
+        for (let i = 64; i >= 0; i--) { const u = i / 64; c.lineTo(lp(X0, X1, u), cy + s * hi(u)); }
+        c.closePath(); c.fillStyle = fill; c.fill(); if (line) { c.strokeStyle = line; c.lineWidth = 1.2; c.stroke(); } } };
+      if (o.pedicle) { for (const s of [-1, 1]) { c.fillStyle = 'rgba(214,176,140,.5)';      // the stalk it is still on
+          c.beginPath(); for (let i = 0; i <= 64; i++) { const u = i / 64, x = lp(X0, X1, u); i ? c.lineTo(x, cy + s * (A4(u) + 4)) : c.moveTo(x, cy + s * (A4(u) + 4)); }
+          for (let i = 64; i >= 0; i--) { const u = i / 64; c.lineTo(lp(X0, X1, u), cy + s * (A4(u) + 16)); } c.closePath(); c.fill();
+          c.strokeStyle = 'rgba(255,214,170,.5)'; c.lineWidth = 2; c.lineCap = 'round';
+          for (let i = 0; i < 5; i++) { const u = .14 + i * .18, x = lp(X0, X1, u); c.beginPath();   // its small branches, tied off
+            c.moveTo(x, cy + s * (A4(u) + 10)); c.lineTo(x + 5, cy + s * (A4(u) + 22)); c.stroke();
+            c.fillStyle = '#e8d6bc'; c.beginPath(); c.arc(x + 5, cy + s * (A4(u) + 24), 2.6, 0, T); c.fill(); } } }
+      band(A3, A4, ADV, 'rgba(255,230,200,.22)');
+      band(A2, A3, o.art ? MEDA : MEDV, null);
+      c.save(); c.beginPath(); for (const s of [-1, 1]) { for (let i = 0; i <= 64; i++) { const u = i / 64, x = lp(X0, X1, u); i ? c.lineTo(x, cy + s * A2(u)) : c.moveTo(x, cy + s * A2(u)); }
+        for (let i = 64; i >= 0; i--) { const u = i / 64; c.lineTo(lp(X0, X1, u), cy + s * A3(u)); } c.closePath(); } c.clip();
+      for (let i = 0; i < 46; i++) { const u = i / 46, x = lp(X0, X1, u + .005);              // the muscle cells of the wall
+        for (const s of [-1, 1]) { const y0 = cy + s * A2(u), y1 = cy + s * A3(u);
+          c.strokeStyle = G.rgba(MEDD, o.art ? .9 : .6); c.lineWidth = o.art ? 3.4 : 2.4; c.lineCap = 'round';
+          c.beginPath(); c.moveTo(x, y0); c.quadraticCurveTo(x + 7, (y0 + y1) / 2, x + 2, y1); c.stroke(); } }
+      c.restore();
+      for (const s of [-1, 1]) { c.strokeStyle = o.art ? IEL : 'rgba(255,207,90,.35)';        // the elastic sheet
+        c.lineWidth = o.art ? 3.4 : 1.8; c.beginPath();
+        for (let i = 0; i <= 64; i++) { const u = i / 64, x = lp(X0, X1, u), y = cy + s * (A1(u) + 1.5 + Math.sin(u * 54) * (o.art ? 2 : 1));
+          i ? c.lineTo(x, y) : c.moveTo(x, y); } c.stroke(); }
+      band(Rw, A1, INT, null);
+      if (o.neo) { band(inner, Rw, NEO, 'rgba(255,226,214,.5)');                              // the new inner layer
+        c.save(); c.beginPath(); for (const s of [-1, 1]) { for (let i = 0; i <= 64; i++) { const u = i / 64, x = lp(X0, X1, u); i ? c.lineTo(x, cy + s * inner(u)) : c.moveTo(x, cy + s * inner(u)); }
+          for (let i = 64; i >= 0; i--) { const u = i / 64; c.lineTo(lp(X0, X1, u), cy + s * Rw(u)); } c.closePath(); } c.clip();
+        for (let i = 0; i < 44; i++) { const u = i / 44, x = lp(X0, X1, u);                    // the muscle cells that moved in
+          for (const s of [-1, 1]) { const y = cy + s * lp(inner(u), Rw(u), .2 + hs(i * 7) * .6);
+            c.strokeStyle = 'rgba(104,60,58,.55)'; c.lineWidth = 2.4; c.lineCap = 'round';
+            c.beginPath(); c.moveTo(x, y); c.lineTo(x + 11, y + (hs(i * 3) - .5) * 5); c.stroke(); } }
+        c.restore(); }
+      if (o.plaque) { band(inner, Rw, FAT, 'rgba(255,240,200,.6)');                           // soft fatty plaque
+        c.save(); c.beginPath(); for (const s of [-1, 1]) { for (let i = 0; i <= 64; i++) { const u = i / 64, x = lp(X0, X1, u); i ? c.lineTo(x, cy + s * inner(u)) : c.moveTo(x, cy + s * inner(u)); }
+          for (let i = 64; i >= 0; i--) { const u = i / 64; c.lineTo(lp(X0, X1, u), cy + s * Rw(u)); } c.closePath(); } c.clip();
+        for (let i = 0; i < 40; i++) { const u = hs(i * 7), x = lp(X0, X1, u), s = hs(i * 3) > .5 ? 1 : -1;
+          c.fillStyle = G.rgba('#fff3c8', .5); c.beginPath(); c.ellipse(x, cy + s * lp(inner(u), Rw(u), hs(i * 11)), 9, 6, hs(i), 0, T); c.fill(); }
+        c.restore(); }
+      { c.beginPath(); for (let i = 0; i <= 64; i++) { const u = i / 64, x = lp(X0, X1, u); i ? c.lineTo(x, cy - inner(u)) : c.moveTo(x, cy - inner(u)); }
+        for (let i = 64; i >= 0; i--) { const u = i / 64; c.lineTo(lp(X0, X1, u), cy + inner(u)); } c.closePath(); c.fillStyle = LUM; c.fill(); }
+      for (const [xx, dir] of [[X0, 1], [X1, -1]]) { const hgt = A4(xx === X0 ? 0 : 1);        // the cut faces
+        const gr = c.createLinearGradient(xx, 0, xx + dir * 20, 0);
+        gr.addColorStop(0, 'rgba(0,0,0,.6)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
+        c.fillStyle = gr; c.fillRect(dir > 0 ? xx : xx - 20, cy - hgt, 20, hgt * 2);
+        c.strokeStyle = 'rgba(255,228,210,.45)'; c.lineWidth = 2; c.beginPath(); c.moveTo(xx, cy - hgt); c.lineTo(xx, cy + hgt); c.stroke(); }
+      return {A1, A2, A3, A4, cy};
+    };
+    const flow = (key, cy, inner, col, v0, k) => {
+      if (!D[key]) D[key] = Array.from({length: k}, (_, i) => ({u: hs(i + k), v: (hs(i * 3 + 1) * 2 - 1) * .82, s: i}));
+      c.save(); c.beginPath();
+      for (let i = 0; i <= 64; i++) { const u = i / 64, x = lp(X0, X1, u); i ? c.lineTo(x, cy - inner(u) + 2) : c.moveTo(x, cy - inner(u) + 2); }
+      for (let i = 64; i >= 0; i--) { const u = i / 64; c.lineTo(lp(X0, X1, u), cy + inner(u) - 2); } c.closePath(); c.clip();
+      for (const q of D[key]) { q.u += dt * v0 * Math.pow(22 / Math.max(6, inner(q.u)), 2) / L;
+        if (q.u > 1) { q.u -= 1; q.v = (hs(q.s * 7 + G.step) * 2 - 1) * .82; }
+        G.rbc(lp(X0, X1, q.u), cy + q.v * Math.max(3, inner(q.u) - 5), sh(8, 9), q.s, col, .95); }
+      c.restore(); };
+    // ---- what this graft is doing, step by step
+    const CY1 = two ? sh(146, 150) : sh(250, 286), CY2 = sh(352, 400), RV = sh(30, 36), RA = sh(22, 27);
+    const flat = r => () => r, bell = (u, w) => Math.exp(-Math.pow((u - .5) / w, 2));
+    const bare = [.18, .37, .58, .79];                                                      // where the lining came off
+    const flakes = (cy, Rw, a) => { for (let i = 0; i < bare.length; i++) { const x = lp(X0, X1, bare[i]), s = i % 2 ? 1 : -1, y = cy + s * Rw(bare[i]);
+      c.fillStyle = G.rgba(INT, a); c.beginPath(); c.moveTo(x - 13, y); c.quadraticCurveTo(x - 4, y - s * 13, x + 11, y - s * 7);
+      c.quadraticCurveTo(x + 2, y - s * 2, x + 13, y); c.closePath(); c.fill();
+      c.fillStyle = 'rgba(40,10,16,.75)'; c.fillRect(x - 13, y - (s > 0 ? 2 : 0), 26, 2.5); } };
+    const plate = (x, y, a) => { c.fillStyle = G.rgba(PLT, a); c.beginPath(); c.ellipse(x, y, 7, 5, hs(x) * 3, 0, T); c.fill(); };
+    if (n === 0) {
+      const Rw = flat(RV), V = vessel(CY1, Rw, Rw, {tm: 1});
+      { const x = lp(X0, X1, .5), op = 6 + Math.sin(since * 1.1) * 3.5;                    // the valve: two pockets
+        for (const s of [-1, 1]) { c.fillStyle = 'rgba(38,12,18,.92)'; c.beginPath();        // the pocket behind each leaflet
+          c.moveTo(x - 62, CY1 + s * RV); c.quadraticCurveTo(x - 16, CY1 + s * (RV - 4), x + 30, CY1 + s * op);
+          c.lineTo(x + 30, CY1 + s * RV); c.closePath(); c.fill();
+          c.fillStyle = 'rgba(255,232,220,.96)'; c.lineJoin = 'round'; c.beginPath();        // the leaflet itself
+          c.moveTo(x - 62, CY1 + s * RV); c.quadraticCurveTo(x - 14, CY1 + s * (RV - 12), x + 30, CY1 + s * op);
+          c.lineTo(x + 30, CY1 + s * (op + s * 0 + 9)); c.quadraticCurveTo(x - 14, CY1 + s * (RV - 2), x - 62, CY1 + s * (RV - 9));
+          c.closePath(); c.fill(); c.strokeStyle = 'rgba(160,120,116,.85)'; c.lineWidth = 1.4; c.stroke();
+          c.fillStyle = 'rgba(255,255,255,.5)'; c.beginPath();                                // the free edge
+          c.arc(x + 30, CY1 + s * (op + 4), 3.4, 0, T); c.fill(); } }
+      flow('P', CY1, Rw, DARK, sh(52, 48), 30);
+      LB(lp(X0, X1, .52), CY1 + 16, sh('A valve: two pockets that stop blood falling back', 'A valve'),
+        sh(330, 330), sh(74, 70), {col: INT, fs: 14});
+      LB(lp(X0, X1, .2), CY1 - RV - 12, sh('Thin wall: it has never held more than about 10 mmHg', 'Thin wall, 10 mmHg'),
+        sh(26, 22), sh(74, 70), {col: am, fs: 14});
+      LB(lp(X0, X1, .84), CY1 + RV + 6, sh('The lining is whole, so nothing sticks', 'The lining is whole'),
+        sh(330, 330), sh(560, 556), {col: g1, fs: 14});
+      tagt(sh(92, 86), sh(440, 520), 'IN HIS LEG, YESTERDAY', am, 'center', 13);
+    }
+    else if (n >= 1 && n <= 3) {
+      const st = n === 1 ? ease(cl((since - .6) / 2.2)) : 1, Rw = u => RV * lp(1, 1.5, st), W = flat(RV * (n === 1 ? lp(1, 1.5, st) : 1.5));
+      const V = vessel(CY1, W, W, {tm: lp(.8, .5, st)});
+      flow('P', CY1, W, '#d2232c', sh(250, 230), 34);
+      if (n >= 2) { const gro = n === 2 ? cl((since - .6) / 3) : 1;                          // the thin white clot on the bare patches
+        for (let i = 0; i < bare.length; i++) { const x = lp(X0, X1, bare[i]), s = i % 2 ? 1 : -1, y = CY1 + s * W(0);
+          if (n === 2) { c.fillStyle = G.rgba('#f4e6c2', .85 * gro); c.beginPath();
+            c.ellipse(x, y - s * 5, 26, 7 * gro, 0, 0, T); c.fill(); }
+          for (let k = 0; k < 7; k++) plate(x - 22 + k * 7 + (n === 3 ? Math.sin(since * 2 + k) * 4 : 0),
+            y - s * (n === 3 ? 26 + Math.sin(since * 1.7 + k * .8) * 7 : 6 + hs(k * 3) * 7), n === 3 ? .95 : .9 * gro); } }
+      flakes(CY1, W, n === 3 ? .5 : .95);
+      if (n === 3) { const ax = sh(520, 500), ay = sh(70, 66);                               // the aspirin
+        c.fillStyle = '#eef2f6'; c.beginPath(); c.arc(ax, ay, 19, 0, T); c.fill();
+        c.strokeStyle = '#b8c4cf'; c.lineWidth = 2; c.beginPath(); c.moveTo(ax - 13, ay); c.lineTo(ax + 13, ay); c.stroke();
+        tagt(ax, ay + 40, sh('Aspirin within 6 hours', 'Aspirin'), g1, 'center', 12);
+        for (let i = 0; i < 4; i++) { const x = lp(X0, X1, bare[i]), s = i % 2 ? 1 : -1;
+          c.strokeStyle = G.rgba(g1, .75); c.lineWidth = 2; c.beginPath();
+          c.arc(x, CY1 + s * (W(0) - 24), 15, -.7, 1.1); c.stroke(); } }
+      if (n === 1) { LB(lp(X0, X1, .3), CY1 - W(0) - 10, sh('Bright blood at 112/64: a mean of 80 instead of 10', 'Now 80 mmHg, not 10'),
+          sh(26, 22), sh(74, 70), {col: rd, fs: 14});
+        LB(lp(X0, X1, bare[2]), CY1 + W(0), sh('Lining cells lift off and leave bare patches', 'Lining cells lift off'),
+          sh(330, 330), sh(560, 556), {col: INT, fs: 14});
+        tagt(sh(92, 86), sh(440, 520), 'THE FIRST BEAT ON THE HEART', rd, 'center', 13); }
+      else if (n === 2) { LB(lp(X0, X1, bare[1]), CY1 - W(0) + 4, sh('Platelets stick where the lining is gone', 'Platelets stick'),
+          sh(26, 22), sh(74, 70), {col: PLT, fs: 14});
+        LB(lp(X0, X1, bare[2]), CY1 + W(0) - 4, sh('A thin white clot begins along the wall', 'A thin white clot'),
+          sh(330, 330), sh(560, 556), {col: wt, fs: 14});
+        tagt(sh(92, 86), sh(440, 520), 'THE FIRST HOURS', am, 'center', 13); }
+      else { LB(lp(X0, X1, bare[1]), CY1 - W(0) + 20, sh('The platelets bump the wall and slide past', 'They slide past'),
+          sh(26, 22), sh(74, 70), {col: g1, fs: 14});
+        LB(lp(X0, X1, .74), CY1 + W(0) - 6, sh('The channel stays open', 'It stays open'),
+          sh(330, 330), sh(560, 556), {col: g1, fs: 14});
+        tagt(sh(92, 86), sh(440, 520), 'ASPIRIN, WITHIN SIX HOURS', g1, 'center', 13); }
+    }
+    else if (n === 4) {
+      const cyc = since % 13, cr = cyc < 3 ? 0 : cyc < 5 ? ease((cyc - 3) / 2) : cyc < 8 ? 1 : cyc < 9.6 ? 1 - ease((cyc - 8) / 1.6) : 0, drug = cyc > 7.6 && cyc < 10.4;
+      const W = flat(RV * 1.5), WA = u => RA * lp(1, .14, cr * (.55 + .45 * bell(u, .5)));
+      vessel(CY1, W, W, {tm: .5}); flow('P', CY1, W, '#d2232c', sh(250, 230), 30);
+      flakes(CY1, W, .4);
+      vessel(CY2, WA, WA, {art: 1, pedicle: 1}); flow('Q', CY2, WA, '#d2232c', sh(300, 280) * (1 - cr * .88), 26);
+      if (drug) { for (let i = 0; i < 12; i++) { const u = (hs(i * 5) + since * .25) % 1, x = lp(X0, X1, u);   // the vasodilator arrives
+          c.fillStyle = G.rgba(bl, .8); c.beginPath(); c.arc(x, CY2 - RA - 26 + Math.sin(since * 3 + i) * 5, 4.5, 0, T); c.fill(); }
+        tagt(lp(X0, X1, .5), CY2 - RA - 42, sh('Nitroglycerin: the ring lets go', 'Nitroglycerin'), bl, 'center', 13); }
+      else if (cr > .5) tagt(lp(X0, X1, .5), CY2 - RA - 42, sh('Spasm: the whole ring squeezes down', 'Spasm'), rd, 'center', 13);
+      LB(lp(X0, X1, .24), CY1 + W(0), sh('The vein graft, to his right artery', 'The vein graft'),
+        sh(26, 22), sh(74, 70), {col: am, fs: 14});
+      LB(lp(X0, X1, .76), CY2 + RA * 1.4, sh('The mammary artery: thick elastic sheet, still on its stalk', 'The mammary artery'),
+        sh(330, 330), sh(560, 556), {col: IEL, fs: 14});
+    }
+    else if (n === 5) {
+      const W = flat(RV * 1.5), IN = u => RV * 1.5 * (.42 + .05 * Math.sin(u * 9));
+      vessel(CY1, W, IN, {tm: 1.1, neo: 1}); flow('P', CY1, IN, '#d2232c', sh(250, 230), 26);
+      LB(lp(X0, X1, .3), CY1 - (RV * 1.5 + IN(.3)) / 2, sh('Muscle cells have moved in under the lining', 'A new inner layer'),
+        sh(26, 22), sh(74, 70), {col: NEO, fs: 14});
+      LB(lp(X0, X1, .72), CY1 + IN(.72) - 4, sh('Thicker wall, narrower channel', 'Narrower channel'),
+        sh(330, 330), sh(560, 556), {col: am, fs: 14});
+      tagt(sh(92, 86), sh(440, 520), 'WEEKS TO A YEAR', am, 'center', 13);
+    }
+    else {
+      const W = flat(RV * 1.5), IN = u => RV * 1.5 * (.3 + .16 * Math.sin(u * 7 + 1) + .08 * Math.sin(u * 17));
+      vessel(CY1, W, IN, {tm: 1.1, plaque: 1}); flow('P', CY1, IN, '#d2232c', sh(250, 230), 22);
+      const WA = flat(RA);
+      vessel(CY2, WA, WA, {art: 1, pedicle: 1}); flow('Q', CY2, WA, '#d2232c', sh(300, 280), 26);
+      LB(lp(X0, X1, .44), CY1 - (RV * 1.5 + IN(.44)) / 2, sh('Soft yellow plaque, with a thin cap', 'Soft yellow plaque'),
+        sh(26, 22), sh(74, 70), {col: FAT, fs: 14});
+      LB(lp(X0, X1, .74), CY2 + RA * 1.5, sh('The mammary artery, still clean and open', 'Still clean and open'),
+        sh(330, 330), sh(560, 556), {col: g1, fs: 14});
+      tagt(sh(92, 86), sh(440, 520), 'TEN YEARS ON', am, 'center', 13);
+    }
+    if (!G.clean) { const PN = [[['A vein built for about 10 mmHg', wt], ['Thin wall, a valve, slow dark blood', wt], ['Whole lining: nothing sticks to it', g1]],
+      [['Sewn from the aorta to his right artery', wt], ['112/64: a mean of 80, eight times its own pressure', rd], ['The wall stretches and the lining tears', rd]],
+      [['Platelets land on every bare patch', PLT], ['A thin white clot grows along the wall', rd], ['This is how a graft closes in the first days', rd]],
+      [['Aspirin blocks the platelets\u2019 thromboxane', g1], ['They bump the wall and slide past', g1], ['Aspirin for life, with a statin', g1]],
+      [['The mammary artery is still on its own stalk', IEL], ['Its ring of muscle can cramp to a string', rd], ['Pulse 108, BP 92/56, new ST elevation in front', rd]],
+      [['Muscle cells move in under the lining', NEO], ['Thicker wall, narrower channel', am], ['Expected, and not a reason to re-open the chest', g1]],
+      [['The vein has grown its own soft plaque', FAT], ['Crumbly: a wire in it showers debris downstream', rd], ['The mammary artery beside it is clean', g1]]][n];
+      panel(sh(26, 22), sh(470, 468), sh(558, 560), PN, ['IN HIS LEG', 'THE FIRST BEAT', 'THE FIRST HOURS', 'ASPIRIN', 'THE OTHER GRAFT', 'WEEKS TO A YEAR', 'TEN YEARS ON'][n],
+        [am, rd, rd, g1, IEL, am, FAT][n]); }
+    { const hr = [72, 90, 90, 90, 108, 78, 76][n], per = 60 / hr, beats = [], pace = n >= 1 && n <= 3,
+        stlev = n === 4 ? .2 * (since % 13 > 4 && since % 13 < 9 ? 1 : 0) : 0;
+      for (let k = 0; k < 26; k++) { const tt = D.at + (Math.floor((G.t - D.at) / per) - k) * per;
+        if (tt > 0) beats.push({t: tt, p: 1, spike: pace ? 1 : 0, st: stlev}); }
+      G.ecg(620, 44, 356, 180, beats, 'EKG II, ' + hr + '/min' + (pace ? ', paced' : '')); }
+    const RW = [[['Vein pressure about 10 mmHg', bl], ['Slow, dark blood', wt], ['One valve, lining whole', g1]],
+      [['Pulse 90 (paced), BP 112/64', wt], ['Output 4.9 L/min, index 2.6', wt], ['The graft carries 80 mmHg now', rd]],
+      [['Platelets on the bare patches', PLT], ['The white clot is thin and growing', rd], ['Aspirin is due within 6 hours', am]],
+      [['Aspirin given', g1], ['The channel stays open', g1], ['Pulse 90, BP 112/64, output 4.9', wt]],
+      [['Spasm: pulse 108, BP 92/56', rd], ['Output 3.8 L/min, index 2.0', rd], ['Nitroglycerin, then the cath lab if it stays', am]],
+      [['The channel is narrower than on day one', am], ['Pulse 78, BP 118/68', wt], ['Aspirin and a statin go on', g1]],
+      [['Vein graft: soft plaque, narrow', FAT], ['Mammary artery: open', g1], ['A blocked vein years later: treat the native artery', am]]][n];
+    G.readout(620, 262, 356, G.clean ? RW.slice(0, 3) : RW, 15);
+  }
+});
+
 })();
