@@ -7,14 +7,14 @@
 //   k: how far the case's findings have developed: 0 none, 1 as at presentation, >1 worse (bleeding grows, flows faster)
 //   preg: null = not pregnant; cam: a view key, 'case' (frame the problem) or omitted (camera stays); w: "Watch:" cue
 //   fx: animations (see stepfx.js); when acts3d.js adds, for each sentence, what the model acts out.
-import * as C from './core.js?v=1111';
-import {TL} from './tlrep.js?v=1111';
-import {TL2} from './tlrep2.js?v=1111';
-import {TL3} from './tlrep3.js?v=1111';
-import {TX} from './tx.js?v=1111';
-import * as FX from './stepfx.js?v=1111';
-import * as CUT from './cutview.js?v=1111';
-import * as ACT from './acts3d.js?v=1111';
+import * as C from './core.js?v=1112';
+import {TL} from './tlrep.js?v=1112';
+import {TL2} from './tlrep2.js?v=1112';
+import {TL3} from './tlrep3.js?v=1112';
+import {TX} from './tx.js?v=1112';
+import * as FX from './stepfx.js?v=1112';
+import * as CUT from './cutview.js?v=1112';
+import * as ACT from './acts3d.js?v=1112';
 const {S} = C;
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, ch => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'})[ch]);

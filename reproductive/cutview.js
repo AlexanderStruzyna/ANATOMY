@@ -4,7 +4,7 @@
 // breast. ../cutcap.js paints the faces, ../cutmuscle.js adds the muscles that this model lacks, ../cutstep.js finds the names on the cut.
 //   plan(c)      where and how to cut this case: {z, ax, id, d (text), key} or null (nothing to cut: a mood disorder, a headache)
 //   on(c, UI)    cut and look;   off(UI)    everything back as it was;   is()    cut now?
-import * as C from './core.js?v=1111';
+import * as C from './core.js?v=1112';
 const {S, THREE} = C;
 const NONE = /^(ppsych|pnd|pdph|contramig|magtox)$/;
 const MID = /^(uterus|endometrium|cervix|cervix_lab|vagina|hymen|f_urethra|eus_f|gravid|placenta|fetus|ucord|clot|bladder_f|perineal_body|FMA45856|usl_|card_|clitoris|rvsept|FMA9600|FMA15900|FMA19667|FMA18247|FMA13075|perineal_m_f)/, SIDE = /^(ovary|tube|ipl|broad|round|uta|ln_|FMA1888|FMA2138|FMA1880|iea|FMA720|FMA7197)/, BREAST = /^(breast|nipple|lobes)/, BALLS = /^(FMA721[12]|FMA1825[67]|rete|apptes|scrotum|tvag|cord_|pamp|tsv|FMA1923|dartos)/, SHAFT = /^(FMA19618|FMA19617|tunalb|buck|dpca|ddv)/, VULVA = /^(lmaj|lmin|barth|bulb|skene|mons|prepuce)/;
@@ -165,7 +165,7 @@ export function on(c, UI) {
   const eye = new THREE.Vector3(t[0] + v.x, t[1] + v.y, t[2] + v.z), kids = PG && PG.g.visible ? [PG.fet, PG.fet2].filter(x => x.visible) : [], ray = new THREE.Raycaster(), hid = a => { if (!kids.length) return false; const e = new THREE.Vector3(...a), u = e.clone().sub(eye), l = u.length(); ray.set(eye, u.divideScalar(l)); return ray.intersectObjects(kids, false).some(h => h.distance < l - 0.4); };   // no name for what lies behind the baby
   window.CutStep?.show({id: c.id, nopic: true, mw: true, hid, ax, at, p: [W.x, W.y, W.z], R: z === 'preg' ? 18 : /mid|level|liver/.test(z) ? 12 : 9, marks: [[brief(title), W, bag ? null : n ? solidOf(best.o) : o, n ? 4 : z === 'shaft' ? 3 : q.id === 'gravid' ? 40 : 6, n ? 1 : 0], ...(z === 'preg' && PG.fet.visible && q.id !== 'fetus' ? [['Baby', mid(PG.fet).c]] : [])], parts: () => S.parts.filter(x => x.id !== 'fetus').map(x => SHORT[x.id.replace(/_[LR]$/, '')] ? {n: (/_[LR]$/.test(x.id) ? (x.id.endsWith('L') ? 'Left ' : 'Right ') : '') + SHORT[x.id.replace(/_[LR]$/, '')], mesh: x.mesh, c: x.c} : x).concat(more), onnames: () => UI.cutLabels?.(window.CutStep.names())});
   UI.cutLabels?.(window.CutStep ? window.CutStep.names() : []);
-  window.CutMuscle?.show({unpack: () => import('./meshpack.js?v=1111'), root: C.get().root, ax, at, own, clip: C.CLIP}).catch(e => console.warn('muscles', e));
+  window.CutMuscle?.show({unpack: () => import('./meshpack.js?v=1112'), root: C.get().root, ax, at, own, clip: C.CLIP}).catch(e => console.warn('muscles', e));
 }
 // On a phone the step bar lies over the top of the picture: the body is then centered in what is left below it. (also called by timeline.js once the bar is filled)
 export function frame() {

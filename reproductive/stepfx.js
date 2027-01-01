@@ -11,7 +11,7 @@
 //   {a:'spread',from:id, to:[ids], col}                 spread from one place to others (infection, cancer, blood)
 // Findings (overlays) also ease in and out between stages instead of jumping. Everything here is drawn on top of the
 // model (no depth test) so it is never hidden inside a cut organ, and it is cleared at every stage change.
-import * as C from './core.js?v=1111';
+import * as C from './core.js?v=1112';
 const {S, THREE} = C;
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
@@ -122,7 +122,7 @@ B.glow = f => {
     o.traverse(x => { if (!x.isMesh || !x.geometry || x.userData.fxShell || x.userData.isOut) return;
       const m = new THREE.Mesh(x.geometry, new THREE.MeshBasicMaterial({color:col, transparent:true, opacity:0.0, depthWrite:false, polygonOffset:true, polygonOffsetFactor:-2, polygonOffsetUnits:-2}));
       m.userData.fxShell = 1; m.renderOrder = 6; x.add(m); shells.push(m); }); }
-  return {tick:(t, u = 1) => { const a = u * (f.v ?? 0.32) * (0.55 + 0.45 * Math.sin(t * 3.2)); for (const m of shells) { m.material.opacity = a; m.visible = !!m.parent?.visible; } },
+  return {tick:(t, u = 1) => { const a = 0.65 * u * (f.v ?? 0.32) * (0.55 + 0.45 * Math.sin(t * 3.2)); for (const m of shells) { m.material.opacity = a; m.visible = !!m.parent?.visible; } },
     done:() => shells.forEach(m => { m.parent?.remove(m); m.material.dispose(); })};
 };
 B.flow = f => {
