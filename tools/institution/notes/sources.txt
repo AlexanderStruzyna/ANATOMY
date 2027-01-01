@@ -918,3 +918,89 @@ scavideo26 | Ungaro, 48 filmed cardiac arrests in sports (Br J Sports Med 2026) 
 scaschool22 | Schattenkerk, cardiac arrest in 111 high school athletes (Br J Sports Med 2022) | https://pubmed.ncbi.nlm.nih.gov/34716143/
 pedcpr26 | Obara, CPR with and without breaths, 26,785 children in Japan (JAMA Netw Open 2026) | https://pubmed.ncbi.nlm.nih.gov/43056114/
 aedflyer24 | American Heart Association, what is an AED, 2024 | https://cpr.heart.org/-/media/CPR-Files/Training-Programs/AED-Implementation/2024-updates/KJ1728_What_Is_An_AED_Flyer_pdf.pdf?sc_lang=en
+bendop14 | Thibodeau, short of breath when bending down, 102 people (JACC Heart Fail 2014) | https://pubmed.ncbi.nlm.nih.gov/24622115/
+dogatp99 | Shen, loss of ATP in the racing heart, dog study (Circulation 1999) | https://pubmed.ncbi.nlm.nih.gov/10562269/
+tcmbiop17 | Mueller, heart muscle under the microscope, 189 people (J Am Coll Cardiol 2017) | https://pubmed.ncbi.nlm.nih.gov/28449778/
+pigcell91 | Zellner, heart cells after 3 weeks of racing, pig study (Circ Res 1991) | https://pubmed.ncbi.nlm.nih.gov/1873861/
+aicrev15 | Gopinathannair, hearts weakened by a rhythm, a review (J Am Coll Cardiol 2015) | https://pubmed.ncbi.nlm.nih.gov/26449143/
+hfsign14 | Negi, crackles and the third heart sound, 133 people (PLoS One 2014) | https://pubmed.ncbi.nlm.nih.gov/24802880/
+icon06 | Januzzi, NT-proBNP in 1,256 breathless people (Eur Heart J 2006) | https://pubmed.ncbi.nlm.nih.gov/16293638/
+aicdiag24 | Schach, fast rhythm and an unexplained weak heart, 50 people (JACC Clin Electrophysiol 2024) | https://pubmed.ncbi.nlm.nih.gov/38483417/
+tcmflut09 | Pizzale, weak hearts in lasting flutter, 111 people (Can J Cardiol 2009) | https://pubmed.ncbi.nlm.nih.gov/19668781/
+pushahf23 | Ter Maaten, salt in the urine guides the dose, 310 people (Nat Med 2023) | https://pubmed.ncbi.nlm.nih.gov/37640861/
+landflut19 | Oka, a short acting beta blocker in flutter and fibrillation, 77 people (Circ J 2019) | https://pubmed.ncbi.nlm.nih.gov/30814430/
+diltef22 | Hasbrouck, diltiazem or metoprolol in a weak heart, 125 people (Am J Emerg Med 2022) | https://pubmed.ncbi.nlm.nih.gov/35623182/
+diltmet19 | Hirschy, metoprolol or diltiazem in a weak heart, 48 people (Am J Emerg Med 2019) | https://pubmed.ncbi.nlm.nih.gov/29731345/
+hfclot22 | Wybraniec, clots in the left atrium of 3,109 people (ESC Heart Fail 2022) | https://pubmed.ncbi.nlm.nih.gov/36039813/
+eliqlab26 | Apixaban (Eliquis) tablets, US label, 2026 | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e9481622-7cc6-418a-acb6-c5450daae9b0
+lowjoule10 | Mortensen, weak shocks in flutter, pilot trial (Int J Cardiol 2010) | https://pubmed.ncbi.nlm.nih.gov/20303606/
+fluabl09 | Perez, ablation of flutter in 10,719 people (Circ Arrhythm Electrophysiol 2009) | https://pubmed.ncbi.nlm.nih.gov/19808495/
+flutdrug00 | Natale, tablets or ablation in flutter, 61 people (J Am Coll Cardiol 2000) | https://pubmed.ncbi.nlm.nih.gov/10841241/
+tcmrate21 | Oka, slowing or ending flutter in a weak heart, 47 people (Int Heart J 2021) | https://pubmed.ncbi.nlm.nih.gov/33518651/
+tcmheal25 | Bachani, recovery hour by hour and week by week, 99 people (Pacing Clin Electrophysiol 2025) | https://pubmed.ncbi.nlm.nih.gov/39654479/
+tcmsev24 | De Larochelliere, recovery after ablation of flutter, 50 people (Am J Cardiol 2024) | https://pubmed.ncbi.nlm.nih.gov/38114044/
+aicvest26 | Yogarajah, a defibrillator vest for the waiting time (J Cardiovasc Electrophysiol 2026) | https://pubmed.ncbi.nlm.nih.gov/42138356/
+danish25 | Butt, DANISH after 13 years, 1,116 people (J Am Coll Cardiol 2025) | https://pubmed.ncbi.nlm.nih.gov/41123523/
+tcmrelapse04 | Nerheim, when the fast rhythm comes back, 24 people (Circulation 2004) | https://pubmed.ncbi.nlm.nih.gov/15226218/
+entrlab26 | Sacubitril and valsartan (Entresto) tablets, US label, 2026 | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=000dc81d-ab91-450c-8eae-8eb74e72296f
+aldalab26 | Spironolactone (Aldactone) tablets, US label, 2026 | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0fed2822-3a03-4b64-9857-c682fcd462bc
+farxlab26 | Dapagliflozin (Farxiga) tablets, US label, 2026 | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=72ad22ae-efe6-4cd6-a302-98aaee423d69
+stronghf22 | Mebazaa, STRONG-HF, 1,078 people (Lancet 2022) | https://pubmed.ncbi.nlm.nih.gov/36356631/
+withaf26 | Segan, WITHDRAW-AF, 60 people (Eur Heart J 2026) | https://pubmed.ncbi.nlm.nih.gov/40830055/
+defaf26 | Li, DEFINITION-AF, 50 people (JAMA Netw Open 2026) | https://pubmed.ncbi.nlm.nih.gov/42360743/
+tredhf19 | Halliday, TRED-HF, 51 people (Lancet 2019) | https://pubmed.ncbi.nlm.nih.gov/30429050/
+tcmosa19 | Stronati, relapse in 107 people (J Clin Med 2019) | https://pubmed.ncbi.nlm.nih.gov/31500364/
+schlaf22 | Arzt, breathing pauses in sleep in 3,289 people with heart failure (ESC Heart Fail 2022) | https://pubmed.ncbi.nlm.nih.gov/36052740/
+truckosa22 | Adami, sleep tests in 243 professional drivers (Sleep Breath 2022) | https://pubmed.ncbi.nlm.nih.gov/34136978/
+truckcrash16 | Burks, sleep apnea treatment and truck crashes (Sleep 2016) | https://pubmed.ncbi.nlm.nih.gov/27070139/
+watchflut25 | Avidan, flutter on a watch, 75 people (CJC Open 2025) | https://pubmed.ncbi.nlm.nih.gov/41001270/
+watchmiss26 | Ratti, a watch that called flutter normal (Future Cardiol 2026) | https://pubmed.ncbi.nlm.nih.gov/41607371/
+sodium22 | Ezekowitz, SODIUM-HF, 806 people (Lancet 2022) | https://pubmed.ncbi.nlm.nih.gov/35381194/
+fmcsacv26 | FMCSA, cardiovascular guidance for medical examiners | https://www.fmcsa.dot.gov/sites/fmcsa.dot.gov/files/docs/cardio.pdf
+ahahf26 | American Heart Association, managing heart failure symptoms | https://www.heart.org/en/health-topics/heart-failure/warning-signs-of-heart-failure/managing-heart-failure-symptoms
+tofger26 | Hofbeck, repair of tetralogy of Fallot in Germany, 2,043 children (Thorac Cardiovasc Surg 2026) | https://pubmed.ncbi.nlm.nih.gov/43139357/
+jettof25 | Durak, this rhythm after repair of tetralogy, 114 children (Children 2025) | https://pubmed.ncbi.nlm.nih.gov/41300688/
+jettof18 | Ismail, this rhythm after repair of tetralogy, 322 children under 2 years (J Cardiothorac Surg 2018) | https://pubmed.ncbi.nlm.nih.gov/29871684/
+hrkids11 | Fleming, normal heart rates of 143,346 children (Lancet 2011) | https://pubmed.ncbi.nlm.nih.gov/21411136/
+lcos24 | Burkhardt, medicines against low output after heart surgery in children (Cochrane 2024) | https://pubmed.ncbi.nlm.nih.gov/39588800/
+jetrev21 | Sasikumar, junctional ectopic tachycardia in children, a review (Ann Pediatr Cardiol 2021) | https://pubmed.ncbi.nlm.nih.gov/34667411/
+jetrisk02 | Hoffman, who gets this rhythm, 594 children (Ann Thorac Surg 2002) | https://pubmed.ncbi.nlm.nih.gov/12440616/
+jetstep97 | Walsh, a treatment plan in steps, 71 children (J Am Coll Cardiol 1997) | https://pubmed.ncbi.nlm.nih.gov/9120158/
+magjet15 | He, magnesium during the operation, 1,088 operations (Pediatr Cardiol 2015) | https://pubmed.ncbi.nlm.nih.gov/25762470/
+atrpace91 | Till, pacing of the atria in 11 children (Br Heart J 1991) | https://pubmed.ncbi.nlm.nih.gov/1931350/
+wirekids80 | Yabek, wires on the atrium in 100 children (Am J Cardiol 1980) | https://pubmed.ncbi.nlm.nih.gov/7405843/
+jetsurv17 | Entenmann, how 30 hospitals treat this rhythm (Eur J Pediatr 2017) | https://pubmed.ncbi.nlm.nih.gov/28730319/
+jetcool95 | Pfammatter, cooling with ice bags in 6 babies (Ann Thorac Surg 1995) | https://pubmed.ncbi.nlm.nih.gov/7677480/
+jetcool10 | Kelly, cooling with cold saline in 10 children (Pediatr Cardiol 2010) | https://pubmed.ncbi.nlm.nih.gov/19949786/
+dexjet26 | Singh, dexmedetomidine before this rhythm begins, 5 trials (Paediatr Anaesth 2026) | https://pubmed.ncbi.nlm.nih.gov/41949292/
+dexlab26 | Dexmedetomidine injection, US label, 2026 | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f550d2ba-49ac-4a3b-95db-692b468af479
+magdex24 | Hassan, dexmedetomidine and magnesium in 120 children (Paediatr Anaesth 2024) | https://pubmed.ncbi.nlm.nih.gov/38269418/
+jetamio09 | Kovacikova, amiodarone first, 40 children (Ann Thorac Surg 2009) | https://pubmed.ncbi.nlm.nih.gov/19632422/
+amiokids05 | Saul, amiodarone into a vein, trial with 61 children (Circulation 2005) | https://pubmed.ncbi.nlm.nih.gov/16316969/
+ivajet21 | Arvind, ivabradine or amiodarone, trial with 94 children (JACC Clin Electrophysiol 2021) | https://pubmed.ncbi.nlm.nih.gov/33812837/
+ivajet26 | Balweel, ivabradine in five studies, 87 children (BMC Cardiovasc Disord 2026) | https://pubmed.ncbi.nlm.nih.gov/41845224/
+corlab26 | Ivabradine (Corlanor), US label, 2026 | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=92018a65-38f6-45f7-91d4-a34921b81d0d
+rsync17 | Entenmann, pacing the atria in step with this rhythm (Biomed Eng Online 2017) | https://pubmed.ncbi.nlm.nih.gov/29258517/
+jeticu02 | Dodge-Khatami, days in intensive care with this rhythm, 343 children (Eur J Cardiothorac Surg 2002) | https://pubmed.ncbi.nlm.nih.gov/11825732/
+jetecmo21 | Mudery, a 3-month-old girl on ECMO (J Investig Med High Impact Case Rep 2021) | https://pubmed.ncbi.nlm.nih.gov/34293947/
+wireout07 | Jowett, when to pull pacing wires, 140 children (Cardiol Young 2007) | https://pubmed.ncbi.nlm.nih.gov/17868500/
+parents26 | Sjoberg, ten parents at the monitor (Front Pediatr 2026) | https://pubmed.ncbi.nlm.nih.gov/42344123/
+tofkor26 | Park, 2,798 people after repair of tetralogy in Korea (Eur Heart J Qual Care 2026) | https://pubmed.ncbi.nlm.nih.gov/43094326/
+toflife26 | Warlop, rhythm problems after repair of tetralogy, 640 people (Pediatr Cardiol 2026) | https://pubmed.ncbi.nlm.nih.gov/41746324/
+ddd95 | Hargreaves, which pacing people over 75 prefer, 20 people (Br Heart J 1995) | https://pubmed.ncbi.nlm.nih.gov/7488454/
+pmtcrash26 | Grogg, a pacemaker loop and a car crash (Case Rep Cardiol 2026) | https://pubmed.ncbi.nlm.nih.gov/42205228/
+pmtback19 | Dhir, the way back in 42 people with complete block (J Innov Card Rhythm Manag 2019) | https://pubmed.ncbi.nlm.nih.gov/32477725/
+pmtweak21 | Khese, a weak heart from an endless loop (Indian Pacing Electrophysiol J 2021) | https://pubmed.ncbi.nlm.nih.gov/34348190/
+pmtfive26 | Tsunomori, five pacemakers and a slow way up (J Arrhythm 2026) | https://pubmed.ncbi.nlm.nih.gov/42040641/
+pmthigh07 | Duray, a loop that followed every limit (Europace 2007) | https://pubmed.ncbi.nlm.nih.gov/17526508/
+pmtsep26 | Abrol, a slow loop that looked like a blood infection (JACC Case Rep 2026) | https://pubmed.ncbi.nlm.nih.gov/42828523/
+pmtrec16 | Strik, 784 records with the word PMT (J Electrocardiol 2016) | https://pubmed.ncbi.nlm.nih.gov/27199031/
+pmtseries24 | Bera, 20 long loops in 4,520 checks (Pacing Clin Electrophysiol 2024) | https://pubmed.ncbi.nlm.nih.gov/38971998/
+magtime25 | Kreimer, when a magnet works and when not yet (Diagnostics 2025) | https://pubmed.ncbi.nlm.nih.gov/41374436/
+pmtmakers15 | Monteil, loops and the programs of the makers (Pacing Clin Electrophysiol 2015) | https://pubmed.ncbi.nlm.nih.gov/26403498/
+pmtaden94 | Conti, adenosine ends a loop (Clin Cardiol 1994) | https://pubmed.ncbi.nlm.nih.gov/8149683/
+pmtwall25 | Gupta, "hitting a brick wall" (Oxf Med Case Reports 2025) | https://pubmed.ncbi.nlm.nih.gov/41458279/
+pmtdrug06 | O'Mara, medicines and the way back, 1,332 people (J Interv Card Electrophysiol 2006) | https://pubmed.ncbi.nlm.nih.gov/16680550/
+pmtkit25 | Kamitani, phones, tablets and kitchen magnets near a device (J Arrhythm 2025) | https://pubmed.ncbi.nlm.nih.gov/40599725/
+fdamag21 | US Food and Drug Administration, magnets in phones and watches | https://www.fda.gov/radiation-emitting-products/cell-phones/magnets-cell-phones-and-smart-watches-may-affect-pacemakers-and-other-implanted-medical-devices
+remote25 | Bertini, 6,553 people with a link to the clinic (Heart Rhythm O2 2025) | https://pubmed.ncbi.nlm.nih.gov/40201678/

@@ -1,13 +1,19 @@
 // Study notes per case: how the condition progresses over time (some stages change the 3D heart and monitor),
 // and which drugs to choose or avoid, with the reason. Typical adult teaching content; follow local protocols.
 import {STUDY6} from './scen6.js?v=931';
-import {STUDY7} from './scen7.js?v=974';
+import {STUDY7} from './scen7.js?v=982';
 export const STUDY = {
   ...STUDY6, ...STUDY7,
   normal:{course:[
     {when:'Every beat', text:'Sinus node fires, atria contract (P wave), AV node delays about 0.1 s, ventricles contract (QRS), then relax (T wave). About 70 mL is ejected per beat, around 5 L/min.'},
     {when:'With age', text:'The LV stiffens and relies more on the atrial kick; the conduction system fibroses (rising risk of AF and heart block); the aortic valve may calcify.'}],
     use:['Nothing: a healthy heart needs no drugs'], avoid:[]},
+
+  lvaneur:{course:[
+    {when:'The first 2 days', text:'The LAD was closed and was not opened in time. The wall it feeds died from the inside to the outside: the front wall and the tip of the left ventricle stopped squeezing.'},
+    {when:'Weeks to months', text:'White cells clear the dead muscle away and scar takes its place. The scar is thin and cannot squeeze, so the pressure of every beat stretches it further, until it bulges out.', set:{rhythm:'nsr', hr:76, vit:{hr:76, sbp:108, dbp:66, ci:2.4, co:4.3, svo2:64}}},
+    {when:'In the bulge', text:'Blood hardly moves in the pocket. Blood that stands still on a damaged wall clots, layer on layer. His clot is 2 cm wide. A piece that breaks off can travel to the brain and cause a stroke.', set:{rhythm:'nsr', hr:76, vit:{hr:76, sbp:108, dbp:66, ci:2.4, co:4.3, svo2:64}}}],
+    use:['Synchronized cardioversion for VT with a low blood pressure', 'An anticoagulant while there is a clot in the bulge'], avoid:['Flecainide and its relatives: after a heart attack more people died with flecainide than with placebo (CAST trial)', 'Verapamil or diltiazem for a wide, fast rhythm: in a weak heart the pressure can collapse']},
 
   antstemi:{course:[
     {when:'0 to 20 min', text:'Plaque rupture in the proximal LAD and a thrombus blocks flow. Ischemia starts at the subendocardium: hyperacute T waves, then ST elevation in V1 to V4.', set:{st:'lad', vis:{inf:{lad:0.3}, kin:{lad:0.5}}}},

@@ -2607,7 +2607,7 @@ Three things come together there.
 A strong signal gets through such tissue. A weak one gets stuck between the fibers. The picture shows the principle with a large scar in the middle of the muscle, much coarser than anything in his heart. His strands are so fine that ultrasound and magnetic resonance imaging (MRI) see nothing.
 num: About twice | the odds of scar fiber in the outflow tract, compared with the hearts of people who died of other causes | An "electrical" disease has a small structural part after all | brugscar15
 num: 159 of 159 | patients in an ablation registry had the abnormal area on the outer surface of the outflow tract. In 45 of them it reached the lower part of the right ventricle too | The weak spot is always in the same place. This is why it can be treated, as chapter 4 shows | bravo23
-why: Why does this lift the line in V1 and V2? Muscle that the signal reaches is charged, and muscle where it got stuck is not. Between the two flows a small current for as long as the difference lasts, and leads that look straight at this corner draw it as a raised ST segment. A second explanation says that the outer layer of the corner recharges too early. Experts have argued about this for many years. Their consensus of 2026 treats the two as parts of one picture [jwave26].
+why: Why does this lift the line in V1 and V2? Muscle that the signal reaches is charged, and muscle where it got stuck is not. Between the two flows a small current for as long as the difference lasts, and leads that look straight at this corner draw it as a raised ST segment. A second explanation says that the outer layer of the corner recharges too early. (The sketch on the page "His heart quivers, and he gurgles" draws this one.) Experts have argued about this for many years. Their consensus of 2026 treats the two as parts of one picture [jwave26].
 
 ## Fever shuts more of the gates | heart/myo-ap/1=Sodium enters: the voltage jumps up
 Proteins change their behavior with temperature. For most of them, one or two degrees matter little. For a sodium gate that is already faulty they can.
@@ -2631,8 +2631,8 @@ Around his fine strands there is not one neat circle but many small ones. They m
 num: 80.5% | of the patients whose attack was recorded from its first beat had a fast rhythm with changing beats. In 16.9% all beats looked alike | A rhythm with uniform beats does not rule the syndrome out | brugpvt26
 num: About 43% | had shown single extra beats before the fast rhythm began, often of the same shape as the one that started it | Extra beats on the monitor of a man like him are a warning | brugpvt26
 
-## His heart quivers, and he gurgles | g1p=His heart in that minute (a sketch)
-The picture shows what his wife could not see. The sinus node, the natural pacemaker, still works, but nobody listens to it. Many waves run through the ventricles at once, and the muscle trembles instead of squeezing. The simulator gives numbers for this minute.
+## His heart quivers, and he gurgles | g1p=His heart in that minute
+The picture begins with eight calm seconds. Then an early beat circles in the weak corner. The end shows what his wife could not see. The sinus node, the natural pacemaker, still works, but nobody listens to it. Many waves run through the ventricles at once, and the muscle trembles instead of squeezing. The simulator gives numbers for this minute.
 table: Number | In the emergency room | During the attack
 row: Rhythm | Sinus rhythm, 96 a minute | Chaotic, about 230 a minute, and no pulse
 row: Blood pressure | 122/72 mmHg | 20/10 mmHg
@@ -3030,13 +3030,13 @@ why: She has lived with an unexplained thump in her chest. Showing her the strip
 - The sinus node that starts again after a stop || The sinus node did not stop. It kept its time, and its activity cannot be felt in any case. Only the squeeze of the muscle can.
 
 # One early beat
-## One spot fires too soon | heart/mi-organ/0=The place;x:mol/cav-4~leak=Calcium in one cell
-The order for a normal beat comes from the sinus node, high in the right atrium. Her extra beats have another starting point: a small spot in the right ventricular outflow tract (RVOT). This is the upper end of the right ventricle, just below the pulmonary artery, through which blood leaves for the lungs. You find both names in the picture.
+## One spot fires too soon | g1p=The place;x:mol/cav-4~leak=One cell
+The order for a normal beat comes from the sinus node, high in the right atrium. Her extra beats have another starting point: a small spot in the right ventricular outflow tract (RVOT). This is the upper end of the right ventricle, just below the pulmonary artery, through which blood leaves for the lungs. In the first picture it lies right under the pulmonary valve.
 The cells of this spot look healthy, even on magnetic resonance imaging (MRI). Their fault is one of timing. They take in more calcium than they can put away. Shortly after a beat some of it leaks back, and this leak is enough to fire the cell a second time. The name for this is triggered activity [carvflec23].
 Two medicines give the mechanism away. In people with fast rhythms from this place, adenosine stopped them in 88% and a calcium blocker in 70% [outflow06]. Both weaken the same calcium signal.
 num: 69% | of 2,048 healthy adults between 25 and 41 years had at least one PVC in a day | Half of the people had two or fewer in 24 hours, and 95% had fewer than about 193. So a PVC is normal. It is her number that is not | pvcwell17
 num: 1.5 times | as often as in men the right outflow tract was the starting point in women who were treated for such beats | Nobody knows for certain why | outsex11
-The first picture shows the place. It belongs to a scene about the lungs, which is why air sacs stand beside the heart. The second picture goes inside one heart cell and shows the calcium (white).
+The first picture shows the place in her heart. The second picture goes inside one heart cell and shows the calcium (white).
 
 ## The wave creeps through the muscle | x:ekg/bigem-heart=The early beat starts at the spot
 A normal beat travels on fast fibers, like a train on rails. It reaches both ventricles almost at once, and the EKG draws a narrow spike.
@@ -3218,7 +3218,7 @@ row: No link with the heart rate | 18.4% | 20.6%. It worked in nobody
 row: More when the heart beats slowly | 14.6% | 20.8%. It worked in nobody, and the PVCs became more
 The reason is easy to see. A beta blocker slows the heart. For PVCs that need a slow heart, this makes more room.
 Now think of her. She feels her thumps at rest and in bed. That points to the third group, but feeling is not counting: in a quiet room everybody notices more. The answer is already in her Holter report. It prints the PVCs and the heart rate for each hour.
-The simulator shows the good outcome. With less caffeine and the tablet her rate falls from 84 to 66, and her heart pumps a little more, because more beats are full ones. In real life this is a trial, and it may fail. The picture was drawn for fast rhythms from the atria, so it points at the AV node. In her the tablet works on the sinus node and on the spot itself.
+The simulator shows the good outcome. With less caffeine and the tablet her rate falls from 84 to 66, and her heart pumps a little more, because more beats are full ones. In real life this is a trial, and it may fail. The tablet works on the sinus node and on the spot itself, as in the picture.
 
 ## If she tries the tablet | g5p=After the tablet: calm lines
 Suppose her PVCs do follow the fast hours. Then a tablet is worth a try, for some weeks and with a clear end.
@@ -3665,8 +3665,8 @@ First the spot is woken. Isoproterenol, a relative of epinephrine, drips into a 
 Now the paper from the emergency room pays off. Without all 12 leads of her attack there would be nothing to compare.
 num: 22 of 35 | people had their full attack during the procedure. In 27 of 35 single early beats of the same shape could be seen | Even when the big attack does not come, its small sisters usually show the way | rvotvt26
 
-## Heating it, and waiting | g8p=The principle: a hot tip makes a small scar
-The sketch shows the principle. Her own spot lies higher up, right below the pulmonary valve. The tip of the catheter becomes warm and turns a few millimeters of muscle into a scar that can no longer fire. In one study each spot was heated for about 60 seconds [rvotvt26]. Then comes the most boring and most important half hour: the team waits, gives isoproterenol again, and tries to start the attack. If it does not come back, the work is done.
+## Heating it, and waiting | g8p=A hot tip makes a small scar
+The tip of the catheter becomes warm and turns a few millimeters of muscle into a scar that can no longer fire. In one study each spot was heated for about 60 seconds [rvotvt26]. Then comes the most boring and most important half hour: the team waits, gives isoproterenol again, and tries to start the attack. If it does not come back, the work is done.
 num: 54 minutes | was the usual length of the procedure in 35 people with long attacks. In all 35 the attack could no longer be started at the end | In 3 of 35 it came back within a year, and a second treatment helped all three | rvotvt26
 num: 90.3% | of 1,028 people with a healthy heart were free of their extra beats or attacks right after one procedure | For the right outflow tract more than 85% were still free of them after about ten months. Nobody died | idioabl24
 What she feels: some pressure in the chest while it is hot, and her heart racing when it is woken. Afterward she lies flat for some hours, so that the vein in the groin can close.
@@ -4494,8 +4494,8 @@ num: 6 of 10 | people with a heart attack of the lower wall got a very slow puls
 num: 479 against 649 pg/mL | norepinephrine, the messenger of the gas pedal, in the blood one hour after the balloon. The 479 is the value of the people with AIVR | 125 people with a recorder for 24 hours. Those with AIVR also had a slower pulse over the whole day | aivrholt05
 sum: How much less of the messenger | (649 − 479) ÷ 649 = 0.26, about a quarter less | Less gas pedal and more brake. This holds the sinus node back
 
-## The spot overtakes | x:ekg/aivr-cal=His rhythm, beat by beat
-Now put both together. The sinus node is held back by the brake. The spot in the lower wall is pushed by calcium. All it takes is a small difference.
+## The spot overtakes | g1p=Two clocks;x:ekg/aivr-cal=Each beat
+Now put both together. In the first picture you see both leaders on one clock. The sinus node is held back by the brake. The spot in the lower wall is pushed by calcium. All it takes is a small difference.
 sum: The sinus node of the simulator | 68 a minute: 60 ÷ 68 = 0.88 seconds from wave to wave | Not ill, only a little slow
 sum: The spot in the lower wall | 78 a minute: 60 ÷ 78 = 0.77 seconds from beat to beat | It is ready 0.11 seconds earlier, each time
 A tenth of a second decides who leads. When the wave from the sinus node reaches the AV node, the ventricles have already been set off from below, and the wave finds them asleep.
@@ -4577,7 +4577,7 @@ trap: Do not judge by the shape of one beat. All six can look alike in a single 
 - The monitor has lost one of the wide beats || A lost beat leaves a gap. Here a beat is present, with a P wave of its own.
 
 # Hands off, eyes on
-## Waiting is a treatment | g5=His heart while all wait
+## Waiting is a treatment | g5p=The sinus node leads again
 The right treatment has no dose. It is called observation, and it is harder than it sounds, because everybody in the room wants to do something.
 Observation means that you know what you are looking for. Say it out loud: "This is AIVR. His pressure is 108/66 and he is awake. We watch him, and we treat only if one of these things changes."
 table: What you watch | How often | What would change the plan
@@ -5094,3 +5094,909 @@ This is how you could tell it to the doctor who takes over.
 - The name commotio cordis is given last, when the heart has turned out to be healthy. Then no device and no tablets are needed.
 - A protector with the new mark, softer balls for the younger ones and a practiced plan lower the danger together. None of them does it alone.
 How the shock works in detail stands in <a href="case.html?case=skill-defib" target="_blank" rel="noopener">the lesson on defibrillation</a>.
+
+=== heart:tachycm | 38
+# Always 138
+@patient
+
+## Three visits, one number | g6p=Every gap is the same
+A pulse is a restless thing. It climbs on stairs, it falls in sleep, and it jumps when the phone rings. His has not moved for a month.
+table: When | His pulse | What a healthy pulse would do
+row: A month ago, in a drugstore | 138 | About 60 to 100 while sitting
+row: Last week, same machine | 138 | A few beats more or less
+row: Today, awake in a bed | 138 | Slower than in the drugstore
+row: Today, asleep | 138 | Clearly slower, often under 70
+The machine did its job. It showed a number. It could not say that the number was impossible for a man who sits still. Nobody asked why it was the same twice.
+sum: His heartbeats in one day | 138 × 60 × 24 = 198,720 | Each hour has 60 minutes, and each day has 24 hours
+sum: A heart at 70 beats a minute | 70 × 60 × 24 = 100,800 | About half as many
+sum: His heart in one month | 30 × 198,720 = about 6 million beats | A resting heart would need two months for this
+tip: Write down two pulses on two days. If a resting pulse is over 100 and does not change by more than a beat or two, record an EKG.
+
+## Boots that no longer close | vascular/starling/1=Water leaves the vessel
+He came because of his boots, and not because of his heart. The boots are the end of a chain.
+- <b>The heart moves too little blood.</b> The blood that it cannot take waits in front of it, in the veins.
+- <b>The pressure in the veins rises.</b> His central venous pressure (CVP) is 13 mmHg. Usual: 2 to 8.
+- <b>Water is pressed out of the smallest vessels.</b> It collects where it is lowest. In a man who sits behind a wheel all day, that is the feet and the legs.
+- <b>At night it wanders.</b> When he lies flat, the water flows back from the legs into the blood and then into the lungs. So he sleeps sitting up.
+Ask him one more thing: does he get short of breath when he bends down to tie his boots? This has a name of its own, <b>bendopnea</b>. Of 102 people with a weak heart, 29 had it, and it came on after about 8 seconds [bendop14]. Bending squeezes the belly and pushes even more blood toward a heart that is already too full.
+warn: Swollen legs on both sides are not a problem of the legs. Look for the reason in the heart, the liver and the kidneys. If only one leg is swollen, think of a clot in a vein.
+
+## What the numbers say about the pump | g2=His heart;heart/hf-neuro/3=Wet lungs
+A thin catheter in the artery of the lungs gives a second set of numbers. These come from the simulator. Read them from the lungs to the body. The wet lungs in the second picture belong to another patient.
+table: Number | In him | What it tells
+row: Pulmonary artery occlusion pressure (PAOP) | 24 mmHg. Usual: 6 to 12 | Blood is backed up behind the left ventricle. Water seeps into the lungs. These are the crackles
+row: Breaths | 24 a minute. Usual: 12 to 20 | Wet lungs are stiff. Many small breaths are easier than a few deep ones
+row: Cardiac index (CI) | 1.9 L/min for each square meter. Usual: 2.5 to 4 | Too little blood for a body at rest
+row: Mixed venous oxygen saturation (SvO2) | 54%. Usual: 65 to 75% | His body takes more out of each round of blood, because fewer rounds come
+row: Blood pressure | 98/70 mmHg | The two numbers lie close together. Each beat pushes out little
+sum: The blood that one beat moves | 1.9 L ÷ 138 beats = 14 mL for each square meter | Usual: about 33 to 47 mL. Keep this 14. You will need it again after the shock
+sum: The oxygen that his body takes out | 94% − 54% = 40% | At rest a healthy body takes about 25%
+why: A doctor who looks only at 138 thinks: a fast heart pumps a lot. The opposite is true. He has twice the beats and less than half of the blood in each of them.
+
+? A friend of his says: "Your heart is weak, so it has to beat faster. That is normal." Which finding speaks most clearly against this? | Always 138 | g6=A heart from the front
++ The pulse is 138 when he is asleep, too || A heart that only answers a need slows down when the need falls. Sleep lowers the need, and his pulse did not move by a single beat.
+- The blood pressure is only 98/70 mmHg || A low pressure would fit the friend's idea quite well. It shows that the heart is weak, but it does not show what drives the pulse.
+- The legs are swollen up to the knees || The swelling shows that blood is waiting in the veins. This happens in every weak heart, whatever made it weak.
+- The oxygen saturation is 94% || This fits the water in his lungs. It says nothing about where the rhythm comes from.
+
+# A worn-out heart
+## A wave begins to circle in the right atrium | g1=The circle;g1p=Two to one
+Sometime before the first visit, one early beat met an atrium that was half asleep. The wave could run in one direction only, around the ring of the tricuspid valve, and it came back to its start before it could die. Since then it has been running in a circle. This rhythm is <b>atrial flutter</b>.
+In him one lap takes a little more than two tenths of a second. That makes 276 laps a minute. The atrioventricular (AV) node, the gate to the ventricles, lets every second lap pass.
+sum: From the atria to the pulse | 276 ÷ 2 = 138 | This is the number on the machine in the drugstore
+How such a circle starts and why the gate stops every second lap is told in the case <a href="case.html?guide=heart:aflutter" target="_blank" rel="noopener">atrial flutter in a man of 63</a>. His flutter was found after two days. The flutter in this case ran for at least a month. What a month does to a heart is the subject here.
+
+## The ventricles lose their pause | g3=A ventricle without a pause
+A ventricle works in two halves. In the first it squeezes. In the second it rests, fills, and is fed itself.
+When the pulse goes up, the squeeze gets only a little shorter. Nearly all of the missing time is taken from the pause. Two things suffer.
+- <b>The filling.</b> Less blood has flowed in when the next squeeze begins. A small filling makes a small beat.
+- <b>The meal of the muscle.</b> While the muscle squeezes, it presses its own small vessels shut. Its blood comes mostly in the pause. So the muscle has more work and less time to eat.
+sum: The time for one beat at 70 a minute | 60 ÷ 70 = 0.86 seconds | Squeeze and pause together
+sum: The time for one beat at 138 a minute | 60 ÷ 138 = 0.43 seconds | Half of it is gone, mostly from the pause
+For a run to the bus this is no problem. The bus comes, and the heart rests. In him the bus never comes.
+
+## The cells run low on fuel | g3p=Empty power plants
+Muscle cells burn a small molecule called <b>ATP</b> (adenosine triphosphate). It is made in the power plants of the cell, the mitochondria. A second store, creatine, holds a small reserve for the next second.
+In a study dogs got a pacemaker that made the heart race for weeks. The hearts used more oxygen than before, and still their store of ATP shrank from week to week. The reserve went first: creatine was lost seven times faster [dogatp99].
+In people a tiny piece of the heart muscle can be looked at under the microscope. In 19 patients whose heart had been worn out by a fast rhythm, the mitochondria lay in disorder, and scavenger cells had moved in. There were fewer scars than in other kinds of weak heart [tcmbiop17].
+why: The last point is the good news in this story. A tired cell can recover. A scar cannot.
+
+## The cells grow long and let go | g4=The wall, cut open
+Each heart muscle cell is glued to a net of fine fibers. The net turns the pull of single cells into one squeeze.
+In pigs a pacemaker drove the heart at 240 beats a minute for three weeks. Then the researchers measured single cells and the whole chamber [pigcell91].
+- One cell had grown from 142 to 196 micrometers in length.
+- Fewer than a third of the cells still held on to one of the glues of the net, called laminin.
+- The ventricle was 50 mm wide and no longer 35 mm.
+- With each beat it became 14% shorter. In healthy pigs it was 31%.
+So the wall is not dead. It is stretched thin, and its cells have lost their grip. An ultrasound shows the result in him: his left ventricle pushes out 25% of its blood with each beat. This share is the <b>ejection fraction (EF)</b>. Usual: 55 to 70%.
+warn: The pigs' hearts raced much faster than his and failed within weeks. In people it usually takes months to years [aicrev15]. The first number in the drugstore is a month old. His flutter is probably older.
+
+## The body saves salt and water | renal/raas/2=Kidney and hormones
+The kidneys get less blood. They cannot know that a rhythm is the reason. For millions of years low flow has meant bleeding or thirst, and so they do what helps against both: they hold on to salt, and water follows the salt.
+A chain of hormones carries the order. It begins with renin from the kidney and ends with aldosterone. Nerves add norepinephrine, which tightens the vessels.
+For a man who bleeds, this saves his life. In him it does harm. His heart cannot move the blood it already has, and each day a little more is added. This is the water in his boots and in his lungs.
+In animals that are paced fast, this chain is switched on as well, and the filling pressures of both ventricles are up by the second week [aicrev15]. The numbers under the picture are not his.
+
+>> Put the way from the first beat to the boots in the right order | A worn-out heart | g2=A heart, cut open
+
+# Proof and doubt
+## Reading his body and his tests | x:leads/tachycm-II-III-aVF=His EKG;g5=Right atrium
+find: The pulse, counted awake and asleep | 138 both times | A number that never moves is made by a circle, and not by a sinus node. This single finding turned the case around.
+find: The veins of his neck | Full, with a fast flicker | Full veins show a high central venous pressure (CVP). The flicker is the atrium, which twitches twice as fast as the pulse.
+find: The sounds of his heart | A third heart sound (S3) | It comes when blood falls into a ventricle that is already full and slack. In 133 people admitted with a failing heart, 70 of 100 had it, and those who had it came back to the hospital more often [hfsign14].
+find: The lungs and the legs | Crackles at the bases, swelling to the knees | Water has left the vessels on both sides of the circulation. Each rise in weight in the next days is water, too.
+find: EKG with 12 leads | Regular, 138. After adenosine: saw teeth at 276 in leads II, III and aVF | Adenosine closed the AV node for a few seconds. The beats stopped, the waves in the atria went on, and everybody could see them.
+find: Ultrasound of the heart | EF 25%, no clot seen | The squeeze is less than half of normal. The valves are not the reason.
+find: CT scan of the heart arteries | No narrowing | A blocked artery is a common cause of a weak heart. It has to be ruled out before anybody blames a rhythm.
+find: N-terminal pro-B-type natriuretic peptide (NT-proBNP) | 4,900 pg/mL | A stretched ventricle releases it. Under the age of 50 a value above 450 speaks for a failing heart [icon06]. His is ten times higher.
+
+## Why four blood tests came back normal | endocrine/thyroid/1=TSH at the thyroid
+Nobody should call this a "rhythm heart" before the other causes have been looked for. Each of these tests asks one question. The picture shows the first of them in a healthy person.
+table: Test | In him | The question behind it
+row: Thyroid-stimulating hormone (TSH) | 2.2 mIU/L. Usual: 0.4 to 4.5 | Does an overactive thyroid drive the rhythm? Then the thyroid needs the treatment
+row: Ferritin | 160 ng/mL. Usual: about 30 to 300 | Has iron settled in the muscle? Then the value would be very high
+row: HIV test | Negative | HIV can weaken the heart muscle, and it can be treated
+row: Troponin T | 29 ng/L, the same twice. Usual: up to 22 in men | Is muscle dying right now, as in a heart attack or an inflamed heart? Then the value would climb. A small, steady rise fits a strained heart
+And one question that no tube of blood can answer: alcohol. Years of heavy drinking make a heart weak and wide. He has not had a drink for ten years, so this door is closed.
+tip: Ask about medicines for cancer in the past, about stimulants such as cocaine or methamphetamine, and about relatives with a weak heart or a sudden death. The story does not mention any of these.
+
+## Which came first, the rhythm or the weak heart? | heart/hf-neuro/1=A wide, weak ventricle
+A weak heart can cause flutter, and flutter can cause a weak heart. On the first day both look the same, as in the picture of another patient. Three things point to the rhythm, and none of them is a proof.
+- <b>The chamber is not very large.</b> In 41 of 50 people with a fast rhythm and an unexplained weak heart, the rhythm turned out to be the cause. The best early hint was a left ventricle that was smaller than expected [aicdiag24].
+- <b>Nothing else was found.</b> His arteries are open, his valves are fine, and his blood tests are quiet.
+- <b>The rhythm never paused.</b> A heart that gets a rest at night is hardly ever worn out in this way. A fast rhythm that is there day and night, and that is hardly felt, is the dangerous kind [aicrev15].
+num: 28 of 111 | people with lasting flutter had a weak heart before the flutter was burned away | After the treatment 16 of these 28 got clearly better, and 12 of the 16 became normal. So flutter was the cause in many of them, but not in all | tcmflut09
+The proof comes last. The rhythm is ended, and then everybody waits. If the heart recovers, the rhythm was the cause. If it does not, the search begins again.
+why: This is why he must not hear "you have a weak heart for life" on the first day. And he must not hear "it will all be fine". Both would be a guess.
+
+@alike A weak, wide heart and a fast pulse. What could it be? | g9=A heart, cut open
+dx: ! Heart worn out by a rhythm that never stops | The same fast number day and night. Saw teeth or odd P waves on the EKG. No other cause found | The muscle never gets its pause. It can recover when the rhythm ends
+dx: ! Blocked heart arteries | Chest pressure with effort, diabetes, smoking. One wall moves less than the others | Muscle without blood is weak or dead. The arteries have to be shown before the rhythm is blamed
+dx: ! Inflamed heart muscle (myocarditis) | Often a cold or a stomach bug in the weeks before. Troponin is high and climbing | Defense cells attack the muscle. It can fail within days
+dx: A weak heart that runs in the family | A parent or a brother with the same illness. The ventricle is very large, and it stays weak when the rhythm is normal | A changed gene builds a weak muscle
+dx: A heart weakened by alcohol | Many drinks a day over years | Alcohol is a poison for the muscle. Stopping is the treatment
+dx: A sinus node that answers a weak heart | One P wave before every beat. The pulse is slower in sleep and faster on the way to the bathroom | The fast pulse is the answer, and not the cause
+settle: He has one number for every hour, saw teeth at 276, open arteries, and nothing in his history that would explain a weak heart.
+trap: Writing "sinus tachycardia from heart failure" on the chart. It sounds logical, it fits the wet lungs, and it leaves the cause running.
+
+? A 52-year-old woman has an EF of 30% and wet lungs. Her pulse is 118 on the way to the bathroom, 104 in a chair and 86 asleep. There is one P wave before every beat. What is the best plan? | Proof and doubt | g9=A heart, cut open
++ Treat the failing heart and look for its cause || Her sinus node follows her needs. The pulse is the answer of the body to a weak heart, and it will fall when she gets better.
+- Shock her back into a normal rhythm || A shock can only break a circle or end chaos. Her pulse changes with sleep and effort, and nothing circles in her heart.
+- Burn away the spot that makes the rhythm || There is no wrong spot. The P waves come from the natural pacemaker, and she needs it.
+- Give a strong medicine that brings the pulse to 60 today || Her heart moves little blood with each beat and lives on the number of beats. Taking them away quickly can throw her into shock.
+
+# Stop the race
+## The first hours: less water | renal/nephron-drugs/2=Where furosemide works
+With a cardiac index of 1.9 he is not far from shock. But his systolic pressure is above 90 mmHg, and it holds. So there is time to take some of the water away while the next steps are prepared.
+how: Raise the head of the bed and let his legs hang ; Give furosemide into a vein. The label names 20 to 40 mg as a first dose for swelling [furlab26] ; Count the urine and weigh him every morning ; Check potassium, magnesium and creatinine every day
+Has the dose worked? The answer lies in the urine. Two hours after the dose a small sample shows how much sodium leaves with it.
+num: Under 70 mmol/L of sodium | in a urine sample after the dose means: too weak, give more | In a trial with 310 people, treatment by this number removed more salt within a day, 409 and not 345 mmol. It did not change how many came back to the hospital or died within half a year | pushahf23
+why: Water is only the result. As long as his heart runs at 138, the kidneys keep saving salt, and the water comes back. Drying him for a week and leaving the rhythm alone would be the wrong order.
+
+## Why slowing the pulse fails in him | x:ekg/flut4-still=Every fourth lap passes
+The usual idea is: give something that slows the AV node. In flutter this node can only jump from one step to the next. It lets every second lap through, or every third, or, as in the picture, every fourth.
+sum: The steps below 138 | 276 ÷ 3 = 92 and 276 ÷ 4 = 69 | Nothing in between is possible
+To reach the next step he would need a lot of medicine, and nearly all of these medicines also weaken the squeeze.
+table: Medicine | What it would do | In him
+row: Diltiazem or verapamil | Slows the gate and weakens the muscle | Harm. The guideline forbids both with an EF under 40% [af23]
+row: A beta blocker in a high dose | Takes away the drive of norepinephrine, on which a wet, weak heart lives | Harm today. It becomes a good medicine later, in a tiny dose, when he is dry
+row: Digoxin | Slows the gate a little, does not weaken the muscle | Weak, slow, and hard to dose
+row: Amiodarone into a vein | Slows the gate and may end the rhythm | An option when everything else fails. It can end the flutter before a clot has been ruled out [af23]
+num: 10% against 28% | was the fall of the pulse after 12 hours of a very short acting beta blocker, in flutter and in atrial fibrillation | All of these people had a weak left ventricle. Of the 12 with flutter or a similar rhythm, 83% needed something else in the end, such as a shock | landflut19
+num: 33% against 15% | got worse heart failure after diltiazem and after metoprolol in an emergency department | 125 people with a weak heart and fast atrial fibrillation. The study only looked back at their charts | diltef22
+Not every study agrees. In 48 people with a weak heart diltiazem did no more harm than metoprolol [diltmet19]. The guideline still says no.
+
+## Is there a clot? | heart/af/5=A clot in the pouch
+A slack heart and an atrium that only twitches: blood stands still in both. Clots like that. The picture shows the clot of another patient.
+In a registry 3,109 people with flutter or atrial fibrillation had an ultrasound from inside the esophagus (transesophageal echocardiography, TEE) before a shock or an ablation [hfclot22].
+table: The heart | A clot in the left atrium
+row: No heart failure | 4.4%
+row: Heart failure with a stiff but strong ventricle | 7.4%
+row: Heart failure with an EF of 40% or less | 20.3%
+So one in five people like him has a clot, although most of them already took a blood thinner. His TEE is clean. Only now may he be shocked.
+Apixaban 5 mg twice a day is the usual dose [eliqlab26]. It starts before the shock and goes on for at least four weeks after it, because the stunned atrium is slack for a while [af23]. After that his risk is counted again. A weak heart counts as one point, so he may need it longer.
+err: Skipping the TEE because the ordinary ultrasound showed no clot | Through the ribs the small pouch of the left atrium is hard to see. A clot there would fly to the brain when the atrium squeezes again | A look from inside the esophagus, or three weeks of a blood thinner without a missed dose [af23]
+
+## One shock, 200 joules | g7p=One shock, 200 joules
+He is asleep for a few minutes. The machine waits for the R wave and shocks. The circle breaks, and the sinus node takes the lead at 88 beats a minute.
+table: Number | At 138 in flutter | At 88 in sinus rhythm
+row: Blood pressure | 98/70 mmHg | 106/68 mmHg
+row: PAOP | 24 mmHg | 18 mmHg
+row: Cardiac index | 1.9 | 2.3
+row: SvO2 | 54% | 62%
+sum: The blood that one beat moves | 2.3 L ÷ 88 = 26 mL for each square meter | Before the shock it was 14. Fewer beats, and more blood
+Is 200 joules too much for one simple circle? In a small study 20 or 30 joules were enough for 7 of 10 people with flutter. But in 15 of 100 the weak shock turned the flutter into atrial fibrillation, and a second, stronger one was needed [lowjoule10]. In a heart with an EF of 25% one good shock is better than two poor ones.
+Every step of this is in the lesson <a href="case.html?case=skill-cardiovert" target="_blank" rel="noopener">Synchronized cardioversion</a>.
+watch: His heart is still weak. For the first hours look for low pressure from the sleep medicine, for a slow pulse, and for the flutter that comes back.
+
+## Closing the road | g8p=A line closes the road
+The shock has stopped the wave, but its road is still there. For him a second round would be worse than the first. So the road is closed early: a line of small burns between the tricuspid valve and the lower vena cava. This is the <b>ablation of the cavotricuspid isthmus</b>.
+num: 91 of 100 | people in whom the procedure worked at once | Counted in 158 studies with 10,719 people. With modern catheters the flutter came back in about 7 of 100 | fluabl09
+num: 2.6 of 100 | had a complication around the procedure | He should hear this number before he signs | fluabl09
+num: 80% against 36% | were still in normal rhythm after about two years: ablation against tablets | 61 people with flutter that had come back, chosen by lot | flutdrug00
+num: 95% against 61% | got their pump function back after 6 months: rhythm ended against pulse slowed with bisoprolol | A small study with 47 people who had lasting flutter and a weak heart like his | tcmrate21
+In the simulator his numbers after this step are: pulse 74 (the sketch shows an example with 72), PAOP 14 mmHg, cardiac index 2.5.
+
+? A 67-year-old woman has had flutter for an unknown time. She takes no blood thinner. Her blood pressure is 124/78 mmHg, and she feels only tired. An ultrasound through the ribs shows no clot. May she be shocked this morning? | Stop the race | x:ekg/flut4-hide=An EKG strip
++ Not yet: she needs an ultrasound from the esophagus || The small pouch of the left atrium is hard to see through the ribs, and a clot likes to hide there. She is stable, so there is time for this look.
+- Yes, the ultrasound has already ruled out a clot || From outside the body the pouch of the left atrium is hard to see. A clean picture from there is no proof.
+- Yes, because flutter hardly ever causes a clot || An atrium that only twitches lets blood stand still, in flutter as in atrial fibrillation.
+- Yes, if heparin is given a few minutes before the shock || Heparin keeps a clot from growing. It does not dissolve a clot that is already there within minutes.
+
+? A 58-year-old man has an EF of 30%, wet lungs and flutter. His pulse is 140. The TEE shows no clot, and he takes apixaban. A colleague wants to give diltiazem first, "to calm things down". What is the best answer? | Stop the race | x:ekg/flutter-hide=An EKG strip
++ No diltiazem. Go straight to the shock || Diltiazem weakens a ventricle that is already weak. The clot has been ruled out, so nothing stands in the way of ending the rhythm.
+- Half the dose, with a close look at the pressure || Even a small dose takes force away from a weak muscle. And in flutter the pulse often does not move until the dose is high.
+- Verapamil is the better choice here || It belongs to the same family and weakens the muscle just as much.
+- Diltiazem now, the shock in three weeks || Three weeks of waiting are for people without a look at the atrium. He would spend them with a racing, failing heart.
+
+? A 61-year-old woman was shocked out of flutter one hour ago. Her EKG is normal now, but the ultrasound still shows an EF of 30%. Her sister asks: "So it did not work?" What is the best answer? | Stop the race | g7=A heart, cut open
++ The rhythm is normal, but the muscle needs weeks || The shock has ended the cause. Cells that have grown long and empty need time to rebuild.
+- She needs a second, stronger shock today || The rhythm is already normal. A second shock has nothing to break.
+- The rhythm was not the cause of her weak heart || It is too early to say this. The answer comes after weeks and months, and a look after one hour cannot give it.
+- The ultrasound must be wrong and has to be repeated || An EF that is still low one hour later is what one would expect. Nothing points to a mistake.
+
+# Does it heal?
+## The curve of recovery | g9p=The fuel is back
+How fast does a worn-out heart come back? In one study 99 people were measured again and again after their fast rhythm had been stopped. On average their hearts started where his did [tcmheal25].
+table: When | EF on average | What happens in the muscle
+row: In the fast rhythm | 25% | No pause, no fuel
+row: One hour later | 36% | The pause is back, the chamber fills
+row: One day later | 41% | The store of fuel grows
+row: 12 weeks later | 52% | Cells and net rebuild
+So the first third comes at once, and the rest takes weeks. In another study the EF rose from 35% to 53% in two months and to 57% in six [aicdiag24].
+In him the ultrasound after three months shows an EF of 55%. His PAOP has fallen from 24 to 9 mmHg, his resting pulse is 66, and his blood pressure is 120/74 mmHg.
+sum: The blood that one beat moves, three months later | 2.9 L ÷ 66 = 44 mL for each square meter | At the beginning it was 14. The number is back in the usual range
+This recovery is the proof of the diagnosis. The rhythm was the cause.
+
+## Not everybody gets everything back | g4p=The chamber shrinks back
+It could have ended differently, and he should have heard this on the first day.
+num: 50 of 93 | had a normal EF after 12 weeks | The other 43 were better, but not normal. More of them were men. No test on the first day could tell who would belong to which group | tcmheal25
+num: Up to 9 months | the ventricle went on shrinking back in people with flutter | Of 29 people who began with an EF of 30% or less, seven were still at 35% or less after two months | tcmsev24
+num: 32 of 54 | people who kept a normal rhythm turned out to have had this illness | In them the EF rose from 28% to 43% in four to five months. An EF under 25% at the start spoke against a full recovery | aicvest26
+So one ultrasound after a few days says little. The one after three months counts.
+
+## No device in the chest yet | g8=His two ventricles
+An EF of 35% or less is the line at which many people with a weak heart are offered an implantable cardioverter defibrillator (ICD). He is far below it. Still nobody plans one on the first day. Three groups show why.
+table: Who was counted | What was found
+row: 19 people with flutter and an EF so low that they were candidates for a device [tcmflut09] | After the ablation 9 of them no longer were
+row: 32 people with a heart worn out by a rhythm, who wore a defibrillator vest for the waiting time [aicvest26] | In the end one of them needed a device. The vests did not have to shock
+row: 1,116 people with a weak heart but open arteries, half of them with a device [danish25] | After 13 years 53 of 100 had died in both groups. The device did prevent some sudden deaths, mostly in people up to 70
+So he waits for three months, with a normal rhythm and good medicines, and then the ultrasound decides. A vest can be discussed for this time.
+watch: Sudden death has happened in this illness, even after the EF was normal again. In one group it was 3 of 24 people [tcmrelapse04]. Fainting is never "just tiredness" in him. It means an EKG on the same day.
+
+## Four medicines, step by step | x:mol/nep-3=Sacubitril at work
+While the muscle rebuilds, four medicines quiet the hormones that pull at it. Each begins with a small dose, because his systolic pressure is only a little over 100 mmHg.
+table: Medicine | First dose on the label | Before the next step, look at
+row: Sacubitril with valsartan | 24/26 mg twice a day. This is half of the usual start, because he took no medicine of this family before [entrlab26] | Blood pressure, potassium, creatinine
+row: Carvedilol | 3.125 mg twice a day, and only when the water is gone [coreglab26] | Pulse, blood pressure, weight
+row: Spironolactone | 25 mg once a day, if his potassium is 5.0 mEq/L or less and his kidneys work well [aldalab26] | Potassium within one week
+row: Dapagliflozin | 10 mg once a day [farxlab26] | Sugar in the urine is normal with it. Watch for a yeast infection
+num: 15% against 23% | died or came back to the hospital within half a year: fast steps up to the full dose in two weeks, against the usual slow way | 1,078 people after a stay for heart failure. The fast group was seen four times in two months. They had more side effects, but not more severe ones | stronghf22
+err: Starting carvedilol while he is still full of water | His wet heart lives on norepinephrine at that moment, and the medicine takes it away | First the water, then 3.125 mg [coreglab26]
+err: Sacubitril within 36 hours of a medicine like lisinopril | Together they can make the tongue and the throat swell | Leave 36 hours between them [entrlab26]
+
+## May he stop the tablets when his heart is normal? | x:mol/at1r-2=The place of valsartan
+He will ask this after three months. He feels well, and the box on the kitchen table annoys him. For hearts worn out by a rhythm the first trials came out only in 2026.
+table: Who was counted | Tablets stopped step by step | Tablets continued
+row: 60 people after atrial fibrillation, EF normal and rhythm normal for at least 6 months [withaf26] | In 27 of 30 the EF stayed at 50% or more | In 30 of 30
+row: 47 people after ablation of atrial fibrillation, EF normal [defaf26] | 3 of 23 got worse | 0 of 24
+row: 51 people whose weak heart had another cause and had recovered [tredhf19] | 11 of 25 got worse within 6 months | 0 of 26
+The third row shows the danger of a wrong diagnosis: when the muscle itself is sick, nearly half fall back. In a heart worn out by a rhythm most stay well. But the studies are small, and most of these people had atrial fibrillation and not flutter.
+So the answer is: "Perhaps, but not alone, not all at once, and not yet." One medicine at a time, with his cardiologist, with an ultrasound after each step, and only as long as the rhythm is normal. The blood thinner is a question of its own.
+
+## The second time goes faster | g5p=The second fall
+His heart looks normal. It has not forgotten.
+In a group of 24 people it had taken years until the fast rhythm made the heart weak. In five of them the rhythm came back later. Their EF fell steeply, and within six months the heart failed again [tcmrelapse04].
+In a larger group of 107 people 17 had a relapse. It hit those more often who had a faster pulse on the day they went home. With sleep apnea the rate was about five times as high as without [tcmosa19].
+The burned line stops this one flutter. It does not stop atrial fibrillation, which can take its place. In the years after an ablation for flutter 23 of 100 people had it who had never had it before [fluabl09].
+why: So the goal of the next years is simple. Nobody may overlook a fast pulse in him for a month again.
+
+## The nights in the cab | heart/af/1=Early beats in the atria
+He snores loudly, and he has never been tested. This matters now for three reasons: his heart, his rhythm and his work.
+num: 48 of 100 | people with a weak heart had moderate or severe breathing pauses in sleep | Measured in 698 people with an EF of 40% or less | schlaf22
+num: 171 of 243 | professional drivers had sleep apnea in a home test | In 68 of them it was moderate or severe. The usual questionnaires were poor at finding them. So he needs a test and not a list of questions | truckosa22
+num: 5 times | the rate of serious crashes in truck drivers with untreated sleep apnea | Those who used their mask every night had no more crashes than other drivers | truckcrash16
+When the throat falls shut, the oxygen drops and the body wakes in alarm, again and again. The pressure in the chest pulls at the thin walls of the atria. In a stretched wall early beats can begin, as in the picture.
+Whether a mask at night also keeps the rhythm normal is not certain [af23]. For staying awake at the wheel the case is clear.
+tip: The test can be done at home, or in the cab: a clip on the finger, a belt around the chest and a small tube under the nose.
+
+## Count it yourself | x:ekg/flutter-pulse=Flutter and its pulse
+He did not feel 138. He cannot rely on his feelings, so he counts. Every morning before coffee, 60 seconds at the wrist, and once more after a flight of stairs.
+table: What he finds | What he does
+row: 60 to 90 in the morning, faster on the stairs, slower again after a few minutes | All is well. Write it down
+row: Over 100 at rest, twice in one hour | EKG on the same day
+row: The same fast number at rest and after the stairs | EKG on the same day. This was the sign that everybody missed
+row: Fainting, or no air at rest | 911
+And the watch on his wrist? It was built to notice an irregular pulse. His flutter was as regular as a clock. Look at the strip in the picture, an example of flutter, and at the pulse below it.
+num: 12 of 100 | strips from a watch on the wrist on which doctors recognized flutter | When the watch was held so that it saw the heart from below, more than 80 of 100 were recognized by most of the doctors | watchflut25
+In one man with flutter the watch even wrote "sinus rhythm" [watchmiss26]. A quiet watch is not an EKG.
+
+## When may he drive the truck again? | vascular/vein-valve/0=The calf muscle pumps
+He lives from driving. A medical examiner decides. The federal guidance for this examination asks questions like these [fmcsacv26], and his cardiologist gives the facts.
+table: Question of the examiner | In him, after three months
+row: Has at least one month passed since the ablation, and did it work? | Yes
+row: Has a rhythm specialist cleared him? | To be done
+row: Does he still have signs of a failing heart? | No
+row: Is the EF at least 40%? | Yes, 55%
+row: Is the sleep apnea tested and treated? | Not yet. It has to be done first
+On the road he needs a plan, too.
+- <b>A scale in the cab.</b> 2 to 3 pounds more in one day, or 5 pounds in a week, are water [ahahf26]. He calls his team.
+- <b>The water tablet.</b> He takes it when a stop is near and does not leave it out because of the toilet.
+- <b>A stop every two hours.</b> Five minutes of walking pump the blood out of the legs.
+- <b>Salt.</b> Food at truck stops is full of it. A trial of a very strict diet, under 1,500 mg of sodium a day, did not keep more people out of the hospital [sodium22]. So he does not have to starve. He leaves out the soup, the chips and the second helping of fries.
+
+? A 49-year-old man got rid of his flutter two weeks ago. His EF has gone from 25% to 34%. His wife asks for a defibrillator in his chest this week. What is the best answer? | Does it heal? | g8=A heart, cut open
++ Not now: wait for the ultrasound after three months || His muscle is still rebuilding, and the number is rising. The decision belongs to the time when it has stopped moving.
+- Yes, because every EF under 35% needs a device at once || The line of 35% is meant for hearts that stay weak in spite of good treatment. His treatment has only begun.
+- No, a worn-out heart never needs a device || Some of these hearts stay weak. In the study with the vest one person of 32 needed a device in the end.
+- No, because a device cannot help a man of 49 || In the large study the device prevented sudden deaths mostly in people up to 70. His age does not speak against it.
+
+? Three months later his EF is 55%. He feels well and says: "I am cured. I will stop all the tablets today." What is the best answer? | Does it heal? | g4=A heart, cut open
++ Not all at once: one by one, with ultrasound checks || This is how it was done in the studies. Most hearts stayed well, some did not, and the check found them early.
+- Agreed, a normal heart needs no medicine || The number is normal, but in the studies some hearts fell back after the tablets were stopped. Nobody can tell beforehand whose.
+- He must take all of them for the rest of his life || This is not known. Studies in hearts worn out by a rhythm suggest that some people can do without.
+- He may stop the blood thinner today, the others stay || The blood thinner depends on his risk of a stroke, and not on how well the heart squeezes. That question has to be asked on its own.
+
+? Eight months later he measures his pulse in a drugstore: 131. A week later it is 131 again. He feels well, and his watch reports nothing. What should he do? | Does it heal? | g6=A heart from the front
++ Get an EKG today || The same fast number twice is his warning sign. In people whose rhythm came back the heart failed again within months.
+- Wait for the yearly check, because he feels well || He felt well enough the first time, too, until his boots did not close. The rhythm makes no noise.
+- Trust the watch, which would have warned him || It looks for an irregular pulse. A regular one at 131 can pass without a message.
+- Drink less coffee and measure again in a month || Coffee makes a pulse a little faster for a few hours. It does not produce the same number a week apart.
+
+# Remember
+## His case in one minute | g9=His heart, cut open
+This is how you could tell it to the team that takes over.
+- <b>Who:</b> a 45-year-old long-haul truck driver, 5 feet 10 inches, 231 pounds. No medicines, no alcohol for ten years. He snores loudly and was never tested.
+- <b>What happened:</b> swollen legs and sleeping upright. A pulse of 138 a month ago, last week and today, awake and asleep.
+- <b>What was found:</b> atrial flutter at 276 with every second wave passing. EF 25%, open arteries, no clot. NT-proBNP 4,900 pg/mL.
+- <b>What was done:</b> furosemide, a blood thinner, a look from inside the esophagus, one shock with 200 joules, and an ablation of the line between valve and vein.
+- <b>What was left out, and why:</b> diltiazem and verapamil, because they weaken a weak ventricle.
+- <b>Now:</b> pulse 74, blood pressure 110/68 mmHg, oxygen saturation 97%.
+- <b>Still open:</b> the sleep test, the slow rise of the four medicines, the ultrasound after three months, the clearance for driving.
+- <b>Watch for:</b> a resting pulse over 100, a gain in weight, fainting, bleeding.
+
+## What to take with you | g1=Remember the circle
+- A resting pulse that is the same fast number twice is a rhythm until an EKG has shown something else.
+- A fast heart can be the cause of a weak heart, and not only its result.
+- The heart is worn out because the pause is missing: less filling, less blood for the muscle, less fuel.
+- Flutter hardly slows down with medicines. With an EF under 40% diltiazem and verapamil do harm.
+- One in five people with flutter or fibrillation and an EF of 40% or less has a clot. Look first, then shock.
+- The rhythm is normal at once. The muscle needs weeks to months, and that recovery is the proof.
+- The second time goes faster. He counts his pulse, he has his sleep tested, and he does not stop his tablets alone.
+
+=== heart:jet | 38
+# Eight hours after
+@patient
+
+## What was repaired eight hours ago | x:dev/swires=Through the breastbone
+She was born with four faults in her heart that belong together, the <b>tetralogy of Fallot</b>. Two of them had to be repaired. There was a large hole between the two ventricles, and the way to the lungs was too narrow. The surgeon closed the hole with a patch and widened the way with a second one. The way in leads through the breastbone. In the picture you see it on a grown-up chest.
+The lower rim of this hole is a delicate place. The wiring from the atria to the ventricles runs along it, thinner than a thread. The stitches of the patch go in right beside it. Keep this spot in mind. The next hours will be about nothing else.
+num: 2,043 | children had this repair in 20 German hospitals between 2012 and 2023 | Half of them were younger than six and a half months, like her. Fewer than 1 in 100 died in the hospital (0.78%) | tofger26
+num: 19 of 114 and 96 of 322 | had the rhythm that she has now, in two groups of children after this repair | It comes after other heart operations, too, but this repair is known for it | jettof25
+The second group in this box comes from another hospital, where nearly 3 in 10 had it [jettof18]. So nobody in this room should be surprised. They should be ready.
+
+## From 150 to 206 in half an hour | g7=Her heart, too fast
+Look at how it began. Her pulse did not jump. It climbed, step by step, like a car on a ramp.
+table: What you see | A jump within one beat | A climb over many minutes
+row: What it means | A wave has found a circle | A spot fires faster and faster
+row: How it ends | Within one beat, too | It slows down little by little
+row: In her | No | Yes, from 150 to 206 in 30 minutes
+Now the usual thought: "Babies are fast, and she has a fever." How fast is a healthy baby? In studies with 143,346 children the middle value was 145 beats a minute at the age of one month and 113 at two years [hrkids11]. At five months it lies between the two.
+sum: Her pulse above 145 | 206 − 145 = 61 beats | Even the fastest middle value of all ages is far below her number
+sum: The climb | (206 − 150) ÷ 30 minutes = about 2 beats more in each minute | Fever and pain push the pulse up as well, but hardly this far
+tip: In small children set the alarm of the monitor for a change, and not only for a limit. A pulse that climbs without a reason is an alarm.
+
+## What the numbers say about her heart | g2p=The four chambers
+In a baby the ventricles are small and stiff. They cannot push out much more with each beat. When more blood is needed, the heart gets faster. This works up to a point. Beyond it the filling is so short that each beat is nearly empty. The small line under the picture names the usual range of the cardiac index in adults. In babies it is a little higher.
+table: Number | In her | What it tells
+row: Mean arterial pressure (MAP) | 46 mmHg | The simulator warns under 50. The organs get too little pressure
+row: Central venous pressure (CVP) | 14 mmHg | Blood waits in front of the right heart
+row: Cardiac index (CI) | 2.0 L/min for each square meter. Usual: about 3 to 5 | A baby at rest needs more blood for each square meter than an adult
+row: Mixed venous oxygen saturation (SvO2) | 50% | Her body takes nearly half of the oxygen out of each round of blood
+row: Lactate | 4.4 mmol/L. Usual: under 2 | Some of her cells work without enough oxygen
+sum: Her mean arterial pressure | 38 + (62 − 38) ÷ 3 = 46 mmHg | The heart spends more time in rest than in squeeze, so the diastolic pressure counts double
+sum: The blood that one beat moves | 2.0 L ÷ 206 = about 10 mL for each square meter | Keep this 10. It will double before the end of the story
+sum: The oxygen that her body takes out | 97% − 50% = 47% | The oxygen in her arteries is fine. Too little blood brings it
+
+## Cool feet, five seconds, a large liver | g6p=Who gets blood first
+She cannot say how she feels. Her skin and her belly say it.
+- <b>Her feet are cool.</b> A body with too little blood gives up the skin first and keeps the blood for the brain and the heart.
+- <b>Five seconds until the color is back.</b> Press on her heel or her breastbone for a few seconds and let go. In a warm, healthy baby the spot is pink again within about two seconds.
+- <b>Her liver stands 3 cm below the ribs.</b> In babies the liver is a soft sponge in front of the right heart. When blood cannot get in, the sponge fills. In adults you look at the veins of the neck. In a short, round baby's neck you will not find them.
+- <b>Count her wet diapers, or the drops in the catheter bag.</b> The kidneys fall silent early.
+Together these signs have a name: <b>low cardiac output syndrome</b>. It hits up to 25 of 100 children after a heart operation [lcos24]. Often the tired muscle is the reason. In her it is the rhythm.
+warn: An oxygen saturation of 97% calms everybody in the room. It only shows that the lungs and the ventilator work. It does not show how much blood is moving.
+
+? Her pulse has climbed from 150 to 206 in half an hour. A colleague says: "She has a fever, babies do that. Give her acetaminophen, and we will look again in an hour." What is the best answer? | Eight hours after | g6=A small heart
++ Record an EKG now, with the wire on her atrium || The number is too high for a fever alone, and her pressure is falling. The EKG shows within minutes who leads her heart.
+- Agreed, a pulse over 200 is common in babies with a fever || A fever adds some beats, but a resting pulse this far above the usual one needs a reason that somebody has seen.
+- Give her a large amount of fluid and wait for the effect || Her liver is large, and her venous pressure is 14 mmHg. Too little blood in the veins is not her problem.
+- Give her more epinephrine, because her pressure is low || This medicine makes a racing heart race even more. First you have to know which rhythm it is.
+
+# A nervous spot
+## A stitch beside the wiring | g1p=The bruised spot
+The electrical wave has only one legal way from the atria to the ventricles. It runs through the atrioventricular (AV) node, a gate that makes it wait a moment, and then through a short cable, the bundle of His. In a heart with her fault this cable lies at the edge of the hole.
+During the repair the tissue was pulled, pricked and pressed there, and for a while it had no blood. For 128 minutes a machine did the work of her heart and her lungs. When the blood came back, the tissue swelled. The picture shows the patch, the stitches and the spot, and in a small window one of its cells.
+In studies this rhythm is more frequent after long hours on the machine and in the youngest children [jetrev21]. It can even come after operations far away from the AV node. So the stitch is an important part of the story, but it is not the whole story.
+
+## The cells begin to fire by themselves | x:ekg/jtach-heart=Where each beat starts
+Every cell of the wiring can beat on its own. This is a reserve for bad days. The sinus node is faster, and so the reserve stays silent.
+What makes a cell fire by itself? Tiny gates in its wall let a slow stream of charge leak in. When the charge reaches a certain level, the cell fires, and it starts again. The faster the leak, the faster the beat. These gates belong to the family of <b>HCN channels</b>.
+In hearts that have been hurt, cells build more of these gates. This was shown in animals after a heart attack, and it is thought to happen after heart operations, too [jetrev21]. The picture shows this rhythm in another heart, in slow motion. The swollen tissue around her bundle of His now leaks quickly. It fires 206 times a minute, and the sinus node has lost the lead.
+The name says exactly this. <b>Junctional</b>: from the junction between the atria and the ventricles. <b>Ectopic</b>: from the wrong place. <b>Tachycardia</b>: too fast. In short: <b>JET</b>.
+
+## Epinephrine and a fever push it | x:mol/b1ar-3~spot=Inside the cell
+Two things in this room make the leak faster.
+- <b>The epinephrine in her drip.</b> It runs at 0.08 micrograms for each kilogram and minute. It was meant to help the tired muscle. But the nervous spot hears the same order: faster.
+- <b>Her temperature of 100.6 °F.</b> After an operation with the machine most children get warm. In a warm cell all gates move faster.
+Epinephrine has relatives, and they do the same. In 594 children after heart operations the odds of this rhythm were about six times as high when dopamine was running. In babies under six months they were four times as high as in older children [jetrisk02].
+In 71 children one hospital tried seven steps one after the other. Only two of them slowed the rhythm reliably: bringing down the fever, and cold together with the medicine procainamide [jetstep97].
+why: This is why the first treatment is not a new medicine. It is less of an old one, and a lower temperature.
+
+## Three salts are too low | renal/hyperk/0=The wall of a heart cell
+Magnesium, calcium and potassium keep the wall of a heart cell quiet. The picture shows such a wall, with the potassium inside. The machine has thinned her blood, and the water tablets have washed them out. One hospital has published the numbers that it aims for in children with this rhythm [jettof25].
+table: In her blood | In her | The aim
+row: Magnesium | 1.5 mg/dL | Above 1.6 mg/dL
+row: Ionized calcium | 1.08 mmol/L | Above 1.1 mmol/L
+row: Potassium | 3.6 mEq/L | Above 4.0 mEq/L
+All three are too low, and each only by a little. That is easy to overlook. A laboratory does not always mark such a number in red.
+num: 7 of 100 against 15 of 100 | children had this rhythm, with and without magnesium during the operation | The study looked back at 1,088 operations. The dose was 25 mg for each kilogram of weight | magjet15
+In the group of 114 children those with the rhythm had lower calcium right after the operation than the others. For magnesium and potassium this study found no difference [jettof25]. So the salts are a part of the answer, and never all of it.
+
+## The ventricles outrun the atria | g2=Two leaders, one heart
+Two leaders now give orders in one heart. The nervous spot drives the ventricles at 206. The sinus node goes on driving the atria, at 148. The atria squeeze when it suits them, and often they squeeze against closed valves.
+So the ventricles lose the last push of blood just before they squeeze. This push is called the atrial kick. In a relaxed heart it is a small extra. In a small, stiff heart eight hours after an operation it is a large part of the filling.
+At the same time the pauses are short. Less time and no kick: both take blood away from the same beat.
+
+## Less blood, more alarm, a faster spot | g5p=If nobody acts
+Her body notices the low flow and does what it always does. It pours out its own epinephrine and norepinephrine. The vessels in the skin get tight, and the feet get cold. But the nervous spot hears this order as well, and it gets even faster. The filling gets even shorter, and the flow falls again.
+A review of this rhythm describes it as a downward spiral [jetrev21]. It does not stop by itself while everybody watches. The picture shows where it leads when nobody acts: a pressure of 48/30 mmHg, a pulse of 228 and a lactate of 7.0 mmol/L. In one small group of children the signs of a failing heart came when the pulse had been over 200 for five hours. In others they came much sooner.
+why: This is the reason for speed. In 11 children with this rhythm the treatment began after one hour in those who did well, and after nine hours in those who did badly [atrpace91].
+
+>> Put the way from the stitch to the cold feet in the right order | A nervous spot | g8=A heart, cut open
+
+# Two clocks
+## What the team finds | g4=From behind;g10=Cut open
+find: The way the pulse rose | From 150 to 206 within half an hour | A spot warms up. A circle would have jumped there in one beat. This is the first hint, and it costs nothing.
+find: The shape of the QRS complex | Narrow, the same as before | The wave still uses her own wiring below the AV node. So it does not come from the muscle of a ventricle.
+find: The curve of the central venous pressure (CVP) | Tall single waves, up to twice as high as the others | These are cannon waves. An atrium has squeezed against a closed valve, and the blood shot backward.
+find: The recording from the wire on her atrium | 148 waves a minute in the atria, 206 beats in the ventricles, and no link between them | More beats below than above. This settles the diagnosis.
+find: Ultrasound of the heart | The patch is tight, no fluid around the heart, small ventricles with little blood in them | It rules out a leaking patch and a squeezed heart. The ventricles are not weak. They are empty.
+find: Lactate and salts | Lactate 4.4 mmol/L, magnesium 1.5 mg/dL, ionized calcium 1.08 mmol/L, potassium 3.6 mEq/L | The first number says how urgent it is. The other three can be corrected within the hour.
+
+## The wire on the atrium | x:dev/epi=Wires on the heart
+Before the surgeon closes the chest, thin wires are fixed to the outside of the heart. They leave through the skin below the breastbone. In the picture you see the way of the wires in a grown-up. Most people know them for pacing. They can also listen.
+On the skin of a baby a P wave is tiny, and at 206 beats a minute it hides in the QRS or in the T wave. The wire lies on the atrium itself. There the P wave is as tall as a house.
+how: Tell everybody that you will use the pacing wires for a recording ; Connect the atrial wire to the cable of one chest lead, for example V1 ; Record this lead together with a normal limb lead ; Mark the tall sharp waves of the atrium, then mark the QRS complexes ; Count both, and ask whether they have a fixed distance ; Cover the bare ends of the wires again
+In 100 children who had these wires after an operation, they were used 40 times. In 14 cases the recording explained a rhythm that nobody had noticed, or that had been read wrongly from the skin [wirekids80].
+warn: A bare wire leads straight to her heart. Touch it with gloves only, and never let it touch metal. Even a weak current could make the ventricles fibrillate.
+
+## Two rows of marks | g3p=Two rows;heart/conduct/3=The opposite
+The first picture shows her rhythm as two rows of marks. The second one shows the opposite in another patient with a complete block of the AV node: more waves above than beats below. Now do it yourself. Lay a strip of paper along the recording. Mark the atrial waves in the upper row and the QRS complexes in the lower row.
+sum: Time from atrial wave to atrial wave | 60 ÷ 148 = 0.41 seconds | About two large boxes on the paper
+sum: Time from beat to beat below | 60 ÷ 206 = 0.29 seconds | One and a half large boxes
+sum: In one minute | 206 − 148 = 58 more beats below than above | If the atria were the leaders, there could never be more beats below
+From time to time an atrial wave arrives at the right moment and gets through. Then one beat comes a little early. This is called a capture beat, and it is the last proof that two clocks are running.
+In some children the waves run backward from the nervous spot into the atria. Then both rows show the same number, and the rhythm looks like a circle. In this case, and only in this case, adenosine helps to find out. It blocks the way back to the atria for a few seconds, and the two rows drift apart [jetrev21].
+
+@alike A small child, too fast after a heart operation. What could it be? | x:leads/jet-II-V1=Her 12 leads
+dx: ! JET | A climb over minutes, a narrow QRS, more beats than atrial waves. Cannon waves in the curve of the central venous pressure (CVP) | A spot in the wiring fires by itself
+dx: ! Sinus tachycardia from bleeding or a squeezed heart | One P wave before every beat. The drain suddenly runs a lot, or it suddenly runs dry | The sinus node answers a loss of blood
+dx: ! Ventricular tachycardia | A QRS that is suddenly wider than an hour ago | The beat comes from the muscle and does not use the wiring
+dx: A circle through the AV node or an extra road | A jump from one beat to the next, often over 220. One atrial wave for each beat | The wave runs around, and it breaks in one beat
+dx: Atrial flutter | Two or three atrial waves for each beat | A circle in the atrium, and the gate lets some waves through
+dx: Pain, or a baby that is waking up | The pulse goes up and down with touch and noise. It falls after a medicine for pain | Stress drives the sinus node
+settle: She has 206 beats and only 148 atrial waves in a minute, and her QRS is as narrow as before.
+trap: Calling it "sinus tachycardia with a fever" because no P wave can be seen on the skin. A P wave that you cannot see is a reason to look for it, and not a proof that it is there.
+
+? A 3-month-old boy had a hole between his ventricles closed yesterday. His pulse jumps from 140 to 250 between two beats. The recording from the wire shows one atrial wave behind every QRS. Which rhythm fits best? | Two clocks | g5=A heart from behind
++ A circle through the AV node or an extra road || It began in one beat, and the atria follow each beat from below. A running wave does this.
+- A nervous spot that warms up || A spot of this kind climbs over minutes. It does not jump from one beat to the next.
+- His own sinus node, because he has a fever || A sinus node sends its wave before the QRS, and it does not change by 110 beats at once.
+- Atrial flutter, and every second wave gets through || Then the recording would show two atrial waves for each beat. Here it shows one.
+
+? In the hall somebody charges the defibrillator for the 5-month-old girl: "Pulse 206, pressure falling, so we shock." What do you say? | Two clocks | g2=A heart, cut open
++ No shock: this spot would fire again at once || A shock can stop a running wave. This spot has a leak, and after the shock it leaks on. The bruised heart only gets one more injury.
+- Wait until her pressure is below 50, then shock || A lower pressure does not change the kind of the rhythm. The shock would be as useless then as it is now.
+- Shock, but with twice the energy from the start || More energy does not calm the spot. It only does more harm to a fresh wound.
+- First give adenosine three times, and then shock || Adenosine closes the gate of the AV node for seconds. The spot lies below this gate and does not notice it.
+
+# Cool, calm, correct
+## Many hands, one order | g8p=The first steps
+There is no large trial that says what comes first. In 2017 thirty hospitals in Germany, Austria and Switzerland answered the same questions. All of them named amiodarone as their first rhythm medicine. About the order of the steps and about the dose they disagreed [jetsurv17].
+What nearly all plans share is this order. The picture lists the first steps in her.
+table: Step | What it does | In her
+row: 1. Take the fuel away | Less epinephrine, no fever, no pain | At once
+row: 2. Fill up the salts | Magnesium, calcium, potassium | Within the hour
+row: 3. Cool | All gates in the warm spot move more slowly | At once, together with step 1
+row: 4. A rhythm medicine | Quiets the spot itself | When the pulse stays over 170
+row: 5. Pace the atria | Puts the atria back in front of the ventricles | As soon as the spot is slow enough
+row: 6. ECMO | A machine carries her until the spot has calmed down | Only when all this fails
+In one hospital simple measures alone were enough for 38 of 96 children [jettof18]. In another they were enough for 10 of 19 [jettof25]. So the simple steps are not a waste of time. But they need an end: if the pulse is still high after one or two hours, the next step follows.
+
+## Cooling: how far, how fast | x:mol/nachr-3~calm=The muscle, kept calm
+A nervous spot is a chemical machine, and cold slows chemistry. This is one of the oldest treatments of this rhythm, and it still works.
+In her a cooling mat brings the temperature from 100.6 to 94 °F (34.5 °C). The pulse falls from 206 to 178.
+num: 219 to 165 | beats a minute, in six babies cooled with bags of ice | They reached 32 to 34 °C within an hour. That is 90 to 93 °F. They stayed cold for 59 hours on average | jetcool95
+num: 65 minutes | until ten children were cold enough with mats and cold saline into a vein | Their pulse fell from 187 to 158, and in all ten the atria and the ventricles worked together again | jetcool10
+sum: Her temperature | 100.6 − 94 = 6.6 °F lower | A little less cold than in these studies. For her it is enough
+A cold baby shivers, and shivering burns oxygen and warms her up again. So she needs three things before the mat gets cold: the ventilator, a deep sleep, and a medicine that relaxes the muscles. The picture shows how the last one works.
+watch: Her temperature with a probe inside the body and not on the skin. The skin under the mat, every hour. The potassium, because it moves into the cells in the cold and comes back out when she gets warm.
+
+## Less epinephrine, but not blindly | x:dev/cvc=Where the drip runs in
+The drip speeds up the spot, and it also holds up her pressure. If you simply switch it off, the pressure may fall before the pulse does. So the dose goes down in small steps, and after each step you look at the pressure for some minutes.
+sum: How much she gets now | 0.08 × 6.4 kg = 0.5 micrograms a minute | A very small amount. In a heart of this size it is a lot
+sum: Her support score (VIS) | 0.08 × 100 = 8 points | The score adds up all such drips. Teams use it to say how much help a heart needs
+What helps her pressure instead? Calcium, because a baby's heart muscle lives on the calcium in the blood more than an adult's. A little volume, if the ventricles are empty. And above all a slower pulse.
+<b>Dexmedetomidine</b> is a medicine for calm sleep. It lowers the body's own norepinephrine, and it slows the spot a little as well.
+num: 0.37 | were the odds of this rhythm when dexmedetomidine was started during the operation, compared with 1 without it | 5 trials with 639 children. This is about preventing it. As a treatment it is less well studied | dexjet26
+num: Not established | is the safety of this medicine for long sedation of children in intensive care, says its US label | Many teams use it all the same, and they look out for a slow pulse and a low pressure | dexlab26
+
+## Magnesium first | x:mol/nak-3~magnesium=Magnesium and the pump
+Magnesium is the simplest of the three salts to give, and the one with the most studies. In a trial with 120 children the dose was 50 mg for each kilogram of weight, during the operation [magdex24].
+sum: This dose in her | 50 × 6.4 kg = 320 mg | It runs in slowly. Too fast, and the vessels open and the pressure falls. The list in the simulator aims for 2 to 3 mg/dL, higher than the hospital with the numbers that you know. Teams differ here
+sum: The potassium she lacks | 4.0 − 3.6 = 0.4 mEq/L | It goes into a large vein, slowly, with the EKG in view. Too much would stop her heart
+Calcium needs a large vein, too. If it runs beside a small one, it burns the tissue. And it must never meet bicarbonate or phosphate in the same line, because chalk or stone would form in the tube.
+err: Correcting the salts once and ticking them off | The kidneys work, the water tablets go on, and in six hours the numbers are low again | A new sample every four to six hours while the rhythm lasts
+
+## Amiodarone, slowly | g9p=The leak gets slower
+After cooling and less epinephrine her pulse is 178. That is still too fast to fill a small heart. Now a medicine that quiets the spot itself comes in: <b>amiodarone</b>. It makes each cell need more time before it can fire again. In the picture you see it in the leaking gates: the charge climbs more slowly, and the next beat comes later.
+sum: The first dose | 5 mg × 6.4 kg = 32 mg | This hospital plan gives it over a whole hour [jettof25]
+sum: In small portions | 2 mg × 6.4 kg = about 13 mg each | Another team gives it in portions like this and waits after each one [jetamio09]
+sum: The drip afterward | 5 to 15 micrograms × 6.4 kg = 32 to 96 micrograms a minute | It goes on until the rhythm is normal or slow enough to pace
+num: 18 of 40 | children had enough help from amiodarone as the first medicine | In 7 the rhythm became normal, in 11 it became slow enough for pacing. The others needed cooling as well | jetamio09
+num: 36 in 100 | children had a fall in blood pressure in the trial of this medicine, 20 in 100 a slow pulse, and 15 in 100 a block of the AV node | All of these came more often with higher doses. The US label says that its safety in children has not been established | amiokids05
+err: Pushing it in within minutes, because she is so sick | The vessels open and the heart weakens. A pressure of 62 can become 40 | 30 to 60 minutes, calcium and a little fluid ready in a syringe, somebody who watches the pressure and nothing else
+In the simulator her pulse is 154 after this step, her pressure 72/44 mmHg, and her cardiac index 2.6.
+
+## A newcomer: ivabradine | g3=Sinus node and AV node
+Do you remember the HCN gates that leak in the nervous spot? One medicine closes exactly these gates: <b>ivabradine</b>. It slows the leak and leaves the squeeze and the vessels alone.
+num: 46 of 48 against 43 of 46 | children had a normal rhythm again, with ivabradine and with amiodarone | In this trial 94 children were given one or the other by lot. Both needed about 22 hours. Amiodarone slowed the pulse one hour earlier | ivajet21
+num: 87 | children in five studies had got it by 2026 | In nearly all the rhythm became normal. About half of them got other rhythm medicines at the same time | ivajet26
+sum: The dose in these studies for her | 0.05 mg × 6.4 kg = 0.32 mg, every 12 hours | A few drops. A mistake with the decimal point would be ten times too much
+There are two catches. It exists only as a tablet or a liquid, so it goes through the feeding tube. A bowel with little blood hardly takes it up. And the US label allows it only for some children with a weak heart muscle, from six months on [corlab26]. For her it would be a use outside the label, and she is one month too young even for that.
+
+? Amiodarone has been running for ten minutes, faster than planned. Her pressure falls from 68/42 to 48/28 mmHg. The pulse is 170. What comes first? | Cool, calm, correct | x:ekg/jtach-hide=An EKG strip
++ Stop the drip, then give calcium and a little fluid || The medicine has opened the vessels. The fall usually answers to volume or calcium, and later the rest can run in slowly.
+- Give the rest quickly, so that the rhythm ends sooner || The faster it runs, the deeper the pressure falls. That is the mistake that has just been made.
+- Double the epinephrine at once || It lifts the pressure for a moment, and it drives the nervous spot at the same time.
+- Switch off the cooling mat || The cold did not cause this fall. If she gets warm now, the spot gets faster again.
+
+? She is at 94 °F, and her muscles begin to tremble. Her pulse climbs from 178 to 190. What is the best answer? | Cool, calm, correct | g7=A beating heart
++ Deepen her sleep and relax her muscles || Trembling makes heat and burns oxygen, and stress wakes up her own epinephrine. A calm, relaxed body lets the cold do its work.
+- Warm her up to a normal temperature || Then the nervous spot would be back at its old speed. The cold is the treatment, and only the trembling has to go.
+- Cool her faster and deeper || A colder body trembles even more. Without a muscle relaxant this fight cannot be won.
+- Give her acetaminophen || It lowers a fever. She has none any more, and it does not stop the trembling.
+
+# In step again
+## Pacing gives the kick back | g10p=Two wires;g4p=In step
+Her pulse is 154 now. The spot is slow enough to be overtaken. The team connects the wires on her atrium to a small box and sets it to 160 beats a minute, a little faster than the spot. Now the box leads. Each signal makes the atria squeeze, the wave waits in the AV node, and then the ventricles follow. The order is right again. The first picture shows it on her heart. In the second one, compare the rows with the ones that you know: one mark above, one mark below, in every beat.
+table: Number | Before all this | Paced at 160
+row: Blood pressure | 62/38 mmHg | 82/48 mmHg
+row: Central venous pressure (CVP) | 14 mmHg | 8 mmHg
+row: Cardiac index | 2.0 | 3.2
+row: SvO2 | 50% | 68%
+sum: The blood that one beat moves | 3.2 L ÷ 160 = 20 mL for each square meter | At the beginning it was 10. It has doubled
+Look at the last step alone. The pulse went from 154 up to 160, and still each beat moves more blood. So it was not the slower pulse this time. It was the order.
+num: 15 mmHg | was the average rise of the mean arterial pressure (MAP) right after pacing began, in 10 of 11 children with this rhythm | It was visible within seconds | atrpace91
+
+## How the box is set | x:ekg/apace-still=A signal, then a P wave
+A pacing box for children after an operation has few knobs, and each one can do harm. The strip in the picture belongs to another patient, but it shows what you want to see: a thin signal, a P wave, a normal wait, a narrow QRS.
+how: Connect the two wires of the atrium to the atrial plug and check the colors twice ; Set the rate about 5 to 10 beats above the nervous spot ; Raise the strength until every signal is followed by a P wave, then add a safety margin ; Look at the pressure curve: does each beat make a wave? ; Write the settings on the chart and lock the box
+And if the spot is still at 200? Nobody wants to pace her at 210. Then a trick is possible: the box listens to the ventricle and sends its signal to the atrium just before the next beat is due. The spot goes on leading, but the atria are back in step. This needs an experienced hand, because the time between the two has to fit. In a study even experts could not guess it well [rsync17].
+warn: The wires on her ventricles are a reserve for the case that the AV node fails. Pacing the ventricles alone at 160 would bring back the old trouble: beats without a kick.
+
+## When the signal is not followed | x:ekg/vpacefail-still=Signals without an answer
+The wires are thin, and they lie in fresh, swollen tissue. They can fail from one minute to the next. The strip in the picture shows this in a ventricle of another patient: signals, and no beat behind some of them.
+table: What you see | What has happened | What you do
+row: Signals, but no P wave behind them. The pressure falls | The wire no longer reaches the muscle | Raise the strength, check each plug
+row: No signals at all | A plug is out, or the battery is empty | Plug it in, change the battery, have a second box ready
+row: Signals in the middle of her own beats | The box does not hear her heart | Make it listen better (sensitivity)
+row: P waves follow, but no QRS behind some of them | The AV node is tired | Call for help. Now the wires on the ventricles are needed
+tip: Before each turn in bed put one hand on the wires. Most plugs come out while somebody is moving the child.
+
+## Time is on her side | x:dev/ecmo_va@vascular=ECMO, the last step
+This rhythm has one kind feature: it ends. The swelling goes down, and the spot falls silent.
+num: 30.5 hours | was the middle duration in 96 children after the same operation | Five of them had it a second time | jettof18
+num: 14 hours | was the average in 19 children in another hospital | It lasted longer when the operation had taken longer | jettof25
+num: 16 of 100 against 2 of 100 | died after this repair, with and without the rhythm, in the same 114 children | It hits the sickest children more often. So the number does not show how many died because of it | jettof25
+As long as it lasts, the ventilator and the tubes stay. That is the price. In a group of 343 children the time in intensive care doubled, from 107 to 210 hours [jeticu02].
+And if nothing helps? Then a machine takes over the work of the heart and the lungs for some days (ECMO). The picture shows it in a grown-up, through the groin. In a baby the tubes go in at the neck or at the heart itself. A 3-month-old girl with an inborn form of this rhythm was carried through like this. After six days she was free of the machine, and her heart was well [jetecmo21].
+
+## Taking things away, one by one | g6=Her own leader again
+The most common mistake now is to take everything away on the first good morning.
+how: The cold first: when she has been stable for 24 hours, warm her up slowly over hours ; Then the muscle relaxant, because a warm child no longer has to be stiff ; Then the box: turn it down for a moment and look who leads ; Then amiodarone, and the ventilator when she is awake and strong ; The wires last
+A review of this rhythm gives the first line as a rule: she is warmed up because she has been stable, and not because the rhythm is gone [jetrev21]. If the pulse climbs again while she gets warm, stop at that temperature.
+num: 24 hours | in a normal rhythm without the box: after that no child in a group of 140 needed pacing for the first time | So the wires can probably come out then, best together with the drains | wireout07
+Pulling the wires takes a second. It is done with the monitor running, and she is watched for bleeding around the heart afterward. It is rare, but it is dangerous.
+
+## What her parents see | g1=The spot you explain
+They had hoped for a quiet night after the operation. Now their daughter is cold, she does not move, and several people stand around her bed.
+In a study parents of children between 3 and 36 months were asked what helped them after such an operation. They wanted information that they could understand, a place close to their child, and somebody who told them what they could do [parents26].
+- <b>Say what happened in one sentence.</b> "The spot where the stitches are has become irritated, and it makes her heart beat too fast."
+- <b>Say why she is cold.</b> "The cold calms this spot. She sleeps deeply, and she does not feel it."
+- <b>Say what is likely.</b> "In most children it is over within two or three days."
+- <b>Give them something to do.</b> A hand on her head, a voice, a cloth that smells of home.
+- <b>Do not promise.</b> "I will tell you as soon as anything changes" is a promise you can keep.
+
+## The years after this night | g10=Her right ventricle
+The rhythm of this night leaves no trace in most children. The heart defect does.
+num: More than 90 of 100 | people are alive 30 years after this repair | Written in a study that followed 2,798 people in Korea | tofkor26
+num: 259 of 1,661 | children came back for another operation or a catheter treatment after a first complete repair | Mostly in the first year. Later about 2 in 100 each year | tofger26
+num: 14 of 100 | had a rhythm problem at some time in their life | Counted in 640 people since 1960. It happened more often when a patch had crossed the ring of the valve, as it may be in her | toflife26
+So she needs a heart doctor for life, also when she runs, climbs and laughs like all the others. At each visit somebody looks at the valve to the lungs, at the size of the right ventricle and at the EKG.
+
+? She is paced at 160. Suddenly her pressure falls to 58/34 mmHg. The monitor shows the signals of the box, but no P waves behind them. Below, the nervous spot beats at 170. What comes first? | In step again | g9=A beating heart
++ Raise the strength and check the plugs || The box sends, but the muscle does not answer. Either the signal is too weak, or it does not arrive.
+- Give the full first dose of amiodarone again || The spot is only a little faster than before. What has changed is the lost kick from the atria.
+- Set the box to 200 beats a minute || A faster signal that nobody follows does not help. First it has to reach the muscle.
+- Pace only the ventricles at 180 || Then the beats would come without a push from the atria, and the filling would be as poor as at the beginning.
+
+? Two days later the rhythm is normal, and she is warm. Her mother asks: "Will she have this all her life?" What is the best answer? | In step again | g8=A heart, cut open
++ Most likely not, but her heart will be checked for life || The irritated spot heals with the swelling. The visits are for the repaired heart, where other problems can come up years later.
+- Yes, she will need rhythm medicine for many years || This rhythm ends within days in nearly all children after an operation. The medicine goes away with it.
+- No, and she needs no more visits now || The rhythm is over, but a repaired tetralogy has to be looked at for life.
+- Nobody can say anything about it || A lot is known: how long it lasts, how rarely it comes back, and what has to be checked later.
+
+# Remember
+## Her case in one minute | g1p=Remember the spot
+This is how you could tell it to the team that comes next.
+- <b>Who:</b> a 5-month-old girl, 14 lb (6.4 kg), eight hours after the repair of a tetralogy of Fallot. 128 minutes on the heart and lung machine.
+- <b>What happened:</b> the pulse climbed from 150 to 206 within half an hour, and the pressure fell to 62/38 mmHg.
+- <b>What it is:</b> junctional ectopic tachycardia. The wire on the atrium showed 148 waves above and 206 beats below.
+- <b>What pushed it:</b> epinephrine at 0.08 micrograms for each kilogram and minute, 100.6 °F, and low magnesium, calcium and potassium.
+- <b>What was done:</b> cooled to 94 °F with a muscle relaxant and dexmedetomidine, less epinephrine, salts, amiodarone slowly, pacing of the atria at 160.
+- <b>Now:</b> 82/48 mmHg, central venous pressure (CVP) 8 mmHg, mixed venous oxygen saturation (SvO2) 68%.
+- <b>Watch for:</b> shivering, a signal without a P wave, a pressure that falls with amiodarone, a pulse that climbs while she is warmed.
+- <b>Do not:</b> shock, or stop the cold because the rhythm looks better.
+
+## What to take with you | g3p=Two clocks
+- After heart surgery in a small child a climbing pulse is a rhythm until a recording shows something else.
+- More beats below than waves above: that is JET. The wire on the atrium shows it.
+- It is a spot and not a circle. A shock and adenosine do not end it.
+- First take away what drives it: epinephrine, fever, pain, low salts.
+- Cold slows the spot, but only in a child who sleeps deeply and cannot shiver.
+- Amiodarone needs time. Too fast, and the pressure falls.
+- Pacing the atria a little faster than the spot puts both parts of the heart in step again.
+- It ends within days. The visits for her repaired heart go on for life.
+
+=== heart:pmt | 34
+# Exactly 130
+@patient
+
+## The same number every time | g6=His heart at 130
+Think of your own pulse. While you sit and read, it may be 72, then 76, then 70. A heart that leads itself is never perfectly even. It listens to each breath, to a thought, to a step.
+His cuff shows 130. A few minutes later it shows 130 again, and then 130 once more. No sinus node works like this. And there is a second clue. In the settings of his pacemaker stands a number that he has never heard of: <b>upper rate limit 130</b>. Above this rate the device never drives his heart.
+A pulse that sits exactly on the limit of a machine points to the machine.
+sum: Time from beat to beat | 60 seconds ÷ 130 = 0.46 seconds | It stays the same from beat to beat, within a hair
+sum: What his pulse would be without the loop | The simulator sets the device to 70 | So his heart now beats nearly twice as often as it should
+tip: When somebody with a pacemaker comes with a fast pulse, ask for the device card first. It names the maker, the mode and the upper limit.
+
+## What sits under his collarbone | x:dev/ppm=The box;x:ekg/ddd-lad=Four jobs
+Five years ago the signals between his atria and his ventricles began to fail from time to time. This is called atrioventricular (AV) block. Since then a small box under his collarbone has filled the gaps. Two wires lead from it through a vein into his heart. One ends in the right atrium, the other in the right ventricle.
+The first picture shows the box and its wires. The second one shows a pacemaker of this kind at work in another patient: a signal above, a wait, a signal below. The box has four jobs, and it does them in the same order with every beat.
+table: Job | What the box does | Why
+row: 1. Listen above | The upper wire waits for a P wave | If his own sinus node works, it should lead
+row: 2. Help above | No P wave in time? Then it gives the atrium a signal | The atria should never stand still
+row: 3. Wait | It lets a short time pass, like the AV node | The atria need this time to fill the ventricles
+row: 4. Help below | No beat of the ventricles in time? Then it gives them a signal | This is the gap that the box was made for
+The short name of this way of working is <b>DDD</b>. It means: both chambers are paced, both are listened to, and the box can answer in both ways. Following each P wave with a beat below is called <b>tracking</b>. It is a great help on every other day. Today it is the trap.
+num: 11 of 20 | people of 75 and older with AV block liked this way of pacing best | In this trial nobody knew which setting was on. With DDD they had fewer complaints than with pacing of the ventricle alone | ddd95
+
+## What the numbers say | g2p=The four chambers
+He is not breathless, but he "cannot stand the thumping". Is he in danger? Look at the numbers of his heart.
+table: Number | In him now | What it tells
+row: Mean arterial pressure (MAP) | 80 mmHg | Enough for the brain and the kidneys
+row: Central venous pressure (CVP) | 10 mmHg. Usual: 2 to 6 | Blood waits in front of the right heart
+row: Pulmonary artery occlusion pressure (PAOP) | 15 mmHg. Usual: 6 to 12 | And also in front of the left heart
+row: Cardiac index (CI) | 2.4 L/min for each square meter. Usual: 2.5 to 4 | A little less than he needs
+row: Mixed venous oxygen saturation (SvO2) | 63%. Usual: 65 to 75% | His body takes a little more oxygen out of each round
+sum: His mean arterial pressure | 68 + (104 − 68) ÷ 3 = 80 mmHg | The diastolic pressure counts double, because it lasts longer
+sum: The blood that one beat moves | 2.4 L ÷ 130 = 18 mL for each square meter | Remember the 18. Without the loop it will be 41
+So he has time, and you can look calmly. Another person may not have it. A 78-year-old man with a weak left ventricle fell from a normal pressure to a mean of under 50 mmHg as soon as the same kind of loop started, at about 135 beats a minute. The loop was probably the reason why he had lost control of his car [pmtcrash26].
+why: The rhythm is nearly the same in both. The difference is the muscle behind it. A strong ventricle can make up for short pauses, a weak one cannot.
+
+## The veins of his neck beat along | g2=Two pairs of doors
+Look at his neck while he sits. With every single beat a wave jumps up in the vein.
+In a normal beat the atria squeeze first, and the valves to the ventricles are open. In him it is the other way round. The ventricles squeeze first and shut these valves. A moment later the atria squeeze against the closed doors. The blood has only one way left, back up into the veins.
+These are cannon waves. If they come with <b>every</b> beat, the atria and the ventricles are tied together in the wrong order. If they come only now and then, both work without a link.
+This is also what he means with the thumping. It hits his neck and his throat 130 times a minute.
+The lost help from the atria costs blood, too. The ventricles get no last push before they squeeze.
+
+? Two women have a pulse of about 130. The first shows 124, then 133, then 128. The second has a two-chamber pacemaker and shows 130, 130 and 130 again. What does this difference tell you? | Exactly 130 | g5=A heart, cut across
++ The second pulse sits on a fixed limit, so ask about the device || A sinus node changes its rate all the time. A number that never moves fits a setting, and the device card shows whether it is the upper limit.
+- The second woman is healthier, because her pulse is steadier || A healthy pulse is a little uneven. A steady number at this height is a clue, and not a good sign.
+- The first woman has atrial fibrillation || A sinus rhythm, too, changes by some beats from one reading to the next. This alone proves no rhythm.
+- The cuff of the second woman must be broken || A broken cuff would hardly show the same number three times. First feel the pulse and look at an EKG.
+
+# An endless loop
+## One beat too early | g3p=One early beat
+The memory of his pacemaker knows when it began: at 10:42. One extra beat came out of the muscle of a ventricle, too early and from the wrong place. This is a <b>premature ventricular contraction (PVC)</b>. Most people of his age have some of them each day and never notice.
+He was reaching for a jar at that moment, and it is easy to blame the arm. The record names the early beat and nothing else.
+What is special about this beat? A normal beat starts at the top. When it arrives below, the atria have just worked and are still asleep. Nothing can go back up. The early beat starts at the bottom, and nobody has worked above for a while. The atria are awake. In the picture you see it on three rows. The first line climbs from the ventricles up to the atria. All others run down.
+
+## The beat climbs up the wrong way | g1=The way back up
+His AV node is ill. From top to bottom it lets some beats fall. So how can a beat climb up through it?
+Because a road can be closed in one direction and open in the other. In some people the two directions run through different fibers, and only one of them is ill.
+num: 5 of 42 | people with a complete AV block still had a way back up | Tested in a pacemaker clinic. Older and larger studies found about 14 of 100 | pmtback19
+num: 32 of 100 | people had a way back when the block was only partial | His block comes and goes. So this number is closer to him | pmtweak21
+num: 0.24 seconds | is what a wave needs on average for the way up | Between 0.11 and 0.38 seconds in different people | pmtfive26
+In him the way is open. The wave of the early beat climbs up, reaches the atria and makes them squeeze, from bottom to top.
+watch: This way back is not always the same. Under a medicine that acts like epinephrine 134 of 319 people suddenly had a way back, although a quiet test had found none [pmtdrug06].
+
+## The box sees a P wave | g1p=What the wire reports
+Now the box comes in. The tip of its upper wire sits in the atrium and notices: something has squeezed here. It cannot see where the wave came from. For the box a P wave is a P wave.
+So it does what it was made for. It thinks that the sinus node has given an order, waits for a short moment, and paces the ventricle. That is a real, strong beat. And because the way back is still open, this beat climbs up as well.
+You see: nobody has made a mistake. The heart does what hearts do, and the box follows its rules. Only together they make a circle.
+
+## Round and round | g4p=Lap by lap
+Follow one lap with your finger, in the text and in the picture. The box paces the ventricle. The wave climbs through the AV node. The atria squeeze. The upper wire reports a P wave. The box waits. The box paces the ventricle.
+One half of the circle is living tissue, the other half is wire and battery. This is why the rhythm is called <b>pacemaker-mediated tachycardia (PMT)</b>, or <b>endless loop tachycardia</b>.
+sum: One lap | 60 ÷ 130 = 0.46 seconds | From one beat of the ventricles to the next
+sum: The way up | 0.21 seconds | This is the gap between his QRS and the P wave behind it, as the simulator draws it. It is close to the average from studies
+sum: The wait of the box | 0.46 − 0.21 = 0.25 seconds | Then the next beat of the ventricles is due
+The loop has no reason to stop. It needs no illness, no fever and no weak muscle. It only needs a way up, and a box that believes every P wave.
+
+## The brake holds it at 130 | g6p=Exactly on the limit
+Without a limit the loop would run even faster. But the makers have built in a brake. The box may follow P waves only up to a certain rate. In him it is 130. The picture measures it: 0.46 or 0.47 seconds, beat after beat. If a P wave comes too early for that, the box makes it wait. So the lap gets stretched until it fits the limit, and the pulse sits exactly on it.
+sum: The wait as it was set, for example | 0.16 seconds | A usual number. His own is not in his story
+sum: A lap without the brake | 0.21 + 0.16 = 0.37 seconds, so 60 ÷ 0.37 = 162 beats a minute | This is how fast it would run
+sum: What the brake adds | 0.25 − 0.16 = 0.09 seconds in each lap | Then the pulse is 130, and not a beat more
+In one man with a complete AV block the way back was so good that the loop followed every limit that the doctors tried, from 120 up to 170 beats a minute [pmthigh07].
+And if the way up is very slow? Then the lap takes longer than the limit asks for, and the loop runs <b>below</b> it. You will meet such a woman on a later page.
+
+>> Put the first second of his loop in the right order | An endless loop | g7=A heart, cut open
+
+# Loop or not?
+## What the team finds | g4=From behind;g7=Cut open
+find: The rate | 130, perfectly regular, the same in each reading | It sits exactly on the upper limit of his device. This is the first hint, and a home cuff was enough for it.
+find: The QRS complexes | Wide, and a thin sharp line stands before each one | The line is the signal of the pacemaker. The beat starts at the tip of the lower wire and spreads through the muscle, so it is wide.
+find: The P waves | Small and upside down, right behind each QRS in leads II, III and aVF | The wave runs from the bottom of the atria to the top. It has come up from below.
+find: The veins of the neck | A wave with every beat | The atria squeeze against closed valves.
+find: The pocket under the collarbone | Flat, not red, not warm, not painful | No sign of an infection. If a wire had come loose or were infected, you would look for it here and on an X-ray.
+find: Blood tests | Potassium 4.4 mEq/L, troponin I 11 ng/L, hemoglobin 13.9 g/dL | No salt problem that brings extra beats, no fresh damage of the muscle, no loss of blood.
+find: The memory of the device | The loop began at 10:42 with one early beat of a ventricle | The box writes down what it sees. This is the best witness in the room.
+
+## Reading the strip | x:leads/pmt-II-III-aVF=His 12 leads
+Take lead II in the picture, one of the orange boxes, and go step by step.
+how: Look for the thin sharp line before each QRS. If it is there, the box makes the beats ; Measure from one line to the next. In him it is 0.46 seconds, a little more than two large boxes ; Compare several of these gaps. If all are the same, note it down ; Look right behind the QRS, at the beginning of the T wave. Is there a small notch that points down? ; Now look in front of the line. A normal P wave would stand there, upright. It is missing
+You are looking for two things: thin sharp lines, and a P wave in the wrong place. The P wave is easy to overlook, because it often hides in the T wave. An old strip from a quiet day helps: whatever is new today is the P wave.
+tip: Some modern devices give such weak signals that the line can hardly be seen. Turn on the marking of pacemaker signals on the monitor.
+warn: A wide, fast rhythm without these lines is not his pacemaker. Then think of ventricular tachycardia first.
+
+@alike A pacemaker, and a fast wide rhythm. Who leads? | x:leads/pmt-V1-V6=His EKG
+dx: The loop (pacemaker-mediated tachycardia) | A fixed rate, on the upper limit or below it. An upside-down P wave behind each QRS | One half of the circle is the wire
+dx: ! A sinus node that has a reason to hurry | An upright P wave in front of each signal. The rate goes up and down by some beats. Fever, bleeding, pain | The box follows honestly
+dx: ! Atrial flutter or atrial fibrillation, passed on by the box | Many small waves between the beats. They run on when a magnet slows the box | The box takes the waves for orders
+dx: ! Ventricular tachycardia | No sharp line in front of the QRS. The QRS looks different from the paced beats | The muscle of the ventricle leads
+dx: Noise from a broken wire or a tense muscle | The rate jumps around. It changes when the arm moves or the pocket is pressed | The upper wire hears something that is no beat
+settle: The sharp lines are there, the rate never moves, and each QRS drags an upside-down P wave behind it. The memory shows the early beat at the start.
+trap: Treating the number 130 as a sinus rhythm because "he is nervous". First ask whether the number can move at all.
+
+## The same loop, but slower | x:ekg/vpace-heart=Another paced heart
+A 62-year-old woman came to a hospital with a pressure of 82/58 mmHg. The picture shows a paced heart like hers. She was sleepy, she had water in her lungs, and later a fever of 101.5 °F. The team treated her for a blood infection, with antibiotics and norepinephrine. Her pulse stood at 110 to 112. Everybody thought: this is her sinus node, she is so sick.
+Her pacemaker had an upper limit of 130. So nobody thought of a loop [pmtsep26].
+sum: Her way up | 0.36 seconds | Much slower than the average
+sum: The wait of her box | 0.19 seconds | This was its normal setting
+sum: Her lap | 0.36 + 0.19 = 0.55 seconds, so 60 ÷ 0.55 = 109 beats a minute | Slower than the limit, and just as endless
+One thing did not fit. In a blood infection the pulse moves: with fluid, with sleep, with each change of the drip. Hers did not move for hours. After the settings of the box were changed, the pressure rose at once, and the norepinephrine could be stopped within 12 hours. No germ was ever found.
+Her own box had not sounded the alarm. Its alarm counts only when the way up takes less than 0.35 seconds. Hers took 0.36.
+
+## Even the memory can be wrong | x:ekg/ddd-heart=A box that follows
+Many boxes have a program that looks for such loops, ends them and writes "PMT" into the memory. Can you believe this word?
+num: 784 | notes with the word "PMT", in 118 people with a device of one maker, were read again by experts | In people with a permanent AV block 66 of 100 notes were wrong. Most of the time it was a healthy sinus node that was fast for a while | pmtrec16
+Why does this happen? When somebody climbs stairs, the P waves come at the upper limit as well, and the box follows. For the program both look alike. The picture shows such an honest box in another patient, here at rest: it follows its orders, and nothing circles.
+So do not read only the word. Look at the first beats of the record. A loop has a beginning: an early beat, a missed beat, a pause. A sinus node on the stairs has none, it climbs.
+num: 20 of 4,520 | checks in one clinic showed a long, true loop | So it is rare. In two of these people, with a weak ventricle, it made the heart failure worse | pmtseries24
+
+? An 81-year-old woman with a two-chamber pacemaker has a pulse of 118 and a temperature of 102.6 °F. There is an upright P wave in front of each signal. After fluid her pulse falls to 112 and later to 104. What is this? | Loop or not? | g2=A heart, cut open
++ Her own sinus node is fast, and the box follows it || The P waves come from above, and the rate moves with the treatment. The box only passes the order on, so the fever and its cause need the attention.
+- An endless loop, because she has a pacemaker || In a loop the P wave stands behind the beat and points down, and the rate stays the same whatever you do.
+- Ventricular tachycardia, because the beats are wide || A paced beat is always wide. In front of each one stands a P wave and a signal.
+- A broken wire || Noise from a wire makes the beats jump around. Here the rate falls slowly while she gets better.
+
+? A 70-year-old man in intensive care has a pacemaker with an upper limit of 130. For six hours his pulse has been exactly 108, although he got fluid, sleep medicine and norepinephrine in changing doses. What is the best next step? | Loop or not? | g3=A heart with two wires
++ Have the pacemaker checked now || A rate that nothing can move is suspicious, also below the limit. A slow way up makes a slow loop, and only the settings of the box can end it for good.
+- Nothing, because a loop always runs at the upper limit || It does so only when the lap is short enough. With a slow way up it runs below the limit.
+- More fluid until the pulse falls || Six hours of treatment have not moved it by one beat. More of the same will not tell you why.
+- A beta blocker, to slow his sinus node || Nobody has shown that his sinus node leads. The medicine would lower his pressure further.
+
+# The magnet
+## What a magnet does to the box | g7p=A magnet on the box
+Inside the pacemaker sits a small sensor for magnets. When a strong magnet lies on the skin above it, the box changes its way of working. It stops listening to the heart, above and below. It only paces, at a fixed rate, whatever the heart does.
+Now go back to the circle. It lives from one thing: the upper wire reports each P wave. A box that no longer listens gets no reports. The next backward P wave comes, and nobody answers. The circle is broken within one beat.
+table: Number | In the loop | With the magnet
+row: Pulse | 130 | 85
+row: Blood pressure | 104/68 mmHg | 122/72 mmHg
+row: Central venous pressure (CVP) | 10 mmHg | 7 mmHg
+row: Cardiac index | 2.4 | 2.8
+row: Mixed venous oxygen saturation (SvO2) | 63% | 70%
+sum: The blood that one beat moves | 2.8 L ÷ 85 = 33 mL for each square meter | It was 18 in the loop. The order of atria and ventricles is right again, and the pause is longer
+Where does the 85 come from? Each maker has chosen a rate of its own. With a full battery it lies between 85 and 100. With an old battery it is lower, so the magnet tells you something about the battery as well.
+
+## How to do it | g4=The box, seen from behind
+Each emergency room has such a magnet. It looks like a thick ring or a small bar. You need no order from a specialist to fetch it, but tell the team before you use it.
+how: Record an EKG with 12 leads first. Later nobody can see the loop again ; Print a strip while you go on. It has to show the moment when the loop breaks ; Explain it to him: "Your heart will slow down in a moment. It does not hurt" ; Feel for the edges of the box under his collarbone ; Lay the magnet flat on top of it ; Look at the strip: signals at a fixed rate, no loop ; Tape the magnet on if you need it for longer
+num: 1.5 minutes | is how long the pacemakers of one maker did not answer to a magnet after somebody had read them out | Tested in 2025 on 8 pacemakers and 15 defibrillators on a bench. If nothing happens, the magnet is not broken. Wait and try again | magtime25
+warn: While the magnet lies there, the box also ignores his own beats. A signal can then fall into a T wave. This rarely does harm, but the pads of a defibrillator should be within reach.
+
+## And when you take it away? | x:ekg/flutv-hide=Small waves in between
+The loop is over, and the box listens again. In most people it stays quiet until the next early beat. But taking the magnet away can itself start a new loop, because for a moment the atria and the ventricles are out of step [pmtmakers15].
+So the magnet is a first aid, and no repair. Until the settings have been changed, he stays on a monitor.
+The magnet also helps to find out who leads. While it lies there, the strip shows what the atria do by themselves. In the picture you see small waves between the beats, in another patient with atrial flutter and without a pacemaker.
+table: Under the magnet you see | Then | After you take it away
+row: Quiet, normal P waves | It was probably a loop | Often quiet, until the next early beat
+row: Many small, fast waves | Atrial flutter or fibrillation, and the box followed it | Fast again at once
+row: P waves at 115 or 120 | A sinus node with a reason to hurry | Fast again at once
+These are hints. In the woman with the slow loop the fast rhythm came back at once, too, because her loop restarted each time [pmtsep26]. The proof is in the memory of the box.
+
+## No magnet at hand | g8=The AV node, the way up
+The circle has a second weak point: the way up through the AV node. If this way is closed for one single lap, the loop is over.
+- <b>Pressing like on the toilet (Valsalva maneuver).</b> It wakes up the vagus nerve, and this nerve slows the AV node. It costs nothing, and he can do it while you look for the magnet.
+- <b>Adenosine.</b> It closes the AV node for a few seconds. In a 30-year-old woman with a transplanted heart 6 mg ended such a loop at 126 beats a minute within 20 seconds [pmtaden94].
+Adenosine needs a warning first: for some seconds he will feel tightness, heat and fear. His box protects him from a long pause, because it paces as soon as nothing comes.
+err: A shock for this rhythm | It hurts, it can damage the box and the wires, and the next early beat starts the loop again | A magnet, and then new settings. A shock is only for a person without a pulse or in deep shock, if the magnet does not help
+err: Amiodarone or a beta blocker as the first step | They work slowly, and they can lengthen the way up. In one man this kept his loop alive [pmtweak21] | Break the loop at the box first
+
+? A 66-year-old man has a defibrillator (ICD) that also paces his heart. He is in an endless loop at 125 beats a minute. Somebody lays a magnet on the device. What will happen? | The magnet | g5=A heart, cut across
++ The loop goes on, and his shocks are off || In a defibrillator the magnet only turns off the search for dangerous rhythms. The pacing does not change, so he needs a programmer and a monitor.
+- The loop ends at once, as in every other device || This is true for a pacemaker. In a defibrillator the magnet does something else.
+- The device gives him a shock within seconds || The magnet does the opposite. While it lies there, no shock will come.
+- The battery is empty within minutes || A magnet hardly uses the battery. It only changes what the device listens to.
+
+? A 73-year-old woman has a pacemaker and a pulse of 130. Under the magnet it falls to 85, and the strip shows many small teeth between the signals, about 280 a minute. When the magnet is taken away, the pulse is 130 again at once. What leads her heart? | The magnet | g9=A heart, cut open
++ Atrial flutter, passed on by the box || The teeth are flutter waves, and they run on under the magnet. The box only follows them as far as its limit allows. She needs a treatment for the flutter.
+- An endless loop through the AV node || In a loop the atria are driven from below. Under the magnet they would be quiet, and no teeth would run on.
+- A healthy sinus node that is only a little fast || A sinus node does not send 280 waves a minute, not even in a child.
+- A broken magnet || It did its work: the pulse fell to 85. It has shown you what hides behind the beats.
+
+# New settings
+## A moment of deafness | x:ekg/ddd-meas=In the right order again
+A programmer is a small computer with a flat head. The specialist lays the head on the box and can read and change every setting, without a cut and without pain.
+The most important setting for him has a long name: <b>postventricular atrial refractory period (PVARP)</b>. In plain words: after each beat of the ventricles the upper wire is deaf for a moment. Whatever happens in the atrium during this time, the box does not answer.
+You see the idea. If the deaf time is longer than the way up, the backward P wave arrives while nobody listens. The loop cannot begin.
+how: The specialist paces the ventricle a little faster than his own rhythm ; The upper wire shows whether a wave comes up, and after what time ; In him it is 0.21 seconds ; The deaf time is set longer than that, with a margin, for example to 0.28 seconds
+And the woman with the slow loop? Her way up took 0.36 seconds, and her deaf time was 0.225 seconds. The wave arrived long after the wire had begun to listen again. With 0.375 seconds the loop ended at once [pmtsep26].
+The picture shows the right order in another patient at about 70: a signal above, a wait of 0.17 seconds, a signal below. In the simulator he is at 70 beats a minute after this step, with 126/74 mmHg and a cardiac index of 2.9.
+sum: The blood that one beat moves now | 2.9 L ÷ 70 = 41 mL for each square meter | It was 18 in the loop, and 33 with the magnet
+
+## The price: a lower ceiling | x:ekg/avb21-still=Every second beat is lost
+Why not make the deaf time very long, to be safe? Because the box then also misses good P waves.
+In one round there are two times in which the upper wire does not listen: while the box waits, and while it is deaf after the beat. If P waves come faster than these two times together, the box hears only every second one. The picture shows what this looks like in a patient whose AV node does the same.
+sum: He, with the example numbers | 0.16 + 0.28 = 0.44 seconds, so 60 ÷ 0.44 = 136 | This lies above his limit of 130. He loses nothing
+sum: The woman, after the change | 0.18 + 0.375 = 0.555 seconds, so 60 ÷ 0.555 = 108 | Above 108 beats a minute she would lose every second beat. She moves little because of her lungs, so this was accepted
+sum: What it feels like | From 108 the pulse falls to 54 within a moment | On a stair this is like a wall
+A 59-year-old man knew exactly this feeling. When his heart reached 140, single beats were lost, and then every second one. His pulse fell to about 75, and his legs stopped. New settings took the wall away [pmtwall25].
+A 78-year-old man plays tennis and trains taekwondo every day. A deaf time above 0.35 seconds would have held him at 110 beats. For him the team chose another way of working, in which the box no longer follows P waves at all [pmtcrash26].
+So there is no best number for everybody. Ask what he does. A retired barber who likes to walk needs more room than somebody who stays in bed.
+
+## The box watches itself | g4p=What the program looks for
+Almost every modern box has a second lock. It counts the fast beats. If they go on and the way up always takes the same time, the box makes itself deaf for one long moment. The loop breaks.
+In him this program was not switched on. That is the second change today.
+How good is it? On a bench the boxes of five makers met two very slow ways up. Some had to be set for it first.
+table: The way up took | Boxes that ended the loop
+row: 0.45 seconds | 4 of 5
+row: 0.55 seconds | 1 of 5
+So the second lock is good for the usual way up of about a quarter of a second, and weak for the rare slow ones [pmtfive26].
+And it has a price as well. It can take a healthy, fast sinus node for a loop, and then it drops a beat on the stairs [pmtrec16].
+
+## Look for the spark | x:ekg/pvc-lad=Early beats
+A loop needs fuel, and it needs a spark. The settings take away the fuel. The spark was his early beat, like the ones in the picture of another patient. Other sparks are known, too [pmtmakers15].
+table: Spark | What to look for | What helps
+row: An early beat of a ventricle | How many there are in a day | In him: count them, look at potassium and magnesium, ask about coffee and sleep
+row: The upper wire gives a signal, and the atrium does not answer | The strength that the wire needs | More strength. If the wire has moved, a new place
+row: The upper wire does not hear a P wave | The size of the signal | Make it listen better
+row: A long wait after the P wave | Programs that save battery by waiting longer | Switch them off when loops come again
+row: Noise from a muscle or a machine | The memory, while he presses his palms together | Make the wire listen a little less
+A medicine is not needed when the box has been set well. But many people take one for another reason, and then it helps to know what it does to the way up.
+num: 76 of 100 | people had no way up any more, or only a slower one, with a beta blocker, amiodarone or a similar medicine | Tested in 1,332 people. Digoxin, verapamil and diltiazem did not do this. In 39 of 100 the way opened again under a medicine that acts like epinephrine | pmtdrug06
+
+## Phones, magnets and a workshop | g3=Two wires below one box
+He asks: "If a magnet can stop my pacemaker, what about my phone?" A good question. A magnet at home could do the same as the one in the emergency room. It would not stop the box, but it would make it work at a fixed rate until the magnet is gone.
+num: 5 mm | is how near a phone had to come to change the box in half of the tests. For tablets and laptops it was 6.5 mm | Magnets for the kitchen or toys had to touch it. Tested in Japan on 13 devices | pmtkit25
+num: 6 inches | is the distance that the US Food and Drug Administration advises between an implant and a phone or a watch | It also says: do not carry the phone in the pocket over the box | fdamag21
+So he may use everything as before. The phone goes into the other pocket, and he holds it to the other ear. The clippers and scissors of his old shop were never a danger.
+tip: Show him the magnet that ended his loop, and let him hold it. Then he knows how big and strong such a magnet is, and what a thin one on the refrigerator can not do.
+
+## When it comes back | g5p=If it runs for weeks
+He goes home on the same day, with new settings. What should he do if the thumping starts again?
+- <b>Sit down and measure.</b> A pulse of exactly 130, again and again, is the old loop. Any other number means something else.
+- <b>Press like on the toilet for 10 to 15 seconds.</b> If it works, the thumping ends in one beat.
+- <b>Call the pacemaker clinic</b> when it goes on, and tell them the time. The box has written it down.
+- <b>Call 911</b> with chest pain, when he gets short of breath, or when he feels that he will faint.
+- <b>No driving</b> until it has stopped.
+Do not wait for weeks. A 60-year-old man came with a loop at 130 and a heart that pushed out only 25 to 30% of its blood with each beat. A week after the loop was gone he had no complaints any more, and his heart became as strong as before [pmtweak21].
+Most boxes can send their memory from home to the clinic at night. In a study with 6,553 people the link had been lost in 14 of 100 [remote25]. So ask once a year whether his is still working.
+
+? A 71-year-old man had such a loop. Since then his deaf time is 0.40 seconds, although his way up takes only 0.20 seconds. On the stairs his strength leaves him from one moment to the next. The memory shows P waves at 116, and only every second one gets an answer. What is the best next step? | New settings | g8=A heart with two wires
++ Shorten the deaf time a little || Then the box hears the fast P waves again. There is room, because his way up is much shorter. Many boxes can also do it by themselves while he moves.
+- Make the deaf time longer || Then the box would miss P waves at an even lower pulse, and the wall would come sooner.
+- Tell him not to climb stairs any more || The box should fit his life. This can be solved with two taps on the programmer.
+- Give him a beta blocker || His sinus node does the right thing on the stairs. It is the box that does not follow.
+
+? He looks at his chest and asks: "So the thing is broken?" What do you answer? | New settings | g9=A heart, cut open
++ "No. It followed its rules, and now it has better ones" || The box answered to a P wave, as it was built to do. The new settings teach it which P waves it should not believe.
+- "Yes, and you will need a new one before long" || The battery, the wires and the box are in order. The settings were the problem.
+- "No, it was only your nerves that played a trick on you" || The memory shows a loop that began with one early beat. He did not imagine it, and he did not cause it.
+- "Better switch it off, then nothing can happen" || His AV node still drops beats from time to time. Without the box he could faint.
+
+# Remember
+## His case in one minute | g1=Remember the loop
+This is how you could tell it to the pacemaker clinic.
+- <b>Who:</b> a 76-year-old man, retired barber, two-chamber pacemaker for five years because of an AV block that comes and goes. High blood pressure.
+- <b>What happened:</b> since 10:42 a pulse of exactly 130, which is his upper rate limit. A pounding heart, no shortness of breath.
+- <b>What we saw:</b> 104/68 mmHg, paced wide beats, an upside-down P wave behind each one, a wave in the neck veins with every beat.
+- <b>What it is:</b> pacemaker-mediated tachycardia, started by one premature ventricular contraction (PVC).
+- <b>What helped:</b> a magnet. Pulse 85, then 122/72 mmHg.
+- <b>What was changed:</b> a longer PVARP, and the program that finds loops is on. Now 70 a minute and 126/74 mmHg.
+- <b>Still open:</b> how many early beats he has in a day, and whether the new setting is long enough for him and short enough for the stairs.
+
+## What to take with you | g1p=The loop has two halves
+- A pulse that sits exactly on a number is a machine's pulse. Ask for the upper rate limit.
+- The loop has two halves: the way up through the AV node, and the wire. Break one, and it is over.
+- A P wave behind each beat and upside down: the wave has come from below.
+- A magnet makes a pacemaker deaf. In a defibrillator it only switches off the shocks.
+- A slow way up makes a slow loop. A rate that never moves is suspicious, also at 110.
+- The word "PMT" in the memory can be wrong. Look at how it began.
+- The deaf time must be longer than his way up, and short enough for his stairs.
+- The box was not broken. It believed a P wave that it should not have believed.
