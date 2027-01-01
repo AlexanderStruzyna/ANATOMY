@@ -1,7 +1,7 @@
 // Study notes per case: how the condition progresses over time (some stages change the 3D heart and monitor),
 // and which drugs to choose or avoid, with the reason. Typical adult teaching content; follow local protocols.
 import {STUDY6} from './scen6.js?v=1224';
-import {STUDY7} from './scen7.js?v=1224';
+import {STUDY7} from './scen7.js?v=1250';
 export const STUDY = {
   ...STUDY6, ...STUDY7,
   normal:{course:[
@@ -121,7 +121,7 @@ export const STUDY = {
 
   hcm:{course:[
     {when:'Adolescence to adulthood', text:'Genetic sarcomere mutation thickens the septum asymmetrically. Diastolic filling becomes stiff.'},
-    {when:'With exertion or dehydration', text:'A smaller, faster-emptying LV pulls the mitral leaflet into the outflow tract (systolic anterior motion): LVOT obstruction and syncope.'},
+    {when:'With exertion or dehydration', text:'In a smaller, faster-emptying LV the stream pushes the mitral leaflet into the outflow tract (systolic anterior motion): LVOT obstruction and syncope.'},
     {when:'Risk', text:'Sudden cardiac death from VT/VF, especially in young athletes; AF and heart failure later.'}],
     use:['Beta-blockers or non-dihydropyridine calcium channel blockers (slow the rate, longer filling)', 'Fluids for hypotension; phenylephrine if pressor needed (raises afterload, keeps the outflow open)', 'Mavacamten (myosin inhibitor) for obstructive HCM; septal myectomy or alcohol ablation'],
     avoid:['Inotropes (dobutamine, epinephrine) and vasodilators (nitrates): they worsen obstruction', 'Diuretics in excess; dehydration', 'Digoxin']},
