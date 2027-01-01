@@ -416,7 +416,7 @@ S.push({id: 'ebsteinvalve', sim: 'heart', own: 1, lv: 'Organ', title: 'Ebstein a
       : n === 3 ? [[hard ? 'When she strains' : 'When she is calm', hard ? rd : g1], ['Right atrium ' + ra + ' mmHg, left atrium ' + la, ra > la + 4 ? rd : wt], [cross + ' of every 100 drops cross the hole', cross > 20 ? rd : am], ['SpO\u2082 ' + sat + '%', sat < 90 ? rd : am]]
       : n === 4 ? [['An air filter belongs on every line', g1], ['A bubble that crosses goes to the brain', rd], ['A clot from a leg vein travels the same way', wt]]
       : [['Leaflets freed and sewn at the true ring', g1], ['Hole closed, big atrium trimmed', g1], ['No blue blood crossing: SpO\u2082 98%', g1]];
-    G.readout(612, 430, 368, rows, 15); }});
+    G.readout(612, 430, 368, G.clean ? rows.slice(0, 3) : rows, 15); }});
 // heart:chb, 84 years: the one bridge between atria and ventricles, how it is lost, and what is left
 S.push({id: 'hisbridge', sim: 'heart', lv: 'Organ', title: 'The only bridge: the His bundle under the aortic valve', zin: 'myo-ap', zout: 'conduct',
   kw: /his bundle|conduction axis|escape rhythm|complete heart block|stokes.?adams|pacemaker wire|dual chamber/i,
@@ -496,7 +496,7 @@ S.push({id: 'hisbridge', sim: 'heart', lv: 'Organ', title: 'The only bridge: the
       : n === 3 ? [['Escape from the right side, low: 34', rd], ['Wide beat, about 3.4 L a minute', am], ['BP 82/50, dizzy and cold', rd], ['Atropine often fails below the node', wt]]
       : n === 4 ? [['No beat at all', rd], ['6 to 8 seconds and he drops', rd], ['Pads on, pace now', am]]
       : [['Atria 82, paced ventricles 82', g1], ['Every P sensed, beat 0.16 s later', wt], ['BP 112/66', g1], ['Wide beat: it starts in one spot', wt]];
-    G.readout(620, 262, 356, rows, 15); }});
+    G.readout(620, 262, 356, G.clean ? rows.slice(0, 3) : rows, 15); }});
 // heart:mob2, 77 years: three ways down, two already gone, and what the last one does
 S.push({id: 'threewires', sim: 'heart', lv: 'Organ', title: 'Three ways down: right branch, front half, back half', zin: 'myo-ap', zout: 'conduct',
   kw: /bundle branch|fascicular|bifascicular|mobitz|trifascicular|left anterior|pacemaker wire/i,
@@ -568,7 +568,7 @@ S.push({id: 'threewires', sim: 'heart', lv: 'Organ', title: 'Three ways down: ri
       : n === 3 ? [['P waves 84, beats 56', rd], ['PR 0.18 s every time, never longer', am], ['Fixed PR plus a dropped beat: below the node', rd], ['BP 96/58', am]]
       : n === 4 ? [['Atria 120, beats 40', rd], ['Faster above, slower below', rd], ['Atropine can make this worse', am]]
       : [['Atria 84, beats 84', g1], ['Two of his own, the third from the wire', wt], ['BP 118/70', g1]];
-    G.readout(620, 300, 356, rows, 15); }});
+    G.readout(620, 300, 356, G.clean ? rows.slice(0, 3) : rows, 15); }});
 // heart:wenck, 59 years: the AV node, its own small artery from the right coronary, and the two things that slow it after a lower heart attack
 S.push({id: 'avnode', sim: 'heart', lv: 'Tissue', title: 'Inside the AV node: adenosine, the vagus, and a wait that grows', zin: 'myo-ap', zout: 'conduct',
   kw: /\bav node|atrioventricular node|wenckebach|mobitz i\b|adenosine|vagal|atropine|aminophylline|theophylline|inferior (mi|infarct)/i,
@@ -647,7 +647,7 @@ S.push({id: 'avnode', sim: 'heart', lv: 'Tissue', title: 'Inside the AV node: ad
       : n === 2 ? [['Vagus on top of the adenosine', am], ['Both end on the same potassium channel', wt], ['Nausea, sweating, slow pulse', am]]
       : n === 3 ? [['P waves 77, beats 58', am], ['Waits 0.20, 0.30, 0.36, then a hole of 1.40 s', rd], ['The wave dies in the node: beats stay narrow', am], ['BP 112/68', wt]]
       : [['Atropine 1 mg, up to 3 mg', g1], ['Aminophylline where atropine is not enough', g1], ['Every P has a beat again, wait 0.16 s', g1], ['It usually goes away in 2 to 3 days', wt]];
-    G.readout(620, 300, 356, rows, 15); }});
+    G.readout(620, 300, 356, G.clean ? rows.slice(0, 3) : rows, 15); }});
 // heart:sss, 79 years: the sinus node wears out, a run of fibrillation holds it down, and the pause that follows
 S.push({id: 'sinusnode', sim: 'heart', lv: 'Tissue', title: 'The sinus node: the clock that wears out', zin: 'myo-ap', zout: 'conduct',
   kw: /sinus node|sick sinus|sinus pause|sinus arrest|tachy.?brady|chronotropic|sinoatrial|atrial lead/i,
@@ -718,7 +718,7 @@ S.push({id: 'sinusnode', sim: 'heart', lv: 'Tissue', title: 'The sinus node: the
       : n === 3 ? [['Pause 5.8 seconds', rd], ['Over 3 s awake counts, 6 s and most faint', rd], ['Caught only by days of monitoring', wt]]
       : n === 4 ? [['Back at about 44, then 70 between spells', am], ['112/68, cardiac index 2.5', wt], ['No drug speeds a worn node', wt]]
       : [['Never below 60 a minute', g1], ['118/70, cardiac index 2.8', g1], ['Box on the right, away from the violin', wt]];
-    G.readout(620, 262, 356, rows, 15); }});
+    G.readout(620, 262, 356, G.clean ? rows.slice(0, 3) : rows, 15); }});
 // heart:tavrchb, 84 years: the new valve frame and the wiring that runs under it
 S.push({id: 'tavrframe', sim: 'heart', lv: 'Organ', title: 'The new valve frame and the wiring under it', zin: 'myo-ap', zout: 'conduct',
   kw: /TAVR|TAVI|aortic valve replacement|membranous septum|bundle of His|new left bundle|pacemaker after|aortic stenosis/i,
@@ -754,7 +754,7 @@ S.push({id: 'tavrframe', sim: 'heart', lv: 'Organ', title: 'The new valve frame 
     c.beginPath(); c.moveTo(198, 4); c.bezierCurveTo(168, 64, 176, 128, 198, RING + 4); c.stroke();
     c.beginPath(); c.moveTo(422, 4); c.bezierCurveTo(452, 64, 444, 128, 420, RING + 4); c.stroke();
     c.strokeStyle = 'rgba(236,206,190,.45)'; c.lineWidth = 4; c.beginPath(); c.moveTo(192, RING); c.lineTo(428, RING); c.stroke(); c.restore();
-    G.label(310, 26, 'To the aorta', 126, 24, {fs: 15, col: '#ffc9bb'});
+    G.label2(310, 26, 'To the aorta', 126, 24, {fs: 15, col: '#ffc9bb'});
     // the wiring on the wall: the His bundle, then the two branches
     const HIS = [[410, 222], [376, 227], [348, 230], [322, 234]],
       LBA = [[322, 234], [288, 268], [248, 340], [214, 428]], LBM = [[322, 234], [300, 286], [284, 370], [276, 456]],
@@ -768,17 +768,17 @@ S.push({id: 'tavrframe', sim: 'heart', lv: 'Organ', title: 'The new valve frame 
     c.save(); c.fillStyle = 'rgba(238,230,212,.55)'; c.beginPath(); c.ellipse(318, 212, 28, 17, -.1, 0, T); c.fill();
     c.strokeStyle = 'rgba(242,234,216,.9)'; c.lineWidth = 2.5; c.stroke();
     c.lineWidth = 2; for (const s of [-1, 1]) { c.beginPath(); c.moveTo(318 + s * 28, 204); c.lineTo(318 + s * 28, 220); c.stroke(); } c.restore();
-    G.label(318, 206, 'Membranous septum: about 5 mm (example)', 30, 112, {fs: 14, col: '#f0e6cc'});
+    (n === 0 ? G.label : G.label2)(318, 206, 'Membranous septum: about 5 mm (example)', 30, 112, {fs: 14, col: '#f0e6cc'});
     c.save(); c.globalAlpha *= .5; cord(RB, true, 7);
     cord([[466, 186], [446, 196], [428, 208], [410, 222]], false, 8);
     c.fillStyle = '#ead9ab'; c.strokeStyle = 'rgba(40,28,16,.5)'; c.lineWidth = 3; c.beginPath(); c.ellipse(480, 180, 22, 14, -.45, 0, T); c.fill(); c.stroke(); c.restore();
-    if (n === 0) G.label(480, 180, 'AV node, behind this wall', 424, 96, {fs: 14, col: '#e6dcc0'}); cord(HIS, false, 9); cord(LBA, lbDead, 7); cord(LBM, lbDead, 7); cord(LBP, lbDead, 7);
+    if (n === 0) G.label2(480, 180, 'AV node, behind this wall', 424, 96, {fs: 14, col: '#e6dcc0'}); cord(HIS, false, 9); cord(LBA, lbDead, 7); cord(LBM, lbDead, 7); cord(LBP, lbDead, 7);
     c.save(); c.lineCap = 'round'; c.strokeStyle = lbDead ? 'rgba(156,150,141,.8)' : 'rgba(242,227,187,.8)'; c.lineWidth = 3;
     for (const L of [LBA, LBM, LBP]) for (let i = 0; i < 4; i++) { const p = G.along(L, .62 + i * .11), d = (i % 2 ? 1 : -1) * (16 + i * 5);
       c.beginPath(); c.moveTo(p[0], p[1]); c.quadraticCurveTo(p[0] + d, p[1] + 16, p[0] + d * 1.3, p[1] + 34); c.stroke(); } c.restore();
-    G.label(404, 330, 'Right branch: blocked for years, behind this wall', 424, 546, {fs: 14, col: '#c8c2b6'});
-    G.label(376, 228, 'Bundle of His, along its lower edge', 30, 152, {fs: 14, col: '#ffe9a0'});
-    G.label(284, 330, lbDead ? 'Left branch: swollen and silent' : 'Left branch: everything she beats with', 26, 424, {fs: 14, col: lbDead ? '#c8c2b6' : '#ffe9a0'});
+    (n === 0 ? G.label : G.label2)(404, 330, 'Right branch: blocked for years, behind this wall', 424, 546, {fs: 14, col: '#c8c2b6'});
+    (n === 0 ? G.label : G.label2)(376, 228, 'Bundle of His, along its lower edge', 30, 152, {fs: 14, col: '#ffe9a0'});
+    (n === 3 ? G.label : G.label2)(284, 330, lbDead ? 'Left branch: swollen and silent' : 'Left branch: everything she beats with', 26, 424, {fs: 14, col: lbDead ? '#c8c2b6' : '#ffe9a0'});
     // the old leaflets, then the frame that flattens them
     const beatU = G.turn('tv_b', rate / 60) % 1, sys = beatU < .34, oq = cl(beatU / .12) * cl((.34 - beatU) / .08);
     if (!frame) { c.save(); c.fillStyle = '#e8dcc0'; c.strokeStyle = '#b8a078'; c.lineWidth = 3;
@@ -787,7 +787,7 @@ S.push({id: 'tavrframe', sim: 'heart', lv: 'Organ', title: 'The new valve frame 
         c.bezierCurveTo(tx + s * 20, ty + 82, hx - s * 52, RING + 14, hx, RING); c.closePath(); c.fill(); c.stroke();
         c.save(); c.strokeStyle = '#fffbe8'; c.lineWidth = 6; c.lineCap = 'round'; c.beginPath(); c.moveTo(tx, ty + 2); c.quadraticCurveTo(tx + s * 22, ty + 76, hx - s * 44, RING + 10); c.stroke(); c.restore(); }
       for (let i = 0; i < 18; i++) { const s = i % 2 ? 1 : -1, u = hash(i) * .78 + .12; G.dot(310 + s * (26 + hash(i + 3) * 70), 86 + u * 96, 4 + hash(i + 7) * 3.5, '#fffbe8', 3, .92); } c.restore();
-      G.label(310, 104, 'Stiff leaflets, calcium, a narrow slot', 180, 56, {fs: 14, col: '#ffe9c0'}); }
+      G.label2(310, 104, 'Stiff leaflets, calcium, a narrow slot', 180, 56, {fs: 14, col: '#ffe9c0'}); }
     if (frame) { const w0 = 22 + op * 82, top = 56 - (1 - op) * 26, bot = RING + 6 * MM - (1 - op) * 42, H = bot - top,
         wAt = y => w0 * (1 - .26 * Math.sin(Math.PI * cl((y - top) / H)));
       c.save();
@@ -867,7 +867,7 @@ S.push({id: 'tavrframe', sim: 'heart', lv: 'Organ', title: 'The new valve frame 
       : n === 2 ? [['Temporary wire out in the evening', wt], ['Still 88 a minute, ECG unchanged', g1], ['Swelling starts where the metal presses', am]]
       : n === 3 ? [['P waves 88, beats 36, no relation', rd], ['84/48, pale and dizzy at breakfast', rd], ['One cell low in the septum keeps her going', am], ['Atropine works above this level, not here', wt]]
       : [['Every P followed 0.16 s later by a beat, 70', g1], ['118/66, the dizziness gone', g1], ['Wide beat: it starts in one spot', wt], ['10 to 20 in 100 need this with this valve', wt]];
-    G.readout(620, 262, 356, rows, 15); }});
+    G.readout(620, 262, 356, G.clean ? rows.slice(0, 3) : rows, 15); }});
 // heart:lyme, 26 years: from a tick on the thigh to the AV node, and back again with antibiotics
 S.push({id: 'lymenode', sim: 'heart', lv: 'Tissue', title: 'From the tick to the AV node', zin: 'myo-ap', zout: 'conduct',
   kw: /lyme|borrelia|tick|erythema migrans|carditis|spirochete|ceftriaxone|doxycycline/i,
@@ -900,8 +900,8 @@ S.push({id: 'lymenode', sim: 'heart', lv: 'Tissue', title: 'From the tick to the
       for (let i = 0; i < 9; i++) { const y = 368 + i * 26; c.beginPath(); c.moveTo(-10, y + 8); c.bezierCurveTo(160, y - 14, 340, y + 20, 624, y - 4); c.stroke(); }
       c.strokeStyle = '#a23c3c'; c.lineWidth = 13; c.beginPath(); c.moveTo(-10, 520); c.bezierCurveTo(180, 542, 380, 498, 624, 524); c.stroke();
       c.strokeStyle = '#d85a52'; c.lineWidth = 7; c.stroke(); c.restore();
-      G.label(96, 396, 'Collagen fibres of the skin', 110, 338, {fs: 14, col: '#ffd9bb'});
-      G.label(470, 516, 'A small vessel', 492, 584, {fs: 14, col: '#ff9a8a'});
+      G.label2(96, 396, 'Collagen fibres of the skin', 110, 338, {fs: 14, col: '#ffd9bb'});
+      G.label2(470, 516, 'A small vessel', 492, 584, {fs: 14, col: '#ff9a8a'});
       // the tick: body, shield, legs, and the barbed mouthpart held in the skin
       c.save(); c.strokeStyle = '#4a3322'; c.lineWidth = 7; c.lineCap = 'round';
       for (let i = 0; i < 8; i++) { const s = i < 4 ? -1 : 1, k = i % 4, x0 = 300 + s * 70, y0 = 150 + k * 30;
@@ -1014,8 +1014,8 @@ S.push({id: 'lymenode', sim: 'heart', lv: 'Tissue', title: 'From the tick to the
       c.save(); c.lineCap = 'round'; c.lineJoin = 'round';
       for (const L of [IN, OUT]) { c.strokeStyle = 'rgba(40,24,12,.4)'; c.lineWidth = 11; c.beginPath(); c.moveTo(L[0][0], L[0][1]); for (const p of L.slice(1)) c.lineTo(p[0], p[1]); c.stroke();
         c.strokeStyle = 'rgba(244,226,176,.75)'; c.lineWidth = 7; c.stroke(); c.strokeStyle = 'rgba(255,250,224,.5)'; c.lineWidth = 2.5; c.stroke(); } c.restore();
-      G.label(120, 230, 'From the atria', 60, 92, {fs: 14, col: '#ffe9a0'});
-      G.label(494, 512, 'On to the ventricles', 470, 566, {fs: 14, col: '#ffe9a0'});
+      G.label2(120, 230, 'From the atria', 60, 92, {fs: 14, col: '#ffe9a0'});
+      G.label2(494, 512, 'On to the ventricles', 470, 566, {fs: 14, col: '#ffe9a0'});
       if (tSec < .08) { const p = G.along(IN, cl(tSec / .08)); G.glow(p[0], p[1], 26, '#ffe88a', .8); G.dot(p[0], p[1], 9, '#fffbe0', 12); }
       else if (!lost && tSec < wait) { const p = [268 + (332 - 268) * cl((tSec - .08) / (wait - .08)), 320 + 60 * cl((tSec - .08) / (wait - .08))];
         G.glow(p[0], p[1], 22, '#ffd37a', .7); G.dot(p[0], p[1], 8, '#fff2c0', 10); }
@@ -1043,7 +1043,7 @@ S.push({id: 'lymenode', sim: 'heart', lv: 'Tissue', title: 'From the tick to the
       : n === 2 ? [['Nothing on the ECG yet, for days', g1], ['They cross a vessel wall in a minute or two', wt], ['Collagen is thick around the node', wt]]
       : n === 3 ? [['P waves 69, pulse 52, beats narrow', am], ['Waits 0.32, 0.38, 0.42, then one is lost', rd], ['112/68, light-headed on the trail', am], ['Block at the node, so atropine can help', wt]]
       : [['A P before every beat again: 72 a minute', g1], ['118/70, cardiac index 2.8', g1], ['IV first, then tablets, two to three weeks', wt], ['No permanent pacemaker: this block goes', g1]];
-    G.readout(620, n >= 3 ? 300 : 262, 356, rows, 15); }});
+    G.readout(620, n >= 3 ? 300 : 262, 356, G.clean ? rows.slice(0, 3) : rows, 15); }});
 // heart:sarcoid, 45 years: clumps of cells in the top of the wall, then scar, then a loop
 S.push({id: 'granuloma', sim: 'heart', lv: 'Tissue', title: 'Clumps in the wall, scar, and a loop', zin: 'myo-ap', zout: 'conduct',
   kw: /sarcoid|granuloma|giant cell|heart block young|scar|ventricular tachycardia|septal scar|ICD upgrade/i,
@@ -1074,9 +1074,9 @@ S.push({id: 'granuloma', sim: 'heart', lv: 'Tissue', title: 'Clumps in the wall,
     c.strokeStyle = 'rgba(255,226,206,.1)'; c.lineWidth = 2;
     for (let i = 0; i < 120; i++) { const x = SX0 + hash(i) * (SX1 - SX0), y = hash(i + 3) * 604; c.beginPath(); c.moveTo(x - 9, y); c.lineTo(x + 9, y); c.stroke(); }
     c.restore(); c.restore();
-    if (n <= 2) G.label(SX0 + 40, 560, 'Muscle of the wall between the ventricles', 180, 584, {fs: 14, col: '#ffd0c0'});
-    G.label(70, 300, 'Left ventricle', 66, 272, {fs: 14, col: '#ff9a8a'});
-    G.label(550, 300, 'Right ventricle', 556, 272, {fs: 14, col: '#ff9a8a'});
+    if (n <= 2) G.label2(SX0 + 40, 560, 'Muscle of the wall between the ventricles', 180, 584, {fs: 14, col: '#ffd0c0'});
+    G.label2(70, 300, 'Left ventricle', 66, 272, {fs: 14, col: '#ff9a8a'});
+    G.label2(550, 300, 'Right ventricle', 556, 272, {fs: 14, col: '#ff9a8a'});
     // the wiring inside the wall
     const HIS = [[306, 40], [302, 96], [298, 140], [296, 186]], SPL = [296, 186],
       LB = [[296, 186], [268, 240], [238, 320], [216, 430]], LB2 = [[296, 186], [244, 226], [200, 286], [176, 378]],
@@ -1086,9 +1086,9 @@ S.push({id: 'granuloma', sim: 'heart', lv: 'Tissue', title: 'Clumps in the wall,
       c.strokeStyle = dead ? '#9c968d' : '#f2e3bb'; c.lineWidth = w; curve(pts); c.stroke();
       if (!dead) { c.strokeStyle = 'rgba(255,250,224,.55)'; c.lineWidth = Math.max(1, w - 4); curve(pts); c.stroke(); } c.restore(); };
     cord(HIS, 11, blocked); cord(LB, 8, blocked); cord(LB2, 7, blocked); cord(RB, 8, blocked);
-    G.label(302, 110, 'Bundle of His', 96, 96, {fs: 14, col: '#ffe9a0'});
-    G.label(214, 420, 'Left branch', 84, 448, {fs: 14, col: '#ffe9a0'});
-    G.label(396, 430, 'Right branch', 470, 452, {fs: 14, col: '#ffe9a0'});
+    (n <= 2 ? G.label : G.label2)(302, 110, 'Bundle of His', 96, 96, {fs: 14, col: '#ffe9a0'});
+    G.label2(214, 420, 'Left branch', 84, 448, {fs: 14, col: '#ffe9a0'});
+    G.label2(396, 430, 'Right branch', 470, 452, {fs: 14, col: '#ffe9a0'});
     // a small vessel through the muscle, with the cells that will build the clumps
     if (n <= 1) { c.save(); c.strokeStyle = '#8e2f32'; c.lineWidth = 20; c.lineCap = 'round';
       c.beginPath(); c.moveTo(SX0 - 20, 470); c.bezierCurveTo(250, 520, 330, 380, SX1 + 20, 360); c.stroke();
@@ -1098,7 +1098,7 @@ S.push({id: 'granuloma', sim: 'heart', lv: 'Tissue', title: 'Clumps in the wall,
         c.save(); c.fillStyle = big ? '#d7c7e8' : '#9fc0e0'; c.strokeStyle = 'rgba(40,40,70,.5)'; c.lineWidth = 2;
         c.beginPath(); c.ellipse(p[0], p[1], big ? 13 : 9, big ? 11 : 8, 0, 0, T); c.fill(); c.stroke();
         c.fillStyle = big ? 'rgba(90,70,120,.7)' : 'rgba(50,70,110,.85)'; c.beginPath(); c.ellipse(p[0] - 2, p[1], big ? 5 : 6, big ? 4 : 5, 0, 0, T); c.fill(); c.restore(); }
-      G.label(300, 450, 'T cells and macrophages passing through', 250, 522, {fs: 14, col: '#cfd8ee'}); }
+      G.label2(300, 450, 'T cells and macrophages passing through', 250, 522, {fs: 14, col: '#cfd8ee'}); }
     // one clump of cells: fused macrophages with their nuclei at the rim, a collar of T cells, nothing in the middle
     const clump = (x, y, r, a) => { c.save(); c.globalAlpha *= a == null ? 1 : a;
       const gd = c.createRadialGradient(x - r * .3, y - r * .3, r * .2, x, y, r); gd.addColorStop(0, '#e9d9ea'); gd.addColorStop(1, '#b49ec0');
@@ -1191,5 +1191,196 @@ S.push({id: 'granuloma', sim: 'heart', lv: 'Tissue', title: 'Clumps in the wall,
       : n === 3 ? [['Steroids calm the clumps', g1], ['Scar does not go away', am], ['PET still active in the septum', am]]
       : n === 4 ? [['176 a minute, wide beats', rd], ['92/60, dizzy in a staff meeting', rd], ['One lap 0.34 s is 176 a minute', am], ['A pacemaker cannot stop this', wt]]
       : [['Synchronized shock, with sedation', wt], ['Back to 78 a minute', g1], ['116/70, the dizziness gone', g1], ['She needs a defibrillator, not a pacemaker', am]];
-    G.readout(620, 262, 356, rows, 15); }});
+    G.readout(620, 262, 356, G.clean ? rows.slice(0, 3) : rows, 15); }});
+// heart:icimyo, 63 years: the brake that was taken off, and what her T cells did with it
+S.push({id: 'tcellbrake', sim: 'heart', lv: 'Tissue', title: 'The brake taken off a T cell', zin: 'myo-ap', zout: 'conduct',
+  kw: /checkpoint|nivolumab|ipilimumab|PD-1|PD-L1|immunotherapy|myocarditis|abatacept|myositis|myasthenia/i,
+  src: [['Checkpoint inhibitor cardiotoxicity, systematic review 2024', P('39172480')],
+    ['Abatacept and ruxolitinib, with screening for respiratory muscle failure, 2023', P('36815259')],
+    ['Myocarditis with myositis and myasthenia overlap, 2021', P('34378270')],
+    ['Immune checkpoints in cardiovascular disease, 2022', P('36263134')],
+    ['Management of the triple M syndrome, 2025', P('40647363')]],
+  steps: [
+    {t: 'How a T cell is normally turned away', d: '<b>What you see:</b> a single T cell touching a heart muscle cell. The T cell is a patrol: it presses its receptor against whatever the other cell is holding up and reads it. Every cell in the body gets checked this way, all day.<br><b>The brake:</b> on the T cell sits a receptor called <b>PD-1</b>. The muscle cell answers by putting out its partner, <b>PD-L1</b>. When the two lock together the T cell is told, in effect, this one is ours, and it lets go and moves on.<br><b>Why the heart needs it:</b> heart muscle cannot be replaced. The checkpoint is how the body keeps its own patrols off a tissue it cannot afford to lose, and stressed or inflamed heart cells put out more PD-L1, not less.<br><b>The same trick in a tumour:</b> melanoma cells learn to hold out PD-L1 too, and that is exactly why they are invisible to the immune system. That is the brake her cancer treatment was designed to take off.'},
+    {t: 'The brake covered, and the T cell stays', d: '<b>What you see:</b> the same touch three weeks after her second infusion. An antibody, <b>nivolumab</b>, is sitting on PD-1. The brake is still there, but it cannot reach PD-L1 any more, so the message never arrives.<br><b>What happens instead:</b> the T cell stays pressed against the muscle cell and does what it is built to do: it empties its granules into the gap. The contents punch holes in the membrane and tell the cell to take itself apart.<br><b>Why her, and why now:</b> two checkpoint drugs were given together (ipilimumab works on a second brake, CTLA-4), and that combination carries the highest risk. Most of these cases start in the first twelve weeks, with a median of about five, and hers began after the second dose.<br><b>The part that makes it dangerous:</b> the same protein that the T cells recognise on the melanoma is also carried by heart muscle and by skeletal muscle. There is nothing foreign in this picture: no virus, no tumour cell. The target is her own muscle.'},
+    {t: 'Between the muscle fibres', d: '<b>What you see:</b> a piece of heart muscle from the wall, fibres lying side by side. T cells and a few macrophages have pushed in between them, and one fibre at a time is dying: the stripes break up and the cell falls apart. The fibres on either side are still working.<br><b>What leaks out:</b> troponin, the protein that sits on the thin filament of the muscle. When a muscle cell breaks open it spills into the small vessel beside it, and that is what the blood test measures: <b>troponin I 9.8 ng/mL</b>.<br><b>The other number:</b> CK 6,400 U/L, which comes mostly from her skeletal muscle. The two together, in someone on immunotherapy, are the whole diagnosis, and a biopsy shows exactly this picture: T cells and macrophages between dying muscle cells.<br><b>The trap:</b> the pumping can still look normal. About half of these patients have a normal ejection fraction on the echo and an MRI that is normal early, while the wiring is already being destroyed.'},
+    {t: 'The same cells in the wiring', d: '<b>What you see:</b> the AV node and the bundle of His, with the same T cells and macrophages in among the conducting cells. These cells are far fewer and far more delicate than working muscle, so the same attack that one fibre of muscle survives stops conduction altogether.<br><b>What the strip shows:</b> her atria carry on at <b>82</b> a minute; nothing gets through; and a spot below the block fires on its own at <b>44</b>, wide, because it starts outside the wiring. Her pressure is <b>92/54</b> and she was dizzy on the stairs.<br><b>Why this block frightens people:</b> it is below the node, in tissue that is being eaten as you watch. It can fail completely without warning, which is why she is on a monitor in intensive care with a temporary pacing wire ready.<br><b>What has to happen the same day:</b> the checkpoint drug stops for good, and high-dose methylprednisolone starts as soon as it is suspected. Every day of delay costs heart muscle, and starting within a day of admission is linked to fewer deaths.'},
+    {t: 'Three muscles, the same attack', d: '<b>What you see:</b> three muscles far from the heart, with the same T cells in them. The muscle that lifts the eyelid, the flexors at the front of the neck, and the diaphragm.<br><b>What she notices:</b> the eyelids sag by evening, combing her hair tires her arms, and she can count only to <b>14</b> in one breath. That last one is not a detail; it is the measurement. Counting in one breath is a bedside guide to how much air she can move, and her negative inspiratory force is <b>-24 cmH2O</b>, which is weak.<br><b>The overlap:</b> myocarditis, myositis and a myasthenia-like weakness often arrive together after these drugs. The eyelids and the swallowing make it look like myasthenia gravis, but it is the same attack on muscle, and her acetylcholine receptor antibody is only weakly positive.<br><b>The warning that is missed:</b> the breathing muscles can fail while the heart is getting better. Her breathing strength is measured twice a day, not once.'},
+    {t: 'Putting a brake back on', d: '<b>What you see:</b> a third cell, the one that presents the target and switches T cells on. It holds out <b>CD80/CD86</b>, and that is the second signal a T cell needs: the receptor alone is not enough to start it. <b>Abatacept</b> is a made-up molecule that covers CD80/CD86 like a cap, so the switch cannot be reached. Without the second signal the T cell goes quiet.<br><b>Where it fits:</b> steroids first, always. When troponin will not fall in one to three days, a second drug is added, and abatacept, often with ruxolitinib, is the one most used. There is no agreed protocol yet; these are the best reports we have.<br><b>What comes back:</b> the inflammation in the node settles and conduction returns: a P wave before every beat at <b>82</b> a minute, <b>118/68</b>, and the dizziness gone.<br><b>What does not come back:</b> the immunotherapy. After a severe case the checkpoint drug is never given again, and that is a real loss for someone with melanoma in her lungs. Steroids are weaned over four to six weeks with troponin checked along the way.'}],
+  draw(G) { const c = G.ctx, T = G.TAU, D = this.D = this.D || {step: -1, at: 0};
+    if (D.step !== G.step) { D.step = G.step; D.at = G.t; } const since = G.t - D.at, n = G.step,
+      cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+    // a T cell: a round cell with a ruffled edge and a big nucleus
+    const tcell = (x, y, r, hot) => { c.save();
+      const gd = c.createRadialGradient(x - r * .3, y - r * .3, r * .2, x, y, r); gd.addColorStop(0, hot ? '#cfe6ff' : '#bcd6ee'); gd.addColorStop(1, hot ? '#7fa8d8' : '#8fb0cc');
+      c.fillStyle = gd; c.beginPath(); for (let i = 0; i <= 30; i++) { const a = i / 30 * T, rr = r * (1 + .07 * Math.sin(a * 7 + x * .1 + G.t * (hot ? 2 : .6)));
+        const px = x + Math.cos(a) * rr, py = y + Math.sin(a) * rr; i ? c.lineTo(px, py) : c.moveTo(px, py); } c.closePath(); c.fill();
+      c.strokeStyle = 'rgba(40,60,90,.6)'; c.lineWidth = 2; c.stroke();
+      c.fillStyle = 'rgba(62,86,128,.85)'; c.beginPath(); c.ellipse(x - r * .12, y, r * .56, r * .5, .3, 0, T); c.fill(); c.restore(); };
+    // a heart muscle cell: a long striped fibre
+    const myo = (x, y, w, h, sick) => { c.save(); c.translate(x, y);
+      const gd = c.createLinearGradient(0, -h / 2, 0, h / 2); gd.addColorStop(0, sick ? '#9a7b72' : '#c4625a'); gd.addColorStop(1, sick ? '#6f554f' : '#8d3a38');
+      const rad = Math.min(w, h) * .3, tall = h > w;
+      c.fillStyle = gd; c.beginPath(); c.moveTo(-w / 2 + rad, -h / 2); c.arcTo(w / 2, -h / 2, w / 2, h / 2, rad); c.arcTo(w / 2, h / 2, -w / 2, h / 2, rad);
+      c.arcTo(-w / 2, h / 2, -w / 2, -h / 2, rad); c.arcTo(-w / 2, -h / 2, w / 2, -h / 2, rad); c.closePath(); c.fill();
+      c.strokeStyle = 'rgba(40,16,16,.6)'; c.lineWidth = 3; c.stroke();
+      c.save(); c.clip();
+      c.strokeStyle = sick ? 'rgba(255,220,200,.16)' : 'rgba(255,214,190,.45)'; c.lineWidth = 3;
+      const span = tall ? h : w, across = tall ? w : h;
+      for (let i = 0; i * 17 < span + 20; i++) { const u = -span / 2 + i * 17 + (sick ? (hash(i) - .5) * 9 : 0), j = sick ? (hash(i + 3) - .5) * 10 : 0;
+        c.beginPath(); if (tall) { c.moveTo(-across / 2, u); c.lineTo(across / 2, u + j); } else { c.moveTo(u, -across / 2); c.lineTo(u + j, across / 2); } c.stroke(); }
+      c.restore(); c.fillStyle = 'rgba(70,24,24,.8)'; c.beginPath(); c.ellipse(0, 0, 16, 11, 0, 0, T); c.fill(); c.restore(); };
+    G.bg('#140e12', '#050306');
+    if (n <= 1 || n === 5) {
+      // the meeting: muscle cell below, T cell above, the receptors between them
+      c.save(); const bgd = c.createLinearGradient(0, 0, 614, 604); bgd.addColorStop(0, '#2a1a22'); bgd.addColorStop(1, '#160d14'); c.fillStyle = bgd; c.fillRect(0, 0, 614, 604); c.restore();
+      const MY = 470, cyc = since % 9, go = n === 0 && cyc > 5.5, away = go ? cl((cyc - 5.5) / 3.5) : 0;
+      myo(300, MY, 560, 150, n === 1 && since > 4);
+      G.label2(300, MY + 60, 'Heart muscle cell', 150, 584, {fs: 14, col: '#ffc9bb'});
+      const tx = 252 + away * 230, ty = 250 - away * 120;
+      tcell(tx, ty, 64, n === 1);
+      G.label(tx, ty - 50, 'T cell', 90, 96, {fs: 15, col: '#bcd6ee'});
+      // the receptor that reads, and the brake beside it
+      c.save(); c.lineCap = 'round'; c.globalAlpha *= 1 - away;
+      c.strokeStyle = '#e8d08a'; c.lineWidth = 7; c.beginPath(); c.moveTo(226, 310); c.lineTo(226, 372); c.moveTo(226, 310); c.lineTo(212, 292); c.moveTo(226, 310); c.lineTo(240, 292); c.stroke();
+      c.strokeStyle = '#f0e0a8'; c.lineWidth = 9; c.beginPath(); c.moveTo(226, 396); c.lineTo(226, MY - 76); c.stroke();
+      c.fillStyle = '#f0e0a8'; c.beginPath(); c.ellipse(226, 388, 16, 10, 0, 0, T); c.fill();
+      // PD-1 on the T cell and PD-L1 on the muscle cell
+      const lock = n === 0 && cyc > 2.6 && !go;
+      c.strokeStyle = lock ? '#7fe0a0' : '#9fd0ff'; c.lineWidth = 8; c.beginPath(); c.moveTo(330, 306); c.lineTo(330, 368); c.stroke();
+      c.fillStyle = lock ? '#7fe0a0' : '#9fd0ff'; c.beginPath(); c.arc(330, 378, 15, 0, T); c.fill();
+      c.strokeStyle = '#ffc06a'; c.lineWidth = 8; c.beginPath(); c.moveTo(330, MY - 76); c.lineTo(330, 414); c.stroke();
+      c.fillStyle = '#ffc06a'; c.beginPath(); c.arc(330, 404, 17, Math.PI * 1.15, Math.PI * 1.85, true); c.lineTo(330 - 17, 404); c.fill();
+      if (lock) { G.glow(330, 392, 34, '#7fe0a0', .8); }
+      c.restore();
+      G.label2(226, 340, 'It reads what the cell holds up', 130, 160, {fs: 14, col: '#f0e0a8'});
+      if (n !== 5) { G.label(330, 330, 'PD-1: the brake', 452, 160, {fs: 14, col: '#9fd0ff'});
+        G.label(330, 420, 'PD-L1: its partner on the muscle cell', 430, 230, {fs: 14, col: '#ffc06a'}); }
+      if (n === 0) { if (cyc > 2.6 && !go) G.text(300, 556, 'The brake locks in: the T cell is told to leave', {fs: 17, col: '#7fe0a0', w: 700});
+        if (go) G.text(300, 556, 'It lets go and moves on', {fs: 17, col: '#9ef7b0', w: 700}); }
+      if (n === 1) { // the antibody sitting on the brake, and the granules going out
+        c.save(); c.strokeStyle = '#7fe8ff'; c.lineWidth = 9; c.lineCap = 'round';
+        c.beginPath(); c.moveTo(330, 318); c.lineTo(330, 300); c.moveTo(330, 300); c.lineTo(310, 278); c.moveTo(330, 300); c.lineTo(350, 278); c.stroke();
+        c.fillStyle = 'rgba(127,232,255,.35)'; c.beginPath(); c.arc(330, 306, 26, 0, T); c.fill(); c.restore();
+        G.label(330, 292, 'Nivolumab sits on the brake', 180, 230, {fs: 14, col: '#7fe8ff'});
+        c.save(); c.strokeStyle = '#ff6a5a'; c.lineWidth = 6; c.lineCap = 'round';
+        c.beginPath(); c.arc(330, 392, 26, 0, T); c.moveTo(312, 374); c.lineTo(348, 410); c.stroke(); c.restore();
+        for (let i = 0; i < 7; i++) { const u = (G.t * .55 + i / 7) % 1, x = 252 + (hash(i) - .5) * 80 + u * 20, y = 314 + u * (MY - 90 - 314);
+          G.dot(x, y, 7, '#ffd37a', 8, .9 - u * .3); }
+        G.text(300, 556, 'The T cell stays, and empties its granules', {fs: 17, col: '#ffb03a', w: 700}); }
+      if (n === 5) { // the cell that switches T cells on, and the cap over its switch
+        c.save(); const px = 500, py = 200;
+        const gd = c.createRadialGradient(px - 16, py - 16, 8, px, py, 74); gd.addColorStop(0, '#e6d8ea'); gd.addColorStop(1, '#b49ec0'); c.fillStyle = gd;
+        c.beginPath(); for (let i = 0; i <= 30; i++) { const a = i / 30 * T, rr = 70 * (1 + .12 * Math.sin(a * 5 + 1)); const qx = px + Math.cos(a) * rr, qy = py + Math.sin(a) * rr; i ? c.lineTo(qx, qy) : c.moveTo(qx, qy); } c.closePath(); c.fill();
+        c.strokeStyle = 'rgba(70,50,80,.6)'; c.lineWidth = 2.5; c.stroke();
+        c.fillStyle = 'rgba(86,62,98,.8)'; c.beginPath(); c.ellipse(px, py, 30, 24, .3, 0, T); c.fill();
+        c.strokeStyle = '#ffc06a'; c.lineWidth = 8; c.lineCap = 'round'; c.beginPath(); c.moveTo(px - 54, py + 46); c.lineTo(px - 86, py + 74); c.stroke();
+        c.fillStyle = '#ffc06a'; c.beginPath(); c.arc(px - 90, py + 78, 14, 0, T); c.fill();
+        const cap = cl((since - 1) / 2.5);
+        if (cap > 0) { c.save(); c.globalAlpha *= cap; c.fillStyle = 'rgba(127,232,255,.8)'; c.beginPath(); c.arc(px - 90, py + 78, 22, 0, T); c.fill();
+          c.strokeStyle = '#bff0ff'; c.lineWidth = 3; c.stroke(); c.restore(); }
+        c.restore();
+        c.save(); c.strokeStyle = '#9fd0ff'; c.lineWidth = 8; c.lineCap = 'round';
+        c.beginPath(); c.moveTo(322, 256); c.lineTo(392, 272); c.stroke(); c.fillStyle = '#9fd0ff'; c.beginPath(); c.arc(398, 274, 13, 0, T); c.fill(); c.restore();
+        G.label(500, 200, 'The cell that switches T cells on', 430, 96, {fs: 14, col: '#e0cfe8'});
+        G.label(358, 262, 'CD28: the T cell needs this second signal', 160, 160, {fs: 14, col: '#9fd0ff'});
+        G.label(410, 278, cl((since - 1) / 2.5) > .5 ? 'Abatacept caps the switch (CD80/86)' : 'The switch: CD80/86', 420, 330, {fs: 14, col: '#7fe8ff'});
+        if (since > 4) G.text(300, 556, 'No second signal: the T cell goes quiet', {fs: 17, col: '#5fe08a', w: 700}); } }
+    if (n === 2) { // muscle fibres with the cells in between, and what leaks into the vessel
+      c.save(); c.fillStyle = '#23141a'; c.fillRect(0, 0, 614, 604); c.restore();
+      for (let i = 0; i < 4; i++) myo(110 + i * 134, 250, 96, 420, i === 2);
+      G.label2(110, 250, 'Working fibres', 96, 96, {fs: 14, col: '#ffc9bb'});
+      G.label(378, 250, 'This one is dying', 430, 96, {fs: 14, col: '#d8c0b4'});
+      for (let i = 0; i < 9; i++) { const x = 176 + (i % 3) * 134 + Math.sin(G.t * .3 + i) * 9, y = 90 + (i % 5) * 92;
+        if (i % 4 === 3) { c.save(); c.fillStyle = '#d7c7e8'; c.strokeStyle = 'rgba(40,40,70,.5)'; c.lineWidth = 2; c.beginPath(); c.ellipse(x, y, 17, 14, 0, 0, T); c.fill(); c.stroke();
+          c.fillStyle = 'rgba(90,70,120,.7)'; c.beginPath(); c.ellipse(x - 3, y, 7, 6, 0, 0, T); c.fill(); c.restore(); }
+        else tcell(x, y, 19, true); }
+      c.save(); c.strokeStyle = '#8e2f32'; c.lineWidth = 34; c.lineCap = 'round'; c.beginPath(); c.moveTo(-10, 530); c.bezierCurveTo(200, 556, 400, 508, 624, 536); c.stroke();
+      c.strokeStyle = '#c4474a'; c.lineWidth = 24; c.stroke(); c.restore();
+      G.label2(120, 532, 'A small vessel', 110, 584, {fs: 14, col: '#ff9a8a'});
+      for (let i = 0; i < 8; i++) { const u = cl(((G.t * .4 + i / 8) % 1) * 1.4), x = 378 + (hash(i) - .5) * 60, y = 430 + u * 110;
+        G.dot(x, y, 6, '#ffd37a', 7, .9 - u * .2); }
+      for (let i = 0; i < 6; i++) { const u = (G.t * .2 + i / 6) % 1; G.dot(u * 640 - 20, 524 + Math.sin(i * 2 + G.t) * 12, 6, '#ffd37a', 6, .8); }
+      G.label(378, 470, 'Troponin leaks out: 9.8', 300, 470, {fs: 14, col: '#ffd37a'}); }
+    if (n === 3) { // the same cells in the node and the bundle
+      c.save(); const tg = c.createLinearGradient(0, 0, 614, 604); tg.addColorStop(0, '#7e3a3c'); tg.addColorStop(1, '#4a1c22'); c.fillStyle = tg; c.fillRect(0, 0, 614, 604);
+      c.strokeStyle = 'rgba(255,200,176,.1)'; c.lineWidth = 6; for (let i = 0; i < 5; i++) { const y = 70 + i * 120; c.beginPath(); c.moveTo(-10, y + 12); c.bezierCurveTo(200, y - 18, 400, y + 26, 624, y - 8); c.stroke(); } c.restore();
+      c.save(); c.translate(250, 250); c.rotate(-.3);
+      const ng = c.createRadialGradient(-30, -16, 8, 0, 0, 170); ng.addColorStop(0, '#f6e6bc'); ng.addColorStop(1, '#c09a64');
+      c.fillStyle = ng; c.beginPath(); c.ellipse(0, 0, 166, 86, 0, 0, T); c.fill(); c.strokeStyle = 'rgba(120,84,40,.8)'; c.lineWidth = 4; c.stroke();
+      for (let i = 0; i < 74; i++) { const a = hash(i) * T, r = Math.sqrt(hash(i + 5)) * .92;
+        c.save(); c.translate(Math.cos(a) * 150 * r, Math.sin(a) * 74 * r); c.rotate(Math.sin(i) * .6);
+        c.fillStyle = G.mix('#fff4d8', '#d2a96e', hash(i + 3)); c.strokeStyle = 'rgba(100,70,34,.55)'; c.lineWidth = 1.1;
+        c.beginPath(); c.ellipse(0, 0, 12, 4.4, 0, 0, T); c.fill(); c.stroke(); c.restore(); } c.restore();
+      const HIS = [[346, 300], [382, 368], [404, 444], [416, 520]];
+      c.save(); c.lineCap = 'round'; c.strokeStyle = 'rgba(30,14,10,.45)'; c.lineWidth = 16;
+      c.beginPath(); c.moveTo(HIS[0][0], HIS[0][1]); for (const p of HIS.slice(1)) c.lineTo(p[0], p[1]); c.stroke();
+      c.strokeStyle = '#f2e3bb'; c.lineWidth = 11; c.stroke(); c.restore();
+      G.label(250, 250, 'The AV node', 130, 96, {fs: 15, col: '#ffe9a0'});
+      G.label(400, 440, 'The bundle of His', 470, 520, {fs: 15, col: '#ffe9a0'});
+      for (let i = 0; i < 12; i++) { const a = hash(i * 3) * T, r = Math.sqrt(hash(i * 5 + 1)) * .95,
+          x = 250 + Math.cos(a) * 150 * r, y = 250 + Math.sin(a) * 80 * r; tcell(x, y, 15, true); }
+      for (let i = 0; i < 4; i++) { const p = G.along(HIS, .2 + i * .22); tcell(p[0] + (hash(i) - .5) * 40, p[1] + (hash(i + 2) - .5) * 26, 14, true); }
+      const u = G.turn('tb_p', 82 / 60) % 1, q = cl(u / .14);
+      if (q < 1) { const p = [120 + q * 110, 180 + q * 40]; G.glow(p[0], p[1], 24, '#ffe88a', .8); G.dot(p[0], p[1], 9, '#fffbe0', 12); }
+      else if (u < .6) { c.save(); c.strokeStyle = '#ff6a5a'; c.lineWidth = 7; c.lineCap = 'round'; const x = 250, y = 250, s = 22;
+        c.beginPath(); c.moveTo(x - s, y - s); c.lineTo(x + s, y + s); c.moveTo(x + s, y - s); c.lineTo(x - s, y + s); c.stroke(); c.restore(); }
+      G.label(160, 200, 'From the atria: 82 a minute', 130, 560, {fs: 14, col: '#ffe9a0'});
+      const eu = G.turn('tb_e', 44 / 60) % 1, eq = cl(eu / .3);
+      G.dot(470, 560, 11, eq < .5 ? '#fff0b0' : '#d8c08a', eq < .5 ? 18 : 4);
+      if (eq < 1) { c.save(); c.globalAlpha *= .4 * (1 - eq); c.strokeStyle = '#ffd37a'; c.lineWidth = 6;
+        for (let i = 0; i < 3; i++) { c.beginPath(); c.arc(470, 560, Math.max(1, eq * 300 - i * 30), 0, T); c.stroke(); } c.restore(); }
+      G.label(470, 560, 'Escape from below: 44, and wide', 380, 584, {fs: 14, col: '#ffcf8a'}); }
+    if (n === 4) { // three muscles, far apart, with the same cells in them
+      c.save(); c.fillStyle = '#23141a'; c.fillRect(0, 0, 614, 604); c.restore();
+      const br = (since % 5) / 5, open = .5 + .5 * Math.sin(G.t * .9);
+      // the eyelid
+      c.save(); c.translate(112, 150); const droop = .3 + .1 * Math.sin(G.t * .5);
+      c.fillStyle = '#f4e6da'; c.beginPath(); c.ellipse(0, 0, 80, 48, 0, 0, T); c.fill();
+      c.save(); c.beginPath(); c.ellipse(0, 0, 80, 48, 0, 0, T); c.clip();
+      c.fillStyle = '#6b4a30'; c.beginPath(); c.arc(0, 4, 28, 0, T); c.fill(); c.fillStyle = '#140d0a'; c.beginPath(); c.arc(0, 4, 12, 0, T); c.fill();
+      c.fillStyle = 'rgba(255,255,255,.5)'; c.beginPath(); c.arc(-9, -5, 5, 0, T); c.fill();
+      const lid = -48 + 96 * droop;
+      c.fillStyle = '#d9b89c'; c.beginPath(); c.moveTo(-84, -52); c.lineTo(84, -52); c.lineTo(84, lid - 8); c.quadraticCurveTo(0, lid + 14, -84, lid - 8); c.closePath(); c.fill();
+      c.strokeStyle = '#6b4633'; c.lineWidth = 4; c.beginPath(); c.moveTo(84, lid - 8); c.quadraticCurveTo(0, lid + 14, -84, lid - 8); c.stroke(); c.restore();
+      c.strokeStyle = '#8a6048'; c.lineWidth = 4; c.beginPath(); c.ellipse(0, 0, 80, 48, 0, 0, T); c.stroke(); c.restore();
+      G.label(112, 202, 'The lid hangs lower by evening', 120, 250, {fs: 14, col: '#ffd9bb'});
+      for (let i = 0; i < 3; i++) tcell(70 + i * 40, 106 + (i % 2) * 18, 13, true);
+      // the neck
+      c.save(); c.translate(300, 150); c.rotate(.5); c.fillStyle = '#b5504a'; c.beginPath(); c.ellipse(0, 0, 34, 94, 0, 0, T); c.fill();
+      c.strokeStyle = 'rgba(40,16,16,.5)'; c.lineWidth = 3; c.stroke();
+      c.save(); c.clip(); c.strokeStyle = 'rgba(255,214,190,.4)'; c.lineWidth = 3;
+      for (let i = 0; i < 12; i++) { const y = -92 + i * 16; c.beginPath(); c.moveTo(-34, y); c.lineTo(34, y + 3); c.stroke(); } c.restore(); c.restore();
+      G.label(310, 200, 'The flexors at the front of the neck', 320, 250, {fs: 14, col: '#ffd9bb'});
+      for (let i = 0; i < 3; i++) tcell(286 + i * 26, 104 + i * 32, 13, true);
+      // the diaphragm
+      c.save(); c.translate(500, 160); c.strokeStyle = '#b5504a'; c.lineWidth = 30; c.lineCap = 'round';
+      c.beginPath(); c.moveTo(-96, 48); c.quadraticCurveTo(0, -74 + br * 22, 96, 48); c.stroke();
+      c.strokeStyle = 'rgba(255,214,190,.35)'; c.lineWidth = 4;
+      for (let i = 0; i < 9; i++) { const u = i / 8, x = -96 + u * 192, y = 48 + (-122 + br * 22) * (1 - (2 * u - 1) * (2 * u - 1)) * .5;
+        c.beginPath(); c.moveTo(x, y - 12); c.lineTo(x, y + 12); c.stroke(); } c.restore();
+      G.label(500, 200, 'The diaphragm', 500, 250, {fs: 14, col: '#ffd9bb'});
+      for (let i = 0; i < 3; i++) tcell(452 + i * 48, 150 + (i % 2) * 22, 13, true);
+      // counting in one breath
+      const k = Math.min(14, Math.floor((since % 9) * 2.6));
+      c.save(); c.fillStyle = 'rgba(12,18,26,.75)'; c.fillRect(70, 330, 470, 150); c.strokeStyle = 'rgba(160,190,220,.4)'; c.lineWidth = 2; c.strokeRect(70, 330, 470, 150); c.restore();
+      G.text(305, 380, 'One breath, counting out loud', {fs: 16, col: '#cfe0ee', w: 600});
+      G.text(305, 430, String(k), {fs: 54, col: k < 14 ? '#ffb03a' : '#ff6a5a', w: 800});
+      G.text(305, 466, k < 14 ? '' : 'and there she has to breathe again', {fs: 15, col: '#ff9a8a', w: 600});
+      G.text(305, 526, 'Healthy is past 25. Hers is 14, with a breathing force of -24 cmH2O', {fs: 15, col: '#cfe0ee', w: 600}); }
+    // her strip
+    const B = [], t0 = G.t - 5;
+    if (n === 3 || n === 4) { const pd = 60 / 82, ed = 60 / 44;
+      for (let k = Math.ceil(t0 / pd); k * pd <= G.t; k++) B.push({t: k * pd, only: 1});
+      for (let k = Math.ceil(t0 / ed); k * ed <= G.t; k++) B.push({t: k * ed, wide: 1}); }
+    else { const pd = 60 / (n === 5 ? 82 : 76); for (let k = Math.ceil(t0 / pd); k * pd <= G.t; k++) B.push({t: k * pd, p: 1}); }
+    G.ecg(620, 44, 356, 180, B.filter(b => b.t > t0 - 1 && b.t <= G.t).sort((a, b) => a.t - b.t),
+      n === 3 || n === 4 ? 'EKG: P waves and wide beats apart' : n === 5 ? 'EKG: a P before every beat again' : 'EKG: normal, before any of this', 0);
+    const rows = n === 0 ? [['Heart cells show PD-L1 when stressed', wt], ['The brake says: this one is ours', g1], ['A melanoma cell learns the same trick', am]]
+      : n === 1 ? [['Second infusion three weeks ago', am], ['Two checkpoint drugs together: the highest risk', rd], ['Most start in the first 12 weeks', wt]]
+      : n === 2 ? [['Troponin I 9.8 ng/mL', rd], ['CK 6,400 U/L from her other muscles', rd], ['Half have a normal ejection fraction', am]]
+      : n === 3 ? [['Atria 82, beats 44 and wide', rd], ['92/54, dizzy on the stairs', rd], ['Below the node: it can stop without warning', am], ['Stop the drug, steroids the same day', wt]]
+      : n === 4 ? [['Counts to 14 in one breath', rd], ['Breathing force -24 cmH2O', rd], ['Measured twice a day, not once', am], ['Breathing can fail while the heart improves', wt]]
+      : [['A P before every beat: 82 a minute', g1], ['118/68, the dizziness gone', g1], ['Steroids first; abatacept if troponin will not fall', wt], ['The checkpoint drug is never given again', am]];
+    G.readout(620, 262, 356, G.clean ? rows.slice(0, 3) : rows, 15); }});
 })();

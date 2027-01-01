@@ -710,6 +710,9 @@
       if (!G.lab || (o.a ?? 1) < .05) return;
       const rw = G._rw; G._rw = false; try { G._label(x, y, text, tx, ty, o); } finally { G._rw = rw; }
     };
+    // a second-rank label (2027-01-01): left out on a narrow stage, where five or six labels cover the part that matters.
+    // Use it for the words that name the background anatomy, and plain G.label for what is new in this step.
+    G.label2 = (x, y, text, tx, ty, o = {}) => { if (!G.clean) G.label(x, y, text, tx, ty, o); };
     // Small screens: the 1000 x 600 picture is drawn at well under half size on a phone, so the player can grow the words
     // (G.ts, set from the real canvas size). Words never run past the edge of the picture.
     G.ts = 1;
@@ -1017,7 +1020,7 @@ border:1px solid #3a5566;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.6
 #cvpan .ctl .dots{display:flex;gap:4px;flex:1;justify-content:center;min-width:60px}
 #cvpan .ctl .dots i{width:9px;height:9px;border-radius:50%;background:#2a3d4a;cursor:pointer}#cvpan .ctl .dots i.on{background:#7fd6e8}#cvpan .ctl .dots i.done{background:#3f7f90}
 #cvpan .nar{padding:8px 11px 11px;overflow-y:auto;max-height:34%;flex:none;border-top:1px solid #1e2d38;overscroll-behavior:contain}
-#cvpan .nar .cap.on{display:flex;flex-direction:column;gap:2px;font-weight:600;background:rgba(5,10,14,.7);border-left:3px solid #3a5566;border-radius:4px;padding:6px 9px;margin:0 0 8px}
+#cvpan .nar .cap.on{display:flex;flex-direction:column;gap:1px;font-weight:600;font-size:12.8px;line-height:1.3;background:rgba(5,10,14,.7);border-left:3px solid #3a5566;border-radius:4px;padding:5px 8px;margin:0 0 7px}
 #cvpan .nar b{color:#7fd6e8;font-size:15px}#cvpan .nar p{margin:4px 0 0}
 #cvpan .nar .pa{margin:0 0 9px}#cvpan .nar table{width:100%;border-collapse:collapse;margin:2px 0 11px;font-size:.95em;line-height:1.35}#cvpan .nar th,#cvpan .nar td{text-align:left;vertical-align:top;padding:5px 8px 5px 0;border-bottom:1px solid #2a3d4a;font-weight:400;overflow-wrap:break-word}#cvpan .nar thead th{color:#9fb3c2;font-size:.92em;border-bottom-color:#4a6272}#cvpan .nar tbody th{font-weight:600;color:#f0f6fa}
 @media(min-width:1000px){#cvpan.side:not(.winbig){display:none;grid-template-columns:minmax(0,1fr) minmax(300px,39%);grid-template-rows:auto minmax(0,1fr) auto}#cvpan.side.on:not(.winbig){display:grid}#cvpan.side:not(.winbig)>.hd{grid-column:1/3}#cvpan.side:not(.winbig)>.cvw{grid-column:1;grid-row:2;min-height:0}#cvpan.side:not(.winbig)>.ctl{grid-column:1;grid-row:3}#cvpan.side:not(.winbig)>.nar{grid-column:2;grid-row:2/4;max-height:none;min-height:0;border-top:0;border-left:1px solid #1e2d38}}
