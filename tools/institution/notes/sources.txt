@@ -1053,3 +1053,40 @@ arvcmind12 | James, living with ARVC and an ICD, 86 people (Circ Cardiovasc Gene
 arvcfam25 | Family checks with a PKP2 change, 295 relatives (Circulation 2025) | https://pubmed.ncbi.nlm.nih.gov/40525281/
 arvcpreg26 | Pregnancy in arrhythmogenic cardiomyopathy (J Cardiovasc Med 2026) | https://pubmed.ncbi.nlm.nih.gov/42065946/
 arvcgene26 | Gasperetti, gene therapy for arrhythmogenic cardiomyopathy, a review (Heart Rhythm 2026) | https://pubmed.ncbi.nlm.nih.gov/41933628/
+paraaut84 | Akerstrom, the parathyroid glands in 503 autopsies (Surgery 1984) | https://pubmed.ncbi.nlm.nih.gov/6691181/
+paraart25 | Melo, the arteries of 110 parathyroid glands (Surg Radiol Anat 2025) | https://pubmed.ncbi.nlm.nih.gov/40970952/
+pthhl99 | Libutti, how fast PTH leaves the blood, 45 people (Surgery 1999) | https://pubmed.ncbi.nlm.nih.gov/10598200/
+hypopata18 | American Thyroid Association, statement on hypoparathyroidism after surgery (Thyroid 2018) | https://pubmed.ncbi.nlm.nih.gov/29848235/
+hypopgl22 | International guideline on hypoparathyroidism (J Bone Miner Res 2022) | https://pubmed.ncbi.nlm.nih.gov/36054621/
+hypopr21 | Qiu, hypoparathyroidism after 1,749 thyroid operations (BMC Surg 2021) | https://pubmed.ncbi.nlm.nih.gov/34474672/
+hypswe21 | Anneback, all thyroid operations for harmless disease in Sweden, 7,852 people (Ann Surg 2021) | https://pubmed.ncbi.nlm.nih.gov/32032086/
+hypmor20 | Bergenfelz, illness after lasting hypoparathyroidism, 4,828 people (Surgery 2020) | https://pubmed.ncbi.nlm.nih.gov/31570150/
+hypreg26 | Registry of 522 people with lasting hypoparathyroidism (Endocr Pract 2026) | https://pubmed.ncbi.nlm.nih.gov/42822596/
+undpth26 | Liu, recovery after an undetectable PTH, 129 people (Gland Surg 2026) | https://pubmed.ncbi.nlm.nih.gov/43135908/
+hyposoc19 | Society for Endocrinology, emergency guidance on low calcium (Endocr Connect 2019) | https://pubmed.ncbi.nlm.nih.gov/32022081/
+cagluc26 | Calcium gluconate injection 10%, US label, 2026 | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0522051a-d044-4cee-acbc-378a607b4855
+cachlo87 | Cote, calcium chloride and calcium gluconate compared (Anesthesiology 1987) | https://pubmed.ncbi.nlm.nih.gov/3565811/
+calcit26 | Calcitriol capsules, US label, 2026 | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ff8aa12c-e6de-4d9c-aaa8-f9528a578c35
+yorvi26 | Palopegteriparatide (Yorvipath), US label, 2026 | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a1fa23fd-c434-443e-9a17-5750578c8602
+pathwy23 | PaTHway trial, palopegteriparatide for 26 weeks, 84 people (J Bone Miner Res 2023) | https://pubmed.ncbi.nlm.nih.gov/36271471/
+pathwy26 | PaTHway trial after 3.5 years (J Clin Endocrinol Metab 2026) | https://pubmed.ncbi.nlm.nih.gov/42935168/
+omeplab26 | Omeprazole capsules, US label, 2026 | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0fb314cb-6291-422c-98ff-24d8449992f6
+levolab26 | Levothyroxine tablets, US label, 2026 | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8849620a-5e8d-4031-884f-9a2817b050f2
+calevo01 | Singh, calcium carbonate and the uptake of levothyroxine, 7 volunteers (Thyroid 2001) | https://pubmed.ncbi.nlm.nih.gov/11716045/
+ppica25 | Rossip, acid blockers and low calcium after thyroid surgery, 33,309 people (Laryngoscope Investig Otolaryngol 2025) | https://pubmed.ncbi.nlm.nih.gov/40416776/
+ppica21 | Gerges, acid blockers and complaints from low calcium, 371 people (Laryngoscope Investig Otolaryngol 2021) | https://pubmed.ncbi.nlm.nih.gov/33614944/
+vitdpre26 | Al Maawali, vitamin D before thyroid surgery, 210 people (J Laryngol Otol 2026) | https://pubmed.ncbi.nlm.nih.gov/41347514/
+mgpth07 | Iwasaki, PTH before and after magnesium in one patient (J Endocrinol Invest 2007) | https://pubmed.ncbi.nlm.nih.gov/17646727/
+nerveca57 | Frankenhaeuser and Hodgkin, calcium and the nerve fiber of the squid (J Physiol 1957) | https://pubmed.ncbi.nlm.nih.gov/13449874/
+nerveca21 | Martiszus, low calcium and nerve cells of the mouse (eLife 2021) | https://pubmed.ncbi.nlm.nih.gov/33973519/
+chvos16 | Hujoel, calcium and the Chvostek sign in 3,434 people (Neurol Clin Pract 2016) | https://pubmed.ncbi.nlm.nih.gov/29443134/
+casthro15 | Joosen, spasm of the vocal cords from low calcium (J Emerg Med 2015) | https://pubmed.ncbi.nlm.nih.gov/25453856/
+castrid10 | Buyukcam, two years of noisy breathing from low calcium (Int J Emerg Med 2010) | https://pubmed.ncbi.nlm.nih.gov/21373324/
+hemca27 | Karneris, bleeding in the neck and low calcium, 53,091 thyroid operations (Surgery 2027) | https://pubmed.ncbi.nlm.nih.gov/42791097/
+hvent95 | Stadler, blood salts during fast breathing, 10 volunteers (Praxis 1995) | https://pubmed.ncbi.nlm.nih.gov/7701171/
+cdi19 | Morales, how calcium closes its own gate in heart cells (J Gen Physiol 2019) | https://pubmed.ncbi.nlm.nih.gov/30814137/
+catmod20 | Bartolucci, a model of the human heart cell and calcium (Front Physiol 2020) | https://pubmed.ncbi.nlm.nih.gov/32351400/
+castalt22 | Liu, long ST segment and torsades from low calcium (Ann Noninvasive Electrocardiol 2022) | https://pubmed.ncbi.nlm.nih.gov/35146844/
+pace19 | PACE study, blood salts and the QT interval in 330 people on dialysis (BMC Nephrol 2019) | https://pubmed.ncbi.nlm.nih.gov/30999887/
+singer15 | Randolph, thyroid surgery in 27 professional singers and speakers (Thyroid 2015) | https://pubmed.ncbi.nlm.nih.gov/25790153/
+highv21 | Huang, high notes after thyroid surgery, 775 people (Front Endocrinol 2021) | https://pubmed.ncbi.nlm.nih.gov/34867830/
