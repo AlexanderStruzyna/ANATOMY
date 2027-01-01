@@ -417,4 +417,84 @@ S.push({id: 'ebsteinvalve', sim: 'heart', own: 1, lv: 'Organ', title: 'Ebstein a
       : n === 4 ? [['An air filter belongs on every line', g1], ['A bubble that crosses goes to the brain', rd], ['A clot from a leg vein travels the same way', wt]]
       : [['Leaflets freed and sewn at the true ring', g1], ['Hole closed, big atrium trimmed', g1], ['No blue blood crossing: SpO\u2082 98%', g1]];
     G.readout(612, 430, 368, rows, 15); }});
+// heart:chb, 84 years: the one bridge between atria and ventricles, how it is lost, and what is left
+S.push({id: 'hisbridge', sim: 'heart', lv: 'Organ', title: 'The only bridge: the His bundle under the aortic valve', zin: 'myo-ap', zout: 'conduct',
+  kw: /his bundle|conduction axis|escape rhythm|complete heart block|stokes.?adams|pacemaker wire|dual chamber/i,
+  src: [['ACC/AHA/HRS bradycardia and conduction delay guideline, 2018', P('30412709')],
+    ['The septal atrioventricular junction region, imaging review 2016', P('27740897')],
+    ['Escape rhythms in complete heart block, 2026', M('12873679')],
+    ['AHA adult advanced life support guideline, 2025', P('41122884')]],
+  steps: [
+    {t: 'One bridge, right under the aortic valve', d: '<b>What you see:</b> the muscle of the atria and the muscle of the ventricles are separated by a ring of fibrous tissue that carries no signal. Only one strand of cells crosses it: the <b>His bundle</b>. It leaves the AV node, pierces the membranous part of the septum <b>directly under the aortic valve</b>, runs a centimeter along the crest of the septum and then splits into a right branch and a left one, which itself fans out into a front and a back half.<br><b>Why that spot matters:</b> the bundle lies a few millimeters from the aortic and the tricuspid valve, which is why valve surgery, TAVR and an abscess there can all cut it.<br><b>The numbers here:</b> his atria fire 82 times a minute, each beat waits 0.16 s in the node, and the ventricles answer 82 times. The beat is narrow, because the wires deliver the signal everywhere at almost the same moment.'},
+    {t: 'Calcium and scar take the first branch', d: '<b>What you see:</b> pale lumps of calcium and scar in the skeleton of the heart, right where the bundle and its branches run. Over decades the fibrous ring stiffens and grows into the wires beside it.<br><b>What it does first:</b> the <b>right branch</b> is thin and alone in the right ventricle, so it usually goes first. The signal then has to cross from left to right through ordinary muscle, which is slow: the beat becomes <b>wide</b>, 0.12 s or more.<br><b>At the bedside:</b> nothing is felt. An ECG taken for another reason shows a right bundle branch block, often with one half of the left branch gone as well.<br><b>Why it is a warning:</b> two of the three ways down are already lost. Everything now depends on the last half branch.'},
+    {t: 'The last branch fails: nothing gets through', d: '<b>What you see:</b> the wave from the atria reaches the bundle and stops at the scar. The red cross is where it dies. Above it the atria go on at <b>82 a minute</b>, undisturbed; below it, silence.<br><b>On the ECG:</b> P waves march through at their own pace and have no relation to what the ventricles do. This is <b>complete (third degree) block</b>.<br><b>How to recognize it in seconds:</b> the distance from P to P is regular, the distance from beat to beat is regular, and the distance between a P and the next beat changes all the time.<br><b>What it is not:</b> a slow pulse with a P wave before every beat is only sinus bradycardia. The test is whether the P waves keep their own rhythm through the beats.'},
+    {t: 'A cell deep in the wall takes over at 34', d: '<b>What you see:</b> a single cell far down in the wall of the left ventricle starts to fire on its own. Every heart muscle cell can do this, but the lower the cell sits, the slower and the less reliable it is: cells near the AV node manage 40 to 60 a minute, cells down here only <b>20 to 40</b>.<br><b>Why the beat is wide and late:</b> the signal does not use the wires at all. It creeps from cell to cell through ordinary muscle, so the two ventricles squeeze one after the other instead of together.<br><b>What it costs him:</b> 34 beats a minute with fuller beats gives roughly 3.4 liters a minute instead of 5. His pressure is 82/50, he is dizzy, cold and slow to answer.<br><b>Why atropine often fails:</b> atropine works on the AV node. This block is below it, and this escape source does not listen to the vagus nerve at all.'},
+    {t: 'The escape source stops: seven seconds', d: '<b>What you see:</b> the escape cell falls silent. The atria carry on, the ventricles do nothing, and the clock runs. After <b>6 to 8 seconds</b> without a beat the brain has used up its oxygen and he drops where he stands. This is a Stokes-Adams attack.<br><b>Why he comes round:</b> lying flat, blood reaches the head again and the escape source usually restarts, so he wakes within seconds, often with no warning of the next one.<br><b>What has to happen now:</b> pads on the chest, pacing started, atropine tried but not waited for, and a temporary wire or a permanent pacemaker without delay. An escape rhythm this low can stop for good.<br><b>What not to give:</b> beta blockers, diltiazem, verapamil and digoxin. Check the potassium and the drug list first, because a reversible cause changes the plan.'},
+    {t: 'Two wires: 82 for 82', d: '<b>What you see:</b> two leads through a vein from the shoulder. One tip sits in the right atrium, the other at the tip of the right ventricle. The upper one <b>listens</b>. Each time his own P wave arrives, the device waits 0.16 s, exactly the pause the AV node used to make, and then fires the lower wire.<br><b>Why not simply pace at a fixed rate:</b> because his sinus node is healthy. Following it keeps the atrium and the ventricle in step and lets his rate rise when he walks. At rest that means 82 P waves and 82 beats.<br><b>Why the beat is still wide:</b> the signal starts in one spot in the right ventricle and spreads through muscle, like the escape beat did. Pressure and mind recover anyway: 112/66.<br><b>What to check afterwards:</b> a wide beat after every spike, a pulse you can feel with each one, and a chest X-ray for the position of the leads.'}],
+  draw(G) { const c = G.ctx, T = G.TAU, D = this.D = this.D || {step: -1, at: 0};
+    if (D.step !== G.step) { D.step = G.step; D.at = G.t; } const since = G.t - D.at, n = G.step, cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+    G.bg('#1b1014', '#050307');
+    const pd = 60 / 82, ed = 60 / 34, pace = n === 5, live = n <= 1 || pace, rbDead = n >= 1, allDead = n >= 2,
+      quiet = n === 4 ? (since % 9.5) < 7 : false, esc = (n === 2 && since > 3) || n === 3 || (n === 4 && !quiet),
+      u = (G.turn('hb_a', 1 / pd)) % 1, eu = (G.turn('hb_e', 1 / ed)) % 1, trav = cl((u - .1) / .26);
+    const HIS = [[400, 182], [364, 204], [342, 244], [330, 292]], RB = [[330, 292], [354, 330], [366, 400], [378, 466], [400, 516]],
+      LBA = [[330, 292], [296, 306], [262, 316], [222, 332]], LBP = [[330, 292], [294, 330], [272, 410], [250, 470]], LBS = [[330, 292], [300, 350], [286, 440], [284, 512]],
+      SCAR = G.along(HIS, .8), ECC = [152, 466];
+    // the ventricles in section: muscle, then the two cavities, with the septum left standing between them
+    c.save(); const mg = c.createLinearGradient(60, 120, 520, 560); mg.addColorStop(0, '#9c3a42'); mg.addColorStop(.6, '#7e2f37'); mg.addColorStop(1, '#5a1b21');
+    c.fillStyle = mg; c.beginPath(); c.moveTo(262, 140); c.bezierCurveTo(96, 168, 54, 384, 196, 532); c.bezierCurveTo(258, 576, 396, 572, 446, 512); c.bezierCurveTo(520, 420, 498, 214, 404, 156); c.closePath(); c.fill();
+    c.fillStyle = '#44101a'; c.beginPath(); c.ellipse(176, 372, 84, 152, .06, 0, T); c.fill(); c.beginPath(); c.ellipse(432, 362, 54, 126, -.08, 0, T); c.fill();
+    c.strokeStyle = 'rgba(255,190,170,.18)'; c.lineWidth = 2; for (let i = 0; i < 7; i++) { c.beginPath(); c.moveTo(108 + i * 5, 300 + i * 34); c.quadraticCurveTo(200, 340 + i * 30, 252 - i * 4, 300 + i * 32); c.stroke(); } c.restore();
+    // right atrium above, with the sinus node, and the ring of fibrous tissue that carries no signal
+    c.save(); c.fillStyle = '#8e3038'; c.beginPath(); c.ellipse(452, 116, 96, 58, -.12, 0, T); c.fill(); c.fillStyle = '#4e1018'; c.beginPath(); c.ellipse(452, 116, 84, 46, -.12, 0, T); c.fill(); c.restore();
+    c.save(); c.strokeStyle = '#e8dcc8'; c.lineWidth = 13; c.lineCap = 'round'; c.beginPath(); c.moveTo(250, 168); c.quadraticCurveTo(360, 196, 462, 172); c.stroke(); c.restore();
+    G.label(300, 176, 'Fibrous ring: carries no signal', 140, 126, {fs: 15, col: '#e8dcc8'});
+    // the aortic valve sits right on top of the bundle
+    c.save(); c.translate(330, 126); c.fillStyle = '#c96a70'; c.beginPath(); c.ellipse(0, 0, 46, 22, 0, 0, T); c.fill(); c.fillStyle = '#f2e0cc';
+    for (let i = -1; i < 2; i++) { c.beginPath(); c.moveTo(i * 30 - 14, -4); c.quadraticCurveTo(i * 30, 20, i * 30 + 14, -4); c.closePath(); c.fill(); } c.restore();
+    G.label(330, 126, 'Aortic valve', 208, 74, {fs: 15, col: '#ffd9c8'});
+    // the wires: gold where they work, grey where scar has taken them
+    const cord = (P, dead, w = 7) => { c.save(); c.strokeStyle = dead ? '#8b8178' : '#f2c450'; c.lineWidth = w; c.lineJoin = c.lineCap = 'round'; if (!dead) { c.shadowColor = 'rgba(242,196,80,.8)'; c.shadowBlur = 10; }
+      c.beginPath(); c.moveTo(P[0][0], P[0][1]); for (let i = 1; i < P.length; i++) c.lineTo(P[i][0], P[i][1]); c.stroke();
+      const e = P[P.length - 1]; for (let i = 0; i < 3; i++) { const a = -.7 + i * .7; c.lineWidth = w * .45; c.beginPath(); c.moveTo(e[0], e[1]); c.lineTo(e[0] + Math.cos(a) * 26 * (P === RB ? 1 : -1), e[1] + Math.sin(a) * 26 + 10); c.stroke(); } c.restore(); };
+    cord(HIS, allDead && false, 9); cord(LBA, allDead); cord(LBP, allDead); cord(LBS, allDead); cord(RB, rbDead);
+    G.dot(400, 182, 11, '#ffd77a', 9); G.label(400, 182, 'AV node', 478, 66, {fs: 15, col: '#ffd7a8'});
+    G.dot(520, 92, 9, '#ffe9a0', 8); G.label(520, 92, 'Sinus node: 82 a minute', 430, 26, {fs: 15, col: '#ffe9a0'});
+    if (n === 0) { G.label(G.along(HIS, .55)[0], G.along(HIS, .55)[1], 'His bundle', 470, 236, {fs: 16, col: '#ffe0a0'}); G.label(250, 470, 'Left branch: front and back half', 96, 556, {fs: 15, col: '#ffe0a0'}); G.label(378, 466, 'Right branch', 468, 520, {fs: 15, col: '#ffe0a0'}); }
+    // calcium and scar in the skeleton, from step 1 on
+    if (n >= 1) { c.save(); for (let i = 0; i < 9; i++) { const q = .5 + i * .06, P = i < 5 ? HIS : RB, [x, y] = G.along(P, i < 5 ? q : (i - 5) * .12 + .05), s = 7 + hash(i * 3) * 9;
+      c.fillStyle = i % 2 ? '#f4eedd' : '#ddd2b8'; c.strokeStyle = 'rgba(120,108,88,.7)'; c.lineWidth = 1.4; G.blobPath(x + (hash(i) - .5) * 10, y + (hash(i + 7) - .5) * 10, s, s * .8, i, .2); c.fill(); c.stroke(); } c.restore();
+      G.label(SCAR[0], SCAR[1], 'Calcium and scar', 442, 296, {fs: 15, col: '#efe6d2'}); }
+    // the wave on its way down, or the red cross where it dies
+    if (live && trav > 0 && trav < 1) { const sp = (x, y) => { G.glow(x, y, 26, '#fff0b0', .7); G.dot(x, y, 9, '#fffbe8', 10); };
+      if (trav < .45) { const [x, y] = G.along(HIS, trav / .45); sp(x, y); } else { const q = (trav - .45) / .55; for (const P of [LBA, LBP, LBS, ...(rbDead ? [] : [RB])]) { const [x, y] = G.along(P, q); sp(x, y); } if (rbDead) { const [x, y] = G.along(RB, q * .7); G.glow(x, y, 20, '#ff9a6a', .4); } } }
+    if (allDead && !pace) { const w2 = cl((u - .1) / .18); if (w2 > 0 && w2 < 1) { const [x, y] = G.along(HIS, w2 * .8); G.glow(x, y, 24, '#fff0b0', .6); G.dot(x, y, 9, '#fffbe8', 10); }
+      c.save(); for (const [lw, col] of [[13, '#4a0a0a'], [8, '#ff5a4a']]) { c.strokeStyle = col; c.lineWidth = lw; c.beginPath(); c.moveTo(SCAR[0] - 22, SCAR[1] - 18); c.lineTo(SCAR[0] + 22, SCAR[1] + 18); c.moveTo(SCAR[0] + 22, SCAR[1] - 18); c.lineTo(SCAR[0] - 22, SCAR[1] + 18); c.stroke(); } c.restore();
+      G.label(SCAR[0], SCAR[1] + 30, 'The wave dies here', 430, 362, {fs: 16, col: '#ff9a8a'}); }
+    // the escape cell deep in the wall, and its slow wave through plain muscle
+    if (esc) { const r = eu * 300; G.dot(ECC[0], ECC[1], 13, '#ffd77a', 12 * (1 - eu));
+      c.save(); c.globalAlpha *= .5 * (1 - eu); c.strokeStyle = '#ffc060'; c.lineWidth = 5; for (let i = 0; i < 3; i++) { c.beginPath(); c.arc(ECC[0], ECC[1], Math.max(1, r - i * 26), -1.1, 1.5); c.stroke(); } c.restore();
+      G.label(ECC[0], ECC[1], n === 4 ? 'The escape cell: now silent' : 'One cell fires on its own: 34 a minute', 120, 556, {fs: 15, col: '#ffcf8a'}); }
+    if (n === 4 && quiet) { const s = since % 9.5; c.save(); c.globalAlpha *= cl(s / 1.5); G.text(176, 372, s.toFixed(1) + ' s', {fs: 46, w: 800, col: s > 5 ? '#ff6a5a' : '#ffb03a'}); G.text(176, 414, 'without a beat', {fs: 17, col: '#ffd0c0'}); c.restore(); }
+    // two pacemaker wires from the vein above
+    if (pace) { const AL = [[528, 10], [506, 62], [486, 104], [466, 126], [452, 110]], VL = [[512, 8], [486, 70], [458, 130], [444, 196], [440, 270], [430, 352], [418, 444], [406, 494]];
+      for (const P of [VL, AL]) G.duct(P, 3.5, {wall: '#c2cedа'.replace('а', 'a'), lum: '#66707a', wt: 2});
+      const sensed = u > .02 && u < .1, fire = u > .24 && u < .3;
+      G.dot(452, 110, 9, sensed ? '#7fe8ff' : '#9fb3c2', sensed ? 14 : 4); G.dot(406, 496, 9, fire ? '#ffffff' : '#9fb3c2', fire ? 16 : 4);
+      if (fire) { c.save(); c.globalAlpha *= .6; c.strokeStyle = '#eaf6ff'; c.lineWidth = 5; c.beginPath(); c.arc(406, 496, 30 + (u - .24) * 700, -2.6, .8); c.stroke(); c.restore(); }
+      G.label(452, 110, 'Upper wire: listens for his own P wave', 318, 180, {fs: 15, col: '#a9e4f6'});
+      G.label(406, 496, 'Lower wire: makes the beat 0.16 s later', 470, 562, {fs: 15, col: '#a9e4f6'}); }
+    // his strip, built from what the picture is doing
+    const B = [], t0 = G.t - 5;
+    for (let k = Math.ceil(t0 / pd); k * pd <= G.t; k++) { const t = k * pd;
+      if (live) B.push({t: t + (pace ? .16 : n === 1 ? .2 : .16), p: 1, wide: n >= 1 ? 1 : 0, spike: pace ? 1 : 0}); else B.push({t, only: 1}); }
+    if (allDead && !pace) for (let k = Math.ceil(t0 / ed); k * ed <= G.t; k++) { const t = k * ed; const act = n === 4 ? ((t - D.at) % 9.5) >= 7 : (n === 2 ? t - D.at > 3 : true); if (act) B.push({t, wide: 1}); }
+    G.ecg(620, 44, 356, 180, B, n === 0 ? 'EKG: a narrow beat after every P' : n === 1 ? 'EKG: same rhythm, wide beat' : n === 5 ? 'EKG: a spike, then a wide beat, after every P' : 'EKG: P waves go their own way');
+    const rows = n === 0 ? [['Atria 82, ventricles 82', g1], ['Waits 0.16 s in the AV node', wt], ['Narrow beat: the wires did the work', g1]]
+      : n === 1 ? [['Right branch gone: beat 0.13 s wide', am], ['Calcium grows into the wiring', wt], ['He feels nothing yet', wt]]
+      : n === 2 ? [['Not one wave gets through', rd], ['Atria 82, ventricles: whatever is left', am], ['P and QRS have no relation', wt]]
+      : n === 3 ? [['Escape from deep in the wall: 34', rd], ['Wide beat, about 3.4 L a minute', am], ['BP 82/50, dizzy and cold', rd], ['Atropine often fails below the node', wt]]
+      : n === 4 ? [['No beat at all', rd], ['6 to 8 seconds and he drops', rd], ['Pads on, pace now', am]]
+      : [['Atria 82, paced ventricles 82', g1], ['Every P sensed, beat 0.16 s later', wt], ['BP 112/66', g1], ['Wide beat: it starts in one spot', wt]];
+    G.readout(620, 262, 356, rows, 15); }});
 })();
