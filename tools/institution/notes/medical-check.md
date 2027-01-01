@@ -380,3 +380,27 @@ No clinician has reviewed these pages. Points without a source that was read:
 - His breathing rate stands as 9 in the lesson and in the patient data.
 - The number of the veterans' line, 877-424-3838, was checked on va.gov.
 - Survival numbers come from hospitals with a heart-lung machine. His own chance is not named.
+
+## heart:myxed (78, retired, rural Montana, myxedema), PR 692, 2027-01-01
+- Height 5 feet 3 inches, 161 lb (73 kg) and body surface 1.8 m² were chosen for this case. Blood volumes in liters, the daily dose of 117 mcg and the 88 mcg into a vein follow from them.
+- The laboratory values (TSH 98, free T4 0.2, sodium 124, sugar 62, CK 1,400, cortisol 9, PaCO2 58) come from the patient data of the simulator.
+- First dose: US label 300 to 500 mcg, European and British consensus 2026 200 to 400 mcg, and 100 to 200 mcg for old people or heart disease. The lesson gives her 200 mcg. Liothyronine is not mentioned, because the consensus calls it controversial. Please confirm.
+- Hydrocortisone 100 mg, then 50 mg every six hours, before levothyroxine: consensus 2026.
+- Passive warming only: consensus 2026. The sentence "if her temperature were below 90 °F with a dangerous rhythm, the team would think again" and "half a degree an hour is enough" are my wording.
+- The score was read in the consensus and in the abstract of Popoveniuc 2014. Her 95 points are my own count.
+- Sodium: limit 10 to 12 mEq/L in 24 hours, 8 at special risk, as elsewhere in the app. Sterns 2026 supports the 8 for people at high risk.
+- Fluid around the heart: no needle without signs of a pressed heart. The time "months" comes from the simulator ("over days to weeks slowly shrinks") and from older echo studies.
+- The timetable of recovery (hours, 2 to 4 days, 1 to 2 weeks) is general knowledge. From sources come only the free T4 every other day, the full effect after 4 to 6 weeks and the TSH after 6 to 8 weeks.
+- "Her doctor begins lower" for the tablet: US label (less than 1.6 mcg for each kilogram in older people).
+
+## heart:vasovagal (student, 19, faint at a blood draw), PR 692, 2027-01-01
+- Height 5 feet 4 inches, 126 lb (57 kg) and body surface 1.6 m² were chosen for this case. Blood volumes in liters follow from them.
+- The table with the seconds of the faint shows typical times. The story names only the twenty seconds, and the lesson says so.
+- "12 inches of blood weigh 23 mmHg" is calculated (30 cm × 1.055 ÷ 13.6). "28 mmHg at the brain" is a simplification, because the siphon effect of the veins is left out.
+- How much of the fall comes from the vessels is argued. The simulator and the rhythm lesson speak of wide vessels. The studies on the tilting table (2008, 2020) found mainly a fall in the output of the heart. The lesson shows both and says that it is open.
+- Water and squeezing: small trials positive, STRIDES 2026 found no extra benefit over an English standard that already contains both.
+- Beta blockers: no benefit (POST 5 and pooled data, 2026). The US guideline of 2017 still lists them as a weak option from the age of 42.
+- Getting up (10 minutes flat, 5 sitting, 3 standing) and staying 15 to 30 minutes: judgment, not a rule that was read.
+- First aid 2024: read through a search summary (safe position first, then squeezing, lower body preferred, call for help after 1 to 2 minutes).
+- Smelling salts irritate the lungs: general knowledge.
+- Whether the nerve to the vessels really falls silent is open: silent in the recordings of 1998, still firing in 9 of 10 people in 2010. The lesson and the close-up name both.

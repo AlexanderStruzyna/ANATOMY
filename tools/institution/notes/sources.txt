@@ -1417,3 +1417,41 @@ hypoup22 | Accidental hypothermia, 2021 update (Int J Environ Res Public Health 
 specarr25 | Cardiac arrest in special situations (AHA 2025) | https://pubmed.ncbi.nlm.nih.gov/41122889/
 resccol19 | When a cold heart stops in front of others (Resuscitation 2019) | https://pubmed.ncbi.nlm.nih.gov/30771451/
 toronto19 | Cold and people without a home in Toronto (Int J Environ Res Public Health 2019) | https://pubmed.ncbi.nlm.nih.gov/31491874/
+myxcons26 | European and British experts on thyroid emergencies (2026) | https://pubmed.ncbi.nlm.nih.gov/42466568/
+levoinj26 | US label of levothyroxine for the vein | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ce990712-49c1-4f66-9ee4-c770e8ec394c
+levotab24 | US label of levothyroxine tablets (2024) | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1e11ad30-1041-4520-10b0-8f9d30d30fcc
+myxjapan17 | Ono, 149 people with myxedema coma in Japan (J Epidemiol 2017) | https://pubmed.ncbi.nlm.nih.gov/28142035/
+myxscore14 | Popoveniuc, a score for myxedema coma (Endocr Pract 2014) | https://pubmed.ncbi.nlm.nih.gov/24518183/
+perihypo90 | Kabadi, fluid around the heart without thyroid hormone (Am Heart J 1990) | https://pubmed.ncbi.nlm.nih.gov/2248183/
+myxdrive75 | Zwillich, the drive to breathe in myxedema (N Engl J Med 1975) | https://pubmed.ncbi.nlm.nih.gov/1113761/
+thyhyper10 | Thyroid hormone signals in the heart cell (Heart Fail Rev 2010) | https://pubmed.ncbi.nlm.nih.gov/19125327/
+qthypo08 | Galetta, uneven recovery of the heart without thyroid hormone (Eur J Endocrinol 2008) | https://pubmed.ncbi.nlm.nih.gov/18166821/
+myxtamp26 | Myxedema coma with a pressed heart, one woman (Cureus 2026) | https://pubmed.ncbi.nlm.nih.gov/42605491/
+myxoral21 | Rajendran, hormone through a tube in 14 people (Eur Thyroid J 2021) | https://pubmed.ncbi.nlm.nih.gov/33777819/
+myxoral26 | Hormone by mouth in 12 people (J Endocr Soc 2026) | https://pubmed.ncbi.nlm.nih.gov/41472890/
+sodslow26 | Sterns, how fast a low sodium may rise (Am J Kidney Dis 2026) | https://pubmed.ncbi.nlm.nih.gov/41093163/
+firstaid24 | American Heart Association and Red Cross, first aid (Circulation 2024) | https://pubmed.ncbi.nlm.nih.gov/39540278/
+bloodfear10 | Fear of blood and needles, what heart and breath do (Int J Psychophysiol 2010) | https://pubmed.ncbi.nlm.nih.gov/20576505/
+vvsmech20 | What lowers the pressure before a faint, 163 people (Circ Res 2020) | https://pubmed.ncbi.nlm.nih.gov/32460687/
+vvsco08 | The output of the heart before a faint, 56 people (Heart Rhythm 2008) | https://pubmed.ncbi.nlm.nih.gov/19084808/
+nerveoff98 | Jardine, the nerve to the vessels during a faint (Am J Physiol 1998) | https://pubmed.ncbi.nlm.nih.gov/9841538/
+nerveon10 | Vaddadi, the nerve that kept on firing in a faint (Eur Heart J 2010) | https://pubmed.ncbi.nlm.nih.gov/20304836/
+syncstage14 | A faint and the EEG, second by second (Brain 2014) | https://pubmed.ncbi.nlm.nih.gov/24343112/
+tenrule18 | Jerks in faints and seizures, the 10 and 20 rule (Neurology 2018) | https://pubmed.ncbi.nlm.nih.gov/29549227/
+ppsync13 | Attacks that look like a faint, 43 people (Neurology 2013) | https://pubmed.ncbi.nlm.nih.gov/23873974/
+teenvein24 | Faints after shots and blood draws in teenagers (J Adolesc Health 2024) | https://pubmed.ncbi.nlm.nih.gov/38069938/
+waitshot11 | Waiting 15 minutes after a shot (Am J Prev Med 2011) | https://pubmed.ncbi.nlm.nih.gov/21855747/
+afterfaint12 | When the pressure stays low after a faint (Clin Auton Res 2012) | https://pubmed.ncbi.nlm.nih.gov/22415156/
+vvsgene14 | Genes and fainting, a review (Auton Neurosci 2014) | https://pubmed.ncbi.nlm.nih.gov/24794249/
+vvstwin12 | Fainting in twins (Neurology 2012) | https://pubmed.ncbi.nlm.nih.gov/22869686/
+tubes20 | 677,956 blood draws and who fainted (Sci Rep 2020) | https://pubmed.ncbi.nlm.nih.gov/33087731/
+legcross05 | Krediet, crossing and tensing the legs (J Appl Physiol 2005) | https://pubmed.ncbi.nlm.nih.gov/16227457/
+strides26 | STRIDES, 1.4 million blood donors in England (Lancet Haematol 2026) | https://pubmed.ncbi.nlm.nih.gov/41554266/
+donorfour24 | Water and squeezing in 4,320 blood donors (Transfus Med 2024) | https://pubmed.ncbi.nlm.nih.gov/38165089/
+bloodten91 | Ost, five meetings against the fear of blood (Behav Res Ther 1991) | https://pubmed.ncbi.nlm.nih.gov/1684704/
+bloodone96 | One meeting against the fear of blood (Behav Res Ther 1996) | https://pubmed.ncbi.nlm.nih.gov/8741718/
+midovvs21 | Midodrine against fainting, POST 4 (Ann Intern Med 2021) | https://pubmed.ncbi.nlm.nih.gov/34339231/
+fludvvs16 | Fludrocortisone against fainting, POST 2 (J Am Coll Cardiol 2016) | https://pubmed.ncbi.nlm.nih.gov/27364043/
+metovvs26 | Beta blockers against fainting after 40, POST 5 (CJC Open 2026) | https://pubmed.ncbi.nlm.nih.gov/42609753/
+vvspace21 | Pacemaker against fainting, BIOSync (Eur Heart J 2021) | https://pubmed.ncbi.nlm.nih.gov/33279955/
+vvsreview26 | From mechanism to treatment of fainting, a review (J Clin Med 2026) | https://pubmed.ncbi.nlm.nih.gov/42881822/
