@@ -3,7 +3,7 @@
 // a clot forming, a beta receptor switching on its G protein). Proteins are drawn the way molecular illustrators draw
 // them: clusters of atoms-sized beads with soft studio light, rim light and fog for depth.
 // Shared copy (root mol3d.js + mol3dscn.js, copied into each simulator folder). Loaded as
-//   <script type="module" src="mol3d.js?v=974" data-sim="<folder>" [data-three="../nervous-system/"]>
+//   <script type="module" src="mol3d.js?v=1185" data-sim="<folder>" [data-three="../nervous-system/"]>
 // three.js loads only when the player first opens. window.Mol3D = {open(id), list(), close()}; ?mol=<id> opens one.
 // Adds a "🧬 3D molecules" button to the study dock and to the What's happening panel. The 🎞 Realistic / ◻ Simple
 // switch (animlook.js) also applies: Simple shows flat, clearly colored diagram shapes with no fog or reflections.
@@ -13,7 +13,7 @@ import {NAK} from './mol3dnak.js?v=260';
 import {KIDNEY} from './mol3dkid.js?v=260';   // real-structure kidney scenes (engine: mol3dreal.js)
 import {ALL, SUGGEST2} from './mol3dall.js?v=1032';   // real-structure scenes for every simulator (template: mol3dtpl.js)
 import {ALL2, SUGGEST3} from './mol3dall2.js?v=1036';   // batch 3
-import {ALL4, SUGGEST4, KW4} from './mol3dall4.js?v=1036';   // batch 4: KPC, PBP2a, neuraminidase, KATP, transthyretin
+import {ALL4, SUGGEST4, KW4} from './mol3dall4.js?v=1185';   // batch 4: KPC, PBP2a, neuraminidase, KATP, transthyretin
 import {ALL5, SUGGEST5, KW5} from './mol3dall5.js?v=1036';   // batch 5: more everyday US medicines
 import {PHYS, SUGGEST_PHYS} from './mol3dphys.js?v=260';   // physiology scenes: the cardiac action potential and EKG
 const SCENES = [NAK, ...KIDNEY, ...PHYS, ...ALL, ...ALL2, ...ALL4, ...ALL5, ...S1.filter(s => s.id !== 'nak')];

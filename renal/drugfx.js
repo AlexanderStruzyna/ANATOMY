@@ -10,7 +10,7 @@
 // 4. What you see at the bedside.
 import * as C from './core.js?v=995';
 import {N, setNephState} from './nephron.js?v=995';
-import {DRUG} from './drugs.js?v=995';
+import {DRUG} from './drugs.js?v=1185';
 const {S, THREE} = C;
 const V = (x, y, z = 0) => new THREE.Vector3(x, y, z);
 // route: sec = secreted into the proximal tubule then carried in the lumen; fil = filtered at the glomerulus;

@@ -2,7 +2,7 @@
 // the same beats. A beat has a name (tag), so that a step can point at it: n1 n2 n3 n4 = normal beats, early = the early beat,
 // l1 l2 … = laps of the loop, end = the last lap. They stand in no list. Beat fields: rhythm.js, via echo loop last: ekgflow.js, sf (the moment
 // when the sinus node fires, when it is not the usual 0.06 s before the P wave): ekgnode.js.
-import {EXTRA, RHYTHMS} from './rhythm.js?v=1183';
+import {EXTRA, RHYTHMS} from './rhythm.js?v=1185';
 
 const RR = 0.8, sinus = (push, q, tag, o) => push(Object.assign({p:q - 0.16, q, pr:0.16, tag}, o));
 Object.assign(EXTRA, {

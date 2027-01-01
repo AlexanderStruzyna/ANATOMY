@@ -1,10 +1,10 @@
-import {MORE, TX2} from './cases2.js?v=1036';
+import {MORE, TX2} from './cases2.js?v=1185';
 import {MORE3, TX3} from './cases3.js?v=1036';
-import {MORE4, TX4, GROUPS4} from './cases4.js?v=1036';
-import {MORE5, TX5} from './cases5.js?v=1036';
-import {MORE6, TX6, GROUPS6} from './cases6.js?v=977';
-import {MORE7, TX7} from './cases7.js?v=977';
-import {MORE8, TX8, GROUPS8} from './cases8.js?v=977';
+import {MORE4, TX4, GROUPS4} from './cases4.js?v=1185';
+import {MORE5, TX5} from './cases5.js?v=1185';
+import {MORE6, TX6, GROUPS6} from './cases6.js?v=1185';
+import {MORE7, TX7} from './cases7.js?v=1185';
+import {MORE8, TX8, GROUPS8} from './cases8.js?v=1185';
 import {TX9, MORE9} from './cases9.js?v=977';
 // Clinical cases. Each case: group, title, short story, lesions for the engine (lesion.js), the 3D view to open,
 // teaching points, treatment steps for the Treat tab and quiz questions. Management follows current guidance

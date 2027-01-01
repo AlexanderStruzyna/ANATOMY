@@ -2,11 +2,11 @@ import * as C from './core.js?v=978';
 window.__simC = C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
 import * as FX from './fx.js?v=978';
 import {buildIndex, search, esc, highlight} from './search.js?v=978';
-import {SCENARIOS, REGION_NAMES, TYPE_NAMES} from './scenarios.js?v=1036';
-import {MSKPT} from './mskpatients.js?v=978';
+import {SCENARIOS, REGION_NAMES, TYPE_NAMES} from './scenarios.js?v=1185';
+import {MSKPT} from './mskpatients.js?v=1185';
 import {INFO, infoFor} from './anatomy.js?v=978';
 import {describe, story, viewsFor, sideDir} from './views.js?v=978';
-import {KINDS, NAMES, insetsFor, tabName, insetKey} from './insets.js?v=978';
+import {KINDS, NAMES, insetsFor, tabName, insetKey} from './insets.js?v=1185';
 import {IMG, imgKey, imgFits} from './images.js?v=978';
 import {TXG} from './txguide.js?v=978';
 import {txPic} from './txpics.js?v=978';
@@ -478,8 +478,8 @@ function renderLayers() {
   }
 })();
 // they are run in this order, but fetched side by side
-for (const u of ['./explore.js?v=978', './drag.js?v=978', './resize.js?v=978', './exam.js?v=978', './quiz.js?v=1036', './bodymap.js?v=978', './regions.js?v=978']) { const l = document.createElement('link'); l.rel = 'modulepreload'; l.href = new URL(u, import.meta.url).href; document.head.append(l); }
-import('./explore.js?v=978').then(() => import('./drag.js?v=978')).then(() => import('./resize.js?v=978')).then(() => import('./exam.js?v=978')).then(() => import('./quiz.js?v=1036')).then(() => import('./bodymap.js?v=978')).then(() => import('./regions.js?v=978'));
+for (const u of ['./explore.js?v=978', './drag.js?v=978', './resize.js?v=978', './exam.js?v=978', './quiz.js?v=1185', './bodymap.js?v=978', './regions.js?v=978']) { const l = document.createElement('link'); l.rel = 'modulepreload'; l.href = new URL(u, import.meta.url).href; document.head.append(l); }
+import('./explore.js?v=978').then(() => import('./drag.js?v=978')).then(() => import('./resize.js?v=978')).then(() => import('./exam.js?v=978')).then(() => import('./quiz.js?v=1185')).then(() => import('./bodymap.js?v=978')).then(() => import('./regions.js?v=978'));
 
 // ---------------- 🎬 Step by step (shared walkgen.js + casewalk.js): every step animates and moves the 3D view ----------------
 {
