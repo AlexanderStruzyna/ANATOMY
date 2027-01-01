@@ -6513,3 +6513,313 @@ how: "69 years old, stroke at lunch, NIH Stroke Scale (NIHSS) nine before the tr
 Heart and brain lie on the same river. What stands still in one of them can be carried into the other, and the first sign is then not a pain in the chest but a fork that falls on the plate.
 So remember three pictures. A wall that does not move is a place where blood can clot, and somebody has to look into that corner before the person goes home. A sudden loss has a clock, and it starts at the last moment when all was well. And when the artery is open again, the work at the sender begins, because the next piece is already swinging there.
 One thing is smaller and just as important. A person who has lost his words has not lost his mind. Pull up a chair, ask for one thing, and wait.
+
+=== heart:dressler | 42
+
+# Is it back?
+@patient
+
+## The fear comes first | g0=Her heart, 3D
+Three weeks ago a closed artery nearly cost her the front wall of her heart. She knows how that felt, and now her chest hurts again. Before you ask for anything else, say one honest sentence to her: "I do not know yet what this is, but we will find out quickly, and a new heart attack is the first thing that we look for."
+Then let her compare. She is the only person who has felt both pains.
+table: Ask her | A closed artery | Her pain now
+row: How does it feel? | Mostly like a pressure or a heavy weight | Sharp
+row: Does breathing change it? | No | Yes, a deep breath makes it worse
+row: Does the position change it? | No | Lying flat is the worst. Leaning forward helps
+row: Is there a fever? | Usually not | 100.9 °F (38.3 °C)
+row: How long does it stay? | Until the artery is open | It has been there for three days
+Each line of the right column points away from a closed artery and toward something that is inflamed and rubs. But a comparison is no proof. So a tracing of her heart and a blood test follow within minutes, whatever she answers.
+
+## Her numbers | g3p=Her strip and numbers
+She is 5 ft 4 in (163 cm) tall and weighs 141 pounds (64 kg), which gives a body surface of 1.70 square meters. Remember her weight, because one of her tablets depends on it.
+table: Measured | In her | Usual at rest
+row: Heart rate (HR) | 104 | 60 to 100
+row: Blood pressure | 122/74 mmHg | about 120/80
+row: Oxygen saturation | 96% | 95% or more
+row: Breaths | 20 a minute, shallow | 12 to 20
+row: Cardiac index | 3.0 liters a minute and square meter | 2.5 to 4
+sum: Mean arterial pressure (MAP) | (122 + 2 × 74) ÷ 3 = 90 mmHg | Every organ has enough
+sum: Blood in one minute | 3.0 × 1.70 = 5.1 liters | Her heart moves plenty, in spite of its scar
+Her pulse is a little fast, and there are two good reasons: the fever and the pain. Both wake up the same nerves that make a heart hurry.
+So she is not in danger at this moment. This gives you time to think, but not a whole night.
+
+## What you find | g3=Her heart, 3D
+Warm your stethoscope, and ask her to lean forward over a pillow. In this position it hurts least, and you hear most.
+find: The sound over her heart | It scratches, like two pieces of leather. It comes and goes with each beat, and it stays when she holds her breath | The two layers of the sac are rough and scrape against each other. This sound is called a <b>rub</b>
+find: The bottom of her left lung | A second, softer scratching. This one stops when she holds her breath | The skin of the lung lies right beside the sac and has caught fire too
+find: Her pulse when she breathes in | It stays equally strong | If much fluid pressed on her heart, it would become weaker with each breath in
+find: The veins of her neck | Nothing shows that they are too full | Full veins would mean that blood has to wait in front of her heart
+find: Her joints | They have ached for three days | It may be the same inflammation, or her rheumatoid arthritis. It alone does not tell you which
+find: The place where the catheter went in | Look at it. It should be closed and pale | A red and painful place there would be another reason for a fever
+watch: A rub is like a shy animal. It may be there at noon and gone at one. If you hear none, it does not prove that the sac is healthy. Listen again.
+
+## What her blood tells | blood/sample/0=Her blood in the laboratory
+table: Test | In her | What it says
+row: CRP | 96 mg/L (usual: below 5) | A strong inflammation somewhere in her body
+row: Sedimentation rate (ESR) | 70 mm in an hour (usual in her age: below 30) | The same, but it rises and falls more slowly
+row: White cells | 12,600 in a microliter (usual: 4,500 to 11,000) | The immune system is awake
+row: Troponin | Still a little raised, and lower than last week | It is the rest of the old heart attack
+The last line is the most important one. Troponin leaks out of dying heart muscle, and after a large heart attack it takes up to two weeks or more until it is gone. So one single value cannot tell old from new.
+how: Look up the value from her last day in the hospital ; Measure now, and once more after some hours ; If it falls or stays, nothing new has died ; If it climbs, treat her as a new heart attack until the opposite is proven
+err: To call her rheumatoid arthritis the reason for the CRP and to go on | Her joints can raise it too, and this is exactly why it is so easy to stop thinking | Look for an older value. Hers was low before, or it was not, and either answer helps
+
+? A 58-year-old man received a stent four weeks ago. For one hour he has had a heavy pressure in his chest. It is the same when he sits, lies or breathes in, and he is sweating. A colleague says: "Four weeks after a heart attack this is surely the inflamed sac." What do you do? | Four weeks later | g1@heart:normal=A healthy heart, to compare
++ I treat it as a closed stent until the tracing and the troponin say otherwise || Pressure that no position changes, together with sweat, is the language of an artery. The inflamed sac is rare today, and a closed stent kills within hours.
+- I give him a large dose of aspirin and see him again in the office in one week || Aspirin would be part of either treatment, but a week at home could cost him his heart.
+- I ask him to lean forward. If this helps a little, no further test is necessary || A position is a hint and never a proof. He needs the tracing in any case.
+- I look for a rub. Without a rub it must be his stomach and not his heart at all || A missing rub proves nothing, and a closed artery makes no rub.
+
+? A 69-year-old woman had a heart attack nine days ago. Today her troponin is 180 ng/L, and the usual limit is 14. In the hospital it was 2,400 on day three. What does the number of today mean? | One number | g4@heart:normal=A healthy heart, to compare
++ Alone it cannot tell. I measure it again after some hours and compare || After a large heart attack the value falls for two weeks or longer. Only the direction shows whether something new is happening.
+- It is far above 14, so she has a new heart attack and needs a catheter now || Nine days after the first one this can be the rest of the old damage. She needs the tracing and a second value first.
+- It is much lower than 2,400, so a new heart attack is ruled out for certain || A new and small heart attack could sit on top of the falling curve. Only a second value would show it.
+- It shows that the stent is open, because a closed one would give 2,400 again || The height of a troponin does not show whether a stent is open.
+
+# After three weeks
+## Two smooth layers slide | heart/rubbingsac/0=Two smooth layers
+Look at the front wall of her heart as it was before all this. Around the heart lies a sac with two layers. The inner one is grown to the heart like a skin. The outer one is firm and holds everything in its place. Between them is a film of clear fluid, no more than a few spoons.
+With each beat the heart turns and becomes smaller, and the inner layer glides along the outer one, about 100,000 times a day. In a healthy sac this makes no sound, and nobody ever feels it.
+
+## Dead cells burst | heart/rubbingsac/1=Dead cells burst
+Then an artery closed, and the front wall behind it died. When a cell dies in this way, it bursts, and everything that was locked inside flows out. Among it are proteins that the blood never sees in a healthy life, such as the parts of the machine that makes the muscle contract.
+For the immune system these are strangers. It has learned to spare everything that it meets every day, but it has never met the inside of a heart cell.
+The larger the dead area is, the more of these strangers come out. This is why a fast stent also protects against the illness that she has now.
+
+## A lymph node learns the wrong lesson | heart/rubbingsac/2=A lymph node learns
+Cells that clean up eat the rubble and carry pieces of it to the next lymph node. There they show them around, as they would do with a piece of a germ. Somewhere among millions of cells there is one that fits this piece, and it begins to divide. After some weeks there is a whole army of them, and others pour out <b>antibodies</b>, small Y-shaped proteins that stick to this one target.
+In most people nothing happens, because other cells of the immune system step on the brake. In a few people the brake fails. Why it fails in them is not known exactly. Researchers have found a link between such antibodies and the illness, but it is still open whether they do the damage or are only witnesses [injuryview25]. The injured tissue also raises an alarm of its own, a signal called <b>interleukin-1</b>, and many researchers now think that this alarm carries a large part of the illness, although nobody has proven it for the kind that follows a heart attack [innerfire26].
+why: This is the answer to "why only now?". The injury was on day one, but an army has to be trained first. Measles and the flu teach the body at the same pace.
+
+## The sac becomes rough | heart/rubbingsac/3=Rough layers scrape
+Now the army arrives. It attacks what looks like the rubble from the heart attack, and this is the inner skin of the sac right above the scar. But the fire does not stay there. It runs around the whole heart and even over to the skin of the left lung.
+Both layers swell and turn red. A sticky protein called <b>fibrin</b> comes out and covers them, so that they look like two slices of buttered bread that were pressed together and pulled apart. Now they no longer glide. They scrape, and this is what you hear.
+The outer layer is full of nerves. So each breath and each beat hurts, and the pain can climb up to her left shoulder, because the same nerve serves both places.
+
+## A little fluid gathers | heart/rubbingsac/4=A film of fluid
+An inflamed skin leaks. Water and protein ooze into the gap between the layers, as they do under a blister. In her it is a thin layer, widest behind the heart when she lies down.
+When she leans forward, the heart swings away from the back and toward the breastbone, and the sore places are pressed together less. When she lies flat, the heart sinks back on them, and every breath pulls. She has found the best position by herself, and with her body she has also told you the diagnosis.
+Fluid in the sac is a danger only when it presses on the heart. Her pulse and her pressure show that it does not.
+
+>> How a dead wall sets fire to the sac | From three weeks ago to today | g2@heart:normal=A healthy heart, to compare
+
+## A name from 1956, and a rare guest today | g1p=Her inflamed sac
+A doctor named William Dressler described this illness in 1956 [dressler56]. At that time nobody could open a closed artery, and so large parts of many hearts died. Today the same illness has a longer name that says more: <b>post-cardiac injury syndrome</b>, which means an inflammation after an injury of the heart.
+num: 1 of 743 | people whose artery was opened with a catheter had the late form that she has | 31 others had an early form in the first days: 2 of 100 who came within three hours, but 14 of 100 who came after six | sacearly09
+table: What you compare | The early form | The late form, which she has
+row: When? | Day one to three | One week to some months later
+row: Where? | Only above the dead wall | Around the whole heart, often also at the lung
+row: Why? | Dead muscle irritates the skin above it | The immune system attacks
+row: Fever? | Little or none | Often
+row: How does it go on? | It mostly heals by itself | It can come back
+It is not only a matter of heart attacks. Each injury can start it: an operation, a pacemaker wire, a burn against a wrong rhythm, a blow to the chest. Because such treatments have become frequent, this illness is no longer as rare as it was [afterinjury25].
+
+? A 66-year-old man has an inflamed sac around his heart, four weeks after a heart attack. He asks: "Why did it not begin on the first day? That was when my heart was hurt." What is the best answer? | Four weeks of silence | g3@heart:normal=A healthy heart, to compare
++ "Your immune system had to learn the target first, and that takes some weeks" || Cells that fit the rubble have to be found and to divide, and only then does the attack begin. The silence is a part of the illness.
+- "It did begin then, but the strong pain medicines covered it until last week" || These medicines are stopped after a few days. A month of silence cannot be explained by them.
+- "A germ came in through the catheter, and it needed some weeks to grow there" || It would be a different illness with a different treatment. Nothing is infected here.
+- "The stent is pressing on the sac, and it works its way out a little each day" || A stent lies inside the artery and does not wander.
+
+? Yesterday you heard a loud scratching over the heart of a 71-year-old woman with an inflamed sac. Today it is gone. She feels weak, her pulse has risen from 96 to 122, and her blood pressure has fallen from 124/78 to 98/80. What do you think of? | The sound is gone | g5@heart:normal=A healthy heart, to compare
++ Fluid may have pushed the layers apart, and now it presses on her heart || Two layers that no longer touch cannot scrape. A faster pulse and two pressures that move closer together are the alarm. She needs an ultrasound in the next minutes.
+- The treatment works. Without the scratching the inflammation must be over || Someone who is getting well has a slower pulse, not a faster one. Look at the whole person and not at one sound.
+- She has lost much water with the fever, so she needs two liters of fluid first || Fluid can help for a short time, but the gap of only 18 between her pressures needs an explanation first.
+- I use another stethoscope, because such a sound does not disappear in a day || It does come and go. The change of her pulse and her pressure is what matters here.
+
+# Artery or sac?
+## Twelve leads tell them apart | x:leads/dressler-II-V5=Her EKG today
+A raised ST line frightens everyone, and it should. It can mean that an artery is closed. But an inflamed sac raises it as well, because it irritates the outermost layer of the muscle. The question is where, and in which shape.
+table: Where you look | A closed front artery | Her tracing today
+row: Which leads are raised? | Only those over one wall, V1 to V4 | Nearly all of them: I, II, aVF and V2 to V6
+row: Are others lowered like a mirror? | Yes, often in II, III and aVF | No. Only aVR points down, and there it is usual
+row: Shape of the raised line | Like a dome | Like a smile. It sags in the middle
+row: Line between P and QRS (PR) | On the base line | Slightly below it. The atria are irritated too
+row: After some hours | It changes fast, and Q waves appear | It stays the same for days
+She also has deep Q waves in V1 to V4. Do not let them mislead you. They are the scar from three weeks ago, and they will stay with her for life.
+tip: Take her old tracing from the day she went home and hold it beside the new one. What is old is then old, and only the rest needs an explanation.
+
+## Two of five are enough | x:leads/dressler-aVR-V6-big=aVR and V6, enlarged
+Nobody can look into the sac without a tool. So experts count signs. Two of these five are enough after an injury of the heart, when nothing else explains them [afterinjury25].
+table: Sign | In her
+row: Fever without another reason | Yes, 100.9 °F
+row: Chest pain that changes with breath or position | Yes
+row: A rub over the heart or the lung | Yes, both
+row: Fluid in the sac | Yes, a little
+row: Fluid beside the lung, with a high CRP | Yes, a little on the left, and the CRP is 96 mg/L
+sum: Her signs | 5 of 5 | Two would have been enough
+This sounds like certainty, but look at the words "when nothing else explains them". A list of signs does not know about a closed stent, an infection or a tear. So the count comes after the dangerous things have been ruled out, and not before.
+
+## What the ultrasound adds | g2p=Fluid in the sac
+The probe answers four questions, and the last two are about her safety.
+table: Question | In her | Why it matters
+row: Is there fluid in the sac? | A small amount | It supports the diagnosis
+row: Does a wall move less than three weeks ago? | No. The front wall is weak, as before | A newly still wall would mean a closed artery
+row: Do the right atrium and ventricle fold inward? | No | They would do so if the fluid pressed on them
+row: Is there clotted blood in the sac? | No | It would mean that <a href="case.html?guide=heart:rupture" target="_blank" rel="noopener">the scar has torn</a>
+If doubt remains, pictures with a magnet (MRI) can show the inflamed layers themselves, because they hold water and take up the contrast. She does not need them today, but they become useful when the illness comes back.
+
+@alike Chest pain three weeks after a heart attack | g4@heart:normal=A healthy heart, to compare
+dx: ! Stent closed again | Heavy pressure that no position changes. One wall in the tracing, and a troponin that climbs | A tablet was forgotten, or the stent never opened fully
+dx: ! Clot in the lung | Sudden shortness of breath, a low oxygen saturation, sometimes a swollen calf | The days in bed after a heart attack can start a clot
+dx: ! Scar that leaks | Sudden weakness, low pressure, clotted blood in the sac | The dead wall was soft and has torn a little
+dx: Pneumonia | Cough with sputum, a shadow inside the lung | A fever and a pain with each breath fit this too
+dx: Rheumatoid arthritis of the sac | Swollen joints and a flare without any injury of the heart | This disease can inflame the same sac
+settle: The tracing and two troponin values answer the first line, the ultrasound the third, and the picture of her chest the fourth. Her oxygen saturation of 96% speaks against a large clot in the lung, but look at both calves and compare them. When all of this is done, the sac remains.
+trap: Her rheumatoid arthritis offers an easy answer, and so does the word "Dressler". Both can be true at once. Because the treatment of the first weeks is nearly the same, you lose nothing when you ask the joint specialist as well.
+
+? A 60-year-old man has had chest pain for two hours. In his tracing the ST line is raised in II, III and aVF, and it is lowered in I and aVL. He had a heart attack five weeks ago. What is most likely? | Three leads up, two down | g3@heart:normal=A healthy heart, to compare
++ A closed artery of the lower wall. He needs the catheter laboratory now || One wall is raised and the opposite side is lowered like a mirror. An inflamed sac does not know any walls, and it makes no mirror.
+- An inflamed sac, because it is exactly five weeks since his heart attack || The time would fit, but the pattern does not. The sac raises the line nearly everywhere.
+- The old scar. Such lines stay the same for many years after a heart attack || Q waves stay. Lines that are raised here and lowered there, with fresh pain, are new until the opposite is proven.
+- Nothing certain. I repeat the tracing tomorrow morning, when he has rested || Two hours of pain and this pattern leave no time until tomorrow.
+
+? A 73-year-old woman received a pacemaker five weeks ago. Since yesterday she has had a fever of 100.6 °F and a pain on the left side that is worse when she breathes in. There is some fluid beside her left lung, and her CRP is 74 mg/L. The pacemaker pocket looks clean, and blood cultures stay empty. What fits best? | Five weeks after a pacemaker | g5@heart:normal=A healthy heart, to compare
++ The same illness: a pacemaker wire can injure the heart enough to start it || Fever, a pain with each breath, and fluid with a high CRP are three of the five signs. The injury can be as small as a screw at the tip of a wire.
+- It cannot be this illness, because she has never had a heart attack at all || A heart attack is only one of many injuries. Operations, wires and burns can start it too.
+- Her body rejects the metal of the pacemaker, so it must come out this week || Bodies do not reject the metal in this way. And nothing points to an infection of the device.
+- The battery is too warm and irritates the lung, so the pulse should be lower || A pacemaker does not become warm enough to irritate anything.
+
+# Three tablets
+## Aspirin, but 24 times as much | x:mol/cox2-3=Aspirin's relatives at work
+She has taken one small aspirin a day for three weeks. That is enough to keep platelets from sticking, but it does not reach an inflammation. For this the dose has to be much higher. The American guideline allows 500 to 1,000 mg every six to eight hours after a heart attack [acs25].
+sum: Her dose | 2 tablets of 325 mg = 650 mg, three times a day | In the middle of this range
+sum: Compared with before | 1,950 ÷ 81 = 24 | This is why it needs a plan and a protector for her stomach
+At this dose aspirin plugs the protein that makes the messengers of pain, fever and swelling. In the picture a relative of aspirin does the same. Her pain should be better within one to three days.
+how: With food and a large glass of water ; The small aspirin pauses during this time, because the large one does its work as well ; When the large dose has been tapered to the end, the small one comes back on the same day, and it stays for life ; Ringing in her ears, black stool or stomach pain: she calls at once
+
+## Colchicine keeps the army out | heart/rubbingsac/5=After both tablets
+The second tablet is an old one from a meadow flower. White cells crawl to an inflamed place on rails that they build and tear down all the time. <b>Colchicine</b> sticks to the bricks of these rails. Without rails they stay in the blood, and the sac has peace.
+num: 17 and 38 of 100 | had a sac that stayed inflamed or became inflamed again, with colchicine and without it | 240 people with a first attack. So one of five was spared. Almost all of them received aspirin or ibuprofen as well | colchfirst13
+sum: Her dose | 64 kg is less than 70 kg, so 0.6 mg once a day | People above 70 kg take it twice [pericacc25]
+It continues for three months, even if she feels well after one week.
+num: 18 and 13 of 100 | had diarrhea with colchicine and without it | More than 8,000 people in 35 trials. If it happens, tell the team before you leave out a tablet | colchharm20
+watch: Two things make colchicine dangerous: weak kidneys, and medicines that block its way out of the body, for example the antibiotic clarithromycin. People have died of such combinations [colchlab26]. Her pharmacist has to know all of her tablets.
+
+## A shield for her stomach | x:mol/hkatp-3=The acid pump, blocked
+Count what attacks her stomach at the moment. A large dose of aspirin takes away the slime that protects it. Prasugrel keeps platelets from closing a small wound. And she is 64. Each of these alone is no reason to worry, but together they can end in a bleeding ulcer.
+num: 1.1 and 2.9 of 100 | had trouble in the stomach or bowel within half a year, with omeprazole and without it | 3,761 people who took two medicines against platelets | ppicogent10
+So she takes one capsule against acid every morning, half an hour before breakfast, as long as the high dose of aspirin lasts. The picture shows a relative of her medicine, vonoprazan, in the pump that makes the acid.
+err: To leave out the prasugrel for some weeks, "so that she does not bleed" | Her stent is only three weeks old. The metal is not yet covered by new skin, and without the tablet a clot can close it within hours | Protect the stomach, check her hemoglobin after one and two weeks, and leave the prasugrel alone
+
+## Two medicines that she should not receive | c:chestfluid/0=Where the lung fluid lies
+In another patient with an inflamed sac, ibuprofen would be a good choice, and prednisone would work faster than anything else. Here both are wrong, and for the same reason: three weeks after a heart attack the wall is being rebuilt. White cells carry away the dead muscle, and others weave a scar. Both medicines slow this work down, and a thin scar can stretch or tear. So the guideline warns against them [acs25].
+table: Medicine | What speaks against it in her
+row: Ibuprofen, naproxen | The scar. They also take the place of aspirin on the platelets, and they raise the risk of bleeding
+row: Prednisone | The scar. And the illness comes back more often after it
+num: 2.8 | times the risk of a new attack was found in people who had been treated with such steroids | 200 people with an inflamed sac were followed | crptime11
+Prednisone remains a last way out if aspirin and colchicine do not help or are impossible. Then it is given in a small dose and lowered very slowly.
+tip: Ask her what she has at home against her aching joints. Many people do not count ibuprofen as a medicine, because they buy it without a prescription.
+
+## The statin stays, with one question a week | x:mol/tubulin-2=Colchicine at work
+She takes atorvastatin for her arteries, and it protects her from the next heart attack. Together with colchicine it can, in rare cases, damage her muscles. The risk was higher in people with sick kidneys or a sick liver, with 1.2 mg of colchicine or more a day, and with a third medicine that holds back one of the two [colchstat22].
+None of this is true for her. So both stay, and you ask one question each week: "Are your legs weaker than last week, for example when you stand up from a chair?"
+table: Her list for the next weeks | Why
+row: Aspirin 650 mg three times a day | Against the inflammation and for the stent
+row: Colchicine 0.6 mg once a day | So that it does not come back
+row: Omeprazole 20 mg in the morning | For her stomach
+row: Prasugrel | For the stent, unchanged
+row: Atorvastatin, metoprolol, lisinopril | For artery, heart and wall, unchanged
+Such a list is long. Write down for each line what it is for and until when, because a tablet without a reason is the first one to be forgotten.
+
+? A 62-year-old man takes aspirin in a high dose and colchicine for an inflamed sac, four weeks after a heart attack. On the phone he says that his knee hurts, and that he has found ibuprofen in his drawer. What do you tell him? | The drawer | g1@heart:normal=A healthy heart, to compare
++ "Please leave it there. Your heart is healing, and your stomach has enough to bear" || Ibuprofen disturbs the scar and adds to the danger of bleeding. Acetaminophen or something cool on the knee is a better way, and someone should look at it.
+- "Take it. It works against the sac too, so you can treat both with one tablet" || Against the sac it would work. But he had a heart attack four weeks ago, and this changes the answer.
+- "Take it, but then leave out the colchicine on that day, so that they do not meet" || Colchicine is not the problem here. Without it the sac may become inflamed again.
+- "Take it with milk. If your stomach is protected by it, nothing can happen" || Milk protects neither his stomach nor his scar.
+
+? A 68-year-old woman takes colchicine every day for an inflamed sac. Now she has a cough, and an urgent care center has prescribed clarithromycin. What do you do? | A new prescription | g4@heart:normal=A healthy heart, to compare
++ I ask the prescriber for another antibiotic before she takes the first tablet || Clarithromycin closes the two ways by which colchicine leaves the body. The level can rise until it poisons blood, muscles and heart.
+- I let her take both, and she should call if the cough is not better in one week || By then the damage could be done. Deaths have been reported with this pair.
+- I let her take both, but with six hours between the two tablets on each day || The distance does not help, because clarithromycin blocks the way out all day long.
+- I stop the colchicine for good, since an infection heals the sac on its own || An infection does not heal the sac. And for most coughs there are antibiotics that fit.
+
+# Three months
+## The first week | g5p=After the two tablets
+Most people feel better within a few days. The pain goes first, then the fever, and the rub becomes softer. Her numbers after the treatment show it: a heart rate of 80 instead of 104, a blood pressure of 120/72, and 16 calm breaths a minute.
+num: 85 and 58 of 100 | had no sign of the illness after one week, with colchicine and without it | The same 240 people as before. So one of seven was not yet well, in spite of both tablets | colchfirst13
+table: When | What you check | What you hope for
+row: Day 2 or 3 | Pain, temperature, pulse, both pressures | Pain clearly less
+row: Day 7 | CRP, hemoglobin, kidneys, a new ultrasound | CRP less than half, no more fluid than before
+row: Every 1 to 2 weeks | CRP | Normal, below 5 mg/L
+If nothing is better after a week, do not simply add a fourth tablet. Ask first whether she really takes the three, and then whether it is this illness at all.
+
+## The CRP decides, not the calendar | g5=Her heart in its sac
+The C-reactive protein (CRP) is made by the liver, and the liver makes it only as long as some tissue in the body calls for help. This is why the blood can tell you what happens in a sac that nobody can touch.
+It is tempting to stop the aspirin on the day when the pain is gone. But the pain leaves before the inflammation does. Someone who stops at this moment stops in the middle.
+num: 60, 85, 95 and 100 of 100 | had a normal CRP after one, two, three and four weeks | 200 people with an inflamed sac, none of them after a heart attack. If the CRP was still high after one week, the risk of a new attack was 2.4 times as high | crptime11
+how: Full dose until the pain is gone and the CRP is normal, which takes one to two weeks in most people ; Then one tablet less each day, for one week ; Measure the CRP before each further step ; If the pain or the CRP comes back, return to the last dose that worked ; The colchicine goes on unchanged until three months are over
+err: To lower aspirin and colchicine at the same time | If the illness returns, nobody knows which of the two was missing | One after the other: first the aspirin, last the colchicine
+
+## Rest, and then the bicycle | g2=Her heart, 3D
+After a heart attack a program with exercise helps people back on their feet. But for her the bicycle has to wait now. With each beat the two sore layers rub, and with a fast pulse they rub more often and harder. The American guidance from 2025 advises at least one month of rest, with a pulse below 100 [pericacc25].
+This means: walking through the house and around the block, yes. Sweating on a bicycle, no. And not a whole month in bed, because this would bring clots and take strength from her muscles.
+sum: Beats saved in a day | (104 − 80) × 60 × 24 = about 34,600 | So many times less the two layers scrape
+Then she begins slowly, and the team of the program measures her pulse. Give her a date for it. A pause with a date feels different from a door that has closed.
+
+## When it comes back | musculoskeletal/ra-joint/1=The same cells in a joint
+In some people the pain returns after weeks or months. After a heart operation it was fewer than 4 of 100 [afterinjury25], and after a heart attack nobody has counted it well, because the illness has become so rare.
+Tell her beforehand, in this way: "It can come back. That is unpleasant, but it is not a new heart attack, and we know what to do. But you cannot tell the two apart at home. So call us each time."
+table: Step | What is done
+row: First return | Aspirin in the full dose once more, and colchicine for at least six months
+row: Again, or the tablets do not help | A medicine that blocks the alarm signal <b>interleukin-1</b>, as an injection once a week
+num: 7 and 74 of 100 | had another attack with such an injection (rilonacept) and with an empty one | 61 people in whom the illness had come back before. Most of them had no injury of the heart | rilotrial21
+Why interleukin-1? The cells of an inflamed sac call for help with this signal, and the helpers send the same signal again. In this way a small fire can keep itself alive for months. The injection takes away the signal. The picture shows such a fire in the lining of a joint. She knows it from her rheumatoid arthritis.
+
+## The stiff sac, years later | heart/rubbingsac/6=Another patient, stiff sac
+A wound becomes a scar, and a scar shrinks. In very few people this happens to the whole sac. It becomes thick and hard, and then the heart sits in it like in a shell. It can squeeze, but it cannot open wide, so the blood waits in front of it: the legs swell, the belly grows, and every stair is hard work.
+The picture shows such a sac in another patient, not in her.
+num: 9 of 500 | people with a first attack had such a stiff sac years later | Half of them were followed for six years or longer. After a virus it was the rarest. After an injury of the heart or with a disease like rheumatism it was about six times as frequent | stiffsac11
+So she needs no fear, but an appointment. An ultrasound after about three months shows whether the fluid is gone and whether the heart fills freely.
+
+## What fear does, and what helps | g0p=Three months to go
+She was in the army for a long time, and she has cared for others. She knows too much to be calmed by "it will be fine". And since the heart attack she listens to her chest day and night. Do not take this lightly: after a heart attack, fear and sadness are frequent, and they keep people from their tablets and from their program.
+Give her something that she can do herself. A rule for three situations fits on one card.
+table: If this happens | Do this
+row: The same sharp pain as now, a little stronger when lying down | Call the office on the same day
+row: A pressure or heaviness that no position changes, or with sweat or nausea | Call 911, chew no extra aspirin on your own, and do not drive
+row: Short of breath, dizzy, faint, or a fast pulse at rest | Call 911. It could be fluid that presses on the heart
+row: Black stool, or blood that does not stop | Call 911
+And ask one question at every visit: "How did you sleep?" The answer tells you about the pain, about the position and about the fear at once.
+
+? A 55-year-old man has had an inflamed sac around his heart for eight days. His pain is gone. His CRP has fallen from 110 to 38 mg/L. He wants to stop all tablets today. What do you advise? | Day eight | g2@heart:normal=A healthy heart, to compare
++ Aspirin until the CRP is normal, then less each week. Colchicine for three months || A CRP of 38 means that the fire is smaller and not out. Those who stop now are the ones who come back.
+- He may stop both, because the pain is the best sign and it has been gone for a day || Pain leaves before the inflammation does. His blood shows that it is still there.
+- He stops the colchicine and keeps the aspirin, as colchicine only works against pain || It is the other way around. Colchicine is the one that protects him from a second attack.
+- He takes both in half the dose from today, so that he is finished in half the time || With half a dose he has the trouble of both tablets, and too little of their protection.
+
+? A 47-year-old woman is in the fourth week of an inflamed sac. She has no pain, and her CRP is normal. She would like to run a half marathon in ten days. Which answer is the most honest? | Ten days | g1@heart:normal=A healthy heart, to compare
++ "Not this one. You need at least a full month of rest, and then you build up slowly" || Long, hard running means many thousand extra beats on two layers that have only just become smooth. There will be another race.
+- "You may run, since your blood is normal. Only take one more aspirin before it" || A tablet hides the pain that should warn her. And normal blood is the beginning of training, not its end.
+- "You may never run again. A sac that was inflamed once remains weak forever" || This would take something from her without any reason. Most people return to everything that they did before.
+- "Run, but stay below 160 beats a minute, because this number is safe for everyone" || During this time the limit is much lower, and a race is the place where no one keeps to a limit.
+
+# Remember
+## Tell it to the next shift | x:leads/dressler-I-V4=Her EKG, for the handover
+how: <b>Who:</b> "64-year-old woman, 64 kg. Heart attack of the front wall three weeks ago, one stent" ; <b>What:</b> "An inflamed heart sac after the injury, Dressler syndrome. Five of five signs. CRP 96" ; <b>Ruled out:</b> "No new heart attack: troponin is falling, the line is raised everywhere, and no wall is newly weak. No pressure on the heart" ; <b>What she takes:</b> "Aspirin 650 mg three times a day, colchicine 0.6 mg once a day, omeprazole. Prasugrel goes on" ; <b>What she must not have:</b> "No ibuprofen, no prednisone, no clarithromycin" ; <b>Watch for:</b> "Pulse above 110 or systolic pressure below 100: ultrasound at once. Troponin again at six o'clock"
+Repeat the line about what she must not have. At night, when her pain returns and someone wants to help quickly, ibuprofen is the first thing that comes to mind.
+
+## Seven sentences to keep | g4=Her heart, 3D
+<b>1.</b> Chest pain after a heart attack is an artery until the tracing and two troponin values say something else.
+<b>2.</b> The immune system needs weeks to learn. So this illness comes late, when everybody thinks that it is over.
+<b>3.</b> A sac raises the line nearly everywhere and like a smile. An artery raises it over one wall, and it has a mirror.
+<b>4.</b> A rub that disappears is good news only if the pulse becomes slower too.
+<b>5.</b> Much aspirin and a little colchicine. No ibuprofen and no prednisone while the scar is growing.
+<b>6.</b> The medicine for the stent goes on, and the stomach needs a shield.
+<b>7.</b> The CRP decides about the dose, and the calendar decides about the colchicine.
+
+? Two days later a 64-year-old woman with Dressler syndrome sits in her bed at night. Her pain is worse again, her pulse is 118, and her blood pressure is 96/76. During each breath in, the pulse at her wrist almost disappears. What is the first step? | Two o'clock at night | g3@heart:normal=A healthy heart, to compare
++ I call for help and an ultrasound. Fluid may press on her heart, so she sits upright || Three signs fit together: a fast pulse, two pressures that are only 20 apart, and a pulse that fades with each breath in. This can end in a cardiac arrest within a short time.
+- I give her the next dose of aspirin earlier, because the pain has come back at night || Pain would explain the pulse, but never the low pressure or the fading with each breath.
+- I give her furosemide into a vein, so that the fluid around the heart runs off || It takes water out of the blood and not out of the sac. The heart would be even emptier.
+- I let her lie flat and raise her legs, as for everyone with a low pressure || Lying flat is what she bears worst, and the cause would stay untouched.
+
+? A student asks: "Why did this 64-year-old woman not simply receive ibuprofen, like everyone else with an inflamed heart sac?" Which answer is right? | The student's question | g4@heart:normal=A healthy heart, to compare
++ Her wall is being rebuilt after the heart attack, and ibuprofen can weaken the new scar || Aspirin does the same work against the inflammation, and she needs it for her stent in any case.
+- Ibuprofen does not work against an inflamed sac, so nobody should receive it || It does work, and in people without a heart attack it is used very often.
+- She is allergic to it, as most people with rheumatoid arthritis are || Nothing of this kind is known about her. People with this disease take such tablets quite often.
+- Ibuprofen and colchicine must never be taken together by any patient || This pair is usual in other people with an inflamed sac. The reason lies in her heart attack.
+
+## Where to go from here | g1=Her heart, 3D
+You have followed one woman from a fear to a name, and from the name to a plan with dates. Three ways lead on from here:
+<a href="/heart/?case=dressler" target="_blank" rel="noopener">Open her in the heart simulator</a>, listen to the rub, and give her the two tablets yourself.
+<a href="case.html?guide=heart:antstemi" target="_blank" rel="noopener">Read the lesson on a heart attack of the front wall</a>. That is the day on which her story began.
+<a href="case.html?guide=heart:stentthromb" target="_blank" rel="noopener">Read the lesson on a stent that closed</a>. It is the diagnosis that you ruled out first, and there you see how it would have looked.

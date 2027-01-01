@@ -2048,3 +2048,15 @@ pumplactate25 | DanGer Shock trial, the first 72 hours (2025) | https://pubmed.n
 bestworst21 | Best case and worst case, a way to talk with families (2021) | https://pubmed.ncbi.nlm.nih.gov/34039930/
 comfort26 | Comfort care after a heart attack with shock (2026) | https://pubmed.ncbi.nlm.nih.gov/42275681/
 shocklater26 | Three months after shock from the heart, 118 people (2026) | https://pubmed.ncbi.nlm.nih.gov/42470413/
+pericacc25 | ACC guidance on an inflamed heart sac (J Am Coll Cardiol 2025) | https://pubmed.ncbi.nlm.nih.gov/40767817/
+afterinjury25 | Review of the inflammation after an injury of the heart (JACC Adv 2025) | https://pubmed.ncbi.nlm.nih.gov/41136179/
+dressler56 | Dressler, the first description (JAMA 1956) | https://pubmed.ncbi.nlm.nih.gov/13306560/
+sacearly09 | Imazio, inflamed sac after a catheter-treated heart attack, 743 people (2009) | https://pubmed.ncbi.nlm.nih.gov/19463510/
+colchfirst13 | ICAP, colchicine for a first attack (N Engl J Med 2013) | https://pubmed.ncbi.nlm.nih.gov/23992557/
+crptime11 | Imazio, CRP in an inflamed heart sac, 200 people (Circulation 2011) | https://pubmed.ncbi.nlm.nih.gov/21357824/
+rilotrial21 | RHAPSODY, rilonacept (N Engl J Med 2021) | https://pubmed.ncbi.nlm.nih.gov/33200890/
+stiffsac11 | Imazio, a stiff sac after a first attack, 500 people (Circulation 2011) | https://pubmed.ncbi.nlm.nih.gov/21844077/
+colchharm20 | Side effects of colchicine, 35 trials (Arthritis Res Ther 2020) | https://pubmed.ncbi.nlm.nih.gov/32054504/
+colchstat22 | Statin and colchicine together (2022) | https://pubmed.ncbi.nlm.nih.gov/35175631/
+injuryview25 | Mini-review of the inflammation after an injury of the heart (2025) | https://pubmed.ncbi.nlm.nih.gov/39974595/
+innerfire26 | Sethi, the alarm inside the injured sac, a review (Front Immunol 2026) | https://pubmed.ncbi.nlm.nih.gov/42978947/
