@@ -1585,3 +1585,35 @@ mechus19 | Torn hearts in 3.9 million hospital stays (JACC Cardiovasc Interv 201
 septecmo26 | A heart-lung machine before the repair, 370 people (ASAIO J 2026) | https://pubmed.ncbi.nlm.nih.gov/41975568/
 septday26 | When to operate, 138 people (Cardiovasc Diagn Ther 2026) | https://pubmed.ncbi.nlm.nih.gov/42718915/
 septva25 | 79 repairs in Virginia (Am J Cardiol 2025) | https://pubmed.ncbi.nlm.nih.gov/39743025/
+rpprod78 | Pulse times pressure and the oxygen use of the heart, 27 men (Circulation 1978) | https://pubmed.ncbi.nlm.nih.gov/624164/
+pausetime95 | The pause between two beats and a narrow artery, 9 people (Circulation 1995) | https://pubmed.ncbi.nlm.nih.gov/7634447/
+avrstem16 | Raised aVR and a narrow main stem, 379 people (Ann Noninvasive Electrocardiol 2016) | https://pubmed.ncbi.nlm.nih.gov/25884447/
+tropkid18 | Troponin with weak kidneys, 3,254 people (Circulation 2018) | https://pubmed.ncbi.nlm.nih.gov/29101287/
+nitrolab24 | US label of nitroglycerin tablets under the tongue, 2024 | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9a52da75-d0af-4237-96c0-0b12adfa8636
+preprasu13 | Prasugrel before or after the angiogram, ACCOAST (N Engl J Med 2013) | https://pubmed.ncbi.nlm.nih.gov/23991622/
+lyseno94 | Medicine that dissolves clots without a raised line, TIMI IIIB (Circulation 1994) | https://pubmed.ncbi.nlm.nih.gov/8149520/
+gracescore03 | The GRACE score, 11,389 people (Arch Intern Med 2003) | https://pubmed.ncbi.nlm.nih.gov/14581255/
+verdict18 | Angiogram after 5 or after 62 hours, VERDICT (Circulation 2018) | https://pubmed.ncbi.nlm.nih.gov/30565996/
+seniorrita24 | Angiogram or tablets at 82 years, SENIOR-RITA (N Engl J Med 2024) | https://pubmed.ncbi.nlm.nih.gov/39225274/
+wristone18 | Wrist or groin after one year, MATRIX (Lancet 2018) | https://pubmed.ncbi.nlm.nih.gov/30153988/
+dyeratio25 | Dye and kidney filtration, 463,753 people (J Invasive Cardiol 2025) | https://pubmed.ncbi.nlm.nih.gov/39899694/
+amacing17 | Fluid before dye or none, AMACING (Lancet 2017) | https://pubmed.ncbi.nlm.nih.gov/28233565/
+freedom12 | Bypass or stents in diabetes, FREEDOM (N Engl J Med 2012) | https://pubmed.ncbi.nlm.nih.gov/23121323/
+polybeds12 | Ill arteries in heart, legs and brain, 34,205 people (Circ Cardiovasc Qual Outcomes 2012) | https://pubmed.ncbi.nlm.nih.gov/22715460/
+compassleg18 | Low-dose rivaroxaban with ill leg arteries, COMPASS (Lancet 2018) | https://pubmed.ncbi.nlm.nih.gov/29132880/
+flowsema24 | Semaglutide with weak kidneys, FLOW (N Engl J Med 2024) | https://pubmed.ncbi.nlm.nih.gov/38785209/
+stridesema25 | Semaglutide with narrow leg arteries, STRIDE (Lancet 2025) | https://pubmed.ncbi.nlm.nih.gov/40169145/
+mintblood23 | Blood for a heart attack with anemia, MINT (N Engl J Med 2023) | https://pubmed.ncbi.nlm.nih.gov/37952133/
+ruplate98 | Coming late and effort before a tear, 225 torn hearts (J Am Coll Cardiol 1998) | https://pubmed.ncbi.nlm.nih.gov/9669261/
+caution21 | 140 operations for a torn outer wall, 15 centers (Ann Thorac Surg 2021) | https://pubmed.ncbi.nlm.nih.gov/33307071/
+pulsus88 | How much pressure a breath may cost, 166 people (Am Heart J 1988) | https://pubmed.ncbi.nlm.nih.gov/3341174/
+tampekg15 | The EKG with a tight heart sac (Clin Cardiol 2015) | https://pubmed.ncbi.nlm.nih.gov/25694103/
+subrup92 | Finding a torn wall in time, 1,247 people (J Am Coll Cardiol 1992) | https://pubmed.ncbi.nlm.nih.gov/1564213/
+medrup97 | 81 people with a torn wall, with and without surgery (J Am Coll Cardiol 1997) | https://pubmed.ncbi.nlm.nih.gov/9060886/
+drainbr26 | 100 mL drained as a bridge to surgery (BMC Cardiovasc Disord 2026) | https://pubmed.ncbi.nlm.nih.gov/42458305/
+effus02 | Fluid in the sac after a first heart attack (Am Heart J 2002) | https://pubmed.ncbi.nlm.nih.gov/12177642/
+protam25 | US label of protamine (2025) | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c76876da-b9a8-45d0-9278-7df3288d3a06
+aptitude15 | Donor platelets against clopidogrel and ticagrelor (Circ Cardiovasc Interv 2015) | https://pubmed.ncbi.nlm.nih.gov/26553698/
+tampvent26 | A tight heart sac and the ventilator, review (Rev Cardiovasc Med 2026) | https://pubmed.ncbi.nlm.nih.gov/42416561/
+tampfluid08 | 500 mL of fluid for a tight heart sac, 49 people (Circulation 2008) | https://pubmed.ncbi.nlm.nih.gov/18332261/
+surgthirty24 | 30 years of repairing torn walls in one hospital (Front Cardiovasc Med 2024) | https://pubmed.ncbi.nlm.nih.gov/38268854/
