@@ -314,3 +314,23 @@ No clinician has reviewed these pages. Points without a source that was read:
 - The plan for days of illness: the source says that its benefit is not proven. Pausing lisinopril and spironolactone, keeping metoprolol and calling below a pulse of 50 is my wording.
 - Salt substitutes, timolol eye drops, less urine than 0.5 mL/kg per hour: general knowledge.
 - The look-alike table is general knowledge.
+
+## heart:pacefail (retired kindergarten teacher, 89, pacemaker that does not capture), PR 683, 2027-01-01
+- Her capture threshold (0.7 V on the first day, 4.5 V now, output 3.5 V, later 7.5 V) was chosen for this case and added to her data. Is this course realistic for a tip that slipped after three weeks, with sensing still intact?
+- Potassium of 6.0 is described as a helper and not as the cause of the lost beats.
+- Flecainide in a woman with a creatinine clearance of 17 to 20 mL/min (Cockcroft and Gault, 53.5 kg): the lesson says that it is stopped for good, and that the label asks for the lowest starting dose below 35 mL/min.
+- Sodium bicarbonate for a high flecainide level rests on single reports.
+- The team moves the old wire to the septum, and one wire is kept although her sinus node works. Is this what a team would choose in her, or would a second wire or a device without a wire be the usual choice?
+- Four to six weeks with the elbow below the shoulder is given as the usual advice, with "ask her surgeon". No trial settles the number of weeks.
+- Skin pacing at 70 a minute, dopamine 5 micrograms per kilogram a minute as the lowest dose (2025 guideline).
+
+## heart:oversense (retired shop teacher, 79, pacemaker that hears too much), PR 683, 2027-01-01
+- The worn coat under the collarbone stands in the story of the case. The numbers (240 ohms, noise up to 4 mV, own beats 9 mV, border 2 mV, later 5 mV) were chosen for it. Is a worn coat plus a hand drill a realistic pair?
+- A new wire and a new device two days later, and the old wire capped and left in place at 79: the choice of this lesson, based on two studies of wires without infection.
+- Magnet rate 85 a minute: differs by maker. Said on the page.
+- The test with a running tool beside the patient, pads on and magnet ready: common practice in a pacemaker clinic, not a protocol that was read.
+- Distances to tools (12 inches, 6 inches) come from two makers' booklets for patients. Welding "only after a test": general advice.
+- The five-year deaths of 54 in 100 after pulling or capping come from people on Medicare. The text says that the wire was not the reason.
+- Driving after two faints: "until the clinic has checked the new wire, and ask about the rule in your state".
+- That a sudden stop of pacing is followed by some seconds without a spare beat is general knowledge.
+- The look-alike table is general knowledge.
