@@ -686,7 +686,7 @@ No clinician has reviewed these pages. Points without a source that was read:
 - The plan for home (when to call 911) is our own wording.
 - The look-alike table is general knowledge.
 
-## heart:stableangina (diner owner, 62, stable angina, 80% narrowing of the LAD), PR 723, 2027-01-01
+## heart:stableangina (diner owner, 62, stable angina, 80% narrowing of the LAD), PR 724, 2027-01-01
 - Height 178 cm and weight 98 kg were chosen to fit the body mass index of 31 in the story. Body surface 2.20 m².
 - Pulse 128, pressure 182/86 and a cardiac index of 5.6 at the moment of the tightness, and 82, 124/76 after rest and nitroglycerin, are our choice. The story gives only his values at rest and "stage 2".
 - "His number lies near 23,000": one single test. In the source the product differed by about 6% from try to try in the same person.
