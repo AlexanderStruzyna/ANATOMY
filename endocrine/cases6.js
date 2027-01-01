@@ -69,7 +69,7 @@ export const MORE6 = [
     goal:{glu:140, sbp:128, dbp:78}, pearl:'Sight stays normal until late. Type 2: eye exam at diagnosis. Type 1: within 5 years. Pregnancy: in the first trimester. Then every 1 to 2 years.'},
 
   {id:'conghypo', sc:{s:['thyroid'], k:'hormone', tx:0}, g:'Outpatient: thyroid', n:'A well-looking newborn with a flagged screen: congenital hypothyroidism', who:'9-day-old baby girl', axis:['hpt', 'p_hypo'], img:[],
-    story:'The state lab calls about the heel-prick test: TSH over 100. She was born at 41 weeks and looks well. Her parents say she is "such a good, quiet baby", sleeps through feeds and has had one stool in 3 days. She is still a little yellow.',
+    story:'The state lab calls about the heel-stick test: TSH over 100. She was born at 41 weeks and looks well. Her parents say she is "such a good, quiet baby", sleeps through feeds and has had one stool in 3 days. She is still a little yellow.',
     signs:['Large soft spot at the back of the skull', 'Slightly puffy face, large tongue, hoarse cry', 'Belly button hernia, cool mottled skin', 'Most affected babies look completely normal'],
     labs:[['TSH', '184 mU/L'], ['Free T4', '0.4 ng/dL (low)'], ['Bilirubin', '11.2 mg/dL (indirect)'], ['Thyroid scan', 'small gland at the back of the tongue']],
     path:'In about 85% the gland did not form or stopped on its way down from the tongue; in the rest a step in making hormone is missing. Worldwide the leading cause is lack of iodine. The mother\'s T4 crosses the placenta and hides it at birth. The brain needs thyroid hormone to wire itself for the first 2 to 3 years, and lost weeks do not come back.',

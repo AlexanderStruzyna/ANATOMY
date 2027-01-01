@@ -3,7 +3,7 @@
 // the patient slowly worsens. Extreme: faster time, faster decline, surprise complications, bigger penalties.
 import * as C from './core.js?v=995';
 import {TX, TX_CATS} from './tx.js?v=995';
-import {CASES, GROUPS, caseById} from './cases.js?v=1032';
+import {CASES, GROUPS, caseById} from './cases.js?v=1036';
 import {P, step, ECG} from './phys.js?v=1032';
 import {setNephState} from './nephron.js?v=995';
 const $ = s => document.querySelector(s);

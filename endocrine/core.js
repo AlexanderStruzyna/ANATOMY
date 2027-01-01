@@ -315,9 +315,9 @@ function buildParaganglia() {
 export const NUCLEI = [
   {k:'son', n:'Supraoptic nucleus', f:[0.85, 0.15, 0.85], col:0x6ad0ff, h:'ADH (vasopressin) and some oxytocin, carried down axons to the posterior pituitary.'},
   {k:'pvn', n:'Paraventricular nucleus', f:[0.25, 0.75, 0.55], col:0x8ad66a, h:'Oxytocin and ADH (to the posterior pituitary); CRH and TRH (to the portal blood); also drives the sympathetic outflow.'},
-  {k:'arc', n:'Arcuate nucleus', f:[0.15, 0.05, 0.45], col:0xffb24a, h:'GHRH and dopamine (prolactin brake); leptin and ghrelin sensing (POMC and NPY/AgRP neurones) for appetite; kisspeptin to GnRH neurones.'},
+  {k:'arc', n:'Arcuate nucleus', f:[0.15, 0.05, 0.45], col:0xffb24a, h:'GHRH and dopamine (prolactin brake); leptin and ghrelin sensing (POMC and NPY/AgRP neurons) for appetite; kisspeptin to GnRH neurons.'},
   {k:'scn', n:'Suprachiasmatic nucleus', f:[0.15, 0.1, 0.95], col:0xc58aff, h:'The master clock. Light through the retinohypothalamic tract sets it; it times melatonin from the pineal and the morning cortisol peak.'},
-  {k:'poa', n:'Preoptic area', f:[0.3, 0.55, 1.0], col:0xff7aa8, h:'GnRH neurones (pulsatile release) and the thermoregulatory set point (fever acts here via PGE2).'},
+  {k:'poa', n:'Preoptic area', f:[0.3, 0.55, 1.0], col:0xff7aa8, h:'GnRH neurons (pulsatile release) and the thermoregulatory set point (fever acts here via PGE2).'},
   {k:'vmn', n:'Ventromedial nucleus', f:[0.45, 0.25, 0.4], col:0x5ae0c0, h:'Satiety center; a lesion causes overeating and obesity.'},
   {k:'lha', n:'Lateral hypothalamic area', f:[0.95, 0.45, 0.45], col:0xe0e070, h:'Hunger center (orexin); a lesion causes anorexia. Thirst is driven by osmoreceptors in the OVLT next door.'},
   {k:'mam', n:'Mammillary bodies', f:[0.3, 0.1, 0.0], col:0xff8a6a, h:'Memory circuit (Papez). Damaged in Wernicke encephalopathy (thiamine deficiency).'},

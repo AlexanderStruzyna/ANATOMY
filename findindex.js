@@ -54,7 +54,7 @@ window.FINDINDEX = {
 "renal": {
 "o": [
 ["Kidney",["Renal capsule","Perirenal fat and Gerota fascia","Renal cortex","Renal medulla and pyramids","Renal papilla","Minor and major calyces","Renal pelvis","Renal hilum and sinus","Glomerulus","Bowman capsule","Glomerular filtration barrier","Proximal convoluted tubule","Loop of Henle, thin descending limb","Thick ascending limb","Macula densa","Juxtaglomerular cells","Distal convoluted tubule","Collecting duct principal cells","Collecting duct intercalated cells","Renal interstitium","Erythropoietin-producing cells","Mesangial cells","Renal artery","Segmental, interlobar and arcuate arteries","Afferent and efferent arterioles","Peritubular capillaries and vasa recta","Renal vein"],0],
-["Ureter",["Pelviureteric junction","Abdominal ureter","Pelvic brim crossing","Pelvic ureter","Vesicoureteric junction","Urothelium","Muscularis","Adventitia and blood supply"],0],
+["Ureter",["Ureteropelvic junction","Abdominal ureter","Pelvic brim crossing","Pelvic ureter","Vesicoureteric junction","Urothelium","Muscularis","Adventitia and blood supply"],0],
 ["Bladder",["Apex","Dome (superior surface)","Body","Trigone","Ureteric orifices","Bladder neck and internal urethral sphincter","Retropubic space (of Retzius)","Urothelium with umbrella cells","Lamina propria","Detrusor muscle","Pelvic splanchnic nerves (S2 to S4)","Hypogastric nerves (T10 to L2)","Pontine micturition center"],0],
 ["Urethra",["Female urethra","Prostatic urethra","Membranous urethra","Spongy (penile) urethra","External urethral sphincter","Urethral epithelium"],0],
 ["Adrenal gland",["Capsule","Zona glomerulosa","Zona fasciculata","Zona reticularis","Adrenal medulla"],0],
@@ -189,7 +189,7 @@ window.FINDINDEX = {
 ["Penis",["Corpora cavernosa","Corpus spongiosum and glans","Tunica albuginea","Deep (cavernosal) arteries and helicine arteries","Dorsal nerve and vessels","Foreskin (prepuce)"],0],
 ["Pelvic floor and perineum",["Levator ani","Coccygeus","Perineal membrane and urogenital triangle","Anal triangle and ischioanal fossa","Obstetric perineal tears","Pudendal nerve","Internal iliac artery branches","Uterine artery and ureter relation","Pelvic autonomic nerves"],0],
 ["Menstrual cycle",["Follicular phase","LH surge and ovulation","Luteal phase","Menstrual phase","Proliferative phase","Secretory phase","Menopause"],1],
-["Fertilization, implantation and early pregnancy",["Sperm capacitation and acrosome reaction","Fertilization","Cleavage and blastocyst","Implantation","Human chorionic gonadotrophin (hCG)","Trophoblast invasion of spiral arteries"],1],
+["Fertilization, implantation and early pregnancy",["Sperm capacitation and acrosome reaction","Fertilization","Cleavage and blastocyst","Implantation","Human chorionic gonadotropin (hCG)","Trophoblast invasion of spiral arteries"],1],
 ["Maternal changes in pregnancy",["Blood volume and physiological anemia","Cardiac output","Systemic vascular resistance","Aortocaval compression","Hypercoagulability","Respiratory changes","Renal changes","Gastrointestinal changes","Endocrine and metabolic changes"],1],
 ["Labor and birth physiology",["Cervical ripening","Oxytocin and contractions","Stages of labor","Cardinal movements of labor","Living ligatures","Fetal circulation at birth"],1],
 ["Lactation and male reproductive physiology",["Lactogenesis","Prolactin and the milk ejection reflex","Hormonal control of spermatogenesis","Erection","Emission and ejaculation"],1]],

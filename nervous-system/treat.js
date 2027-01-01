@@ -2,9 +2,9 @@
 // Easy: the next step is shown on request, no time pressure. Medium: the patient slowly worsens until the next key
 // step is done, harmful choices cost points. Extreme: faster decline, surprise events that need the right response,
 // a time limit and hints cost points. The 💡 Hint button works at every level.
-import {TX, CASES, GROUPS, byId} from './cases.js?v=977';
+import {TX, CASES, GROUPS, byId} from './cases.js?v=1036';
 import {popup} from './xsec.js?v=977';
-import {whyTx} from './casefit.js?v=977';
+import {whyTx} from './casefit.js?v=1036';
 
 const $ = s => document.querySelector(s);
 const el = (t, a = {}, ...kids) => { const e = document.createElement(t); for (const [k, v] of Object.entries(a)) { if (k === 'on') for (const [ev, f] of Object.entries(v)) e.addEventListener(ev, f); else if (k === 'html') e.innerHTML = v; else e.setAttribute(k, v); } for (const k of kids) if (k != null && k !== false) e.append(k); return e; };
@@ -66,7 +66,7 @@ const WHY = {
   abG:'Anti-GQ1b antibodies support Miller Fisher syndrome.',
   hold:'In myasthenic crisis on a ventilator, hold pyridostigmine (secretions); steroids are started after IVIG or plasma exchange.',
   ophth:'Shingles on the tip of the nose (Hutchinson sign, nasociliary branch) predicts eye involvement: same-day ophthalmology.',
-  physio:'Physiotherapy keeps joints moving and builds strength while the nerve recovers.',
+  physio:'Physical therapy keeps joints moving and builds strength while the nerve recovers.',
   ecg:'Cardiac monitoring for arrhythmia (autonomic instability in high cord injury or GBS).',
   rehab:'Specialist spinal rehabilitation improves function and prevents complications.',
   sling:'Rest the shoulder briefly, then rehabilitate.',

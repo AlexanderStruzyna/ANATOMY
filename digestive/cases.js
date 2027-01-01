@@ -1,6 +1,6 @@
-import {MORE} from './cases2.js?v=978';
-import {MORE3} from './cases3.js?v=978';
-import {MORE4} from './cases4.js?v=978';
+import {MORE} from './cases2.js?v=1036';
+import {MORE3} from './cases3.js?v=1036';
+import {MORE4} from './cases4.js?v=1036';
 import {MORE5, GROUP5} from './cases5.js?v=978';
 import {MORE6, GROUP6} from './cases6.js?v=978';
 // ICU, NP and ward GI cases. Each case sets vital signs (v), labs (lab), what the 3D model shows (fx = gut segments by
@@ -19,7 +19,7 @@ export const CASES = [
     v:v({hr:118, sbp:92, dbp:58, rr:22}), g2:{hr:86, sbp:122, dbp:72}, lab:{Hb:'7.2 g/dL', BUN:'62 mg/dL', Cr:'1.1 mg/dL', INR:'1.1', Plt:'240'},
     fx:[{from:'d1', to:'ile', type:4, amt:0.8}, {from:'tc', to:'rec', type:7, amt:0.9}], les:[{t:'ulcer', at:'d1', off:[0.2, -0.3, -1.1], n:[0, 0, -1], r:0.45, bleed:true, key:'Bleeding ulcer'}],
     view:'duo', hl:['Duodenum D1 (bulb)'], keys:['Gastroduodenal artery'], img:'pud',
-    find:['Melena (black, tarry, sticky stool): about 50 to 100 mL of blood above the ligament of Treitz', 'Hematemesis: brisk upper GI bleeding', 'Tachycardia and postural drop: about 15 to 30% blood volume lost', 'BUN high out of proportion to creatinine (blood digested and absorbed)'],
+    find:['Melena (black, tarry, sticky stool): about 50 to 100 mL of blood above the ligament of Treitz', 'Hematemesis: brisk upper GI bleeding', 'Tachycardia and orthostatic drop: about 15 to 30% blood volume lost', 'BUN high out of proportion to creatinine (blood digested and absorbed)'],
     dx:['Glasgow-Blatchford score (urea, Hb, SBP, pulse, melena, syncope, liver or heart disease): 0 to 1 may be outpatient', 'Upper endoscopy within 24 h: Forrest Ia spurting vessel in the posterior bulb', 'Test for H. pylori (biopsy)'],
     mgmt:['Two large-bore IVs, crystalloid, restrictive transfusion (Hb 7; 8 with heart disease)', 'IV PPI before endoscopy', 'Endoscopic hemostasis (epinephrine plus clips or thermal)', 'High-dose PPI 72 h after therapy, then oral PPI', 'Rebleed: repeat endoscopy, then IR embolization of the GDA or surgery', 'Stop NSAIDs; treat H. pylori'],
     pearl:'Posterior duodenal ulcers bleed (gastroduodenal artery); anterior ones perforate.',
@@ -259,7 +259,7 @@ export const CASES = [
     pearl:'Adhesions cause about 60% of small bowel obstructions; a "virgin abdomen" with obstruction makes hernia or tumor more likely.',
     tx:{steps:[['npo'], ['ngt'], ['fluids'], ['lyte'], ['ctap']], harm:{metoclo:'A prokinetic against a mechanical obstruction risks perforation.', lopera:'No role.'}}},
   {id:'volv', g:'Obstruction and ischemia', n:'Sigmoid volvulus', sum:'Massive distension in an elderly nursing-home resident; coffee-bean on X-ray.',
-    story:'86-year-old man with chronic constipation in a care home: 2 days of massive abdominal distension and no stool or flatus. Mild tenderness, no peritonitis.',
+    story:'86-year-old man with chronic constipation in a nursing home: 2 days of massive abdominal distension and no stool or flatus. Mild tenderness, no peritonitis.',
     v:v({hr:98}), g2:{hr:80}, lab:{K:'3.4', Lactate:'1.3'},
     fx:[{from:'sig', to:0.95, type:1, amt:3.2}, {from:'caecum', to:'sig', type:1, amt:1.0}, {from:0.95, to:0.955, type:6, amt:1}], les:[{t:'twist', at:'rs', off:[0.3, 0.6, 0.6], r:1.4, key:'Volvulus twist'}], view:'col', hl:['Sigmoid colon'], img:'volv',
     find:['Elderly, constipated, neuropsychiatric illness or institutionalized', 'Huge tympanic abdomen', 'Signs of gangrene: peritonitis, fever, dark or bloody mucosa at endoscopy'],
@@ -304,11 +304,11 @@ export const CASES = [
     pearl:'The kidneys suffer first: renal vein compression and low perfusion pressure.',
     tx:{steps:[['iap'], ['posture'], ['ngt'], ['ltp'], ['decomp']], harm:{fluidsbig:'More fluid raises the pressure further.'}}},
   // ---------------- inflammation and infection ----------------
-  {id:'appy', g:'Inflammation and infection', n:'Acute appendicitis', sum:'Periumbilical pain moving to the right iliac fossa with anorexia and fever.',
+  {id:'appy', g:'Inflammation and infection', n:'Acute appendicitis', sum:'Periumbilical pain moving to the right lower quadrant with anorexia and fever.',
     story:'11-year-old boy (sixth grader): pain started around the umbilicus yesterday and moved to the right lower quadrant; lost his appetite, vomited once. Tender at McBurney point with rebound; Rovsing positive. T 38.1.',
     v:v({hr:104, t:38.1}), g2:{hr:78, t:37}, lab:{WBC:'14.8 (neutrophils 85%)', CRP:'62'},
     fx:[{from:0.655, to:0.672, type:2, amt:0.7}], org:{}, les:[{t:'mass', at:'app', s:[0.8, 0.5, 0.6], mat:'fluid', key:'Inflamed appendix'}], view:'app', hl:['Appendix', 'Cecum'], keys:['Appendicular artery'], img:'appy',
-    find:['Visceral pain (T10, periumbilical) then parietal pain (right iliac fossa)', 'McBurney, Rovsing, psoas (retrocecal) and obturator (pelvic) signs', 'Alvarado score helps'],
+    find:['Visceral pain (T10, periumbilical) then parietal pain (right lower quadrant)', 'McBurney, Rovsing, psoas (retrocecal) and obturator (pelvic) signs', 'Alvarado score helps'],
     dx:['CT in adults (appendix over 6 mm, wall thickening, fat stranding, appendicolith)', 'Ultrasound first in children and pregnancy (MRI if unclear)'],
     mgmt:['Antibiotics and laparoscopic appendectomy', 'Perforated with abscess: antibiotics and percutaneous drainage, then decide', 'Non-operative antibiotics for selected uncomplicated cases (higher recurrence)'],
     pearl:'The appendicular artery is an end artery: obstruction leads quickly to gangrene and perforation (often within 24 to 72 h).',
@@ -327,7 +327,7 @@ export const CASES = [
     v:v({hr:118, sbp:102, dbp:62, t:38.0, rr:24}), g2:{hr:86, sbp:120, dbp:72, t:37.2}, lab:{WBC:'18', Lactate:'2.6', Amylase:'mildly raised'},
     fx:[{from:'d1', to:'tc', type:2, amt:0.35}], les:[{t:'perf', at:'d1', off:[0, 0.3, 1.2], key:'Perforation'}, {t:'air', key:'Free air under the diaphragm'}], view:'duo', hl:['Duodenum D1 (bulb)'], img:'freeair',
     find:['Sudden onset, generalized peritonitis, lies still', 'Loss of liver dullness', 'Pain can ease for a few hours before bacterial peritonitis'],
-    dx:['Erect chest X-ray: free air under the diaphragm (absent in about 15 to 20%)', 'CT if unclear'],
+    dx:['Upright chest X-ray: free air under the diaphragm (absent in about 15 to 20%)', 'CT if unclear'],
     mgmt:['NPO (nothing by mouth), NG tube, fluids, IV PPI, antibiotics', 'Surgery: laparoscopic or open omental (Graham) patch and washout', 'Test and treat H. pylori'],
     pearl:'Anterior duodenal ulcers perforate; posterior ones bleed.',
     tx:{steps:[['cxr', 'ctap'], ['npo'], ['ngt'], ['ppi'], ['abx'], ['repair']], harm:{egd:'Insufflating air through a perforation worsens contamination.', nsaid:'Caused the ulcer.'}}},
@@ -344,7 +344,7 @@ export const CASES = [
     story:'27-year-old woman (court clerk) with ulcerative colitis: 10 bloody stools a day, HR 104, T 37.9, Hb 9.8, CRP 64, albumin 2.9. X-ray: transverse colon 5 cm.',
     v:v({hr:104, t:37.9}), g2:{hr:78, t:37}, lab:{Hb:'9.8', CRP:'64', Alb:'2.9', ESR:'48'},
     fx:[{from:'caecum', to:'anus', type:2, amt:0.85}, {from:'rec', to:'anus', type:4, amt:0.5}], view:'col', hl:['Rectum', 'Sigmoid colon', 'Descending colon'], img:'uc',
-    find:['Truelove and Witts: 6 or more bloody stools plus one of HR over 90, T over 37.8, Hb under 10.5, ESR over 30', 'UC starts in the rectum and spreads proximally without skip lesions'],
+    find:['Truelove and Witts: 6 or more bloody stools plus one of HR over 90, temperature over 100 °F (37.8 °C), Hb under 10.5, ESR over 30', 'UC starts in the rectum and spreads proximally without skip lesions'],
     dx:['Stool for C. difficile and culture', 'Flexible sigmoidoscopy with biopsies (CMV)', 'Abdominal X-ray for megacolon'],
     mgmt:['IV methylprednisolone', 'VTE prophylaxis (high clot risk)', 'Day 3: if not responding (more than 8 stools, or 3 to 8 with CRP over 45), rescue infliximab or cyclosporine', 'Colectomy if rescue fails or for megacolon or perforation'],
     pearl:'Avoid opioids, anticholinergics and antidiarrheals: they precipitate toxic megacolon.',

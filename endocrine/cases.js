@@ -2,11 +2,11 @@
 // numbers (v), the lab picture (labs), the pathophysiology, and the Treat game plan: ordered steps (any of the listed
 // treatments counts) with their effect on the numbers, and harmful choices with what they do.
 // Units (US conventional): glucose mg/dL, Na/K/HCO3 mEq/L, Ca = total corrected calcium mg/dL, ket = beta-hydroxybutyrate mmol/L.
-import {MORE} from './cases2.js?v=978';
-import {MORE3} from './cases3.js?v=978';
-import {MORE4} from './cases4.js?v=978';
-import {MORE5} from './cases5.js?v=978';
-import {MORE6} from './cases6.js?v=978';
+import {MORE} from './cases2.js?v=1036';
+import {MORE3} from './cases3.js?v=1036';
+import {MORE4} from './cases4.js?v=1036';
+import {MORE5} from './cases5.js?v=1036';
+import {MORE6} from './cases6.js?v=1036';
 const N = {hr:78, sbp:122, dbp:76, t:36.9, rr:14, spo2:98, gcs:15, glu:97, na:139, k:4.2, ca:9.4, ph:7.40, hco3:24, ket:0.1, lac:1.0, uop:60, rh:'sinus'};
 const V = o => ({...N, ...o});
 export const CASE_GROUPS = ['Diabetes emergencies', 'Adrenal', 'Thyroid', 'Pituitary and water', 'Calcium and bone', 'Critical care endocrinology', 'Outpatient: diabetes and metabolism', 'Outpatient: thyroid', 'Outpatient: adrenal and pituitary', 'Reproductive', 'Rare and genetic'];
@@ -44,13 +44,13 @@ export const CASES = [
       harm:{stop_insulin:{msg:'Insulin stopped because glucose is "normal": ketosis worsens.', eff:{ket:1.5, ph:-0.06}}}},
     goal:{hr:90, sbp:124, rr:16, glu:162, k:4.1, ph:7.35, hco3:20, ket:0.4, uop:70},
     pearl:'Hold SGLT2 inhibitors 3 days before planned surgery (4 days for ertugliflozin) and during acute illness.'},
-  {id:'hhs', g:'Diabetes emergencies', n:'Hyperosmolar hyperglycemic state (HHS)', who:'78-year-old woman, type 2 diabetes, care home', axis:['glu', 't2'],
+  {id:'hhs', g:'Diabetes emergencies', n:'Hyperosmolar hyperglycemic state (HHS)', who:'78-year-old woman, type 2 diabetes, nursing home', axis:['glu', 't2'],
     story:'A week of increasing confusion, then barely rousable. Urinary infection. Very dry.',
     signs:['Profound dehydration (deficit often 8 to 12 L)', 'Reduced consciousness, focal signs or seizures possible', 'Little or no Kussmaul breathing', 'High risk of venous thrombosis'],
-    labs:[['Glucose', '936 mg/dL'], ['Serum osmolality', '372 mOsm/kg'], ['Na', '149 (corrected about 163 to 169)'], ['pH', '7.34'], ['Ketones', '0.8 mmol/L'], ['Urea', '78 mg/dL']],
+    labs:[['Glucose', '936 mg/dL'], ['Serum osmolality', '372 mOsm/kg'], ['Na', '149 (corrected about 163 to 169)'], ['pH', '7.34'], ['Ketones', '0.8 mmol/L'], ['BUN', '78 mg/dL']],
     path:'Enough insulin to stop ketosis but not hyperglycemia; slow-building over days with failing thirst -> extreme hyperglycemia and hyperosmolality (over 320 mOsm/kg). Mortality is higher than DKA (about 10 to 20%). Brain cells adapt to the high osmolality, so falling too fast risks cerebral edema and osmotic demyelination.',
     st:{pancreas:{scale:1.05}}, v:V({hr:116, sbp:92, dbp:54, t:38.2, rr:20, gcs:9, glu:936, na:149, k:4.8, ph:7.34, hco3:21, ket:0.8, lac:2.6, uop:10}),
-    tx:{steps:[{tx:['abc', 'poc_glu', 'vbg'], eff:{}, why:'Protect airway, measure osmolality (2Na + glucose + urea).'},
+    tx:{steps:[{tx:['abc', 'poc_glu', 'vbg'], eff:{}, why:'Protect airway, measure osmolality (2 × Na + glucose/18 + BUN/2.8).'},
       {tx:['ns_bolus'], eff:{hr:-12, sbp:16, dbp:8, glu:-180, uop:40, gcs:2}, why:'0.9% saline first; glucose falls a lot from fluid alone. Sodium may rise as glucose falls: that is expected.'},
       {tx:['fluid_maint'], eff:{glu:-180, uop:30, gcs:1, na:-2}, why:'Replace about half the deficit in 12 h. Aim osmolality fall 3 to 8 mOsm/kg/h, glucose fall up to 90 mg/dL/h.'},
       {tx:['antibiotics'], eff:{t:-1}, why:'Treat the trigger (UTI).'},
@@ -81,7 +81,7 @@ export const CASES = [
   {id:'acrisis', g:'Adrenal', n:'Adrenal crisis (Addison disease)', who:'42-year-old woman (police dispatcher) with vitiligo', axis:['hpa', 'addison'], img:['addison'],
     story:'Months of fatigue, weight loss, salt craving, dizziness on standing. Now gastroenteritis, vomiting, confused and hypotensive; not responding to 2 L of fluid.',
     signs:['Shock that responds poorly to fluids and pressors', 'Darkened skin creases, scars, gums (high ACTH/MSH)', 'Abdominal pain, vomiting, fever', 'Vitiligo (autoimmune association)'],
-    labs:[['Na', '124 mEq/L'], ['K', '6.2 mEq/L'], ['Glucose', '56 mg/dL'], ['Urea', 'high'], ['Cortisol', '1.6 µg/dL'], ['ACTH', '800 pg/mL'], ['Eosinophils', 'raised']],
+    labs:[['Na', '124 mEq/L'], ['K', '6.2 mEq/L'], ['Glucose', '56 mg/dL'], ['BUN', 'high'], ['Cortisol', '1.6 µg/dL'], ['ACTH', '800 pg/mL'], ['Eosinophils', 'raised']],
     path:'Autoimmune destruction of the adrenal cortex (21-hydroxylase antibodies): no cortisol (vascular tone, glucose) and no aldosterone (sodium and water loss, potassium retention). Illness raises the cortisol need 5 to 10-fold, which the patient cannot meet.',
     st:{adrenal:{scale:0.7, tone:'cold'}}, v:V({hr:124, sbp:74, dbp:40, t:38.1, rr:22, gcs:13, glu:56, na:124, k:6.2, ph:7.31, hco3:18, lac:3.4, uop:10}),
     tx:{steps:[{tx:['abc', 'poc_glu', 'monitor'], eff:{}, why:'Glucose and ECG (high K).'}, {tx:['check_cort'], eff:{}, why:'Draw cortisol and ACTH only if it causes no delay.'},
@@ -150,7 +150,7 @@ export const CASES = [
     story:'Neck swelling, tightness, difficulty swallowing, then stridor and anxiety.', signs:['Rapidly enlarging neck swelling', 'Stridor, SpO2 falling', 'Drain may be blocked'],
     labs:[], path:'Bleeding under the strap muscles compresses the veins -> laryngeal edema -> airway obstruction. Venous congestion, not direct tracheal compression, is the main mechanism.',
     st:{gone:['thyroid'], parathyroid:{tone:'bleed'}}, v:V({hr:122, sbp:168, dbp:96, rr:30, spo2:89}),
-    tx:{steps:[{tx:['open_wound'], eff:{spo2:6, rr:-10, hr:-14}, why:'SCOOP: Skin exposure, Cut sutures, Open skin, Open muscles, Pack: at the bedside, immediately.'}, {tx:['o2', 'abc'], eff:{spo2:2}, why:'Oxygen, call anesthetist and surgeon.'}, {tx:['airway'], eff:{}, why:'Secure the airway if still compromised; back to the OR.'}],
+    tx:{steps:[{tx:['open_wound'], eff:{spo2:6, rr:-10, hr:-14}, why:'SCOOP: Skin exposure, Cut sutures, Open skin, Open muscles, Pack: at the bedside, immediately.'}, {tx:['o2', 'abc'], eff:{spo2:2}, why:'Oxygen, call anesthesia and the surgeon.'}, {tx:['airway'], eff:{}, why:'Secure the airway if still compromised; back to the OR.'}],
       harm:{ct_head:{msg:'No time for imaging!', eff:{spo2:-6}}, us_thyroid:{msg:'No time for imaging!', eff:{spo2:-6}}}},
     goal:{hr:96, sbp:138, rr:18, spo2:97}, pearl:'Keep a stitch-cutter at the bedside after neck surgery.'},
   {id:'posttx_ca', g:'Thyroid', n:'Hypocalcemia after thyroidectomy', who:'48-year-old woman (city planner), day 1 after total thyroidectomy for Graves', axis:['ca', 'hypopara'], img:['hypopara_ct', 'hypopara_ct', 'trousseau'],
@@ -202,7 +202,7 @@ export const CASES = [
     labs:[['Prolactin', 'low'], ['Cortisol', 'low'], ['ACTH', 'low'], ['Free T4', 'low'], ['TSH', 'normal (inappropriate)'], ['Na', '129']],
     path:'The pituitary doubles in size in pregnancy but not its blood supply; hemorrhagic shock infarcts it. Partial forms can present years later.',
     st:{pituitary:{scale:0.6, tone:'pale'}}, v:V({hr:98, sbp:94, dbp:56, na:129, glu:68}),
-    tx:{steps:[{tx:['check_cort'], eff:{}, why:'Cortisol, ACTH, TFTs, prolactin.'}, {tx:['hydrocort100'], eff:{sbp:16, hr:-10, glu:27, na:2}, why:'Steroids FIRST.'}, {tx:['levo_po'], eff:{}, why:'Then thyroxine.'}, {tx:['endo_ref', 'pit_mri'], eff:{}, why:'Assess the whole pituitary (GH, gonadotrophins); empty sella on MRI later.'}],
+    tx:{steps:[{tx:['check_cort'], eff:{}, why:'Cortisol, ACTH, thyroid tests, prolactin.'}, {tx:['hydrocort100'], eff:{sbp:16, hr:-10, glu:27, na:2}, why:'Steroids FIRST.'}, {tx:['levo_po'], eff:{}, why:'Then thyroxine.'}, {tx:['endo_ref', 'pit_mri'], eff:{}, why:'Assess the whole pituitary (GH, gonadotropins); empty sella on MRI later.'}],
       harm:{levo_po:{msg:'Thyroxine before cortisol replacement can precipitate adrenal crisis.', eff:{sbp:-10}, when:(v, done) => !done.has('hydrocort100')}}},
     goal:{hr:80, sbp:114, na:135, glu:99}, pearl:'Central hypothyroidism: monitor free T4, not TSH.'},
   // ---------------- calcium ----------------
@@ -253,7 +253,7 @@ export const CASES = [
     goal:{hr:150, sbp:72, dbp:40, gcs:15, glu:90, na:134, k:5.4, ph:7.34, hco3:21}, pearl:'Newborn screening measures 17-hydroxyprogesterone.'},
   // ---------------- outpatient: diabetes ----------------
   {id:'t2dm', g:'Outpatient: diabetes and metabolism', n:'New type 2 diabetes with heart disease', who:'56-year-old man (civil engineer), BMI 34, prior MI', axis:['glu', 't2'], img:['acanthosis', 'dfu'],
-    story:'Routine bloods: HbA1c 8.4%. Tired, thirsty. eGFR 68, urine ACR 80 mg/g.', signs:['Acanthosis nigricans (insulin resistance)', 'Central obesity'],
+    story:'Routine blood tests: HbA1c 8.4%. Tired, thirsty. eGFR 68, urine ACR 80 mg/g.', signs:['Acanthosis nigricans (insulin resistance)', 'Central obesity'],
     labs:[['HbA1c', '8.4%'], ['Fasting glucose', '176 mg/dL'], ['Urine ACR', '80 mg/g (albuminuria)'], ['LDL', '130 mg/dL']],
     path:'Insulin resistance (fat, muscle, liver) plus progressive beta-cell failure. Complications: microvascular (retinopathy, nephropathy, neuropathy) and macrovascular (MI, stroke, PAD).',
     st:{pancreas:{scale:1.05}}, v:V({hr:82, sbp:146, dbp:88, glu:176}),
@@ -265,7 +265,7 @@ export const CASES = [
     story:'Routine 75 g OGTT at 26 weeks.', signs:['Usually no symptoms'], labs:[['Fasting glucose', '101 mg/dL'], ['2 h glucose', '166 mg/dL']],
     path:'Placental hormones (hPL, progesterone, cortisol, prolactin) cause insulin resistance that peaks in the third trimester; GDM occurs when the beta cells cannot compensate. Risks: big baby, shoulder dystocia, neonatal hypoglycemia, later type 2 diabetes (about 50% within 10 years).',
     st:{uterus:{scale:1.6}}, v:V({hr:88, glu:101}), sex:'f',
-    tx:{steps:[{tx:['ogtt'], eff:{}, why:'IADPSG criteria: fasting ≥92, 1 h ≥180, 2 h ≥153 mg/dL (one value is enough).'}, {tx:['diet'], eff:{glu:-7}, why:'Diet and activity, home glucose monitoring.'}, {tx:['ins_preg', 'metformin'], eff:{glu:-11}, why:'Insulin (or metformin) if targets are not met.'}, {tx:['education'], eff:{}, why:'Postpartum OGTT/HbA1c and lifelong screening.'}],
+    tx:{steps:[{tx:['ogtt'], eff:{}, why:'One-step test with 75 g: fasting ≥92, 1 h ≥180 or 2 h ≥153 mg/dL (one value is enough). Most US clinics use two steps: 50 g first, then 100 g over 3 hours if that is high.'}, {tx:['diet'], eff:{glu:-7}, why:'Diet and activity, home glucose monitoring.'}, {tx:['ins_preg', 'metformin'], eff:{glu:-11}, why:'Insulin (or metformin) if targets are not met.'}, {tx:['education'], eff:{}, why:'Postpartum OGTT/HbA1c and lifelong screening.'}],
       harm:{sglt2:{msg:'SGLT2 inhibitors are not used in pregnancy.', eff:{}}, glp1:{msg:'GLP-1 agonists are not used in pregnancy.', eff:{}}}},
     goal:{glu:86}, pearl:'Neonatal hypoglycemia: fetal hyperinsulinemia continues after the cord is cut.'},
   {id:'insulinoma', g:'Outpatient: diabetes and metabolism', n:'Insulinoma', who:'45-year-old woman (high school teacher)', axis:['glu', 'insulinoma'], img:['insulinoma'],
@@ -282,7 +282,7 @@ export const CASES = [
     tx:{steps:[{tx:['tft'], eff:{}, why:'Confirm; TRAb positive.'}, {tx:['propranolol'], eff:{hr:-30}, why:'Beta-blocker for symptoms.'}, {tx:['mmi'], eff:{hr:-8, sbp:-10}, why:'Methimazole for 12 to 18 months (PTU in the first trimester). Warn about agranulocytosis.'},
       {tx:['rai', 'thyroidectomy'], eff:{}, why:'Definitive: RAI or surgery if relapse or patient choice. Stop smoking (eye disease).'}],
       harm:{iodine_first:{msg:'Iodine alone gives fuel for more hormone.', eff:{hr:10}}, levo_po:{msg:'She is hyperthyroid!', eff:{hr:12}}}},
-    goal:{hr:80, sbp:124, dbp:74, t:36.9}, pearl:'Fever or sore throat on methimazole or PTU: stop the drug and check a full blood count (agranulocytosis).'},
+    goal:{hr:80, sbp:124, dbp:74, t:36.9}, pearl:'Fever or sore throat on methimazole or PTU: stop the drug and check a complete blood count (agranulocytosis).'},
   {id:'hashi', g:'Outpatient: thyroid', n:'Hashimoto hypothyroidism', who:'47-year-old woman (pharmacy technician)', axis:['hpt', 'p_hypo'], img:['hashi_us', 'hashi_us', 'hashimoto_hist'],
     story:'Tired, cold, constipated, weight up 6 kg, heavy periods, dry skin, hair thinning.', signs:['Firm, bumpy goiter or small gland', 'Slow-relaxing reflexes, bradycardia', 'Dry coarse skin, periorbital puffiness'],
     labs:[['TSH', '24 mU/L'], ['Free T4', '0.5 ng/dL'], ['Anti-TPO', 'positive'], ['Cholesterol', 'high'], ['CK', 'mildly high']], path:'Autoimmune (T cells, anti-TPO antibodies) destruction of follicles with lymphocytes and germinal centers; risk of thyroid lymphoma is slightly higher.',
@@ -329,7 +329,7 @@ export const CASES = [
     st:{adrenal:{only:['Left'], mass:{f:[0.5, 0.5, 0.25], r:0.7, col:0xf0c040}}}, v:V({hr:72, sbp:168, dbp:104, k:3.1, hco3:30, ph:7.46}),
     tx:{steps:[{tx:['arr'], eff:{}, why:'Screen with ARR (fix K first).'}, {tx:['ct_adrenal'], eff:{}, why:'Confirmatory test, then adrenal CT.'}, {tx:['avs'], eff:{}, why:'Adrenal vein sampling (CT nodules are often non-functioning; age over 35).'},
       {tx:['adx'], eff:{sbp:-30, dbp:-16, k:1.0, hco3:-5, ph:-0.05}, why:'Unilateral: laparoscopic adrenalectomy (hypertension cured or better in most).'}, {tx:['spiro'], eff:{sbp:-6}, why:'Bilateral or not a surgical candidate: spironolactone/eplerenone.'}]},
-    goal:{sbp:132, dbp:84, k:4.1, hco3:25, ph:7.4}, pearl:'Screen for primary aldosteronism: resistant hypertension, hypertension with low K, adrenal incidentaloma, AF without cause, sleep apnea, family history of early stroke.'},
+    goal:{sbp:132, dbp:84, k:4.1, hco3:25, ph:7.4}, pearl:'The 2025 Endocrine Society guideline suggests screening everyone with high blood pressure for primary aldosteronism. Most important: resistant hypertension, low potassium, an adrenal nodule, AF without a cause, sleep apnea, early stroke in the family.'},
   {id:'incid', g:'Outpatient: adrenal and pituitary', n:'Adrenal incidentaloma', who:'62-year-old man (preschool teacher), CT for kidney stones', axis:['hpa', 'normal'], img:['adrenal_adenoma'],
     story:'Incidental 2.3 cm right adrenal nodule; BP 138/86, no symptoms.', signs:['None'], labs:[['CT', '2.3 cm, smooth, 6 HU unenhanced (lipid-rich adenoma)'], ['1 mg dex test', 'cortisol 1.5 µg/dL (suppressed)'], ['Metanephrines', 'normal']],
     path:'Most are benign non-functioning adenomas. Under 10 HU unenhanced and under 4 cm: almost certainly benign. Large (over 4 cm), heterogeneous, high HU, growing: think adrenocortical carcinoma or pheochromocytoma.',

@@ -3,7 +3,7 @@
 // Same format as cases.js (see the comment there); added to CASES by cases.js.
 const RUL = 0, RLL = 2, LLL = 4;
 export const MORE = [
-{id:'pna-confused', view:'left', grp:'Infection', t:'"Off legs" and confused, no cough: left lower lobe pneumonia', sum:'86-year-old woman from a care home, "not herself" for 2 days, two falls, eating little. No cough reported, no fever recorded.',
+{id:'pna-confused', view:'left', grp:'Infection', t:'"Off legs" and confused, no cough: left lower lobe pneumonia', sum:'86-year-old woman from a nursing home, "not herself" for 2 days, two falls, eating little. No cough reported, no fever recorded.',
   exam:['T 99.3 °F (37.4 °C) (her normal is 97.2 °F), RR 26, HR 104, BP 104/62, SpO2 89% on room air', 'New confusion (4AT positive), dry mucous membranes', 'Crackles and bronchial breathing at the left base, hidden behind the heart on a quick listen'],
   cxr:'Left lower lobe consolidation behind the heart: the left hemidiaphragm outline is lost and there is a density through the heart shadow (look "through" the heart).',
   labs:'WBC 13, CRP 160, BUN 39, sodium 131, lactate 2.2.',

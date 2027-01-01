@@ -34,7 +34,7 @@
     dx: 'Anemia of inflammation (chronic disease), with blood draws and dilution contributing.',
     why: 'Hepcidin locks iron inside macrophages: serum iron falls but stores (ferritin) are full and the body does not make more carriers, so TIBC is LOW. In true iron deficiency ferritin is low and TIBC high.',
     tx: ['drawless', 'treatcause'], bad: ['prbc', 'epo'], smear: 'normo',
-    next: [['Now', 'No transfusion at 8.4 g/dL in a stable patient: the restrictive threshold (7 g/dL) gives the same or better outcomes.'], ['Daily', 'Use small-volume tubes, stop daily routine bloods, treat the infection.'], ['Week 4', 'It corrects as the inflammation settles. Iron and EPO do not help while hepcidin is high.']]});
+    next: [['Now', 'No transfusion at 8.4 g/dL in a stable patient: the restrictive threshold (7 g/dL) gives the same or better outcomes.'], ['Daily', 'Use small-volume tubes, stop daily routine blood draws, treat the infection.'], ['Week 4', 'It corrects as the inflammation settles. Iron and EPO do not help while hepcidin is high.']]});
   add('Anemia', {id: 'thal', n: 'Small cells that iron never fixed', sex: 'F', age: 24,
     story: 'A 24-year-old woman (florist) has been labeled anemic since childhood and has taken iron for years without change.',
     L: {hgb: 10.6, mcv: 64, mch: 20, rdw: 13.2, rbc: 5.3, ferr: 150, fe: 110, tibc: 300, retic: 2.0, plt: 300},
@@ -213,7 +213,7 @@
     dx: 'Febrile non-hemolytic transfusion reaction (after excluding hemolysis and bacterial contamination).',
     why: 'It is a diagnosis of exclusion: every transfusion fever must be treated as possible hemolysis or a contaminated unit until the checks come back. In a neutropenic patient take cultures and give antibiotics.',
     tx: ['stoptx', 'parac', 'cultures', 'abx'], bad: ['continue'], smear: 'normo',
-    next: [['Minute 0', 'Stop, check the identity, send the unit and bloods.'], ['Minute 15', 'Acetaminophen; cultures from the patient and the bag; antibiotics if neutropenic.'], ['Later', 'Leukoreduced components reduce recurrence; routine premedication does not prevent it.']]});
+    next: [['Minute 0', 'Stop, check the identity, send the unit and blood samples.'], ['Minute 15', 'Acetaminophen; cultures from the patient and the bag; antibiotics if neutropenic.'], ['Later', 'Leukoreduced components reduce recurrence; routine premedication does not prevent it.']]});
 
   // ---------------- marrow and white cells ----------------
   add('Marrow', {id: 'aml', n: 'White count 180 with blasts and breathlessness', sex: 'M', age: 56,
@@ -345,7 +345,7 @@
     tx: ['titrateo2', 'niv', 'bronch', 'steroid2'], bad: ['bicarb', 'moreo2'], smear: 'normo',
     next: [['Minute 0', 'Dial the oxygen down to a target of 88\u201392% (a Venturi mask), not off.'], ['Minute 15', 'Non-invasive ventilation for pH under 7.35 with PaCO2 over 45: it lowers CO2 and avoids intubation.'], ['Hour 1', 'Bronchodilators, steroids, antibiotics if infective; recheck the gas in an hour.'], ['Hour 6', 'pH rising and the patient waking up means it is working.']]});
   add('Chemistry', {id: 'hhs', n: 'Glucose 1100 with almost no ketones', sex: 'F', age: 78,
-    story: 'A 78-year-old woman in a care home is progressively drowsy over a week. Profoundly dry; glucose 1100 mg/dL.',
+    story: 'A 78-year-old woman in a nursing home is progressively drowsy over a week. Profoundly dry; glucose 1100 mg/dL.',
     L: {glu: 1100, na: 152, k: 4.2, cl: 112, hco3: 20, ph: 7.34, pco2: 38, bun: 68, cr: 2.8, osm: 372, bhb: 0.9, lac: 2.0, alb: 4.0, hgb: 15.6, mcv: 90, mch: 30, rbc: 5.2, plt: 320, wbc: 13},
     man: ['rbc'], ctx: {sex: 'F'},
     find: ['Osmolality 372 with minimal acidosis and ketones 0.9', 'Sodium 152, and corrected for glucose 168: an enormous water deficit', 'Creatinine 2.8 with BUN 68'],
@@ -383,7 +383,7 @@
 
   // ---------------- immune and infection ----------------
   add('Immune', {id: 'sepsis', n: 'Lactate 5 and a falling platelet count', sex: 'F', age: 89,
-    story: 'An 89-year-old woman from a care home is febrile and confused. Blood pressure 86/48 after 30 mL/kg of fluid.',
+    story: 'An 89-year-old woman from a nursing home is febrile and confused. Blood pressure 86/48 after 30 mL/kg of fluid.',
     L: {wbc: 21, neut: 74, band: 12, lymph: 8, plt: 96, hgb: 10.8, lac: 5.2, hco3: 15, ph: 7.3, pco2: 30, cr: 2.4, bun: 42, tbili: 2.0, dbili: 1.0, crp: 260, pct: 24, inr: 1.5, fib: 420, dd: 6, alb: 2.4, glu: 164, na: 134, cl: 104, mcv: 90, mch: 30, rbc: 3.6},
     man: ['rbc'], ctx: {sex: 'F'},
     find: ['Bands 12% with lymphopenia: the sepsis pattern', 'Lactate 5.2 with a high anion gap acidosis', 'Procalcitonin 24, CRP 260', 'Falling platelets, rising bilirubin and creatinine: organ dysfunction'],

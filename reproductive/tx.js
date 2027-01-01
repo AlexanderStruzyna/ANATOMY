@@ -1,8 +1,8 @@
 // Treatment catalogue for the cases and the Treat game. cat = group shown in the Treat panel (all searchable).
 // why = teaching point shown as a hint and in the debrief. Cases decide which are right, in what order, and which harm.
-import {TX3} from './cases3.js?v=995';
-import {TX4} from './cases4.js?v=995';
-import {TX5} from './cases5.js?v=995';
+import {TX3} from './cases3.js?v=1036';
+import {TX4} from './cases4.js?v=1036';
+import {TX5} from './cases5.js?v=1036';
 import {TX6} from './cases6.js?v=995';
 export const TX = {
   // ---------- assess ----------
@@ -12,7 +12,7 @@ export const TX = {
   usOB:{n:'Obstetric ultrasound (placenta, fetus)', cat:'Assess', why:'Locates the placenta before any vaginal exam when there is bleeding, checks fetal heart, presentation, growth and fluid.'},
   doppOv:{n:'Pelvic ultrasound with Doppler', cat:'Assess', why:'Enlarged ovary with peripheral follicles and a twisted pedicle (whirlpool sign) suggests torsion. Normal Doppler flow does NOT exclude it.'},
   doppScr:{n:'Scrotal ultrasound with Doppler', cat:'Assess', why:'Absent intratesticular flow = torsion; increased flow in the epididymis = epididymitis. Do not delay surgery for it when torsion is clinically likely.'},
-  ctg:{n:'Continuous fetal monitoring (CTG)', cat:'Assess', why:'Fetal heart rate and contractions show fetal oxygenation: baseline, variability, accelerations and decelerations (NICHD categories I–III).'},
+  ctg:{n:'Continuous fetal monitoring', cat:'Assess', why:'Fetal heart rate and contractions show fetal oxygenation: baseline, variability, accelerations and decelerations (NICHD categories I–III).'},
   labsOB:{n:'CBC, type & crossmatch, coags, fibrinogen', cat:'Assess', why:'Fibrinogen under 200 mg/dL predicts severe PPH; crossmatch early in any obstetric bleed; platelets and coagulation for DIC and HELLP.'},
   labsPE:{n:'Pre-eclampsia labs: platelets, creatinine, LFTs, urine protein:creatinine', cat:'Assess', why:'Severe features: platelets < 100,000, creatinine > 1.1 or doubled, transaminases ≥ 2× normal, pulmonary edema, headache or visual symptoms, BP ≥ 160/110.'},
   kb:{n:'Rh type and Kleihauer–Betke', cat:'Assess', why:'Rh-negative patients with bleeding or trauma need anti-D; Kleihauer–Betke quantifies fetomaternal hemorrhage to dose it.'},
@@ -132,9 +132,9 @@ export const TX = {
   // ---------- harmful distractors ----------
   fundal:{n:'Fundal pressure', cat:'Procedures', why:'Pushing on the fundus in shoulder dystocia impacts the shoulder further and risks uterine rupture.'},
   pullcord:{n:'Pull on the umbilical cord', cat:'Procedures', why:'Forceful traction on an unseparated placenta can invert the uterus.'},
-  ecv:{n:'External cephalic version', cat:'Procedures', why:'Turning a breech baby head-down through the abdominal wall at 37 weeks succeeds about half the time and halves the cesarean rate; done with CTG before and after and anti-D if Rh negative.'},
+  ecv:{n:'External cephalic version', cat:'Procedures', why:'Turning a breech baby head-down through the abdominal wall at 37 weeks succeeds about half the time and halves the cesarean rate; done with fetal monitoring before and after and anti-D if Rh negative.'},
   hymenotomy:{n:'Hymenotomy (incise and drain)', cat:'Procedures', why:'A cruciate or elliptical incision releases the trapped blood and keeps the outflow open.'},
-  orchiopexy:{n:'Orchidopexy', cat:'Procedures', why:'Bringing the testis down and fixing it in the scrotum at 6–18 months protects fertility and makes later self-examination possible.'},
+  orchiopexy:{n:'Orchiopexy', cat:'Procedures', why:'Bringing the testis down and fixing it in the scrotum at 6–18 months protects fertility and makes later self-examination possible.'},
   biopsyV:{n:'Vulvar punch biopsy', cat:'Assess', why:'Any ulcer, lump or non-healing area of the vulva needs histology: differentiated VIN and squamous carcinoma look like irritation.'},
   latabx:{n:'Latency antibiotics (ampicillin + azithromycin)', cat:'Antibiotics', why:'After preterm prelabor rupture of membranes they prolong pregnancy and reduce chorioamnionitis and neonatal infection; avoid amoxicillin-clavulanate (necrotizing enterocolitis).'},
   lft:{n:'Serum bile acids and liver function tests', cat:'Assess', why:'Raised bile acids diagnose obstetric cholestasis; the level guides timing of birth.'},

@@ -11,7 +11,7 @@ window.ORGAN_PARTS = {
   ['Renal medulla and pyramids', '8 to 18 striated cone-shaped pyramids with loops of Henle and collecting ducts.', 'Concentrates urine using the countercurrent gradient (up to 1200 mOsm/kg at the tip).', 'Medulla has low oxygen: vulnerable to ischemia and NSAIDs; papillary necrosis in diabetes, sickle cell and analgesic abuse.'],
   ['Renal papilla', 'Tip of each pyramid, perforated by ducts of Bellini.', 'Releases urine into a minor calyx.', 'Sloughed papillae can obstruct the ureter.'],
   ['Minor and major calyces', 'Cups around papillae merging into 2 to 3 major calyces.', 'Collect urine.', 'Staghorn calculi fill the calyces (struvite, Proteus).'],
-  ['Renal pelvis', 'Funnel joining the calyces, narrowing to the ureter at the pelviureteric junction.', 'Drains urine; peristalsis begins at pacemaker cells here.', 'Hydronephrosis shows as a dilated pelvis on ultrasound; PUJ obstruction.', 'hydronephrosis ultrasound'],
+  ['Renal pelvis', 'Funnel joining the calyces, narrowing to the ureter at the ureteropelvic junction.', 'Drains urine; peristalsis begins at pacemaker cells here.', 'Hydronephrosis shows as a dilated pelvis on ultrasound; UPJ obstruction.', 'hydronephrosis ultrasound'],
   ['Renal hilum and sinus', 'Medial slit with vein (front), artery (middle), pelvis (back) and sinus fat.', 'Gateway for vessels and ureter.', 'Remember VAP from front to back.'],
  ]],
  ['Nephron (about 1 million per kidney)', [
@@ -45,7 +45,7 @@ window.ORGAN_PARTS = {
  pics:[['Ureter histology', 'ureter histology transitional epithelium'], ['Kidney stone on CT', 'ureteric stone CT']],
  groups:[
  ['Course and narrowings', [
-  ['Pelviureteric junction', 'Where the renal pelvis narrows into the ureter.', 'First narrowing.', 'Common site for stones to lodge; congenital PUJ obstruction.'],
+  ['Ureteropelvic junction', 'Where the renal pelvis narrows into the ureter.', 'First narrowing.', 'Common site for stones to lodge; congenital UPJ obstruction.'],
   ['Abdominal ureter', 'Runs down on psoas, behind the gonadal vessels.', 'Conducts urine.', 'Visible along the tips of the lumbar transverse processes on X-ray.'],
   ['Pelvic brim crossing', 'Crosses the bifurcation of the common iliac artery.', 'Second narrowing.', 'Stones stick here.'],
   ['Pelvic ureter', 'Runs under the uterine artery ("water under the bridge") or vas deferens.', 'Conducts urine.', 'Can be clipped or cut during hysterectomy.'],

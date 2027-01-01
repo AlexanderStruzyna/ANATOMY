@@ -219,7 +219,7 @@
     man: ['rbc'], ctx: {preg: 1, sex: 'F'},
     find: ['Hemolysis, raised liver enzymes and a low platelet count: the three parts of the name', 'Schistocytes on the film', 'Uric acid 7.7 mg/dL: raised for pregnancy and a useful marker here', 'Normal fibrinogen and INR, which separates this from acute fatty liver'],
     dx: 'HELLP syndrome, a severe form of pre-eclampsia.',
-    why: 'Epigastric or right upper quadrant pain in late pregnancy is HELLP until the bloods say otherwise, and the pain can precede the hypertension. A falling platelet count with rising LDH is the trend to watch. Delivery is the only cure.',
+    why: 'Epigastric or right upper quadrant pain in late pregnancy is HELLP until the blood tests say otherwise, and the pain can precede the hypertension. A falling platelet count with rising LDH is the trend to watch. Delivery is the only cure.',
     tx: ['mgobst', 'bpobst', 'deliver', 'monitorq6'], bad: ['watch', 'plt'], smear: 'schisto',
     next: [['Now', 'Involve obstetrics immediately. Magnesium sulfate for seizure prophylaxis, control the blood pressure.'], ['6 h', 'Steroids for fetal lung maturity if gestation allows and delivery can wait a little.'], ['24 h', 'Delivery is the treatment. The platelets usually fall further for 24 to 48 hours afterwards before recovering.'], ['Day 4', 'If they do not recover, reconsider: TTP and atypical HUS present this way around delivery.']]});
 
@@ -227,14 +227,14 @@
     story: 'A 32-year-old woman at 36 weeks has a week of nausea and thirst and is now jaundiced and drowsy.',
     L: {glu: 43, alt: 320, ast: 280, tbili: 6.8, dbili: 3.4, inr: 2.1, fib: 110, plt: 92, cr: 1.9, nh3: 96, uric: 8.7, alb: 2.4, wbc: 21, neut: 86, lymph: 9, lac: 3.8},
     ctx: {preg: 1, sex: 'F'},
-    find: ['Hypoglycemia: unusual in HELLP and typical here', 'A coagulopathy with a LOW fibrinogen and a raised INR: synthetic failure, not just consumption', 'Raised ammonia and a leucocytosis', 'Kidney injury'],
+    find: ['Hypoglycemia: unusual in HELLP and typical here', 'A coagulopathy with a LOW fibrinogen and a raised INR: synthetic failure, not just consumption', 'Raised ammonia and a leukocytosis', 'Kidney injury'],
     dx: 'Acute fatty liver of pregnancy.',
     why: 'This is the one that is separated from HELLP by the liver failing rather than being injured: hypoglycemia, a low fibrinogen and a high INR mean the liver is not making things. Both are treated by delivery, but this one needs glucose, correction of coagulopathy and liver follow-up.',
     tx: ['glucose2', 'deliver', 'fib_conc', 'organs'], bad: ['watch'], smear: 'normo',
     next: [['Now', 'Dextrose infusion and hourly glucose. Correct coagulopathy for delivery.'], ['6 h', 'Deliver: it is both the treatment and the only way the liver recovers.'], ['Day 2', 'Most improve within days; a minority need transfer to a liver unit.'], ['Later', 'Test mother and baby for long-chain fatty acid oxidation defects.']]});
 
   add('Pregnancy', {id: 'preg_norm', n: 'Are these results abnormal, or just pregnant?', sex: 'F', age: 28,
-    story: 'A well 28-year-old woman at 30 weeks has routine bloods that the on-call doctor finds alarming.',
+    story: 'A well 28-year-old woman at 30 weeks has routine blood tests that the on-call doctor finds alarming.',
     L: {hgb: 10.6, rbc: 3.6, plt: 132, wbc: 13.6, neut: 79, lymph: 15, alp: 260, cr: 0.5, bun: 7, alb: 3.0, dd: 2.2, fib: 480, na: 134, uric: 3.7, tsh: 0.3, pco2: 30, hco3: 20, ph: 7.44},
     man: ['rbc'], ctx: {preg: 1, abg: 1, sex: 'F'},
     find: ['Dilutional anemia: plasma volume rises more than red cell mass', 'Mild thrombocytopenia (gestational) and a physiological neutrophilia', 'Placental alkaline phosphatase, so ALP is high with a normal GGT', 'Creatinine LOW because filtration rises: a creatinine of 1.0 in pregnancy is abnormal', 'A mild compensated respiratory alkalosis is normal'],
@@ -303,7 +303,7 @@
     dx: 'Post-operative hyponatremia: surgery-driven ADH release plus hypotonic fluid.',
     why: 'Pain, nausea, opioids and surgery all release ADH, so any hypotonic fluid given afterwards is retained as water. This is why maintenance fluids are isotonic now: post-operative hyponatremic encephalopathy killed young, otherwise healthy people for decades.',
     tx: ['stopsaline', 'restrict', 'osmo_urine', 'hypertonic'], bad: ['saline0', 'morefluid'], smear: 'normo',
-    next: [['Now', 'Stop the hypotonic fluid. If she is confused or fitting, 100 mL of 3% saline.'], ['4 h', 'Paired serum and urine osmolality with urine sodium before anything else is given.'], ['24 h', 'Correct by no more than 10 to 12 mEq/L in 24 hours, or 8 if high risk. Treat the pain and nausea: that is what switches the ADH off.'], ['Day 3', 'Review the fluid prescription chart: it is usually the cause.']]});
+    next: [['Now', 'Stop the hypotonic fluid. If she is confused or having a seizure, 100 mL of 3% saline.'], ['4 h', 'Paired serum and urine osmolality with urine sodium before anything else is given.'], ['24 h', 'Correct by no more than 10 to 12 mEq/L in 24 hours, or 8 if high risk. Treat the pain and nausea: that is what switches the ADH off.'], ['Day 3', 'Review the fluid prescription chart: it is usually the cause.']]});
 
   add('Surgery and trauma', {id: 'tourniquet_k', n: 'Potassium 7.1 in a well patient on the ward', sex: 'M', age: 48,
     story: 'A routine sample from a 48-year-old two days after a hernia repair comes back with a potassium of 7.1. He feels fine, the ECG is normal, and the phlebotomist mentions it was a difficult draw.',
@@ -358,7 +358,7 @@
     next: [['Now', 'Ask for a film before anything else: the clumps are obvious.'], ['1 h', 'Repeat in a citrate tube; multiply the result by 1.1 for the dilution.'], ['Same day', 'True count 240. Surgery can go ahead.'], ['Always', 'Flag it in the notes so the next analyzer result does not cause the same alarm.']]});
 
   add('The sample itself', {id: 'drip_arm', n: 'Results that belong to the infusion bag', sex: 'F', age: 58,
-    story: 'A 58-year-old woman (civil engineer) on a dextrose infusion has bloods taken from the cannulated arm. The results make no sense against yesterday.',
+    story: 'A 58-year-old woman (civil engineer) on a dextrose infusion has blood taken from the cannulated arm. The results make no sense against yesterday.',
     L: {na: 118, k: 2.4, cl: 86, glu: 757, hgb: 7.2, rbc: 2.4, plt: 88, alb: 2.0, cr: 0.4, bun: 4, ca: 6.4, tp: 3.4},
     man: ['rbc'], ctx: {sex: 'F'},
     find: ['Glucose 757 mg/dL in someone with no symptoms of hyperglycemia', 'Everything else diluted: hemoglobin, albumin, protein, calcium, urea, creatinine all low together', 'Nothing matches yesterday\u2019s results'],

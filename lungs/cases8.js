@@ -388,7 +388,7 @@ export const MORE8 = [
   dx:{effusion:1, malignant:true, trapped:true, badSide:1}, img:'effusion',
   key:['thoraL', 'ipc'],
   harm:{ctubeL:'A hospital drain with talc cannot work: the two pleural surfaces never meet, so they cannot be stuck together. She would spend a week in hospital for nothing.', lasix:'It is an exudate from cancer, not fluid overload.', intubate:'No.'},
-  course:'A small therapeutic tap confirms that drainage still eases her breathing, stopping at the first chest tightness. A tunneled indwelling pleural catheter is then placed as a day case: a district nurse drains 300 to 500 mL three times a week at home, stopping when she feels pulling or cough. Her breathlessness is controlled without admissions; the catheter can stay for months.',
+  course:'A small therapeutic tap confirms that drainage still eases her breathing, stopping at the first chest tightness. A tunneled indwelling pleural catheter is then placed as a day case: a home health nurse drains 300 to 500 mL three times a week at home, stopping when she feels pulling or cough. Her breathlessness is controlled without admissions; the catheter can stay for months.',
   pearls:['Malignant effusion means the cancer is advanced; median survival is months. The aim is breathing comfort with the fewest days in hospital.',
     'If the lung re-expands after drainage: talc pleurodesis (through a drain or at thoracoscopy) or an indwelling catheter, by patient choice. If it does not: an indwelling catheter is the option.',
     'Signs of a lung that cannot expand: no shift of the mediastinum despite a large effusion, chest pain or cough early in drainage, air above the fluid afterward with no leak, a thick visceral pleura on CT.',

@@ -132,7 +132,7 @@
     supine: {head: 'Back on the back', cap: 'The chest turns back; the dependent lung is at the back again.', keys: [], turn: 0},
     situp: {head: 'Sitting up', cap: 'The diaphragm drops away from the lungs and the fluid settles to the bases.', keys: []},
     gooddown: {head: 'Good lung down', cap: 'Blood runs to the lowest lung: the healthy one now gets most of the flow, and oxygen rises.', keys: [[WET, 'sick lung, now on top']]},
-    paralyse: {head: 'The ventilator breathes alone', cap: 'With the muscles paralysed there is no fighting the ventilator: smooth, even breaths, less oxygen burned by struggling muscles.', keys: []},
+    paralyse: {head: 'The ventilator breathes alone', cap: 'With the muscles paralyzed there is no fighting the ventilator: smooth, even breaths, less oxygen burned by struggling muscles.', keys: []},
     sedate: {head: 'Sedation', cap: 'The patient settles and lets the ventilator do the work; breathing becomes regular.', keys: []},
     norepi: {head: 'Arteries squeeze, pressure rises', cap: 'Norepinephrine tightens the small arteries everywhere: resistance and blood pressure rise, and the heart beats a little harder. The great vessels flush with each beat.', keys: [['#d44a3a', 'arteries flushing with each beat']], flush: 8},
     epi: {head: 'Epinephrine', cap: 'The heart beats harder and faster, the airways open, and the blood vessels tighten.', keys: [['#d44a3a', 'arteries flushing with each beat']], flush: 8},

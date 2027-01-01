@@ -13,7 +13,7 @@ window.EXAMX_PICS = [["img/varices.jpg","Endoscopy: esophageal varices with red 
 ["img/chole.jpg","Ultrasound: distended gallbladder with stones and a thickened wall (acute cholecystitis)","Arora GS et al., Cureus, CC BY"],
 ["img/appy.jpg","CT: inflamed appendix containing an appendicolith","Aljefri A et al., Saudi journal of gastroenterology : official journal of the Saudi Gastroenterology Association, CC BY"],
 ["img/divert.jpg","CT: sigmoid diverticulitis with surrounding inflammation","Babiker M et al., Cureus, CC BY"],
-["img/freeair.jpg","Erect chest X-ray: free air under the right hemidiaphragm (pneumoperitoneum)","Sambursky JA et al., Cureus, CC BY"],
+["img/freeair.jpg","Upright chest X-ray: free air under the right hemidiaphragm (pneumoperitoneum)","Sambursky JA et al., Cureus, CC BY"],
 ["img/crohn-ti.jpg","MRI with contrast (top) and CT (bottom): thick-walled, enhancing terminal ileum in long-standing Crohn disease","Hellerhoff, CC BY-SA 4.0"],
 ["img/hcc.jpg","CT: hepatocellular carcinoma enhancing in the arterial phase (A) with washout later (B)","Kanno H et al., International journal of surgery case reports, CC BY"],
 ["img/abscess-liver.jpg","CT: large liver abscess made of several low-density pockets (arrow), thought to have spread from appendicitis","James Heilman, MD, CC BY-SA 4.0"],

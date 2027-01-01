@@ -2,7 +2,7 @@ import * as C from './core.js?v=978';
 window.__simC = C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
 import * as FX from './fx.js?v=978';
 import {buildIndex, search, esc, highlight} from './search.js?v=978';
-import {SCENARIOS, REGION_NAMES, TYPE_NAMES} from './scenarios.js?v=978';
+import {SCENARIOS, REGION_NAMES, TYPE_NAMES} from './scenarios.js?v=1036';
 import {MSKPT} from './mskpatients.js?v=978';
 import {INFO, infoFor} from './anatomy.js?v=978';
 import {describe, story, viewsFor, sideDir} from './views.js?v=978';
@@ -225,7 +225,7 @@ const TXK = [['reduce', /\breduc(e|tion)\b|relocat/], ['splint', /splint/], ['ca
   ['plate', /\bplates?\b|orif/], ['nail', /\bnail|intramedullary|telescoping rod/], ['screws', /\bscrews?\b/], ['kwire', /k-wire|pinning/], ['exfix', /external fix|ex-fix/],
   ['rods', /fusion|instrumentation|spinal rod/], ['kypho', /kyphoplasty|vertebroplasty/], ['fasciotomy', /fasciotomy/], ['repair', /\brepair|reconstruct|reattach|tenodesis|tendon transfer/],
   ['inject', /inject/], ['arthroscopy', /arthroscop/], ['brace', /\bbrac(e|ing)\b|orthos[ie]s|insoles?/], ['traction', /traction/], ['harness', /harness/],
-  ['drain', /drain|washout|debride|aspirat|incision and/], ['abx', /antibiotic/], ['factor', /factor (viii|ix|replacement)|clotting factor/], ['rest', /\brest\b|\bice\b|rice|physio\b|physiotherapy|rehab|activity (change|modification)|stretch/]];
+  ['drain', /drain|washout|debride|aspirat|incision and/], ['abx', /antibiotic/], ['factor', /factor (viii|ix|replacement)|clotting factor/], ['rest', /\brest\b|\bice\b|rice|physio\b|physiotherapy|physical therapy|rehab|activity (change|modification)|stretch/]];
 // the text names the treatment only to say that this patient must not or need not have it
 const TXNO = {aod: ['traction'], pttd: ['inject'], 'tp-fracture': ['brace'], intertroch: ['screws'], scoliosis: ['screws']};
 export function txFor(s) {
@@ -478,8 +478,8 @@ function renderLayers() {
   }
 })();
 // they are run in this order, but fetched side by side
-for (const u of ['./explore.js?v=978', './drag.js?v=978', './resize.js?v=978', './exam.js?v=978', './quiz.js?v=978', './bodymap.js?v=978', './regions.js?v=978']) { const l = document.createElement('link'); l.rel = 'modulepreload'; l.href = new URL(u, import.meta.url).href; document.head.append(l); }
-import('./explore.js?v=978').then(() => import('./drag.js?v=978')).then(() => import('./resize.js?v=978')).then(() => import('./exam.js?v=978')).then(() => import('./quiz.js?v=978')).then(() => import('./bodymap.js?v=978')).then(() => import('./regions.js?v=978'));
+for (const u of ['./explore.js?v=978', './drag.js?v=978', './resize.js?v=978', './exam.js?v=978', './quiz.js?v=1036', './bodymap.js?v=978', './regions.js?v=978']) { const l = document.createElement('link'); l.rel = 'modulepreload'; l.href = new URL(u, import.meta.url).href; document.head.append(l); }
+import('./explore.js?v=978').then(() => import('./drag.js?v=978')).then(() => import('./resize.js?v=978')).then(() => import('./exam.js?v=978')).then(() => import('./quiz.js?v=1036')).then(() => import('./bodymap.js?v=978')).then(() => import('./regions.js?v=978'));
 
 // ---------------- 🎬 Step by step (shared walkgen.js + casewalk.js): every step animates and moves the 3D view ----------------
 {

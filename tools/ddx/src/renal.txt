@@ -368,7 +368,7 @@
 - Thin basement membrane disease | Isolated hematuria without deafness.
 - Retroperitoneal lymphoma | Mass around the aorta that displaces it forward; biopsy.
 - Overactive bladder | Urgency rather than stress leakage.
-= Biopsy or genetic testing (Alport), CT (retroperitoneal fibrosis), MAG3 renogram (PUJ), urodynamics (stress incontinence).
+= Biopsy or genetic testing (Alport), CT (retroperitoneal fibrosis), MAG3 renogram (UPJ), urodynamics (stress incontinence).
 
 ## tpp | Thyrotoxic periodic paralysis
 @ renal: tpp

@@ -5,7 +5,7 @@
 //    stencil bit, outside the silhouette of all shown devices, so crossing leads get one clean contour);
 //  - a copy of the part in its own color with normal shading, drawn over the tissue, so it can be followed inside the heart.
 // Uses stencil bit 7, like selglow.js, and clears it before and after: the cut faces use bits 0-6.
-import {THREE, get} from './core.js?v=1031';
+import {THREE, get} from './core.js?v=1041';
 const BIT = 0x80, RINGS = [[2.2, 1], [4.6, 0.42], [8, 0.16]];   // [pixels out from the edge, opacity]
 const parts = [], wipes = [], all = [];   // all: [device key, mesh] of every device mesh
 let framedNow = null;
