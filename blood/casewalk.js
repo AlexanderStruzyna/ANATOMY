@@ -82,7 +82,7 @@
   // a patient in bed, side view, breathing at the case's rate, with the oxygen device on the face
   function bed(G, x, y, s, p) {
     const yrs = p.yrs ?? cur?.yrs ?? 40, baby = yrs < 1.6, prone = p.posture === 'prone', [bk, hk] = baby ? [.5, 1.75] : yrs < 3 ? [.55, 1.5] : yrs < 6 ? [.66, 1.32] : yrs < 12 ? [.79, 1.16] : [1, 1];   // body size and head size of a child
-    const c = G.ctx, br = Math.sin(G.t * TAU * (p.rr || 14) / 60), up = baby ? 0 : p.posture === 'upright' ? .55 : p.posture === 'semi' ? .3 : p.posture === 'prone' ? 0 : .05;
+    const c = G.ctx, br = Math.sin(G.t * TAU * (p.rr ?? 14) / 60), up = baby ? 0 : p.posture === 'upright' ? .55 : p.posture === 'semi' ? .3 : p.posture === 'prone' ? 0 : .05;
     const rr = (x0, y0, w, h, r) => { c.beginPath(); c.roundRect ? c.roundRect(x0, y0, w, h, r) : c.rect(x0, y0, w, h); };
     c.save(); c.translate(x, y); c.scale(s, s); c.lineJoin = 'round'; c.lineCap = 'round';
     if (baby) { c.scale(1.5, 1.5); c.translate(10, -24); }
@@ -154,7 +154,7 @@
   function monitor(G, x, y, w, h, v) { if (G.fx && G._rw) return G.later(() => monitor(G, x, y, w, h, v));
     const fk0 = G.fk, rw = G._rw; G.fk = 1; G._rw = false;   // the monitor stays a flat screen   // the monitor sizes its own numbers from its box
     const c = G.ctx; c.save(); c.fillStyle = '#05080b'; c.strokeStyle = '#3a4a58'; c.lineWidth = 3; c.beginPath(); c.roundRect ? c.roundRect(x, y, w, h, 10) : c.rect(x, y, w, h); c.fill(); c.stroke();
-    const tw = w * .62, row = h / 4, hr = Math.max(1, v.hr ?? 80), rr = v.rr || 14;
+    const tw = w * .62, row = h / 4, hr = Math.max(1, v.hr ?? 80), rr = v.rr ?? 14;
     const own = !v.flat && !v.vf && REG.strip && cur ? REG.strip(G, hr, cur.id) : null;   // the heart simulator hands over this patient's own rhythm
     const ecg = own ? own.ecg : u => v.flat ? Math.sin(u * 30) * .02 : v.vf ? Math.sin(u * 47 + G.t * 9) * .35 + Math.sin(u * 23 - G.t * 5) * .25 : G.beats(u * 3 + G.t - .2 * 60 / hr, hr, {st: v.st || 0});
     const pl = own ? u => own.pleth(u) * .8 * (v.pleth ?? 1) : u => { if (v.flat || v.vf) return 0; const ph = ((u * 3 * hr / 60 + G.t * hr / 60 - .1) % 1 + 1) % 1; return Math.max(0, Math.sin(ph * Math.PI * 1.6)) * (ph < .62 ? 1 : 0) * .8 * (v.pleth ?? 1); };

@@ -1,29 +1,30 @@
-import {THREE, S, U, LAYERS, VIEWS, init, tick, setView, flyTo, setCut, moveCut, applyVis, pickAt, get, setAorticOpen, mitralShape, stopFly, aimLight, warm, defaultDist, project, setShift, skipNextRender} from './core.js?v=931';
-import * as LES from './lesion3d.js?v=931';
-import * as __C from './core.js?v=931'; window.__simC = __C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
-import {Engine, Monitor, Live12, RHYTHMS, LEADS, ST_SETS, draw12, PACED, EXTRA as EKX} from './rhythm.js?v=1027';
-import {RX, DX} from './explain.js?v=931';
-import {SCEN, GROUPS} from './scen.js?v=1027';
-import {PT} from './patients.js?v=1025';
+import {THREE, S, U, LAYERS, VIEWS, init, tick, setView, flyTo, setCut, moveCut, applyVis, pickAt, get, setAorticOpen, mitralShape, stopFly, aimLight, warm, defaultDist, project, setShift, skipNextRender} from './core.js?v=1028';
+import * as LES from './lesion3d.js?v=1028';
+import * as __C from './core.js?v=1028'; window.__simC = __C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
+import {Engine, Monitor, Live12, RHYTHMS, LEADS, ST_SETS, draw12, PACED, EXTRA as EKX} from './rhythm.js?v=1028';
+import './ekgrhythms.js?v=1028';   // adds the extra rhythms (bigeminy, bidirectional VT, pre-excited AF and others) that cases use
+import {RX, DX} from './explain.js?v=1028';
+import {SCEN, GROUPS} from './scen.js?v=1028';
+import {PT} from './patients.js?v=1028';
 window.__heartPT = PT;   // patient stories, also read by walkheart.js
 // words the shared case search (casefind.js) also matches: summary, story, findings, diagnosis
 const _cfT = v => typeof v === 'string' ? v : Array.isArray(v) ? v.map(_cfT).join(' ') : v && typeof v === 'object' ? Object.values(v).map(_cfT).join(' ') : '';
 window.CASEFIND_TEXT = id => { const c = SCEN.find(s => s.id === id); return c ? _cfT([c.sum, c.find, c.rhythm, PT[id]]) : ''; };
-import * as EX from './extras.js?v=931';
-import * as DV2 from './devices2.js?v=931';
-import {addOutline, outlineFrame} from './devoutline.js?v=931';
-import {initDevBest, devBest, hasBest, devExit} from './devbest.js?v=931';
-import * as FLOW from './flow.js?v=931';
-import {MEDS, MED_GROUPS, applyMeds, rhythmEffect} from './meds.js?v=931';
-import {IMG} from './images.js?v=931';
-import {STUDY} from './study.js?v=990';
-import * as L3 from './leads3d.js?v=1027';
-import {PEARL, together} from './pearls.js?v=1027';
-import {LEADDIR, leadOf} from './rhythm.js?v=1027';
-import {CH, PROC, LEVELS, actName, actInfo} from './challenge.js?v=1027';
-import * as CL from './clot.js?v=931';
-import * as HS from './sounds.js?v=931';
-import * as DRP from './drips.js?v=931';
+import * as EX from './extras.js?v=1028';
+import * as DV2 from './devices2.js?v=1028';
+import {addOutline, outlineFrame} from './devoutline.js?v=1028';
+import {initDevBest, devBest, hasBest, devExit} from './devbest.js?v=1028';
+import * as FLOW from './flow.js?v=1028';
+import {MEDS, MED_GROUPS, applyMeds, rhythmEffect} from './meds.js?v=1028';
+import {IMG} from './images.js?v=1028';
+import {STUDY} from './study.js?v=1028';
+import * as L3 from './leads3d.js?v=1028';
+import {PEARL, together} from './pearls.js?v=1028';
+import {LEADDIR, leadOf} from './rhythm.js?v=1028';
+import {CH, PROC, LEVELS, actName, actInfo} from './challenge.js?v=1028';
+import * as CL from './clot.js?v=1028';
+import * as HS from './sounds.js?v=1028';
+import * as DRP from './drips.js?v=1028';
 
 const $ = s => document.querySelector(s), el = (t, a = {}, ...kids) => { const e = document.createElement(t); for (const [k, v] of Object.entries(a)) { if (k === 'on') for (const [ev, f] of Object.entries(v)) e.addEventListener(ev, f); else if (k === 'html') e.innerHTML = v; else if (v != null && v !== false) e.setAttribute(k, v); } kids.flat().forEach(c => c != null && e.append(c)); return e; };
 const eng = new Engine();
@@ -114,7 +115,7 @@ function showErr(msg) {
 }
 window.addEventListener('error', e => showErr(e.message || String(e.error)));
 window.addEventListener('unhandledrejection', e => showErr(String(e.reason?.message || e.reason)));
-import('./core.js?v=931').then(m => m.on('error', showErr));
+import('./core.js?v=1028').then(m => m.on('error', showErr));
 (async () => {
   try {
     await init($('#stage'), f => $('#lbar').style.width = (f * 100).toFixed(0) + '%');
@@ -174,7 +175,7 @@ import('./core.js?v=931').then(m => m.on('error', showErr));
   window.__X3D.hideGroups = g => S.quiet ? window.MORE3D.groups.map(x => x.id) : S.cut.on || walking() || window.__ekg?.on ? ['nerve', 'ves'] : cur && cur.id !== 'normal' ? ['nerve', 'ves'].filter(k => g[k] !== true) : null;
   // a rhythm of its own for a drawn picture (walkheart.js): the same beats, leads and movement as the monitor. o: rhythm, hr, st, mods, or a case with its treatment
   const newRhythm = o => { const e = new Engine(); if (o.id) { const c = SCEN.find(s => s.id === o.id), s = c && stateOf(c, o.tx ?? -1); if (s) o = Object.assign({}, s, o.hr ? {hr:o.hr} : {}); } const r = RHYTHMS[o.rhythm] || EKX[o.rhythm] ? o.rhythm : 'nsr'; e.set({rhythm:r, hr:o.hr, st:o.st ? ST_SETS[o.st] : {}, mods:Object.assign({}, o.mods), prefill:true}); return e; };
-  window.__ex = EX; window.__sim = {newRhythm, runState:(st, first) => { applyState(Object.assign({st:null, mods:{}, vis:{}, dev:[], layers:{}, show:{}, lead:'II'}, st), first); target.qa = 0; target.qv = 0; hdTable(); }, restoreCase:() => { if (!cur) return; const st = stateOf(cur, curTx); applyState(st); hdTable(st); }, dropFocus:() => { clearFocus(); closePick(); $('#explain')?.classList.remove('on'); }, get curTx() { return curTx; }, setCond:v => { S.layer.cond = v; EX.showCond(v); syncLayerUI(); }, showLayer:k => { S.layer[k] = true; applyVis(); syncLayerUI(); }, callouts, caption, walkSync:v => { walkSync = v; if (v) $('#explain')?.classList.remove('on'); }, LES, snap, goPart:n => goPart(n), restore, shock, FLOW, flowLook, get, applyVis, eng, S, U, loadCase, applyTx, goView, setPAfrac, toggleSee, makeDrag, explain, mon,
+  window.__ex = EX; window.__sim = {newRhythm, read12, runState:(st, first) => { applyState(Object.assign({st:null, mods:{}, vis:{}, dev:[], layers:{}, show:{}, lead:'II'}, st), first); target.qa = 0; target.qv = 0; hdTable(); }, restoreCase:() => { if (!cur) return; const st = stateOf(cur, curTx); applyState(st); hdTable(st); }, dropFocus:() => { clearFocus(); closePick(); $('#explain')?.classList.remove('on'); }, get curTx() { return curTx; }, setCond:v => { S.layer.cond = v; EX.showCond(v); syncLayerUI(); }, showLayer:k => { S.layer[k] = true; applyVis(); syncLayerUI(); }, callouts, caption, walkSync:v => { walkSync = v; if (v) $('#explain')?.classList.remove('on'); }, LES, snap, goPart:n => goPart(n), restore, shock, FLOW, flowLook, get, applyVis, eng, S, U, loadCase, applyTx, goView, setPAfrac, toggleSee, makeDrag, explain, mon,
     study:id => STUDY[id], showStage:i => showStage(i), setFlow:on => setFlow(on, true), zoomAt:k => zoomAt(k), focusKey:() => PEARL.case[cur?.id]?.focus, focusOn:(k, l, quiet) => focusOn(k, l, true, quiet),
     get st() { return lastState; }, get cur() { return cur; }, get vit() { return dripVit || medVit || lastState?.vit; }, get paOn() { return paOn; }, removePA:() => { paOn = false; showAllDev(lastState?.dev || []); mon.paMode = null; mon.resize(); }, step:(n, live) => { for (let i = 0; i < n; i++) { eng.step(1 / 60); U.uT.value = eng.t; mon.draw(1 / 60); if (live) { const mm = eng.mech(eng.t); mm.sys = mm.open > 0; flowStep(1 / 60, mm); } } mon.measure(); mon.draw(0); still = false; frame(0, 1); still = true; }};
 })();
@@ -471,7 +472,8 @@ let caseFlow = false;   // the case switched the blood flow on, so the next case
 function stateOf(sc, i, extra) {
   const st = {see:sc.see, hide:sc.hide, rhythm:sc.rhythm, hr:sc.hr ?? RHYTHMS[sc.rhythm].hr, vit:Object.assign({}, sc.vit), st:sc.st || null, mods:Object.assign({}, sc.mods || {}), vis:JSON.parse(JSON.stringify(sc.vis || {})), dev:[...(sc.dev || [])], lead:sc.lead || 'II', layers:sc.layers || {}, show:sc.show || {}};
   if (i >= 0) { const s = sc.tx[i].set; for (const [k, v] of Object.entries(s)) {
-    if (k === 'vit') Object.assign(st.vit, v); else if (k === 'vis') Object.assign(st.vis, v); else if (k === 'dev') st.dev = [...st.dev, ...v]; else st[k] = v; } }
+    if (k === 'vit') Object.assign(st.vit, v); else if (k === 'vis') Object.assign(st.vis, v); else if (k === 'dev') st.dev = [...st.dev, ...v]; else st[k] = v; }
+    const q = sc.tx[i].seq; if (q && !s.rhythm) { const l = q[q.length - 1]; st.rhythm = l.rhythm; st.hr = l.hr ?? st.hr; } }   // the treatment runs through several rhythms: it ends in the last one
   if (extra) for (const [k, v] of Object.entries(extra)) {
     if (k === 'vit') Object.assign(st.vit, v); else if (k === 'vis') Object.assign(st.vis, v); else if (k === 'mods') Object.assign(st.mods, v); else if (k === 'dev') st.dev = [...st.dev, ...v]; else st[k] = v;
     if (k === 'rhythm' && extra.hr === undefined) st.hr = RHYTHMS[v]?.hr ?? st.hr; }
@@ -483,7 +485,7 @@ function applyTx(i) {
   $('#txnote').textContent = i >= 0 ? cur.tx[i].note : '';
   if (i >= 0) explain({title:cur.tx[i].label, what:cur.tx[i].note, sugg:PEARL.case[cur.id]?.focus ? {focus:PEARL.case[cur.id].focus, label:'where it acts'} : null});
   const st = stateOf(cur, i); clearTimeout(seqTimer);
-  if (i >= 0 && cur.tx[i].shock) { shockFire(); setTimeout(() => { applyState(st); hdTable(st); }, 1200 / speed); return; }
+  if (i >= 0 && cur.tx[i].shock) { shockFire(); seqTimer = setTimeout(() => { applyState(st); hdTable(st); }, 1200 / speed); return; }
   const seq = i >= 0 ? cur.tx[i].seq : null;
   if (seq) { let k = 0; const run = () => { const s = seq[k]; if (k < seq.length - 1) { eng.set({rhythm:s.rhythm, hr:s.hr ?? RHYTHMS[s.rhythm].hr}); seqTimer = setTimeout(() => { k++; run(); }, s.t * 1000 / speed); } else applyState(st); }; applyState(st, false, true); run(); }
   else applyState(st);
@@ -685,11 +687,11 @@ const effJ = J => DF.wave === 'mono' ? J * 0.6 : J;
 // was the shock delivered in the vulnerable period (the upslope and peak of the T wave)? That is where R-on-T starts VF.
 function onT(t) {
   const qs = eng.beats.filter(b => b.q !== null && b.q <= t && b.stroke !== undefined).map(b => b.q); if (!qs.length) return false;
-  const q = Math.max(...qs), rr = 60 / Math.max(eng.hr || 60, 30), qt = Math.min(0.46, 0.4 * Math.sqrt(rr)) * (['vt', 'svt'].includes(eng.rhythm) ? 0.9 : 1), x = t - q;
+  const q = Math.max(...qs), rr = 60 / Math.max(eng.hr || 60, 30), qt = Math.min(0.46, 0.4 * Math.sqrt(rr)) * (['vt', 'svt'].includes(kinR()) ? 0.9 : 1), x = t - q;
   return x > qt * 0.55 && x < qt * 1.0;
 }
 function shock(J) {
-  const r = eng.rhythm, msg = $('#shockmsg'), syncOn = !!mon.sync, pulseless = (eng.vit.sbp || 0) < 50, odds = DF.odds !== false;
+  const r = kinR(), msg = $('#shockmsg'), syncOn = !!mon.sync, pulseless = (eng.vit.sbp || 0) < 50, odds = DF.odds !== false;
   const say = t => { msg.innerHTML = t; explain({title:'Shock', what:t.replace(/<[^>]+>/g, ''), sugg:null}); };
   const noSync = ['vf', 'tdp', 'pmvt'].includes(r) || (r === 'vt' && pulseless);
   const organised = ['af', 'flutter', 'svt', 'vt', 'stach'].includes(r) && !noSync;
@@ -1139,28 +1141,28 @@ function clearMeds(silent) {
   if (!medOn.size && !medVit) return;
   medOn.clear(); medVit = null; U.uCon.value = 1;
   document.querySelectorAll('[data-med]').forEach(b => b.setAttribute('aria-pressed', 'false'));
-  if (!silent && lastState) { eng.setVitals(lastState.vit); if (!ARREST.includes(eng.rhythm)) eng.set({hr:medBase?.hr ?? lastState.hr}); hdTable(); }
+  if (!silent && lastState) { eng.setVitals(lastState.vit); if (!ARREST.includes(eng.rhythm)) eng.set({hr:medBase?.hr != null ? toEng(medBase.hr) : lastState.hr}); hdTable(); }
   medBase = null; const n = $('#mednote'); if (n) n.textContent = ''; medTable();
 }
 function toggleMed(id) {
   if (G.on && !G.over) return chAct(id);
   if (!lastState) return;
   const m = MEDS.find(x => x.id === id), note = $('#mednote'), msgs = [];
-  if (!medBase) medBase = {vit:Object.assign({}, lastState.vit), hr:eng.hr, rhythm:eng.rhythm, show:Object.assign({}, lastState.vit), showHr:eng.hr};
+  if (!medBase) medBase = {vit:Object.assign({}, lastState.vit), hr:fromEng(), rhythm:eng.rhythm, show:Object.assign({}, lastState.vit), showHr:fromEng()};
   const starting = !medOn.has(id); starting ? medOn.add(id) : medOn.delete(id);
   document.querySelectorAll(`[data-med="${id}"]`).forEach(b => b.setAttribute('aria-pressed', medOn.has(id)));
-  const r = eng.rhythm, key = cur?.id === 'wpwaf' && r === 'af' ? 'wpwaf' : r;
+  const r = kinR(), key = eng.rhythm === 'preaf' || (cur?.id === 'wpwaf' && r === 'af') ? 'wpwaf' : r;
   if (ARREST.includes(r)) {
     msgs.push(r === 'vf' ? 'In cardiac arrest drugs only help alongside CPR and shocks: epinephrine 1 mg every 3 to 5 minutes, and amiodarone 300 mg (or lidocaine) after the third shock.' : 'In cardiac arrest drugs only help alongside CPR: epinephrine 1 mg every 3 to 5 minutes. Find and treat the cause.');
   }
   if (starting) {
-    if (key === 'wpwaf' && ['dilt', 'meto', 'esmolol', 'dig', 'adeno', 'labet'].includes(id)) {
+    if (key === 'wpwaf' && ['dilt', 'meto', 'esmolol', 'dig', 'adeno', 'labet', 'amio'].includes(id)) {
       msgs.push('<b>Danger:</b> blocking the AV node in AF with WPW sends every impulse down the accessory pathway. The rate climbs and can degenerate into VF. Use procainamide or synchronized cardioversion instead.');
       eng.set({rhythm:'vf', hr:0, st:{}, mods:{}}); eng.setVitals({sbp:20, dbp:10, spo2:70}); target.qv = 1; target.qa = 1; medVit = Object.assign({}, lastState.vit, {hr:0, sbp:20, dbp:10, co:0, ci:0, svr:''}); hdTable(); medTable(); note.innerHTML = msgs.join('<br>'); return;
     }
-    const fx = rhythmEffect(key, eng.hr, [id]);
+    const fx = rhythmEffect(key, fromEng(), [id]);
     if (fx) { msgs.push(...fx.note);
-      if (fx.out) { const go = () => { eng.set({rhythm:fx.out.rhythm, hr:fx.out.hr}); medBase.hrFix = fx.out.hr; target.qa = fx.out.rhythm === 'af' ? 1 : 0; target.qv = 0;
+      if (fx.out) { const go = () => { const same = fx.out.rhythm === r; eng.set(same ? {hr:toEng(fx.out.hr)} : {rhythm:fx.out.rhythm, hr:fx.out.hr}); medBase.hrFix = fx.out.hr; target.qa = fx.out.rhythm === 'af' ? 1 : 0; target.qv = 0;
           if (fx.out.rhythm === 'nsr' && medBase.vit.sbp < 100) { Object.assign(medBase.vit, {sbp:112, dbp:70, co:4.8, ci:2.7, svr:'', spo2:Math.max(94, medBase.vit.spo2 || 94), svo2:66}); medBase.hr = fx.out.hr; }
           recalcMeds(); medTable(); };
         if (fx.out.pause) { eng.set({rhythm:'asys', hr:0}); setTimeout(go, 3500 / Math.max(speed, 0.3)); } else go(); }
@@ -1179,8 +1181,9 @@ function recalcMeds() {
   medVit = applyMeds(base, ids, medBase.hr, medBase.hrFix);
   const con = ids.reduce((a, id) => a + (MEDS.find(x => x.id === id).con || 0), 0);
   U.uCon.value = Math.max(0.5, Math.min(1.6, 1 + con * 1.3));
-  if (!['af', 'vf', 'asys', 'pea', 'chb', 'tdp', 'pmvt', 'sss', 'mat', 'avb21'].includes(eng.rhythm) && medVit.hr !== eng.hr) eng.set({hr:medVit.hr});
-  if (eng.rhythm === 'af' || eng.rhythm === 'chb') medVit.hr = eng.hr;
+  const r = kinR();
+  if (!['af', 'vf', 'asys', 'pea', 'chb', 'tdp', 'pmvt', 'sss', 'mat', 'avb21'].includes(r) && medVit.hr !== fromEng()) eng.set({hr:toEng(medVit.hr)});
+  if (r === 'af' || r === 'chb') medVit.hr = eng.hr;
   if (medBase.hrFix) medVit.hr = medBase.hrFix;
   eng.setVitals(medVit); hdTable();
 }
@@ -1343,35 +1346,47 @@ function openImg(im) {
   p.querySelector('.cap').innerHTML = ''; p.querySelector('.cap').append('Real image: ', el('a', {href:im.page, target:'_blank', rel:'noopener'}, im.credit));
   p.classList.add('on');
 }
+// The treatment rules below know the basic rhythms only: this gives the basic rhythm that an extra one is treated as.
+const KIN = {bidir:'vt', vtcap:'vt', preaf:'af', afchb:'chb', chbn:'chb', bigem:'pvc', trigem:'pvc', multipvc:'pvc', spause:'sss', avrt:'svt', atach:'svt', flut4:'flutter', flutv:'flutter', hgavb:'mob2'};
+const kinR = () => KIN[eng.rhythm] || eng.rhythm;
+// In second-degree block the engine runs on the atrial rate; the vital signs show the ventricular rate.
+const ATR = {mob1:4 / 3, mob2:1.5, avb21:2};
+const toEng = hr => Math.round(hr * (ATR[eng.rhythm] || 1)), fromEng = () => Math.round(eng.hr / (ATR[eng.rhythm] || 1));
 // systematic read of the current 12-lead, calculated from the same heart vector that draws it
 function read12() {
   const out = [], r = eng.rhythm, m = eng.mods, hr = eng.hrNow(); if (window.__ekg?.mystery) return ['<b>Other:</b> the reading is hidden while you work it out.'];
-  out.push(`<b>Rate and rhythm:</b> ${['vf', 'asys'].includes(r) ? 'no organized rate' : hr + ' a minute'}, ${RHYTHMS[r].name}.`);
-  const b = [...eng.beats].reverse().find(x => x.q !== null && x.q < eng.t - 0.6);
+  out.push(`<b>Rate and rhythm:</b> ${['vf', 'asys'].includes(r) ? 'no organized rate' : hr + ' a minute'}, ${RHYTHMS[r]?.name || 'paced rhythm'}.`);
+  const b = (r === 'bigem' || r === 'pvc' ? eng.beats.filter(x => !x.wide) : [...eng.beats]).reverse().find(x => x.q !== null && !x.mute && x.q < eng.t - 0.6);
   if (b && !['vf', 'asys', 'tdp', 'pmvt'].includes(r)) {
     let sx = 0, sy = 0; for (let x = 0; x < (b.wide || m.wideQRS || m.lbbb || m.rbbb ? 0.16 : 0.1); x += 0.002) { const D = eng.dip(b.q + x); sx += D[0]; sy += D[1]; }
     const ax = Math.round(Math.atan2(-sy, sx) * 180 / Math.PI);
     const axTxt = ax >= -30 && ax <= 90 ? 'normal' : ax < -30 && ax >= -90 ? 'left axis deviation' : ax > 90 && ax <= 180 ? 'right axis deviation' : 'extreme (northwest) axis';
     out.push(`<b>Axis:</b> about ${ax}° (${axTxt}). Quick check: QRS in lead I is ${sx > 0 ? 'positive' : 'negative'} and in aVF is ${-sy > 0 ? 'positive' : 'negative'}.`);
     const wide = b.wide || m.wideQRS || m.lbbb || m.rbbb;
-    const why = b.biv ? 'biventricular paced: positive V1, negative lead I' : b.pace ? 'RV paced: LBBB-like with a superior axis' : r === 'vt' ? 'ventricular tachycardia: no RS complex in the chest leads, positive aVR, AV dissociation' : m.lbbb ? 'left bundle branch block: broad R in I, aVL, V5, V6, deep QS in V1, no septal q waves, ST-T opposite to the QRS' : m.rbbb ? 'right bundle branch block: rSR′ in V1, wide slurred S in I and V6' + (m.lafb ? '; with left anterior fascicular block (left axis): bifascicular block' : '') : m.peakedT ? 'hyperkalemia widens the QRS' : m.delta ? 'pre-excitation (delta wave)' : r === 'chb' ? 'ventricular escape rhythm' : 'intraventricular delay';
+    const why = b.biv ? 'biventricular paced: positive V1, negative lead I' : b.pace ? 'RV paced: LBBB-like with a superior axis' : r === 'bidir' ? 'ventricular beats whose direction flips from beat to beat (bidirectional VT): the axis above is that of one beat only' : r === 'preaf' ? 'atrial fibrillation running down an extra pathway: every QRS starts slurred and its width changes from beat to beat' : kinR() === 'vt' ? (m.rvot ? 'ventricular tachycardia from the right ventricular outflow tract: left bundle branch block shape, tall R in II, III and aVF' : m.rvlow ? 'ventricular tachycardia from the lower right ventricle: left bundle branch block shape with a superior axis' : m.fasc ? 'fascicular ventricular tachycardia: right bundle branch block shape with left axis, only a little wide' : 'ventricular tachycardia: no RS complex in the chest leads, positive aVR, AV dissociation') : m.lbbb ? 'left bundle branch block: broad R in I, aVL, V5, V6, deep QS in V1, no septal q waves, ST-T opposite to the QRS' : m.rbbb ? 'right bundle branch block: rSR′ in V1, wide slurred S in I and V6' + (m.lafb ? '; with left anterior fascicular block (left axis): bifascicular block' : '') : m.peakedT ? 'high potassium widens the QRS' : m.naR ? 'sodium channel block: a late R wave in aVR and a late S wave in I' : m.delta ? 'pre-excitation (delta wave)' : r === 'aivr' ? 'a focus in the ventricle at 50 to 110 a minute (accelerated idioventricular rhythm)' : b.esc || r === 'chb' ? 'ventricular escape rhythm' : 'intraventricular delay';
     out.push(`<b>QRS:</b> ${wide ? 'wide (120 ms or more): ' + why : 'narrow (under 120 ms): normal conduction through the His-Purkinje system'}.`);
-    if (!wide && b.p != null) out.push(`<b>PR:</b> about ${Math.round((b.pr || 0.16) * 1000)} ms${b.pr > 0.2 ? ' (prolonged: first-degree block)' : m.delta ? ' (short, with a delta wave)' : ''}.`);
-    const rr = 60 / Math.max(eng.hr, 30), qt = m.longST ? 0.51 * Math.sqrt(rr) : Math.min(0.48, 0.4 * Math.sqrt(rr)) * (m.longQT ? 1.35 : 1) * (m.dig ? 0.85 : 1) + 0.04, qtc = qt / Math.sqrt(rr);
-    if (!b.wide) out.push(`<b>QT:</b> about ${Math.round(qt * 1000)} ms, QTc about ${Math.round(qtc * 1000)} ms${qtc > 0.5 ? ' (long: torsades risk, check K, Mg and QT-prolonging drugs)' : qtc > 0.46 ? ' (borderline long)' : ''}.${m.uWave ? ` With the U wave behind the T it measures about ${Math.round((qt - 0.04) * 1300 + 80)} ms (the QU interval), which is easily taken for a long QT.` : ''}`);
+    if (r === 'mob1') { const P = (m.prs || [0.2, 0.3, 0.36]).map(x => Math.round(x * 1000)); out.push(`<b>PR:</b> grows from ${P[0]} to ${P[P.length - 1]} ms until one P wave has no QRS, then starts again (Wenckebach).`); }
+    else if (!b.wide && b.p != null) out.push(`<b>PR:</b> about ${Math.round(((b.pr || 0.16) - (m.delta ? 0.045 : 0)) * 1000)} ms${b.pr > 0.2 ? ' (prolonged: first-degree block)' : m.delta ? ' (short, with a delta wave)' : ''}.`);
+    const rr = 60 / Math.max(eng.hr, 30), qt = m.longST ? 0.51 * Math.sqrt(rr) : Math.min(0.48, 0.4 * Math.sqrt(rr)) * (m.longQT === true ? 1.35 : m.longQT || 1) * (m.dig ? 0.85 : 1) * (m.shortQT ? 0.74 : 1) + 0.04, qtc = qt / Math.sqrt(rr);
+    if (!b.wide) out.push(`<b>QT:</b> about ${Math.round(qt * 1000)} ms, QTc about ${Math.round(qtc * 1000)} ms${qtc > 0.5 ? ' (long: torsades risk, check K, Mg and QT-prolonging drugs)' : qtc > 0.47 && hr <= 100 ? ' (borderline long)' : qtc > 0.46 && hr > 100 ? ' (this formula reads too long at fast rates)' : qtc < 0.35 ? ' (short: think of a high calcium)' : ''}.${m.uWave ? ` With the U wave behind the T it measures about ${Math.round((qt - 0.04) * 1300 + 80)} ms (the QU interval), which is easily taken for a long QT.` : ''}`);
   }
-  if (eng.st?.v) {
+  if (eng.st?.v && !(b && b.wide) && !['vf', 'asys', 'tdp', 'pmvt'].includes(r)) {   // beats that start in the ventricle have their own ST shape
     const sv = eng.st.v.map(x => x * eng.st.m), up = [], dn = [];
     for (const L of LEADS) { const v = leadOf(sv, L); if (v >= 0.1) up.push(L); else if (v <= -0.06) dn.push(L); }
     out.push(`<b>ST segments:</b> elevation in ${up.join(', ') || 'none'}${dn.length ? '; depression in ' + dn.join(', ') : ''}. Pattern: ${eng.st.name}.` +
-      (eng.st.name.startsWith('inferior') ? ' III higher than II with depression in I suggests the RCA; get right-sided leads (V4R) for RV infarction.' : eng.st.name.startsWith('anterior') ? ' Elevation also in I and aVL means a proximal LAD occlusion (large territory).' : eng.st.name.startsWith('lateral') ? ' ST depression in V1 to V3 is the posterior wall: record V7 to V9.' : eng.st.name.startsWith('diffuse sub') ? ' Elevation in aVR with widespread depression: left main or three-vessel disease.' : ' Concave elevation in most leads with PR depression and PR elevation in aVR: pericarditis.'));
+      (eng.st.name.startsWith('inferior') ? ' III higher than II with depression in I suggests the RCA; get right-sided leads (V4R) for RV infarction.' : eng.st.name.startsWith('anterior') ? (up.includes('aVL') ? ' Elevation also in I and aVL means a proximal LAD occlusion (large territory).' : '') : eng.st.name.startsWith('lateral') ? ' ST depression in V1 to V3 is the posterior wall: record V7 to V9.' : eng.st.name.startsWith('across the front') ? ' No mirror-image depression in II, III and aVF: this favors stress cardiomyopathy, but only an angiogram can exclude a blocked artery.' : eng.st.name.startsWith('diffuse (myo') ? ' It follows no single artery: with a raised troponin this favors inflamed muscle (myocarditis) over a blocked artery.' : m.lbbb ? ' In left bundle branch block, elevation in the same direction as the QRS (1 mm or more in one lead) points to a blocked artery (Sgarbossa).' : eng.st.name.startsWith('diffuse sub') ? ' Elevation in aVR with widespread depression: the inner layer of the whole left ventricle lacks oxygen. Causes: left main or three-vessel disease, or too little supply for the demand (bleeding, low pressure, a very fast rate).' : ' Concave elevation in most leads with PR depression and PR elevation in aVR: pericarditis.'));
   }
   const extra = [];
   if (m.peakedT) extra.push('tall, narrow, peaked T waves (hyperkalemia)'); if (m.lvh) extra.push('LVH by voltage (S in V1 + R in V5 or V6 over 35 mm) with lateral strain'); if (m.s1q3t3) extra.push('S1 Q3 T3 and T inversion in V1 to V4: right heart strain (PE)');
-  if (m.invTV) extra.push('deep T inversion in V1 to V4 (Wellens pattern: critical proximal LAD stenosis)'); if (m.invT) extra.push('widespread T wave inversion'); if (m.lowVolt) extra.push('low voltage'); if (m.alternans) extra.push('electrical alternans: QRS height alternates beat to beat (large effusion)');
+  if (m.invTV) extra.push('T inversion in V1 to V4' + (m.rvh || m.tr || m.s1q3t3 || m.rad ? ' (strain of the right ventricle)' : m.eps || m.rvlow ? ' (in a young adult without right bundle branch block: think of a diseased right ventricle, ARVC)' : m.qant ? ' (after a large front-wall heart attack)' : ' (deep and symmetric in a pain-free patient: Wellens pattern, critical proximal LAD stenosis)')); if (m.invT) extra.push(m.lvh ? 'deep T inversion in the side leads (thick muscle)' : 'widespread T wave inversion'); if (m.lowVolt) extra.push('low voltage'); if (m.alternans) extra.push('electrical alternans: QRS height alternates beat to beat (large effusion)');
   if (m.brugada) extra.push('type 1 Brugada pattern: coved ST elevation of 2 mm or more falling into an inverted T in V1 and V2'); if (m.wellA) extra.push('biphasic T waves in V2 and V3 (Wellens type A: critical proximal LAD stenosis)');
-  if (m.dewinter) extra.push('upsloping ST depression at the J point in V1 to V6 with tall symmetric T waves (de Winter: a STEMI equivalent, proximal LAD occlusion)'); if (m.delta) extra.push('short PR with a slurred upstroke (delta wave): pre-excitation (WPW)');
+  if (m.dewinter) extra.push('upsloping ST depression at the J point in V1 to V6 with tall symmetric T waves (de Winter: a STEMI equivalent, proximal LAD occlusion)'); if (m.delta && r !== 'preaf') extra.push('short PR with a slurred upstroke (delta wave): pre-excitation (WPW)');
   if (m.jwave) extra.push('Osborn (J) waves: hypothermia'); if (m.dig) extra.push('scooped ST depression ("reverse tick"): digoxin effect'); if (m.longST) extra.push('long flat ST segment in front of a T wave of normal shape (low calcium)'); if (m.uWave) extra.push('flat T waves, ST segments that sag about 1 mm, and U waves taller than the T in V2 and V3 (low potassium)');
+  if (m.rvh) extra.push('tall R in V1 with deep S in V5 and V6 and right axis deviation: right ventricular hypertrophy'); if (m.ppulm) extra.push('P waves over 2.5 mm tall in II: large right atrium');
+  if (m.qant) extra.push('Q waves in V1 to V4: dead or replaced muscle in the front wall'); if (m.latq) extra.push('deep, wide Q waves in I, aVL, V5 and V6: dead or starved muscle in the side wall'); if (m.sepq) extra.push('deep, narrow Q waves in the side leads from a thick septum');
+  if (m.naR) extra.push('late R wave in aVR over 3 mm and late S wave in I: sodium channel block'); if (m.eps) extra.push('epsilon wave: a small notch just after the QRS in V1 to V3'); if (m.notchT) extra.push('low T waves with a notch (two humps)'); if (m.flatT) extra.push('flat T waves');
+  if (m.invTL) extra.push('T inversion in I, aVL, V5 and V6'); if (m.lvhv) extra.push('tall voltage at the upper limit, without strain'); if (m.p2) extra.push('a second, unrelated set of P waves (the remnant of the patient\'s own atria)'); if (m.avrt) extra.push('inverted P waves in the ST segment, about 130 ms after the start of the QRS: the way back up runs over an extra pathway');
+  if (m.iart) extra.push('small, fast atrial waves that hide in the T waves (2:1 conduction)'); if (m.prDep) extra.push('PR depression');
   if (extra.length) out.push('<b>Other findings:</b> ' + extra.join('; ') + '.');
   return out;
 }
@@ -1442,10 +1457,10 @@ function chUpdate(first) {
   const st = chSteps(), p = G.done.size / st.length;
   let s = JSON.parse(JSON.stringify(p >= 1 ? G.B : lerpDeep(G.A, G.B, p * 0.85)));
   s.vit = chVit(); s.hr = s.vit.hr;
-  if (p < 1) { s.rhythm = G.A.rhythm; s.st = G.A.st; }
+  if (p < 1) { s.rhythm = G.A.rhythm; s.st = G.A.st; if (ATR[s.rhythm]) s.hr = Math.round(s.vit.hr * ATR[s.rhythm]); }
   const fx = G.fx || {vis:{}, dev:[]};
   if (p < 1 && fx.rhythm) { s.rhythm = fx.rhythm; s.st = G.B.st; }
-  if (p < 1 && fx.hr) { s.hr = fx.hr; s.vit.hr = fx.hr; }
+  if (p < 1 && fx.hr) { s.vit.hr = fx.hr; s.hr = Math.round(fx.hr * (ATR[s.rhythm] || 1)); }
   if (p < 1 && fx.st === 'clear') s.st = G.B.st;
   Object.assign(s.vis, fx.vis); s.dev = [...new Set([...(s.dev || []), ...fx.dev, ...(DF.mode !== 'off' && DF.open ? ['pads'] : [])])];
   const ev = chRec().event;
@@ -1676,7 +1691,7 @@ function dfWave() { DF.wave = DF.wave === 'mono' ? 'bi' : 'mono'; if (DF.charged
 function dfOdds() { DF.odds = !DF.odds; localStorage.setItem('heart.dfodds', DF.odds ? '1' : '0'); dfMsg(DF.odds ? '<b>Real-world odds:</b> shocks work as often as they do in studies, so sometimes you must shock again, escalate the energy or keep doing CPR.' : '<b>Teaching mode:</b> the right shock at the right energy always works.'); dfRender(); }
 function dfJ(d) { const i = Math.max(0, Math.min(JLIST.length - 1, JLIST.indexOf(DF.J) + d)); DF.J = JLIST[i]; if (DF.charged) { DF.charged = 0; dfMsg('Energy changed: charge again.'); } dfRender(); }
 function dfSync() { DF.sync = !DF.sync; mon.sync = DF.sync; dfMsg(DF.sync ? 'SYNC on: white markers sit on each R wave. The shock fires on the next marker, so hold SHOCK until it goes.' : 'SYNC off: the shock fires straight away (defibrillation).'); dfRender(); }
-function dfAnalyze() { const r = eng.rhythm, pl = (eng.vit.sbp || 0) < 50;
+function dfAnalyze() { const r = kinR(), pl = (eng.vit.sbp || 0) < 50;
   const sh = ['vf', 'tdp', 'pmvt'].includes(r) || (r === 'vt' && pl);
   dfMsg(sh ? '<b>Shock advised.</b> ' + RHYTHMS[r].name + '. Unsynchronized shock: biphasic 120 to 200 J (maker\'s dose, or the maximum if unknown), monophasic 360 J. Then CPR straight away for 2 minutes.' : '<b>No shock advised</b> (' + RHYTHMS[r].name + '). ' + (['asys', 'pea'].includes(r) ? 'Continue CPR and epinephrine.' : 'If this is an unstable organized rhythm with a pulse, use synchronized cardioversion.'), sh ? 'bad' : ''); }
 function dfCharge() {
@@ -1805,11 +1820,11 @@ function dripLoop(force) {
   if (!DRP.active()) { if (dripVit) { dripVit = null; eng.setVitals(medVit || lastState.vit); hdTable(); } if (!force) return; }
   if (DRP.active() && playing) DRP.tick(dtReal * dripSpd * Math.max(speed, 0.25));
   const base = dripBase(); if (!base) return;
-  const r = DRP.circulate(base, eng.rhythm, cur);
+  const r = DRP.circulate(base, kinR(), cur);
   if (DRP.active()) {
     dripVit = r.v; eng.setVitals(r.v);
-    if (!['af', 'vf', 'asys', 'pea', 'chb', 'tdp', 'pmvt', 'sss', 'mat', 'avb21', 'tcp'].includes(eng.rhythm) && Math.abs((eng.hr || 0) - r.v.hr) >= 2) eng.set({hr:r.v.hr});
-    if (eng.rhythm === 'af' && Math.abs((eng.hr || 0) - r.v.hr) >= 3) eng.set({hr:r.v.hr});
+    if (!['af', 'vf', 'asys', 'pea', 'chb', 'tdp', 'pmvt', 'sss', 'mat', 'avb21', 'tcp'].includes(kinR()) && Math.abs((fromEng() || 0) - r.v.hr) >= 2) eng.set({hr:toEng(r.v.hr)});
+    if (kinR() === 'af' && Math.abs((eng.hr || 0) - r.v.hr) >= 3) eng.set({hr:r.v.hr});
     const H = DRP.DS.hist, last = H[H.length - 1]; if (!last || DRP.DS.t - last.t >= 5) { H.push({t:DRP.DS.t, map:(r.v.sbp + 2 * r.v.dbp) / 3, hr:r.v.hr, co:r.v.co}); if (H.length > 400) H.shift(); }
     if (now % 1000 < 260) hdTable();
   }
@@ -1819,7 +1834,7 @@ function dripLoop(force) {
   const t = $('#drtab'); if (t) { const b0 = base, v = r.v, mp = x => x.sbp ? Math.round((x.sbp + 2 * x.dbp) / 3) : '';
     const rows = [['HR', b0.hr, v.hr], ['BP', b0.sbp + '/' + b0.dbp, v.sbp + '/' + v.dbp], ['MAP', mp(b0), mp(v)], ['CO L/min', b0.co, v.co], ['CI', b0.ci, v.ci], ['SVR', b0.svr, v.svr], ['CVP', b0.cvp, v.cvp], ['Wedge', b0.paop, v.paop], ['SvO₂', b0.svo2, v.svo2]];
     t.innerHTML = '<tr><td></td><td><b>Before</b></td><td><b>Now</b></td></tr>' + rows.filter(r => r[1] !== undefined && r[1] !== '').map(([k, a, c]) => { const d = typeof a === 'number' && typeof c === 'number' ? c - a : 0; return `<tr><td>${k}</td><td>${a ?? ''}</td><td class="${d > 0 ? 'hi' : d < 0 ? 'lo' : ''}">${c ?? ''}${d ? (d > 0 ? ' ↑' : ' ↓') : ''}</td></tr>`; }).join(''); }
-  const w = $('#drwhy'); if (w) { const lines = DRP.explainNow(r, eng.rhythm); w.innerHTML = lines.length ? lines.map(x => '<li>' + x + '</li>').join('') : '<li>No drug effect yet.</li>'; }
+  const w = $('#drwhy'); if (w) { const lines = DRP.explainNow(r, kinR()); w.innerHTML = lines.length ? lines.map(x => '<li>' + x + '</li>').join('') : '<li>No drug effect yet.</li>'; }
   const c = $('#drtrend'); if (c) { const W = c.clientWidth || 300, Hh = 110, dpr = Math.min(devicePixelRatio || 1, 2); if (c.width !== Math.round(W * dpr)) { c.width = Math.round(W * dpr); c.height = Hh * dpr; }
     const x = c.getContext('2d'); x.setTransform(dpr, 0, 0, dpr, 0, 0); x.fillStyle = '#050b0f'; x.fillRect(0, 0, W, Hh);
     const H = DRP.DS.hist; x.font = '11px system-ui';

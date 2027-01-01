@@ -113,7 +113,7 @@
     }
     const lvPeak = arrest ? edp + 6 : Math.max(sbp + grad, dbp + 8), esp = arrest ? edp + 4 : Math.max(dbp + 2, (sbp + grad) * 0.9);
     const ef = edv > 0 ? Math.max(0, tsv / edv) : 0;
-    const af = ['af', 'mat'].includes(e?.rhythm) || e?.rhythm === 'flutter';
+    const af = ['af', 'mat', 'preaf', 'afchb'].includes(e?.rhythm) || e?.rhythm === 'flutter';
     return {hr, co, fwd, tsv, edv, esv, edp, sbp, dbp, grad, lvPeak, esp, ef, rf, kind, af, arrest, V0, k, edpvr, Ees, Ea, restrict, id, v, vis, mods, dev,
       pmin: Math.max(1, Math.min(edp - 2, edp * 0.45 + 1.5)), sw:Math.round(tsv * ((sbp + 2 * dbp) / 3 - edp) * 0.0136)};
   }
