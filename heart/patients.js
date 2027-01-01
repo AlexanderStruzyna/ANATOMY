@@ -12,7 +12,7 @@ normal:{who:'34-year-old woman, elementary school teacher, here for a pre-employ
 antstemi:{who:'58-year-old man, long-haul truck driver',
  story:'Crushing central chest pain that started 50 minutes ago while unloading his truck, spreading to the left arm and jaw, with sweating and nausea. Called 911 from a rest stop.',
  hx:'Smokes 1 pack a day for 35 years. High blood pressure and high cholesterol, but stopped his lisinopril and atorvastatin a year ago because he "felt fine". BMI 34. Father had an MI at 52.',
- ex:'Gray, sweaty and anxious. HR 104, BP 98/64, RR 22, SpO2 94% on room air. Soft S4, no murmur. Fine crackles at both lung bases (Killip II). Cool hands but strong radial pulses.',
+ ex:'Gray, sweaty and anxious. 5 ft 11 in (180 cm), 245 lb (111 kg), BMI 34, body surface 2.35 m². HR 104, BP 98/64, RR 22, SpO2 94% on room air. Soft S4, no murmur. Fine crackles at both lung bases (Killip II). Cool hands but strong radial pulses.',
  labs:'High-sensitivity troponin T 412 ng/L (rising), glucose 186 mg/dL, potassium 3.9 mEq/L, creatinine 1.1 mg/dL, A1c 6.8% (new diabetes), LDL 168 mg/dL.',
  img:'ECG: ST elevation 4 mm in V1 to V4, 2 mm in I and aVL, reciprocal ST depression in II, III and aVF. Bedside echo: anterior, septal and apical akinesis, EF about 35%. Angiogram: 100% thrombotic occlusion of the proximal LAD.'},
 infstemi:{who:'67-year-old woman, retired dairy farmer',

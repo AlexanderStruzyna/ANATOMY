@@ -3951,4 +3951,239 @@ S.push({id: 'newheart', sim: 'heart', lv: 'Tissue', title: 'A heart with no nerv
       : [['Methylprednisolone 1,000 mg, 3 days', g1], ['Tacrolimus back to 9.2 ng/mL', g1], ['EF 58%, no S3, biopsy grade 0R', g1], ['Still denervated: 96 a minute, no atropine', am]];
     G.readout(620, 262, 356, G.clean ? rows.slice(0, 3) : rows, 15); }});
 
+S.push({id: 'wavefront', sim: 'heart', lv: 'Tissue', title: 'The wave of dying muscle, from the inside out',
+  zin: 'myo-ap', zout: 'body',
+  kw: /anterior.{0,14}(stemi|infarct)|\bLAD\b|ST elevation.{0,20}V[1-4]|wavefront/i,
+  src: [['The wavefront of ischemic cell death: infarct size against the time the artery is shut (Circulation 1977)', P('912839')],
+    ['Why the ST segment rises: the cell mechanisms (J Electrocardiol 2014)', P('24742586')],
+    ['Small vessels that stay blocked after the artery is opened (Eur Heart J 2017)', P('29020248')],
+    ["Myocardial stunning in man (Circulation 1992)", P('1451239')]],
+  steps: [{t: 'The door shuts', d: '<b>What you see:</b> the artery that runs down the front of his heart, and the clot that has closed it <b>50 minutes ago</b>. The block sits near the start, <b>before</b> the first branch into the septum and the first branch out to the side, so everything those branches feed is cut off with it.<br><b>Why that spot matters:</b> the same artery blocked a few centimetres lower would cost him the apex alone. Here it costs the front wall, the front of the septum and the apex together, which is about a third of the muscle of the left ventricle.<br><b>What is blocked:</b> not a narrowing, a clot. A cholesterol plaque in the wall split open, and the blood clotted over the tear within minutes.'},
+    {t: 'The wall stops', d: '<b>What you see:</b> his heart cut open. The front wall, the front of the septum and the apex no longer move. The back and side walls are still squeezing, and they are doing all the work.<br><b>What it costs him:</b> the ejection fraction has fallen to about <b>35%</b>. Blood backs up behind the left side, so the pressure there is <b>22 mmHg</b> (normal 6 to 12), which is why there are crackles at both lung bases.<br><b>His numbers:</b> <b>104 a minute</b>, <b>98/64</b>, cardiac index <b>2.1</b>. The fast pulse and the cold hands are the body trying to make up for a pump that has lost a third of itself.<br><b>At his size</b>, 180 cm and 111 kg, a body surface of 2.35 m², that index means about <b>4.9 L a minute</b>: a big body needs a bigger flow for the same index.'},
+    {t: 'From the inside outward', d: '<b>What you see:</b> a wedge of the front wall with a clock beside it. Muscle does not die all at once. It dies as a <b>wave that starts at the inner surface</b> and moves outward, because the inner layer is squeezed hardest during each beat and is fed last.<br><b>How fast:</b> in the classic dog experiments, after <b>40 minutes</b> about <b>38%</b> of the thickness was dead, after <b>3 hours</b> <b>57%</b>, and after <b>6 hours</b> <b>71%</b>.<br><b>Why the clock is the treatment:</b> every minute the artery stays shut, the wave moves further out. There is no drug that reverses a dead layer. Opening the artery only saves what the wave has not yet reached, which is why the time from the door to the balloon is measured and reported.'},
+    {t: 'Why the line rises', d: '<b>What you see:</b> where the raised ST segment actually comes from. Injured muscle cells cannot hold their charge properly: they leak potassium and sit less negative than their healthy neighbors.<br><b>The current of injury:</b> between the injured patch and the normal muscle beside it, a current flows, through the beat and between beats. A lead facing the injured wall records that as the segment after the QRS sitting <b>above</b> the line.<br><b>On his tracing:</b> up <b>4 mm in V1 to V4</b>, which look straight at the front wall, and up <b>2 mm in I and aVL</b>, which look at its upper left shoulder.<br><b>And the mirror:</b> down in <b>II, III and aVF</b>. Those leads look at the heart from below and see the same current going away from them. It is one injury, not two.'},
+    {t: 'The artery opens', d: '<b>What you see:</b> a wire crossed through the clot, a balloon opened over it, and a stent left behind to hold the artery open. Blood reaches the muscle again.<br><b>What is often still wrong:</b> opening the artery does not always open the muscle. Fragments of clot and swollen cells plug the smallest vessels beyond, so in parts of the wall nothing is flowing even though the artery is wide open. On scans after a successful procedure, this is found in <b>57 of every 100 people</b>, and those with more of it do worse.<br><b>What helps:</b> speed, above all. The less time the artery is shut, the less of this there is.'},
+    {t: 'Stunned, not dead', d: '<b>What you see:</b> the same wall weeks later, in two layers. The <b>inner layer</b> the wave reached is scar: it will not come back. The <b>outer layer</b> was saved, but it was starved long enough that it lies still at first even with good blood flow. That is <b>stunning</b>, and it wakes up over days to weeks.<br><b>Why this matters on day one:</b> the ejection fraction measured in the first hours is not the one he will live with. Judging a heart, or a decision about a defibrillator, on the first number is a mistake; the rule is to wait about 40 days and measure again.<br><b>Where he is now:</b> <b>88 a minute</b>, <b>112/70</b>, cardiac index <b>2.5</b>, pressure behind the left side down to <b>16 mmHg</b>.'}],
+  draw(G) { const c = G.ctx, T = G.TAU, D = this.D = this.D || {step: -1, at: 0};
+    if (D.step !== G.step) { D.step = G.step; D.at = G.t; } const since = G.t - D.at, n = G.step,
+      cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lp = (a, b, u) => a + (b - a) * u, beats = [],
+      sh = (a, b) => G.narrow ? b : a, DEAD = '#6a5a62', LIVE = '#b4414e', CLOT = '#4a2a34';
+    G.bg('#131820', '#05060a');
+    const FRONT = (x, y, s, bt) => { c.save(); c.translate(x, y); c.scale(s, s);   // the heart from the front
+      c.strokeStyle = '#9c2a36'; c.lineWidth = 22; c.lineCap = 'round';
+      c.beginPath(); c.moveTo(-4, -64); c.quadraticCurveTo(16, -126, -46, -132); c.stroke();
+      c.strokeStyle = '#4a6a9a'; c.lineWidth = 18;
+      c.beginPath(); c.moveTo(-34, -70); c.quadraticCurveTo(-68, -106, -104, -92); c.stroke();
+      c.fillStyle = G.mix('#7a1c28', '#a03a46', bt); c.beginPath(); c.ellipse(-32, -56, 42, 31, -.2, 0, T); c.fill();
+      c.beginPath(); c.ellipse(38, -54, 34, 28, .2, 0, T); c.fill();
+      c.fillStyle = G.mix('#8e2430', '#b84a58', bt); c.beginPath();
+      c.moveTo(-64, -30); c.bezierCurveTo(-98, 48, -40, 120, 8, 98); c.bezierCurveTo(66, 76, 82, -8, 54, -42); c.closePath(); c.fill();
+      c.strokeStyle = 'rgba(240,170,158,.3)'; c.lineWidth = 3; c.stroke(); c.restore(); };
+
+    if (n === 0) {   // ---- the clot, before the branches
+      const bt = ((G.t * 104 / 60) % 1) < .3 ? 1 : 0;
+      FRONT(250, 330, 1.6, bt);
+      { const pale = cl((since - .6) / 2.6); c.save(); c.globalAlpha = pale * .5;   // the muscle it fed, going pale
+        c.fillStyle = DEAD; c.beginPath();
+        c.moveTo(196, 230); c.bezierCurveTo(150, 330, 198, 470, 292, 524); c.bezierCurveTo(356, 456, 372, 352, 350, 296); c.closePath(); c.fill();
+        c.restore(); }
+      const LAD = [[214, 192], [226, 268], [246, 360], [268, 456], [288, 512]];
+      G.duct(LAD, 17, {wall: '#c06a70', lum: '#7a0e18', wt: 3});
+      G.duct([[238, 300], [300, 318], [352, 344]], 11, {wall: '#c06a70', lum: '#7a0e18', wt: 2.5});   // first diagonal
+      G.duct([[234, 286], [190, 318], [158, 360]], 10, {wall: '#c06a70', lum: '#7a0e18', wt: 2.5});   // first septal
+      { c.fillStyle = CLOT; c.beginPath(); c.ellipse(221, 243, 15, 27, .1, 0, T); c.fill();   // the clot
+        c.strokeStyle = '#2a1018'; c.lineWidth = 2; c.stroke();
+        for (let i = 0; i < 9; i++) { c.fillStyle = i % 2 ? 'rgba(200,120,130,.5)' : 'rgba(40,20,28,.8)';
+          c.beginPath(); c.arc(212 + hash(i) * 18, 224 + hash(i + 5) * 38, 3.6, 0, T); c.fill(); }
+        c.strokeStyle = '#e8d2b0'; c.lineWidth = 2.4;   // the torn plaque under it
+        c.beginPath(); c.moveTo(208, 232); c.lineTo(216, 244); c.lineTo(207, 254); c.stroke(); }
+      for (let i = 0; i < 4; i++) { const u = ((G.t * .3 + i / 4) % 1) * .22, Pp = G.along(LAD, u); G.rbc(Pp[0], Pp[1], 7, i, '#8e1a22', .9); }
+      { c.fillStyle = 'rgba(40,10,14,.88)'; c.beginPath(); c.roundRect(392, 110, 206, 150, 12); c.fill();
+        c.strokeStyle = 'rgba(255,122,106,.6)'; c.lineWidth = 1.6; c.stroke(); G.taken(386, 104, 218, 162);
+        G.text(495, 146, 'FIFTY MINUTES AGO', {fs: 12, col: '#9fb3c2', raw: 1});
+        G.text(495, 192, '100% shut', {fs: 24, col: rd, raw: 1});
+        G.text(495, 228, 'A clot over a', {fs: 13, col: '#cfdbe4', raw: 1});
+        G.text(495, 250, 'torn plaque', {fs: 13, col: '#cfdbe4', raw: 1}); }
+      G.label(221, 243, sh('The block sits before both branches', 'Before both branches'), 210, 96, {fs: 14, col: rd});
+      G.label(352, 344, sh('First branch to the side', 'To the side'), 430, 330, {fs: 13, col: '#e8a0a8'});
+      G.label(158, 360, sh('First branch into the septum', 'Into the septum'), 96, 560, {fs: 13, col: '#e8a0a8'});
+      G.label2(288, 470, 'The apex, fed last of all', 330, 560, {fs: 13, col: DEAD});
+    } else if (n === 1) {   // ---- the wall that stopped
+      const ph = (G.t * 104 / 60) % 1, sq = ph < .34 ? Math.sin(ph / .34 * Math.PI) : 0;
+      c.save(); c.translate(216, 306);
+      c.fillStyle = '#9c2a36'; c.beginPath(); c.ellipse(0, 0, 124, 164, 0, 0, T); c.fill();   // the left ventricle, long axis
+      c.strokeStyle = '#d8949a'; c.lineWidth = 4; c.stroke();
+      c.fillStyle = DEAD; c.beginPath();   // the front wall, the front septum and the apex
+      c.moveTo(-124, -30); c.bezierCurveTo(-130, 90, -70, 168, 0, 164); c.bezierCurveTo(-20, 120, -40, 30, -44, -34); c.closePath(); c.fill();
+      c.save(); c.beginPath(); c.ellipse(0, 0, 124 - sq * 14, 164 - sq * 10, 0, 0, T); c.clip();
+      c.fillStyle = '#2a060c'; c.beginPath(); c.ellipse(6, 4, 74 - sq * 26, 118 - sq * 22, 0, 0, T); c.fill();
+      c.fillStyle = '#9c1a26'; for (let i = 0; i < 7; i++) { const a = hash(i) * T, r = hash(i + 3) * 58;
+        G.rbc(6 + Math.cos(a) * r, 4 + Math.sin(a) * r * 1.4, 10, i, '#8e1a22', .85); }
+      c.restore();
+      c.strokeStyle = '#f0a89a'; c.lineWidth = 3; c.beginPath(); c.ellipse(6, 4, 74 - sq * 26, 118 - sq * 22, 0, 0, T); c.stroke();
+      for (let i = 0; i < 4; i++) { const y = -70 + i * 56; c.strokeStyle = rd; c.lineWidth = 3;   // still
+        c.beginPath(); c.moveTo(-96, y - 9); c.lineTo(-78, y + 9); c.moveTo(-78, y - 9); c.lineTo(-96, y + 9); c.stroke(); }
+      for (let i = 0; i < 3; i++) { const y = -54 + i * 56, k = 10 + sq * 16; G.arrow(96, y, 96 - k, y, '#9be08a', 4, .9); }
+      c.restore();
+      G.text(216, 502, sh('The back and side walls do all the work', 'The other walls do the work'), {fs: 14, col: g1, w: 400});
+      { c.fillStyle = 'rgba(8,14,20,.9)'; c.beginPath(); c.roundRect(386, 96, 212, 200, 14); c.fill();
+        c.strokeStyle = 'rgba(255,122,106,.5)'; c.lineWidth = 1.4; c.stroke(); G.taken(380, 90, 224, 212);
+        G.text(492, 130, 'WHAT IS LEFT OF THE PUMP', {fs: 12, col: '#9fb3c2', raw: 1});
+        c.fillStyle = 'rgba(255,255,255,.1)'; c.fillRect(416, 150, 152, 34);
+        c.fillStyle = rd; c.fillRect(416, 150, 152 * .35, 34);
+        G.text(492, 212, 'EF 35%', {fs: 24, col: rd, raw: 1});
+        G.text(492, 248, '104 a minute, 98/64', {fs: 14, col: '#cfdbe4', raw: 1});
+        G.text(492, 278, 'Index 2.1, wedge 22', {fs: 14, col: am, raw: 1}); }
+      { c.fillStyle = 'rgba(10,14,20,.85)'; c.beginPath(); c.roundRect(386, 330, 212, 160, 12); c.fill();
+        c.strokeStyle = 'rgba(255,176,58,.5)'; c.lineWidth = 1.4; c.stroke(); G.taken(380, 324, 224, 172);
+        G.text(492, 366, 'AT HIS SIZE', {fs: 12, col: '#9fb3c2', raw: 1});
+        G.text(492, 402, '180 cm, 111 kg', {fs: 15, col: '#cfdbe4', raw: 1});
+        G.text(492, 434, 'Body surface 2.35', {fs: 14, col: '#cfdbe4', raw: 1});
+        G.text(492, 472, '2.1 x 2.35 = 4.9 L', {fs: 16, col: am, raw: 1}); }
+      G.label(170, 380, sh('Front wall, front septum and apex: still', 'Front wall and apex: still'), 150, 96, {fs: 14, col: DEAD});
+    } else if (n === 2) {   // ---- the wave from the inside out
+      const CY = 9, u = (since % CY) / CY, min = u < .34 ? lp(0, 40, u / .34) : u < .67 ? lp(40, 180, (u - .34) / .33) : lp(180, 360, (u - .67) / .33),
+        frac = min < 40 ? lp(0, .38, min / 40) : min < 180 ? lp(.38, .57, (min - 40) / 140) : lp(.57, .71, (min - 180) / 180);
+      { const X = 40, Y = 140, W = 330, H = 280;   // the wedge: inside at the bottom, outside at the top
+        c.fillStyle = LIVE; c.beginPath(); c.moveTo(X, Y); c.lineTo(X + W, Y + 16); c.lineTo(X + W - 26, Y + H); c.lineTo(X + 26, Y + H - 16); c.closePath(); c.fill();
+        c.save(); c.beginPath(); c.moveTo(X, Y); c.lineTo(X + W, Y + 16); c.lineTo(X + W - 26, Y + H); c.lineTo(X + 26, Y + H - 16); c.closePath(); c.clip();
+        for (let i = 0; i < 16; i++) { c.strokeStyle = 'rgba(255,198,188,.16)'; c.lineWidth = 4;
+          c.beginPath(); c.moveTo(X + 10 + i * 21, Y); c.lineTo(X + 2 + i * 21, Y + H); c.stroke(); }
+        c.fillStyle = DEAD; c.fillRect(X, Y + H - H * frac - 10, W, H * frac + 16);
+        c.fillStyle = 'rgba(40,20,28,.35)'; for (let i = 0; i < 26; i++) { const yy = Y + H - hash(i) * H * frac;
+          c.beginPath(); c.arc(X + 14 + hash(i + 7) * (W - 30), yy, 5, 0, T); c.fill(); }
+        c.restore();
+        c.strokeStyle = '#e8c0a8'; c.lineWidth = 3; c.beginPath();
+        c.moveTo(X, Y); c.lineTo(X + W, Y + 16); c.lineTo(X + W - 26, Y + H); c.lineTo(X + 26, Y + H - 16); c.closePath(); c.stroke();
+        c.strokeStyle = '#ffd76a'; c.lineWidth = 3; c.setLineDash([9, 7]);
+        c.beginPath(); c.moveTo(X, Y + H - H * frac - 2); c.lineTo(X + W, Y + H - H * frac + 12); c.stroke(); c.setLineDash([]);
+        G.text(X + W / 2, Y - 14, sh('OUTER SURFACE', 'OUTSIDE'), {fs: 12, col: '#9fb3c2', raw: 1});
+        G.text(X + W / 2, Y + H + 30, sh('INNER SURFACE: where it starts', 'INSIDE: it starts here'), {fs: 12, col: '#9fb3c2', raw: 1});
+        G.text(X + W + 8, Y + H - H * frac + 4, Math.round(frac * 100) + '%', {fs: 19, col: '#ffd76a', al: 'left', raw: 1}); }
+      { const CX = 500, CYY = 208, R = 74;   // the clock
+        c.fillStyle = 'rgba(8,14,20,.92)'; c.beginPath(); c.arc(CX, CYY, R, 0, T); c.fill();
+        c.strokeStyle = 'rgba(200,220,235,.6)'; c.lineWidth = 3; c.stroke();
+        for (let i = 0; i < 12; i++) { const a = i / 12 * T; c.strokeStyle = 'rgba(200,220,235,.45)'; c.lineWidth = 2;
+          c.beginPath(); c.moveTo(CX + Math.cos(a) * (R - 12), CYY + Math.sin(a) * (R - 12)); c.lineTo(CX + Math.cos(a) * (R - 4), CYY + Math.sin(a) * (R - 4)); c.stroke(); }
+        const a = -Math.PI / 2 + min / 60 * T / 12 * 12 / 12 * 12;   // one turn an hour
+        const am2 = -Math.PI / 2 + (min % 60) / 60 * T, ah = -Math.PI / 2 + (min / 60) / 12 * T;
+        c.strokeStyle = '#cfdbe4'; c.lineWidth = 5; c.lineCap = 'round';
+        c.beginPath(); c.moveTo(CX, CYY); c.lineTo(CX + Math.cos(ah) * R * .5, CYY + Math.sin(ah) * R * .5); c.stroke();
+        c.strokeStyle = '#ffd76a'; c.lineWidth = 3;
+        c.beginPath(); c.moveTo(CX, CYY); c.lineTo(CX + Math.cos(am2) * R * .8, CYY + Math.sin(am2) * R * .8); c.stroke();
+        G.text(CX, CYY + R + 30, min < 90 ? Math.round(min) + ' minutes' : (min / 60).toFixed(1) + ' hours', {fs: 17, col: '#ffd76a', raw: 1}); }
+      { const X = 40, Y = 494;
+        for (let i = 0; i < 3; i++) { const v = [.38, .57, .71][i], lab = ['40 min', '3 hours', '6 hours'][i], x = X + i * 124;
+          c.fillStyle = 'rgba(255,255,255,.1)'; c.fillRect(x, Y, 96, 26);
+          c.fillStyle = min >= [40, 180, 360][i] - 1 ? DEAD : 'rgba(106,90,98,.4)'; c.fillRect(x, Y, 96 * v, 26);
+          c.strokeStyle = 'rgba(255,255,255,.3)'; c.lineWidth = 1.2; c.strokeRect(x, Y, 96, 26);
+          G.text(x + 48, Y - 8, lab, {fs: 12, col: '#9fb3c2', raw: 1});
+          G.text(x + 48, Y + 46, Math.round(v * 100) + '%', {fs: 15, col: DEAD === DEAD ? '#c0b0b8' : '#fff', raw: 1}); } }
+      G.text(216, 582, sh('Dogs, 1977: how much of the thickness had died', 'How much had died (dogs, 1977)'), {fs: 12, col: '#9fb3c2', w: 420});
+    } else if (n === 3) {   // ---- the current of injury
+      c.save(); c.translate(214, 300);
+      c.fillStyle = '#9c2a36'; c.beginPath(); c.arc(0, 0, 130, 0, T); c.fill();
+      c.strokeStyle = '#d8949a'; c.lineWidth = 4; c.stroke();
+      c.fillStyle = '#2a060c'; c.beginPath(); c.arc(0, 0, 72, 0, T); c.fill();
+      c.fillStyle = '#ffb03a'; c.beginPath(); c.arc(0, 0, 130, Math.PI * .78, Math.PI * 1.34); c.arc(0, 0, 72, Math.PI * 1.34, Math.PI * .78, true); c.closePath(); c.fill();
+      c.strokeStyle = 'rgba(255,224,170,.6)'; c.lineWidth = 2; c.stroke();
+      for (let i = 0; i < 7; i++) { const a = Math.PI * (.82 + i * .08), r0 = 78, r1 = 150, u = ((G.t * .7 + i / 7) % 1);
+        G.arrow(Math.cos(a) * lp(r0, r1 - 20, u), Math.sin(a) * lp(r0, r1 - 20, u),
+          Math.cos(a) * lp(r0 + 22, r1, u), Math.sin(a) * lp(r0 + 22, r1, u), '#ffd76a', 4, .85); }
+      for (let i = 0; i < 5; i++) { const a = Math.PI * (.86 + i * .1);   // leaking potassium
+        G.dot(Math.cos(a) * 104, Math.sin(a) * 104, 5, '#9be08a', 5, .8); }
+      c.restore();
+      G.text(214, 454, sh('Injured cells sit less negative than their neighbors', 'Injured cells leak'), {fs: 14, col: am, w: 400});
+      { const lead = (x, y, nm, mm, up) => { c.fillStyle = 'rgba(4,10,12,.94)'; c.beginPath(); c.roundRect(x, y, 116, 72, 9); c.fill();
+          c.strokeStyle = up ? 'rgba(255,176,58,.6)' : 'rgba(143,184,255,.5)'; c.lineWidth = 1.4; c.stroke(); G.taken(x - 4, y - 4, 124, 80);
+          c.strokeStyle = up ? '#ffd76a' : '#8fb8ff'; c.lineWidth = 2.4; c.beginPath();
+          for (let i = 0; i <= 60; i++) { const q = i / 60, d = q * .56 - .1;
+            let v = 0; if (d > -.04 && d < 0) v = -.12; if (d >= 0 && d < .03) v = 1; if (d >= .03 && d < .06) v = -.2;
+            const st = d > .05 && d < .34 ? (up ? mm : -mm) / 10 : 0;
+            v += st + (d > .16 && d < .3 ? .2 * Math.sin((d - .16) / .14 * Math.PI) : 0);
+            c.lineTo(x + 8 + q * 100, y + 48 - v * 30); } c.stroke();
+          G.text(x + 58, y + 18, nm, {fs: 12, col: '#9fb3c2', raw: 1}); };
+        lead(402, 96, 'V1 to V4', 4, 1); lead(402, 200, 'I and aVL', 2, 1); lead(402, 304, 'II, III, aVF', 2, 0);
+        G.text(460, 398, sh('The same injury, seen from below', 'Seen from below'), {fs: 13, col: '#8fb8ff', w: 210}); }
+      { c.fillStyle = 'rgba(10,14,20,.85)'; c.beginPath(); c.roundRect(386, 438, 206, 116, 12); c.fill();
+        c.strokeStyle = 'rgba(255,176,58,.5)'; c.lineWidth = 1.4; c.stroke(); G.taken(380, 432, 218, 128);
+        G.text(489, 474, 'ONE INJURY', {fs: 12, col: '#9fb3c2', raw: 1});
+        G.text(489, 510, 'Up in front,', {fs: 15, col: am, raw: 1});
+        G.text(489, 538, 'down from below', {fs: 15, col: '#8fb8ff', raw: 1}); }
+      G.label(150, 240, sh('The current of injury runs outward', 'The current runs outward'), 130, 96, {fs: 14, col: '#ffd76a'});
+    } else if (n === 4) {   // ---- opened, and the small vessels beyond
+      const run = cl((since - .4) / 2.4), st = cl((since - 2.6) / 1.6);
+      const AR = [[20, 300], [150, 292], [300, 300], [440, 296]];
+      G.duct(AR, 44, {wall: '#c06a70', lum: '#7a0e18', wt: 3});
+      if (run < 1) { c.fillStyle = CLOT; c.beginPath(); c.ellipse(196, 296, 30 * (1 - run * .7), 22 * (1 - run * .5), 0, 0, T); c.fill(); }
+      { c.strokeStyle = '#dfe6ee'; c.lineWidth = 4; c.lineCap = 'round';   // the wire
+        c.beginPath(); c.moveTo(20, 296); c.lineTo(lp(60, 430, cl(run * 1.6)), 296); c.stroke(); }
+      if (st > 0) { const w = lp(8, 34, st);   // the balloon, then the stent
+        c.strokeStyle = G.rgba('#9fe8ff', .5 * (1 - st));
+        c.lineWidth = 3; c.beginPath(); c.ellipse(196, 296, 54, w, 0, 0, T); c.stroke();
+        c.strokeStyle = '#cfdbe4'; c.lineWidth = 3;
+        for (let i = 0; i < 7; i++) { c.beginPath();
+          c.moveTo(150 + i * 16, 296 - 30 * st); c.lineTo(158 + i * 16, 296 + 30 * st); c.stroke(); }
+        c.beginPath(); c.moveTo(150, 296 - 30 * st); c.lineTo(246, 296 - 30 * st);
+        c.moveTo(150, 296 + 30 * st); c.lineTo(246, 296 + 30 * st); c.stroke(); }
+      for (let i = 0; i < 6; i++) { const u = ((G.t * .26 + i / 6) % 1) * (run > .6 ? 1 : .42), Pp = G.along(AR, u); G.rbc(Pp[0], Pp[1], 12, i, '#8e1a22', .9); }
+      { for (let i = 0; i < 8; i++) { const y = 380 + (i % 4) * 48, x = 300 + Math.floor(i / 4) * 150, plug = i % 3 === 1;
+          G.duct([[236 + (i % 4) * 30, 322], [x - 40, y], [x + 60, y + 6]], 9, {wall: '#c06a70', lum: plug ? '#3a2028' : '#7a0e18', wt: 2});
+          if (plug) { c.fillStyle = CLOT; c.beginPath(); c.ellipse(x + 10, y + 3, 11, 7, 0, 0, T); c.fill(); }
+          else for (let k = 0; k < 2; k++) { const u = ((G.t * .4 + k / 2 + i / 8) % 1);
+            G.rbc(lp(x - 40, x + 60, u), lp(y, y + 6, u), 5, i + k, '#8e1a22', .85); } } }
+      G.text(300, 556, sh('Some of the smallest vessels stay plugged', 'Some small vessels stay plugged'), {fs: 14, col: am, w: 420});
+      { c.fillStyle = 'rgba(8,14,20,.9)'; c.beginPath(); c.roundRect(464, 96, 132, 172, 12); c.fill();
+        c.strokeStyle = 'rgba(255,176,58,.5)'; c.lineWidth = 1.4; c.stroke(); G.taken(458, 90, 144, 184);
+        G.text(530, 130, 'AFTER A GOOD', {fs: 12, col: '#9fb3c2', raw: 1});
+        G.text(530, 152, 'PROCEDURE', {fs: 12, col: '#9fb3c2', raw: 1});
+        G.text(530, 198, '57 of 100', {fs: 20, col: am, raw: 1});
+        G.text(530, 230, 'still have', {fs: 13, col: '#cfdbe4', raw: 1});
+        G.text(530, 254, 'plugged vessels', {fs: 13, col: '#cfdbe4', raw: 1}); }
+      G.label(196, 296, sh('Wire, balloon, then a stent to hold it', 'Wire, balloon, stent'), 160, 200, {fs: 14, col: '#cfdbe4'});
+    } else {   // ---- stunned, not dead
+      const wake = cl((since - 1.2) / 3.4), mv = Math.sin(G.t * 1.6) * .5 + .5;
+      { const X = 40, Y = 150, W = 340, H = 250;
+        c.fillStyle = LIVE; c.beginPath(); c.roundRect(X, Y, W, H, 18); c.fill();
+        c.save(); c.beginPath(); c.roundRect(X, Y, W, H, 18); c.clip();
+        for (let i = 0; i < 16; i++) { c.strokeStyle = 'rgba(255,198,188,.18)'; c.lineWidth = 4;
+          const shift = (1 - wake) ? 0 : 0; c.beginPath(); c.moveTo(X + 10 + i * 22 + mv * wake * 9, Y); c.lineTo(X + 2 + i * 22, Y + H * .5); c.stroke(); }
+        c.fillStyle = DEAD; c.fillRect(X, Y + H * .52, W, H * .48);
+        for (let i = 0; i < 20; i++) { c.strokeStyle = 'rgba(220,214,210,.35)'; c.lineWidth = 3;
+          c.beginPath(); c.moveTo(X + hash(i) * W, Y + H * .54 + hash(i + 5) * H * .42); c.lineTo(X + hash(i) * W + 26, Y + H * .56 + hash(i + 5) * H * .42); c.stroke(); }
+        c.restore();
+        c.strokeStyle = '#e8c0a8'; c.lineWidth = 3; c.beginPath(); c.roundRect(X, Y, W, H, 18); c.stroke();
+        c.strokeStyle = '#ffd76a'; c.lineWidth = 2.4; c.setLineDash([8, 7]);
+        c.beginPath(); c.moveTo(X, Y + H * .52); c.lineTo(X + W, Y + H * .52); c.stroke(); c.setLineDash([]);
+        G.text(X + W / 2, Y - 16, sh('OUTER LAYER: saved, and waking', 'OUTER: waking'), {fs: 12, col: g1, raw: 1});
+        G.text(X + W / 2, Y + H + 28, sh('INNER LAYER: scar, and it stays', 'INNER: scar'), {fs: 12, col: '#c0b0b8', raw: 1});
+        for (let i = 0; i < 3; i++) { const k = 8 + mv * wake * 22;
+          G.arrow(X + 60 + i * 110, Y + 44, X + 60 + i * 110, Y + 44 + k, g1, 4, .4 + wake * .6); } }
+      { c.fillStyle = 'rgba(8,14,20,.9)'; c.beginPath(); c.roundRect(414, 130, 182, 180, 12); c.fill();
+        c.strokeStyle = 'rgba(95,224,138,.5)'; c.lineWidth = 1.4; c.stroke(); G.taken(408, 124, 194, 192);
+        G.text(505, 166, 'WEEKS LATER', {fs: 12, col: '#9fb3c2', raw: 1});
+        G.text(505, 206, '88 a minute', {fs: 17, col: g1, raw: 1});
+        G.text(505, 238, '112/70', {fs: 17, col: g1, raw: 1});
+        G.text(505, 270, 'Index 2.5', {fs: 15, col: g1, raw: 1});
+        G.text(505, 300, 'Wedge 16', {fs: 15, col: g1, raw: 1}); }
+      { c.fillStyle = 'rgba(10,14,20,.85)'; c.beginPath(); c.roundRect(40, 456, 340, 112, 12); c.fill();
+        c.strokeStyle = 'rgba(255,176,58,.5)'; c.lineWidth = 1.4; c.stroke(); G.taken(34, 450, 352, 124);
+        G.text(210, 494, 'THE FIRST EF IS NOT THE LAST ONE', {fs: 13, col: am, raw: 1});
+        G.text(210, 530, 'Measure again at about 40 days', {fs: 15, col: '#cfdbe4', raw: 1});
+        G.text(210, 558, 'before judging the heart', {fs: 13, col: '#cfdbe4', raw: 1}); }
+    }
+    // ---------------------------------------------------------------- the strip
+    { const hr = [104, 104, 104, 104, 96, 88][n], stv = [.3, .3, .3, .3, .14, .03][n], per = 60 / hr;
+      for (let k = 0; k < 12; k++) { const tt = D.at + (Math.floor((G.t - D.at) / per) - k) * per; if (tt > 0) beats.push({t: tt, p: 1, st: stv}); }
+      G.ecg(620, 44, 356, 180, beats, ['EKG (V2): ST up 4 mm, 104 a minute', 'EKG (V2): ST up 4 mm, 104 a minute',
+        'EKG (V2): the longer it stays up, the more is lost', 'EKG (V2): ST up 4 mm in V1 to V4',
+        'EKG (V2): the ST is coming down', 'EKG (V2): back on the line, 88 a minute'][n]); }
+    const rows = n === 0 ? [['A clot over a torn plaque, 50 minutes', rd], ['Before the first septal and diagonal', rd], ['Front wall, front septum and apex', am], ['About a third of the left ventricle', am]]
+      : n === 1 ? [['EF about 35%', rd], ['104 a minute, 98/64, index 2.1', rd], ['Wedge 22 mmHg: crackles at both bases', am], ['2.35 m² of body: 4.9 L a minute', wt]]
+      : n === 2 ? [['The wave starts at the inner surface', am], ['40 minutes: 38% of the thickness', am], ['3 hours: 57%. 6 hours: 71%', rd], ['Only what the wave has not reached is saved', wt]]
+      : n === 3 ? [['Injured cells leak potassium', am], ['A current flows to the normal muscle', am], ['Up 4 mm V1 to V4, 2 mm I and aVL', rd], ['Down in II, III, aVF: the same injury', wt]]
+      : n === 4 ? [['Wire, balloon, stent: the artery is open', g1], ['57 of 100 still have plugged small vessels', am], ['Speed is what reduces it', wt], ['The ST is coming down', g1]]
+      : [['Inner layer: scar, and it stays', am], ['Outer layer: stunned, waking over weeks', g1], ['88 a minute, 112/70, index 2.5', g1], ['Measure the EF again at about 40 days', wt]];
+    G.readout(620, 262, 356, G.clean ? rows.slice(0, 3) : rows, 15); }});
+
 })();

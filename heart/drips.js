@@ -91,7 +91,8 @@ export function circulate(base, rhythm, sc) {
   const type = typeNow(base, sc), T = PT[type] || {}, e = effects(type);
   const v = Object.assign({}, base);
   if (!base.sbp || ['vf', 'asys', 'pea'].includes(rhythm)) return {v, type, e};
-  const co0 = +base.co || (base.ci ? base.ci * 1.8 : 5), hr0 = base.hr || 75, map0 = (base.sbp + 2 * base.dbp) / 3, cvp0 = base.cvp ?? 6;
+  const bsa = (+base.co > 0 && +base.ci > 0) ? +base.co / +base.ci : 1.8;   // this patient's own body surface, from the case's own pair of numbers
+  const co0 = +base.co || (base.ci ? base.ci * bsa : 5), hr0 = base.hr || 75, map0 = (base.sbp + 2 * base.dbp) / 3, cvp0 = base.cvp ?? 6;
   const svr0 = +base.svr || Math.max(300, (map0 - cvp0) * 80 / co0), sv0 = co0 * 1000 / Math.max(hr0, 20);
   const fixedRate = ['chb', 'tcp', 'vpace', 'sss', 'avb21'].includes(rhythm);
   let hr = fixedRate ? hr0 : hr0 * (1 + e.hr * (rhythm === 'af' || rhythm === 'flutter' ? 0.6 : 1) - (rhythm === 'af' || rhythm === 'flutter' ? 0.28 * e.avn : 0));
@@ -108,7 +109,7 @@ export function circulate(base, rhythm, sc) {
   const co = sv * hr / 1000, cvp = Math.max(1, cvp0 * (1 + 0.8 * e.pre - 0.3 * e.con + (type === 'rv' ? 0.2 * e.pvr : 0)));
   const map = Math.max(20, co * svr / 80 + cvp);
   const pp0 = base.sbp - base.dbp, pp = Math.max(8, pp0 * Math.pow(sv / sv0, 0.9) * (1 + 0.15 * e.svr));
-  v.hr = Math.round(hr); v.co = Math.round(co * 10) / 10; v.ci = Math.round(co / 1.8 * 10) / 10; v.svr = Math.round(svr / 10) * 10;
+  v.hr = Math.round(hr); v.co = Math.round(co * 10) / 10; v.ci = Math.round(co / bsa * 10) / 10; v.svr = Math.round(svr / 10) * 10;
   v.dbp = Math.round(map - pp / 3); v.sbp = Math.round(v.dbp + pp); v.cvp = Math.round(cvp);
   if (base.paop) v.paop = Math.max(3, Math.round(base.paop * (1 + 0.7 * e.pre - 0.35 * e.con + 0.1 * e.svr)));
   if (base.pas) { const k = 1 + 0.4 * e.pre - 0.15 * e.con + 0.6 * e.pvr; v.pas = Math.round(base.pas * k); v.pad = Math.round((base.pad || 10) * k); }
