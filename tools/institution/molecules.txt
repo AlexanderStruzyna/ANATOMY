@@ -251,6 +251,9 @@ see: You look from above into the channel for calcium. The labels name the place
 = b1ar-1~wake | Isoproterenol in the seat of epinephrine | You look into the receptor. The labeled places hold isoproterenol.
 see: You look through the wall of a heart cell into the <b>beta-1 receptor</b>. The labels name the places that hold isoproterenol, a relative of epinephrine. While it sits there, the cell gets the order: faster and stronger. The team uses it for some minutes to wake the spot that it is looking for. A few minutes after the drip has stopped, the effect is gone.
 
+= b1ar-1~cold | The seat of a medicine, in the cold | A relative of epinephrine lies in its receptor. In a cold cell the order that follows is weak and slow.
+see: You look through the wall of a heart cell into the <b>beta-1 receptor</b>. The labels name the places that hold a medicine like epinephrine. Everything after this point is work of proteins: the order is passed on, a messenger is made, and a gate opens. In a warm cell this takes moments. At 83 °F each of these steps runs slowly, so you see hardly any effect, and the medicine is still there when he becomes warm.
+
 = b1ar-5~tablet | The seat that a beta blocker takes | You look down into the receptor. Whoever sits here decides: order or no order.
 see: You look from outside into the <b>beta-1 receptor</b> of a heart cell. In the picture a relative of epinephrine sits in the seat and gives the order "faster". Metoprolol fits into the same seat, but it gives no order. While it sits there, epinephrine finds no place. This is true for her spot, and also for the rest of her heart.
 
