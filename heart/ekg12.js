@@ -22,8 +22,8 @@ const wallOf = L => Object.keys(WALL).find(k => WALL[k][2].includes(L));
 // the T wave stays flat (t), and a part of the lifted ST segment never goes away (st: share of the first day).
 // arvc: the right wall full of fat and scar recovers late, so the T waves over it turn over (t), and its last strands are reached so late that they leave a small notch
 // of their own behind the QRS, the epsilon wave (e).
-// cases whose ST segment differs from the usual one of their artery: 4 mm in V2 (antstemi), and the back wall, seen best in V7 to V9 and upside down in V1 to V3 (latstemi)
-const OWNST = {antstemi:{m:0.265}, latstemi:{v:[0.53, -0.08, -0.845], m:0.17}};
+// cases whose ST segment differs from the usual one of their artery: 4 mm in V2 (antstemi), a line that sinks by 1 to 2 mm in I, II and V4 to V6 (nstemi), and the back wall, seen best in V7 to V9 and upside down in V1 to V3 (latstemi)
+const OWNST = {antstemi:{m:0.265}, nstemi:{v:[-0.17, 0.11, -0.04], m:1}, latstemi:{v:[0.53, -0.08, -0.845], m:0.17}};
 const OLD = {lvaneur:{low:1, r:[-0.6, 0.08, -0.88], t:[-0.32, 0.02, -0.17], st:0.36}, arvc:{r:[0, 0, 0], t:[0.13, 0, -0.43], e:[-0.05, 0, 0.08]}};
 const hump = (x, c, w) => Math.exp(-((x - c) * (x - c)) / (2 * w * w));
 const scar = (E, t, L) => { const o = E.old; if (!o) return 0; let v = 0; for (const b of E.beats) { if (b.q == null) continue; const x = t - b.q; if (x < -0.05 || x > 0.6) continue; const q = hump(x, 0.031, 0.014), w = hump(x, E.oldT, 0.055); const n = o.e ? hump(x, 0.113, 0.0055) - 0.35 * hump(x, 0.127, 0.005) : 0; v += leadOf([0, 1, 2].map(i => o.r[i] * q + o.t[i] * w + (o.e ? o.e[i] * n : 0)), L); } return v; };
