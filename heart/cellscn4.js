@@ -11506,7 +11506,7 @@ S.push({id: 'octopot', sim: 'heart', lv: 'Organ', title: 'The pot: the heart tha
     ['International expert consensus on takotsubo syndrome, part I (European Heart Journal 2018)', P('29850871')],
   ],
   steps: [{t: 'A healthy heart, for comparison', d: '<b>What you see:</b> the left side of a heart cut along its length, so that the way out is in view the whole time: the pumping chamber below left, the first part of the <b>aorta</b> leaving at the top right, and the collecting chamber behind it. In a healthy beat the <b>base</b> (the wide part near the valves) and the <b>tip</b> (the apex) squeeze together, and about 60% of the contents leave.<br><b>Why it matters:</b> the shape of this chamber is the whole story in this illness. Keep your eye on the tip.<br><b>Numbers:</b> 74 beats a minute, ejection fraction 60%.'},
-    {t: 'The news', d: '<b>What you see:</b> what a sudden shock does. The brain sends the alarm down the nerves to the <b>adrenal glands</b>, which pour <b>epinephrine</b> straight into the blood, and the nerve endings in the heart itself release their own. After a sudden emotional shock the level in the blood has been measured at many times what it is in a heart attack.<br><b>Why it matters:</b> nothing is blocked here. The injury is carried in the blood and arrives everywhere at once, which is why the damage follows the receptors and not an artery.<br><b>Numbers:</b> none of her own yet. She is 67, and her husband was buried yesterday.'},
+    {t: 'The news', d: '<b>What you see:</b> what a sudden shock does. The brain sends the alarm down the nerves to the <b>adrenal glands</b>, which pour <b>epinephrine</b> straight into the blood, and the nerve endings in the heart itself release their own. After a sudden emotional shock the level in the blood has been measured at many times what it is in a heart attack.<br><b>Why it matters:</b> nothing is blocked here. The injury is carried in the blood and arrives everywhere at once, which is why the damage follows the receptors and not an artery.<br><b>Numbers:</b> none of her own yet. She is 67, and her husband was buried today.'},
     {t: 'Two cells, one flood', d: '<b>What you see:</b> two muscle cells side by side, one from the base and one from the tip. Both carry <b>beta receptors</b>, but the tip carries many more <b>beta-2</b>. At ordinary levels a beta-2 receptor sends a go signal through a partner called <b>Gs</b>. In a flood of epinephrine the same receptor in the tip cell changes partner to <b>Gi</b>, which sends a stop signal, and the cell stops squeezing.<br><b>Why it matters:</b> this is the current explanation for why the tip alone goes quiet. It also explains why it recovers: the cell was switched off, not killed.<br><b>Numbers:</b> the switch was shown in rats given high doses of epinephrine; in people it is inferred.'},
     {t: 'The pot', d: '<b>What you see:</b> her heart. The tip has gone slack and balloons out with every beat, while the base squeezes harder than normal, so the chamber takes the shape of a <b>tako-tsubo</b>, the round clay jar with a narrow neck that Japanese fishers drop to catch octopus. The strip shows ST up across the front, in V2 to V5, with nothing pushed down except in aVR.<br><b>Why it matters:</b> an ambulance reads this as a big anterior heart attack, and it should: you cannot tell the two apart without pictures of the arteries.<br><b>Numbers:</b> ejection fraction 30%, 108 beats a minute, 96/62, pressure in front of the left heart 18 mmHg, output 3.56 L/min.'},
     {t: 'Dye in the arteries, dye in the chamber', d: '<b>What you see:</b> the catheter test. Dye in the heart arteries first: every branch fills to its end, with nothing to open and no clot to take out. Then dye in the chamber itself, and the picture draws the pot: a base that closes down hard around a tip that does not move.<br><b>Why it matters:</b> this pair of pictures is what makes the diagnosis. An artery problem and this illness look the same on the strip and on the blood tests.<br><b>Numbers:</b> troponin is up, but far less than the size of the wall problem would lead you to expect.'},
@@ -11880,6 +11880,291 @@ S.push({id: 'octopot', sim: 'heart', lv: 'Organ', title: 'The pot: the heart tha
       [['Pulse 88, 108/66', g1], ['The gap down to about 15 mmHg', g1], ['Pressure in front 15 mmHg', g1], ['No dobutamine, no nitroglycerin', rd], ['Output 4.54 L/min', g1]],
       [['Day 3: the tip barely moves', am], ['Ejection fraction 40%', am], ['Blood stands still in the balloon', rd], ['QTc about 500 ms', rd]],
       [['The tip moves again', g1], ['Ejection fraction 60%', g1], ['Pulse 78, 118/72', g1], ['No scar left behind', g1]]][n];
+    G.readout(620, 262, 356, G.clean ? rows.slice(0, 3) : rows, 15);
+  }
+});
+
+S.push({id: 'cuthormone', sim: 'heart', lv: 'Cell', title: 'The cut hormone: a heart three weeks after twins',
+  zin: 'myo-ap', zout: 'organ',
+  kw: /peripartum|postpartum cardiomyopathy|prolactin|bromocriptine|sFlt|preeclampsia|16 kDa/i,
+  src: [['A 16 kDa piece of prolactin, cut by cathepsin D, causes this illness in mice (Cell 2007)', P('17289576')],
+    ['The balance of vessel growth in the heart at the end of pregnancy, and what tips it (Nature 2012)', P('22596155')],
+    ['Bromocriptine added to heart failure treatment: a multicentre randomized study (European Heart Journal 2017)', P('28934837')],
+    ['What happens to these hearts over a year: the IPAC study of 100 women (JACC 2015)', P('26293760')],
+  ],
+  steps: [{t: 'The end of a healthy pregnancy', d: '<b>What you see:</b> a block of heart wall, with the muscle fibers as bars and the <b>capillaries</b> running between them. Keep count of them: that number is the whole story here. In pregnancy the heart has to move about half as much blood again, so the wall grows, and the capillaries grow with it. Beside it, the whole heart, a little bigger than usual and working well.<br><b>Why it matters:</b> muscle can only grow safely if its blood supply grows at the same time. Everything that follows is that partnership breaking.<br><b>Numbers:</b> six capillaries for these fibers, ejection fraction 60%.'},
+    {t: 'Two placentas, and high blood pressure', d: '<b>What you see:</b> she carried twins, which means two placentas, and she had preeclampsia. A placenta makes a protein called <b>sFlt-1</b> that catches <b>VEGF</b>, the messenger that tells vessels to grow and to stay open. Two placentas make a great deal of it, and it travels in the blood to the heart. The capillaries there stop being told to grow, and two of them begin to fade.<br><b>Why it matters:</b> this is why twins and preeclampsia are the strongest risks for this illness. The damage starts before she has a single symptom.<br><b>Numbers:</b> six capillaries, two of them fading.'},
+    {t: 'After the birth: the milk hormone is cut', d: '<b>What you see:</b> after delivery the <b>pituitary</b>, a gland the size of a pea under the brain, pours out <b>prolactin</b>, the hormone that starts the milk. Prolactin itself is good for the heart. But a heart cell under strain leaks an enzyme called <b>cathepsin D</b>, a pair of scissors, and the scissors cut prolactin into a smaller piece.<br><b>Why it matters:</b> the illness comes from a normal hormone cut the wrong way, not from an infection and not from a blocked artery. That is what makes it treatable at its source.<br><b>Numbers:</b> the piece weighs 16 kDa; the whole hormone is 23 kDa.'},
+    {t: 'The piece closes the capillaries', d: '<b>What you see:</b> the cut piece does the opposite of the whole hormone. It tells the lining of the small vessels to stop growing, to break up and to die, so capillaries close. The fibers that lived off them are left short of blood and begin to fail. Another capillary goes, and another.<br><b>Why it matters:</b> the muscle is starved rather than destroyed, which is why so many of these hearts can recover if the process is stopped.<br><b>Numbers:</b> three capillaries left of six. The 16 kDa piece was shown to do this in <b>mice</b>; in women it is inferred from the blood levels and from the response to treatment.'},
+    {t: 'The chamber gives way', d: '<b>What you see:</b> the whole heart now. With too little blood reaching the muscle, each beat empties less, the chamber stretches to hold what is left behind, and at <b>5.8 cm</b> across the mitral ring is stretched with it, so the valve no longer closes and a little blood goes back the wrong way with every beat.<br><b>Why it matters:</b> three weeks after twins, breathlessness is easy to put down to a new mother with no sleep. The wide chamber on the scan is what separates the two.<br><b>Numbers:</b> chamber 5.8 cm, ejection fraction 25%, pulse 118, 96/62, output 3.7 L/min.'},
+    {t: 'The night she could not lie flat', d: '<b>What you see:</b> why she came in at four in the morning. Lying flat moves blood out of the legs and belly into the chest, the pressure behind the weak left heart rises, and water is pushed out of the lung capillaries into the air sacs. Sitting up moves it back.<br><b>Why it matters:</b> breathlessness that comes on minutes after lying down is a heart sign, not a chest infection, and is the thing to ask about.<br><b>Numbers:</b> pressure in front of the left heart 26 mmHg, in the veins 12 mmHg, oxygen 89%, breathing 28 a minute.'},
+    {t: 'Closing the tap', d: '<b>What you see:</b> <b>bromocriptine</b> acts on the pituitary and stops it making prolactin. No prolactin means nothing for the scissors to cut, so no more of the 16 kDa piece is made and the capillaries that are left are no longer being closed. The milk stops, so she cannot breastfeed while she takes it, and she needs a blood thinner, because both this illness and the drug make clots more likely.<br><b>Why it matters:</b> this is the only treatment aimed at the cause rather than at the symptoms.<br><b>Numbers:</b> a randomized trial of 63 women showed better recovery with it; it is recommended in Europe and still being tested. The rest of her treatment is ordinary heart failure treatment, chosen around breastfeeding.'},
+    {t: 'Days later', d: '<b>What you see:</b> the water is off. Furosemide has taken it out of the air sacs and the legs, her breathing has settled and the oxygen is back up. The chamber is every bit as wide as it was: that part takes months, if it comes back at all.<br><b>Why it matters:</b> feeling better and being better are different here, which is why the tablets go on long after she is comfortable.<br><b>Numbers:</b> pulse 96, 104/66, pressure in front 18 mmHg, in the veins 8 mmHg, oxygen 95%, output 4.5 L/min.'},
+    {t: 'A year later, two ways it can go', d: '<b>What you see:</b> the same wall and the same heart, a year on, in the two ways this ends. On one side the capillaries have grown back, the fibers are fed again and the chamber has come down: the ejection fraction is 55% and she is well. On the other the capillaries never came back, and it settles at 35%.<br><b>Why it matters:</b> about half of these hearts are back to normal within a year and most of the rest improve, which is far better than other causes of a weak heart. It also decides what she is told about another pregnancy.<br><b>Numbers:</b> in the IPAC study 72% of 100 women reached an ejection fraction of 50% or more by one year; those who started below 30% did worst.'},
+  ],
+  draw(G) { const c = G.ctx, T = G.TAU, D = this.D = this.D || {step: -1, at: 0};
+    if (D.step !== G.step) { D.step = G.step; D.at = G.t; }
+    const since = G.t - D.at, n = G.step, sh = (a, b) => G.narrow ? b : a,
+      cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lp = (a, b, u) => a + (b - a) * u,
+      hs = i => { const v = Math.sin(i * 127.1 + 11.7) * 43758.5; return v - Math.floor(v); },
+      ease = u => { const x = cl(u); return x * x * (3 - 2 * x); };
+    G.bg('#121622', '#04060a');
+    const LB = (x, y, t, lx, ly, o = {}) => G.label(x, y, t, lx, ly, G.clean ? Object.assign({}, o, {fs: (o.fs || 15) * 1.32}) : o);
+    const wt = '#e8eef4', g1 = '#5fe08a', rd = '#ff7a6a', am = '#ffd9a0', bl = '#9fd8ff', vi = '#c9a1e8',
+      MUS = '#a8303d', STARV = '#8b6f72', VES = '#c0474f', VLV = '#ecdcc6';
+    const panel = (x, y, w, lines, ttl, col) => { const h = 22 + lines.length * 22 + (ttl ? 16 : 0);
+      c.fillStyle = 'rgba(8,12,20,.92)'; c.beginPath(); c.roundRect(x, y, w, h, 10); c.fill(); G.taken(x, y, w, h);
+      c.strokeStyle = G.rgba(col, .5); c.lineWidth = 1.5; c.stroke();
+      if (ttl) G.text(x + 12, y + 22, ttl, {al: 'left', fs: 12, col: col, raw: 1});
+      lines.forEach(([s, cc], i) => G.text(x + 12, y + (ttl ? 48 : 26) + i * 22, s, {al: 'left', fs: 13, col: cc || wt, raw: 1})); };
+    const tagt = (px, py, t, col, al, fs) => { const f = fs || 12,
+      bw = t.length * f * (G.clean ? .76 : .56) + 14, bh = f * (G.clean ? 1.5 : 1.25) + 8,
+      bx = al === 'right' ? px - bw + 7 : al === 'left' ? px - 7 : px - bw / 2;
+      c.fillStyle = 'rgba(6,10,18,.9)'; c.beginPath(); c.roundRect(bx, py - bh + 6, bw, bh, 6); c.fill();
+      G.text(px, py, t, {al: al, fs: f, col: col, raw: 1}); };
+    const arw = (x1, y1, x2, y2, col, w = 3) => { const a = Math.atan2(y2 - y1, x2 - x1), h = 7 + w;
+      c.strokeStyle = col; c.lineWidth = w; c.lineCap = 'round'; c.beginPath(); c.moveTo(x1, y1);
+      c.lineTo(x2 - Math.cos(a) * h * .6, y2 - Math.sin(a) * h * .6); c.stroke();
+      c.fillStyle = col; c.beginPath(); c.moveTo(x2, y2);
+      c.lineTo(x2 - Math.cos(a - .42) * h, y2 - Math.sin(a - .42) * h);
+      c.lineTo(x2 - Math.cos(a + .42) * h, y2 - Math.sin(a + .42) * h); c.closePath(); c.fill(); };
+
+    const ST = [{hr: 92, nc: 6, fade: 0, starve: 0, sz: 1.06, ef: .6, leak: 0},
+      {hr: 96, nc: 6, fade: 2, starve: .08, sz: 1.06, ef: .56, leak: 0},
+      {hr: 100, nc: 5, fade: 2, starve: .25, sz: 1.12, ef: .48, leak: .2},
+      {hr: 104, nc: 3, fade: 1, starve: .6, sz: 1.2, ef: .38, leak: .3},
+      {hr: 118, nc: 3, fade: 0, starve: .7, sz: 1.45, ef: .25, leak: 1},
+      {hr: 118, nc: 3, fade: 0, starve: .7, sz: 1.45, ef: .25, leak: 1},
+      {hr: 112, nc: 3, fade: 0, starve: .6, sz: 1.42, ef: .28, leak: .8},
+      {hr: 96, nc: 4, fade: 0, starve: .45, sz: 1.4, ef: .3, leak: .7},
+      {hr: 84, nc: 6, fade: 0, starve: .1, sz: 1.08, ef: .55, leak: .2}][n];
+    const per = 60 / ST.hr, ph = (G.t - D.at) % per, sysT = Math.min(.3, per * .42),
+      inSys = ph < sysT, sq = inSys ? Math.sin(cl(ph / sysT) * Math.PI) : 0;
+
+    // ---- a block of heart wall: fibers, and the capillaries between them ------
+    const block = (x, y, w, h, o) => {
+      c.save(); c.beginPath(); c.roundRect(x, y, w, h, 10); c.clip();
+      c.fillStyle = '#23111a'; c.fillRect(x, y, w, h);
+      const rows = o.rows || 5, slot = h / (rows + 1), fh = slot * .5;
+      for (let i = 0; i < rows; i++) { const fy = y + slot * (i + .78), st = o.starve * (i % 2 ? .7 : 1);
+        c.fillStyle = G.mix(MUS, STARV, cl(st)); c.beginPath();
+        c.roundRect(x + 10, fy - fh / 2, w - 20, fh * (1 - .1 * sq * (1 - o.starve * .7)), fh / 2.6); c.fill();
+        c.strokeStyle = 'rgba(46,10,16,.55)'; c.lineWidth = 1.6;
+        for (let j = 1; j < 14; j++) { const xx = x + 12 + (w - 24) * j / 14;
+          c.beginPath(); c.moveTo(xx, fy - fh / 2 + 3); c.lineTo(xx, fy + fh / 2 - 3); c.stroke(); }
+        if (st > .45) { c.fillStyle = 'rgba(219,227,232,.3)'; c.beginPath();
+          c.roundRect(x + 10 + w * .2 * hs(i), fy - fh * .2, w * .16, fh * .38, 4); c.fill(); } }
+      const slots = rows + 1;
+      for (let i = 0; i < slots; i++) { const vy = y + slot * (i + .28), live = i < o.nc, fading = live && i >= o.nc - o.fade,
+        wob = u => vy + Math.sin(u * 4.2 + i) * 5;
+        if (!live) { c.setLineDash([7, 8]); c.strokeStyle = 'rgba(200,210,220,.4)'; c.lineWidth = 2.4; }
+        else { c.strokeStyle = fading ? 'rgba(186,126,130,.8)' : VES; c.lineWidth = fading ? 8 : 13; }
+        c.lineCap = 'round'; c.beginPath();
+        for (let j = 0; j <= 22; j++) { const u = j / 22, xx = x + 8 + u * (w - 16); j ? c.lineTo(xx, wob(u)) : c.moveTo(xx, wob(u)); }
+        c.stroke(); c.setLineDash([]);
+        if (live) { c.strokeStyle = fading ? 'rgba(60,20,24,.7)' : '#63121a'; c.lineWidth = fading ? 2.5 : 5.5; c.beginPath();
+          for (let j = 0; j <= 22; j++) { const u = j / 22, xx = x + 8 + u * (w - 16); j ? c.lineTo(xx, wob(u)) : c.moveTo(xx, wob(u)); }
+          c.stroke();
+          for (let j = 0; j < (fading ? 1 : 3); j++) { const u = (G.t * (fading ? .12 : .3) + hs(i * 3 + j)) % 1;
+            G.dot(x + 8 + u * (w - 16), wob(u), fading ? 2.4 : 3.8, fading ? 'rgba(210,90,88,.6)' : 'rgba(248,108,102,1)'); } } }
+      if (o.frag) for (let i = 0; i < 14; i++) { const u = (G.t * .3 + hs(i + 9)) % 1;     // the cut piece at work
+        const px = x + 14 + hs(i) * (w - 28), py = y + 14 + ((hs(i + 4) + u * .3) % 1) * (h - 28);
+        c.fillStyle = 'rgba(201,161,232,.85)'; c.beginPath(); c.roundRect(px, py, 13, 8, 4); c.fill(); }
+      c.restore(); c.strokeStyle = G.rgba(o.nc >= 5 ? g1 : o.nc >= 4 ? am : rd, .55); c.lineWidth = 1.6;
+      c.beginPath(); c.roundRect(x, y, w, h, 10); c.stroke(); G.taken(x, y, w, h);
+      const tx = o.nc + ' of 6 capillaries open' + (o.fade ? ', ' + o.fade + ' fading' : '');
+      tagt(x + w / 2, y - 8, G.clean ? o.nc + ' of 6 open' : tx, o.nc >= 5 ? g1 : o.nc >= 4 ? am : rd, 'center', 13); };
+
+    // ---- the whole heart, small, beside it -----------------------------------
+    const minih = (cx, cy, s, o) => {
+      const k = inSys ? 1 - o.ef * sq * .42 : 1, rx = 30 * s * o.sz * k, ry = 42 * s * o.sz * k,
+        WT = 9 * s * (1 + .3 * (1 - o.sz)) * (1 + .3 * sq * o.ef), ax = 15 * s,
+        nar = a => 1 - .4 * Math.max(0, -Math.cos(a)),
+        CH = (a, e) => [cx + (rx + (e || 0)) * Math.sin(a) * nar(a), cy - (ry + (e || 0)) * Math.cos(a)],
+        aI = Math.asin(cl(ax / rx, .08, .92)), aO = Math.asin(cl(ax / (rx + WT), .06, .9)),
+        AY = cy - ry * Math.cos(aI), lax = 26 * s, lay = 19 * s * (1 + .5 * o.leak);
+      c.save(); c.beginPath(); c.rect(cx - (rx + WT) * 1.4, AY, (rx + WT) * 2.8, (ry + WT) * 2.4); c.clip();
+      c.beginPath();
+      for (let i = 0; i <= 60; i++) { const p = CH(lp(aO, T - aO, i / 60), WT); i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1]); }
+      for (let i = 60; i >= 0; i--) { const p = CH(lp(aI, T - aI, i / 60), 0); c.lineTo(p[0], p[1]); }
+      c.closePath(); c.fillStyle = G.mix(MUS, STARV, cl(o.starve * .7)); c.fill();
+      c.strokeStyle = 'rgba(254,191,168,.3)'; c.lineWidth = 1.4; c.stroke();
+      c.beginPath();
+      for (let i = 0; i <= 60; i++) { const p = CH(lp(aI, T - aI, i / 60), 0); i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1]); }
+      c.closePath(); const gb = c.createRadialGradient(cx, cy - ry * .2, 2, cx, cy, Math.max(rx, ry) * 1.2);
+      gb.addColorStop(0, '#8d1a26'); gb.addColorStop(1, '#2e060b'); c.fillStyle = gb; c.fill();
+      for (let i = 0; i < 8; i++) G.dot(cx + (hs(i) - .5) * rx * 1.3, cy + (hs(i + 9) - .4) * ry * 1.2, 2.6 * s, 'rgba(222,80,78,.6)');
+      c.restore();
+      // the collecting chamber and the valve that no longer meets
+      const LAP = [[cx - ax, AY], [cx - lax, AY - lay * .5], [cx - lax * .6, AY - lay * 1.3], [cx + lax * .6, AY - lay * 1.3],
+        [cx + lax, AY - lay * .5], [cx + ax, AY]];
+      c.fillStyle = '#6b1420'; c.beginPath(); c.moveTo(LAP[0][0], LAP[0][1]);
+      for (let i = 1; i < LAP.length - 1; i++) { const xc = (LAP[i][0] + LAP[i + 1][0]) / 2, yc = (LAP[i][1] + LAP[i + 1][1]) / 2;
+        c.quadraticCurveTo(LAP[i][0], LAP[i][1], xc, yc); }
+      c.lineTo(LAP[LAP.length - 1][0], LAP[LAP.length - 1][1]); c.closePath(); c.fill();
+      c.strokeStyle = '#b5525c'; c.lineWidth = 4 * s; c.stroke();
+      const gap = o.leak * 5 * s, op = cl(inSys ? 1 - ph / .07 : (ph - sysT) / .06);
+      [[-1], [1]].forEach(([sg]) => { const hx = cx + sg * ax, tip = [cx + sg * (gap + lp(2 * s, ax * .5, op)), AY + 15 * s * (1 + op * .5)];
+        c.strokeStyle = VLV; c.lineWidth = 3.4 * s; c.lineCap = 'round';
+        c.beginPath(); c.moveTo(hx, AY); c.quadraticCurveTo(lp(hx, tip[0], .5), AY + 9 * s, tip[0], tip[1]); c.stroke(); });
+      if (o.leak > .3 && inSys) for (let i = 0; i < 5; i++) { const u = (ph / sysT * 1.4 + hs(i + 2)) % 1;
+        G.dot(cx + (hs(i) - .5) * 5 * s, lp(AY + 6 * s, AY - lay, u), 2.8 * s, 'rgba(255,150,140,' + (.85 - .5 * u).toFixed(2) + ')'); }
+      return {cx, cy, rx, ry, WT, AY, top: AY - lay * 1.3, apex: CH(Math.PI, WT)}; };
+    // ---- two placentas, and the protein that catches the growth messenger ----
+    const placentas = (x, y, s2) => {
+      [[0, 0], [72 * s2, 16 * s2]].forEach(([dx, dy], i) => {
+        c.fillStyle = i ? '#8e3a42' : '#9c4048'; c.beginPath();
+        c.ellipse(x + dx, y + dy, 42 * s2, 26 * s2, .1 + i * .2, 0, T); c.fill();
+        c.strokeStyle = 'rgba(60,18,22,.7)'; c.lineWidth = 2; c.stroke();
+        c.strokeStyle = '#b4646c'; c.lineWidth = 3 * s2;
+        for (let j = 0; j < 5; j++) { c.beginPath(); c.moveTo(x + dx - 30 * s2 + j * 15 * s2, y + dy - 18 * s2);
+          c.quadraticCurveTo(x + dx - 24 * s2 + j * 15 * s2, y + dy, x + dx - 30 * s2 + j * 15 * s2, y + dy + 18 * s2); c.stroke(); } });
+      for (let i = 0; i < 9; i++) { const u = (G.t * .35 + hs(i)) % 1, px = x + 60 * s2 + u * 150 * s2, py = y + 10 * s2 - u * 42 * s2 + Math.sin(u * 6 + i) * 9 * s2;
+        c.fillStyle = 'rgba(159,216,255,.92)'; c.beginPath();                     // sFlt-1: an open claw
+        c.arc(px, py, 13 * s2, .95, 5.35); c.fill();
+        c.fillStyle = '#0a1420'; c.beginPath(); c.arc(px, py, 7 * s2, .95, 5.35); c.fill();
+        if (u > .45) G.dot(px + 1 * s2, py, 5.5 * s2, '#ffd166'); }              // with VEGF caught in it
+      tagt(x + 36 * s2, y + 52 * s2, 'two placentas', rd, 'center', 12);
+      tagt(x + 180 * s2, y - 44 * s2, G.clean ? 'sFlt-1 catches VEGF' : 'sFlt-1 catches VEGF, the grow signal', bl, 'center', 12); };
+
+    // ---- the pituitary, prolactin, and the scissors --------------------------
+    const pit = (x, y, s2, o) => {
+      c.fillStyle = '#d9b9c6'; c.beginPath(); c.ellipse(x, y - 26 * s2, 44 * s2, 26 * s2, 0, 0, T); c.fill();
+      c.strokeStyle = '#a6788e'; c.lineWidth = 2;
+      for (let i = 0; i < 4; i++) { c.beginPath(); c.arc(x - 24 * s2 + i * 15 * s2, y - 30 * s2 + (i % 2) * 7 * s2, 9 * s2, .6, 3.6); c.stroke(); }
+      c.strokeStyle = '#c8a0b0'; c.lineWidth = 7 * s2; c.beginPath();
+      c.moveTo(x, y - 6 * s2); c.lineTo(x, y + 8 * s2); c.stroke();
+      c.fillStyle = '#e8c06a'; c.beginPath(); c.ellipse(x, y + 18 * s2, 15 * s2, 12 * s2, 0, 0, T); c.fill();
+      c.strokeStyle = 'rgba(90,60,30,.6)'; c.lineWidth = 1.6; c.stroke();
+      tagt(x - 34 * s2, y + 40 * s2, 'pituitary', am, 'center', 12);
+      if (o.tap) { const sh2 = cl((since - 1.2) / 1.2);                            // bromocriptine closes the tap
+        c.strokeStyle = '#9fd8ff'; c.lineWidth = 5 * s2; c.lineCap = 'round';
+        c.beginPath(); c.arc(x + 26 * s2, y + 18 * s2, 13 * s2, 0, T); c.stroke();
+        c.save(); c.translate(x + 26 * s2, y + 18 * s2); c.rotate(sh2 * 1.5);
+        c.beginPath(); c.moveTo(-13 * s2, 0); c.lineTo(13 * s2, 0); c.stroke(); c.restore();
+        tagt(x + 26 * s2, y - 4 * s2, 'bromocriptine', bl, 'center', 12);
+        return sh2; }
+      return 0; };
+    const prolactin = (x1, y1, x2, y2, s2, cut, frag) => {
+      const mx = lp(x1, x2, .5), my = lp(y1, y2, .5) - 26 * s2;
+      for (let i = 0; i < 7; i++) { const u = (G.t * .3 + i / 7) % 1, open = u < .46 || cut < .5;
+        const px = lp(x1, x2, u), py = lp(y1, y2, u) - Math.sin(u * Math.PI) * 48 * s2;
+        if (open || !frag) { c.fillStyle = '#ffd166'; c.beginPath();               // the whole hormone
+          c.roundRect(px - 13 * s2, py - 6 * s2, 26 * s2, 12 * s2, 6 * s2); c.fill();
+          c.strokeStyle = 'rgba(90,60,20,.5)'; c.lineWidth = 1.4; c.stroke(); }
+        else { c.fillStyle = '#c9a1e8'; c.beginPath();                             // the 16 kDa piece
+          c.roundRect(px - 8 * s2, py - 5 * s2, 15 * s2, 10 * s2, 5 * s2); c.fill(); } }
+      if (cut > .1) { const a = .5 - .35 * Math.abs(Math.sin(G.t * 2.4)) * cut;     // cathepsin D, a pair of scissors
+        c.save(); c.translate(mx, my); c.strokeStyle = '#cfd9e2'; c.lineWidth = 4 * s2; c.lineCap = 'round';
+        [[-1], [1]].forEach(([sg]) => { c.save(); c.rotate(sg * a);
+          c.beginPath(); c.moveTo(-26 * s2, 0); c.lineTo(22 * s2, 0); c.stroke();
+          c.beginPath(); c.arc(-32 * s2, 0, 7 * s2, 0, T); c.stroke(); c.restore(); });
+        c.restore(); tagt(mx, my - 30 * s2, G.clean ? 'cathepsin D' : 'cathepsin D: the scissors', wt, 'center', 12); } };
+
+    // ---- lying flat at night --------------------------------------------------
+    const bed = (x, y, s2) => {
+      c.fillStyle = '#2a3242'; c.beginPath(); c.roundRect(x - 96 * s2, y, 192 * s2, 16 * s2, 5 * s2); c.fill();
+      c.fillStyle = '#3a4456'; c.beginPath(); c.roundRect(x - 96 * s2, y - 14 * s2, 46 * s2, 16 * s2, 6 * s2); c.fill();
+      c.fillStyle = '#c9a089'; c.beginPath(); c.arc(x - 66 * s2, y - 22 * s2, 12 * s2, 0, T); c.fill();
+      c.fillStyle = '#8fa8c4'; c.beginPath();
+      c.moveTo(x - 58 * s2, y - 10 * s2); c.quadraticCurveTo(x - 10 * s2, y - 22 * s2, x + 56 * s2, y - 12 * s2);
+      c.lineTo(x + 86 * s2, y - 2 * s2); c.lineTo(x - 58 * s2, y - 2 * s2); c.closePath(); c.fill();
+      for (let i = 0; i < 7; i++) { const u = (G.t * .45 + hs(i)) % 1;            // water moves up into the chest
+        arw(x + 56 * s2 - u * 70 * s2, y - 16 * s2 - hs(i + 3) * 8 * s2, x + 40 * s2 - u * 70 * s2, y - 18 * s2 - hs(i + 3) * 8 * s2, 'rgba(159,216,255,' + (.7 - .5 * u).toFixed(2) + ')', 2); }
+      tagt(x, y + 34 * s2, 'lying flat at four in the morning', bl, 'center', 12); };
+    const airsac = (x, y, r, wet) => { c.fillStyle = '#121a26'; c.beginPath(); c.arc(x, y, r, 0, T); c.fill();
+      c.strokeStyle = '#8fa4b8'; c.lineWidth = 3; c.stroke();
+      c.strokeStyle = '#b0424e'; c.lineWidth = 6; c.beginPath(); c.arc(x, y, r + 5, .5, 2.2); c.stroke();
+      if (wet > 0) { c.save(); c.beginPath(); c.arc(x, y, r - 2, 0, T); c.clip();
+        c.fillStyle = 'rgba(120,190,235,.72)'; c.fillRect(x - r, y + r - 2 * r * wet, 2 * r, 2 * r * wet); c.restore(); }
+      c.strokeStyle = 'rgba(255,255,255,.5)'; c.lineWidth = 1.5; c.beginPath(); c.arc(x - r * .3, y - r * .35, r * .3, 3.6, 5.2); c.stroke(); };
+    const caliper = (x, y, hw, txt, col) => { c.strokeStyle = col; c.lineWidth = 2; c.setLineDash([5, 5]);
+      c.beginPath(); c.moveTo(x - hw, y); c.lineTo(x + hw, y); c.stroke(); c.setLineDash([]);
+      [[-1], [1]].forEach(([sg]) => { c.beginPath(); c.moveTo(x + sg * hw, y - 7); c.lineTo(x + sg * hw, y + 7); c.stroke(); });
+      tagt(x, y + 22, txt, col, 'center', 12); };
+    // ---- the step ---------------------------------------------------------------
+    const BX = sh(20, 12), BY = n >= 1 && n <= 2 ? 124 : 144, BW = sh(392, 404), BH = n === 5 || n === 6 ? 210 : n <= 2 ? 216 : 268;
+    let H = null;
+    if (n !== 8) { block(BX, BY, BW, BH, {nc: ST.nc, fade: ST.fade, starve: ST.starve, frag: n === 3 || n === 4});
+      H = minih(sh(518, 504), sh(252, 248), sh(1.32, 1.16), ST); }
+
+    if (n === 0) {
+      LB(BX + BW * .5, BY + BH * .5, 'The wall grows, and the capillaries grow with it', sh(30, 18), sh(430, 444), {col: g1, fs: 14});
+      LB(H.cx, H.cy, 'Moving half as much blood again, and coping', sh(336, 300), sh(430, 470), {col: g1, fs: 14});
+      tagt(H.cx, H.top - 16, 'her heart at the end of pregnancy', g1, 'center', 12);
+    }
+    if (n === 1) {
+      placentas(sh(86, 70), sh(462, 470), sh(1, .92));
+      LB(BX + BW * .8, BY + BH * .22, 'Two of the capillaries begin to fade', sh(30, 18), sh(352, 360), {col: am, fs: 14});
+      LB(sh(250, 230), sh(420, 428), 'sFlt-1 from the placentas catches the grow signal', sh(300, 260), sh(560, 566), {col: bl, fs: 14});
+    }
+    if (n === 2) {
+      pit(sh(98, 86), sh(430, 438), sh(1.5, 1.34), {});
+      prolactin(sh(142, 126), sh(462, 468), sh(432, 424), sh(448, 454), sh(1.5, 1.34), cl((since - 1.6) / 1.2), 1);
+      LB(sh(300, 270), sh(418, 424), 'The scissors cut it into a smaller piece', sh(300, 256), sh(548, 556), {col: vi, fs: 14});
+      LB(H.cx, H.cy, 'A cell under strain leaks the scissors', sh(340, 302), sh(120, 112), {col: am, fs: 14});
+    }
+    if (n === 3) {
+      tagt(BX + BW * .78, BY + BH + 30, G.clean ? 'shown in mice' : 'the 16 kDa piece: shown in mice', wt, 'center', 12);
+      panel(BX, BY + BH + 48, BW, [['It stops the lining growing', vi], ['Capillaries close: 3 of 6 left', rd],
+        ['The fibers between them starve', rd]], null, vi);
+      LB(BX + BW * .35, BY + BH * .68, 'Starved fibers, and the first white scar', sh(26, 16), sh(106, 110), {col: rd, fs: 14});
+      LB(H.cx, H.cy, 'The chamber starts to give', sh(340, 300), sh(430, 470), {col: am, fs: 14});
+    }
+    if (n === 4) {
+      caliper(H.cx, H.cy + H.ry * .1, H.rx + H.WT * .3, '5.8 cm across', rd);
+      LB(H.top ? H.cx : H.cx, H.top - 4, 'The valve ring is stretched: it leaks', sh(336, 300), sh(96, 104), {col: rd, fs: 14});
+      LB(BX + BW * .4, BY + BH * .5, 'Three capillaries for all these fibers', sh(26, 16), sh(430, 444), {col: rd, fs: 14});
+    }
+    if (n === 5) {
+      bed(sh(286, 268), sh(492, 498), sh(1.5, 1.32));
+      airsac(sh(516, 500), sh(430, 438), sh(40, 36), .5);
+      tagt(sh(516, 500), sh(484, 488), 'water in the air sacs', bl, 'center', 12);
+      LB(H.cx, H.cy, 'Pressure behind the left heart 26 mmHg', sh(336, 300), sh(96, 104), {col: rd, fs: 14});
+      LB(sh(300, 280), sh(476, 484), 'Lying flat sends the blood to the chest', sh(26, 16), sh(430, 440), {col: bl, fs: 14});
+    }
+    if (n === 6) {
+      const shut = pit(sh(98, 86), sh(450, 454), sh(1.5, 1.34), {tap: 1});
+      prolactin(sh(142, 126), sh(486, 490), sh(420, 414), sh(474, 478), sh(1.5, 1.34), 1 - shut, 1);
+      tagt(sh(300, 272), sh(556, 562), G.clean ? 'still being tested' : 'helps in one randomized trial; still being tested', wt, 'center', 12);
+      LB(sh(250, 230), sh(440, 446), 'No prolactin, so nothing for the scissors to cut', sh(310, 268), sh(520, 526), {col: bl, fs: 14});
+      LB(BX + BW * .6, BY + BH * .3, 'The capillaries that are left are spared', sh(26, 16), sh(96, 104), {col: g1, fs: 14});
+    }
+    if (n === 7) {
+      airsac(sh(516, 500), sh(430, 438), sh(40, 36), .08);
+      tagt(sh(516, 500), sh(484, 488), 'air sacs dry', g1, 'center', 12);
+      LB(H.cx, H.cy, 'The chamber is every bit as wide', sh(336, 300), sh(96, 104), {col: am, fs: 14});
+      LB(BX + BW * .5, BY + BH * .6, 'A fourth capillary is open again', sh(26, 16), sh(430, 444), {col: g1, fs: 14});
+    }
+    if (n === 8) {
+      const HW = sh(282, 292), X2 = sh(316, 306);
+      block(sh(14, 10), 128, HW, 176, {nc: 6, fade: 0, starve: .05, rows: 4});
+      block(X2, 128, HW, 176, {nc: 3, fade: 0, starve: .7, rows: 4});
+      const A1 = minih(sh(14, 10) + HW / 2, sh(414, 410), sh(.92, .86), {sz: 1.06, ef: .55, leak: .15, starve: .05}),
+        A2 = minih(X2 + HW / 2, sh(414, 410), sh(.92, .86), {sz: 1.4, ef: .35, leak: .6, starve: .6});
+      tagt(A1.cx, sh(500, 496), 'ejection fraction 55%', g1, 'center', 13);
+      tagt(A2.cx, sh(500, 496), 'ejection fraction 35%', am, 'center', 13);
+      tagt(A1.cx, sh(534, 530), G.clean ? 'capillaries back' : 'the capillaries grew back', g1, 'center', 12);
+      tagt(A2.cx, sh(534, 530), G.clean ? 'they did not' : 'they never came back', am, 'center', 12);
+      tagt(sh(305, 300), 112, G.clean ? 'a year on, either way' : 'one year on, it can go either way', wt, 'center', 13);
+    }
+
+    // ---- her strip ---------------------------------------------------------------
+    const beats = [], m = Math.floor((G.t - D.at) / per);
+    for (let k = 0; k < 28; k++) { const tt = D.at + (m - k) * per;
+      if (tt > 0) beats.push({t: tt, p: 1, st: 0, tw: n >= 3 && n <= 7 ? .7 : 1}); }
+    G.ecg(620, 44, 356, 180, beats, ['Sinus, 92, late in pregnancy', 'Sinus, 96', 'Sinus, 100, three weeks after', 'Sinus, 104',
+      'Sinus tachycardia 118', 'Sinus tachycardia 118, breathless', 'Pulse 112', 'Pulse 96, after the water came off',
+      'Pulse 84, a year later'][n]);
+    const rows = [[['Six capillaries for these fibers', g1], ['The wall grew with them', g1], ['Ejection fraction 60%', g1], ['Blood moved: half as much again', am]],
+      [['Twins: two placentas', rd], ['sFlt-1 catches VEGF', bl], ['Two capillaries begin to fade', am], ['Preeclampsia as well', rd]],
+      [['Prolactin starts the milk', am], ['A strained cell leaks cathepsin D', wt], ['It cuts the hormone in two', vi], ['The piece weighs 16 kDa', vi]],
+      [['Three capillaries left of six', rd], ['The lining is told to break up', vi], ['Fibers starve, first white scar', rd], ['Shown in mice', wt]],
+      [['Chamber 5.8 cm across', rd], ['Ejection fraction 25%', rd], ['The mitral valve leaks', rd], ['Pulse 118, 96/62', rd], ['Output 3.7 L/min', rd]],
+      [['Cannot lie flat', rd], ['Pressure in front 26 mmHg', rd], ['In the veins 12 mmHg', rd], ['Oxygen 89%, breathing 28', rd]],
+      [['Bromocriptine closes the tap', bl], ['No prolactin, nothing to cut', bl], ['No breastfeeding while she takes it', am], ['A blood thinner goes with it', am], ['Still being tested', wt]],
+      [['Pulse 96, 104/66', g1], ['Pressure in front 18 mmHg', g1], ['In the veins 8, oxygen 95%', g1], ['Output 4.5 L/min', g1], ['The chamber is still wide', am]],
+      [['One way: 55%, capillaries back', g1], ['The other: 35%', am], ['72 of 100 women reach 50% or more', g1], ['It decides what she is told about the next pregnancy', am]]][n];
     G.readout(620, 262, 356, G.clean ? rows.slice(0, 3) : rows, 15);
   }
 });
