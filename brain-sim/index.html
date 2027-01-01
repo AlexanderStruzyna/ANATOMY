@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><link rel="preload" href="brain.mpk?v=2" as="fetch" crossorigin><link rel="preload" href="brainmap.bin?v=1" as="fetch" crossorigin><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Brain simulator</title>
-<script src="../lite.js?v=801"></script><script src="../real3d.js?v=36"></script>
+<script src="../lite.js?v=802"></script><script src="../real3d.js?v=37"></script>
 
 <link href="../fonts/source-sans-3.css?v=1" rel="stylesheet">
 <style>
@@ -199,11 +199,16 @@ html body #cdeep .note{color:#93a0ae!important}
   function runAll(){ var list=[].slice.call(document.querySelectorAll('script[type="text/x-brainwait"]')), i=0;
     /* while the add-ons start, the 3D view is drawn a few times a second instead of every frame (never more than about a ninth
        of the time, see frame()), so drawing does not hold each file back; on a computer without a graphics card one drawing took as long as ten files */
-    window.__boot=1; setTimeout(function(){ window.__boot=0; }, 20000);
-    (function next(){ if(i>=list.length){ window.__boot=0; return; } var o=list[i++], s=document.createElement('script');
+    window.__boot=window.__hold=1; setTimeout(function(){ window.__boot=window.__hold=0; }, 20000);
+    try{ Real3D.quickNormals(THREE); }catch(e){}
+    /* the parts written into this page run one after another without a gap; after 0.3 s of them the page gets a moment of its own, so it answers while the brain is being built */
+    var soft=!!(window.__lite&&__lite.soft);      /* (not without a graphics card: there every such moment repaints the whole page and costs a second in all) */
+    var lastGap=performance.now(), gap=window.MessageChannel?(function(){ var c=new MessageChannel(), f=null; c.port1.onmessage=function(){ var g=f; f=null; g&&g(); }; return function(g){ f=g; c.port2.postMessage(0); }; })():function(g){ setTimeout(g,0); };
+    (function next(){ if(i>=list.length){ window.__boot=window.__hold=0; window.__bootEnd=performance.now(); return; } var o=list[i++], s=document.createElement('script');
       for(var k=0;k<o.attributes.length;k++){ var at=o.attributes[k]; if(at.name!=='type') s.setAttribute(at.name, at.value); }
-      if(o.src){ s.async=false; s.onload=s.onerror=next; o.parentNode.replaceChild(s,o); }
-      else { s.text=o.text; o.parentNode.replaceChild(s,o); next(); } })(); }
+      if(o.src){ if(i>6) window.__hold=0;      /* the brain itself is built: from here on it is drawn, a few times a second (until then half a model would only cost time) */
+        s.async=false; s.onload=s.onerror=next; o.parentNode.replaceChild(s,o); }
+      else { s.text=o.text; o.parentNode.replaceChild(s,o); if(performance.now()-lastGap>300 && !soft){ lastGap=performance.now(); gap(function(){ lastGap=performance.now(); next(); }); } else next(); } })(); }
   function done(buf){ BRAIN_U8=new Uint8Array(buf); if(document.readyState==='loading') document.addEventListener('DOMContentLoaded', runAll); else runAll(); }
   function fallback(){ fetch('brain.bin?v=2').then(function(r){ return r.arrayBuffer(); }).then(done, function(e){ var d=document.createElement('div'); d.textContent='Could not load the brain model: '+e; d.style.cssText='position:fixed;top:40%;left:0;right:0;text-align:center;color:#fff;z-index:99'; document.body.appendChild(d); }); }
   /* which artery and which vein serve every point of the surface, worked out beforehand (tools/brain/map.mjs); without this file, or with ?map=0, the page works it out itself */
@@ -1411,7 +1416,7 @@ const stage=$('.stage');function resize(){const w=stage.clientWidth,h=stage.clie
 const RM=window.matchMedia('(prefers-reduced-motion: reduce)').matches;let lt=performance.now(),clT=0,beat=0;
 /* phones: while the 3D view is scrolled off the screen (reading the case or the treatments below it) it is not redrawn; the numbers and the case still update */
 let OFFS=false;if(window.IntersectionObserver)new IntersectionObserver(e=>{OFFS=!e[e.length-1].isIntersecting},{rootMargin:'120px'}).observe(stage);
-function frame(now){if(window.__boot&&now-(frame.bt||0)<Math.max(180,8*(frame.bc||0))){requestAnimationFrame(frame);return}frame.bt=now;const b0=window.__boot?performance.now():0,dt=Math.max(0,Math.min(0.05,(now-lt)/1000));lt=now;
+function frame(now){if(window.__hold||window.__boot&&now-(frame.bt||0)<Math.max(180,8*(frame.bc||0))){requestAnimationFrame(frame);return}frame.bt=now;const b0=window.__boot?performance.now():0,dt=Math.max(0,Math.min(0.05,(now-lt)/1000));lt=now;
  if(anim){anim.k=Math.min(1,anim.k+dt*2.2);const k=anim.k*anim.k*(3-2*anim.k);ORB.th=anim.th0+(anim.th1-anim.th0)*k;ORB.ph=anim.ph0+(anim.ph1-anim.ph0)*k;if(anim.t0&&anim.t1){ORB.tg.lerpVectors(anim.t0,anim.t1,k);if(anim.k>=1)ORB.home=null}if(anim.k>=1)anim=null}
  if(ORB.spin&&!RM)ORB.th+=dt*0.25;turnStep();camUpdate();
  if(SC&&PLAY){SC.t=Math.min(SC.tmax,SC.t+SC.speed*dt);tr.value=SC.t/SC.tmax*1000;DIRTY=true;if(SC.t>=SC.tmax){PLAY=false;$('#play').textContent='▶'}}

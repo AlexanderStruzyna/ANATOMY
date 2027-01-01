@@ -537,7 +537,8 @@ export function warm() {
     if (!vesTex) fieldLater(vesIn(), d => { if (vesTex) return; if (d) vesTex = fieldTex(d); else idle(() => { if (!vesTex) buildVesTex(); }); });
     idle(() => {
       const ms = SEEM.map(k => MATS[k]).filter(Boolean), was = ms.map(m => [m.transparent, m.depthWrite]); if (S.see) return;
-      ms.forEach(m => { m.transparent = true; m.depthWrite = false; m.needsUpdate = true; }); try { renderer.compile(scene, camera); } catch (e) {}
+      ms.forEach(m => { m.transparent = true; m.depthWrite = false; m.needsUpdate = true; }); // only what wears these six materials: the whole scene would build some 60 programs for devices and lesions nobody has opened yet (2027-01-01: on a small computer the page stuttered for seconds over that)
+      const few = []; scene.traverse(o => { if (o.material && ms.includes(o.material)) few.push(o); }); try { renderer.compile({traverse(f) { few.forEach(f); }, traverseVisible() {}}, camera, scene); } catch (e) {}
       ms.forEach((m, i) => { m.transparent = was[i][0]; m.depthWrite = was[i][1]; m.needsUpdate = true; });
     });
   });

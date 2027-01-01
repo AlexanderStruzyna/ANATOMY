@@ -43,7 +43,7 @@
       '</div>';
     document.body.appendChild(bg);
     bg.querySelectorAll('[data-gfx]').forEach(function (b) { b.onclick = function () {
-      try { localStorage.setItem('anat.gfx', b.dataset.gfx); if (b.dataset.gfx === 'auto') localStorage.removeItem('anat.gfx.slow2'); } catch (e) {}
+      try { localStorage.setItem('anat.gfx', b.dataset.gfx); if (b.dataset.gfx === 'auto') localStorage.removeItem('anat.gfx.slow3'); } catch (e) {}
       bg.querySelectorAll('[data-gfx]').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
       bg.querySelector('#gfxnote').textContent = GFX.filter(function (i) { return i.id === b.dataset.gfx; })[0].d; }; });
     function close() { bg.remove(); }

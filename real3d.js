@@ -225,7 +225,30 @@
 
   // ---------------------------------------------------------------- 2. the 3D library and the pictures
   var T = null;
-  function gotT(t) { if (!T && t && t.Texture && t.ShaderChunk) { T = t; dirty = true; } }
+  function gotT(t) { if (!T && t && t.Texture && t.ShaderChunk) { T = t; dirty = true; quickNormals(t); } }
+  // Every simulator works out the surface directions of its parts while it opens. Three.js does that through small objects for each
+  // corner of each triangle; here are the same sums in the same order on the plain lists of numbers, several times faster (2027-01-01).
+  function quickNormals(t) {
+    var P = t && t.BufferGeometry && t.BufferGeometry.prototype, slow = P && P.computeVertexNormals; if (!slow || P.__r3dQN) return; P.__r3dQN = true;
+    var flat = function (a, k) { return !!a && !a.isInterleavedBufferAttribute && !a.isGLBufferAttribute && !a.normalized && a.itemSize === k && a.array instanceof Float32Array && a.array.length >= a.count * k; };
+    P.computeVertexNormals = function () {
+      var pa = this.attributes.position, na = this.attributes.normal, ix = this.index, i, n;
+      if (!flat(pa, 3) || na && (!flat(na, 3) || na.count < pa.count) || ix && (!(ix.array instanceof Uint32Array || ix.array instanceof Uint16Array) || ix.itemSize !== 1 || ix.array.length < ix.count)) return slow.apply(this, arguments);
+      if (!na) this.setAttribute('normal', na = new t.BufferAttribute(new Float32Array(pa.count * 3), 3)); else na.array.fill(0, 0, na.count * 3);
+      var p = pa.array, o = na.array, f = ix ? ix.array : null, a, b, c, x, y, z, ux, uy, uz, vx, vy, vz, l;
+      for (i = 0, n = f ? ix.count : pa.count; i < n; i += 3) {
+        if (f) { a = f[i] * 3; b = f[i + 1] * 3; c = f[i + 2] * 3; } else { a = i * 3; b = a + 3; c = a + 6; }
+        x = p[b]; y = p[b + 1]; z = p[b + 2]; ux = p[c] - x; uy = p[c + 1] - y; uz = p[c + 2] - z; vx = p[a] - x; vy = p[a + 1] - y; vz = p[a + 2] - z;
+        x = uy * vz - uz * vy; y = uz * vx - ux * vz; z = ux * vy - uy * vx;
+        if (f) {
+          if (a === b || b === c || a === c) continue;      // (no area, nothing to add)
+          o[a] += x; o[a + 1] += y; o[a + 2] += z; o[b] += x; o[b + 1] += y; o[b + 2] += z; o[c] += x; o[c + 1] += y; o[c + 2] += z;
+        } else { o[a] = o[b] = o[c] = x; o[a + 1] = o[b + 1] = o[c + 1] = y; o[a + 2] = o[b + 2] = o[c + 2] = z; }
+      }
+      for (i = 0, n = na.count * 3; i < n; i += 3) { x = o[i]; y = o[i + 1]; z = o[i + 2]; l = 1 / (Math.sqrt(x * x + y * y + z * z) || 1); o[i] = x * l; o[i + 1] = y * l; o[i + 2] = z * l; }
+      na.needsUpdate = true;
+    };
+  }
   function findT() {
     if (T) return T;
     if (W.__X3D && W.__X3D.THREE) gotT(W.__X3D.THREE);
@@ -1254,6 +1277,8 @@
   // down and larger again after it: blur, a stall, now and then an empty view, sharp again.) While the model is moving the
   // picture goes down as far as it must for about 55 pictures a second; as soon as it stands still it is drawn at full
   // sharpness. If a softer picture does not come faster, something else is slow, and it stays sharp.
+  // A weak graphics chip may go below the usual floor (PC.lo) down to PC.lo2, one point for each step of the page or half of that,
+  // as long as it stays under 30 pictures a second: that keeps the full look, which light mode would take away (2027-01-01).
   // Switches: ?pace=0 always full, ?pace=0.6 always this share.
   var PTS = [], PQ = (/[?&]pace=([\d.]+)/.exec(Q) || [])[1], PC = {fix: PQ === undefined ? 0 : +PQ || 1, t: -1e9, t0: 0, last: -1e9, going: false, L: [], R: 0, k: 1, ms: 0, go: null, calm: null, p: null};
   function now14() { var t = D.timeline && D.timeline.currentTime; return typeof t === 'number' ? t : performance.now(); }      // the same for everything drawn in one picture
@@ -1264,7 +1289,7 @@
     if (ms > slow) {
       L.good = 0; if (t < L.lock) return;
       if (up) { L.k = up; L.hold = t + 3e4; return; }                              // the last step up was one too many
-      if (k > lo + 0.005) { if (!L.no) L.from = k; L.ms = ms; L.k = Math.max(lo, k * Math.max(0.78, Math.min(0.94, Math.sqrt(17 / ms)))); }
+      if (k > lo + 0.005) { if (!L.no) L.from = k; L.ms = ms; L.k = Math.max(lo, k * Math.max(ms > 45 ? 0.62 : 0.78, Math.min(0.94, Math.sqrt(17 / ms)))); }
     } else if (ms < 17.9 && k < hi - 0.005 && t > L.hold) { if (++L.good > 5) { L.good = 0; L.up = k; L.k = Math.min(hi, k * 1.1); } } else L.good = 0;
   }
   function r14() { return AO.n > 0 && !AO.bad && !AO.off; }      // is it this file that draws?
@@ -1276,23 +1301,25 @@
       Math.acos(Math.min(1, Math.abs(q.x * was[0] + q.y * was[1] + q.z * was[2] + q.w * was[3]))) * H, Math.abs(far - was[7]) / far * H * 0.5,
       Math.sqrt(Math.pow(o.x - was[4], 2) + Math.pow(o.y - was[5], 2) + Math.pow(o.z - was[6], 2)) / far * H * 0.5 / Math.tan(f));
     PC.p = [q.x, q.y, q.z, q.w, o.x, o.y, o.z, far];
-    if (px > 0.3) PC.last = t; g = t - PC.last < 160; if (g !== PC.going) { PC.going = g; PC.L.length = 0; } if (g && SIM === 'musculoskeletal') rest14();
+    if (px > 0.3) PC.last = t; q = t - (PC.seen || t); PC.seen = t; if (q > 0 && q < 900) PC.d = PC.d ? PC.d * 0.7 + q * 0.3 : q;      // (on a slow device two pictures are farther apart than the 0.16 s that tell a movement from a rest: until 2027-01-01 every second picture counted as a rest there, and the sharpness never followed)
+    g = t - PC.last < Math.max(160, Math.min(900, (PC.d || 0) * 2.5)); if (g !== PC.going) { PC.going = g; PC.L.length = 0; } if (g && SIM === 'musculoskeletal') rest14();
   }
   function pace(r, cam, w, h) {
     r.__r3dPace = performance.now(); if (PC.fix) return PC.k = Math.min(1, PC.fix);
     var t = now14(), d = t - PC.t, R = r.getPixelRatio(), L, g = PC.going; PC.t = t; if (!PC.t0) PC.t0 = t;
     if (R !== PC.R) {                                    // how far each level may go, in screen points: 2 are as sharp as before, a phone can show 3
-      PC.R = R; PC.lo = R >= 1.9 ? 1.25 / R : R > 1 ? Math.max(0.7, 1.05 / R) : 0.72; PC.hi = R > 2.05 ? 2 / R : 1; PC.clo = R > 2.05 ? 1.8 / R : R >= 1.9 ? 0.8 : 1;
-      PC.go = level14(Math.max(PC.lo, Math.min(PC.hi, +ss('anat.pace') / R || PC.hi))); PC.calm = level14(1);
+      PC.R = R; PC.lo = R >= 1.9 ? 1.25 / R : R > 1 ? Math.max(0.7, 1.05 / R) : 0.72; PC.lo2 = Math.min(PC.lo, R >= 1.9 ? 1 / R : R > 1 ? 0.7 / R : 0.5); PC.hi = R > 2.05 ? 2 / R : 1; PC.clo = R > 2.05 ? 1.8 / R : R >= 1.9 ? 0.8 : 1;
+      PC.go = level14(Math.max(PC.lo2, Math.min(PC.hi, +ss('anat.pace') / R || PC.hi))); PC.calm = level14(1);
     }
     L = g ? PC.go : PC.calm;
-    if (d > 0 && d < 260 && !D.hidden && t - PC.t0 > (g ? 1500 : 5000)) {
+    if (d > 0 && d < (g ? 600 : 260) && !D.hidden && t - PC.t0 > (g ? 1500 : 5000)) {
       PC.L.push(d);
-      if (PC.L.length >= (g ? 10 : 30)) {                // the two or three longest do not count: a hiccup is not a slow device
-        var a = PC.L.sort(function (x, y) { return x - y; }), n = a.length - (g ? 2 : 4), m = 0, i; for (i = 0; i < n; i++) m += a[i]; PC.ms = m /= n; PC.L = [];
-        i = L.k; if (g) judge(L, m, t, PC.lo, PC.hi, 20.5); else judge(L, m, t, PC.clo, 1, 26); if (g && L.k !== i) ss('anat.pace', String(Math.round(L.k * R * 100) / 100));
+      if (PC.L.length >= (g ? d > 60 ? 5 : 10 : 30)) {                // the two or three longest do not count: a hiccup is not a slow device
+        var a = PC.L.sort(function (x, y) { return x - y; }), n = a.length - (g ? a.length < 8 ? 1 : 2 : 4), m = 0, i; for (i = 0; i < n; i++) m += a[i]; PC.ms = m /= n; PC.L = [];
+        i = L.k; if (g) judge(L, m, t, m > 33 || L.k < PC.lo - 0.005 ? PC.lo2 : PC.lo, PC.hi, L.k > PC.lo + 0.005 ? 20.5 : 33); else judge(L, m, t, PC.clo, 1, 26); if (g && L.k !== i) ss('anat.pace', String(Math.round(L.k * R * 100) / 100));
       }
     }
+    r.__r3dLow = g && L.k <= PC.lo2 + 0.01;              // as small as it gets (lite.js asks)
     if (g && L.k < PC.calm.k) rest14();
     return PC.k = L.k;
   }
@@ -1842,6 +1869,7 @@
   if (W.__lite && W.__lite.all) W.__lite.all.forEach(function (st) { try { attach(st.r); } catch (e) {} });
 
   W.Real3D = {
+    quickNormals: quickNormals,       // for a page that has three.js before this file finds it (the brain)
     get on() { return ON; }, get look() { return look(); },
     set: function (v) {
       v = !!v; try { if (v) localStorage.removeItem('anat.r3d'); else localStorage.setItem('anat.r3d', 'off'); } catch (e) {}
