@@ -1390,3 +1390,30 @@ steradr24 | Guideline on tired adrenal glands after steroids (Eur J Endocrinol 2
 leadless21 | With or without a wire, 15,408 people on Medicare (JAMA Cardiol 2021) | https://pubmed.ncbi.nlm.nih.gov/34319383/
 thinback15 | When to start a blood thinner again, 17 people (Int Heart J 2015) | https://pubmed.ncbi.nlm.nih.gov/25503659/
 perfct07 | Wires through the wall that nobody noticed, 100 CTs (Pacing Clin Electrophysiol 2007) | https://pubmed.ncbi.nlm.nih.gov/17241311/
+diend17 | Infected heart valves after a device, 43,048 people (Europace 2017) | https://pubmed.ncbi.nlm.nih.gov/28073883/
+pockhem16 | Bruise over a device and infection, 659 people (J Am Coll Cardiol 2016) | https://pubmed.ncbi.nlm.nih.gov/26988951/
+dipet17 | PET scan for an infected device (Circ Cardiovasc Imaging 2017) | https://pubmed.ncbi.nlm.nih.gov/28377468/
+disab24 | Staphylococci in the blood of 274 people with a device (Infect Dis 2024) | https://pubmed.ncbi.nlm.nih.gov/38529922/
+snapmssa26 | Cefazolin for staphylococci in the blood, SNAP trial (N Engl J Med 2026) | https://pubmed.ncbi.nlm.nih.gov/42308484/
+cmsextr23 | Infected devices in Medicare, 11,304 people (JAMA Cardiol 2023) | https://pubmed.ncbi.nlm.nih.gov/37851461/
+templead06 | Screwed temporary wire during an infection (Pacing Clin Electrophysiol 2006) | https://pubmed.ncbi.nlm.nih.gov/16923004/
+oldextr25 | Taking out old wires, by age, 5,090 operations (Heart Rhythm 2025) | https://pubmed.ncbi.nlm.nih.gov/40930481/
+devinf24 | Infected heart devices, AHA statement (Circulation 2024) | https://pubmed.ncbi.nlm.nih.gov/38047353/
+leadinf25 | Capsule pacemaker after an infection, 3,244 people (Am J Cardiol 2025) | https://pubmed.ncbi.nlm.nih.gov/40472914/
+envel19 | Antibiotic envelope around a device, WRAP-IT (N Engl J Med 2019) | https://pubmed.ncbi.nlm.nih.gov/30883056/
+hrslead26 | Wires and infections, expert consensus (Heart Rhythm 2026) | https://pubmed.ncbi.nlm.nih.gov/42034327/
+oxycool24 | How much less oxygen a cooled body needs (Ther Hypothermia Temp Manag 2024) | https://pubmed.ncbi.nlm.nih.gov/37405749/
+alcool96 | Alcohol and cooling in water (Eur J Appl Physiol 1996) | https://pubmed.ncbi.nlm.nih.gov/8897037/
+coldsugar73 | Low sugar after exercise and alcohol in the cold (J Physiol 1973) | https://pubmed.ncbi.nlm.nih.gov/4689995/
+jcell96 | Where the J wave comes from (Circulation 1996) | https://pubmed.ncbi.nlm.nih.gov/8548912/
+hcapred24 | Who arrests in severe cold, 182 people (Am J Emerg Med 2024) | https://pubmed.ncbi.nlm.nih.gov/38281374/
+esotemp27 | Esophagus, bladder or ear thermometer (J Crit Care 2027) | https://pubmed.ncbi.nlm.nih.gov/42632315/
+hunghyp26 | Cold people in a city emergency room, 125 patients (Am J Emerg Med 2026) | https://pubmed.ncbi.nlm.nih.gov/42034105/
+jpoint25 | EKG of 463 cold people in Japan (Am J Emerg Med 2025) | https://pubmed.ncbi.nlm.nih.gov/39933216/
+osbamp15 | Height of the J wave and temperature (Eur Heart J Acute Cardiovasc Care 2015) | https://pubmed.ncbi.nlm.nih.gov/25267877/
+japhyp21 | Cold people in Japan, 1,194 patients (Acute Med Surg 2021) | https://pubmed.ncbi.nlm.nih.gov/34567577/
+vienwarm02 | Warming without a heart-lung machine, 36 people (Wien Klin Wochenschr 2002) | https://pubmed.ncbi.nlm.nih.gov/12212366/
+hypoup22 | Accidental hypothermia, 2021 update (Int J Environ Res Public Health 2022) | https://pubmed.ncbi.nlm.nih.gov/35010760/
+specarr25 | Cardiac arrest in special situations (AHA 2025) | https://pubmed.ncbi.nlm.nih.gov/41122889/
+resccol19 | When a cold heart stops in front of others (Resuscitation 2019) | https://pubmed.ncbi.nlm.nih.gov/30771451/
+toronto19 | Cold and people without a home in Toronto (Int J Environ Res Public Health 2019) | https://pubmed.ncbi.nlm.nih.gov/31491874/

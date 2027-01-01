@@ -3214,3 +3214,449 @@ tip: Age, a small body and a steroid: ask before the operation where the tip wil
 - "Give her a warm tea and something against cramps" || The jumping comes from her diaphragm, and it has a rhythm. Nobody has counted it yet.
 - "Bring her to the pacemaker clinic tomorrow morning" || The clinic can read the wire, but it cannot drain a heart. And the night lies in between.
 - "Lay a magnet on the device until the doctor comes" || Then it would send even more spikes to the wrong place. A magnet does not move a wire.
+
+=== heart:devinfect | 33
+# Red for two weeks
+@patient
+
+## Three places, one germ | g0=His heart, 3D
+He has a red scar, a fever and a cough. Each of these three could have a harmless reason of its own, and in the last two weeks each of them was given one. Put them side by side, and follow the road that leads from one to the next.
+table: The place | What is there | How it is connected
+row: The pocket below his left collarbone | Red, warm and swollen, and the thin skin sticks to the device | Here the battery was changed seven weeks ago. The skin was open for the first time in 11 years
+row: The wire in his right ventricle | A soft clump of 9 mm that swings with each beat | The wire runs from the pocket straight into his blood
+row: Both lungs | Small round spots at the edges, and one of them is hollow | Whatever breaks off in the right side of the heart can go only one way, and it ends here
+row: His blood | The same bacterium in 4 of 4 bottles, Staphylococcus aureus | It lives in the pocket, on the wire and in the lungs, and the blood is the road between them
+So this is one illness, and it has three addresses. Whoever treats only the redness, or only the cough, treats a part of it.
+
+## How ill is he? | g6p=His rhythm, measured
+He answers all your questions clearly. Do not let this calm you, because his numbers are close to a border.
+sum: Mean arterial pressure (MAP) | (104 + 2 × 56) ÷ 3 = 72 mmHg | Usual: 70 to 105. Below 65 his organs would be in danger
+sum: His kidneys | Creatinine 1.9 mg/dL, and he already had weak kidneys | Fever, little to drink and bacteria in the blood all press on them
+sum: His pulse | 84 a minute, one beat behind each P wave | His sinus node gives the time, and the pacemaker carries each order down, because his own line is broken
+sum: White blood cells | 16,200 in each cubic millimeter | Usual: 4,500 to 11,000
+The third line hides something important. Not one of his beats reaches the ventricles by itself. Every plan in this lesson has to answer one question: who will make his heart beat while the device is gone?
+
+## The first hour | g2=His heart, 3D
+Bacteria in the blood are an emergency even when the patient makes jokes. The order of the steps matters more than usual, because one of them cannot be repeated later.
+how: Draw blood for cultures first, two or three sets from different veins. After the first dose of an antibiotic the bottles can stay empty, although the bacteria are still there ; Then start the antibiotic at once, without waiting for the result. Vancomycin is the first choice, because nobody knows yet whether the staphylococcus is a resistant one ; Measure lactate, creatinine and electrolytes, and watch his pressure and his urine ; Give fluid in small portions, and listen to his lungs in between ; Put him on a monitor. A wire with bacteria on it can fail ; Stop apixaban for now and write down the last dose, because an operation is coming ; Call the heart rhythm team today and not after the weekend
+warn: Nobody puts a needle into the pocket. It would carry germs from the skin to the device, if they are not there yet, and the result would not change the plan.
+
+? A 71-year-old woman had a pacemaker ten weeks ago. Her scar is red and swollen, she has no fever, and a colleague opens a sterile needle "to see whether it is pus". What do you say? | A needle for the pocket? | g5=Her kind of heart
++ Leave it closed, and take blood cultures || If the pocket is clean, the needle can infect it. If it is infected, the device has to come out with or without the result. So the needle can only do harm, and the heart rhythm team should see her today.
+- Good idea, because you need the germ before you treat || You do need it, and the blood and the pocket itself, when it is opened in the operating room, will name it.
+- Wait for a fever, and then puncture || A pocket can be infected for weeks without a fever. In the man of this lesson the fever came when the germ had already reached his heart.
+- Cover it with an antibiotic cream, and look again in a month || The infection lies under the skin, around metal. A cream does not reach it, and a month is a long time for a road that leads into the heart.
+
+# The slime
+## A few germs fall into the pocket | heart/devslime/0=Germs in the pocket
+Everybody carries bacteria on the skin, and no soap in the world removes them all. Seven weeks ago the pocket was opened, the old device came out, and the new one went in. A handful of staphylococci from his own skin went with it. In a healthy wound the white blood cells would have eaten them within hours.
+But the pocket of a pacemaker is not a healthy wound. After 11 years it is lined with scar, and hardly any blood vessels run through a scar. White blood cells travel by blood, so few of them arrive.
+num: 2.8 times the risk | of an infection of the heart after a battery change, compared with people whose first pacemaker had not been touched again | 43,048 people in Denmark. After a repair of a wire it was 4.3 times. So each time a pocket is opened counts, and nobody should open it without a good reason | diend17
+
+## They build a slime that protects them | heart/devslime/1=The slime
+On living tissue a bacterium is hunted. On metal and plastic nobody hunts it, so it settles down, divides, and covers itself and its daughters with a slime of sugar and protein. This is called a <b>biofilm</b>.
+He is a farmer, and you can explain it to him with his own words. A water trough becomes slimy, and fresh water running through it does not change that. Somebody has to empty it and use a brush. An antibiotic in his blood is the fresh water. It kills the bacteria that swim, and those in the slime survive, because little of it reaches them and because many of them are asleep.
+This is also why cephalexin failed. For some days the redness faded, and everybody was glad. What had gone was the part that you could see.
+
+## The slime creeps along the wire | heart/devslime/2=Along the wire
+Under the skin two wires leave the pocket, enter a vein and run down into his heart. For the slime they are a handrail. It grew along them, week by week, and with that it arrived in a place where five liters of blood flow past every minute.
+There fibrin and platelets settled on it, and a clump of 9 mm hangs on the wire. It is called a <b>vegetation</b>. It swings through the tricuspid valve with each beat, and the valve has already become thick and no longer closes well. That is the soft murmur at the lower left edge of his breastbone.
+
+## Pieces break off and fly into the lungs | heart/devslime/3=Into the lungs
+Each time the clump swings, a crumb can tear off. From the right ventricle there is only one way, through the pulmonary artery into ever smaller vessels, until the crumb is stuck. Behind it a piece of lung dies, and the bacteria that came with it turn the spot into a small abscess. That is why the spots lie at the edges of both lungs, and why one of them is hollow.
+Now the circle is closed. From his lungs and from the wire bacteria return to his blood, and he shakes with a chill.
+
+>> Put the way from the battery change to the cough in the right order | Seven weeks | g2=His heart, 3D
+
+? Your patient was given cephalexin for ten days. The redness faded, and five days later it returned. His daughter asks: "Was it the wrong antibiotic?" What is the best answer? | Why it came back | g3=His heart, 3D
++ It could not reach the ones on the metal || It killed the bacteria that swim. His staphylococcus can be killed by medicines of this family. But no antibiotic empties a slime on a device. When the tablets were finished, the survivors started again.
+- Yes, a stronger tablet would have healed it || The strongest medicine fails in the same way, as long as the metal lies in the pocket. The problem is the place and not the strength.
+- He probably forgot some tablets || You may ask him. But even with every tablet on time it comes back in most people with an infected device.
+- The scar was simply not yet strong enough || A scar that becomes red again after weeks is not a slow scar. In somebody with a device it means an infection until the opposite is proven.
+
+? A man of 80 takes apixaban. Two days after his battery was changed, a bruise as large as a plum lies over the device. The skin is tight and blue, but not warm. What is important for the next year? | A bruise over the device | g4=His kind of heart
++ An infection is now much more likely, so somebody watches it || Old blood is food for bacteria. In a study of 659 people with a device an infection followed in 11 of 100 with a large bruise, and in 1.5 of 100 without [pockhem16]. Nobody should puncture it.
+- Nothing, because a bruise always disappears || It does in most people. But the year after it is different from other years, and he should know what to look for.
+- He needs antibiotics for several weeks as a precaution || In the same study antibiotics after the bruise did not make infections rarer.
+- The blood should be drawn out with a needle, so that it heals faster || Each needle can bring germs into the best food that they could find.
+
+# How sure are you?
+## Look at the scar, and then at everything else | g1=His heart, 3D
+find: The skin over the device | Red, warm, swollen, and it cannot be moved over the metal | Skin that sticks to a device is skin that will soon open. If you could see metal anywhere, the whole system would count as infected, even without redness
+find: His temperature | 101.8 °F (38.8 °C), with shaking chills | Chills come when many bacteria enter the blood at once
+find: The lower left edge of his breastbone | A soft murmur that grows when he breathes in | It comes from the tricuspid valve, which leaks
+find: His lungs | Crackles in patches, on both sides, and a new cough | Pneumonia usually sits in one place. Many small places suggest something that arrives by blood
+find: His hands, feet and eyes | No spots, no weakness | Crumbs from the right side stay in the lungs. If one reached his brain or his fingers, there would be a hole in the heart or an infected valve on the left
+find: His back and his hips | Ask whether they hurt | Staphylococci like to settle in the spine. New back pain in the next weeks needs a picture
+
+## An ultrasound from the front, and one from behind | g3=The clump at the valve
+An ultrasound through the chest is quick, but the wires throw shadows, and a clump of a few millimeters hides behind them. So he swallows a thin probe, which looks at his heart from the esophagus (transesophageal echo). From there nothing lies in between, and the clump of 9 mm becomes visible.
+What if the picture shows nothing? Then it is not the end of the question. A clump can have torn off an hour before, or it can be flat. Two more things help. The blood cultures are repeated, because bacteria that are found again after days of treatment have a hiding place. And a PET scan can show where white blood cells are working.
+num: 87 and 94 in 100 | infections that a PET scan with CT found, and healthy devices that it recognized as healthy | 11 studies. In the first weeks after an operation a pocket shines anyway, because it is healing, so the picture must be read with care | dipet17
+He needs no PET scan. The scar, the four bottles and the clump have said enough.
+
+## Does a germ in the blood always mean an infected device? | g5=His heart, 3D
+In him there is no doubt. But imagine a man whose scar looks perfect and who has staphylococci in his blood because of a wound on his foot. Should his pacemaker come out as well? Here even experts weigh two fears against each other.
+num: 38 of 274 | people with a heart device and this germ in the blood whose device was taken out | Five years in and around Stockholm | disab24
+num: 6 in 100 | of the others in whom the germ returned within a year | It was no more than in those without the device. So where the pocket, the wire and the valve are really clean, the device may perhaps stay | disab24
+The important word is "really". It needs the look from the esophagus, repeated cultures and a close watch for months. And this germ, more than any other, loves metal.
+
+@alike A red scar over a device | g6=His heart, 3D
+dx: ! Infected device | Redness that returns, skin that sticks to the metal, fever or germs in the blood | Everything that is made of metal or plastic has to come out
+dx: A fresh bruise | Blue and tight in the first days, not warm, and it becomes yellow | Blood has collected in the pocket. It is left alone and watched
+dx: A small abscess at one stitch | A single red dot at the edge of the cut, in the first weeks, and the skin over the device is calm | Only the skin is ill. The stitch is removed, and somebody looks again after a few days
+dx: An allergy to the plaster or to the soap | It itches, and the redness has the exact shape of the plaster | The skin reacts to what was stuck on it
+dx: Pneumonia in somebody with a healthy device | One side of the chest, a cough with phlegm, and a calm scar | The device is a witness here and not the culprit. But take blood cultures before the first dose
+settle: Ask two questions about each redness over a device. Does the skin still move freely over the metal? And what do the blood cultures say? If one of the two answers is bad, it is an infection.
+
+? A 69-year-old man has had a pacemaker for two years. He has had a low fever for three weeks, he is tired, and the chest X-ray shows several small spots. His scar looks perfect. Two courses of tablets against "bronchitis" helped for a few days each. What is missing? | A perfect scar | g6=His kind of heart
++ Blood cultures and an ultrasound || The ultrasound is done from the esophagus, because somebody can have bacteria on a wire and a perfect scar. Spots on both lungs and a fever that returns after each course of antibiotics are the track that leads to the heart.
+- A third, longer course of tablets || It would help for a few days once more, and it would empty the bottles just when they are needed.
+- A CT of his lungs once a year || The spots are the splinters. The question is where they come from.
+- A test for an allergy to metal || An allergy can make the skin itch over the device. It does not cause a fever with spots in the lungs.
+
+# All of it, out
+## The first dose, and why it is not enough | heart/devslime/4=The antibiotic
+Vancomycin runs into his vein an hour after the blood was drawn. By the evening he breathes 20 times a minute instead of 22, and his blood pressure is 108/60 mmHg. This is a good sign. It means that fewer bacteria swim in his blood. It does not mean that there are fewer on the wire.
+Two days later the laboratory knows more. The staphylococcus is not a resistant one (methicillin-sensitive), so the team changes the medicine, and this is not a small thing.
+table: The medicine | Good for | What speaks for it or against it in him
+row: Vancomycin | The days on which nobody knows the germ | It kills this staphylococcus more slowly than its relatives of penicillin do, and it can hurt his kidneys
+row: Nafcillin or another penicillin against staphylococci | A germ that is not resistant | It works well, but kidneys suffer more often
+row: Cefazolin | The same germ | It works at least as well, and it is kinder to the kidneys. This is the one he receives
+num: 13.9 and 19.6 in 100 | people whose kidneys were hurt within two weeks, with cefazolin and with a penicillin against staphylococci | More than 1,200 people with this germ in the blood. After 90 days 15 and 17 of 100 had died, so the kinder medicine was not the weaker one | snapmssa26
+
+## Why every piece of it has to leave | g7=His heart, 3D
+His daughter asks whether one could take out the battery and leave the wires, because they have been in there for so long. You can answer her with the water trough. If you empty it and leave one slimy hose inside, the slime is back within weeks. So the box, both wires and every sleeve leave his body, even those that look clean.
+table: If this is done | What you can expect
+row: Antibiotics alone, the device stays | The fever falls, and after the last dose it returns. Somebody like him usually comes back sicker than before
+row: Only the box comes out | The wires carry the slime, and they are the part that lies in his blood
+row: Everything comes out, and soon | The germ has lost its house, and now the antibiotic can finish the work
+num: 0.69 times the risk | of dying, when everything was taken out within six days, compared with leaving it in | 11,304 Americans with an infected device. But those who were operated on may have been the stronger ones, so a part of the difference may come from that | cmsextr23
+num: 19 in 100 | of these people had their device taken out within a month | So most of them did not receive what the guidelines advise. Asking for it is a part of your work | cmsextr23
+
+## Who makes his heart beat in between? | c:ijpace/3=Through the neck
+For some days there will be nothing in his chest that gives an order, and you remember that his own beats cannot be relied on. So a new, clean wire has to be working before the old one is pulled. It enters through a vein on the right side of his neck, far from the infected pocket, and its tip is screwed into the wall. The box stays outside, taped to his skin.
+Why a screw, and not the soft temporary wire that everybody knows from the emergency room? Because this one has to hold for a week or longer, and he should be able to sit, eat and walk.
+num: 1 and 24 | accidents with the screwed wire and with the usual temporary wire | 49 people with an infection whose hearts needed pacing for about eight days. An accident was a wire that slipped, a pause that needed resuscitation, or an infection of the spot | templead06
+how: Before the old wires are touched, prove the new one. Look for a wide beat behind every spike, and for a pulse that agrees ; Write down the threshold, and repeat it every shift ; Fix the box so that it cannot fall, and tell him what it is ; Keep pads on his chest during the operation and after it ; Know the number of the person who can read the device at night
+
+## How do you free a wire that has grown in for 11 years? | heart/devslime/5=All of it, out
+A wire that is one year old comes out with a gentle pull. His are 11 years old. Scar holds them wherever they touched the wall of a vein or the heart, as ivy holds a fence. If you tore at them, a piece of the wall would come along.
+So the surgeon slides a tube over the wire. At its tip a ring of laser light or a small turning blade cuts through the scar, a little at a time, until the wire is free and disappears into the tube. The dangerous places are the big vein above the heart and the place where the tip sits in the muscle. If one of them tears, he bleeds into his chest or into the sac around his heart within minutes.
+num: 98 in 100 | people of 85 and older in whom everything came out | One hospital with much experience, 5,090 operations. Serious problems happened in 3 to 4 of 100, hardly more often than in younger people. So his age alone is no reason against it | oldextr25
+how: The operation takes place where a heart surgeon stands ready, and that may mean a transfer today ; Blood is in the room, not in the blood bank ; An ultrasound probe in his esophagus shows at once if the sac around the heart fills ; Pieces of the wires and tissue from the pocket go to the laboratory ; The pocket is cleaned of all scar, and it is closed without anything inside
+
+## Five shortcuts that fail | g4=His heart, 3D
+err: A second course of tablets for the red scar | The first one failed because of the metal and not because of the medicine. The second one costs the weeks in which the slime walks along the wire | A scar that is red weeks after a battery change is a call to the heart rhythm team on the same day
+err: The antibiotic first, and the blood cultures in the afternoon | After one dose the bottles can stay empty, and then nobody knows which germ it is, and nobody can choose the kinder medicine | Two sets take three minutes. Only in shock do you wait for nothing
+err: Waiting until the antibiotic "has cleaned the blood" before the operation | The wire sends new bacteria every day. People who were operated on in the first days did better [cmsextr23] | Plan the operation on the first day. It does not need clean cultures. The new device does
+err: The new pacemaker in the same operation | The new metal would enter blood in which bacteria still swim, and everything would begin again | A temporary wire, then days with clean cultures, then the other side
+err: Giving vancomycin to the end, because it was started | In this germ it is the weaker medicine, and his creatinine is already 1.9 | Ask for the result of the resistance test on the second day, and change the same day
+
+? A 74-year-old man with a pacemaker for heart block has the same germ in his blood and a clump on his wire. His blood pressure is normal, and after two days of cefazolin he has no fever. He asks whether the operation is still necessary. What do you tell him? | No fever anymore | g3=His kind of heart
++ Yes, because the germs on the wire are still there || The fever shows what happens in the blood. In the slime the bacteria outlive each antibiotic, and they will return as soon as the last dose is over.
+- No, if the next blood cultures are empty as well || Empty cultures are good news about his blood, and they say nothing about the wire.
+- Only if the clump grows || A clump can also become smaller because a part of it has flown into the lungs.
+- Yes, but only the box, because the clump will dissolve || The clump hangs on the wire. The box alone would leave the worst part behind.
+
+? Two hours after the operation your patient's temporary box shows spikes at 70 a minute. He is pale, his blood pressure is 78/60 mmHg, and it falls a little further with each measurement. The veins of his neck are full. What is most likely? | Two hours afterward | g7=His heart, 3D
++ Blood in the sac around his heart || Where an old wire was freed, the wall can tear, even hours later. Full veins with a low pressure say that the heart cannot fill. Call the surgeon, and take the ultrasound to the bed.
+- The bacteria have returned to his blood || Sepsis lowers the pressure as well, but then the veins of the neck are empty.
+- The temporary wire no longer starts any beats || Then his pulse would be slow or gone. Count it. Here it is the pressure that falls while the pulse stays at 70.
+- He has lost too much fluid by sweating || In somebody who is dry you do not see the veins of the neck.
+
+# The gap
+## Two weeks with a box on the skin | c:ijpace/5=The box outside;g8p=Paced beats
+The pocket is empty and closed, and the spots in his lungs have stopped growing. His blood pressure is 112/64 mmHg at a pulse of 70, and he breathes 16 times a minute. It is the quietest time of the illness, and it is the one in which his life hangs on a wire as thin as a shoelace.
+table: What you look at | How often | Why
+row: A wide beat behind every spike | With every round | The wire can slip when he turns in bed
+row: The place where the wire enters | Once a day | Red or wet there means a new road into his blood
+row: Blood cultures | Every one to two days until they stay empty | The day of the first empty bottle is day one of his treatment
+row: Creatinine | Every day at first | 1.9 should fall. If it rises, look at the medicines first
+row: His back, his vision, his speech | Ask once a day | Germs in the blood also settle in other places
+
+## Does he still need a pacemaker at all? | x:leads/devinfect-II-V1=His 12 leads
+This question sounds strange, and it is asked in every patient before a new device is put in. Some people received theirs many years ago for a reason that no longer exists. For them, the best new device is none.
+In him the answer is easy to find. The specialist lowers the rate of the temporary box step by step for a few seconds, and watches what his own heart does. His atria send their orders, and nothing arrives. So he needs a new one.
+When? The clock does not start with the operation. It starts with the blood.
+num: 72 hours | the shortest time with empty blood cultures before new metal is put into somebody | When a valve is infected as well, the heart association advises about 14 days after the removal. His valve is thick, so his team waits the two weeks | devinf24
+
+## Which one, and where? | g9p=The new device
+The left side is scarred and was infected, so nobody goes back there. There are two good answers, and he may have a say.
+table: | New wires on the right side | A capsule without wires in the right ventricle
+row: What speaks for it | The atrium and the ventricles beat one after the other again, as they have for 11 years | No pocket, no wire through a vein, so no road for the slime
+row: What speaks against it | A new pocket, with everything that can happen in a pocket | It beats without listening to his atria, or hears them less reliably, and the thick tube in the groin is not for every patient
+row: After an infection | The usual way for decades | 3,244 people in the US received one. 4 of 100 had a problem with it, and 2 of 100 of those who had never had an infection [leadinf25]
+He receives new wires on the right side. Now his pulse is 72, his blood pressure is 122/70 mmHg, and his oxygen saturation (SpO2) is 98%.
+sum: Before | 2.7 liters a minute for each square meter × 1.8 m² = 4.9 liters a minute | The fever made his heart work, and it could not work faster than the box allowed
+sum: With the new device | 2.9 × 1.8 = 5.2 liters a minute | He has no fever, and his heart pumps more with fewer beats
+
+## The long part | blood/neut/2=White cells at work
+For the germ the operation was the turning point, and for him it is the beginning of the patient part. His antibiotic continues for weeks after the last wire has left his body, because there are still spots in his lungs and a thickened valve. There his white blood cells clean up what the medicine has killed, and this takes longer than the fever does. After an infection that has reached the blood it is usually four to six weeks [hrslead26]. It is counted from the first day with empty cultures, and not from the first dose.
+how: Cefazolin runs through a thin line in his arm, and a nurse can give it at home. His kidneys decide the dose ; Once a week blood is drawn for creatinine and blood count ; Apixaban starts again when the surgeon says that the new pocket is dry, and not earlier, because a large bruise is where an infection likes to begin ; One ultrasound after the treatment shows how well the tricuspid valve closes ; He learns to measure his temperature. A fever in the next months means blood cultures first, and only then a tablet
+
+? A woman of 77 had her infected pacemaker taken out on Monday. Her valves are healthy. On Tuesday her blood cultures still grow the germ, on Wednesday as well, and on Thursday they are empty for the first time. Her temporary wire works well. When can the new pacemaker be put in at the earliest? | Counting the days | g6=Her kind of heart
++ On Sunday, if all bottles until then stay empty || Three full days are counted from the first empty bottle. And each new bottle has to confirm it, because one empty bottle can be luck.
+- On Thursday, because the blood is clean || It is the first clean result and not yet a proof. Bacteria can come and go in waves.
+- On the day on which the last antibiotic has been given || Then she would live with a temporary wire for weeks, and a wire through the skin is a danger of its own.
+- On Wednesday, because the wire with the slime had left her body two days before || The source was gone, but the blood was not yet clean. New metal would have collected what was left.
+
+? Your patient is well, and his new pacemaker works. Before he goes home he asks: "What was it that brought the germs in? I want to know, so that it does not happen a third time." What is the most useful answer? | How it came in | g4=His heart, 3D
++ Most likely from the skin, on the day of the battery change || This is when the pocket was open. Next time he can wash with antiseptic soap, antibiotics are given just before the cut, and an envelope with antibiotics can be laid around the box.
+- They probably came from his farm, so he should stay away from animals || The germ lives on human skin. Seven weeks after an operation the pocket is a better explanation than the barn.
+- It was his fault, because he touched the scar || Blame helps nobody, and nobody can know it.
+- Nobody can say, so there is nothing to be learned from it || One never knows for certain. But the time and the place speak clearly, and there are ways to lower the risk.
+
+# Next time
+## The next battery, in about ten years | x:ins/ppm-3=A careful operation
+Each opening of a pocket is a chance for the germs. So the best protection is the operation that is not needed, and the second best is a careful one.
+num: 0.7 and 1.2 in 100 | serious infections within a year, with and without an envelope of mesh that releases two antibiotics around the box | Nearly 7,000 people whose device was replaced, repaired or enlarged. Most people never have an infection, so the envelope is meant for those with a high risk, and from now on he is one of them | envel19
+how: Ask whether the battery is really empty, or whether it can wait some months ; A dose of an antibiotic within the hour before the cut. This is the step that helps most ; Blood thinners in such a way that no large bruise appears ; The shortest operation, by somebody who does many of them ; A look at the scar after one to two weeks, by somebody who knows what it should look like
+
+## What you tell the team at the next hospital | g4=His heart, 3D
+how: "He is 78 and has complete heart block. Without pacing, hardly a beat reaches his ventricles" ; "Infected pacemaker on the left, seven weeks after a battery change. Staphylococcus aureus, not resistant, in 4 of 4 bottles" ; "Clump of 9 mm on the wire, thickened tricuspid valve, small spots in both lungs, one of them hollow" ; "Everything was taken out. New pacemaker on the right side two weeks later, with empty blood cultures" ; "Cefazolin until the date on his sheet, counted from the first empty bottle. Creatinine every week" ; "The left side is never to be used again. If he has a fever, take blood cultures before the first tablet"
+
+## His case in one minute | g1=His heart, 3D
+A farmer of 78 lives with a pacemaker, because no order passes from his atria to his ventricles. The battery is changed, and some germs from his skin stay behind in the pocket. On the metal they build a slime, and under its protection they walk along the wire into his heart. A clump grows there, and crumbs of it fly into his lungs.
+The tablets did not heal anything. They only hid the redness for some days. What helps is the order of four steps: blood cultures, the right antibiotic, everything made of metal out, and a clean wire that keeps him alive until his blood is clean. Only then does a new device go in, and on the other side.
+
+## What to take with you | g6=His heart, 3D
+why: A red scar over a device is an infected device until somebody has proven the opposite. Do not puncture it, and do not treat it with tablets. Draw blood before the first dose. Spots in both lungs and a device belong together until you know better. All of the metal has to come out, and soon, and age alone is no reason against it. Ask who makes the heart beat in between. New metal waits for clean blood, and it goes to the other side.
+
+? A 70-year-old woman with an implanted defibrillator sees her family doctor. A corner of the device shows through a hole in the skin, as small as a pea. There is no redness, she has no fever, and her blood values are normal. What does she need? | A hole as small as a pea | g5=Her kind of heart
++ The whole system has to come out soon || Metal that touches the air is covered with germs from the skin, even if nothing is red yet. Here it is still in the pocket, and that is the best moment to act.
+- A few stitches over the hole || Under the stitches the germs would be locked in with the metal.
+- An antibiotic, and a look at it in two weeks || The hole stays open during these weeks, and the slime has time to find the wires.
+- Nothing, because all values are normal || Blood values become abnormal when the germ has already left the pocket. Here the eye is earlier than the laboratory.
+
+=== heart:hypothermia | 33
+# Found at 83 °F
+@patient
+
+## Four numbers that look like dying | x:leads/hypothermia-II-V4=His 12 leads
+His pulse, his blood pressure, his breathing and his consciousness are all so low that in a warm person you would call the whole team. He needs the team as well, but for a different reason. Read each number twice, once as if he were warm, and once at 83.1 °F (28.4 °C).
+table: The number | In a warm person | In him
+row: Pulse 38 | A heart that is about to stop | The cold has slowed the clock of the heart. It is the right pulse for this temperature
+row: 9 breaths a minute | Far too few | He burns little, so he makes little carbon dioxide
+row: Blood pressure 84/50 mmHg | Shock | Low also for him. He has lost fluid during the night
+row: Glasgow Coma Scale (GCS) 10 of 15 | A badly hurt brain | A cold brain is a sleepy one. But alcohol, low sugar or a blow to the head could hide behind it
+So the cold explains most of it, and it does not explain everything. This is the difficulty with a cold person, and it is the reason why you examine him twice: now, and again when he is warm.
+
+## He needs about half | g2p=His heart in numbers
+Every degree that is lost slows all chemistry in the body, and with that the need for oxygen. In nine healthy people who were cooled on purpose, the need fell by about 5.2% for each degree Celsius [oxycool24]. Calculate what this means for him.
+sum: Degrees lost | 37.0 − 28.4 = 8.6 °C | 98.6 − 83.1 = 15.5 °F
+sum: What he no longer needs | 8.6 × 5.2 = 45% | If the line goes on like this. It was measured only down to 91 °F (33 °C)
+sum: What his heart delivers | 1.8 liters for each square meter × 1.77 m² = 3.2 liters a minute | Usual: 4 to 8. He has a little more than half
+sum: Mean arterial pressure (MAP) | (84 + 2 × 50) ÷ 3 = 61 mmHg | Usual: 70 to 105
+Need and supply have fallen together, and that is why he is still alive. A heart rate of 38 is not his problem. Whoever speeds it up does not help him, and whoever warms him does.
+
+## The first ten minutes | g1=His heart, 3D
+how: Keep him flat, and move him as if he were made of glass. Four people lift him, and nobody lets him sit up ; Speak to him before you touch him. He is a veteran with post-traumatic stress disorder (PTSD), so strange hands can frighten him, and a fight is the last thing that his heart can bear ; Cut the wet clothes off, dry him without rubbing, and cover him, the head too ; Stick the defibrillator pads on his chest and leave the monitor on, because his rhythm can break without a warning ; Measure his sugar now. It is 54 mg/dL, and his brain and his muscles both need it, so he receives dextrose into a vein, and thiamine with it ; Bring a temperature probe to his esophagus, if he can protect his airway ; Turn on the warm air, and call the nearest hospital that has a heart-lung machine
+warn: Do not rub his arms and legs, and do not put them into warm water. The cold, sour blood from there would flow back to his heart all at once.
+
+? A 68-year-old woman was found in her unheated apartment. Her core temperature is 84 °F. Her pulse is 42, her blood pressure is 98/60 mmHg, and she is drowsy. A colleague draws up atropine, because "42 is too slow". What do you say? | A pulse of 42 | g5=Her kind of heart
++ The pulse fits her temperature, so warm her || A slow pulse in a cold body is an answer to a small need. Atropine takes away the brake of the vagus nerve, and it is not this nerve that slows her but the cold in the cells themselves.
+- Give it, but only half of the dose || Half a dose aims at the same wrong place. The brake that atropine releases is not the one that holds her heart.
+- A pacing wire would be better than atropine || A wire touches the wall of a cold heart, and this touch alone can throw it into fibrillation.
+- Wait until the pulse falls below 30, and give it then || The cause would still be the cold. What should be measured in the meantime is her temperature.
+
+# A wet night
+## He stays where he is | heart/coldheart/0=A wet night
+A body makes heat as a stove does, and it loses it through the skin. In still, dry air a coat is enough to keep the balance. Rain changes this, because water carries heat away far faster than air, and wet cloth keeps nothing in. Wind takes away the thin warm layer that is left.
+Somebody who is awake gets up and goes inside. This is the best protection of all, and he lost it first. People often believe that alcohol cools the body by opening the vessels of the skin. In an experiment in cool water it did bring more blood to the fingertips, but the body did not cool faster [alcool96]. The danger is a different one: he feels no cold, he falls asleep, and he does not get up.
+
+## He shivers until the sugar is gone | heart/coldheart/1=The stove goes out
+Shivering is work without movement. The muscles pull against each other, and nearly all of it becomes heat. For some hours this stove can hold the temperature, as long as there is fuel.
+His fuel ran out early, because a liver that is busy with alcohol hardly makes any new sugar. What this does was shown in young men who had exercised for two hours and then drunk alcohol. Their blood sugar fell very low, and in the cold they did not shiver, and their temperature dropped. After sugar their muscles made heat again [coldsugar73].
+Below about 86 °F (30 °C) shivering stops in everybody. From then on the body cools like a stone.
+
+## The cold slows every gate | heart/coldheart/2=Slow gates
+Each heartbeat is made by gates in the walls of the cells. They are small machines made of protein, and the cold makes them stiff. The cells of the sinus node charge more slowly, so the pulse falls from 90 to 60 and then to 38. The signal needs 0.24 seconds to pass the AV node. And the gates that let potassium out, which end each beat, open so late that the whole pause after the QRS is stretched.
+None of this is an illness of the heart. It is a healthy heart whose chemistry runs in slow motion.
+
+## A bump appears behind each QRS | heart/coldheart/3=Where the bump is made
+Now one gate is ahead of the others. It opens at the very beginning of a beat and lets a little potassium out. In the outer layer of the heart there are many of these gates, and in the inner layer there are few. When the cold slows the strong sodium and calcium currents, the outer layer shows a deep notch, and the inner one does not. For some hundredths of a second the two layers have a different voltage, and the EKG draws this difference as a bump on the end of the QRS. Experiments on the heart wall of dogs have shown it [jcell96].
+It is called a <b>J wave</b> or an <b>Osborn wave</b>. It is high in him in the leads V3 to V6, where the electrode looks at the largest piece of outer wall.
+
+## One jolt could be enough | heart/coldheart/4=What a jolt could do
+The same difference that draws the bump makes the heart fragile. Next to cells that are ready again there are cells that still sleep, and a wave that starts at the wrong moment can run around them in circles. Then the ventricles only tremble. This is <b>ventricular fibrillation</b>, and a tube, a wire, a hard lift or a turn in bed can start it.
+num: 29 in 100 | people with a core of 82 °F (28 °C) or less whose heart was still beating when help came, and then stopped before they were warm | 182 people. A pulse below 43 was one of the warning signs, and his is 38. He is only one degree warmer than they were | hcapred24
+
+>> Put the way from the bench to the fragile heart in the right order | One night | g2=His heart, 3D
+
+? Two people are brought in after the same night. One has 90 °F and shivers so hard that her teeth chatter. The other has 84 °F and lies still. A student says: "At least one of them is calm." What is right? | One shivers, one does not | g4=A heart, 3D
++ The calm one is in greater danger || Shivering means that the body still fights and still makes heat. Somebody who has become still at 84 °F has lost this stove, and from now on all heat must come from outside.
+- Both are in the same danger, because both are below 95 °F || At 90 °F a healthy heart hardly ever stops because of the cold alone. At 84 °F it can.
+- The one who shivers needs a medicine against it at once || The shivering is her best heater. It should be allowed, unless she has a sick heart that cannot bear the work.
+- The calm one has become used to the cold || Nobody becomes used to 84 °F. The muscles are silent because they are too cold to work.
+
+? A 45-year-old man is pulled out of cold water. His friends are glad that he can talk, and they want him to walk to the car to become warm. His core temperature is 88 °F. Why is this a bad idea? | Walk to the car? | g6=His kind of heart
++ Cold blood from his legs would reach his heart || When the muscles of the legs work, their vessels open. Cold blood flows back, the core cools further although he is already on land, and the pressure can fall. He should lie flat and be carried.
+- Walking uses up oxygen that his brain needs || He breathes normally. The oxygen is not the weak point here.
+- His feet could be injured || That is possible, and it is the smaller danger. What can kill him happens in the middle of his body.
+- Warmth from muscles does not count || It does count. But the price in the first minutes is a colder heart.
+
+# Read the cold
+## A thermometer that reaches the heart | c:ng/2=Down behind the heart
+His skin is as cold as the bench. What counts is the temperature of the heart and the brain, and most thermometers cannot reach it. Many devices for the ear or the forehead do not even show values as low as his. The best place is the esophagus, because it runs directly behind the heart. A thin probe goes down through the nose, on the same way as the stomach tube in the picture.
+table: Where you measure | How close it comes | What to keep in mind
+row: Esophagus, behind the heart | Within about 0.5 °F of the blood [esotemp27] | The best place. Only in somebody who can protect his airway, or after the breathing tube is in
+row: Bladder | Close, but it lags | While he is being warmed, it shows what was true some time ago. Nobody should believe that he still cools when he does not
+row: Ear, with a soft probe | Good, if the ear is free and covered | Snow or wax in the ear makes the value too low
+row: Armpit, forehead, mouth | Useless here | They show the skin and not the heart
+One more thing is worth knowing. Consciousness is a poor thermometer. In a hospital in Budapest 30 of 100 people between 75 and 82 °F (24 and 28 °C) were wide awake [hunghyp26]. So never write "he talks, so he cannot be that cold".
+
+## His strip, line by line | x:leads/hypothermia-V3-V4=V3 and V4
+Open lead V4, and look at the end of each QRS. Where you expect a sharp corner, there is a second, rounded bump.
+table: What to look for | In him | How often in cold people
+row: J wave | Highest in V3 and V4 | In 53 of 100 [jpoint25]
+row: The pause from P to QRS (PR) | 0.24 seconds. Usual: 0.12 to 0.20 | It grows with the cold
+row: The time from QRS to the end of T (QT) | Much too long | In 49 of 100 [jpoint25]
+row: P waves | One before each beat | In 21 of 100 there are none, because the atria fibrillate [jpoint25]
+row: Fine trembling of the baseline | None | It is the shivering, and he has lost it
+These shares come from 463 people with 95 °F or less. A tempting idea is to read the temperature from the height of the bump. It does not work well. In one person the bump shrinks while he becomes warm, but between two people the height says little [osbamp15].
+
+## Look at him twice | g1=His heart, 3D
+find: His eyes | Wide pupils that hardly react | The cold alone can do this. It does not prove that his brain is lost
+find: His muscles | Stiff. He does not shiver | Below about 86 °F they no longer work as a stove. The stiffness makes it hard to open his mouth for a tube
+find: His right lung, at the bottom | Crackles, and a shadow on the X-ray | He vomited or swallowed the wrong way. If fever comes when he is warm, or if more and more oxygen is needed, this is the place
+find: His head and his neck | Look for a wound. Feel the bones | A fall from a bench can hide behind alcohol and cold. If he does not wake up as he warms, he needs a CT of his head
+find: His fingers, toes and ears | Color, blisters, hard white skin | Frozen skin is thawed last, when the core is safe
+find: Potassium | 3.4 mEq/L. Usual: 3.5 to 5.0 | A good sign. A very high value would mean that cells have died. It is watched every hour or two, and nobody hurries to fill it up, because it can rise while he is being warmed
+find: Lactate | 4.1 mmol/L. Usual: below 2 | Shivering and little blood flow have made acid. It should fall hour by hour
+find: The form for the blood gas | Measured at 98.6 °F (37 °C), and not corrected for his temperature | This is how it is read in a cold person. If it is corrected, people are ventilated in the wrong way
+
+@alike Slow, stiff and drowsy | g6=His heart, 3D
+dx: ! A cold body | Core temperature below 95 °F, bumps behind the QRS, and everything slow in step with the cold | It gets better with each degree
+dx: A thyroid that has failed for a long time | A swollen face, dry skin, a scar on the neck or tablets that ran out, and a cold body in a warm room | Too little thyroid hormone, so the stove burns low
+dx: Low blood sugar | The meter shows it in ten seconds, and dextrose wakes the person up | The brain has no fuel
+dx: An opioid | Tiny pupils, and the breathing is the slowest of all | Naloxone brings the breath back
+dx: Blood in the head | One side is weaker, one pupil is wider, or a wound on the scalp | The pressure on the brain, and it does not get better with warmth
+settle: Ask how the person was found, and measure the core and the sugar. Then ask once more at 90 °F. Whatever has not become better until then has another cause.
+
+? A 59-year-old man is found in the snow. He does not answer, you feel no pulse at his neck, and his pupils are wide. His core temperature is 79 °F. Somebody says: "He is dead. Look at his eyes." What do you do first? | Wide eyes at 79 °F | g3=His kind of heart
++ Look for breath and pulse for up to a minute || At 79 °F a heart can beat ten times a minute and so weakly that fingers miss it. So you take more time than usual, use the monitor and the ultrasound, and if you find nothing, you start chest compressions.
+- Agree, because wide pupils prove it || In the cold, wide pupils prove nothing. People with such eyes have gone home later.
+- Shake him hard, and shout at him || A hard shake can stop a heart that was still beating.
+- Warm his hands and feet first, and then decide || This would send cold blood to his heart, and it would lose the minutes in which he needs compressions.
+
+? An 82-year-old woman lives alone. In October her neighbor finds her on the kitchen floor, and her core temperature is 90 °F. The apartment has 66 °F. Her son says: "It was never that cold in there. The thermometer must be wrong." What is true? | On the kitchen floor | g5=Her kind of heart
++ It can be right, and now you look for the illness behind it || In Japan 73 of 100 cold people were found indoors, and in half of all an illness was the cause [japhyp21]. Somebody who lies on a tiled floor after a stroke, a fall or with an infection loses more heat than she makes.
+- He is right. Indoors nobody becomes that cold || This belief costs time. Old people have little muscle, and a floor draws heat out for hours.
+- It can be right, and then the cold is the whole explanation || At 66 °F a healthy person does not cool down. Something stopped her from getting up or from making heat.
+- It does not matter, because she will be warmed in any case || It matters. If it is an infection, she needs antibiotics in the first hour, and not only a blanket.
+
+# Warm him gently
+## Three ways to bring heat in | g3=His heart, 3D
+Which way is right depends on one question: does his heart still pump enough? It does, with a mean arterial pressure (MAP) of 61 mmHg, and so the gentlest way that works is the best.
+table: The way | How it works | For whom
+row: His own heat, kept in (passive) | Dry blankets, a cap, a warm room | For people who shiver. He makes too little heat of his own
+row: Warm air over the chest and belly (active, from outside) | A paper blanket that is blown full of warm air. Moist, warm oxygen and warm fluid help a little | For him. It needs no needle near his heart
+row: Warm water in a catheter, or dialysis (active, from inside) | A wire or a tube in a large vein | When the temperature does not rise. It can bring bleeding, clots and infection
+row: Heart-lung machine (ECMO) | All of his blood is warmed outside the body, and the machine pumps for him | When the heart has stopped, or stops being enough
+num: 33 of 36 | people of 82 °F (28 °C) or less who became warm with warm air, warm infusions and warm, moist breath alone | In half of them the circulation was unstable before. But 42 of 100 died later in the hospital, mostly of their other illnesses. So the cold is often the smaller part of the problem | vienwarm02
+Yet his blood pressure is below 90 mmHg, he is over 65, and he is below 86 °F (30 °C). Each of these is a reason to treat him in a hospital that has a heart-lung machine [hypoup22], before he needs it and not after.
+
+## How long will it take? | heart/coldheart/5=Warm air
+The people in the Vienna study gained about 2 °F (1.1 °C) in an hour. With this you can plan his night.
+sum: To 95 °F (35 °C) | 35.0 − 28.4 = 6.6 °C, and 6.6 ÷ 1.1 = 6 hours | This is the time in which nobody transports him without need
+sum: To 86 °F (30 °C) | 1.6 ÷ 1.1 = about 1.5 hours | From here on the danger of fibrillation becomes much smaller
+sum: One liter of warm fluid | (40 − 28.4) ÷ 64.5 = 0.2 °C | 104 °F (40 °C) warm, mixed into a body of 63.5 kg, as if he were made of water
+The last line surprises many people. Warm fluid hardly warms anybody. It is warmed so that it does not cool him, and it is given because his vessels are empty.
+
+## When the vessels open | vascular/starling/0=Vessels (example)
+In the cold his body had closed the vessels of the skin. It also let the kidneys make a lot of urine, because so much blood was crowded in the middle. Now the warm air opens the skin, the space becomes larger, and there is too little blood to fill it. So his blood pressure can fall just when his temperature rises. This is often called <b>rewarming shock</b>, and you can prevent it.
+how: Warm the chest and the belly first, and leave the arms and legs for later ; Give warmed fluid in portions of 250 to 500 mL, and look at the pressure after each. The people in Vienna needed almost 5 liters in ten hours [vienwarm02] ; Aim at a mean arterial pressure (MAP) of about 60 to 65 mmHg ; Let his temperature rise, and do not chase the pulse. It rises by itself, by a few beats with each degree ; Measure potassium, sugar and lactate every one to two hours. Insulin hardly works in the cold, so a high sugar now is left alone. It would fall too far later
+
+## Medicines that wait inside him | x:mol/b1ar-1~cold=The seat of a medicine
+In a cold body a medicine finds its seat badly, and the liver does not break it down. If you give a dose, nothing happens. If you give it again, and again, nothing happens either. Then he becomes warm, and all doses work at the same moment.
+For this reason slow beats and a low pressure are treated with warmth and volume, and not with atropine, pacing or repeated doses of other medicines [hypoup22]. If his atria fibrillate on the way up, this usually ends by itself at a higher temperature. Write each dose with its time and with his temperature at that moment.
+
+## If his heart stops | c:ecmo/4=The machine
+You hope that it does not happen, and you prepare for it. Almost everything is as usual, and three things are different.
+table: The step | In a warm person | In him, below 86 °F (30 °C)
+row: Chest compressions | At once | At once, and for hours if needed. A machine can do them on the way
+row: Shock for ventricular fibrillation | Every two minutes | Once. If it does not help, the next one waits until 86 °F [specarr25]
+row: Epinephrine | Every 3 to 5 minutes | It can wait until 86 °F [specarr25]
+row: Heart-lung machine | For a few | The best way to warm him, at 2.7 to 9 °F (1.5 to 5 °C) in an hour [specarr25]
+row: When does the team stop? | When nothing helps | Not before he is warm, unless an injury or a very high potassium shows that there is no hope
+num: 73 in 100 | people who survived when their cold heart stopped in front of others, and 89 of 100 survivors had a good brain | 210 people, collected from many reports. Reports like to tell of good endings, so the true number may be lower | resccol19
+This is the sense of an old sentence: nobody is dead until they are warm and dead. The cold that stops the heart has protected the brain.
+
+## Mistakes with a cold man | g4=His heart, 3D
+err: Pulling him onto the CT table with one strong tug | His pulse is 38, and a jolt can start ventricular fibrillation | Flat, slowly, with enough hands. Ask for each journey whether it can wait until 86 °F
+err: A catheter through the neck "to warm him faster" | Its wire touches the right ventricle, the most dangerous place to touch | A vein in the arm, or in the groin if it must be a large one
+err: Believing that alcohol explains a score of 10 | Then nobody measures the sugar, and nobody looks at the head | Sugar at once. A CT of the head if he does not wake up with the warmth
+err: Warming the legs first, because they are so cold | The vessels there open, the pressure falls, and cold blood reaches the heart | Chest and belly. The legs follow by themselves
+err: Stopping when he has 95 °F | The heat flows on into cold legs, and the core can sink again | Keep him covered, and measure for some hours more
+
+? A 52-year-old woman has been lying under warm air for an hour. Her core temperature has risen from 82 to 84 °F, and her blood pressure has fallen from 96/60 to 78/44 mmHg. Her rhythm is regular at 46 a minute. What is the most likely reason? | Warmer, and worse | g6=Her kind of heart
++ Her vessels have opened too fast for her blood || This is what you expect when a cold person becomes warm. She needs warmed fluid now, and the warming goes on.
+- The warm air has burned her skin || Burns are possible when hot packs touch cold skin. They do not lower the pressure within an hour.
+- Her heart is too slow and needs a pacing wire || 46 a minute is the right pulse for 84 °F. The wire would bring the danger that she does not have yet.
+- The warming is a mistake and must stop || Then she would stay in the zone in which her heart can stop. The direction is right.
+
+? During a transfer your patient's monitor shows ventricular fibrillation. His core temperature is 82 °F. He has received one shock, and nothing has changed. What comes now? | One shock, no change | g4=His heart, 3D
++ Compressions without a break, and warmth as fast as possible || A cold heart often does not answer to a shock, and each further one only injures it. Now the blood has to be moved by hands or by a machine until he reaches a heart-lung machine, or 86 °F.
+- A shock every two minutes, as usual || This is right in a warm person. In him the American guideline advises waiting with the next one until 86 °F.
+- Epinephrine every three minutes || It hardly works at 82 °F, and the doses collect until he is warm.
+- Stop, because a shock that fails means that the heart is dead || It means that the heart is cold.
+
+# Warm is not healthy
+## About seven hours later | x:leads/hypothermia~after-II-V4=Warm again
+He is at 96 °F, the bumps behind his QRS have gone, and he is awake. Compare him with the man from the bench.
+table: The number | At 83.1 °F | At 96 °F
+row: Pulse | 38 | 76
+row: Blood pressure, with the mean arterial pressure (MAP) | 84/50 mmHg, MAP 61 | 110/66 mmHg, MAP 81
+row: Breaths, oxygen saturation (SpO2) | 9 a minute, 90% | 14 a minute, 96%
+row: Blood in one minute | 1.8 × 1.77 = 3.2 liters | 2.6 × 1.77 = 4.6 liters
+row: Blood in one beat | 3.2 liters ÷ 38 = 84 mL | 4.6 liters ÷ 76 = 61 mL
+Look at the last line. The cold heart threw out more with each beat than the warm one, because it had so much time to fill. Nobody gave him a medicine for his heart, no wire was placed and no shock was given. The whole treatment of the heart was warmth.
+
+## If he had stayed cold | endocrine/thyroid/1=A healthy thyroid
+Most people gain one or two degrees in an hour. If the line on the chart lies flat although the warm air runs, something is missing that makes heat, or something uses it up. In him there are three candidates.
+table: What you think of | Why in him | What you do
+row: His thyroid | He had run out of levothyroxine | Measure the thyroid hormones. If he stays cold and sleepy, hydrocortisone is given first and then thyroid hormone, into a vein
+row: An infection | Crackles and a shadow at the bottom of his right lung | Blood cultures and antibiotics, if the shadow grows or if his pressure stays low
+row: His sugar | 54 mg/dL at the start, and alcohol still blocks the liver | Measure it every hour until he eats
+In Japan, half of all cold people had an illness behind the cold [japhyp21]. A temperature that does not rise is often its first sign.
+
+## Is he shivering, or is it something else? | brain-sim/seizure-syn/1=Nerves without a brake
+At 91 °F he begins to shiver. This is good news, because his own stove is burning again. But suppose that on the next day his hands tremble once more, that he sweats, that his pulse is fast, and that he sees a dog beside the bed that is not there.
+Then it is not the cold any more. He is used to alcohol, and now his brain is without it. The brake that alcohol put on his nerves is gone, and everything fires at once (<b>alcohol withdrawal</b>). It begins within the first day or two, and without treatment it can end in seizures.
+how: Ask early how much he drinks and whether he has ever had a seizure without alcohol ; Use the withdrawal score of your hospital from the first evening on ; A benzodiazepine, in a dose that follows the score. In the cold body of the first night it would only have collected, and now it works ; Thiamine every day, into a vein at first, because its lack harms the brain for good ; Good light, one familiar face, and his name. A man with post-traumatic stress disorder (PTSD) who sees things needs calm more than a belt
+
+## Where does he sleep tomorrow? | g5=His heart, 3D
+You can heal the cold in seven hours and lose him within a week. So this page belongs to the treatment.
+num: 72 in 100 | cold injuries and deaths of people without a home that happened when the night was not even very cold, warmer than 5 °F (−15 °C) | 97 events in Toronto in 12 years. Shelters that open only on the coldest nights miss most of them | toronto19
+num: 1.1 times the odds | with every millimeter of rain or snow | Wet is a danger of its own, and it rained on him | toronto19
+how: Call the social worker while he is still being warmed, not on the morning on which he goes ; The Department of Veterans Affairs has a line for veterans without a home, 877-424-3838. It is open day and night, and you may call together with him ; Give him his levothyroxine into the hand, with enough for weeks, and a place where he can have it filled again ; Offer him help with alcohol, as you would offer it for any other illness, and without a lecture ; Dry clothes, dry shoes and a cap go with him. Ask for them on the ward
+
+## What you hand over | g2=His heart, 3D
+how: "71 years old, found on a bench in freezing rain. Core temperature 83.1 °F in the esophagus, now 96 °F after seven hours of warm air" ; "He had a pulse of 38 with J waves and a long QT. Both are gone. No shock, no compressions" ; "Sugar 54 at the start. He has received dextrose and thiamine, and sugar is measured every hour" ; "Alcohol 210 mg/dL on arrival. He can start to withdraw from tonight on" ; "Shadow at the bottom of his right lung. Temperature and oxygen every two hours" ; "His thyroid hormones are in the laboratory. He had no tablets for weeks" ; "He has PTSD. Say your name before you touch him. The social worker comes at ten"
+
+? A 64-year-old man has been under warm air for five hours. His core temperature was 85 °F, and it is 86 °F now. Blood has been drawn, he receives warm fluid, and his heart beats regularly. What is the best next thought? | One degree in five hours | g7=His kind of heart
++ Something in him makes no heat, or an infection is at work || One or two degrees in an hour would be usual. Look for an infection, for a failed thyroid or adrenal gland and for low sugar, and think of warming him from the inside.
+- The blanket is enough, and older people simply need two days || Each hour in this zone is an hour in which his heart can stop.
+- The thermometer must be broken || Check it once against a second place. If both agree, it is he who does not become warm.
+- Hot water bottles on his skin would help faster || On cold skin with little blood flow they burn, and they bring hardly any heat to the core.
+
+? A 60-year-old woman was found in wet clothes on a windy night, and she was at 85 °F. Her sister asks: "How can this be? It was 40 °F outside, it was not even freezing." What is the best answer? | Not even freezing | g2=Her kind of heart
++ Nobody needs frost for this, only wet clothes, wind and time || Water carries heat away far faster than dry air, and she did not move. In Toronto most such events happened on nights that were not extremely cold.
+- She must have been lying there for several days || A night is enough when somebody is wet and lies still.
+- Alcohol makes the blood freeze later, so nobody noticed || Nobody has said that she drank, and alcohol in the blood has nothing to do with freezing.
+- The thermometer in the hospital was surely wrong || It is checked with a second place, and then it is believed. A surprising number is not a wrong one.
+
+# Remember
+## His case in one minute | g3=His heart, 3D
+A man of 71 falls asleep in the rain. He shivers until his sugar is gone, and then he cools to 83.1 °F. Everything in him runs in slow motion, and his heart beats 38 times a minute, which is enough for half of the usual need. The bumps behind his QRS show how unevenly the cold has slowed the wall of his heart, and that one jolt could turn his slow rhythm into a tremble.
+The team does three things, and it leaves many others undone. It moves him gently, it gives him sugar and volume, and it warms his chest with air for seven hours. His pulse, his pressure and his EKG heal by themselves. What remains is what made him cold: alcohol, tablets that had run out, and no door to close behind him.
+
+## What to take with you | g1=His heart, 3D
+why: In a cold person ask of every number whether it fits the temperature. A slow pulse does, and it needs no atropine and no wire. A low sugar does not, and it needs sugar at once. Measure in the esophagus, not in the armpit. Move him as if he were made of glass. Warm the chest first, and expect the pressure to fall when the vessels open. Below 86 °F give one shock, keep epinephrine for later, and go on with compressions. Nobody is dead until they are warm and dead. And whoever does not become warm has an illness behind the cold.
+
+? A 30-year-old skier was buried in snow and found after two hours. Her heart stopped in the helicopter, in front of the crew. Her core temperature is 75 °F, and compressions are going on. The nearest emergency room is 15 minutes away, and a hospital with a heart-lung machine is 50 minutes away. Where does she belong? | Fifteen or fifty minutes | g3=Her kind of heart
++ In the far one, with compressions all the way || The cold that stopped her heart protects her brain. People like her have survived hours of compressions, if at the end somebody could warm their blood from the inside.
+- In the nearest one, because every minute counts || Every minute would count in a warm person. There nobody could warm her fast enough, and she would have to travel once more.
+- Nowhere, because nobody survives two hours in the snow || Some do, when they had air to breathe. Her heart was still beating when she was found.
+- In the nearest one, until she has reached 86 °F under warm air || Warm air needs blood that flows through the skin. With compressions alone this would take far too long.
