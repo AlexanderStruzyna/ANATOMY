@@ -2125,3 +2125,36 @@ griefcbt26 | Talking therapy for lasting grief in older adults, trial (JAMA Psyc
 widow14 | Deaths after losing a partner in the US (J Public Health 2014) | https://pubmed.ncbi.nlm.nih.gov/24167198/
 phelab26 | Phenylephrine injection, US label (Biorphen), 2026 | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2f715e4e-b269-b935-d2c9-003cb29770be
 sertlab26 | Sertraline tablets, US label, 2026 | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a7854be8-c5c0-47e3-9b7f-a5134393045c
+ppcsem25 | Seminar: peripartum cardiomyopathy (Lancet 2025) | https://pubmed.ncbi.nlm.nih.gov/41173010/
+ppcipac15 | McNamara, IPAC study, 100 women in North America (J Am Coll Cardiol 2015) | https://pubmed.ncbi.nlm.nih.gov/26293760/
+ppceorp20 | Sliwa, 739 women in 49 countries, 6 months (Eur Heart J 2020) | https://pubmed.ncbi.nlm.nih.gov/32840318/
+ppcyear24 | The same registry after one year (Eur J Heart Fail 2024) | https://pubmed.ncbi.nlm.nih.gov/37823238/
+ppcpel26 | PELICANS, the long way after the birth (JACC Adv 2026) | https://pubmed.ncbi.nlm.nih.gov/43019967/
+ppcearly20 | Lewey, why an early diagnosis matters (Hypertension 2020) | https://pubmed.ncbi.nlm.nih.gov/31707840/
+ppcrace24 | Race, high blood pressure and recovery (Am Heart J 2024) | https://pubmed.ncbi.nlm.nih.gov/38996860/
+ppcplace24 | Peripartum cardiomyopathy and where people live (J Am Heart Assoc 2024) | https://pubmed.ncbi.nlm.nih.gov/39450746/
+ppccal15 | Hameed, 64 mothers in California (Am J Obstet Gynecol 2015) | https://pubmed.ncbi.nlm.nih.gov/25979616/
+ppcbromo17 | Bromocriptine for 1 or 8 weeks, 63 women (Eur Heart J 2017) | https://pubmed.ncbi.nlm.nih.gov/28934837/
+ppcbreg25 | Bromocriptine in the worldwide registry (Eur Heart J 2025) | https://pubmed.ncbi.nlm.nih.gov/39221911/
+ppcbmeta25 | Bromocriptine, all studies together (ESC Heart Fail 2025) | https://pubmed.ncbi.nlm.nih.gov/41213878/
+ppcrebirth26 | Plan of the REBIRTH trial (JACC Heart Fail 2026) | https://pubmed.ncbi.nlm.nih.gov/42911149/
+stopmilk15 | Bromocriptine to stop milk, serious side effects (BJOG 2015) | https://pubmed.ncbi.nlm.nih.gov/25761676/
+milkace25 | Safety of medicines in breastfeeding (Kidney Int Rep 2025) | https://pubmed.ncbi.nlm.nih.gov/40677356/
+milkheart25 | Heart medicines in breastfeeding (Am Heart J Plus 2025) | https://pubmed.ncbi.nlm.nih.gov/40496474/
+ppccare23 | Carlson, risks, diagnosis and care (J Multidiscip Healthc 2023) | https://pubmed.ncbi.nlm.nih.gov/37163197/
+ppcagain26 | Another pregnancy after this illness, 266 women (Eur J Heart Fail 2026) | https://pubmed.ncbi.nlm.nih.gov/41795865/
+prolac07 | Hilfiker-Kleiner, the cut milk hormone (Cell 2007) | https://pubmed.ncbi.nlm.nih.gov/17289576/
+sflt12 | Patten, two placentas and a heart without vessels (Nature 2012) | https://pubmed.ncbi.nlm.nih.gov/22596155/
+preecppc13 | Preeclampsia and peripartum cardiomyopathy (J Am Coll Cardiol 2013) | https://pubmed.ncbi.nlm.nih.gov/24013055/
+output16 | How much the heart pumps in pregnancy (Heart 2016) | https://pubmed.ncbi.nlm.nih.gov/26794234/
+ttnppc16 | Ware, genes in peripartum cardiomyopathy (N Engl J Med 2016) | https://pubmed.ncbi.nlm.nih.gov/26735901/
+twinsppc25 | Twins and the risk, 11 studies (BMC Cardiovasc Disord 2025) | https://pubmed.ncbi.nlm.nih.gov/41162871/
+ppcmilk24 | Breastfeeding with this illness (Int Breastfeed J 2024) | https://pubmed.ncbi.nlm.nih.gov/39472928/
+ppcdep17 | Depression in women with this illness (Heart Lung 2017) | https://pubmed.ncbi.nlm.nih.gov/28583376/
+usmec24 | U.S. Medical Eligibility Criteria for Contraceptive Use (CDC 2024) | https://pubmed.ncbi.nlm.nih.gov/39106314/
+matheart26 | Mothers who die of heart disease (Obstet Gynecol 2026) | https://pubmed.ncbi.nlm.nih.gov/41990333/
+bnpbirth17 | The stretch hormone after a healthy birth, 773 women (Int J Cardiol 2017) | https://pubmed.ncbi.nlm.nih.gov/27888752/
+bromolab26 | U.S. label: bromocriptine | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=72d8eefe-c066-41b6-8922-9586f1cf47a1
+enallab26 | U.S. label: enalapril | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=91b3eb63-198c-4b74-a755-c5e9758ceb75
+hearher26 | CDC, Hear Her: urgent warning signs in the year after a birth | https://www.cdc.gov/hearher/maternal-warning-signs/index.html
+momhelp26 | National Maternal Mental Health Hotline (HRSA) | https://mchb.hrsa.gov/programs-impact/national-maternal-mental-health-hotline
