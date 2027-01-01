@@ -943,3 +943,17 @@ No clinician has reviewed these pages. Points without a source that was read:
 - Plan: ultrasound after 6 weeks, 3, 6 and 12 months, potassium one week after each dose, visit within one to two weeks: ours, close to the usual practice.
 - The two questions about mood are the usual short screen (PHQ-2), in our own words.
 - In the alike table: "hemoglobin often below 7" and "160/110 or more": common teaching.
+
+## heart:amyloid (78-year-old man, retired postal carrier, V142I transthyretin), PR 760, 2027-01-01
+- Height, weight and body surface (5 ft 10 in, 165 lb, 1.93 m²), the chamber width of 4.2 cm and the ejection fraction of 55% are ours. The full volume (about 80 mL) and the beat of 44 mL follow from them.
+- "Each beat stays at 44 mL" at any pulse: simplified on purpose, to explain why slowing him is risky. A very fast pulse would also shorten his filling.
+- Neck veins that rise when he breathes in, flat balls of the thumbs and the torn tendon near the shoulder: typical findings, added by us.
+- "Water tablets: about one pound a day": ours, no source.
+- Spironolactone and SGLT2 inhibitors: looking back into records only; the 2026 ACC guidance names them as helpful (abstract read, full text not open to us).
+- Lisinopril and sacubitril-valsartan are shown as harmful for him, because his pressure is 96/62 without tablets.
+- Apixaban stays at the full dose (one of three criteria is close, none is met). Please check.
+- Pacing of both ventricles or of the cable instead of the right ventricle alone: common expert view, no source in the lesson.
+- Recorder and EKG every six months, ultrasound once a year, blood tests every three months: ours.
+- Genetic talk: "a life insurance may ask about it" and "check some years before the age of 63": common counseling, no source.
+- Cost: list price at the start (225,000 dollars), Medicare limit for 2027 (2,400 dollars) from Medicare.gov as shown in the search result.
+- No mention of digoxin in this lesson.

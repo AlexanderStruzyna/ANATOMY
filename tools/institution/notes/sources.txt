@@ -2158,3 +2158,28 @@ bromolab26 | U.S. label: bromocriptine | https://dailymed.nlm.nih.gov/dailymed/d
 enallab26 | U.S. label: enalapril | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=91b3eb63-198c-4b74-a755-c5e9758ceb75
 hearher26 | CDC, Hear Her: urgent warning signs in the year after a birth | https://www.cdc.gov/hearher/maternal-warning-signs/index.html
 momhelp26 | National Maternal Mental Health Hotline (HRSA) | https://mchb.hrsa.gov/programs-impact/national-maternal-mental-health-hotline
+attrjama24 | Ruberg and Maurer, review of this illness (JAMA 2024) | https://pubmed.ncbi.nlm.nih.gov/38441582/
+attracc26 | ACC clinical guidance on transthyretin amyloid (J Am Coll Cardiol 2026) | https://pubmed.ncbi.nlm.nih.gov/41171219/
+attrlong19 | Lane, the long way to the diagnosis (Circulation 2019) | https://pubmed.ncbi.nlm.nih.gov/31109193/
+wristheart19 | Wrist surgery and later amyloid and heart failure (J Am Coll Cardiol 2019) | https://pubmed.ncbi.nlm.nih.gov/31272537/
+scanmp25 | SCAN-MP, older Black and Hispanic people with heart failure (JAMA Cardiol 2025) | https://pubmed.ncbi.nlm.nih.gov/40928765/
+geneheart24 | Selvaraj, what the gene V142I does to hearts (JAMA 2024) | https://pubmed.ncbi.nlm.nih.gov/38734952/
+generisk25 | V142I and the other risks of the heart (JACC Heart Fail 2025) | https://pubmed.ncbi.nlm.nih.gov/39520444/
+bonescan16 | Gillmore, a bone scan instead of a biopsy (Circulation 2016) | https://pubmed.ncbi.nlm.nih.gov/27143678/
+cherry12 | Phelan, the tip that still squeezes (Heart 2012) | https://pubmed.ncbi.nlm.nih.gov/22865865/
+amyimage20 | How to image an amyloid heart (JACC Cardiovasc Imaging 2020) | https://pubmed.ncbi.nlm.nih.gov/31607664/
+daraal21 | ANDROMEDA, daratumumab in light-chain amyloid (N Engl J Med 2021) | https://pubmed.ncbi.nlm.nih.gov/34192431/
+attract18 | ATTR-ACT, tafamidis against placebo (N Engl J Med 2018) | https://pubmed.ncbi.nlm.nih.gov/30145929/
+acora25 | ATTRibute-CM, acoramidis against placebo (J Am Coll Cardiol 2025) | https://pubmed.ncbi.nlm.nih.gov/40074465/
+helios25 | HELIOS-B, vutrisiran against placebo (N Engl J Med 2025) | https://pubmed.ncbi.nlm.nih.gov/39213194/
+silence26 | Two trials of gene silencers together (JAMA 2026) | https://pubmed.ncbi.nlm.nih.gov/42669065/
+attrhf23 | Ioannou, heart failure tablets in 2,371 people (Eur Heart J 2023) | https://pubmed.ncbi.nlm.nih.gov/37216684/
+attrsglt24 | SGLT2 inhibitors in this illness (J Am Coll Cardiol 2024) | https://pubmed.ncbi.nlm.nih.gov/38866445/
+waterdose20 | Cheng, dose of water tablets and survival (JACC CardioOncol 2020) | https://pubmed.ncbi.nlm.nih.gov/33073249/
+attrclot25 | Clots in the atrium in spite of a blood thinner (IJC Heart Vasc 2025) | https://pubmed.ncbi.nlm.nih.gov/41127850/
+attrblock20 | Blocked wiring in this illness (Am J Cardiol 2020) | https://pubmed.ncbi.nlm.nih.gov/32650908/
+tafcost20 | Kazi, what tafamidis costs (Circulation 2020) | https://pubmed.ncbi.nlm.nih.gov/32078382/
+tafalab26 | U.S. label: tafamidis (Vyndamax) | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1b4121ee-a733-4456-a917-be2603477839
+acoralab26 | U.S. label: acoramidis (Attruby) | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=913552ef-875d-4cb7-bf05-a7d20a394c38
+vutrilab25 | U.S. label: vutrisiran (Amvuttra) | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8db0facb-81b6-4006-9239-27dc6409c5d3
+medicare27 | Medicare.gov, what Part D costs | https://www.medicare.gov/health-drug-plans/part-d/basics/costs
