@@ -3257,6 +3257,8 @@ S.push({id: 'silentnerve', sim: 'heart', lv: 'Cell', title: 'The nerve ending th
       cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lp = (a, b, u) => a + (b - a) * u, beats = [],
       sh = (a, b) => G.narrow ? b : a, NRV = '#f0e2b4', SYN = '#c86ab0', NE = '#8fd0ff', MID = '#6cf09a';
     G.bg('#131820', '#05060a');
+    // on a narrow frame only two or three labels are left, so they are written larger
+    const LB = (x, y, t, lx, ly, o = {}) => G.label(x, y, t, lx, ly, G.clean ? Object.assign({}, o, {fs: (o.fs || 15) * 1.32}) : o);
 
     if (n === 0) {   // ---- lying flat, and the blood spread along him
       c.fillStyle = '#2a3240'; c.beginPath(); c.roundRect(34, 232, 560, 34, 10); c.fill();   // the bed
@@ -3317,7 +3319,7 @@ S.push({id: 'silentnerve', sim: 'heart', lv: 'Cell', title: 'The nerve ending th
         G.text(432, 420, sh('STANDING, AFTER ONE MINUTE', 'AFTER ONE MINUTE'), {fs: 12, col: '#9fb3c2', raw: 1});
         G.text(432, 476, '104/60', {fs: 30, col: rd, raw: 1});
         G.text(432, 514, sh('and his vision grays', 'vision grays'), {fs: 14, col: am, raw: 1}); }
-      G.label(158, 268, sh('Most of it waits in the veins of the belly', 'Most of it in the belly'), 170, 596 - 28, {fs: 14, col: '#c86a8a'});
+      LB(158, 268, sh('Most of it waits in the veins of the belly', 'Most of it in the belly'), 170, 596 - 28, {fs: 14, col: '#c86a8a'});
     } else if (n === 2) {   // ---- the order is written, and sent
       c.fillStyle = '#c8a890'; c.beginPath(); c.ellipse(118, 112, 64, 50, -.16, 0, T); c.fill();
       c.fillStyle = '#b89480'; c.beginPath(); c.roundRect(90, 142, 52, 74, 18); c.fill();
@@ -3384,8 +3386,8 @@ S.push({id: 'silentnerve', sim: 'heart', lv: 'Cell', title: 'The nerve ending th
         if (plug) { c.fillStyle = '#7fb0ff'; c.beginPath(); c.roundRect(x - 11, 348, 22, 22, 7); c.fill();
           c.strokeStyle = '#cfe4ff'; c.lineWidth = 1.6; c.stroke(); } }
       G.text(396, 468, sh('The muscle stays long: the vessel stays wide', 'It stays long: the vessel stays wide'), {fs: 15, col: rd, w: 330});
-      G.label(120, 170, sh('Clumps of alpha-synuclein fill the ending', 'Alpha-synuclein clumps'), 210, 64, {fs: 14, col: SYN});
-      G.label(250, 236, sh('Hardly any norepinephrine left to send', 'Almost nothing left to send'), 300, 330, {fs: 13, col: NE});
+      LB(120, 170, sh('Clumps of alpha-synuclein fill the ending', 'Alpha-synuclein clumps'), 210, 64, {fs: 14, col: SYN});
+      LB(250, 236, sh('Hardly any norepinephrine left to send', 'Almost nothing left to send'), 300, 330, {fs: 13, col: NE});
       G.label2(200, 356, 'Alpha-1 receptors, some plugged by tamsulosin', 330, 560, {fs: 13, col: '#7fb0ff'});
     } else if (n === 4) {   // ---- the heart: normal muscle, too little in it, and its own nerves quiet
       const ph = (G.t * 82 / 60) % 1, sq = ph < .34 ? Math.sin(ph / .34 * Math.PI) : 0;
@@ -3454,7 +3456,7 @@ S.push({id: 'silentnerve', sim: 'heart', lv: 'Cell', title: 'The nerve ending th
         G.text(524, 452, 'STANDING', {fs: 12, col: '#9fb3c2', raw: 1});
         G.text(524, 496, '122/72', {fs: 24, col: g1, raw: 1});
         G.text(524, 532, 'pulse 78', {fs: 16, col: g1, raw: 1}); }
-      G.label(216, 284, sh('Midodrine sits where the signal should have landed', 'Midodrine sits on the receptor'), 230, 92, {fs: 14, col: MID});
+      LB(216, 284, sh('Midodrine sits where the signal should have landed', 'Midodrine sits on the receptor'), 230, 92, {fs: 14, col: MID});
       G.label2(160, 200, 'The tamsulosin plugs are gone', 150, 156, {fs: 13, col: '#7fb0ff'});
     }
     // ---------------------------------------------------------------- the strip
@@ -3489,6 +3491,8 @@ S.push({id: 'hourglass', sim: 'heart', lv: 'Organ', title: 'Too little in the gl
       cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lp = (a, b, u) => a + (b - a) * u, beats = [],
       sh = (a, b) => G.narrow ? b : a, BL = '#9e1f2c', NE = '#8fd0ff', VN = '#5a3a7a';
     G.bg('#131820', '#05060a');
+    // on a narrow frame only two or three labels are left, so they are written larger
+    const LB = (x, y, t, lx, ly, o = {}) => G.label(x, y, t, lx, ly, G.clean ? Object.assign({}, o, {fs: (o.fs || 15) * 1.32}) : o);
     const glass = (x, top, w, h, fill, name, sub, col) => {   // a glass of blood, for what her veins hold
       c.fillStyle = 'rgba(180,210,230,.08)'; c.beginPath(); c.roundRect(x - w / 2, top, w, h, 12); c.fill();
       const fh = h * fill;
@@ -3560,7 +3564,7 @@ S.push({id: 'hourglass', sim: 'heart', lv: 'Organ', title: 'Too little in the gl
         G.text(533, 332, 'LYING FLAT', {fs: 12, col: '#9fb3c2', raw: 1});
         G.text(533, 376, '114/70', {fs: 22, col: '#cfdbe4', raw: 1});
         G.text(533, 410, 'pulse 76', {fs: 16, col: '#cfdbe4', raw: 1}); }
-      G.label(275, 370, sh('About 14 percent less blood in her veins', '14 percent less'), 300, 560, {fs: 15, col: '#ff9a8a'});
+      LB(275, 370, sh('About 14 percent less blood in her veins', '14 percent less'), 300, 560, {fs: 15, col: '#ff9a8a'});
     } else if (n === 1) {   // ---- both standing
       const u = cl((since - .5) / 2.6);
       lady(150, 150, .82, 0, u > .5, 1); lady(430, 150, .82, 1, 0, 0);
@@ -3573,7 +3577,7 @@ S.push({id: 'hourglass', sim: 'heart', lv: 'Organ', title: 'Too little in the gl
         c.strokeStyle = 'rgba(255,122,106,.5)'; c.lineWidth = 1.4; c.stroke(); G.taken(208, 500, 208, 92);
         G.text(312, 536, 'AFTER TWO MINUTES UP', {fs: 12, col: '#9fb3c2', raw: 1});
         G.text(312, 572, '112 a minute, 112/74', {fs: 17, col: rd, raw: 1}); }
-      G.label(124, 424, sh('Purple feet: the blood stays down', 'Purple feet'), 110, 74, {fs: 14, col: '#c09ae0'});
+      LB(124, 424, sh('Purple feet: the blood stays down', 'Purple feet'), 110, 74, {fs: 14, col: '#c09ae0'});
       G.label2(430, 150, 'A healthy woman her size', 470, 74, {fs: 13, col: '#8fd0ff'});
     } else if (n === 2) {   // ---- the small strong ventricle
       const ph = (G.t * 124 / 60) % 1, sq = ph < .38 ? Math.sin(ph / .38 * Math.PI) : 0;
@@ -3594,7 +3598,7 @@ S.push({id: 'hourglass', sim: 'heart', lv: 'Organ', title: 'Too little in the gl
         G.text(491, 448, 'AMOUNT PER MINUTE', {fs: 12, col: '#9fb3c2', raw: 1});
         G.text(491, 506, '30 mL x 124', {fs: 19, col: am, raw: 1});
         G.text(491, 532, 'beats a minute', {fs: 13, col: '#cfdbe4', raw: 1}); }
-      G.label(196, 210, sh('It fills only halfway', 'Fills halfway'), 150, 80, {fs: 14, col: BL});
+      LB(196, 210, sh('It fills only halfway', 'Fills halfway'), 150, 80, {fs: 14, col: BL});
     } else if (n === 3) {   // ---- norepinephrine at the sinus node
       c.fillStyle = '#7a2a36'; c.beginPath(); c.ellipse(150, 346, 122, 96, -.12, 0, T); c.fill();   // the right atrium
       c.strokeStyle = '#d8949a'; c.lineWidth = 4; c.stroke();
@@ -3626,7 +3630,7 @@ S.push({id: 'hourglass', sim: 'heart', lv: 'Organ', title: 'Too little in the gl
         G.text(460, 440, '124 a minute', {fs: 24, col: rd, raw: 1});
         G.text(460, 476, 'A P wave before every beat', {fs: 13, col: '#cfdbe4', raw: 1});
         G.text(460, 502, '112/74: the pressure holds', {fs: 13, col: '#cfdbe4', raw: 1}); }
-      G.label(238, 244, sh('Her own sinus node, asked to go faster', 'Her own sinus node'), 210, 556, {fs: 14, col: '#ffd76a'});
+      LB(238, 244, sh('Her own sinus node, asked to go faster', 'Her own sinus node'), 210, 556, {fs: 14, col: '#ffd76a'});
     } else if (n === 4) {   // ---- the brain artery, and the carbon dioxide
       const nar = cl((since - .6) / 3.4);
       c.fillStyle = '#d8a0b0'; c.beginPath(); c.ellipse(158, 186, 130, 116, 0, 0, T); c.fill();   // the brain
@@ -3658,7 +3662,7 @@ S.push({id: 'hourglass', sim: 'heart', lv: 'Organ', title: 'Too little in the gl
         c.fillStyle = 'rgba(255,255,255,.1)'; c.fillRect(366, 386, 194, 30);
         c.fillStyle = rd; c.fillRect(366, 386, 194 * lp(1, .76, nar), 30);
         G.text(463, 452, 'Less with every beat', {fs: 16, col: rd, raw: 1}); }
-      G.label(134, 394, sh('The artery narrows as the gas falls', 'The artery narrows'), 150, 566, {fs: 14, col: '#ff9a8a'});
+      LB(134, 394, sh('The artery narrows as the gas falls', 'The artery narrows'), 150, 566, {fs: 14, col: '#ff9a8a'});
       G.label2(158, 186, 'The fog and the light-headedness live here', 160, 62, {fs: 13, col: '#d8a0b0'});
     } else {   // ---- filled again
       const u = cl((since - .4) / 2.8);
@@ -3729,6 +3733,8 @@ S.push({id: 'newheart', sim: 'heart', lv: 'Tissue', title: 'A heart with no nerv
       cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lp = (a, b, u) => a + (b - a) * u, beats = [],
       sh = (a, b) => G.narrow ? b : a, TC = '#8fd0ff', NRV = '#f0e2b4', SCAR = '#d8d0c0';
     G.bg('#131820', '#05060a');
+    // on a narrow frame only two or three labels are left, so they are written larger
+    const LB = (x, y, t, lx, ly, o = {}) => G.label(x, y, t, lx, ly, G.clean ? Object.assign({}, o, {fs: (o.fs || 15) * 1.32}) : o);
     const tcell = (x, y, r, i, a = 1) => { c.save(); c.globalAlpha = a;
       c.fillStyle = '#4a7ea8'; c.beginPath(); c.arc(x, y, r, 0, T); c.fill();
       c.strokeStyle = TC; c.lineWidth = 2; c.stroke();
@@ -3778,7 +3784,7 @@ S.push({id: 'newheart', sim: 'heart', lv: 'Tissue', title: 'A heart with no nerv
         G.text(489, 492, 'It blocks a vagus', {fs: 13, col: '#cfdbe4', raw: 1});
         G.text(489, 514, 'that is not there.', {fs: 13, col: '#cfdbe4', raw: 1});
         G.text(489, 544, '5 of 25 blocked or stopped', {fs: 13, col: am, raw: 1}); }
-      G.label(214, 356, sh('Nothing crosses the join', 'Nothing crosses'), 180, 560, {fs: 14, col: SCAR});
+      LB(214, 356, sh('Nothing crosses the join', 'Nothing crosses'), 180, 560, {fs: 14, col: SCAR});
     } else if (n === 1) {   // ---- two sinus nodes
       const u1 = (since * 76 / 60) % 1, u2 = (since * 102 / 60) % 1;
       c.fillStyle = '#8e3440'; c.beginPath(); c.ellipse(230, 150, 190, 74, 0, 0, T); c.fill();   // his own cuff
@@ -3852,7 +3858,7 @@ S.push({id: 'newheart', sim: 'heart', lv: 'Tissue', title: 'A heart with no nerv
         c.strokeStyle = '#ffffff'; c.lineWidth = 2; c.beginPath(); c.moveTo(X - 22, v2y(3.1)); c.lineTo(X + 22, v2y(3.1)); c.stroke();
         G.text(533, 456, '3.1 ng/mL', {fs: 17, col: rd, raw: 1});
         G.text(533, 484, 'two doses missed', {fs: 12, col: am, raw: 1}); }
-      G.label(230, 200, sh('A small vessel inside the heart muscle', 'A vessel in the muscle'), 210, 560, {fs: 13, col: '#ff9a8a'});
+      LB(230, 200, sh('A small vessel inside the heart muscle', 'A vessel in the muscle'), 210, 560, {fs: 13, col: '#ff9a8a'});
     } else if (n === 3) {   // ---- grade 2R down a microscope
       for (let r = 0; r < 5; r++) for (let q = 0; q < 6; q++) {   // the muscle cells
         const x = 26 + q * 98, y = 110 + r * 84, hurt = (r === 1 && q === 2) || (r === 3 && q === 4);
@@ -3872,8 +3878,8 @@ S.push({id: 'newheart', sim: 'heart', lv: 'Tissue', title: 'A heart with no nerv
         G.text(466, 492, 'GRADE 2R: THE ONE THAT IS TREATED', {fs: 12, col: '#9fb3c2', raw: 1});
         G.text(466, 528, 'EF 45%, a new S3', {fs: 16, col: rd, raw: 1});
         G.text(466, 560, 'BNP 640 pg/mL', {fs: 16, col: rd, raw: 1}); }
-      G.label(120, 178, sh('Groups of T cells in several places', 'T cells in several places'), 120, 74, {fs: 14, col: TC});
-      G.label(336, 176, sh('A few muscle cells damaged', 'Muscle cells damaged'), 380, 74, {fs: 13, col: rd});
+      LB(120, 178, sh('Groups of T cells in several places', 'T cells in several places'), 120, 74, {fs: 14, col: TC});
+      LB(336, 176, sh('A few muscle cells damaged', 'Muscle cells damaged'), 380, 74, {fs: 13, col: rd});
     } else if (n === 4) {   // ---- the biopsy
       c.fillStyle = 'rgba(176,144,124,.55)'; c.beginPath();   // the chest, seen from the front
       c.moveTo(26, 300); c.bezierCurveTo(30, 238, 86, 216, 134, 212); c.bezierCurveTo(196, 208, 268, 232, 286, 300);
@@ -3969,6 +3975,8 @@ S.push({id: 'wavefront', sim: 'heart', lv: 'Tissue', title: 'The wave of dying m
       cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lp = (a, b, u) => a + (b - a) * u, beats = [],
       sh = (a, b) => G.narrow ? b : a, DEAD = '#6a5a62', LIVE = '#b4414e', CLOT = '#4a2a34';
     G.bg('#131820', '#05060a');
+    // on a narrow frame only two or three labels are left, so they are written larger
+    const LB = (x, y, t, lx, ly, o = {}) => G.label(x, y, t, lx, ly, G.clean ? Object.assign({}, o, {fs: (o.fs || 15) * 1.32}) : o);
     const FRONT = (x, y, s, bt) => { c.save(); c.translate(x, y); c.scale(s, s);   // the heart from the front
       c.strokeStyle = '#9c2a36'; c.lineWidth = 22; c.lineCap = 'round';
       c.beginPath(); c.moveTo(-4, -64); c.quadraticCurveTo(16, -126, -46, -132); c.stroke();
@@ -4004,9 +4012,9 @@ S.push({id: 'wavefront', sim: 'heart', lv: 'Tissue', title: 'The wave of dying m
         G.text(495, 192, '100% shut', {fs: 24, col: rd, raw: 1});
         G.text(495, 228, 'A clot over a', {fs: 13, col: '#cfdbe4', raw: 1});
         G.text(495, 250, 'torn plaque', {fs: 13, col: '#cfdbe4', raw: 1}); }
-      G.label(221, 243, sh('The block sits before both branches', 'Before both branches'), 210, 96, {fs: 14, col: rd});
-      G.label(352, 344, sh('First branch to the side', 'To the side'), 430, 330, {fs: 13, col: '#e8a0a8'});
-      G.label(158, 360, sh('First branch into the septum', 'Into the septum'), 96, 560, {fs: 13, col: '#e8a0a8'});
+      LB(221, 243, sh('The block sits before both branches', 'Before both branches'), 210, 96, {fs: 14, col: rd});
+      LB(352, 344, sh('First branch to the side', 'To the side'), 430, 330, {fs: 13, col: '#e8a0a8'});
+      LB(158, 360, sh('First branch into the septum', 'Into the septum'), 96, 560, {fs: 13, col: '#e8a0a8'});
       G.label2(288, 470, 'The apex, fed last of all', 330, 560, {fs: 13, col: DEAD});
     } else if (n === 1) {   // ---- the wall that stopped
       const ph = (G.t * 104 / 60) % 1, sq = ph < .34 ? Math.sin(ph / .34 * Math.PI) : 0;
@@ -4040,7 +4048,7 @@ S.push({id: 'wavefront', sim: 'heart', lv: 'Tissue', title: 'The wave of dying m
         G.text(492, 402, '180 cm, 111 kg', {fs: 15, col: '#cfdbe4', raw: 1});
         G.text(492, 434, 'Body surface 2.35', {fs: 14, col: '#cfdbe4', raw: 1});
         G.text(492, 472, '2.1 x 2.35 = 4.9 L', {fs: 16, col: am, raw: 1}); }
-      G.label(170, 380, sh('Front wall, front septum and apex: still', 'Front wall and apex: still'), 150, 96, {fs: 14, col: DEAD});
+      LB(170, 380, sh('Front wall, front septum and apex: still', 'Front wall and apex: still'), 150, 96, {fs: 14, col: DEAD});
     } else if (n === 2) {   // ---- the wave from the inside out
       const CY = 9, u = (since % CY) / CY, min = u < .34 ? lp(0, 40, u / .34) : u < .67 ? lp(40, 180, (u - .34) / .33) : lp(180, 360, (u - .67) / .33),
         frac = min < 40 ? lp(0, .38, min / 40) : min < 180 ? lp(.38, .57, (min - 40) / 140) : lp(.57, .71, (min - 180) / 180);
@@ -4110,7 +4118,7 @@ S.push({id: 'wavefront', sim: 'heart', lv: 'Tissue', title: 'The wave of dying m
         G.text(489, 474, 'ONE INJURY', {fs: 12, col: '#9fb3c2', raw: 1});
         G.text(489, 510, 'Up in front,', {fs: 15, col: am, raw: 1});
         G.text(489, 538, 'down from below', {fs: 15, col: '#8fb8ff', raw: 1}); }
-      G.label(150, 240, sh('The current of injury runs outward', 'The current runs outward'), 130, 96, {fs: 14, col: '#ffd76a'});
+      LB(150, 240, sh('The current of injury runs outward', 'The current runs outward'), 130, 96, {fs: 14, col: '#ffd76a'});
     } else if (n === 4) {   // ---- opened, and the small vessels beyond
       const run = cl((since - .4) / 2.4), st = cl((since - 2.6) / 1.6);
       const AR = [[20, 300], [150, 292], [300, 300], [440, 296]];
@@ -4140,7 +4148,7 @@ S.push({id: 'wavefront', sim: 'heart', lv: 'Tissue', title: 'The wave of dying m
         G.text(530, 198, '57 of 100', {fs: 20, col: am, raw: 1});
         G.text(530, 230, 'still have', {fs: 13, col: '#cfdbe4', raw: 1});
         G.text(530, 254, 'plugged vessels', {fs: 13, col: '#cfdbe4', raw: 1}); }
-      G.label(196, 296, sh('Wire, balloon, then a stent to hold it', 'Wire, balloon, stent'), 160, 200, {fs: 14, col: '#cfdbe4'});
+      LB(196, 296, sh('Wire, balloon, then a stent to hold it', 'Wire, balloon, stent'), 160, 200, {fs: 14, col: '#cfdbe4'});
     } else {   // ---- stunned, not dead
       const wake = cl((since - 1.2) / 3.4), mv = Math.sin(G.t * 1.6) * .5 + .5;
       { const X = 40, Y = 150, W = 340, H = 250;
@@ -4203,6 +4211,8 @@ S.push({id: 'rightheart', sim: 'heart', lv: 'Organ', title: 'The right ventricle
       cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lp = (a, b, u) => a + (b - a) * u, beats = [],
       sh = (a, b) => G.narrow ? b : a, DEAD = '#6a5a62', SAC = '#e8dcc4';
     G.bg('#131820', '#05060a');
+    // on a narrow frame only two or three labels are left, so they are written larger
+    const LB = (x, y, t, lx, ly, o = {}) => G.label(x, y, t, lx, ly, G.clean ? Object.assign({}, o, {fs: (o.fs || 15) * 1.32}) : o);
     const v4r = (x, y, mm) => { c.fillStyle = 'rgba(4,10,12,.94)'; c.beginPath(); c.roundRect(x, y, 124, 74, 9); c.fill();
       c.strokeStyle = 'rgba(255,176,58,.6)'; c.lineWidth = 1.4; c.stroke(); G.taken(x - 4, y - 4, 132, 82);
       c.strokeStyle = '#ffd76a'; c.lineWidth = 2.4; c.beginPath();
@@ -4274,10 +4284,10 @@ S.push({id: 'rightheart', sim: 'heart', lv: 'Organ', title: 'The right ventricle
         G.text(500, 480, 'The AV node', {fs: 14, col: rd, raw: 1});
         G.text(500, 518, 'so her pulse is 48', {fs: 13, col: am, raw: 1}); }
       v4r(412, 150, 1.5);
-      G.label(300, 230, sh('Blocked before any of its branches', 'Blocked before the branches'), 250, 96, {fs: 14, col: rd});
+      LB(300, 230, sh('Blocked before any of its branches', 'Blocked before the branches'), 250, 96, {fs: 14, col: rd});
       G.label2(286, 452, 'To the right ventricle', 150, 420, {fs: 13, col: '#e8a0a8'});
       G.label2(148, 512, 'On to the bottom wall', 130, 570, {fs: 13, col: '#e8a0a8'});
-      G.label(298, 380, sh('The little branch to the AV node', 'The AV node branch'), 340, 570, {fs: 13, col: '#b0b0c8'});
+      LB(298, 380, sh('The little branch to the AV node', 'The AV node branch'), 340, 570, {fs: 13, col: '#b0b0c8'});
     } else if (n === 1) {   // ---- the right ventricle, wide and still
       const ph = (G.t * 48 / 60) % 1, sq = ph < .34 ? Math.sin(ph / .34 * Math.PI) : 0;
       VENTS(250, 300, 1.05, DEAD, sq, 1);
@@ -4305,7 +4315,7 @@ S.push({id: 'rightheart', sim: 'heart', lv: 'Organ', title: 'The right ventricle
         G.text(497, 418, 'Neck veins to the ear,', {fs: 13, col: '#cfdbe4', raw: 1});
         G.text(497, 440, 'rising on breathing in', {fs: 13, col: '#cfdbe4', raw: 1}); }
       v4r(412, 470, 1.5);
-      G.label(180, 340, sh('Wide, pale and hardly moving', 'Wide, pale, still'), 140, 96, {fs: 14, col: DEAD});
+      LB(180, 340, sh('Wide, pale and hardly moving', 'Wide, pale, still'), 140, 96, {fs: 14, col: DEAD});
       G.label2(316, 300, 'The left one still squeezes', 380, 560, {fs: 13, col: '#f0a89a'});
     } else if (n === 2) {   // ---- the slice: the septum pushed into the left
       const ph = (G.t * 48 / 60) % 1, sq = ph < .34 ? Math.sin(ph / .34 * Math.PI) : 0;
@@ -4330,7 +4340,7 @@ S.push({id: 'rightheart', sim: 'heart', lv: 'Organ', title: 'The right ventricle
         G.text(494, 414, 'A diuretic', {fs: 15, col: rd, raw: 1});
         G.text(494, 438, 'each takes her filling away', {fs: 11, col: am, raw: 1}); }
       v4r(412, 470, 1.5);
-      G.label(120, 268, sh('Wide and slack', 'Wide and slack'), 96, 96, {fs: 14, col: DEAD});
+      LB(120, 268, sh('Wide and slack', 'Wide and slack'), 96, 96, {fs: 14, col: DEAD});
       G.label2(290, 268, 'Small, strong, and half empty', 330, 96, {fs: 13, col: '#f0a89a'});
     } else if (n === 3) {   // ---- and too slow
       const bt = (since * 48 / 60) % 1;
@@ -4378,7 +4388,7 @@ S.push({id: 'rightheart', sim: 'heart', lv: 'Organ', title: 'The right ventricle
         G.text(491, 452, 'on top of this drops', {fs: 13, col: '#cfdbe4', raw: 1});
         G.text(491, 476, 'the pressure hard', {fs: 13, col: '#cfdbe4', raw: 1}); }
       v4r(412, 500, 1.5);
-      G.label(196, 232, sh('The AV node, starved', 'The AV node'), 150, 570, {fs: 14, col: '#b0b0c8'});
+      LB(196, 232, sh('The AV node, starved', 'The AV node'), 150, 570, {fs: 14, col: '#b0b0c8'});
       G.label2(78, 158, 'The sinus node, still firing at 48', 90, 96, {fs: 13, col: '#ffd76a'});
     } else if (n === 4) {   // ---- 500 mL, and what too much does
       const run = cl((since - .5) / 3.2);
@@ -4436,7 +4446,7 @@ S.push({id: 'rightheart', sim: 'heart', lv: 'Organ', title: 'The right ventricle
         G.text(496, 404, 'Wall motion score', {fs: 13, col: '#cfdbe4', raw: 1});
         G.text(496, 440, '3.0 to 1.4', {fs: 20, col: g1, raw: 1});
         G.text(496, 472, 'in three days', {fs: 13, col: '#cfdbe4', raw: 1}); }
-      G.label(176, 402, sh('The branch to the right ventricle, open', 'The branch is open'), 200, 560, {fs: 13, col: '#e8a0a8'});
+      LB(176, 402, sh('The branch to the right ventricle, open', 'The branch is open'), 200, 560, {fs: 13, col: '#e8a0a8'});
     }
     // ---------------------------------------------------------------- the strip
     { const hr = n === 5 ? 72 : 48, stv = [.24, .24, .24, .24, .2, .04][n], per = 60 / hr;
@@ -4470,6 +4480,8 @@ S.push({id: 'backwall', sim: 'heart', lv: 'Organ', title: 'The wall at the back 
       cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lp = (a, b, u) => a + (b - a) * u, beats = [],
       sh = (a, b) => G.narrow ? b : a, DEAD = '#6a5a62', LDL = '#ffd76a';
     G.bg('#131820', '#05060a');
+    // on a narrow frame only two or three labels are left, so they are written larger
+    const LB = (x, y, t, lx, ly, o = {}) => G.label(x, y, t, lx, ly, G.clean ? Object.assign({}, o, {fs: (o.fs || 15) * 1.32}) : o);
     const trace = (x, y, w, h, mm, tallR, nm, col) => {   // one lead, with its ST segment where it belongs
       c.fillStyle = 'rgba(4,10,12,.94)'; c.beginPath(); c.roundRect(x, y, w, h, 9); c.fill();
       c.strokeStyle = G.rgba(col, .6); c.lineWidth = 1.4; c.stroke(); G.taken(x - 4, y - 4, w + 8, h + 8);
@@ -4523,8 +4535,8 @@ S.push({id: 'backwall', sim: 'heart', lv: 'Organ', title: 'The wall at the back 
         G.text(513, 458, sh('shoulder blades,', 'shoulder blades'), {fs: 14, col: '#cfdbe4', raw: 1});
         G.text(513, 482, 'on a bike ride', {fs: 14, col: '#cfdbe4', raw: 1});
         G.text(513, 514, sh('92 a minute, 124/76', '92, 124/76'), {fs: 12, col: am, raw: 1}); }
-      G.label(252, 306, sh('Closed in the middle of the artery', 'Closed in the middle'), 300, 122, {fs: 14, col: rd});
-      G.label(168, 430, sh('The back wall, going pale', 'The back wall'), 120, 560, {fs: 14, col: DEAD});
+      LB(252, 306, sh('Closed in the middle of the artery', 'Closed in the middle'), 300, 122, {fs: 14, col: rd});
+      LB(168, 430, sh('The back wall, going pale', 'The back wall'), 120, 560, {fs: 14, col: DEAD});
       G.label2(352, 258, sh('It runs in the groove', 'In the groove'), 470, 214, {fs: 13, col: '#e8a0a8'});
     } else if (n === 1) {   // ---- a slice through the chest from above
       c.fillStyle = 'rgba(176,144,124,.5)'; c.beginPath(); c.ellipse(250, 300, 230, 168, 0, 0, T); c.fill();
@@ -4562,7 +4574,7 @@ S.push({id: 'backwall', sim: 'heart', lv: 'Organ', title: 'The wall at the back 
         G.text(533, 506, sh('in I, half that', 'in I, half that'), {fs: 13, col: '#cfdbe4', raw: 1});
         G.text(533, 528, 'in aVL', {fs: 13, col: '#cfdbe4', raw: 1});
         G.text(533, 552, sh('nearly missed', 'nearly missed'), {fs: 12, col: am, raw: 1}); }
-      G.label(276, 352, sh('The injured wall faces the spine', 'It faces the spine'), 300, 560, {fs: 14, col: DEAD});
+      LB(276, 352, sh('The injured wall faces the spine', 'It faces the spine'), 300, 560, {fs: 14, col: DEAD});
       G.label2(144, 450, 'V7, V8, V9: below the left shoulder blade', 92, 560, {fs: 13, col: LDL});
     } else if (n === 2) {   // ---- the mirror
       trace(30, 120, 250, 150, 1, .9, 'V8, at his back', LDL);
@@ -4636,7 +4648,7 @@ S.push({id: 'backwall', sim: 'heart', lv: 'Organ', title: 'The wall at the back 
         G.text(497, 428, sh('itself can tear in', 'muscle can tear'), {fs: 13, col: rd, raw: 1});
         G.text(497, 452, sh('the days after:', 'in the days after'), {fs: 13, col: rd, raw: 1});
         G.text(497, 478, sh('a different emergency', 'another emergency'), {fs: 13, col: am, raw: 1}); }
-      G.label(286, 400, sh('The muscle on the back wall: still', 'That muscle: still'), 330, 560, {fs: 13, col: DEAD});
+      LB(286, 400, sh('The muscle on the back wall: still', 'That muscle: still'), 330, 560, {fs: 13, col: DEAD});
       G.label2(246, 210, 'A small jet back into the upper chamber', 210, 96, {fs: 13, col: rd});
     } else if (n === 4) {   // ---- the artery opens, in three moves
       const seg = (y, stage, cap) => {
@@ -4751,6 +4763,8 @@ S.push({id: 'septumhole', sim: 'heart', lv: 'Organ', title: 'The wall between th
       cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lp = (a, b, u) => a + (b - a) * u,
       sh = (a, b) => G.narrow ? b : a, DEAD = '#6a5a62', OX = '#ff5a5a', LOW = '#7a4a7a';
     G.bg('#131820', '#05060a');
+    // on a narrow frame only two or three labels are left, so they are written larger
+    const LB = (x, y, t, lx, ly, o = {}) => G.label(x, y, t, lx, ly, G.clean ? Object.assign({}, o, {fs: (o.fs || 15) * 1.32}) : o);
     const panel = (x, y, w, h, col, rows) => { if (G.clean) return;   // on a narrow stage the words under the picture say this, and a box here would be 6 px high
       c.fillStyle = 'rgba(8,14,20,.92)';
       c.beginPath(); c.roundRect(x, y, w, h, 12); c.fill();
@@ -4801,7 +4815,7 @@ S.push({id: 'septumhole', sim: 'heart', lv: 'Organ', title: 'The wall between th
         [98, 'is cleared away', 13], [122, 'before the scar', 13], [146, 'is strong', 13]]);
       panel(430, 292, 168, 180, '#ff7a6a', [[38, sh('WHY HER', 'WHY HER'), 12, '#9fb3c2'], [74, 'First infarct:', 13, '#ff7a6a'],
         [98, 'no older vessels', 13, '#ff7a6a'], [122, 'around the block', 13, '#ff7a6a'], [152, 'Opened too late', 13, '#ffb03a']]);
-      G.label(236, 420, sh('White cells carrying the dead fibers away', 'White cells clearing it'), 140, 574, {fs: 13, col: DEAD});
+      LB(236, 420, sh('White cells carrying the dead fibers away', 'White cells clearing it'), 140, 574, {fs: 13, col: DEAD});
       G.label2(236, 350, sh('A few threads of new scar', 'A few scar threads'), 120, 62, {fs: 13, col: '#d8c89a'});
     } else if (n === 1) {                               // ---- it tears
       const open = cl((since - .6) / 1.2), ph = (G.t * 118 / 60) % 1, sys = ph < .34;
@@ -4816,7 +4830,7 @@ S.push({id: 'septumhole', sim: 'heart', lv: 'Organ', title: 'The wall between th
         [104, '84/54', 16, '#ff7a6a'], [134, 'breathless and grey', 12, '#ffb03a']]);
       panel(430, 276, 168, 196, '#ffb03a', [[36, sh('ON HER CHEST', 'ON HER CHEST'), 12, '#9fb3c2'], [72, 'A new harsh', 13],
         [96, 'sound through', 13], [120, 'the whole beat,', 13], [144, 'with a buzz', 13], [174, 'The buzz is the jet', 12, '#ffb03a']]);
-      G.label(236, 414, sh('A ragged tear, not a clean hole', 'A ragged tear'), 130, 574, {fs: 14, col: '#ff7a6a'});
+      LB(236, 414, sh('A ragged tear, not a clean hole', 'A ragged tear'), 130, 574, {fs: 14, col: '#ff7a6a'});
       G.label2(352, 424, sh('None of this reaches her body', 'None of it reaches her'), 340, 62, {fs: 13, col: '#bfa0d4'});
     } else if (n === 2) {                               // ---- the short way around
       const box = (x, y, w, h, col, nm, sub) => { c.fillStyle = G.rgba(col, .2);
@@ -4951,7 +4965,7 @@ S.push({id: 'septumhole', sim: 'heart', lv: 'Organ', title: 'The wall between th
         [104, '106/64', 16, '#5fe08a'], [136, sh('Lung artery', 'Lung artery'), 12, '#9fb3c2'], [160, '48/22 down to 32/14', 13, '#5fe08a']]);
       panel(430, 312, 168, 180, '#ffb03a', [[36, sh('NOT UNDONE', 'NOT UNDONE'), 12, '#9fb3c2'], [72, 'The front wall', 13, '#ffb03a'],
         [96, 'and the tip are', 13, '#ffb03a'], [120, 'still dead: she', 13, '#ffb03a'], [144, 'goes home on', 13, '#ffb03a'], [168, 'heart failure pills', 13, '#ffb03a']]);
-      G.label(186, 414, sh('A large patch over the hole and the dead muscle', 'A large patch over it'), 120, 574, {fs: 13, col: '#dfe6ee'});
+      LB(186, 414, sh('A large patch over the hole and the dead muscle', 'A large patch over it'), 120, 574, {fs: 13, col: '#dfe6ee'});
     }
     // ---------------------------------------------------------------- the strip
     { const hr = n === 4 ? 110 : n === 5 ? 96 : 118, per = 60 / hr, beats = [], stv = [.1, .1, .1, .1, .08, .05][n];
@@ -4991,6 +5005,8 @@ S.push({id: 'innerlayer', sim: 'heart', lv: 'Tissue', title: 'The layer that dri
       cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lp = (a, b, u) => a + (b - a) * u,
       sh = (a, b) => G.narrow ? b : a, LDL = '#ffd76a', CLOT = '#c0c8d4', HOT = '#ffb03a';
     G.bg('#131820', '#05060a');
+    // on a narrow frame only two or three labels are left, so they are written larger
+    const LB = (x, y, t, lx, ly, o = {}) => G.label(x, y, t, lx, ly, G.clean ? Object.assign({}, o, {fs: (o.fs || 15) * 1.32}) : o);
     const panel = (x, y, w, h, col, rows) => { if (G.clean) return;   // on a narrow stage the words under the picture say this, and a box here would be 6 px high
       c.fillStyle = 'rgba(8,14,20,.92)';
       c.beginPath(); c.roundRect(x, y, w, h, 12); c.fill();
@@ -5033,7 +5049,7 @@ S.push({id: 'innerlayer', sim: 'heart', lv: 'Tissue', title: 'The layer that dri
       panel(20, 396, 250, 164, '#ff7a6a', [[36, sh('THREE TIMES THIS WEEK', 'THREE TIMES'), 12, '#9fb3c2'],
         [72, sh('Each at rest, 10 to 20 minutes', 'At rest, 10 to 20 min'), 13, '#ff7a6a'],
         [102, 'Clot builds: pain', 13, '#ff7a6a'], [130, 'Clot breaks up: it goes', 13, '#5fe08a']]);
-      G.label(247, 286, sh('The cap has cracked', 'The cap cracked'), 300, 96, {fs: 14, col: '#e8dcc4'});
+      LB(247, 286, sh('The cap has cracked', 'The cap cracked'), 300, 96, {fs: 14, col: '#e8dcc4'});
       G.label2(246, 330, sh('Cholesterol under a thin cap', 'Cholesterol, thin cap'), 150, 574, {fs: 13, col: LDL});
     } else if (n === 1) {                                 // ---- the layer that drinks last
       const per = 60 / 102, ph = ((G.t - D.at) % per) / per, sys = ph < .51, sq = sys ? Math.sin(ph / .51 * Math.PI) : 0;
@@ -5090,7 +5106,7 @@ S.push({id: 'innerlayer', sim: 'heart', lv: 'Tissue', title: 'The layer that dri
       panel(20, 466, 330, 102, HOT, [[32, sh('FLAT DEPRESSION SPREAD WIDE MEANS A LAYER', 'SPREAD WIDE'), 12, '#9fb3c2'],
         [64, sh('Nothing here points out through the wall', 'Nothing points outward'), 13, HOT],
         [90, sh('aVR is the mirror, not a second injury', 'aVR is the mirror'), 13, '#ffd76a']]);
-      G.label(CX, CY + 92, sh('The starved inner ring', 'The inner ring'), 90, 96, {fs: 13, col: HOT});
+      LB(CX, CY + 92, sh('The starved inner ring', 'The inner ring'), 90, 96, {fs: 13, col: HOT});
     } else if (n === 3) {                                 // ---- cells break, one here and one there
       const broke = [3, 9, 14, 22], u2 = cl((since - 1) / 2.4);
       for (let i = 0; i < 25; i++) { const x = 40 + (i % 5) * 86, y = 130 + Math.floor(i / 5) * 72, bad = broke.includes(i);
@@ -5163,7 +5179,7 @@ S.push({id: 'innerlayer', sim: 'heart', lv: 'Tissue', title: 'The layer that dri
         [66, 'Never fully', 12], [88, 'blocked, so not', 12], [110, 'an emergency', 12], [138, 'Within 24 hours', 12, '#5fe08a']]);
       panel(20, 498, 300, 80, '#5fe08a', [[32, sh('WHERE SHE IS NOW', 'NOW'), 11, '#9fb3c2'],
         [62, sh('72 a minute, 126/74, no pain', '72, 126/74, no pain'), 16, '#5fe08a']]);
-      G.label(440, 400, sh('The tight spot opened and held open', 'Opened and held open'), 520, 200, {fs: 13, col: '#cfdbe4'});
+      LB(440, 400, sh('The tight spot opened and held open', 'Opened and held open'), 520, 200, {fs: 13, col: '#cfdbe4'});
     }
     // ---------------------------------------------------------------- the strip
     { const hr = n === 4 ? 76 : n === 5 ? 72 : 102, per = 60 / hr, beats = [], stv = [-.11, -.11, -.11, -.11, -.03, 0][n];
@@ -5203,6 +5219,8 @@ S.push({id: 'tornwall', sim: 'heart', lv: 'Organ', title: 'The outer wall gives 
       cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lp = (a, b, u) => a + (b - a) * u,
       sh = (a, b) => G.narrow ? b : a, DEAD = '#6a5a62', BLOOD = '#7a1018', CLOT = '#4a1018';
     G.bg('#131820', '#05060a');
+    // on a narrow frame only two or three labels are left, so they are written larger
+    const LB = (x, y, t, lx, ly, o = {}) => G.label(x, y, t, lx, ly, G.clean ? Object.assign({}, o, {fs: (o.fs || 15) * 1.32}) : o);
     const panel = (x, y, w, h, col, rows) => { if (G.clean) return;   // on a narrow stage the words under the picture say this, and a box here would be 6 px high
       c.fillStyle = 'rgba(8,14,20,.92)';
       c.beginPath(); c.roundRect(x, y, w, h, 12); c.fill();
@@ -5243,7 +5261,7 @@ S.push({id: 'tornwall', sim: 'heart', lv: 'Organ', title: 'The outer wall gives 
       panel(414, 438, 184, 134, '#ff7a6a', [[34, sh('SEEPING, NOT BURST', 'SEEPING'), 12, '#9fb3c2'],
         [66, sh('A clot half covers it', 'A clot half covers it'), 13, '#ff7a6a'],
         [92, sh('which is why she is', 'which is why she is'), 13], [114, 'still talking', 13]]);
-      G.label(206, 344, sh('The split, where dead meets living', 'The split at the border'), 130, 574, {fs: 14, col: '#ff7a6a'});
+      LB(206, 344, sh('The split, where dead meets living', 'The split at the border'), 130, 574, {fs: 14, col: '#ff7a6a'});
       G.label2(258, 430, sh('She strained on the toilet', 'She strained'), 330, 574, {fs: 13, col: '#9fb3c2'});
     } else if (n === 1) {                                  // ---- a small amount, fast
       const fill = cl((since - .4) / 3), bt = ((G.t * 118 / 60) % 1) < .3 ? 1 : 0;
@@ -5405,7 +5423,7 @@ S.push({id: 'tornwall', sim: 'heart', lv: 'Organ', title: 'The outer wall gives 
       panel(414, 340, 184, 200, '#5fe08a', [[34, sh('AFTERWARD', 'AFTERWARD'), 12, '#9fb3c2'], [68, '100 a minute', 16, '#5fe08a'],
         [98, '104/64', 16, '#5fe08a'], [130, 'CVP 20 down to 9', 13, '#5fe08a'], [154, 'Wedge 20 down to 12', 13, '#5fe08a'],
         [182, '3.5 L a minute', 14, '#5fe08a']]);
-      G.label(214, 318, sh('A patch over the soft area, sealed with glue', 'A patch, sealed with glue'), 120, 574, {fs: 13, col: '#e8dcc4'});
+      LB(214, 318, sh('A patch over the soft area, sealed with glue', 'A patch, sealed with glue'), 120, 574, {fs: 13, col: '#e8dcc4'});
     }
     // ---------------------------------------------------------------- the strip
     { const hr = n === 5 ? 100 : 118, per = 60 / hr, beats = [], stv = [.18, .18, .18, .18, .18, .14][n];
@@ -5446,6 +5464,8 @@ S.push({id: 'openagain', sim: 'heart', lv: 'Organ', title: 'The artery opened by
       cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lp = (a, b, u) => a + (b - a) * u,
       sh = (a, b) => G.narrow ? b : a, LDL = '#ffd76a', CLOT = '#c0c8d4', PALE = '#8a7a80';
     G.bg('#131820', '#05060a');
+    // on a narrow frame only two or three labels are left, so they are written larger
+    const LB = (x, y, t, lx, ly, o = {}) => G.label(x, y, t, lx, ly, G.clean ? Object.assign({}, o, {fs: (o.fs || 15) * 1.32}) : o);
     const panel = (x, y, w, h, col, rows) => { if (G.clean) return;   // on a narrow stage the words under the picture say this, and a box here would be 6 px high
       c.fillStyle = 'rgba(8,14,20,.92)';
       c.beginPath(); c.roundRect(x, y, w, h, 12); c.fill();
@@ -5515,7 +5535,7 @@ S.push({id: 'openagain', sim: 'heart', lv: 'Organ', title: 'The artery opened by
         [70, 'Everything it feeds', 13], [94, 'is beyond the block:', 13], [124, 'front wall, septum', 13, '#ffb03a'], [148, 'and the tip', 13, '#ffb03a']]);
       panel(414, 452, 184, 114, '#ffb03a', [[34, sh('IF IT HAD STAYED SHUT', 'IF IT STAYED SHUT'), 12, '#9fb3c2'],
         [66, sh('a large anterior infarct', 'a large infarct'), 13, '#ffb03a'], [92, 'right now', 13, '#ffb03a']]);
-      G.label(207, 282, sh('Cracked cap, and a clot filling it', 'A clot fills it'), 300, 96, {fs: 14, col: CLOT});
+      LB(207, 282, sh('Cracked cap, and a clot filling it', 'A clot fills it'), 300, 96, {fs: 14, col: CLOT});
       G.label2(300, 404, sh('The whole front wall goes pale', 'The front wall, pale'), 150, 566, {fs: 13, col: '#c7a8b0'});
     } else if (n === 1) {                                   // ---- a way past, the width of a hair
       const open = cl((since - .8) / 2.2), CH = 4 + open * 3, cy = 232;
@@ -5728,7 +5748,7 @@ S.push({id: 'openagain', sim: 'heart', lv: 'Organ', title: 'The artery opened by
       panel(300, 466, 298, 110, '#8fb8ff', [[32, sh('AND ON THE TRACING', 'ON THE TRACING'), 12, '#9fb3c2'],
         [64, sh('The deep T waves stay turned over', 'The T waves stay over'), 13, '#8fb8ff'],
         [90, sh('for days to weeks: that is not failure', 'for weeks: not failure'), 13, '#8fb8ff']]);
-      G.label(G.along(PT, .2)[0], G.along(PT, .2)[1], st > .5 ? sh('Held open, nearly the full width', 'Held open') : sh('95% shut, near the start', '95% shut, at the start'),
+      LB(G.along(PT, .2)[0], G.along(PT, .2)[1], st > .5 ? sh('Held open, nearly the full width', 'Held open') : sh('95% shut, near the start', '95% shut, at the start'),
         300, 92, {fs: 13, col: st > .5 ? '#5fe08a' : '#ffb03a'});
     }
     // ---------------------------------------------------------------- the strip
@@ -5771,6 +5791,8 @@ S.push({id: 'lowstart', sim: 'heart', lv: 'Organ', title: 'The line starts low a
       cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lp = (a, b, u) => a + (b - a) * u,
       sh = (a, b) => G.narrow ? b : a, LDL = '#ffd76a', CLOT = '#c0c8d4', g1 = '#5fe08a', am = '#ffb03a', rd = '#ff7a6a', wt = '#cfdbe4';
     G.bg('#131820', '#05060a');
+    // on a narrow frame only two or three labels are left, so they are written larger
+    const LB = (x, y, t, lx, ly, o = {}) => G.label(x, y, t, lx, ly, G.clean ? Object.assign({}, o, {fs: (o.fs || 15) * 1.32}) : o);
     const panel = (x, y, w, h, col, rows) => { if (G.clean) return;   // on a narrow stage the words under the picture say this, and a box here would be 6 px high
       c.fillStyle = 'rgba(8,14,20,.92)';
       c.beginPath(); c.roundRect(x, y, w, h, 12); c.fill();
@@ -5849,7 +5871,7 @@ S.push({id: 'lowstart', sim: 'heart', lv: 'Organ', title: 'The line starts low a
         [64, 'Smoker', 13], [88, 'LDL 188 mg/dL,', 13, am], [110, 'never treated', 13, am],
         [142, sh('Testosterone from', 'Testosterone'), 12], [164, sh('the internet', 'bought online'), 12],
         [192, sh('Hematocrit 54%:', 'Hematocrit 54%:'), 12, rd], [214, sh('thick blood, clots easily', 'it clots easily'), 12, rd]]);
-      G.label(196, 196, sh('A thin lid over a soft core', 'A thin lid, a soft core'), 300, 90, {fs: 14, col: LDL});
+      LB(196, 196, sh('A thin lid over a soft core', 'A thin lid, a soft core'), 300, 90, {fs: 14, col: LDL});
     } else if (n === 1) {                                   // ---- the artery closes
       const bt = ((G.t * 102 / 60) % 1) < .28 ? 1 : 0, dead = cl((since - 1) / 2.6),
         GRV = [[196, 260], [220, 338], [240, 416], [256, 490]],
@@ -5896,7 +5918,7 @@ S.push({id: 'lowstart', sim: 'heart', lv: 'Organ', title: 'The line starts low a
         [64, sh('40 minutes of pain', '40 minutes of pain'), 14, am],
         [92, sh('Troponin T 58 ng/L: too early', 'Troponin 58: too early'), 12],
         [116, sh('Waiting for the next one costs muscle', 'Waiting costs muscle'), 12, rd]]);
-      G.label(203, 276, sh('100% blocked, no flow past it', '100% blocked'), 300, 92, {fs: 14, col: CLOT});
+      LB(203, 276, sh('100% blocked, no flow past it', '100% blocked'), 300, 92, {fs: 14, col: CLOT});
       G.label2(260, 430, sh('Most of the pumping muscle is in here', 'Most of the muscle'), 90, 568, {fs: 13, col: '#b09aa4'});
     } else if (n === 2) {                                   // ---- the line sinks and climbs
       const NB = G.clean, BX = NB ? 14 : 20, BY = NB ? 96 : 112, BW = NB ? 586 : 352, BH = NB ? 276 : 250,
@@ -5991,7 +6013,7 @@ S.push({id: 'lowstart', sim: 'heart', lv: 'Organ', title: 'The line starts low a
           c.beginPath(); c.moveTo(a[0] + r, a[1]); c.lineTo(b[0] - r, b[1]); c.stroke(); } }
       for (let i = 0; i < 7; i++) { const u = ((G.t * (st > .5 ? .24 : .04) + i / 7) % 1);
         if (st > .5 || u < .1) { const p = G.along(PT, u); G.rbc(p[0], p[1], st > .5 ? 9 : 4, i, '#8e1a22', .9); } }
-      G.text(92, 104, sh('WIRE, BALLOON, STENT', 'WIRE, BALLOON, STENT'), {fs: 12, col: g1, raw: 1}); G.taken(20, 90, 150, 22);
+      G.text(92, 104, sh('WIRE, BALLOON, STENT', 'STENT'), {fs: 12, col: g1, raw: 1}); G.taken(20, 90, 150, 22);
       { const hx = 256, hy = 248, per = 60 / 78, fire = ((G.t - D.at) % per) / per;                // the patch that took the lead
         const wall = () => { c.beginPath(); c.ellipse(hx, hy, 84, 114, .05, 0, T); c.closePath(); };
         c.fillStyle = '#6a2630'; c.beginPath(); c.ellipse(hx + 6, hy - 126, 48, 30, 0, 0, T); c.fill();   // the atrium above it
@@ -6013,7 +6035,7 @@ S.push({id: 'lowstart', sim: 'heart', lv: 'Organ', title: 'The line starts low a
         c.fillStyle = G.rgba('#ffd34a', .95); c.beginPath(); c.arc(hx - 56, hy + 18, 9, 0, T); c.fill();
         c.fillStyle = G.rgba(g1, ((G.t * 68 / 60) % 1) < .18 ? .95 : .35);
         c.beginPath(); c.arc(hx + 42, hy - 140, 7, 0, T); c.fill();
-        G.label(hx - 56, hy + 18, sh('A patch in the front wall, firing at 78', 'A patch firing at 78'), 420, 306, {fs: 13, col: '#ffd34a'});
+        LB(hx - 56, hy + 18, sh('A patch in the front wall, firing at 78', 'A patch firing at 78'), 420, 306, {fs: 13, col: '#ffd34a'});
         G.label2(hx + 42, hy - 140, sh('His sinus node, still going at 68', 'Sinus node, 68'), 424, 122, {fs: 12, col: g1}); }
       { const X = 20, Y = 438, W = 300;                                                             // two clocks, each its own
         G.text(X + W / 2, Y, sh('EACH KEEPS ITS OWN TIME: THE FASTER ONE DRIVES', 'EACH KEEPS ITS OWN TIME'), {fs: 11, col: '#9fb3c2', raw: 1});
