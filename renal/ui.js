@@ -7,33 +7,33 @@ import {woman, female, NAMES_F} from './woman.js?v=995';
 window.__simC = C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
 import {buildNephron, setNephState, N} from './nephron.js?v=995';
 import {buildLobule, L as LOB} from './lobule.js?v=995';
-import {initTravel, travelToPoint, stopTravel, goStop, drugList, drugCard, STOPS, T as TRV} from './travel.js?v=1185';
+import {initTravel, travelToPoint, stopTravel, goStop, drugList, drugCard, STOPS, T as TRV} from './travel.js?v=1191';
 const travelIdx = () => TRV.idx || 0;
 // which cell close-up and which travel stop belong to each nephron info key
 const CELL_OF = {n_pct:'pct', n_pst:'pct', n_tdl:'tdl', n_tal_thin:'atl', n_tal:'tal', n_md:'md', n_dct:'dct', n_cnt:'pc', n_cd:'pc', n_glom:'glom', n_bc:'glom', n_crescent:'glom', n_aff:'jga', n_eff:'jga', n_jg:'jga', n_mes:'jga', l_glom:'glom', l_aff:'jga', l_cd:'pc', l_bell:'imcd', l_jux_tal:'tal', l_sup_tal:'tal', l_jux_pct:'pct', l_sup_pct:'pct', l_jux_dct:'dct', l_sup_dct:'dct', l_jux_thin:'tdl', l_sup_thin:'tdl', l_jux_pst:'pct', l_sup_pst:'pct'};
 const STOP_OF = {n_art:'art', n_aff:'aff', n_jg:'aff', n_glom:'glom', n_bc:'glom', n_pct:'pct', n_pst:'pst', n_tdl:'tdl_o', n_tal_thin:'tal_thin', n_tal:'tal_m', n_md:'md', n_mes:'md', n_dct:'dct', n_cnt:'cnt', n_cd:'ccd'};
-import {openCell, CELLS} from './cell.js?v=1185';
+import {openCell, CELLS} from './cell.js?v=1191';
 import {buildPins, KP} from './kpins.js?v=995';
-import {P, reset, step, drawMonitor, EKG, NORMAL, derive} from './phys.js?v=1185';
-import {CASES, GROUPS, caseById} from './cases.js?v=1185';
+import {P, reset, step, drawMonitor, EKG, NORMAL, derive} from './phys.js?v=1191';
+import {CASES, GROUPS, caseById} from './cases.js?v=1191';
 import {INFO, infoKey, cellSVG} from './info.js?v=1036';
-import {IMG, imgFig} from './images.js?v=1185';
+import {IMG, imgFig} from './images.js?v=1191';
 import {initRail} from './rail.js?v=995';
-import {LABINFO} from './labinfo.js?v=1185';
-import {initTreat} from './treat.js?v=1185';
-import {initQuiz} from './quiz.js?v=1185';
-import {initDial} from './dial.js?v=1185';
+import {LABINFO} from './labinfo.js?v=1191';
+import {initTreat} from './treat.js?v=1191';
+import {initQuiz} from './quiz.js?v=1191';
+import {initDial} from './dial.js?v=1191';
 import {openDemo, DEMOS} from './devdemo.js?v=995';
-import {openCut, hasCut} from './cutaway.js?v=1185';
-import {initDevBest, devBest} from './devbest.js?v=1185';
+import {openCut, hasCut} from './cutaway.js?v=1191';
+import {initDevBest, devBest} from './devbest.js?v=1191';
 import {initSteps, openSteps, closeSteps, TL} from './casestep.js?v=995';
-import './casesmore.js?v=1185';
-import './cases3.js?v=1185';
-import './cases4.js?v=1185'; import './cases5.js?v=1185';
+import './casesmore.js?v=1191';
+import './cases3.js?v=1191';
+import './cases4.js?v=1191'; import './cases5.js?v=1191';
 import './tl1.js?v=1036';
-import './tl2.js?v=1185';
+import './tl2.js?v=1191';
 import './tl3.js?v=995';
-import './tl4.js?v=1185';
+import './tl4.js?v=1191';
 const {S} = C;
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'}[c]));
@@ -545,7 +545,7 @@ initSteps({UI, P, derive, popup, focusKey,
 
 // ---------------- 🎬 Step by step (shared walkgen.js + casewalk.js): every step animates and moves the 3D view ----------------
 {
-  let RTX = {}; import('./tx.js?v=1185').then(m => { RTX = m.TX; }).catch(() => {});
+  let RTX = {}; import('./tx.js?v=1191').then(m => { RTX = m.TX; }).catch(() => {});
   const targets = c => (TL[c.id] || []).map(s => Array.isArray(s) ? s[4] : s.go).filter(Boolean).map(String);
   const show = () => document.querySelector('#cshow')?.click();
   const stop = id => { const i = STOPS.findIndex(x => x.id === id); if (i >= 0) { C.setLevel('nephron', true); goStop(i, {open:false}); return true; } return false; };

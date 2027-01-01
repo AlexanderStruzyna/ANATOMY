@@ -1,7 +1,7 @@
-import {MORE} from './cases2.js?v=1185';
+import {MORE} from './cases2.js?v=1191';
 import {MORE3} from './cases3.js?v=1036';
 import {MORE4} from './cases4.js?v=1036';
-import {MORE5, GROUP5} from './cases5.js?v=1185';
+import {MORE5, GROUP5} from './cases5.js?v=1191';
 import {MORE6, GROUP6} from './cases6.js?v=978';
 // ICU, NP and ward GI cases. Each case sets vital signs (v), labs (lab), what the 3D model shows (fx = gut segments by
 // position with type 1 dilate, 2 inflame, 3 ischaemia, 4 blood in lumen, 5 tumour, 6 narrow, 7 dark stool/melena, 8 gas;

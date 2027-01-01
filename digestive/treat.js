@@ -2,8 +2,8 @@
 // patient does not worsen. Medium: no suggestions (Hint costs a little) and the patient slowly worsens until you act.
 // Extreme: faster decline, surprise complications, harmful choices cost more. A search box finds any treatment.
 import * as C from './core.js?v=978';
-import {TX, TX_CATS, DEV} from './tx.js?v=1185';
-import {CASES, caseById} from './cases.js?v=1185';
+import {TX, TX_CATS, DEV} from './tx.js?v=1191';
+import {CASES, caseById} from './cases.js?v=1191';
 const {S} = C;
 const $ = s => document.querySelector(s);
 const h = (tag, attrs = {}, html = '') => { const e = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) { if (k.startsWith('on')) e[k] = v; else if (v != null) e.setAttribute(k, v); } if (html) e.innerHTML = html; return e; };

@@ -3,7 +3,7 @@
 // (needle, guidewire, dilator, catheter, balloon, tunnel) and the physiology running (blood, urine, dialysate).
 // Tap a layer to read about it. Scenes and text live in cutspecs.js. Opened from the device view and the device list.
 import {makeBody} from '../cutbody.js?v=331';
-import {makeWhy} from '../cutfx.js?v=1185';
+import {makeWhy} from '../cutfx.js?v=1191';
 import {THREE, S as SIM} from './core.js?v=995';
 import {OrbitControls} from './OrbitControls.js?v=995';
 import {CUT} from './cutspecs.js?v=1036';

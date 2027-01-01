@@ -1,11 +1,11 @@
 import upper from './scn-upper.js?v=978';
 import lower from './scn-lower.js?v=1036';
-import axial from './scn-axial.js?v=1185';
-import more from './scn-more.js?v=1185';
-import more2 from './scn-more2.js?v=1185';
+import axial from './scn-axial.js?v=1191';
+import more from './scn-more.js?v=1191';
+import more2 from './scn-more2.js?v=1191';
 import more3 from './scn-more3.js?v=978';
 import more4 from './scn-more4.js?v=1036';
-import {deepen} from './scn-deep.js?v=1185';
+import {deepen} from './scn-deep.js?v=1191';
 import more5 from './scn-more5.js?v=978';
 import more6 from './scn-more6.js?v=978';
 export const REGION_NAMES = {head:'Skull and face', cspine:'Cervical spine', chest:'Chest and ribs', tlspine:'Thoracolumbar spine', pelvis:'Pelvis', shoulder:'Shoulder', arm:'Upper arm', elbow:'Elbow', forearm:'Forearm', wrist:'Wrist', hand:'Hand and fingers', hip:'Hip', thigh:'Thigh', knee:'Knee', leg:'Lower leg', ankle:'Ankle', foot:'Foot', whole:'Whole body'};
