@@ -509,3 +509,18 @@ No clinician has reviewed these pages. Points without a source that was read:
 - "Measure the pressure in both arms, more than 20 mmHg apart": usual sign, and it is missing in many people with a torn aorta.
 - The look-alike table is general knowledge.
 - The drawn 12 leads show about 1 mm in I, half a millimeter in aVL, 1 mm in V7 to V9 and up to 2 mm down in V1 to V3. The story said "1 to 2 mm" in I and aVL before, and the introduction now says "about 1 mm".
+
+## heart:vsr (retired cafeteria manager, 78, hole in the septum on day five), PR 707, 2027-01-01
+- Height 157 cm and weight 73 kg were chosen. Body surface 1.8 m², so 1.9 L/min/m² are 3.4 L/min, as in the simulator.
+- Flow to the lungs: (92 − 52) ÷ (98 − 81) = 2.4, as in the close-up. The 98% in the lung veins is assumed. Her artery shows 92%, so if her lung veins also hold only 92% the true ratio is higher, about 3.6. Please check which value you would teach.
+- "More than 7 to 8 points is a proof" of a shunt: textbook value, no source on the page.
+- Less oxygen on purpose (92 to 95%): follows from what oxygen does to the lung vessels. No study in this illness. Please check the wording.
+- MAP about 65 mmHg as an upper aim for norepinephrine: judgment.
+- Nitroprusside, water pill: usual practice, no source on the page.
+- The timing numbers (54 and 18 of 100) are shown with the warning that the strong ones live long enough to be operated on late.
+- China 2026: "about 8 of 10 alive after five years" is 78.5% from an operated group in which most waited for more than a week.
+- Patch "often from the heart sac of a calf", sewn into healthy muscle over the dead area: general description.
+- "More than 200 mL an hour in the drains": usual limit, no source on the page.
+- Scar "begins to hold from the second week on": textbook.
+- Defibrillator decision after three months: guideline 2017 as in the other heart attack cases.
+- The look-alike table is general knowledge.
