@@ -911,6 +911,428 @@ why: A raised line says "open the artery". A lowered line says "ask why". The an
 - "Stop it today, then you will feel better tomorrow" || The direction may be right. But a sudden stop can make the heart race and hurt, so it takes one to two weeks.
 - "Take the double dose, then your heart can rest more" || At a pulse of 52 he has no need of more rest. He would be even more tired.
 
+=== heart:wellens | 19
+# She wants to leave
+@patient
+
+## The pain is gone | g0=Her heart, 3D
+Listen to the order in which it came. First she felt the pressure on the stairs and while she carried something, and it left her when she stood still. Then, last night, it came while she was resting, and it stayed for 30 minutes. Now nothing hurts, and she wants to go home.
+Nearly everybody in the room would like to agree with her. She is 55, she looks well, and the bed is needed. But a pain that no longer needs a reason to come tells you that the artery has changed within two days. What you see now is a pause, and nobody knows how long it lasts.
+table: When | What brought it on | What it means
+row: The first day | Stairs, carrying | Too little blood gets through when the heart works hard
+row: Last night | Nothing. She was resting | Too little blood got through even for a resting heart
+row: Now | No pain | The artery has opened again, for the moment
+
+## Everything you measure is fine | g7p=Her numbers
+Write her numbers next to the usual ones.
+table: What you measure | In her | Usual
+row: Pulse | 76 a minute | 60 to 100
+row: Blood pressure, with the mean arterial pressure (MAP) | 134/80, MAP 98 mmHg | MAP 70 to 105 mmHg
+row: Oxygen saturation | 98% | 95 to 100%
+row: Troponin I, first tube | 0.08 ng/mL | below 0.04 ng/mL
+row: Troponin I, second tube | 0.21 ng/mL | below 0.04 ng/mL
+sum: Blood that reaches her body | 2.8 × 1.87 m² = 5.2 liters a minute | Cardiac index times body surface. She is 5 feet 4 inches (163 cm) tall and weighs 170 pounds (77 kg)
+sum: From the first tube to the second | 0.21 ÷ 0.08 = 2.6 times as much | A value that climbs comes from today and not from last year
+Her pump works, her lungs are clear, and only one row does not fit. A few muscle cells have died last night. It is a small number, and it is the smallest part of the news.
+
+? A 48-year-old man had a pressure in his chest for 40 minutes while he watched television. In the emergency room it is gone. His EKG is normal, and so is his first troponin. He puts on his jacket. What do you tell him? | He puts on his jacket | g1@heart:normal=A healthy heart, to compare
++ "Please stay for a second EKG and a second tube" || One normal EKG without pain and one early tube cannot rule out a heart attack. The second pair, some hours later, is worth much more than the first one.
+- "You were lucky, come back if it hurts again" || Next time he may not reach you in time. A pain of 40 minutes at rest needs an answer today.
+- "See your own physician within two weeks" || If an artery is closing, two weeks are far too long. The answer is a few hours away.
+- "An exercise test right now will tell us" || Nobody should make a heart work hard before it is clear that no artery is about to close.
+
+# A narrow gap
+## Last night the artery closed | heart/openagain/0=Last night
+In the wall of the artery that runs down the front of her heart sits an old plaque, close to where the artery begins. Last night its cover cracked. Platelets stuck to the crack, a clot grew, and for about half an hour next to no blood got past it. The muscle behind it had no oxygen, and that was the pain.
+
+## Then it opened by itself | heart/openagain/1=A way past the clot
+Blood can also dissolve clots. The same minutes that build a clot wake up the substances that take it apart, and sometimes they win. In her the clot became smaller, blood found a way past it, and the pain faded.
+What is left is a gap. The opening has lost 95% of its width, and the area behind this number is much smaller still.
+sum: What is left of the width | 100 − 95 = 5 of 100 parts | One twentieth
+sum: What is left of the area | 1 ÷ 20 × 1 ÷ 20 = 1 ÷ 400 | A round opening shrinks in two directions at once
+How can a heart live with this? The arteries behind the gap open as wide as they can, and a resting heart needs little. So it is just enough. There is no reserve at all, neither for stairs nor for a clot the size of a grain of sand.
+
+## The muscle is alive but stunned | heart/openagain/2=Stunned muscle
+The blood is back, but the front wall does not simply go on as before. Its cells have lived for half an hour without oxygen. They have taken up water, their pumps lag behind, and for days they pull more weakly than they could. This is called stunned muscle, and it recovers.
+One more thing takes them longer than usual. After each beat every cell has to charge itself again, and a stunned cell is late. You cannot see this with your eyes, and you cannot hear it. But the EKG draws it, in the wave at the end of each beat.
+
+## The T wave turns over | heart/openagain/3=The T wave turns
+The T wave is the picture of the heart while it charges again. In a healthy heart the wave points up in the leads over the front wall. When the front wall is late, the order is reversed, and the wave points down, deep and even on both sides.
+num: 30 minutes to 5 hours | after the pain had gone, the T waves turned over | 8 people whose closed front artery had been opened again. They were deepest after one to five days | stunwave92
+num: 21 to 95 days | until the T waves looked normal again | The muscle moved normally long before that, after 4 to 28 days | stunwave92
+So her EKG is the trace of last night. It appears when the pain has gone, and this is why it can be found only in somebody who feels well.
+
+>> Put the way from the cracked plaque to the strange EKG in the right order | What happened in her front wall since last night | g3=Her heart, 3D
+
+## Why this place is the worst one | g1=Her heart, 3D
+The artery in front is also called the left anterior descending artery (LAD). Imagine a river with many canals. If a canal far down is blocked, one field stays dry. If the river is blocked near its source, all fields stay dry. Her gap is near the source. Behind it lie the front wall, the tip, and most of the wall between the two ventricles.
+In <a href="case.html?guide=heart:antstemi" target="_blank" rel="noopener">the truck driver</a> this artery closed at the same place and did not open again. What he lost within hours is what she still has.
+
+? A 62-year-old woman has a 95% narrowing at the beginning of the front artery. She is reading in bed and has no pain. Her daughter asks: "If only five parts of a hundred are open, why does she feel nothing?" What is the best answer? | She reads and feels nothing | g3@heart:normal=A healthy heart, to compare
++ "At rest her heart needs little, and this much gets through" || The vessels behind the gap are already open as wide as they can be. This is the whole reserve, and it is used up. On the stairs her heart would need several times as much, and nothing is left to open.
+- "Then the narrowing cannot be as bad as they say" || Pain tells you whether enough blood arrives right now. It says nothing about how little is left.
+- "The other arteries of her heart have taken over its work" || Sometimes small detours help, but nobody can count on them, and in many people they are missing.
+- "She has become used to the pain" || People do not get used to this pain. It is absent because enough blood arrives at this moment.
+
+# Read the T wave
+## Look at V2, V3 and V4 | x:leads/wellens-V2-V3-V4=Her EKG
+These three leads look straight at her front wall. Go through each beat from left to right.
+how: First the QRS. The R waves are still there and have their usual height. Nothing in this wall is dead ; Then the line after it. It lies on the base line or hardly above it. So this is no heart attack with a raised line ; Then the T wave. It should point up. In her it dives deep below the line, and both sides have the same slope, like an arrowhead ; Now ask the question that belongs to it: does anything hurt at this moment? No. All four together make the picture
+A physician named Wellens and his group described this in 1982, and it still carries his name: Wellens syndrome.
+tip: Count the small boxes. A T wave that is deeper than 5 mm in V2 or V3 deserves a phone call, even if the machine prints only "nonspecific changes".
+
+## It has two shapes | g9p=Type A, halfway
+The wave turns over step by step, and so you may meet it halfway.
+table: The shape | How it looks in V2 and V3 | How often
+row: Type A, halfway | The T wave first climbs and then dips below the line. It looks like a small wave on its side | About one third
+row: Type B, complete | Deep, even on both sides. This is what she has | About two thirds
+num: 14 and 29 | people came with type A and with type B | Among 641 people whose trouble sat in the front artery or before it. So it is not common, and you have to look for it | rarewave24
+The picture shows type A. It is easier to miss, because the T wave begins in the right direction. It means the same, and the plan is the same.
+
+## The most dangerous normal EKG | x:leads/normal-V2-V3-V4=Looks normal
+Suppose that the pain comes back tonight. You run for the EKG, and the T waves point up again, like in a healthy heart. Somebody will say: "Look, it has become normal."
+It is the opposite. The T waves were upside down because the artery was open. If they stand up while it hurts, the artery is closing again, and soon the line behind the QRS will rise as well.
+warn: In her, pain with a normal looking EKG means the catheter lab at once. Write this on her chart today, so that the night team does not have to find it out.
+
+## What you find when you examine her | g2=Her heart, 3D
+find: Pain | None at the moment | This is part of the picture and not a reason to relax
+find: Heart sounds and lungs | Normal heart sounds, clear lungs | The stunned wall is too small to fill the lungs. A normal examination does not rule anything out
+find: LDL cholesterol | 162 mg/dL | The fat from which plaques are built. After this week the aim is below 55
+find: Glucose | 104 mg/dL | Slightly above the usual limit of 99. It needs a second look when she is well again
+find: The family | Heart disease at an early age | Ask who it was and how old. It makes each of the other points heavier
+
+@alike Deep T waves in the front leads | g3=Her heart, 3D
+dx: ! A bleeding in the brain | The T waves are huge and wide, the QT is long, and the patient has a headache or is drowsy | The brain drives the nerves of the heart
+dx: ! A clot in the arteries of the lungs | T waves down in V1 to V4 and also in III, with a fast pulse and low oxygen | The right ventricle strains, and it lies behind the same leads
+dx: A heart stunned by grief or fright | Often a woman after a shock to the soul. On the ultrasound the whole tip stands still | It looks the same on paper. Only the picture of the arteries can tell
+dx: A heart muscle that is too thick at the tip | Giant T waves in V4 and V5, unchanged for years | An old EKG answers the question
+dx: A healthy woman | T wave down in V1, sometimes in V2, and never deep | This is a normal form
+settle: Pain two days long that has just gone, a troponin that climbs a little, and T waves that were not there before point to the artery in front.
+trap: "No pain, no raised line, low troponin" sounds like three good reasons to send her home. Here they are the description of the illness.
+
+? A 52-year-old man has been in the unit since yesterday with deep T waves in V2 to V4. At 3 a.m. he rings: the pressure in his chest is back. The new EKG shows upright T waves in V2 to V4, and the machine prints "normal". What does it mean? | 3 a.m., "normal" | x:leads/normal-V2-V3-V4=His new EKG
++ The artery is closing, so call the catheter team || Yesterday's T waves showed an open artery. Upright waves together with pain mean that the blood has stopped again, and the raised line may follow within minutes.
+- He has recovered, and the pain comes from his stomach || Such waves need weeks to recover and not a night, and they do not do it in the middle of a pain.
+- The stickers were placed wrongly last night || Compare the R waves. If they look the same as yesterday, the stickers are in the same place.
+- Wait for the next troponin at six || The muscle that dies until six cannot be brought back.
+
+# No treadmill
+## Why an exercise test would be dangerous | heart/openagain/4=No treadmill
+Many people with chest pain and an almost normal examination are sent to a treadmill. It is a good test for somebody in whom the question is open. In her the question has been answered, and the treadmill would only push.
+A heart that works hard needs several times as much blood as a resting one. Behind a gap of 95% nothing more can come, and the faster beat, the higher pressure and the sticky platelets all work against her at the same moment.
+In one report a man of 67 with the same kind of T waves walked on a treadmill, and after two minutes the line over his front wall rose [omen17]. In another patient even a medicine that only widens the vessels was enough to close the artery [stresswell14].
+warn: This counts for every kind of stress test, also for the ones in which the patient lies still and receives a medicine.
+
+## What happens if nobody acts | g6p=Without treatment
+The group around Wellens could watch what people today should never have to go through, because in 1982 not everybody was operated on.
+num: 26 of 145 | people who came with pain of this kind had these T waves | So about one in six | wellens82
+num: 12 of 16 | who were treated only with medicines had a large heart attack of the front wall | Within a few weeks, although the medicines had taken away their pain | wellens82
+num: 180 of 180 | people with this EKG had a narrowing near the beginning of the front artery | Seven years later, in a larger group. In 33 of them the artery was completely closed | wellens89
+Sixteen people are few, and today's medicines are stronger. But the direction is clear: no pain does not mean no danger.
+
+## How do you keep somebody who feels well? | g4=Her heart, 3D
+She is a grown woman, and nobody can hold her against her will. What you can do is to make sure that she decides with all the facts. Do not frighten her and do not argue. Sit down.
+how: "What is waiting for you at home?" First find out why she wants to go. Often it is the car, a grandchild or the bill, and for some of this there is help ; "I believe you that nothing hurts. May I show you what I see?" Put her EKG beside a healthy one and let her find the difference herself ; "Last night this artery was closed, and it opened by luck. I cannot promise you a second time." ; "It is about one night and one day." Say how long it takes, because nobody likes an open end ; "What would have to happen so that you can stay?"
+num: 1.6 times the risk | to die or to come back with a new attack within two years, in people who left the hospital against advice after a heart attack | 1,079 people in California | leavemi07
+If she goes all the same, she goes with aspirin, with a prescription, with an appointment for tomorrow and with the sentence "Call 911 if it comes back". A person who leaves is still a patient.
+
+## Mistakes with this EKG | g5=Her heart, 3D
+err: Writing "nonspecific T waves" under the EKG | The next reader sees a harmless word and stops looking | Write: "Deep T waves in V2 to V4, free of pain, think of the front artery"
+err: Waiting for an EKG during pain | In her the free minutes show the danger. During the pain the waves can look normal | Take one now, one in an hour, and one at once if anything hurts
+err: Sending her home on a Friday evening with a date for Tuesday | Arteries do not know weekends | A bed with a monitor, and the angiogram within a day
+err: Letting her walk outside for a cigarette | Nicotine makes the heart faster and the arteries tighter, and nobody is beside her | A nicotine patch today, and say why
+
+? A 59-year-old man is free of pain, and his EKG shows deep T waves in V2 to V4 that were not there last month. His second troponin is slightly raised. The clinic calls and says: "We have a free place for a stress test in twenty minutes." What do you answer? | A free place in twenty minutes | g2@heart:normal=A healthy heart, to compare
++ "No, he needs an angiogram and a monitor" || The EKG, the story and the troponin have already answered the question. Hard work could close the artery for good.
+- "Good, then we will know for sure" || You would find out in the most dangerous way. In such people the line has risen after two minutes of walking.
+- "Please do it with a medicine instead of the treadmill" || It sounds gentler, but this way has closed such arteries as well.
+- "Next week would be better, when he has rested" || The test does not become safer with waiting, and the artery has no week to spare.
+
+# Before it closes
+## The night until the picture | x:mol/cox2-3~aspirin=Aspirin at work
+She stays. Now each medicine has one job, and all of them together have the same aim: the gap must not close before morning.
+table: What she receives | What it does for the gap
+row: Aspirin, 325 mg to chew, then 81 mg a day | Platelets stick together less easily at the crack
+row: Heparin through a vein or under the skin | The clot that is left cannot grow new threads
+row: A strong statin, tonight | It calms the inflamed plaque, and it brings her LDL down from 162 mg/dL
+row: A beta blocker in a small dose | Her heart asks for less, so the little that comes is enough for longer
+row: Nitroglycerin, if the pain comes back | It opens the artery a little. And it is not the end of the matter: the EKG and the team come at the same time
+The second medicine against platelets is discussed with the heart team. Why it sometimes waits is explained with <a href="case.html?guide=heart:nstemi" target="_blank" rel="noopener">the retired postal worker</a>.
+tip: Bed with a monitor, an EKG on the wall above it, and one sentence for the night: "If she has pain, call the catheter team first and me second."
+
+## Within a day | g8p=Her artery
+The guideline puts people with a changing EKG and a climbing troponin into the group that should have a picture of the arteries within 24 hours [acs25]. If the pain comes back or the pressure falls, it is done at once.
+num: 0.42 times the risk | of new pain from a lack of blood, when the picture was taken early instead of late | 14 studies with 9,637 people. The number of deaths was the same in both groups | earlycath20
+The last sentence of this number is honest. For all people with this kind of attack taken together, the early picture saves pain and trouble, and a difference in lives could not be shown. People with these T waves were not studied on their own, and for them there is the history from 1982.
+
+## The stent | heart/openagain/5=The stent
+In the angiogram you see the artery in front, and close to its beginning there is a place where the black line is as thin as a hair. A wire goes through, a balloon opens it, and a stent holds it open. She is awake, and she feels a pressure for some seconds while the balloon is full.
+Her pulse and her pressure are the same as before. This is the special thing about her: on the monitor nothing has become better, because nothing was bad. What has changed is that the next clot will no longer meet a gap.
+sum: The gap before | 5 of 100 parts of the width | 1 of 400 parts of the area
+sum: After the stent | Nearly 100 of 100 | Now her heart has its reserve back for the stairs
+
+## Her EKG stays strange for weeks | g6=Her heart, 3D
+The T waves do not jump back up. The muscle has to recover first, and that takes three weeks to three months [stunwave92]. This is good to know for her and for everybody who sees her in this time.
+how: Give her a copy of the EKG from the day she leaves, and let her carry it in her wallet or as a photo on her phone ; Tell her: "If a physician sees this and becomes nervous, show the old one. If they look the same, everything is fine." ; The reverse counts as well. Pain with an EKG that has changed from this copy means 911 ; At the visit after six weeks a new EKG is taken, and an ultrasound shows whether the front wall pulls again
+
+## Twenty years of cigarettes | vascular/athero/2=The wall thickens
+She has high blood pressure, an LDL of 162 and a family with early heart disease. The cigarettes are the one point that she can take away completely, and they weigh more in her than they would in her brother.
+num: 1.25 times as much | is the extra risk from smoking in women, compared with the one in men | 3.9 million people in 86 studies. Nobody knows exactly why | womsmoke11
+Ask how soon after waking up she lights the first one. If it is within half an hour, willpower alone will hardly do, and a patch together with gum or a tablet belongs to the plan. What works after a heart attack, with numbers, you find with <a href="case.html?guide=heart:wenck" target="_blank" rel="noopener">another patient</a>.
+tip: A taxi is a place to smoke in. So the plan has to work there: gum in the compartment of the door, no ashtray, and a sign that says "nonsmoking car", which also asks her.
+
+## The plan for her car | g0=Her heart, 3D
+She sits for many hours, alone, in traffic, with other people in the back. So she needs a plan that works at the wheel.
+how: If a pressure begins in the chest: signal, stop at the edge of the road, switch on the hazard lights. First the car, then everything else ; One spray of nitroglycerin under the tongue while sitting ; If it is not clearly better after five minutes: 911. She does not drive herself to the hospital, not even if it is just around the corner ; The morning tablets lie where she sees them before the first ride ; Every two hours she gets out and walks around the block
+When may she drive for money again? This depends on the ultrasound, on the rules of her state and on the license office of her city. Ask before the first shift, and write her a letter for it. To drive without an answer could cost her the license.
+
+? A 60-year-old woman had a stent in the front artery five weeks ago. She feels well and climbs three floors. At a visit for her knee an EKG is taken, and it shows T waves that point down in V2 to V4. The physician there calls you, alarmed. What do you ask first? | The visit for her knee | g4@heart:normal=A healthy heart, to compare
++ "Does it look like the copy from the day she left?" || Such waves can need up to three months to recover. If they are the same or flatter than five weeks ago, and nothing hurts, this is healing.
+- "Can you send her to the catheter lab right now?" || She has no pain, she climbs stairs, and her artery is open. First comes the comparison, which takes one minute.
+- "Can you do a stress test today?" || It answers a question that nobody has asked. She already does her exercise on the stairs.
+- "Did she stop taking her tablets?" || It is a good question for every visit, but these waves are no sign of it.
+
+# Remember
+## Her case in one minute | g1p=The narrow place
+A taxi driver of 55 has a pressure in her chest on the stairs for two days, and last night while she was resting. Then it is gone. Her numbers are normal, and the troponin moves a little. But in V2 to V4 the T waves point deep down, because the front wall is recovering from half an hour without blood. Behind this stands a gap of 95% near the beginning of her most important artery. She does not go home and she does not go on a treadmill. She goes to the catheter lab within a day, and a stent opens the gap before it closes for good.
+
+## What you hand over | g7=Her heart, 3D
+how: "55 years old, pain at rest last night for 30 minutes, free of pain since then." ; "Deep T waves in V2 to V4, new. We think of a tight narrowing at the beginning of the front artery." ; "Troponin I 0.08, then 0.21. Aspirin, heparin, statin and a small dose of a beta blocker are given." ; "No stress test. She is on the list for the catheter lab tomorrow morning." ; "If she has pain: EKG at once and call the catheter team, also if the T waves look normal. Above all if they look normal." ; "She wanted to go home this afternoon. She stays because we explained it, so please do not tell her that everything is fine."
+
+## What to take with you | g1=Her heart, 3D
+You have now seen the same artery in three patients: closed and never opened in time in <a href="case.html?guide=heart:vsr" target="_blank" rel="noopener">the great-grandmother</a>, closed and opened fast in the truck driver, and here, for once, caught before it closed for good. The cheapest of the three days was this one.
+why: Most of the time medicine looks for what hurts. This EKG is the exception that you have to know by heart, because the patient cannot help you. She feels fine.
+
+? A 50-year-old man had a pressure in his chest yesterday for 20 minutes while he was sitting at his desk. Today he comes "only to be sure" and has no pain. In V2 and V3 the T wave climbs a little and then dips below the line. His first troponin is normal. What do you do? | Only to be sure | x:leads/wellens~after-V2-V3=His EKG
++ Keep him on a monitor and call the heart team || This is the early form of the same picture. Pain at rest yesterday and such waves today mean that a narrow artery has opened for the moment.
+- Send him home, since the troponin is normal || In this illness the troponin is often normal, because the artery opened again before much muscle died.
+- Repeat the EKG when he has pain || During the pain it can look normal, and then you would have lost the only sign.
+- An appointment for a treadmill next week || Hard work could close the gap, and until next week it can also close by itself.
+
+=== heart:dewinter | 21
+# Up the stairwell
+@patient
+
+## The most dangerous hour of his job | g0=His heart, 3D
+Firefighters expect the danger from the flames. Yet when one of them dies on duty, it is most often the heart: 42 of 100 of these deaths are a sudden cardiac death [firecause19].
+Think of what he was doing when the pain began. Within a few minutes his body went from the seat of the truck to its full effort. He carries a heavy hose upward, the thick coat keeps his heat inside, and so his pulse and his blood pressure climb toward their limits while he loses water as sweat.
+num: 33 of 100 | deaths from the heart on duty happened while the men were fighting a fire | Although this takes up only about 1 of 100 parts of their working time. 285 men in the United States | firecause19
+num: 12 to 136 times | as high were the odds of dying from the heart during a fire, compared with quiet duties | Three ways of counting the hours gave three answers, and even the lowest one is high | fireduty07
+Healthy arteries survive such an hour. In 80 of 100 of the men who died, the autopsy showed narrow arteries together with a heart that had grown too large. So the climb does not create the illness. It finds it.
+
+## His blood was ready to clot | blood/plug/3=A platelet wakes up
+A body in danger prepares for a wound. This is useful for somebody who is about to be cut, and harmful for somebody whose artery is about to crack.
+table: What pushed his blood toward a clot | What it does
+row: The work in the heat | After 18 minutes in a training house with a real fire, firefighters had more platelets, and they were more active. Two hours later, after rest and a drink, the blood still clotted too easily [fireclot14]
+row: Sweat | Water leaves the blood, and the cells stay behind
+row: Cigarettes | They irritate the inner wall of the arteries, so platelets stick to it
+row: Testosterone from the internet | It makes more red cells. They fill 54 of 100 parts of his blood, and usual for a man is 41 to 50
+Keep the last row in mind. The fifth chapter comes back to it, because it is the one that nobody asks about.
+
+## What his monitor leaves out | g4p=His numbers
+At first glance his numbers look like those of a man with pain and fear. Work them out, and they tell you more.
+sum: Mean arterial pressure (MAP) | (122 + 2 × 76) ÷ 3 = 91 mmHg | Usual: 70 to 105
+sum: Blood that reaches his body | 2.4 × 2.36 m² = 5.7 liters a minute | Cardiac index times body surface. He is 6 feet 1 inch (185 cm) tall and weighs 238 pounds (108 kg). Usual for his size: 5.9 or more
+sum: With each beat | 5,660 ÷ 102 = 55 mL | Usual: 60 to 100
+sum: Pressure in front of the left heart | pulmonary artery occlusion pressure (PAOP) 16 mmHg | Usual: 6 to 12
+So his heart beats fast because each beat carries too little, and blood has begun to wait in front of the left ventricle. His blood pressure hides this, since his vessels have narrowed to hold it up. A large, strong man can look stable while a third of his left ventricle has stopped working.
+
+## Was there smoke? | x:mol/hgb-2~monoxide=Carbon monoxide
+His oxygen saturation is 95%. In nearly everybody else you would be content with that. In a firefighter you should not believe this number yet.
+Where something burns there is carbon monoxide, a gas without color or smell. It sits down on hemoglobin in exactly the places where oxygen belongs. The finger sensor only sees bright red blood, and it cannot tell the two apart.
+num: 99% | was the average reading of the finger sensor in 124 people with carbon monoxide poisoning | Measured directly in their blood it was 89%, and in one of them 51% | cogap97
+num: 37 of 100 | people with a moderate or severe poisoning had signs of a damaged heart | 230 people. So smoke alone can cause a changed EKG and a raised troponin | coheart05
+how: Ask him and his crew whether he was in smoke, and whether he wore his mask and his air tank ; Ask the laboratory for the carbon monoxide value (carboxyhemoglobin) in the first tube of blood ; If he was in smoke, he receives pure oxygen through a tight mask, whatever the finger sensor says ; Do not wait for the result. His story only says that he was on a call, and the way to the catheter room goes on either way
+
+? A 33-year-old woman was led out of a kitchen full of smoke. She has a headache, feels sick and is a little confused. Her finger sensor shows 99%. What does this number tell you? | The sensor says 99 | g1@heart:normal=A healthy heart, to compare
++ Nothing reliable, so she receives oxygen and a test for carbon monoxide || The sensor takes carbon monoxide for oxygen. In 124 poisoned people it showed 99% on average, and the value in their blood was lower the more of the gas they had breathed in [cogap97].
+- Her blood is full of oxygen, so you look for another reason for her headache || This would be right if the sensor could tell the two gases apart.
+- Her lungs have taken no harm, and she can go home with a tablet || Her lungs may well be healthy. Smoke together with a confused mind asks a different question.
+- She breathes too fast from fear, and a paper bag will help her || Fear does not usually confuse a person, and a bag would take away some of the oxygen that she needs.
+
+# Down, then tall
+## A plaque cracks in the heat | g1p=A plaque cracks
+In the wall of the artery that runs down the front of his heart lies a deposit of fat under a thin lid. His LDL cholesterol is 188 mg/dL, nobody has treated it, and his cigarettes have kept the lid inflamed.
+On the stairs his heart beats fast and hard. With every beat the artery is bent and stretched, the pressure inside it is high, and at some moment the lid gives way. The fat under it now touches the blood, and the platelets take it for a wound.
+
+## The front artery closes | g5p=The artery closes
+The clot grows until it fills the whole channel, close to the beginning of the artery. Everything beyond this place lives from it: the front wall, a large part of the wall between the ventricles, and the tip of the heart.
+This is the same place as in <a href="case.html?guide=heart:antstemi" target="_blank" rel="noopener">the truck driver</a>, whose EKG showed a line that was raised by several millimeters. So you take his EKG, and you expect to see the same.
+
+## The line sinks, and then it climbs | x:leads/dewinter-V1-V2-V3-V4-V5-V6-avr=His EKG
+You do not see it. Look at his own EKG, at V1 to V6. After the QRS the line does not come back to the level from which it started. It begins 1 to 3 mm too low, and from there it climbs without a stop into a T wave that is tall, broad and even on both sides.
+In none of these leads is the line raised. Only aVR, which looks at the heart from the right shoulder, shows it about 1 mm too high.
+Cardiologists in Amsterdam described this shape in 2008 as a sign of a closed front artery [dewfirst08]. Since then it carries the name of the first of them, de Winter.
+
+## The front wall stops pulling | g2p=The front wall
+Put the ultrasound probe on his chest. The back wall moves inward with each beat, and the front wall hardly follows. This takes one minute, and it tells you that the strange line on the paper is more than a strange line.
+The first troponin T is 58 ng/L. Usual for a man is less than about 22, so it is raised, but not by much. This is no comfort. Troponin needs hours to leak out of the dying cells, and his pain began 40 minutes ago.
+
+>> Put the way from the stairs to the still front wall in the right order | From the stairs to the front wall | g3=His heart, 3D
+
+## Why is the line not raised? | x:leads/dewinter-V1-V2-V3-V4-V5-V6=The six chest leads
+The honest answer is that nobody knows for certain. Some think that a little blood still arrives from neighboring arteries and keeps the outer layer of the wall alive. Others think that the current takes an unusual way through the fine wires of the heart. None of this has been proved [dewiron26]. What has been counted is how often it happens and what lies behind it.
+num: 35 of 1,890 | people whose front artery was opened in an emergency had this EKG | 2 of 100. They were younger than the others, more often men, and more often had a high cholesterol, and he fits in all three | dewtwo09
+num: 8 of 8 | people with this EKG had the trouble in the front artery | Found among 1,223 people with a heart attack or the threat of one | dewone26
+num: 24 of 105 | changed into the usual raised line while somebody watched | In 11 of 105 it went the other way, from the raised line to this shape | dewsum26
+So the shape can come and go. If you are in doubt, leave the electrodes on his chest and take the next EKG after ten minutes.
+
+? A 51-year-old man has had a heavy pain in his chest for half an hour. The machine prints on his EKG: "ST depression. No raised ST segment." In V2 to V4 the line starts 2 mm too low and climbs straight into tall, broad T waves. What do you do? | What the machine prints | g2@heart:normal=A healthy heart, to compare
++ Call the catheter team now and describe this shape || A line that starts low and climbs into a tall T wave, in a person with pain, points to a closed front artery. The machine was not taught to say so.
+- Trust the machine and wait for the second troponin || The machine looks for a raised line and finds none. About this it is right, but it has not answered your question.
+- Treat the narrow artery with medicines and plan the catheter for tomorrow || This fits a line that runs flat or falls. Here it climbs, and the T waves are tall.
+- Give calcium, because tall T waves come from potassium || They can. But nothing in his story speaks for it, and potassium does not pull down the line in front of the T wave.
+
+# Not potassium
+## Two tall waves, side by side | x:leads/hyperk-V2-V3-V4=High potassium (example)
+When people see a tall T wave, most of them think of potassium. It is a good reflex, because a high potassium can kill within minutes. So learn to tell the two waves apart at a glance.
+table: Where you look | In him | With a high potassium
+row: The foot of the T wave | Broad. The wave rises slowly and falls slowly | Narrow, like a tent on a single pole
+row: The line in front of it | Starts 1 to 3 mm too low and climbs | At its usual level
+row: The leads | V1 to V6, which means the area of one artery | Many leads, in front and below
+row: The P wave and the QRS | As always | When it becomes dangerous, the P waves are flat and the QRS is wide
+row: The person | Crushing pain, sweat | Sick kidneys, or medicines that hold potassium back. Weak legs, mostly no pain
+His potassium is measured all the same, from the first tube. A blood gas machine shows it within minutes. The call to the catheter team does not wait for it.
+
+## A real one | x:leads/dewinter-V3-V4=V3 and V4, drawn
+photo: heart/img/dewinter.jpg | Twelve leads of an EKG. In V2 to V6 the line starts low and climbs into tall T waves | The EKG of another patient with the same trouble. Credit: Chen Y and others, Frontiers in Cardiovascular Medicine 2025, CC BY | https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12457363
+This is the paper of another patient, as it came out of the machine. Cover the text with your hand and look for three things: a line that begins too low after the QRS, a climb without a flat part, and T waves that are taller than you would expect in that lead.
+Where do you find it most often? In a collection of 105 people V4 showed it in 91 of 100, and V3 in nearly as many [dewsum26]. So if you only have time for two leads, take these.
+
+## What you find when you examine him | g2=His heart, 3D
+Examine him while the others call and prepare. None of this may cost him a minute.
+find: His skin | Gray and wet | His body closes the vessels of the skin to save blood for the brain and the heart. This one look tells you more than his blood pressure
+find: Nose and mouth | Look for soot and for burnt hair in the nose | Then he was in smoke, and the number on his finger means nothing
+find: Heart sounds | Normal to most ears. In a quiet room there may be a soft extra sound just before the first one | The atrium pushes its blood into a wall that has become stiff
+find: Lungs | Clear | The pressure in front of the left heart is only a little too high, so the water stays in the vessels
+find: Skin of the back and the shoulders | Look for fresh acne in a man of 46 | It can come from testosterone, and it opens the conversation without a reproach
+find: Legs | Both of the same size, no pain in the calf | Thick blood can also clot in a vein
+find: Ultrasound | The front wall hardly moves, and there is no fluid around the heart | It fits the EKG, and it speaks against a torn main artery
+
+@alike A T wave that stands too tall | g4=His heart, 3D
+dx: ! De Winter pattern | The line starts too low, climbs without a stop, and the pain is there now | The front artery is closed. It needs the catheter team at once
+dx: High potassium | Narrow, pointed waves in many leads, and the line in front of them is at its usual level | It needs calcium into a vein within minutes, and treatment that brings the potassium down
+dx: The first minutes of a usual heart attack | Broad, heavy T waves, and the line is at its level or already a little above it | An EKG five minutes later looks different. The artery is closed here as well
+dx: A healthy young heart | A small notch at the end of the QRS, a line that is slightly raised, and an old EKG that looks the same | It is a harmless form, and it never pulls the line down
+dx: An inner layer without enough blood | The line runs flat or falls, and the T wave is not tall | The artery is narrow but open, as in <a href="case.html?guide=heart:nstemi" target="_blank" rel="noopener">the postal worker</a>
+dx: A very fast pulse | The line sinks a little in many leads during a run, and the T waves stay small | It is gone as soon as the pulse slows down
+settle: Look at the line before you look at the wave. If it starts too low and climbs, and the person is in pain, then you have your answer before the laboratory has the tube.
+trap: "No raised line, so this can wait until the second troponin." The rule about the raised line was made because most closed arteries show it. His does not know the rule.
+
+? A 63-year-old man has missed his last two dialysis sessions. He is so weak that he cannot stand up, and he has no pain. In nearly all leads his T waves are tall, narrow and pointed, and his P waves have disappeared. What comes first? | A weak man with tall T waves | g3@heart:normal=A healthy heart, to compare
++ Calcium into a vein, and nothing before it || Two missed sessions, weak legs, narrow waves everywhere and no P waves belong together. Calcium protects the heart within minutes, and after it comes what lowers the potassium.
+- The catheter team, as in your patient || In your patient the foot of the wave is broad and the line before it is too low. Here neither is true, and nothing hurts.
+- The potassium value, and a decision once it is there || The value will only confirm what the EKG already shows, and his heart may stop before it arrives.
+- Aspirin to chew, and a second EKG in an hour || An hour is long for a heart whose P waves have gone.
+
+# The same clock
+## One call, in the right words | g5=His heart, 3D
+A catheter team starts to run when it hears the words "raised line". You cannot say them, because it would not be true. So you need other words that have the same effect, and you need them ready.
+how: Begin with what it means: "This EKG counts like a raised line. I need the catheter room now." ; Then the man: "46 years old, crushing pain for 40 minutes, 8 out of 10, gray and wet with sweat." ; Then the shape: "From V1 to V6 the line starts 1 to 3 mm too low and climbs into tall T waves, and aVR is raised by 1 mm. It is a de Winter pattern." ; Send the picture while you are still talking ; If the answer is "wait for the troponin", ask for the cardiologist in charge, and say the sentence again
+num: 2025 | is the year of the American guideline that puts this EKG on the same level as a raised line | So the same goal counts, an open artery within 90 minutes after the first contact | dewiron26
+num: About 114 minutes | passed until an EKG like his turned into the usual raised line, in half of the people | Whoever waits for the raised line gives away this time, and with it a part of the front wall | dewiron26
+
+## What you ask before you give | g1=His heart, 3D
+Aspirin, a medicine against clots and the pads on his chest are the same as in every closed artery. In him there are four questions that change what you do.
+table: The question | Why it matters today
+row: "Were you in smoke?" | Then oxygen through a tight mask, although his sensor shows 95%. Without smoke he needs no oxygen above 90% [acs25]
+row: "What do you use for the gym? Many men use something" | The name and the amount of everything that he injects or swallows. Asked like this, most people answer
+row: "Did you order anything else there, such as a tablet for erections?" | After such a tablet nitroglycerin can pull his blood pressure down dangerously
+row: "Is there anybody in your family who bleeds easily, or have you had a bleed yourself?" | He is about to receive three medicines against clots
+Ask when nobody from his station is listening. He may fear for his job, and a wrong answer here can harm him.
+
+## The artery opens, and the monitor looks terrible | x:leads/dewinter~after-II-V1=Wide beats
+The wire slides through the clot, a balloon presses it aside, and a stent holds the place open. His pain fades. At the same moment the narrow beats on the monitor become wide and strange, 78 a minute, and somebody reaches for the defibrillator.
+Nobody needs it. When the blood comes back, calcium streams into cells that have been without blood for a while, and a small group of them begins to fire by itself. It fires a little faster than his sinus node, and so it leads for a while. This is an accelerated idioventricular rhythm (AIVR). <a href="case.html?guide=heart:aivr" target="_blank" rel="noopener">The longshoreman</a> shows you how to prove it on the strip.
+num: 42 of 100 | people had this rhythm around the time when their artery was opened | 503 people | aivr09
+num: 13 against 5 of 100 parts | of the left ventricle were scar a month later, in people with and without this rhythm | So it tells you that the blood flows again. It does not tell you that little was lost | aivr09
+
+## Why his pressure dips for a moment | g7p=In step again
+Usually the atria squeeze first and push a last portion of blood into the ventricles, just before these close. When a place in the ventricle leads, this order is lost. The atria now squeeze too late or against closed valves, and the ventricles start with less blood.
+table: What you measure | Before | Wide rhythm | Sinus rhythm again
+row: Pulse | 102 | 78 | 82 a minute
+row: Blood pressure | 122/76 | 116/72 | 118/72 mmHg
+row: Blood for each square meter | 2.4 | 2.6 | 2.7 L/min
+row: Oxygen left in the blood that comes back | 64% | 68% | 69%
+num: 130 to 98 mmHg | fell the systolic pressure when this rhythm took over | 128 people right after a balloon | aivrpress11
+In him it fell by only 6 mmHg, because two things happened together: he lost the last portion from the atria, and his front wall began to pull again. Look at the two lower rows, and you see which one counted more.
+
+## Mistakes with an EKG like this | g6=His heart, 3D
+err: "No raised line, so no alarm" | Machines and people look for one sign and stop when it is missing | Describe what you see: the line starts low, climbs, and the T waves are tall
+err: First the potassium, then the call | The result may take half an hour, and the front wall is dying during this time | Do both in the same minute
+err: Believing the 95% on his finger | If he was in smoke, part of it is carbon monoxide | Ask, and measure it in the blood
+err: "He is young and strong, it will be a pulled muscle" | Muscles on the outside say nothing about the arteries inside. He smokes, and his LDL cholesterol is 188 mg/dL | Take the EKG within ten minutes, as in everybody with pain in the chest
+err: One EKG, and then nothing more | This shape can turn into another one within minutes | Leave the electrodes on and repeat it
+
+? A 58-year-old woman has just received a stent in the front artery. The monitor shows wide beats at 74 a minute. Her pain is gone and she is talking, but her pressure has gone from 128/78 to 104/66 mmHg. Why has it fallen? | Less pressure, no pain | g4@heart:normal=A healthy heart, to compare
++ Her atria now squeeze at the wrong moment || So the ventricles start less full. The place that leads now sits in a ventricle, so the atria have lost their turn. It comes back with the sinus rhythm, and until then somebody stays with her and keeps measuring.
+- The stent has closed again || Then the pain would come back, and the line would move as it did before.
+- She is losing blood at the place where the catheter went in || Her pulse would climb then, and a look at her wrist answers the question.
+- The wide beats are too fast for her heart to fill || At 74 a minute there is plenty of time between two beats.
+
+# Thick blood
+## Too many red cells | blood/mpn/2=Thick blood (example)
+Take 100 mL of his blood and let it stand. At the bottom lie 54 mL of red cells, and above them 46 mL of clear plasma. In most men the cells fill 41 to 50 mL. This number is called hematocrit. The picture shows blood that is even thicker, 61%, in a person whose bone marrow no longer listens to any order.
+More cells carry more oxygen, which is why it tempts people who do sport. But such blood is thick. It creeps through narrow places, and the many red cells push the platelets to the edge, to the very place where a plaque can crack.
+num: 5.2 against 3.9 of 100 | men who used testosterone had a heart attack, a stroke or a clot in a vein within a year, with a hematocrit of 52% or more and with a lower one | 11,684 men, compared in pairs | testohct22
+sum: One more person harmed | 1 ÷ (0.0515 − 0.0387) = 78 | One of about 78 men a year, when the blood is this thick
+A part of his 54% may be today's sweat. So measure it again after two days with enough to drink.
+
+## Bought on the internet | x:mol/ar-2~gym=Testosterone at work
+There are men whose own testicles make too little testosterone. They receive it from a pharmacy in a measured amount, and somebody checks their blood. A bottle from the internet is something else. Nobody knows what is in it or how much, and nobody checks anything.
+num: 3 times | the risk of a heart attack in men who had been caught with such substances in a gym | 1,189 men in Denmark and 59,450 others, watched for 11 years | steroiddk25
+num: 9 times | the risk of a heart muscle that becomes weak | The same study. So his heart is measured again, even if this attack leaves only a small scar | steroiddk25
+These numbers do not count for men with a prescription, and the two must not be mixed up [steroidtwo26]. Say this to him as well, because otherwise he will stop listening.
+
+## When he stops | reproductive/testis/3=The brake
+His body has noticed for months that testosterone comes from outside, and has stopped making its own. If he throws the bottle away today, he has neither. For weeks or months he may be tired, sleep badly, feel low and have no desire [testolab26].
+In a study of 24 men who had stopped, 7 had a severe depression during this time [steroidstop15]. A heart attack alone can already press on the mood. So "just stop it" is half of the advice.
+how: Tell him before he goes home what may come, and that it passes in most men ; Make an appointment with a specialist for hormones within the next weeks ; Ask about his mood at every visit, and ask his wife or a friend to call if he changes ; Measure the hematocrit again after one and after three months
+tip: Giving blood is not a way out. Among 27 men on testosterone who gave blood again and again, 12 still had too much hemoglobin each time [donate17]. The order to make red cells simply went on.
+
+## Nights without breath | g3@lungs:osa=Windpipe, lungs, heart
+He has sleep apnea. Many times a night his throat closes, his oxygen falls, and his body wakes him with a wave of adrenaline. His blood pressure jumps each time, and a body that is short of oxygen every night orders more red cells. So this is a second reason for his thick blood.
+num: 1.68 times | the risk of another event after a heart attack in people younger than 58 with sleep apnea | 1,927 people. In older people it made no difference, and he is 46 | apneaacs26
+num: 4 hours | of sleep with the mask each night is what seems to count | In three trials the mask made no difference for all people together. In those who wore it at least 4 hours the risk was about a third lower | cpapmi23
+Ask him what he does about it. The word "apnea" stands in his papers, and a mask does not. In a fire station several people may sleep in one room, and a mask that hums is not something that everybody wants to show. Such a reason can be solved once somebody knows it.
+
+## When may he go back into the fire? | g6p=His stent
+This will be his first question, before he asks about his heart. Do not answer "never", and do not answer "soon". There is a test for it.
+In the United States there is a written standard for firefighters. Investigators of deaths on duty quote it like this: no full duty as long as a remaining narrowing is severe, the pump is weak, the risks are untreated, or a test at the full effort of the job shows a lack of blood [firenfpa17].
+sum: The effort he has to reach | 12 METs, which means 12 times the oxygen that he needs at rest | One MET is 3.5 mL of oxygen for each kg and minute
+sum: For his weight | 12 × 3.5 mL × 108 kg = 4,536 mL | About 4.5 liters of oxygen a minute
+sum: If he weighed 200 pounds (91 kg) | 12 × 3.5 mL × 91 kg = 3,822 mL | The same stairs with 16 of 100 parts less work
+how: Light duty at the station, as soon as he feels well ; Training under supervision for the heart, three times a week ; An ultrasound of the heart after about six weeks, when the stunned muscle has recovered ; Then the exercise test up to 12 METs ; No cigarettes, an LDL cholesterol below 55 mg/dL and a mask at night ; The physician of the fire department decides, together with his cardiologist
+
+? A 44-year-old firefighter received a stent three weeks ago. He feels strong, he climbs the stairs at home without trouble, and his captain needs him on Friday. What do you tell him? | Friday at the station | g1@heart:normal=A healthy heart, to compare
++ "First an exercise test at the effort of a fire" || The stairs at home need only a small part of this effort. The test shows under supervision what his heart does at its limit, and then the physician of the department decides.
+- "If you feel strong, you can go, but stay outside the building" || On the scene nobody stays outside when somebody calls for help, and pulling a hose outside is hard work too.
+- "With a stent you can never do this work again" || Nobody can know this before the test. Many people go back to heavy work.
+- "Wait three months, then it is safe without any test" || Time heals the muscle. It does not show how the heart behaves at its limit.
+
+? A 38-year-old man injects testosterone that he buys on the internet. His hematocrit is 56%. He says: "I give blood every two months, so I am on the safe side." What do you answer? | The blood donor | g3@heart:normal=A healthy heart, to compare
++ "Your body still receives the order to make red cells" || So the amount falls for a few weeks and comes back. In a study nearly half of such donors had too much hemoglobin each time [donate17].
+- "Good idea, and once a month would be even better" || He would lose iron, and the order to make red cells would still be there.
+- "Drink more water, and the number will be right" || Water lowers it a little when somebody has sweated. It does not explain 56%.
+- "Take an aspirin with it, that makes up for the thick blood" || Aspirin keeps platelets apart. It does not make blood with too many red cells any thinner.
+
+# Remember
+## His case in one minute | g8p=What to watch
+A firefighter of 46 carries a hose up a stairwell, and a plaque cracks in the artery at the front of his heart. The clot closes it completely. His EKG does not show the raised line that everybody waits for. In V1 to V6 the line starts too low and climbs into tall, broad T waves. Somebody knows this shape, and so the catheter team runs at once. When the artery is open, his heart beats wide and slow for a few minutes, and nobody shocks him. Later comes the part that takes longer: cigarettes, cholesterol, testosterone from the internet, nights without breath, and a test before the next fire.
+
+## What you hand over | g7=His heart, 3D
+how: "46-year-old firefighter, closed front artery, stent today. The pain lasted from the stairwell to the balloon." ; "His EKG never had a raised line. It was a de Winter pattern. If the pain comes back, compare with this sheet, and call even if the machine prints nothing." ; "After the balloon he had an AIVR at 78 for some minutes. His pressure held at 116/72." ; "Carbon monoxide was measured because of his work. Please look for the result." ; "Hematocrit 54%. He uses testosterone from the internet. Please do not talk about it in front of his crew." ; "He has sleep apnea and no mask here. Please watch his oxygen tonight."
+
+## What to take with you | g0=His heart, 3D
+A closed artery has more than one face. Usually the line rises. In <a href="case.html?guide=heart:latstemi" target="_blank" rel="noopener">the cyclist</a> the raised line was on his back, where nobody had put an electrode. In this man it was nowhere. What all of them have in common is a person in pain who does not look well.
+So three sentences for your pocket: Look at where the line starts. A tall T wave with a broad foot belongs to a closed artery until somebody has proved the opposite. And ask a strong man what he takes.
+
+? A 49-year-old woman has had crushing pain in her chest for 25 minutes. In V2 to V5 the line starts 2 mm too low and climbs into tall, broad T waves. Her kidneys are weak, and her potassium is not back yet. What is best? | Two reasons for a tall wave | g2@heart:normal=A healthy heart, to compare
++ Call the catheter team, and measure the potassium meanwhile || Both answers arrive within minutes, and neither has to wait for the other. The shape and the pain speak for the artery.
+- Wait for the potassium, because her kidneys are weak || Weak kidneys are a good reason to measure it. They are no reason to let the front wall wait.
+- Calcium, and if the waves become smaller, the case is solved || The line that starts too low would still be unexplained, and so would her pain.
+- A second EKG tomorrow morning, since no line is raised || By tomorrow morning the front wall would be a scar.
+
 === heart:vsr | 21
 # Day five
 @patient
