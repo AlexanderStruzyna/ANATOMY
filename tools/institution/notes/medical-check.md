@@ -648,7 +648,7 @@ No clinician has reviewed these pages. Points without a source that was read:
 - The IUD with a hormone is named in the 2018 statement. It names tubal ligation too.
 - The look-alike table is general knowledge, except for the odds of a clot (2014).
 
-## heart:atypmi (retired school janitor, 71, heart attack of the bottom wall without chest pain), PR 718, 2027-01-01
+## heart:atypmi (retired school janitor, 71, heart attack of the bottom wall without chest pain), PR 719, 2027-01-01
 - Height 160 cm and weight 72 kg were chosen (the story had none). BMI 28, body surface 1.79 m². The outputs are calculated with it.
 - The story said 2 mm in II, III and aVF. The 12 leads of the lesson show 2, 3 and 2.5 mm, and the story now says 2 to 3 mm.
 - "Muscle cells stop pulling within about a minute", "acid, potassium and bradykinin make the nerve endings fire", "the fibers of the heart end at the same cells as those of the chest, arm and upper back": general physiology (review of 2015).
