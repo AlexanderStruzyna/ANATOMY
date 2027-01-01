@@ -1,4 +1,4 @@
-import {TX2} from './cases2.js?v=1032';
+import {TX2} from './cases2.js?v=1191';
 import {TX7} from './cases7.js?v=995';
 // Treatment catalogue for cases and the Treat game. cat = group shown in the Treat panel. why = the teaching point
 // shown as a hint and in the debrief. cures = lesion types it removes when it is a right step for the case;
@@ -8,7 +8,7 @@ export const TX = {
   abc:{n:'ABCs, O2, 2 large-bore IVs', cat:'Assess', why:'Airway, breathing, two large-bore (16–18G) IVs and monitoring come first in any unstable vascular patient.'},
   aline:{n:'Arterial line', cat:'Assess', why:'Beat-to-beat pressure is needed when you titrate vasoactive drugs to tight targets.', dev:'art_rad'},
   bpboth:{n:'BP in both arms', cat:'Assess', why:'A difference over 20 mmHg between arms suggests dissection involving the arch branches, or subclavian stenosis.'},
-  ecg:{n:'12-lead ECG', cat:'Assess', why:'Look for ischemia, AF (the source of most arterial emboli) and right heart strain.'},
+  ecg:{n:'12-lead EKG', cat:'Assess', why:'Look for ischemia, AF (the source of most arterial emboli) and right heart strain.'},
   labs:{n:'Type and crossmatch, CBC, coags, lactate', cat:'Assess', why:'Group and crossmatch early in bleeding; lactate reflects tissue hypoperfusion; check platelets and fibrinogen.'},
   ctA:{n:'CT angiogram', cat:'Assess', why:'CT angiography shows the lumen, the tear, the clot or the aneurysm and plans repair. Only once the patient is stable enough to go to the scanner.'},
   duplex:{n:'Duplex ultrasound', cat:'Assess', why:'Compression ultrasound diagnoses DVT; arterial duplex shows stenosis, occlusion and pseudoaneurysm.'},

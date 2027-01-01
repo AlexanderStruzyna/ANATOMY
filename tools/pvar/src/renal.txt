@@ -23,8 +23,8 @@
 
 ## renal hyperk
 ### 💊 | On digoxin
-> Same potassium 7.1 with ECG changes in a patient on digoxin.
-- tx | IV calcium is still used for ECG changes, given more slowly.
+> Same potassium 7.1 with EKG changes in a patient on digoxin.
+- tx | IV calcium is still used for EKG changes, given more slowly.
 - test | Check a digoxin level; consider digoxin-specific antibody fragments if toxic.
 * High potassium can be caused by digoxin toxicity itself.
 

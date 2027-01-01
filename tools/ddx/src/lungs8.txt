@@ -7,7 +7,7 @@
 - Trapped air from fast bagging (auto-PEEP) | Pressure returns within 30 seconds of disconnecting the bag. Often part of the picture in COPD or asthma.
 - Induction drug and loss of sympathetic drive | Starts within 1 to 3 minutes of the drug, with a soft, underfilled heart on ultrasound. Responds to a vasopressor.
 - Anaphylaxis to rocuronium or another drug | Wheeze, flushing or hives, very high airway pressures.
-- Heart attack or arrhythmia | New ECG changes or a new rhythm on the monitor.
+- Heart attack or arrhythmia | New EKG changes or a new rhythm on the monitor.
 = A shock index over 0.8 before induction, a full dose of propofol, fast hand ventilation in COPD and a small squeezing heart on ultrasound: an empty circulation that lost its tone and its filling.
 * Start the vasopressor before the induction drug in anyone with a shock index over 0.8.
 
@@ -16,7 +16,7 @@
 - !Pulmonary embolism | Sudden rather than after a ventilator change, often with a clot seen in the right heart or leg veins; CT angiogram when stable enough.
 - !Tension pneumothorax | One side not sliding, sudden rise in peak and plateau pressure.
 - Septic shock getting worse | Warm, vasodilated, a small or normal right ventricle, new fever or source.
-- Left heart failure or heart attack | A large poorly moving left ventricle, ECG changes, high wedge pressure.
+- Left heart failure or heart attack | A large poorly moving left ventricle, EKG changes, high wedge pressure.
 - Too little fluid | A small right ventricle and a collapsing vena cava. Here the CVP is 19 and the right ventricle is larger than the left.
 = Echo with a right ventricle larger than the left and a D-shaped septum, a wide PaCO2 to end-tidal CO2 gap, appearing after PEEP was raised.
 
@@ -75,7 +75,7 @@
 - !Infection, including Pneumocystis | Fever, sputum, high procalcitonin or beta-D-glucan; organisms on lavage.
 - Tumor progression or lymphangitic spread | Thick beaded septa and nodules, growing tumor. Here the tumor has shrunk.
 - Radiation pneumonitis | A straight-edged patch that matches the radiation field, weeks to months after treatment.
-- Heart failure or immune heart muscle inflammation | High BNP and troponin, ECG changes.
+- Heart failure or immune heart muscle inflammation | High BNP and troponin, EKG changes.
 - COPD flare | Wheeze and sputum with an unchanged film.
 = New ground glass in both lungs away from a shrinking tumor, lymphocytes in the lavage, no infection or embolus, and another immune side effect (thyroid) at the same time.
 

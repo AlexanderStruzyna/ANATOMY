@@ -5,7 +5,7 @@
 export const TX2 = {
   tick:'Search the scalp, hairline, ears and skin folds for a tick and remove it whole', vgcc:'P/Q-type VGCC antibodies and CT chest (small cell lung cancer screen)', dap:'Amifampridine (3,4-diaminopyridine)',
   atroOP:'Atropine 1 to 2 mg IV, doubling every 5 min until the chest is dry; then an infusion', pam:'Pralidoxime (oxime) early, per local toxicology advice', decon:'Remove clothing and wash the skin; staff wear gloves and gowns',
-  kcl:'Potassium replacement (oral or IV, cautiously: rebound hyperkalemia), ECG monitoring; check TSH', glucoseL:'IV dextrose and a large carbohydrate meal', hbo:'Hyperbaric oxygen (recompression) as soon as possible, 100% oxygen meanwhile',
+  kcl:'Potassium replacement (oral or IV, cautiously: rebound hyperkalemia), EKG monitoring; check TSH', glucoseL:'IV dextrose and a large carbohydrate meal', hbo:'Hyperbaric oxygen (recompression) as soon as possible, 100% oxygen meanwhile',
   aqp4:'MRI brain and whole spine, AQP4-IgG and MOG-IgG antibodies', ivmp:'IV methylprednisolone 1 g daily for 3 to 5 days', spAng:'Spinal catheter angiography to find the fistula', embol:'Endovascular embolization or surgical disconnection of the fistula',
   cu:'Copper replacement; stop zinc supplements; check copper, ceruloplasmin and zinc', vascW:'Inflammatory markers, ANCA, hepatitis B/C, cryoglobulins; nerve and muscle biopsy', vascT:'High-dose corticosteroids, then cyclophosphamide or rituximab',
   ent:'IV antibiotics and ENT drainage (mastoidectomy or petrous apex drainage)', mriC:'MRI brain with contrast (orbits, cavernous sinus, posterior fossa)', ac:'Anticoagulation (septic cavernous sinus thrombosis, specialist advice)',

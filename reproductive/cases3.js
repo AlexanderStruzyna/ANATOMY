@@ -273,7 +273,7 @@ export const MORE3 = [
     v:v({hr:118, sbp:104, dbp:68, rr:28, spo2:91}), g2:{hr:92, spo2:96, rr:18},
     ov:[{t:'tint', ids:['uterus'], col:0xc89090, a:0.3}], hl:['uterus'], view:'belly',
     find:['Heart failure with EF under 45% towards the end of pregnancy or in the months after, with no other cause', 'Easily mistaken for normal postpartum tiredness and edema; breathlessness lying flat and at night are warning signs', 'Risk factors: pre-eclampsia, twins, older age, African ancestry, multiparity'],
-    dx:['BNP or NT-proBNP and echocardiogram in any breathless postpartum woman', 'ECG, troponin, chest X-ray; exclude PE, myocardial infarction (SCAD) and amniotic fluid embolism'],
+    dx:['BNP or NT-proBNP and echocardiogram in any breathless postpartum woman', 'EKG, troponin, chest X-ray; exclude PE, myocardial infarction (SCAD) and amniotic fluid embolism'],
     patho:'Oxidative stress late in pregnancy cleaves prolactin into a 16 kDa fragment that damages endothelium and heart muscle; anti-angiogenic factors from the placenta (sFlt-1, also high in pre-eclampsia) add to it.',
     mgmt:['Standard heart failure care: diuretics, then beta-blocker, ACE inhibitor or ARB after delivery (enalapril and captopril are compatible with breastfeeding), MRA, SGLT2 inhibitor if not breastfeeding', 'Bromocriptine (with prophylactic anticoagulation) to block prolactin, used in many centers', 'Anticoagulate if EF is very low (LV thrombus risk); cardiogenic shock needs mechanical support in a specialist center', 'About half recover; a future pregnancy carries a high risk of relapse'],
     pearl:'Breathlessness lying flat in the weeks after birth is not normal: get a BNP and an echo.',

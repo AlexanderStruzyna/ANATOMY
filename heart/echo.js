@@ -305,7 +305,7 @@
     ctx.fillStyle = gr; ctx.fillRect(0, 0, W, Hh);
     if (dop) drawDop(ctx);
     ctx.restore();
-    // overlay text: view name, depth marks, labels, ECG strip
+    // overlay text: view name, depth marks, labels, EKG strip
     ctx.fillStyle = '#d7e4ea'; ctx.font = '600 12px system-ui,sans-serif'; ctx.textAlign = 'left'; ctx.textBaseline = 'top'; ctx.fillText(VIEWS[view].s, 8, 6);
     ctx.fillStyle = '#5fd0e6'; ctx.beginPath(); ctx.arc(U[0] + R * Math.sin(half) * 0.18 + 10, 12, 4, 0, 7); ctx.fill();
     ctx.fillStyle = '#9db6c0'; ctx.font = '10px system-ui,sans-serif'; ctx.textAlign = 'right';
@@ -313,7 +313,7 @@
     if (labels) { ctx.font = '600 12px system-ui,sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       for (const [t, u, w] of LBL) { const [x, y] = P(u, w); ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(0,0,0,.75)'; ctx.strokeText(t, x, y); ctx.fillStyle = '#ffe28a'; ctx.fillText(t, x, y); } }
     if (ivcInfo) { ctx.fillStyle = '#ffde59'; ctx.font = '600 12px system-ui,sans-serif'; ctx.textAlign = 'left'; ctx.textBaseline = 'bottom'; ctx.fillText(`IVC ${ivcInfo.dNow.toFixed(1)} cm now · max ${ivcInfo.d.toFixed(1)} cm · collapses ${Math.round(ivcInfo.col * 100)}% with a sniff`, 8, Hh - 24); }
-    // ECG strip along the bottom
+    // EKG strip along the bottom
     const e = H.sim().eng; ctx.strokeStyle = '#4cff7a'; ctx.lineWidth = 1.3; ctx.beginPath(); const span = 3, n = 160;
     for (let i = 0; i <= n; i++) { const t = e.t - span + span * i / n, y = Hh - 11 - e.ecg(t, 'II') * 7, x = 8 + (W - 16) * i / n; i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); } ctx.stroke();
     if (f.arrest) { ctx.fillStyle = '#ffb35c'; ctx.font = '700 13px system-ui,sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'top'; ctx.fillText(f.quiver ? 'Fine quivering, no squeeze (VF)' : f.still ? 'No movement (cardiac standstill)' : 'No effective contraction', W / 2, 24); }

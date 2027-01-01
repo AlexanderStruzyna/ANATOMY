@@ -166,7 +166,7 @@ export default [
  mech:'Often no cause found. Can follow coughing, heavy lifting or a viral illness.',
  pres:['Sharp, localized chest pain worse with movement, deep breaths or pressing'],
  exam:['Reproducible tenderness over the 2nd to 5th costochondral junctions', 'No swelling (swelling suggests Tietze syndrome)'],
- img:'Diagnosis of exclusion: ECG and appropriate cardiac and lung assessment first.', cls:'Costochondritis versus Tietze syndrome.',
+ img:'Diagnosis of exclusion: EKG and appropriate cardiac and lung assessment first.', cls:'Costochondritis versus Tietze syndrome.',
  mgmt:['Reassurance, NSAIDs, heat, stretching'],
  comp:['Missed cardiac or pulmonary cause'],
  pearl:'Tenderness on palpation does not rule out acute coronary syndrome. Risk-stratify first.',

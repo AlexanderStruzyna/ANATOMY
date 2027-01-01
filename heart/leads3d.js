@@ -1,8 +1,8 @@
-// 12-lead ECG shown on the 3D heart. Each lead is drawn as the direction it "looks" from, coloured by the wall it faces.
-// A live arrow shows the heart's electrical vector (the same vector the ECG is calculated from), with a trail
+// 12-lead EKG shown on the 3D heart. Each lead is drawn as the direction it "looks" from, coloured by the wall it faces.
+// A live arrow shows the heart's electrical vector (the same vector the EKG is calculated from), with a trail
 // that draws the P, QRS and T loops. Leads that face injury light red (ST elevation) or blue (ST depression).
 import {THREE, get, project, S as CS} from './core.js?v=1041';
-import {LEADDIR, LEADS, leadOf} from './rhythm.js?v=1184';
+import {LEADDIR, LEADS, leadOf} from './rhythm.js?v=1191';
 
 export const WALL = {
   inferior:{col:0xffb347, css:'#ffb347', leads:['II', 'III', 'aVF'], art:'RCA in about 80% of people (circumflex in the rest)'},
@@ -95,7 +95,7 @@ function phaseOf(r, t) {
   const b = r.b; if (!b) return {k:'q', txt:r.chaos};
   const x = t - b.q, qe = r.wide ? 0.15 : 0.095;
   if (b.p != null && t >= b.p - 0.005 && t < b.p + 0.11 && t < b.q - 0.005) return {k:'p', txt:'P wave: the atria depolarize from the sinus node, spreading down and to the left, so the arrow points toward lead II.'};
-  if (b.p != null && t >= b.p + 0.11 && t < b.q) return {k:'pr', txt:'PR segment: the impulse is held up in the AV node. Almost no vector, so the ECG is flat.'};
+  if (b.p != null && t >= b.p + 0.11 && t < b.q) return {k:'pr', txt:'PR segment: the impulse is held up in the AV node. Almost no vector, so the EKG is flat.'};
   if (x >= 0 && x < qe) {
     if (r.wide) return {k:'q', txt:r.paced ? 'Paced QRS: the impulse starts at the lead tip and spreads slowly muscle to muscle, so the arrow is big and slow and points away from the pacing site.' : 'Wide QRS: activation does not use the fast Purkinje network, so it spreads slowly muscle to muscle away from where it starts.'};
     if (x < 0.022) return {k:'q', txt:'QRS starts: the septum depolarizes from left to right, a small arrow toward V1 (small r in V1, small q in I and V6).'};

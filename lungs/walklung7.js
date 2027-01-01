@@ -33,7 +33,7 @@
     symptom7: ['lining7', {kind: 'heal', title: 'The lining repairs itself: new cells, then new cilia, in 2 to 3 weeks. Honey and warm drinks calm the bare nerve endings'}],
     cpap7: ['osa7', {tx: 1}], wt7: ['osa7', {tx: .8, title: 'Less fat around the throat and sleeping on the side: the throat stays open more of the night', nomask: 1}],
     drive7: card('Until he is treated', ['No driving, commercial or private, while sleepy', 'CPAP use is downloaded: 4 hours on 70% of nights', 'Repeat test if he loses weight', 'Warn anesthesia before any operation'], 'plan'),
-    screen7: card('Look for sarcoid in other organs', ['Eyes: slit lamp today', 'Heart: ECG and questions about fainting', 'Calcium, creatinine, liver tests', 'Skin, nerves, voice'], 'plan'),
+    screen7: card('Look for sarcoid in other organs', ['Eyes: slit lamp today', 'Heart: EKG and questions about fainting', 'Calcium, creatinine, liver tests', 'Skin, nerves, voice'], 'plan'),
     pred7: ['tx_steroid', {}], mtx7: ['tx_mtx', {drug: 'Methotrexate', col: '#ffe066', title: 'Weekly methotrexate slows the immune cells that build granulomas'}],
     risk7: card('How likely is cancer?', ['Size 11 mm, spiky edge', 'Upper lobe, emphysema', 'Age 67, 35 pack-years', 'No old scan to compare: high enough to act'], 'plan'),
     petct: ['nodule7', {mode: 'pet'}], resect7: ['nodule7', {mode: 'resect'}],

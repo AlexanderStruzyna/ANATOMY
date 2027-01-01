@@ -1,6 +1,6 @@
 // Drugs and the nephron: where each one acts, what it blocks in the cell view (cell.js), and what follows clinically.
 // stop = travel stop id (travel.js), cell = cell view id, block = transporter ids it blocks in that cell (or 'up' effects),
-// m = mechanism, fx = what you see (urine, blood, ECG), use = main uses, ae = adverse effects and monitoring.
+// m = mechanism, fx = what you see (urine, blood, EKG), use = main uses, ae = adverse effects and monitoring.
 export const DRUGS = [
   // ---------- proximal tubule ----------
   {id:'acetaz', n:'Acetazolamide', cls:'Carbonic anhydrase inhibitor', stop:'pct', cell:'pct', block:['CA', 'NHE3'],

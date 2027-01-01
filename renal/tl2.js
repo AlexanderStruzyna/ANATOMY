@@ -59,7 +59,7 @@ addTL({
     ["Treatment", "Protect", "ACEi/ARB, SGLT2 inhibitor (restores TGF), finerenone, GLP-1 RA, BP and glucose control.", "Slows decline.", "drug:sglt2", null]],
   hyperk:[
     ["Day 0", "K rises", "AKI, drugs and acidosis push K above 6.5.", "The resting membrane potential rises toward threshold.", "case", {k:6.6}],
-    ["ECG", "Peaked T, wide QRS", "Fast sodium channels inactivate; conduction slows: peaked T waves, flat P, wide QRS.", "Sine wave and arrest next.", null, {k:7.4, hr:48}],
+    ["EKG", "Peaked T, wide QRS", "Fast sodium channels inactivate; conduction slows: peaked T waves, flat P, wide QRS.", "Sine wave and arrest next.", null, {k:7.4, hr:48}],
     ["Minute 1", "Calcium", "IV calcium raises the threshold and stabilizes the membrane within minutes.", "It does not lower K.", null, null],
     ["Minutes 15-30", "Shift", "Insulin with glucose and albuterol drive K into cells via Na-K-ATPase.", "K falls 0.5-1.5 for 2-4 hours.", "cell:pc", {k:6.0}],
     ["Hours", "Remove", "Binders, loop diuretic if passing urine, dialysis if not.", "Find and stop the cause.", null, {k:5.1}]],
@@ -69,7 +69,7 @@ addTL({
     ["Hours", "Dialysis", "Low-K bath removes K and fluid.", "Rebound K after dialysis.", "demo:avf", {k:4.6}]],
   hypok:[
     ["Days", "Losses", "Diuretic plus diarrhea lose K; low Mg keeps ROMK leaking.", "K 2.4.", "stop:ccd", {k:2.4, mg:1.2}],
-    ["ECG", "U waves", "Flat T, U waves, arrhythmias; muscle weakness.", "Risk with digoxin.", "case", null],
+    ["EKG", "U waves", "Flat T, U waves, arrhythmias; muscle weakness.", "Risk with digoxin.", "case", null],
     ["Treatment", "Mg first", "Replace Mg, then K.", "K rises.", null, {k:3.6, mg:2.0}]],
   dkaK:[
     ["Day 0", "Insulin lack", "No insulin: K leaves cells; osmotic diuresis loses K.", "Body K low despite normal blood level.", "case", {k:3.2, glu:540}],

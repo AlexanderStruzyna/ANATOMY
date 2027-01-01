@@ -105,7 +105,7 @@
   T('cagluc', 'Calcium gluconate 10%, 30 mL', 'Electrolytes', {d: 'Stabilizes the myocardium in hyperkalemia.', eff: {ica: 0.6, ca: 0.8}, t: 3,
     note: 'Works within 1\u20133 minutes and lasts 30\u201360. It does NOT lower potassium: shift and remove as well. Calcium chloride has three times the calcium: give it centrally.'});
   T('cagluc0', 'Calcium for a low calcium', 'Electrolytes', {d: 'Replacing calcium without symptoms.', harm: 1, eff: {ca: 1, ica: 0.5, phos: 0.3}, t: 20,
-    note: 'In tumor lysis and rhabdomyolysis the calcium is low because phosphate has bound it: giving calcium makes calcium phosphate crystals in the kidney. Treat only symptoms or ECG changes.'});
+    note: 'In tumor lysis and rhabdomyolysis the calcium is low because phosphate has bound it: giving calcium makes calcium phosphate crystals in the kidney. Treat only symptoms or EKG changes.'});
   T('insulin', 'Insulin infusion 0.1 unit/kg/h', 'Electrolytes', {d: 'Fixed-rate insulin for DKA.', eff: {glu: -120, bhb: -2, k: -0.9, hco3: 4, phos: -0.8}, t: 120,
     note: 'Keep it running until the anion gap closes, not until the glucose is normal: add dextrose instead of stopping.'});
   T('insulinfirst', 'Insulin before fluids or potassium', 'Electrolytes', {d: 'Insulin straight away in DKA.', harm: 1, eff: {k: -1.4, glu: -140}, t: 60,
@@ -122,8 +122,8 @@
     note: 'Shifting buys hours. In end-stage kidney disease, dialysis is the definitive answer.'});
   T('crrt', 'CRRT', 'Electrolytes', {d: 'Continuous renal replacement in the unstable patient.', eff: {k: -1.5, phos: -2, uric: -4, cr: -1.2, nh3: -60}, t: 360,
     note: 'Gentler on blood pressure and on osmolality than intermittent dialysis; also the route used to clear very high ammonia.'});
-  T('kayexalate0', 'Wait for a binder to work', 'Electrolytes', {d: 'Oral potassium binder as the only treatment for a potassium of 7.2 with ECG changes.', harm: 1, eff: {k: -0.3}, t: 240,
-    note: 'Binders take hours. With ECG changes, calcium, shifting and dialysis come first.'});
+  T('kayexalate0', 'Wait for a binder to work', 'Electrolytes', {d: 'Oral potassium binder as the only treatment for a potassium of 7.2 with EKG changes.', harm: 1, eff: {k: -0.3}, t: 240,
+    note: 'Binders take hours. With EKG changes, calcium, shifting and dialysis come first.'});
   T('kreplace', 'Potassium in the fluid', 'Electrolytes', {d: '20\u201340 mEq/L once potassium is under 5.3 and urine is flowing.', eff: {k: 0.8}, t: 120,
     note: 'In DKA the total deficit is 3\u20135 mEq/kg even when the first reading is high.'});
   T('krep2', 'Potassium replacement', 'Electrolytes', {d: 'IV at no more than 10 mEq/h peripherally.', eff: {k: 0.6}, t: 120, note: 'Will not hold while magnesium is low: replace magnesium too.'});
@@ -244,7 +244,7 @@
   T('wait', 'Wait for more results', 'Tests', {d: 'Hold treatment until the diagnosis is certain.', harm: 1, t: 240,
     note: 'In APL, febrile neutropenia and septic shock, waiting is the error: treat on suspicion.'});
   T('waitlab', 'Wait for the laboratory to confirm', 'Tests', {d: 'Repeat the test before acting.', harm: 1, t: 120,
-    note: 'With ECG changes, shock or neutropenic fever, act now and let the repeat follow you.'});
+    note: 'With EKG changes, shock or neutropenic fever, act now and let the repeat follow you.'});
   T('rechallenge', 'Try the drug again', 'Specific', {d: 'Restart it at a lower dose.', harm: 1, eff: {eos: 12, alt: 200}, t: 1440, note: 'Rechallenge in DRESS can be fatal.'});
   T('vte', 'VTE prophylaxis', 'Support', {d: 'Prophylactic anticoagulation.', t: 240, note: 'Hyperosmolar states, myeloma and leukemia are all prothrombotic.'});
   T('treatcause', 'Treat the underlying cause', 'Specific', {d: 'The cancer, the infection, the drug.', t: 10080, note: 'Lab abnormalities that come from a disease come back until the disease is treated.'});

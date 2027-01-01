@@ -10,7 +10,7 @@ export const TX = {
   labs:{n:'CBC, BMP, coags, type and crossmatch', cat:'Assess', why:'Hemoglobin, electrolytes, kidney function, INR and platelets. A high urea to creatinine ratio suggests blood in the upper gut. Blood is cross-matched when bleeding or surgery is possible.'},
   lft:{n:'LFTs, lipase, lactate', cat:'Assess', why:'Hepatocellular (ALT/AST) or cholestatic (ALP/GGT/bilirubin) pattern, lipase over 3 times normal for pancreatitis, lactate for hypoperfusion (a late sign in mesenteric ischemia).'},
   bcx:{n:'Blood cultures', cat:'Assess', why:'Take blood cultures before antibiotics whenever sepsis is possible; do not delay antibiotics to get them.'},
-  ecg:{n:'12-lead ECG', cat:'Assess', why:'Atrial fibrillation is the usual source of an SMA embolus; inferior MI can present as epigastric pain; check QT before antiemetics.'},
+  ecg:{n:'12-lead EKG', cat:'Assess', why:'Atrial fibrillation is the usual source of an SMA embolus; inferior MI can present as epigastric pain; check QT before antiemetics.'},
   ctap:{n:'CT abdomen and pelvis with IV contrast', cat:'Assess', why:'The workhorse test for acute abdominal pain: obstruction and its transition point, perforation, abscess, appendicitis, diverticulitis, pancreatic necrosis.'},
   cta:{n:'CT angiogram', cat:'Assess', why:'Arterial phase CT shows active bleeding (contrast blush, needs a bleeding rate of about 0.3 to 0.5 mL/min) and arterial occlusion (SMA embolus). It is quicker than a scope for brisk lower GI bleeding.'},
   us:{n:'Right upper quadrant ultrasound', cat:'Assess', why:'First test for the gallbladder and bile ducts: stones, wall thickening, pericholecystic fluid, sonographic Murphy sign, CBD diameter, and Doppler of the portal and hepatic veins.'},

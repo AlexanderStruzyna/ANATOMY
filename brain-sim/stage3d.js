@@ -565,7 +565,7 @@ body.s3on .tline,body.s3on #play,body.s3on #time,body.s3on #tlabel,body.s3on #sp
     else for (const d of I.defs.slice(0, 5)) { const r = REG.findIndex(r => (r.side === 'M' ? '' : SN[r.side] + ' ') + r.name.charAt(0).toLowerCase() + r.name.slice(1) === d.name); if (regAt(r)) l.push({n: nm(d), p: () => regAt(r), t: d.list[0]}); }
     if (m.uncal > .12 && I.side) l.unshift({n: SN2(I.side) + ' oculomotor nerve', title: 'Oculomotor nerve (CN III)', t: SN2(I.side) + ' pupil widens', key: 1});
     if (/^(sah)$/.test(S.kind) && /PCom/.test(S.site)) l.unshift({n: (S.site[0] === 'L' ? 'Left' : 'Right') + ' oculomotor nerve', title: 'Oculomotor nerve (CN III)', t: 'Pressed by the aneurysm: pupil widens, lid droops', key: 1});
-    if (S.kind === 'sah' && l.length < 2) l.push({n: 'Subarachnoid space', t: 'Blood here: worst headache, stiff neck'}, {n: 'Hypothalamus', t: 'Stress surge: ECG and heart changes'}, {n: 'Third ventricle', t: 'Hydrocephalus: sleepy'});
+    if (S.kind === 'sah' && l.length < 2) l.push({n: 'Subarachnoid space', t: 'Blood here: worst headache, stiff neck'}, {n: 'Hypothalamus', t: 'Stress surge: EKG and heart changes'}, {n: 'Third ventricle', t: 'Hydrocephalus: sleepy'});
     const w = targets(I); if (w && (l.length < 2 || /degen|emerg/.test(S.kind))) return whereAct(I, 'Which part causes which finding');
     if (!l.length) return whereAct(I, 'Which part causes which finding');
     const ps = l.map(x => typeof x.p === 'function' ? x.p() : at(x.n)).filter(Boolean), c = ps.reduce((a, p) => a.add(p), v3(0, 0, 0)).multiplyScalar(1 / Math.max(1, ps.length)), surf = /ischemic|watershed|venous/.test(S.kind) && ps.filter(p => p.distanceTo(v3(0, -1, 0)) > 3.6).length > ps.length / 2;

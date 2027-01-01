@@ -90,7 +90,7 @@ export const MORE5 = [
     les:[{t:'occl', v:'spa', u:0.85, len:2, sev:1}],
     focusOrg:['Spleen', 'Pancreas'], view:'abdomen', hl:['spa', 'celiac', 'splv'],
     find:['Embolus from the left atrium blocks a branch of the splenic artery', 'Wedge-shaped, peripheral low density on CT; left shoulder pain from diaphragm irritation (Kehr sign)', 'Other causes: endocarditis, sickle cell disease, myeloproliferative disease, pancreatitis'],
-    dx:['CT with contrast', 'ECG, echo for clot or vegetations; blood cultures if febrile'],
+    dx:['CT with contrast', 'EKG, echo for clot or vegetations; blood cultures if febrile'],
     mgmt:['Analgesia; anticoagulate (restart a DOAC or heparin) for the AF', 'Most heal without surgery; watch for abscess, hemorrhage or rupture', 'Vaccinate only if the spleen is lost or not working'],
     pearl:'An embolus rarely goes to only one place: check the brain, kidneys, gut and legs.',
     tx:{steps:[['ctA'], ['opioid'], ['heparin', 'lmwh']], harm:{lap:'Most splenic infarcts settle without surgery.'}}},

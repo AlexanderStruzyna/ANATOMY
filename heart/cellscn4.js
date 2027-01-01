@@ -7530,4 +7530,322 @@ S.push({id: 'uphill', sim: 'heart', lv: 'Organ', title: 'The hill: a narrowing t
   }
 });
 
+S.push({id: 'stentclot', sim: 'heart', lv: 'Organ', title: 'Three weeks of bare metal: a clot inside the stent',
+  zin: 'myo-ap', zout: 'organ',
+  kw: /stent thrombosis|stent clot|ticagrelor|antiplatelet|P2Y12|prasugrel|cangrelor|strut|underexpan|clopidogrel/i,
+  src: [['Two weeks after a stent, 26 to 42 of every 100 wires are covered (camera inside the artery, Circ J 2018)', P('29998921')],
+    ['One day after the last ticagrelor 58% of the effect is left; by day 5 it is the same as placebo (ONSET/OFFSET, Circulation 2009)', P('19923168')],
+    ['What the camera finds inside a clotted stent: bare wires, and a stent squeezed too small in 44 of 100 (PRESTIGE, Circulation 2017)', P('28720725')],
+    ['By 3 months 95 of every 100 wires are covered (DISCOVERY 1TO3, Circ Cardiovasc Interv 2017)', P('29246909')],
+    ['Cangrelor in the vein: platelets are off within 2 minutes, and normal again within an hour (FDA label for Kengreal)', 'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=88b434fa-8891-4fd5-9d86-7ea64667c08f'],
+  ],
+  steps: [{t: 'Day 1: bare metal holding the plaque down', d: '<b>What you see:</b> his front artery cut lengthwise, three weeks ago. The old plaque is pressed flat against the wall by a cage of <b>wires</b>, and the channel is wide open. Every wire is bare metal, and metal is not a wall: the blood has never met anything but the smooth lining of an artery, and a platelet that touches metal sticks to it.<br><b>What to do:</b> this is exactly why two drugs are given and not one. <b>Aspirin</b> blocks COX-1, so the platelet cannot make thromboxane. <b>Ticagrelor</b> blocks P2Y12, so the platelet cannot answer the ADP that another platelet releases. Both switches are off, and the platelets go past the metal without stopping.'},
+    {t: 'Day 14: the lining has covered about a third', d: '<b>What you see:</b> lining cells creeping out over the wires from both ends, a layer one cell thick. Two weeks after a stent a camera inside the artery finds <b>26 to 42 of every 100 wires covered</b>, depending on the stent: about a third. The rest is still metal.<br><b>What to do:</b> nothing yet, and that is the point. The drug is not a treatment for a symptom here, it is the only thing standing between bare metal and a clot until the lining finishes the job. Stopping it in the first month is the commonest reason a stent closes.'},
+    {t: 'He stops the ticagrelor', d: '<b>What you see:</b> the drug leaving him. One day after the last tablet <b>58%</b> of the platelet blocking is still there. By <b>day 5</b> it is no different from no drug at all: ticagrelor lets go of the receptor, so the effect fades with the drug instead of lasting the life of the platelet.<br><b>What to do:</b> his reasons were real. Nosebleeds and breathlessness are both known effects of ticagrelor, and the breathlessness usually fades. The answer was a phone call and a switch to another drug, never a week with one drug and a cage of bare wires.'},
+    {t: 'Day 21: the cage fills with clot', d: '<b>What you see:</b> platelets land on the uncovered wires, release ADP, and every platelet that arrives now has a working P2Y12 switch to answer with. A white platelet plug first, then fibrin threads and trapped red cells, and the channel is gone. Behind it the front wall of his heart goes pale and stops moving.<br><b>What to do:</b> this is a STEMI, <b>3 mm up in V1 to V5</b>, 108 a minute, 96/60. Straight to the laboratory. Up to 1 in 3 die from this, because the blockage is sudden, proximal, and in a wall with no time to grow a collateral.'},
+    {t: 'In the laboratory: why it happened here', d: '<b>What you see:</b> a camera the width of a wire inside his stent. The clot is taken out, and the middle of the cage is narrower than the rest: the stent never opened fully against the wall. A stent squeezed too small is found in <b>44 of every 100</b> patients whose stent clots, and at his stage it is the main reason in about a quarter of them; bare wires are the main reason in most of the rest.<br><b>What to do:</b> a bigger balloon at high pressure presses the wires out to the wall, guided by the picture and not by the eye. <b>Cangrelor</b> runs into the vein and switches the platelets off <b>within 2 minutes</b>, which no tablet can do in a man who is vomiting and shocked.'},
+    {t: 'Three months on: the wires are lined', d: '<b>What you see:</b> the same segment. <b>95 of every 100 wires</b> are covered by lining cells, the channel is full width, and the blood no longer touches metal anywhere. His tracing is back on the line at 84 a minute, 112/68.<br><b>What to do:</b> one tablet of <b>prasugrel</b> a day beside the aspirin, a drug that neither causes the breathlessness nor needs the twice-a-day timing he struggled with. The rule he was never given: never stop the second antiplatelet without asking the cardiologist, and never let a surgeon stop it either.'},
+  ],
+  draw(G) { const c = G.ctx, T = G.TAU, D = this.D = this.D || {step: -1, at: 0};
+    if (D.step !== G.step) { D.step = G.step; D.at = G.t; }
+    const since = G.t - D.at, n = G.step, sh = (a, b) => G.narrow ? b : a,
+      cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lp = (a, b, u) => a + (b - a) * u;
+    G.bg('#151b24', '#070b10');
+    const LB = (x, y, t, lx, ly, o = {}) => G.label(x, y, t, lx, ly, G.clean ? Object.assign({}, o, {fs: (o.fs || 15) * 1.32}) : o);
+    const WALL = '#c4666a', PLQ = '#e8d8b0', LUM = '#2e0a10', MET = '#dbe6f0', CELL = '#7fd3b6',
+      CLOT = '#6b0f17', FIB = '#eae4da', MUS = '#8e2834', PALE = '#cfa9a2';
+    const panel = (x, y, w, lines, ttl, col) => { const h = 22 + lines.length * 22 + (ttl ? 16 : 0);
+      c.fillStyle = 'rgba(8,16,22,.92)'; c.beginPath(); c.roundRect(x, y, w, h, 10); c.fill(); G.taken(x, y, w, h);
+      c.strokeStyle = G.rgba(col, .5); c.lineWidth = 1.5; c.stroke();
+      if (ttl) G.text(x + 12, y + 22, ttl, {al: 'left', fs: 12, col: col, raw: 1});
+      lines.forEach(([s, cc], i) => G.text(x + 12, y + (ttl ? 48 : 26) + i * 22, s, {al: 'left', fs: 13, col: cc || wt, raw: 1}));
+      return h; };
+    // the stented segment, cut lengthwise. cover = share of wires lined with cells, clot = how full it is,
+    // under = the middle never opened fully, fixed = how far the big balloon has put that right
+    const SN = 13;
+    const tube = (x, y, w, h, o = {}) => {
+      const half = h * .34, mid = y + h / 2,
+        pl = u => .34 * Math.exp(-Math.pow((u - .5) / .3, 2)),
+        k = u => 1 - (o.under || 0) * (1 - (o.fixed || 0)) * .34 * Math.exp(-Math.pow((u - .45) / .11, 2));
+      c.fillStyle = WALL; c.beginPath(); c.roundRect(x, y, w, h, 18); c.fill();
+      c.save(); c.beginPath(); c.roundRect(x, y, w, h, 18); c.clip();
+      c.fillStyle = LUM; c.beginPath();                                                    // the channel
+      for (let i = 0; i <= 90; i++) { const u = i / 90; c.lineTo(x + u * w, mid - half * k(u)); }
+      for (let i = 90; i >= 0; i--) { const u = i / 90; c.lineTo(x + u * w, mid + half * k(u)); }
+      c.closePath(); c.fill();
+      c.fillStyle = PLQ;                                                                   // the old plaque, pressed flat
+      for (const s of [-1, 1]) { c.beginPath();
+        for (let i = 0; i <= 70; i++) { const u = .1 + i / 70 * .8; c.lineTo(x + u * w, mid + s * half * k(u)); }
+        for (let i = 70; i >= 0; i--) { const u = .1 + i / 70 * .8; c.lineTo(x + u * w, mid + s * half * (k(u) + pl(u))); }
+        c.closePath(); c.fill(); }
+      if (o.clot > 0) { const f = cl(o.clot);                                               // white plug first, then red clot
+        c.save(); c.beginPath();
+        for (let i = 0; i <= 90; i++) { const u = i / 90; c.lineTo(x + u * w, mid - half * k(u) * .99); }
+        for (let i = 90; i >= 0; i--) { const u = i / 90; c.lineTo(x + u * w, mid + half * k(u) * .99); }
+        c.closePath(); c.clip();
+        c.fillStyle = '#7d141c'; c.fillRect(x + w * (.5 - .45 * f), y, w * .9 * f, h);
+        for (const s of [-1, 1]) { c.fillStyle = G.rgba('#f2ece0', .5);                      // the platelet plug, on the wires
+          c.beginPath();
+          for (let i = 0; i <= 40; i++) { const u = .08 + i / 40 * .84; c.lineTo(x + u * w, mid + s * half * k(u)); }
+          for (let i = 40; i >= 0; i--) { const u = .08 + i / 40 * .84;
+            c.lineTo(x + u * w, mid + s * half * k(u) * (1 - .34 * f * (.6 + .4 * Math.sin(u * 21)))); }
+          c.closePath(); c.fill(); }
+        c.strokeStyle = G.rgba(FIB, .5); c.lineWidth = 1.3;                                  // the fibrin net
+        for (let i = 0; i < 80; i++) { const u = .5 + (hash(i * 3 + 1) - .5) * .92 * f, a = hash(i * 5) * T;
+          const px = x + u * w, py = mid + (hash(i * 7) - .5) * half * 1.9, ln = 12 + hash(i * 23) * 16;
+          c.beginPath(); c.moveTo(px - Math.cos(a) * ln, py - Math.sin(a) * ln);
+          c.lineTo(px + Math.cos(a) * ln, py + Math.sin(a) * ln); c.stroke(); }
+        for (let i = 0; i < 54; i++) { const u = .5 + (hash(i * 11 + 3) - .5) * .92 * f;     // red cells caught in it
+          G.rbc(x + u * w, mid + (hash(i * 13) - .5) * half * 1.8, 8, i, '#97161f', .95); }
+        for (let i = 0; i < 13; i++) { const u = .5 + (hash(i * 17 + 5) - .5) * .92 * f;     // and the platelets
+          c.globalAlpha = .82; platelet(x + u * w, mid + (hash(i * 19) - .5) * half * 1.6, 6, 1, 1); c.globalAlpha = 1; }
+        c.restore(); }
+      const fl = o.flow ?? 0;                                                               // the blood getting through
+      if (fl > 0) for (let i = 0; i < 13; i++) { const u = (G.t * .2 * fl + i / 13) % 1;
+        G.rbc(x + u * w, mid + Math.sin(i * 2.3 + u * 6) * half * k(u) * .62, 8, i, '#c8242c', .92); }
+      for (const s of [-1, 1]) { c.strokeStyle = G.rgba(MET, .35); c.lineWidth = 2;         // the links between the rings
+        c.beginPath();
+        for (let i = 0; i < SN; i++) { const u = .1 + i * .065;
+          c.lineTo(x + u * w, mid + s * (half * k(u) - (i % 2 ? 7 : 0))); } c.stroke(); }
+      for (const s of [-1, 1]) for (let i = 0; i < SN; i++) {                               // the wires, seen end on
+        const u = .1 + i * .065, ex = x + u * w, ey = mid + s * half * k(u);
+        c.fillStyle = MET; c.beginPath(); c.roundRect(ex - 5.5, ey - 5, 11, 10, 3.5); c.fill();
+        c.fillStyle = 'rgba(255,255,255,.6)'; c.fillRect(ex - 3.5, ey - 3, 7, 2.2);
+        c.strokeStyle = 'rgba(30,50,66,.8)'; c.lineWidth = 1; c.strokeRect(ex - 5.5, ey - 5, 11, 10);
+        if (o.cover > 0 && i / SN < o.cover) {                                              // a dome of lining over it
+          c.fillStyle = G.rgba(CELL, .92); c.beginPath();
+          c.ellipse(ex, ey - s * 4, 9, 5.5, 0, 0, T); c.fill();
+          c.fillStyle = '#255f52'; c.beginPath(); c.ellipse(ex, ey - s * 4, 2.6, 2, 0, 0, T); c.fill(); } }
+      if (o.cover > 0) { const uE = .1 + .78 * cl(o.cover);                                 // the sheet joining them up
+        c.strokeStyle = G.rgba(CELL, .75); c.lineWidth = 4; c.lineCap = 'round';
+        for (const s of [-1, 1]) { c.beginPath();
+          for (let i = 0; i <= 60; i++) { const u = .1 + (uE - .1) * i / 60; c.lineTo(x + u * w, mid + s * (half * k(u) - 4)); }
+          c.stroke(); } }
+      c.restore();
+      c.strokeStyle = '#8e4a52'; c.lineWidth = 3; c.beginPath(); c.roundRect(x, y, w, h, 18); c.stroke();
+      return {x, y, w, h, mid, half, k, nx: x + w * .5}; };
+    // one platelet. No nucleus: dark dense granules, pale alpha granules, two mitochondria,
+    // and the open canal system, channels that open onto its surface
+    const platelet = (px, py, r, on, spik, det) => {
+      c.save(); c.translate(px, py); c.beginPath();
+      if (spik) { for (let i = 0; i < 11; i++) { const a = i / 11 * T, rr = r * (i % 2 ? 1.28 : 1);
+          c.lineTo(Math.cos(a) * rr, Math.sin(a) * rr * .9); } c.closePath(); }
+      else c.ellipse(0, 0, r, r * .74, 0, 0, T);
+      c.fillStyle = on ? '#f0b44a' : '#e8dcb4'; c.fill();
+      c.strokeStyle = on ? '#b8791f' : '#a4966e'; c.lineWidth = 2; c.stroke();
+      if (det) { c.save(); c.beginPath(); c.ellipse(0, 0, r * .96, r * .71, 0, 0, T); c.clip();
+        c.strokeStyle = G.rgba('#bda97a', .9); c.lineWidth = 6; c.lineCap = 'round';      // the open canal system
+        for (let i = 0; i < 3; i++) { const a = -2.2 + i * 2.1; c.beginPath();
+          c.moveTo(Math.cos(a) * r, Math.sin(a) * r * .74);
+          c.quadraticCurveTo(Math.cos(a) * r * .3, Math.sin(a) * r * .1, Math.cos(a + .9) * r * .34, Math.sin(a + .9) * r * .3); c.stroke(); }
+        for (let i = 0; i < 7; i++) { const a = i * 1.37, rr = r * (.26 + hash(i * 3) * .44);  // alpha granules
+          c.fillStyle = '#f7f3e4'; c.beginPath(); c.ellipse(Math.cos(a) * rr, Math.sin(a) * rr * .72, r * .13, r * .1, a, 0, T); c.fill();
+          c.strokeStyle = G.rgba('#b7a87e', .8); c.lineWidth = 1.2; c.stroke(); }
+        for (let i = 0; i < 4; i++) { const a = .7 + i * 1.6, rr = r * (.3 + hash(i * 7 + 2) * .36);  // dense granules
+          c.fillStyle = '#3c2f18'; c.beginPath(); c.arc(Math.cos(a) * rr, Math.sin(a) * rr * .72, r * .1, 0, T); c.fill();
+          c.fillStyle = 'rgba(255,255,255,.45)'; c.beginPath(); c.arc(Math.cos(a) * rr - r * .03, Math.sin(a) * rr * .72 - r * .03, r * .035, 0, T); c.fill(); }
+        for (let i = 0; i < 2; i++) { const xx = (i ? .44 : -.46) * r, yy = (i ? -.3 : .32) * r * .72;  // mitochondria
+          c.fillStyle = '#d08a5c'; c.beginPath(); c.roundRect(xx - r * .13, yy - r * .08, r * .26, r * .16, r * .07); c.fill();
+          c.strokeStyle = '#8c4f2c'; c.lineWidth = 1.2; c.beginPath();
+          for (let k = 0; k <= 4; k++) c.lineTo(xx - r * .1 + k * r * .05, yy + (k % 2 ? r * .05 : -r * .05)); c.stroke(); }
+        c.restore(); }
+      c.restore(); };
+    // a receptor on the platelet's surface, with or without the drug sitting in it
+    const recep = (px, py, r, a, open, plug) => { const rx = px + Math.cos(a) * r * .96, ry = py + Math.sin(a) * r * .72;
+      c.save(); c.translate(rx, ry); c.rotate(a);
+      c.fillStyle = open ? rd : '#3f7f6a'; c.beginPath(); c.roundRect(-7, -10, 18, 20, 5); c.fill();
+      c.strokeStyle = open ? '#ffb9ae' : '#bfe9d8'; c.lineWidth = 1.6; c.stroke();
+      c.fillStyle = '#0d151c'; c.beginPath(); c.roundRect(2, -5, 9, 10, 3); c.fill();
+      if (plug) { c.fillStyle = plug; c.beginPath(); c.arc(9, 0, 8, 0, T); c.fill();
+        c.strokeStyle = 'rgba(8,14,20,.6)'; c.lineWidth = 1.4; c.stroke(); }
+      c.restore(); };
+    const swbox = (x, y, w, name, drug, on) => {                                            // a receptor, blocked or working
+      c.fillStyle = 'rgba(8,16,22,.9)'; c.beginPath(); c.roundRect(x, y, w, 54, 9); c.fill(); G.taken(x, y, w, 54);
+      c.strokeStyle = G.rgba(on ? rd : g1, .6); c.lineWidth = 1.5; c.stroke();
+      c.fillStyle = on ? rd : '#3a4c58'; c.beginPath(); c.roundRect(x + 12, y + 17, 42, 20, 10); c.fill();
+      c.fillStyle = '#eef4f8'; c.beginPath(); c.arc(x + (on ? 44 : 22), y + 27, 8, 0, T); c.fill();
+      G.text(x + 66, y + 22, name, {al: 'left', fs: 13, col: on ? rd : g1, raw: 1});
+      G.text(x + 66, y + 42, drug, {al: 'left', fs: 12, col: '#9fb3c2', raw: 1}); };
+    const SX = sh(16, 14), SY = sh(92, 88), SW = sh(578, 582), SH = sh(132, 128);
+
+    if (n === 0) {
+      const t = tube(SX, SY, SW, SH, {flow: 1});
+      for (let i = 0; i < 5; i++) { const u = (G.t * .14 + i / 5) % 1;                       // platelets passing, not stopping
+        platelet(t.x + u * t.w, t.mid + Math.sin(i * 2 + u * 5) * t.half * .5, 9, 0, 0); }
+      const ppx = sh(146, 146), ppy = sh(380, 374);
+      platelet(ppx, ppy, 78, 0, 0, 1);
+      recep(ppx, ppy, 78, -1.12, 0, '#8fd8ff'); recep(ppx, ppy, 78, .52, 0, '#e07aa8');
+      G.taken(ppx - 92, ppy - 74, 184, 148);
+      swbox(sh(262, 258), sh(316, 312), sh(330, 336), 'COX-1 blocked', 'aspirin, for the life of the platelet', 0);
+      swbox(sh(262, 258), sh(382, 378), sh(330, 336), 'P2Y12 blocked', 'ticagrelor, twice a day', 0);
+      LB(t.nx, t.mid - t.half - 16, sh('Bare metal: nothing has grown over the wires yet', 'Bare metal, no lining yet'),
+        sh(236, 300), sh(50, 44), {col: MET, fs: 14});
+      LB(ppx, ppy, sh('A platelet: granules, no nucleus, and both switches plugged', 'Both switches plugged'),
+        sh(104, 110), sh(478, 482), {col: g1, fs: 14});
+      if (!G.clean) panel(sh(262, 258), sh(446, 442), sh(330, 336), [['Plaque pressed flat, channel wide open'],
+        ['Two drugs, two different switches', g1], ['Neither one alone is enough in month 1', am]], 'DAY 1 AFTER THE STENT', '#8fd8ff');
+    }
+    else if (n === 1) {
+      const t = tube(SX, SY, SW, SH, {flow: 1, cover: .34});
+      const zx = sh(140, 142), zy = sh(378, 372), zr = sh(86, 90), wy = zy + 28;             // one wire, magnified
+      c.save(); c.beginPath(); c.arc(zx, zy, zr, 0, T); c.clip();
+      c.fillStyle = '#25090e'; c.fillRect(zx - zr, zy - zr, zr * 2, zr * 2);                 // the channel above
+      for (let i = 0; i < 3; i++) G.rbc(zx + (hash(i * 5) - .5) * zr * 1.4, zy - 34 - hash(i * 9) * 26, 9, i, '#c8242c', .9);
+      c.fillStyle = PLQ; c.fillRect(zx - zr, wy, zr * 2, 30);                                // the plaque under it
+      c.fillStyle = WALL; c.fillRect(zx - zr, wy + 30, zr * 2, zr);                          // and the wall
+      c.fillStyle = MET; c.beginPath(); c.roundRect(zx - 16, wy - 30, 32, 30, 7); c.fill();  // the wire, resting on it
+      c.fillStyle = 'rgba(255,255,255,.62)'; c.fillRect(zx - 10, wy - 24, 20, 5);
+      c.strokeStyle = 'rgba(30,50,66,.8)'; c.lineWidth = 1.3; c.beginPath(); c.roundRect(zx - 16, wy - 30, 32, 30, 7); c.stroke();
+      const gr = cl(since / 5), reach = (zr - 28) * gr;                                      // the lining creeping in
+      for (const s of [-1, 1]) { const x0 = zx + s * zr, x1 = zx + s * (zr - reach);
+        c.fillStyle = G.rgba(CELL, .95); c.beginPath();
+        c.roundRect(Math.min(x0, x1), wy - 12, Math.abs(x1 - x0), 13, 6); c.fill();
+        for (let i = 0; i < 3; i++) { const nx2 = lp(x0, x1, (i + .5) / 3);
+          c.fillStyle = '#1d5145'; c.beginPath(); c.ellipse(nx2, wy - 5, 4.6, 3.2, 0, 0, T); c.fill(); } }
+      c.restore();
+      c.strokeStyle = G.rgba('#9fb3c2', .6); c.lineWidth = 2.5; c.beginPath(); c.arc(zx, zy, zr, 0, T); c.stroke();
+      G.text(zx, zy + zr + 20, 'one wire, magnified', {fs: 12, col: '#9fb3c2', raw: 1});
+      const bx = sh(272, 268), by = sh(326, 320), bw = sh(310, 318);                          // how much is covered
+      c.fillStyle = 'rgba(8,16,22,.92)'; c.beginPath(); c.roundRect(bx, by, bw, 116, 10); c.fill(); G.taken(bx, by, bw, 116);
+      c.strokeStyle = G.rgba('#8fd8ff', .5); c.lineWidth = 1.5; c.stroke();
+      G.text(bx + 12, by + 22, 'WIRES COVERED, 2 WEEKS', {al: 'left', fs: 12, col: '#8fd8ff', raw: 1});
+      [['26 of 100', .26, am], ['42 of 100', .42, g1]].forEach(([s, v, col], i) => {
+        const yy = by + 44 + i * 34;
+        c.fillStyle = 'rgba(255,255,255,.07)'; c.fillRect(bx + 12, yy, bw - 120, 18);
+        c.fillStyle = col; c.fillRect(bx + 12, yy, (bw - 120) * v, 18);
+        G.text(bx + bw - 96, yy + 14, s, {al: 'left', fs: 13, col: col, raw: 1}); });
+      G.text(bx + 12, by + 108, 'two stents, the same two weeks', {al: 'left', fs: 12, col: '#9fb3c2', raw: 1});
+      LB(t.x + t.w * .22, t.mid - t.half - 14, sh('Lining cells, one layer thick, growing in from both ends', 'Lining creeping in'),
+        sh(250, 300), sh(50, 44), {col: CELL, fs: 14});
+      LB(zx + zr * .5, zy - 30, sh('Two thirds of the wires are still metal', 'Two thirds still metal'),
+        sh(118, 122), sh(520, 524), {col: MET, fs: 14});
+    }
+    else if (n === 2) {
+      const t = tube(SX, SY, SW, SH, {flow: .7, cover: .34});
+      for (const sd of [-1, 1]) for (let i = 0; i < SN; i++) { const u = .1 + i * .065;        // platelets settling on bare wire
+        if (i / SN < .34) continue;
+        const st = cl((since - 1 - i * .12 - (sd < 0 ? .3 : 0)) / 1.4);
+        if (st <= 0) continue;
+        platelet(t.x + u * t.w, t.mid + sd * (t.half * t.k(u) - 10 * st), 9 * st, 1, 1); }
+      const bx = sh(272, 268), by = sh(300, 296), bw = sh(310, 318);                          // the drug leaving him
+      c.fillStyle = 'rgba(8,16,22,.92)'; c.beginPath(); c.roundRect(bx, by, bw, 152, 10); c.fill(); G.taken(bx, by, bw, 152);
+      c.strokeStyle = G.rgba(am, .5); c.lineWidth = 1.5; c.stroke();
+      G.text(bx + 12, by + 22, 'HOW MUCH BLOCKING IS LEFT', {al: 'left', fs: 12, col: am, raw: 1});
+      [['last tablet', 1, g1], ['one day later', .58, am], ['day 5: none', .02, rd]].forEach(([s, v, col], i) => {
+        const yy = by + 44 + i * 34;
+        c.fillStyle = 'rgba(255,255,255,.07)'; c.fillRect(bx + 12, yy, bw - 150, 18);
+        c.fillStyle = col; c.fillRect(bx + 12, yy, (bw - 150) * v, 18);
+        G.text(bx + bw - 128, yy + 14, s, {al: 'left', fs: 12, col: col, raw: 1}); });
+      G.text(bx + 12, by + 144, 'it lets go of the receptor: no drug, no block', {al: 'left', fs: 12, col: '#9fb3c2', raw: 1});
+      swbox(sh(18, 16), sh(316, 312), sh(240, 226), 'P2Y12 working', 'nothing blocking it now', 1);
+      LB(t.x + t.w * .72, t.mid + t.half + 14, sh('Platelets stick to the bare wires and call others with ADP', 'Platelets stick, and call others'),
+        sh(250, 300), sh(560, 556), {col: '#ffc04a', fs: 14});
+      LB(sh(138, 136), sh(370, 366), sh('The switch he was taking is back on', 'The switch is back on'),
+        sh(112, 116), sh(424, 428), {col: rd, fs: 14});
+    }
+    else if (n === 3) {
+      const t = tube(SX, SY, SW, SH, {flow: 0, clot: cl(.5 + since * .2), cover: .34});
+      const cx = sh(142, 144), cy = sh(430, 424), R = sh(96, 100);                            // his left ventricle, cut across
+      c.fillStyle = MUS; c.beginPath(); c.arc(cx, cy, R, 0, T); c.fill();
+      c.fillStyle = G.mix(MUS, PALE, .85); c.beginPath(); c.moveTo(cx, cy); c.arc(cx, cy, R, -2.5, -.64); c.closePath(); c.fill();
+      c.fillStyle = '#2a0c10'; c.beginPath(); c.arc(cx, cy, R * .46, 0, T); c.fill();
+      c.strokeStyle = 'rgba(255,190,180,.14)'; c.lineWidth = 2;
+      for (let i = 0; i < 22; i++) { const a = i / 22 * T; c.beginPath();
+        c.moveTo(cx + Math.cos(a) * R * .48, cy + Math.sin(a) * R * .48);
+        c.lineTo(cx + Math.cos(a) * R, cy + Math.sin(a) * R); c.stroke(); }
+      c.strokeStyle = '#e08a86'; c.lineWidth = 7; c.lineCap = 'round';                        // the artery on its surface
+      c.beginPath(); c.arc(cx, cy, R * 1.05, -2.3, -.8); c.stroke();
+      c.strokeStyle = CLOT; c.lineWidth = 7; c.beginPath(); c.arc(cx, cy, R * 1.05, -2.1, -1.2); c.stroke();
+      c.strokeStyle = 'rgba(8,14,20,.9)'; c.lineWidth = 2; c.beginPath(); c.arc(cx, cy, R, 0, T); c.stroke();
+      if (!G.clean) panel(sh(286, 282), sh(366, 360), sh(306, 310), [['ST up 3 mm, V1 to V5', rd], ['108 a minute, 96/60', rd],
+        ['Output 4.4 L/min, index 2.1', am], ['Up to 1 in 3 die: sudden, and proximal', '#9fb3c2']], 'DAY 21, 30 MINUTES OF PAIN', rd);
+      LB(t.nx, t.mid, sh('White platelet plug, then fibrin and red cells: no channel left', 'No channel left'),
+        sh(240, 300), sh(50, 44), {col: FIB, fs: 14});
+      LB(cx, cy - R * .6, sh('The front wall goes pale and stops moving', 'The front wall goes pale'),
+        sh(120, 124), sh(560, 556), {col: PALE, fs: 14});
+    }
+    else if (n === 4) {
+      const fixed = cl((since - 2) / 1.8), t = tube(SX, SY, SW, SH, {flow: .3 + .7 * fixed, under: 1, fixed: fixed, cover: .34});
+      const pu = .45, px = t.x + t.w * pu;
+      c.strokeStyle = '#cfd9e2'; c.lineWidth = 7; c.lineCap = 'round';                        // the camera, in on a wire
+      c.beginPath(); c.moveTo(t.x - 4, t.mid); c.lineTo(px, t.mid); c.stroke();
+      c.fillStyle = '#eef4f8'; c.beginPath(); c.arc(px, t.mid, 9, 0, T); c.fill();
+      if (fixed < .5) { const a = (G.t * 2.4) % T;                                            // its beam going round
+        c.save(); c.globalAlpha = .5; c.fillStyle = '#8fd8ff'; c.beginPath(); c.moveTo(px, t.mid);
+        c.arc(px, t.mid, 54, a, a + .5); c.closePath(); c.fill(); c.restore();
+        c.strokeStyle = G.rgba('#8fd8ff', .45); c.lineWidth = 1.4; c.beginPath(); c.arc(px, t.mid, 54, 0, T); c.stroke(); }
+      if (fixed > 0) { const gw = Math.min(1, fixed * 1.5), bw2 = 112, bh2 = t.half * 1.46 * gw, bx2 = px + 4;
+        c.fillStyle = G.rgba('#cfe8f5', .26); c.strokeStyle = G.rgba('#8fd8ff', .85); c.lineWidth = 2;
+        c.beginPath(); c.moveTo(bx2 - bw2, t.mid);                                           // a spindle, tapered onto the shaft
+        c.bezierCurveTo(bx2 - bw2 * .5, t.mid - bh2, bx2 + bw2 * .5, t.mid - bh2, bx2 + bw2, t.mid);
+        c.bezierCurveTo(bx2 + bw2 * .5, t.mid + bh2, bx2 - bw2 * .5, t.mid + bh2, bx2 - bw2, t.mid);
+        c.closePath(); c.fill(); c.stroke();
+        c.strokeStyle = G.rgba('#ffffff', .3); c.lineWidth = 3; c.beginPath();
+        c.moveTo(bx2 - bw2 * .6, t.mid - bh2 * .48); c.lineTo(bx2 + bw2 * .5, t.mid - bh2 * .48); c.stroke();
+        c.strokeStyle = '#cfd9e2'; c.lineWidth = 5; c.beginPath();                            // the shaft it sits on
+        c.moveTo(bx2 - bw2 - 10, t.mid); c.lineTo(bx2 + bw2 + 10, t.mid); c.stroke();
+        G.text(bx2, t.mid + bh2 + 20, Math.round(8 + 10 * gw) + ' atmospheres', {fs: 12, col: '#8fd8ff', raw: 1}); }
+      const iy = sh(330, 326), ir = sh(62, 64);                                               // the cage, cut across
+      const cut = (cx2, ttl, frac, col, al) => { c.save(); c.globalAlpha = al;
+        c.fillStyle = '#1b1012'; c.beginPath(); c.arc(cx2, iy, ir, 0, T); c.fill();
+        c.strokeStyle = WALL; c.lineWidth = 10; c.beginPath(); c.arc(cx2, iy, ir * .9, 0, T); c.stroke();
+        c.fillStyle = PLQ; c.beginPath(); c.arc(cx2, iy, ir * .78, 0, T); c.fill();
+        c.fillStyle = '#2e0a10'; c.beginPath(); c.arc(cx2, iy, ir * frac * .94, 0, T); c.fill();
+        const sr = ir * frac;
+        for (let i = 0; i < 10; i++) { const a = i / 10 * T;
+          c.fillStyle = MET; c.beginPath(); c.roundRect(cx2 + Math.cos(a) * sr - 5, iy + Math.sin(a) * sr - 5, 10, 10, 3); c.fill(); }
+        if (frac < .7) { c.strokeStyle = am; c.lineWidth = 2; c.setLineDash([4, 4]);           // the gap it never filled
+          c.beginPath(); c.moveTo(cx2 + sr, iy); c.lineTo(cx2 + ir * .84, iy); c.stroke();
+          c.beginPath(); c.moveTo(cx2 - sr, iy); c.lineTo(cx2 - ir * .84, iy); c.stroke(); c.setLineDash([]); }
+        G.text(cx2, iy + ir + 22, ttl, {fs: 13, col: col, raw: 1}); c.restore();
+        G.taken(cx2 - ir, iy - ir, ir * 2, ir * 2 + 26); };
+      cut(sh(250, 248), 'never opened fully', .54, am, 1);
+      cut(sh(458, 454), 'out to the wall', .86, g1, .3 + .7 * fixed);
+      c.strokeStyle = G.rgba('#8fd8ff', .35 + .35 * fixed); c.lineWidth = 2; c.lineCap = 'round';
+      c.beginPath(); c.moveTo(sh(250, 248) + ir + 14, iy); c.lineTo(sh(458, 454) - ir - 14, iy); c.stroke();
+      c.beginPath(); c.moveTo(sh(458, 454) - ir - 22, iy - 7); c.lineTo(sh(458, 454) - ir - 14, iy);
+      c.lineTo(sh(458, 454) - ir - 22, iy + 7); c.stroke();
+      G.text((sh(250, 248) + sh(458, 454)) / 2, iy - ir - 14, 'a bigger balloon', {fs: 12, col: '#8fd8ff', raw: 1});
+      if (!G.clean) panel(sh(18, 16), sh(440, 434), sh(300, 304), [['Squeezed too small: 44 of 100', am],
+        ['Bare wires: the main reason in most', MET], ['A bigger balloon, by the picture', g1],
+        ['Cangrelor: platelets off in 2 minutes', g1]], 'WHAT THE CAMERA FOUND', '#8fd8ff');
+      LB(px, t.mid - t.half - 14, sh('A camera the width of a wire, inside the stent', 'A camera inside the stent'),
+        sh(230, 300), sh(50, 44), {col: '#8fd8ff', fs: 14});
+      LB(sh(458, 454), iy + ir, sh('The same ring, out against the wall', 'Out against the wall'),
+        sh(430, 420), sh(560, 560), {col: g1, fs: 14});
+    }
+    else {
+      const t = tube(SX, SY, SW, SH, {flow: 1, cover: .95});
+      const tx = sh(120, 118), ty = sh(352, 348);                                             // one tablet a day
+      c.fillStyle = '#e6d9f2'; c.beginPath(); c.ellipse(tx, ty, 42, 42, 0, 0, T); c.fill();
+      c.strokeStyle = '#9a7fc0'; c.lineWidth = 3; c.stroke();
+      c.strokeStyle = '#9a7fc0'; c.lineWidth = 3; c.beginPath(); c.moveTo(tx - 30, ty); c.lineTo(tx + 30, ty); c.stroke();
+      G.text(tx, ty + 64, 'prasugrel, once a day', {fs: 13, col: '#c9b6e4', raw: 1});
+      G.taken(tx - 76, ty - 48, 152, 124);
+      if (!G.clean) panel(sh(286, 282), sh(330, 326), sh(306, 310), [['95 of 100 wires covered', g1],
+        ['84 a minute, 112/68, V2 on the line', g1], ['Output 5.4 L/min, index 2.6', g1],
+        ['Never stop it without asking first', am]], 'THREE MONTHS LATER', g1);
+      LB(t.nx, t.mid - t.half - 16, sh('Lining over every wire: the blood never touches metal', 'Lining over every wire'),
+        sh(240, 300), sh(50, 44), {col: CELL, fs: 14});
+      LB(tx, ty + 42, sh('One tablet beside the aspirin, and no breathlessness', 'One tablet, no breathlessness'),
+        sh(112, 118), sh(492, 496), {col: '#c9b6e4', fs: 14});
+    }
+    // his own tracing: V2, the lead over the front wall
+    { const hr = [78, 78, 78, 108, 96, 84][n], per = 60 / hr, beats = [];
+      for (let k = 0; k < 16; k++) { const tt = D.at + (Math.floor((G.t - D.at) / per) - k) * per;
+        if (tt > 0) beats.push({t: tt, p: 1, st: n === 3 ? .167 : n === 4 ? .08 : 0}); }
+      G.ecg(620, 44, 356, 180, beats, G.narrow ? 'EKG V2, ' + hr + '/min'
+        : ['EKG (V2): 78 a minute, nothing to see', 'EKG (V2): day 14, still nothing to see',
+          'EKG (V2): the week he stopped, still normal', 'EKG (V2): 3 mm up, 108 a minute',
+          'EKG (V2): coming down in the laboratory', 'EKG (V2): back on the line, 84 a minute'][n]); }
+    { const rows = [[['Day 1: wires bare, channel open'], ['Aspirin blocks COX-1', g1], ['Ticagrelor blocks P2Y12', g1], ['Pulse 78, BP 126/74', '#9fb3c2']],
+      [['Day 14: about a third covered', am], ['26 to 42 of every 100 wires', am], ['Two thirds still metal', MET], ['No symptoms at all', '#9fb3c2']],
+      [['Last tablet 1 day ago: 58% left', am], ['Day 5: no block at all', rd], ['Nosebleeds and breathlessness were real', '#9fb3c2'], ['The answer was a switch, not a stop', g1]],
+      [['Pulse 108, BP 96/60', rd], ['ST up 3 mm, V1 to V5', rd], ['Output 4.4 L/min, index 2.1', am], ['Wedge 20, SvO2 56%', '#9fb3c2']],
+      [['Clot out, stent squeezed too small', am], ['44 of 100 clotted stents are', am], ['Bigger balloon, by the picture', g1], ['Cangrelor: off in 2 minutes', g1]],
+      [['95 of 100 wires covered', g1], ['Pulse 84, BP 112/68', g1], ['Output 5.4 L/min, index 2.6', g1], ['One tablet a day, beside aspirin', '#9fb3c2']]][n];
+      G.readout(620, 262, 356, G.clean ? rows.slice(0, 3) : rows, 15); }
+  }
+});
+
 })();

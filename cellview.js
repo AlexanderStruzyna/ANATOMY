@@ -894,8 +894,8 @@
       for (let i = -1; i < 12; i++) { const x = i * 92 + 46; if (sk(x)) continue; const c = ctx.createLinearGradient(0, -8, 0, 20); c.addColorStop(0, '#f8cfc8'); c.addColorStop(1, '#c97874'); ctx.fillStyle = c; ctx.strokeStyle = '#9c5054'; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(x - 47, 19); ctx.bezierCurveTo(x - 40, 2, x - 22, 4, x - 14, -4); ctx.quadraticCurveTo(x, -11, x + 14, -4); ctx.bezierCurveTo(x + 22, 4, x + 40, 2, x + 47, 19); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#6c3f7c'; ctx.beginPath(); ctx.ellipse(x, 5, 17, 7, 0, 0, TAU); ctx.fill(); ctx.fillStyle = 'rgba(255,255,255,.25)'; ctx.beginPath(); ctx.ellipse(x - 5, 3, 6, 2, 0, 0, TAU); ctx.fill(); }
       ctx.restore();
     };
-    // high potassium: the wall of a heart muscle cell, its voltage in one beat and the ECG.
-    // o: k = potassium, shut = sodium channels stuck shut (0..5), ca = calcium given, ecg = {p, w, t, s} sizes of P, width of QRS, T, sine wave, cap = words over the ECG, la / lb = labels, pump = potassium moving in
+    // high potassium: the wall of a heart muscle cell, its voltage in one beat and the EKG.
+    // o: k = potassium, shut = sodium channels stuck shut (0..5), ca = calcium given, ecg = {p, w, t, s} sizes of P, width of QRS, T, sine wave, cap = words over the EKG, la / lb = labels, pump = potassium moving in
     G.hiK = o => {
       const k = o.k, ca = o.ca || 0, rest = 61 * Math.log10(k / 140) + 3, thr = -65 + 11 * ca, sick = G.clamp((k - 5) / 4), eff = sick * (1 - ca * .72), my = 176;
       // left: the surface of one heart muscle cell
@@ -912,7 +912,7 @@
         const curve = (r, th, up, dur, col, w) => { ctx.strokeStyle = col; ctx.lineWidth = w; ctx.lineJoin = 'round'; ctx.beginPath(); ctx.moveTo(X, y(r)); ctx.lineTo(X + 60, y(r)); ctx.lineTo(X + 60 + 10 + (1 - up) * 46, y(-25 + 60 * up)); const x1 = X + 74 + (1 - up) * 46; ctx.bezierCurveTo(x1 + 30, y(12 * up), x1 + dur * .6, y(8 * up), x1 + dur * .75, y(-15)); ctx.bezierCurveTo(x1 + dur * .92, y(-40), x1 + dur * .95, y(r), x1 + dur + 14, y(r)); ctx.lineTo(X + W, y(r)); ctx.stroke(); };
         curve(-90, -65, 1, 235, 'rgba(170,190,205,.4)', 3); for (const [v, c] of [[rest, '#8fd4e8'], [thr, '#ffd166']]) { ctx.setLineDash([8, 7]); ctx.strokeStyle = c; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(X, y(v)); ctx.lineTo(X + W, y(v)); ctx.stroke(); } ctx.setLineDash([]); curve(rest, thr, 1 - eff * .8, 235 - sick * 45, '#ff8f98', 5); ctx.restore();
         G.text(X + W / 2, 36, 'Voltage of the cell in one beat', {fs: 16, col: '#dbe9f2'}); G.text(X + W, y(thr) - 14, 'Threshold ' + thr.toFixed(0) + ' mV', {fs: 15, col: '#ffd166', al: 'right'}); G.text(X + W, y(rest) + 18, 'Resting ' + rest.toFixed(0) + ' mV', {fs: 15, col: '#8fd4e8', al: 'right'}); });
-      // bottom: the ECG
+      // bottom: the EKG
       const e = ca > .5 ? {p: .5, w: .035, t: .5, s: 0} : o.ecg, gs = (p, c, w) => Math.exp(-(((p - c) / w) ** 2)), run = G.turn('ecg', .9);
       G.later(() => { ctx.save(); ctx.fillStyle = '#081a14'; ctx.fillRect(0, 398, 1000, 202); ctx.strokeStyle = 'rgba(120,220,170,.13)'; ctx.lineWidth = 1; for (let i = 0; i <= 40; i++) { ctx.beginPath(); ctx.moveTo(i * 25, 398); ctx.lineTo(i * 25, 600); ctx.stroke(); } for (let i = 0; i < 9; i++) { ctx.beginPath(); ctx.moveTo(0, 398 + i * 25); ctx.lineTo(1000, 398 + i * 25); ctx.stroke(); } ctx.restore();
         G.wave(0, 520, 1000, 88, u => { const p = ((u * 4 + run) % 1 + 1) % 1, n = .14 * e.p * gs(p, .16, .03) - .1 * gs(p, .3 - e.w * 1.6, .012 + e.w * .3) + (1 - e.w * 3) * gs(p, .3, e.w) - .22 * gs(p, .3 + e.w * 1.9, .014 + e.w * .4) + e.t * gs(p, .56 + e.w * .5, e.t > .6 ? .038 : .06); return n * (1 - e.s) + e.s * Math.sin(p * TAU) * .62; }, eff > .8 ? '#ff6a6a' : eff > .3 ? '#ffd166' : '#6cf09a', 4); });

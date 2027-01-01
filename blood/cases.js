@@ -258,9 +258,9 @@
     man: ['rbc'], ctx: {sex: 'M'},
     find: ['High potassium, phosphate and urate with LOW calcium', 'Creatinine 2.8 with falling urine output', 'LDH 2400'],
     dx: 'Tumor lysis syndrome.',
-    why: 'Dying cells spill potassium, phosphate and nucleic acids. Phosphate binds calcium, so calcium falls; urate and calcium phosphate crystallize in the tubules. Give calcium only for symptoms or ECG changes: it makes the crystals worse.',
+    why: 'Dying cells spill potassium, phosphate and nucleic acids. Phosphate binds calcium, so calcium falls; urate and calcium phosphate crystallize in the tubules. Give calcium only for symptoms or EKG changes: it makes the crystals worse.',
     tx: ['hydrate', 'rasburicase', 'monitorq6', 'crrt'], bad: ['cagluc0', 'bicarb'], smear: 'normo',
-    next: [['Hour 0', 'Fluids 2\u20133 mL/kg/h, stop nephrotoxins, electrolytes every 6 hours.'], ['Hour 1', 'Rasburicase (not in G6PD deficiency: it causes hemolysis and methemoglobinemia); allopurinol prevents but does not treat.'], ['Hour 6', 'Treat the potassium; avoid calcium unless symptomatic or the ECG changes.'], ['Day 1', 'Dialysis or CRRT for refractory potassium, phosphate or fluid overload.']]});
+    next: [['Hour 0', 'Fluids 2\u20133 mL/kg/h, stop nephrotoxins, electrolytes every 6 hours.'], ['Hour 1', 'Rasburicase (not in G6PD deficiency: it causes hemolysis and methemoglobinemia); allopurinol prevents but does not treat.'], ['Hour 6', 'Treat the potassium; avoid calcium unless symptomatic or the EKG changes.'], ['Day 1', 'Dialysis or CRRT for refractory potassium, phosphate or fluid overload.']]});
   add('Marrow', {id: 'myeloma', n: 'Back pain, high calcium and a big protein gap', sex: 'M', age: 68,
     story: 'A 68-year-old man with weeks of back pain is drowsy and constipated. Kidney function has drifted up.',
     L: {ca: 13.4, alb: 3.0, tp: 11.2, cr: 2.6, bun: 38, hgb: 8.6, plt: 160, wbc: 5.2, mcv: 92, mch: 30, rbc: 2.9, crp: 20, ldh: 240, na: 134, hco3: 20},
@@ -314,9 +314,9 @@
     man: ['rbc'], ctx: {sex: 'M'},
     find: ['CK 48,000 with high potassium and phosphate, low calcium', 'Dipstick positive for blood with no red cells: myoglobin', 'AST up out of proportion to ALT (muscle, not liver)'],
     dx: 'Rhabdomyolysis with acute kidney injury.',
-    why: 'Myoglobin is toxic to tubules and causes casts. Early, generous crystalloid is the treatment. Calcium is low early as it is bound by phosphate and deposited in muscle, and often rises in recovery, so replace it only for symptoms or ECG changes.',
+    why: 'Myoglobin is toxic to tubules and causes casts. Early, generous crystalloid is the treatment. Calcium is low early as it is bound by phosphate and deposited in muscle, and often rises in recovery, so replace it only for symptoms or EKG changes.',
     tx: ['fluids3', 'monitorq6', 'compartment', 'stopstatin'], bad: ['cagluc0'], smear: 'normo',
-    next: [['Hour 0', 'Crystalloid aiming for urine output 200\u2013300 mL/h, potassium and ECG monitoring.'], ['Hour 6', 'Check compartments in a crushed or swollen limb.'], ['Day 2', 'CK falls with fluids; dialysis for refractory potassium, acidosis or overload.'], ['Day 7', 'Calcium often rebounds high as it leaves the muscle.']]});
+    next: [['Hour 0', 'Crystalloid aiming for urine output 200\u2013300 mL/h, potassium and EKG monitoring.'], ['Hour 6', 'Check compartments in a crushed or swollen limb.'], ['Day 2', 'CK falls with fluids; dialysis for refractory potassium, acidosis or overload.'], ['Day 7', 'Calcium often rebounds high as it leaves the muscle.']]});
   add('Chemistry', {id: 'nagma', n: 'Acidosis with a normal gap after a big resuscitation', sex: 'F', age: 35,
     story: 'A 35-year-old received 6 liters of 0.9% saline for septic shock. The pH is 7.28 and someone wants to give bicarbonate.',
     L: {na: 142, cl: 118, hco3: 16, ph: 7.28, pco2: 33, k: 4.4, cr: 1.1, lac: 1.4, alb: 2.8, glu: 128, bun: 16, hgb: 10.4, mcv: 90, mch: 30, rbc: 3.5, plt: 190, una: 60, uk: 30, ucl: 100},
@@ -376,10 +376,10 @@
     L: {k: 7.2, na: 136, cl: 100, hco3: 17, bun: 96, cr: 8.4, ca: 7.8, ica: 3.9, phos: 7.8, glu: 110, ph: 7.28, pco2: 36, alb: 3.6, hgb: 9.2, mcv: 90, mch: 30, rbc: 3.1, plt: 190},
     man: ['rbc'], ctx: {sex: 'M'},
     find: ['Potassium 7.2 with a widening QRS: minutes matter', 'Uremia: BUN 96, creatinine 8.4', 'Normal gap plus some high gap acidosis from kidney failure'],
-    dx: 'Severe hyperkalemia with ECG changes in end-stage kidney disease.',
+    dx: 'Severe hyperkalemia with EKG changes in end-stage kidney disease.',
     why: 'Calcium stabilizes the myocardium within minutes but does not lower potassium; insulin and albuterol shift it for a few hours; only dialysis, diuresis or a binder removes it. In a dialysis patient the definitive answer is dialysis.',
     tx: ['cagluc', 'insulin2', 'salbutamol', 'dialysis'], bad: ['kayexalate0', 'waitlab'], smear: 'normo',
-    next: [['Minute 0', 'Calcium gluconate 30 mL of 10% (or calcium chloride centrally), repeat if the ECG does not improve.'], ['Minute 5', 'Insulin 10 units with 25 g dextrose, albuterol 10\u201320 mg nebulized; check glucose hourly for 6 hours.'], ['Minute 30', 'Call for urgent dialysis: shifting buys hours, not days.'], ['Hour 4', 'Potassium rebounds as the insulin wears off: recheck.']]});
+    next: [['Minute 0', 'Calcium gluconate 30 mL of 10% (or calcium chloride centrally), repeat if the EKG does not improve.'], ['Minute 5', 'Insulin 10 units with 25 g dextrose, albuterol 10\u201320 mg nebulized; check glucose hourly for 6 hours.'], ['Minute 30', 'Call for urgent dialysis: shifting buys hours, not days.'], ['Hour 4', 'Potassium rebounds as the insulin wears off: recheck.']]});
 
   // ---------------- immune and infection ----------------
   add('Immune', {id: 'sepsis', n: 'Lactate 5 and a falling platelet count', sex: 'F', age: 89,

@@ -113,7 +113,7 @@ export const MORE = [
     view:'abdomen', hl:['ra_L', 'rv_L', 'desc'],
     find:['Embolus from the left atrium blocks a renal artery branch', 'Very high LDH with modest transaminases and normal urine stone study is the classic clue', 'Renin release raises the BP'],
     dx:['Contrast CT (or CT angiogram): wedge-shaped non-enhancing kidney'],
-    mgmt:['Anticoagulation; endovascular therapy only if early and the main artery is blocked', 'Look for the source: ECG monitoring, echo'],
+    mgmt:['Anticoagulation; endovascular therapy only if early and the main artery is blocked', 'Look for the source: EKG monitoring, echo'],
     pearl:'Flank pain with AF and a high LDH, but no stone: renal infarction.',
     tx:{steps:[['ecg'], ['ctA'], ['heparin']], harm:{tpa:'Systemic lysis has little benefit for a renal branch embolus and raises bleeding risk.'}}},
 ];

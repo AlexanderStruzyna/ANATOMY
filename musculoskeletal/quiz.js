@@ -3,10 +3,10 @@
 // a reason after every pick (../deal.js QPICK), scores by track and body region, and retry of missed questions.
 import * as C from './core.js?v=978';
 import * as FX from './fx.js?v=978';
-import {SCENARIOS, REGION_NAMES} from './scenarios.js?v=1036';
+import {SCENARIOS, REGION_NAMES} from './scenarios.js?v=1191';
 import {INFO} from './anatomy.js?v=978';
 import {STRUCT} from './struct.js?v=978';
-import {BANK} from './quizbank.js?v=1036';
+import {BANK} from './quizbank.js?v=1191';
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'})[c]);
 export const TRACKS = {anat:'Anatomy (med school)', patho:'Pathophysiology', nurse:'Bedside care', crit:'Acute care and management'};

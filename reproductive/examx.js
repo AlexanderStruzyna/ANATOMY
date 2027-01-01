@@ -7,7 +7,7 @@
 // then the same reasons in the review (QREVIEW). Next is there on every question. Score by topic, retry missed, review weak
 // topics, and progress remembered on this device.
 // Correct answers are dealt round-robin across A–D so every letter is used equally.
-// Script tag: <script src="examx.js?v=1112" data-sim="heart" data-name="Heart" data-banks="qbank.js:arr" data-pane="#p-quiz" defer>
+// Script tag: <script src="examx.js?v=1191" data-sim="heart" data-name="Heart" data-banks="qbank.js:arr" data-pane="#p-quiz" defer>
 //   banks: comma list of url:format. Formats: arr [t,q,[c,w,w,w],why,{i:why}] (export BANK); qb {t,q,a,why} (export QB);
 //   msk {tr,r,q,a:[c,why],w:[[o,why]]} (export BANK); ns [t,q,c,[[w,why]],why] (export BANK, export TOPICS);
 //   @brain = the brain simulator's globals QB and CASES2.  pane: CSS selector of an existing quiz pane to add a launcher to.
@@ -44,7 +44,7 @@
   }
 
   // image questions: "What does this image show?" with captions of the simulator's other images as distractors,
-  // preferring images of the same kind (CT with CT, ECG with ECG) so the picture itself has to be read
+  // preferring images of the same kind (CT with CT, EKG with EKG) so the picture itself has to be read
   const MODS = [['ecg', /\b(ecg|12-lead|monitor|rhythm strip|torsades|fibrillation|mobitz|heart block|st elevation|st depression)\b/i], ['ct', /\bct\b|computed tomograph/i],
     ['mri', /\bmri\b|\bdwi\b|flair|t2\b|t1\b/i], ['xray', /x-ray|radiograph|\bcxr\b/i], ['us', /ultrasound|echo|doppler|sonograph/i], ['endo', /endoscop|colonoscop|bronchoscop|laparoscop|cystoscop|at surgery|operative|intraoperative/i],
     ['path', /biopsy|histolog|stain|microscop|sediment|smear|cells?\b.*\(|\bh&e\b|immunofluor|autopsy|specimen/i], ['angio', /angiogra|venogra|arteriogra|dsa\b/i], ['photo', /photo|clinical image|skin|rash|appearance/i]];

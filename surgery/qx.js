@@ -121,7 +121,7 @@ window.EXAMX_Q = [
  'Vein, artery and nerve run in a groove under each rib.',
  ['That is where the vessels run.', 'The rib does not have to be cut.', 'The internal mammary vessels run there.']],
 ['Chest', 'The right lung is collapsed for surgery and saturation drops to 86 percent. What is checked first?',
- ['Position of the double-lumen tube', 'Hemoglobin on a blood gas', 'Troponin and a 12-lead ECG', 'CT of the chest with contrast'],
+ ['Position of the double-lumen tube', 'Hemoglobin on a blood gas', 'Troponin and a 12-lead EKG', 'CT of the chest with contrast'],
  'The tube moves easily when the patient is turned. Oxygen goes to 100 percent at the same time.',
  ['It is useful, but it does not explain a sudden fall.', 'The heart is not the most likely cause at this moment.', 'This is not possible in the middle of an operation.']],
 ['Chest', 'Six days after a lobectomy there is new bubbling in the drain, fever, and the patient coughs up pink fluid. What do you suspect?',
@@ -165,7 +165,7 @@ window.EXAMX_Q = [
 // ---------- neck and airway ----------
 ['Neck', 'A day after total thyroidectomy a patient has tingling lips and cramps in the hands. What is given if it is severe?',
  ['Calcium gluconate into a vein', 'Potassium chloride into a vein', 'Levothyroxine by mouth', 'Propranolol by mouth'],
- 'The parathyroid glands are stunned or lost. The ECG is watched for a long QT.',
+ 'The parathyroid glands are stunned or lost. The EKG is watched for a long QT.',
  ['The potassium is not the problem here.', 'Needed, but it does not fix this.', 'It is for too much thyroid hormone, not for these cramps.']],
 ['Neck', 'After the first side of a thyroidectomy the nerve monitor gives no signal. What is the safe choice?',
  ['Stop and do the other side later', 'Do the other side faster', 'Turn up the monitor and go on', 'Remove the parathyroids'],

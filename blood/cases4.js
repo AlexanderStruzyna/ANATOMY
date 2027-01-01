@@ -12,7 +12,7 @@
   T('stop_raas', 'Hold the ACE inhibitor and spironolactone', 'Specific', {d: 'Stop the drugs that are keeping potassium in.', eff: {k: -0.8, cr: -0.2}, t: 1440,
     note: 'Restart at a lower dose once potassium and kidney function settle; a sick-day rule (pause during vomiting, diarrhea or fever) prevents the next episode.'});
   T('binder_k', 'Potassium binder (sodium zirconium cyclosilicate or patiromer)', 'Electrolytes', {d: 'Swaps potassium for sodium or calcium in the gut.', eff: {k: -0.7}, t: 240,
-    note: 'Works in hours, not minutes: protect the heart with calcium and shift potassium with insulin first if the ECG is changed.'});
+    note: 'Works in hours, not minutes: protect the heart with calcium and shift potassium with insulin first if the EKG is changed.'});
   T('stop_sglt2', 'Stop the SGLT2 inhibitor', 'Specific', {d: 'And do not restart until well and eating.', t: 60,
     note: 'Euglycemic DKA: the gliflozin keeps pushing glucose into the urine, so glucose looks reassuring while ketones climb.'});
   T('ivcalc', 'IV calcium gluconate infusion', 'Electrolytes', {d: 'For symptomatic low calcium: tingling, cramps, tetany, long QT.', eff: {ca: 1.2, ica: 0.6}, t: 120,
@@ -51,7 +51,7 @@
     dx: 'Diuretic-induced hypokalemia with metabolic alkalosis and hypomagnesemia.',
     why: 'Thiazide and loop diuretics deliver more sodium to the collecting duct and raise aldosterone, so potassium and hydrogen are swapped out into urine. Volume loss keeps aldosterone high and the bicarbonate up. Low magnesium opens ROMK channels and keeps potassium leaking.',
     tx: ['kcl', 'mgrep', 'stopdrug'], bad: ['insulin', 'salbutamol', 'bicarb', 'furos'], smear: 'normo',
-    next: [['Now', 'ECG: U waves, flat T waves, long QT; monitor if below 2.5 or any arrhythmia.'], ['Hours', 'Replace magnesium first or alongside; potassium by mouth if she can swallow, IV no faster than 10 mEq/h on a ward.'], ['Days', 'Review the diuretic dose; a potassium-sparing diuretic may be added.']]});
+    next: [['Now', 'EKG: U waves, flat T waves, long QT; monitor if below 2.5 or any arrhythmia.'], ['Hours', 'Replace magnesium first or alongside; potassium by mouth if she can swallow, IV no faster than 10 mEq/h on a ward.'], ['Days', 'Review the diuretic dose; a potassium-sparing diuretic may be added.']]});
 
   add('Ward and ICU chemistry', {id: 'conn', n: 'Hypertension on four drugs and a low potassium', sex: 'M', age: 46,
     story: 'A 46-year-old man (piano teacher) has blood pressure of 168/104 despite four medicines. He gets cramps. He has never been on a diuretic.',
@@ -64,10 +64,10 @@
     next: [['Now', 'Aldosterone and renin (ratio) in the morning, after correcting potassium.'], ['Weeks', 'Confirm with saline suppression, then CT and adrenal vein sampling to find a one-sided adenoma.'], ['Months', 'Laparoscopic adrenalectomy cures or improves blood pressure in most one-sided cases; otherwise lifelong spironolactone.']]});
 
   add('Ward and ICU chemistry', {id: 'k_raas', n: 'Potassium 6.6 after a tummy bug, on heart failure tablets', sex: 'M', age: 86,
-    story: 'An 86-year-old man (retired bank manager) with heart failure and kidney disease takes ramipril and spironolactone. Two days of diarrhea and he kept taking everything. He feels weak; the ECG shows peaked T waves.',
+    story: 'An 86-year-old man (retired bank manager) with heart failure and kidney disease takes ramipril and spironolactone. Two days of diarrhea and he kept taking everything. He feels weak; the EKG shows peaked T waves.',
     L: {rbc: 4.73, na: 134, k: 6.6, cl: 106, hco3: 18, bun: 58, cr: 2.9, glu: 120, ph: 7.30, pco2: 36},
     man: ['rbc'], ctx: {age:86},
-    find: ['Potassium 6.6 with ECG changes: treat now', 'Creatinine up from a baseline of 1.6: acute kidney injury on chronic kidney disease', 'Mild acidosis adds to the potassium shift out of cells'],
+    find: ['Potassium 6.6 with EKG changes: treat now', 'Creatinine up from a baseline of 1.6: acute kidney injury on chronic kidney disease', 'Mild acidosis adds to the potassium shift out of cells'],
     dx: 'Hyperkalemia from ACE inhibitor plus aldosterone blocker during dehydration (a "sick day" AKI).',
     why: 'The ACE inhibitor lowers aldosterone, spironolactone blocks what is left, and the dehydrated kidney filters less: potassium has no way out. The efferent arteriole, relaxed by the ACE inhibitor, can no longer hold up filtration when blood volume falls.',
     tx: ['cagluc', 'insulin2', 'salbutamol', 'stop_raas', 'fluids', 'binder_k'], bad: ['kcl', 'nsaid'], smear: 'normo',
@@ -183,7 +183,7 @@
     dx: 'Hypoparathyroidism after thyroid surgery (parathyroid glands bruised or removed).',
     why: 'Without PTH the bone releases less calcium, the kidney loses calcium and keeps phosphate, and less calcitriol is made. It is usually temporary (stunned glands) but can be permanent. Low calcium raises nerve and muscle excitability: tingling, cramps, tetany, laryngospasm, seizures and a long QT.',
     tx: ['ivcalc', 'mgrep', 'calcitriol'], bad: ['phosrep', 'bicarb'], smear: 'normo',
-    next: [['Now', 'ECG; IV calcium gluconate if symptomatic or calcium very low.'], ['Days', 'Oral calcium and calcitriol, measuring calcium daily.'], ['Months', 'Taper if the glands recover; permanent if PTH is still low at 6 months.']]});
+    next: [['Now', 'EKG; IV calcium gluconate if symptomatic or calcium very low.'], ['Days', 'Oral calcium and calcitriol, measuring calcium daily.'], ['Months', 'Taper if the glands recover; permanent if PTH is still low at 6 months.']]});
 
   add('Bones and minerals', {id: 'osteomalacia', n: 'Aching bones, waddling gait and a high ALP', sex: 'F', age: 33,
     story: 'A 33-year-old woman (software developer) who covers her skin outdoors and has celiac disease has bone pain, weak thighs and difficulty climbing stairs.',

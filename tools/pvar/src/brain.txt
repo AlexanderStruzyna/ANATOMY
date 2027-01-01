@@ -112,7 +112,7 @@
 - tx | Benzodiazepines first for agitation and sympathetic surge; then nicardipine or clevidipine for BP.
 - avoid | Avoid a pure beta-blocker (for example esmolol alone) in acute cocaine toxicity because of concern for unopposed alpha stimulation; labetalol is debated.
 - test | CT angiography: cocaine bleeds are often lobar and can come from an aneurysm or vascular malformation.
-- watch | Check troponin and ECG: cocaine also causes coronary spasm and MI.
+- watch | Check troponin and EKG: cocaine also causes coronary spasm and MI.
 * In a young person with a lobar bleed, look for the vessel cause even when a drug explains the BP.
 
 ### 🫘 | Dialysis-dependent kidney failure
@@ -143,7 +143,7 @@
 * The best thing for the baby is a mother whose aneurysm is closed. Almost every part of SAH care stays the same in pregnancy.
 
 ### 🫀 | Stunned heart: ejection fraction 25%, lungs wet
-> Same bleed, but 6 hours later troponin is 2.4 ng/mL, the ECG shows deep T-wave inversion and echo shows an ejection fraction of 25% with pulmonary edema.
+> Same bleed, but 6 hours later troponin is 2.4 ng/mL, the EKG shows deep T-wave inversion and echo shows an ejection fraction of 25% with pulmonary edema.
 - ddx | Neurogenic stress cardiomyopathy: a catecholamine surge from the bleed stuns the heart. The wall-motion pattern does not follow one coronary artery. A true heart attack is possible but much less likely.
 - tx | Do not delay securing the aneurysm for the heart. Do not send the patient for coronary angiography with blood thinners before the aneurysm is closed.
 - tx | If blood pressure needs support for vasospasm, add an inotrope (dobutamine or milrinone) instead of pushing a pure vasoconstrictor against a weak ventricle.
@@ -309,7 +309,7 @@
 ### 🎗 | Three weeks after starting pembrolizumab for melanoma
 > Same picture of drooping eyelids, weak neck and failing breathing, 3 weeks after the first dose of pembrolizumab. No myasthenia before.
 - ddx | Immune checkpoint inhibitor myasthenia. It often comes with muscle inflammation and heart muscle inflammation (the 3M overlap), which is what kills.
-- test | CK, troponin, ECG and echo in every case, even without chest symptoms. Heart block and ventricular rhythms can appear suddenly: keep on a monitor.
+- test | CK, troponin, EKG and echo in every case, even without chest symptoms. Heart block and ventricular rhythms can appear suddenly: keep on a monitor.
 - tx | Stop the checkpoint inhibitor. High-dose steroids (methylprednisolone 1 to 2 mg/kg daily, or 1 g daily for 3 to 5 days when the heart is involved) plus IVIG or plasma exchange from the start.
 - watch | Decline is faster and deaths are more common than in ordinary myasthenia. Admit to intensive care early and intubate by the same numbers.
 - avoid | Do not restart the checkpoint inhibitor after a severe episode without the oncologist and neurologist agreeing.

@@ -88,8 +88,8 @@ add('Excitation-contraction coupling', {kind: 'phys', aka: ['Calcium handling', 
  ]],
  ]});
 
-add('ECG: where each wave comes from', {kind: 'phys', aka: ['ECG', 'EKG', 'QRS', 'QT interval', 'PR interval', 'Axis'],
- sum: 'The ECG is the summed electrical vector of the heart seen from 12 angles. Each wave and interval maps to a part of the conduction system.',
+add('EKG: where each wave comes from', {kind: 'phys', aka: ['EKG', 'ECG', 'QRS', 'QT interval', 'PR interval', 'Axis'],
+ sum: 'The EKG is the summed electrical vector of the heart seen from 12 angles. Each wave and interval maps to a part of the conduction system.',
  groups: [
  ['Waves and intervals', [
   p('P wave', 'Atrial depolarization spreading from the SA node down and to the left.', 'Shows sinus origin (upright in II, inverted in aVR).', 'Tall P (over 2.5 mm in II) in right atrial enlargement; wide notched P (over 120 ms) in left atrial enlargement; absent in AF; sawtooth flutter waves at 300/min.', 'Under 120 ms, under 2.5 mm'),
@@ -101,7 +101,7 @@ add('ECG: where each wave comes from', {kind: 'phys', aka: ['ECG', 'EKG', 'QRS',
  ]],
  ['Leads and territories', [
   p('Limb leads and axis', 'I, II, III, aVR, aVL, aVF look at the frontal plane.', 'Mean QRS vector shows the axis.', 'Left axis deviation in left anterior fascicular block and inferior MI; right axis in RV strain, PE, left posterior fascicular block.', 'Normal axis minus 30 to plus 90 degrees'),
-  p('Coronary territories on ECG', 'II, III, aVF = inferior (RCA usually); V1 to V4 = anterior/septal (LAD); I, aVL, V5 to V6 = lateral (LCx or diagonal); ST depression V1 to V3 = posterior.', 'Localizes the culprit artery.', 'Inferior MI: check right-sided V4R for RV infarct (avoid nitrates, give fluids). ST elevation in aVR with diffuse depression: left main or triple vessel ischemia.'),
+  p('Coronary territories on EKG', 'II, III, aVF = inferior (RCA usually); V1 to V4 = anterior/septal (LAD); I, aVL, V5 to V6 = lateral (LCx or diagonal); ST depression V1 to V3 = posterior.', 'Localizes the culprit artery.', 'Inferior MI: check right-sided V4R for RV infarct (avoid nitrates, give fluids). ST elevation in aVR with diffuse depression: left main or triple vessel ischemia.'),
  ]],
  ]});
 

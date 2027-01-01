@@ -3,8 +3,8 @@
 // 2. EKG: one entry per rhythm with its criteria, mechanism, look-alikes, causes and treatment.
 // Sources: 2025 AHA adult advanced life support guideline and algorithms, 2018 ACC/AHA/HRS bradycardia guideline,
 // 2015 ACC/AHA/HRS SVT guideline, 2017 AHA/ACC/HRS ventricular arrhythmia guideline, 2023 ACC/AHA/ACCP/HRS AF guideline,
-// AHA/ACCF/HRS ECG standardization statements, and StatPearls (NIH Bookshelf) for junctional and escape rates.
-import {EXTRA, RHYTHMS, PACED} from './rhythm.js?v=1184';
+// AHA/ACCF/HRS EKG standardization statements, and StatPearls (NIH Bookshelf) for junctional and escape rates.
+import {EXTRA, RHYTHMS, PACED} from './rhythm.js?v=1191';
 
 const rnd = (a, b) => a + Math.random() * (b - a);
 const adv = (E, d) => { E.nextBeat += d; E.nextP = E.nextBeat; };
@@ -80,7 +80,7 @@ const MISREAD = [
     m:{0:NOSEE, '*':'Compare the beats with each other: they all have the same width.'}}];
 export const misread = (i, k, want) => { const l = MISREAD[i][k] || {}; return l[[...want].find(w => l[w])] || l['*']; };
 
-// id, g = group, lv = level, r = engine rhythm, hr, m = ECG modifiers, bp, dev = device to show, f = what to mark on the heart,
+// id, g = group, lv = level, r = engine rhythm, hr, m = EKG modifiers, bp, dev = device to show, f = what to mark on the heart,
 // a = [rate, regularity, P, PR, QRS] answers (letters from STEPS; two letters = both accepted), c = the same five in words,
 // key = the one thing to look for, why = the electricity, heart = what the 3D heart does, cause, rx,
 // vs = look-alikes: [rhythm, how it differs (a full sentence about that rhythm), what lies behind this sign (without naming a rhythm)]

@@ -135,7 +135,7 @@ export const INFO = {
   'Left kidney':{g:'Neighbors', d:'Behind the spleen, pancreatic tail and descending colon.'},
   'Right adrenal gland':{g:'Neighbors', d:'Above the right kidney, behind the IVC.'}, 'Left adrenal gland':{g:'Neighbors', d:'Above the left kidney near the splenic vein.'},
   'Urinary bladder':{g:'Neighbors', d:'Pelvic organ in front of the rectum (or uterus).', c:'Bladder pressure through the Foley catheter estimates intra-abdominal pressure: over 12 mmHg is intra-abdominal hypertension; over 20 with new organ failure is abdominal compartment syndrome.'},
-  'Heart':{g:'Neighbors', d:'Above the diaphragm, in front of the esophagus.', c:'An inferior MI can present with epigastric pain and vomiting: get an ECG in upper abdominal pain.'},
+  'Heart':{g:'Neighbors', d:'Above the diaphragm, in front of the esophagus.', c:'An inferior MI can present with epigastric pain and vomiting: get an EKG in upper abdominal pain.'},
   'Skin':{g:'Body', d:'Skin over the abdomen.', c:'Look for jaundice, spider nevi, caput medusae, palmar erythema, Cullen (periumbilical) and Gray Turner (flank) bruising in hemorrhagic pancreatitis, and surgical scars (adhesions).'},
   'Eyeball':{g:'Body', d:'The sclera is where jaundice shows first (bilirubin over about 2.5 to 3 mg/dL).'},
   // ---------- lesions ----------

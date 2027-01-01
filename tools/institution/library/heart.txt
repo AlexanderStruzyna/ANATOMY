@@ -1,6 +1,6 @@
 # Coronary artery disease
-1|Chest pain: which one is the heart?|Sort chest pain by story and ECG, tell stable from unstable coronary disease, and know when a first ECG must be repeated.|normal stableangina nstemi type2mi cocaine
-2|STEMI by territory|Name the blocked artery from the ECG leads, predict what that wall does when it fails, and start reperfusion without delay.|antstemi infstemi latstemi atypmi
+1|Chest pain: which one is the heart?|Sort chest pain by story and EKG, tell stable from unstable coronary disease, and know when a first EKG must be repeated.|normal stableangina nstemi type2mi cocaine
+2|STEMI by territory|Name the blocked artery from the EKG leads, predict what that wall does when it fails, and start reperfusion without delay.|antstemi infstemi latstemi atypmi
 2|The ECGs that hide a heart attack|Recognize the patterns that need the cath lab although they are not a classic STEMI.|wellens dewinter sgarb lmain
 3|Coronary disease without the usual plaque|Think of dissection, spasm, clotting and birth variants when a heart attack does not fit the patient.|scad prinz aaoca stentthromb alcapa
 2|After the heart attack: the first hours|Watch the rhythm after reperfusion and recognize a failing pump early.|aivr wenck cshock
@@ -19,7 +19,7 @@
 3|Blocks with a hidden cause|Look for the valve, the infection and the drug behind a block, and choose between waiting and a pacemaker.|tavrchb digoxin bbccb
 2|Wide and fast|Treat every wide fast rhythm as ventricular until proven otherwise, and match the shock or drug to the patient.|vtpulse tdp pmvt icdshocks
 3|Ventricular rhythms in a young or normal heart|Recognize the inherited and benign causes, and know who needs a defibrillator.|bigeminy rvotvt fascvt lqt cpvt brugada
-2|Fainting|Tell a harmless faint from a dangerous one by the story, the pulse and the ECG.|vasovagal orthohypo pots carsinus
+2|Fainting|Tell a harmless faint from a dangerous one by the story, the pulse and the EKG.|vasovagal orthohypo pots carsinus
 # Pacemakers and defibrillators
 2|When the pacemaker misbehaves|Recognize failure to capture, to sense and to stay calm on the strip, and what to do at the bedside.|pacefail oversense undersense pmt
 3|Device wounds and wires|Recognize a wire through the wall and an infected pocket, and know why the whole system comes out.|leadperf devinfect
@@ -40,8 +40,8 @@
 # The sac around the heart
 1|Inflamed and squeezed|Tell pericarditis from a heart attack, recognize a tamponade before arrest, and explain why a needle works.|pericarditis tamponade uremicperi
 3|The sac that will not let go|Recognize blood, scar and slow fluid around the heart, and choose drain, window or stripping.|stabtampo constrict effconst myxed
-# Electrolytes and the ECG
-2|Potassium and calcium on the ECG|Read potassium and calcium from the ECG and treat before the lab calls back.|hyperk hypok hypoca hypercal
+# Electrolytes and the EKG
+2|Potassium and calcium on the EKG|Read potassium and calcium from the EKG and treat before the lab calls back.|hyperk hypok hypoca hypercal
 # Born with it
 1|Holes and extra vessels|Follow blood through a hole between the two sides and explain why it can turn blue years later.|asd vsd pda eisenmenger
 2|The blue newborn|Tell the blue heart defects apart, and know when the duct has to stay open.|tof tga triatresia truncus tapvr hlhs

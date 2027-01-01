@@ -6,7 +6,7 @@
 - !Cyanide or carbon monoxide poisoning | Fire in a closed space, lactate over 8 mmol/L that does not come down with fluid, high carboxyhemoglobin on co-oximetry.
 - !Belly or chest compartment syndrome | Tense belly or stiff burned chest, rising airway pressures, urine falling although more fluid is given.
 - Septic shock | Not on the first day: fever, new confusion or a wound that changes color later in the week.
-- Heart attack or stress cardiomyopathy | Older patient or known heart disease, ECG changes, a weak wall on echo.
+- Heart attack or stress cardiomyopathy | Older patient or known heart disease, EKG changes, a weak wall on echo.
 = A deep burn over more than 20% of the body, shock that builds over hours with a rising hematocrit, and urine that comes back with carefully adjusted fluid.
 * Adjust the fluid to the urine every hour. Too much fluid is as dangerous as too little.
 
@@ -226,7 +226,7 @@
 - Trigger finger | One finger catches with a click; strength is normal.
 - Hypothyroidism | Slowly relaxing reflexes and cramps, high TSH.
 = Slow release of the grip, a weak face, neck and fingers, early cataracts or balding, an affected parent, and a long CTG repeat in the DMPK gene.
-* An ECG every year: heart block and sudden death are the main dangers, and anesthesia needs special care.
+* An EKG every year: heart block and sudden death are the main dangers, and anesthesia needs special care.
 
 ## upgaze | Eyes that cannot look up
 @ nervous-system: x4_parin

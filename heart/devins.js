@@ -7,14 +7,14 @@ import {THREE, get} from './core.js?v=1041';
 const STEPS = {
   cvc:[
     {t:'Ultrasound finds the right internal jugular vein beside the carotid artery. Skin cleaned, sterile drapes, local anesthetic.', u:.02, lab:'Entry: right internal jugular vein'},
-    {t:'Needle into the vein: dark, non-pulsatile blood. A soft guidewire goes through the needle (Seldinger technique). Watch the ECG: extra beats mean the wire is in the heart, pull it back.', u:.35, lab:'Guidewire down the vein'},
+    {t:'Needle into the vein: dark, non-pulsatile blood. A soft guidewire goes through the needle (Seldinger technique). Watch the EKG: extra beats mean the wire is in the heart, pull it back.', u:.35, lab:'Guidewire down the vein'},
     {t:'A dilator widens the track, then the catheter slides over the wire down the superior vena cava.', u:.85, lab:'Catheter in the SVC'},
     {t:'Tip at the junction of the SVC and right atrium. Wire out (always count it), every lumen drawn back and flushed, stitched. Chest X-ray checks the tip and looks for a pneumothorax.', u:1, lab:'Tip at the cavo-atrial junction'},
   ],
   pacer:[
     {t:'Sheath into the right internal jugular (or femoral) vein under ultrasound. The pacing lead has a small balloon near its tip.', u:.03, lab:'Entry: right internal jugular vein'},
     {t:'Balloon up: the blood flow carries the lead down the superior vena cava into the right atrium.', u:.5, lab:'Floating into the right atrium'},
-    {t:'Through the tricuspid valve into the right ventricle. Balloon down. On the ECG the tip touching muscle gives a big ST rise (current of injury).', u:.82, lab:'Across the tricuspid valve'},
+    {t:'Through the tricuspid valve into the right ventricle. Balloon down. On the EKG the tip touching muscle gives a big ST rise (current of injury).', u:.82, lab:'Across the tricuspid valve'},
     {t:'Tip wedged at the RV apex. Find the capture threshold (lowest mA that gives a wide QRS after every spike), then set the output at 2 to 3 times that. Check a pulse with every beat.', u:1, lab:'Tip at the RV apex'},
   ],
   ppm:[

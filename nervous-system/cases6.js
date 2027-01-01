@@ -9,11 +9,11 @@ export const GROUPS6 = [['tox', 'Poisoning, toxidromes and envenoming']];
 
 export const TX6 = {
   // tests and supportive care
-  toxScreen:'Bedside glucose, ECG (QRS and QTc), acetaminophen and salicylate levels, blood gas and electrolytes',
+  toxScreen:'Bedside glucose, EKG (QRS and QTc), acetaminophen and salicylate levels, blood gas and electrolytes',
   bladderS:'Bladder scan and catheter for urinary retention',
   coolAgg:'Active cooling: cold IV fluids, exposure, ice packs to groin and axillae, target under 101.3 °F (38.5 °C)',
   benzo:'Benzodiazepines, titrated: the first-line sedative for agitation, hyperthermia and hypertension in poisoning',
-  physo:'Physostigmine 1 to 2 mg IV slowly, with atropine and ECG monitoring, for pure anticholinergic delirium',
+  physo:'Physostigmine 1 to 2 mg IV slowly, with atropine and EKG monitoring, for pure anticholinergic delirium',
   avoidAnti:'Avoid antipsychotics (haloperidol, droperidol): they worsen anticholinergic delirium and hyperthermia',
   bicarbQRS:'Sodium bicarbonate boluses for a QRS over 100 ms (sodium channel blockade)',
   naloxone:'Naloxone 0.04 to 0.4 mg IV, titrated to breathing and not to consciousness',

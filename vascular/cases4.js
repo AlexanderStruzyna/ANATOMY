@@ -170,7 +170,7 @@ export const MORE4 = [
     les:[{t:'occl', how:'chol', v:'ophth_L', u:0.75, len:1, sev:1, coll:0.05}, {t:'sten', v:'ica_L', u:0.103, len:2, sev:0.78}],
     view:'head', hl:['ophth_L', 'ica_L', 'cca_L'],
     find:['An embolus (often from carotid plaque) blocks the first branch of the internal carotid supplying the retina', 'The thin fovea is fed from the choroid, so it stays red against the pale swollen retina', 'This is a stroke of the eye: same risk factors, same urgent workup'],
-    dx:['Urgent stroke workup: brain MRI, CT angiogram or carotid duplex, ECG and monitor for AF, echo', 'ESR and CRP if over 50 (giant cell arteritis)'],
+    dx:['Urgent stroke workup: brain MRI, CT angiogram or carotid duplex, EKG and monitor for AF, echo', 'ESR and CRP if over 50 (giant cell arteritis)'],
     mgmt:['Refer as a stroke: some centers give IV alteplase within 4.5 hours', 'Secondary prevention: antiplatelet, statin, BP control; carotid endarterectomy for symptomatic stenosis', 'Ocular massage and lowering eye pressure have not been shown to help'],
     pearl:'Retinal artery occlusion = stroke. Check the carotid and the ESR.',
     tx:{steps:[['nihss'], ['ctA', 'duplex'], ['tpa', 'antiplt'], ['cea']], harm:{steroid:'Steroids without evidence of arteritis do not help an embolic occlusion.'}}},

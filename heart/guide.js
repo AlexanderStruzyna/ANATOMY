@@ -33,9 +33,9 @@
   ];
 
   const TOURS = {
-    heart: body({intro: 'A real 3D heart that beats in time with a live bedside monitor (ECG, pressures, heart sounds), with ICU cardiac patients, rhythms, devices and drugs you can give.',
-      views: {el: sel('#pmview'), t: 'Views and what to show', d: '<b>📷 Views</b> jumps to the front, valves, coronaries, conduction system and cut-open chambers. Beside it: <b>Beating</b> and speed, <b>See-through</b>, <b>Labels</b>, <b>Blood flow</b>, the <b>ECG</b> menu and <b>☰ More</b> (cutaways, surgery, lines and drains).'},
-      afterViews: [{el: sel('#lead'), t: 'The bedside monitor', d: 'Live ECG, arterial pressure, SpO2 and more for the patient on screen. Pick a lead, open the <b>12-lead</b>, show waves or numbers only, and make it <b>Bigger</b> or <b>Hide</b> it. <b>🩺</b> lets you listen to the heart and <b>⚡</b> opens the defibrillator.'}],
+    heart: body({intro: 'A real 3D heart that beats in time with a live bedside monitor (EKG, pressures, heart sounds), with ICU cardiac patients, rhythms, devices and drugs you can give.',
+      views: {el: sel('#pmview'), t: 'Views and what to show', d: '<b>📷 Views</b> jumps to the front, valves, coronaries, conduction system and cut-open chambers. Beside it: <b>Beating</b> and speed, <b>See-through</b>, <b>Labels</b>, <b>Blood flow</b>, the <b>EKG</b> menu and <b>☰ More</b> (cutaways, surgery, lines and drains).'},
+      afterViews: [{el: sel('#lead'), t: 'The bedside monitor', d: 'Live EKG, arterial pressure, SpO2 and more for the patient on screen. Pick a lead, open the <b>12-lead</b>, show waves or numbers only, and make it <b>Bigger</b> or <b>Hide</b> it. <b>🩺</b> lets you listen to the heart and <b>⚡</b> opens the defibrillator.'}],
       explore: 'Search any part of the heart (valves, chambers, coronary arteries, nodes) and turn layers on and off. Tapping a result lights it up on the model.',
       cases: 'Each case has <b>🎬 Step by step</b>, a walkthrough that animates on the model, plus PV loops, echo views, A-line and PA tracings and a cath lab angiogram for that patient.',
       extra: [{el: tab('rhy'), go: click(tab('rhy')), t: 'Rhythms', d: 'Every common rhythm on the monitor and on the heart, from sinus to VF, heart blocks and pacing, with what to look for and what to do.'},

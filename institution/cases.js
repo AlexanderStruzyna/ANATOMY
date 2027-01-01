@@ -4,7 +4,7 @@
 //   show: one picture, or [[button, picture], ...] to choose from, or {play: [[picture, ms], ...]} to run one after the other.
 // `answer` counts from 0. An option is [text, why, what it does to the patient]. `after` is shown once the right answer is picked.
 (() => {
-  // Before the diagnosis the 3D heart must not show the fluid. The vital signs, ECG and heart sounds stay the patient's own.
+  // Before the diagnosis the 3D heart must not show the fluid. The vital signs, EKG and heart sounds stay the patient's own.
   const HIDDEN = {vis: {eff: 0, col: 0, swing: 0}, layers: {peri: false}};
   const NOCLOT = {vis: {inf: {lad: 0}, clot: []}};   // the heart drawn without the answer, before the diagnosis
   const bedside = o => Object.assign({view: 'front', set: HIDDEN}, o);
@@ -59,7 +59,7 @@
           ['Blood loss into the abdomen', 'Blood loss empties the neck veins. Hers are full to the jaw.']]},
         {stage: 'Tests', kind: 'look', title: 'Order tests', text: ['Order what you need, in any order. Move on when you are ready.'], done: 'You ordered', go: 'Use these results',
           items: [
-            {in: 'At the bedside', n: '12-lead ECG', key: 1, t: 'Sinus tachycardia with small QRS complexes. Their height changes from beat to beat.', show: {ecg: 1}},
+            {in: 'At the bedside', n: '12-lead EKG', key: 1, t: 'Sinus tachycardia with small QRS complexes. Their height changes from beat to beat.', show: {ecg: 1}},
             {in: 'At the bedside', n: 'Ultrasound of the heart', key: 1, t: 'A dark space surrounds the heart. The thin right side folds inward while it should be filling.', show: [['From below the ribs', {echo: 'Sub', plain: 1}], ['From the apex', {echo: 'A4C', plain: 1}]],
               pic: {src: '../heart/img/tamponade.jpg', alt: 'Ultrasound of the heart with a dark band, marked PE, in front of and behind it', by: 'A real scan from another patient. Picture: Kalumet, Wikimedia Commons, CC BY-SA 3.0', href: 'https://commons.wikimedia.org/wiki/File:Pericardial_effusion.jpg'}},
             {in: 'At the bedside', n: 'Ultrasound of the inferior vena cava', t: 'Wide, and it barely changes when she sniffs. Pressure in the right atrium is high.', show: {echo: 'IVC'}},
@@ -170,7 +170,7 @@
     // ---------------------------------------------------------------- KIDNEYS
     weak: {
       sim: '../renal/?case=hyperk', home: 'hyperk', category: 'Kidneys', module: 'Potassium', name: 'Weak legs and a slow pulse', slow: false,
-      diagnosis: 'Severe hyperkalemia with ECG changes',
+      diagnosis: 'Severe hyperkalemia with EKG changes',
       again: [['Step by step, start to finish', '../renal/?case=hyperk'], ['The same case without questions', '../renal/?case=hyperk']],
       steps: [
         {stage: 'Learn', kind: 'lesson', title: 'Potassium lives inside cells', text: ['Almost all of the body’s potassium is inside cells. Only about 2% is in the blood, at 3.5 to 5.0 mEq/L.', 'That steep difference sets the resting voltage of every heart cell. A small change in the blood level changes how the heart fires.'],
@@ -180,8 +180,8 @@
         {kind: 'lesson', title: 'Three ways the level rises', text: ['Most patients have more than one cause at once.'],
           table: {head: ['Cause', 'Examples'], rows: [['Less going out', 'Kidney disease, ACE inhibitors, spironolactone, NSAIDs, trimethoprim'], ['Shift out of cells', 'Acidosis, lack of insulin, crushed or dying tissue'], ['More coming in', 'Supplements, salt substitutes'], ['Not real', 'Red cells that burst in the sample tube']]},
           show: [['Aldosterone', {scene: 'raas', step: 1}], ['A burst sample', {walk: 4, pic: 1}], ['The kidneys', {}]]},
-        {kind: 'lesson', title: 'What high potassium does to the heart', text: ['As potassium rises outside the cell, the resting voltage creeps up. Sodium channels get stuck shut, so each beat spreads more slowly.', 'The ECG shows the order: tall pointed T waves, then flat P waves, then a wide QRS, then a slow rolling wave, then arrest.'],
-          show: [['The heart', {sim: 'heart', home: 'hyperk', view: '4ch', flow: 1}], ['Its ECG', {sim: 'heart', home: 'hyperk', ecg: 1}], ['Potassium rises', {walk: 1, pic: 1}], ['Channels jam', {walk: 2, pic: 1}]]},
+        {kind: 'lesson', title: 'What high potassium does to the heart', text: ['As potassium rises outside the cell, the resting voltage creeps up. Sodium channels get stuck shut, so each beat spreads more slowly.', 'The EKG shows the order: tall pointed T waves, then flat P waves, then a wide QRS, then a slow rolling wave, then arrest.'],
+          show: [['The heart', {sim: 'heart', home: 'hyperk', view: '4ch', flow: 1}], ['Its EKG', {sim: 'heart', home: 'hyperk', ecg: 1}], ['Potassium rises', {walk: 1, pic: 1}], ['Channels jam', {walk: 2, pic: 1}]]},
         {kind: 'ask', topic: 'How potassium is handled', q: 'Which pair of drugs both hold potassium in the body by blocking aldosterone’s effect?', answer: 2, show: [['Aldosterone', {scene: 'raas', step: 1}], ['Along the nephron', {scene: 'nephron-drugs', step: 1}]], options: [
           ['Furosemide and hydrochlorothiazide', 'These two do the opposite. They send more sodium and water past the last part of the nephron, and potassium is lost.'],
           ['Insulin and nebulized albuterol', 'These move potassium into cells. They do not change how much the kidneys remove.'],
@@ -202,17 +202,17 @@
             {in: 'Listen', n: 'Heart and lungs', t: 'Slow regular heart sounds with no murmur. The lungs are clear.', show: [['Her lungs', {sim: 'lungs', home: 'normal', air: 1}], ['Her heart', {sim: 'heart', home: 'hyperk', view: 'left'}]]}]},
         {stage: 'Tests', kind: 'look', title: 'Order tests', text: ['Order what you need, in any order. Move on when you are ready.'], done: 'You ordered', go: 'Use these results',
           items: [
-            {in: 'At the bedside', n: '12-lead ECG', key: 1, t: 'Tall pointed T waves and flat P waves. The QRS is 140 ms wide.', show: [['12-lead ECG', {sim: 'heart', home: 'hyperk', ecg: 1}], ['Her heart', {sim: 'heart', home: 'hyperk', view: '4ch', flow: 1}]],
-              pic: {src: '../renal/img/ecg_hyperk.jpg', alt: 'ECG with tall, narrow, pointed T waves marked by arrows', by: 'A real ECG from another patient. Picture: Gaba S et al., Cureus 2020, CC BY', href: 'https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7500713'}},
+            {in: 'At the bedside', n: '12-lead EKG', key: 1, t: 'Tall pointed T waves and flat P waves. The QRS is 140 ms wide.', show: [['12-lead EKG', {sim: 'heart', home: 'hyperk', ecg: 1}], ['Her heart', {sim: 'heart', home: 'hyperk', view: '4ch', flow: 1}]],
+              pic: {src: '../renal/img/ecg_hyperk.jpg', alt: 'EKG with tall, narrow, pointed T waves marked by arrows', by: 'A real EKG from another patient. Picture: Gaba S et al., Cureus 2020, CC BY', href: 'https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7500713'}},
             {in: 'At the bedside', n: 'Finger-stick glucose', t: '100 mg/dL.', show: {level: 'kidney', view: 'Cut face'}},
             {in: 'Lab', n: 'Basic metabolic panel', key: 1, t: 'Potassium 7.4 mEq/L. Creatinine 3.6 mg/dL, up from her usual 2.4. Bicarbonate 17.', show: {labs: 1}},
-            {in: 'Lab', n: 'Repeat sample', t: 'A burst sample can read falsely high. But with these ECG changes you treat now and do not wait for the repeat.', show: {walk: 4, pic: 1}},
+            {in: 'Lab', n: 'Repeat sample', t: 'A burst sample can read falsely high. But with these EKG changes you treat now and do not wait for the repeat.', show: {walk: 4, pic: 1}},
             {in: 'Lab', n: 'Blood gas', t: 'pH 7.33. A mild acidosis, which pushes a little more potassium out of cells.', show: {labs: 1}},
             {in: 'Lab', n: 'Creatine kinase', t: 'Normal. Her muscles are weak, not breaking down.', show: {level: 'kidney', view: 'Hilum'}},
             {in: 'Imaging', n: 'Kidney ultrasound', t: 'Two small kidneys with no blockage. This fits long-standing kidney disease.', show: [['Cut open', {level: 'kidney', view: 'Behind'}], ['Upper pole', {level: 'kidney', view: 'Upper pole'}]]}]},
         {stage: 'Diagnose', kind: 'ask', topic: 'Diagnose', q: 'What is the most urgent problem?', answer: 0, show: [['Monitor and labs', {labs: 1}], ['Heart cell wall', {scene: 'hyperk', step: 1}]],
           after: [['Potassium rises', {walk: 1, pic: 1}], ['Channels jam', {walk: 2, pic: 1}], ['Monitor and labs', {labs: 1}]], options: [
-          ['Potassium high enough to stop her heart', 'A level of 7.4 with a slow pulse, flat P waves and a wide QRS is an emergency. The ECG, not the number, tells you how urgent it is.'],
+          ['Potassium high enough to stop her heart', 'A level of 7.4 with a slow pulse, flat P waves and a wide QRS is an emergency. The EKG, not the number, tells you how urgent it is.'],
           ['A heart block that needs a pacemaker now', 'The slow pulse comes from potassium, and a pacemaker often fails to capture until the potassium is treated.'],
           ['Kidney failure that needs dialysis today', 'Dialysis may be needed later, but it takes time to set up. Something must protect her heart in the next few minutes.'],
           ['Fluid loss from diarrhea that needs fluids', 'She is dry and will need fluid. That is not what threatens her life in the next ten minutes.']]},
@@ -220,16 +220,16 @@
           after: [['After calcium', {wait: 60, act: 'calcium', labs: 1, level: 'kidney'}], ['What it does', {walk: 7, pic: 1}], ['Before', {wait: 60, labs: 1}]], options: [
           ['Insulin with dextrose into a vein', 'This is needed, but it takes 15 to 30 minutes to work. Her heart is unprotected until then.', {wait: 60, act: 'insdex', labs: 1}],
           ['A potassium binder by mouth', 'A binder takes an hour or more to start. Look at her monitor.', {wait: 60, act: 'binder', mins: 20, labs: 1}],
-          ['Nothing until the repeat sample is back', 'The ECG has already confirmed it. Waiting lets the potassium climb.', {wait: 120, labs: 1}],
+          ['Nothing until the repeat sample is back', 'The EKG has already confirmed it. Waiting lets the potassium climb.', {wait: 120, labs: 1}],
           ['Calcium gluconate into a vein', 'Calcium steadies the heart cell wall within minutes. Watch the QRS narrow and the pulse come back.']]},
         {kind: 'ask', topic: 'What calcium does', q: 'Her QRS has narrowed. What has the calcium done to her potassium level?', answer: 1, show: [['After calcium', {wait: 60, act: 'calcium', labs: 1, level: 'kidney'}], ['What it does', {walk: 7, pic: 1}]], options: [
           ['Moved some of it into her cells', 'That is what insulin and albuterol do. Calcium does not move potassium.'],
-          ['Nothing: the level is unchanged', 'Calcium only protects the heart, and only for 30 to 60 minutes. Look at the potassium on the screen. Repeat the dose if the ECG changes return.'],
+          ['Nothing: the level is unchanged', 'Calcium only protects the heart, and only for 30 to 60 minutes. Look at the potassium on the screen. Repeat the dose if the EKG changes return.'],
           ['Removed some of it in the urine', 'Calcium has no effect on the kidneys’ handling of potassium.'],
           ['Bound some of it in the blood', 'Calcium does not bind potassium. Binders work in the gut, and slowly.']]},
         {kind: 'ask', topic: 'Lower the level', act: 1, q: 'The heart is protected for now. How do you bring the level down quickly?', answer: 2, show: [['After calcium', {wait: 60, act: 'calcium', labs: 1, level: 'kidney'}]],
           after: [['An hour later', {wait: 60, act: ['calcium', 'insdex', 'albuterol'], mins: 60, labs: 1, level: 'lobule'}], ['Into the cells', {walk: 8, pic: 1}], ['Before', {wait: 60, act: 'calcium', labs: 1}]], options: [
-          ['More calcium every ten minutes until it is normal', 'Calcium never lowers the level. Repeat it only if the ECG changes come back.'],
+          ['More calcium every ten minutes until it is normal', 'Calcium never lowers the level. Repeat it only if the EKG changes come back.'],
           ['Furosemide into a vein, on its own', 'She is dry and her kidneys are weak, so a diuretic removes very little. An hour on, the calcium has worn off. Look at the monitor.', {wait: 60, act: ['calcium', 'loopK'], mins: 60, labs: 1}],
           ['Insulin with dextrose, plus nebulized albuterol', 'Both push potassium into cells, and together they lower it more than either alone, by roughly 1 mEq/L within the hour. The dextrose stops the insulin from dropping her glucose.'],
           ['Sodium bicarbonate into a vein, on its own', 'Bicarbonate helps a little when there is marked acidosis. Alone it is slow and unreliable.']]},
@@ -237,7 +237,7 @@
           ['Blood glucose', 'Insulin lasts longer when the kidneys are weak, and the dextrose runs out first. Low glucose in the following hours is common in advanced kidney disease, so some protocols use a smaller insulin dose.'],
           ['Serum magnesium', 'Magnesium matters more when potassium is low. It does not need hourly checks here.'],
           ['Urine sodium', 'This helps work out why kidneys fail. It does not guide this treatment.'],
-          ['Troponin', 'She has no chest pain, and the ECG changes are from potassium.']]},
+          ['Troponin', 'She has no chest pain, and the EKG changes are from potassium.']]},
         {stage: 'Remove', kind: 'ask', topic: 'Remove it', q: 'The potassium is hiding in her cells, but it is still in her body. What removes it?', answer: 3, show: [['An hour later', {wait: 60, act: ['calcium', 'insdex', 'albuterol'], mins: 60, labs: 1, level: 'lobule'}], ['Along the nephron', {scene: 'nephron-drugs', step: 1}]],
           after: [['Four hours later', {wait: 60, act: ['calcium', 'insdex', 'albuterol', 'binder'], mins: 240, labs: 1, level: 'nephron', view: 'Collecting duct'}], ['If that fails: dialysis', {scene: 'dialysis', step: 1}], ['Over the next hours', {walk: 12, pic: 1}]], options: [
           ['Insulin again every four hours for two days', 'Insulin only moves potassium. When it wears off, the potassium comes back out of the cells.'],
@@ -269,8 +269,8 @@
           ['Right ventricle, right atrium, lungs, left atrium', 'Blood enters an atrium first. The atrium fills the ventricle.'],
           ['Right atrium, right ventricle, lungs, left atrium', 'Body, right atrium, right ventricle, lungs, left atrium, left ventricle, body. Follow the blue cells, then the red ones.'],
           ['Right atrium, left atrium, left ventricle, lungs', 'A healthy heart has no opening between the two atria after birth.']]},
-        {stage: 'One beat', kind: 'lesson', title: 'The spark comes first', text: ['Each beat starts in the sinus node, high in the right atrium. The signal spreads across both atria, pauses at the AV node, then races down to both ventricles.', 'On the ECG, the P wave is the atria, the QRS is the ventricles firing, and the T wave is the ventricles resetting.'],
-          show: [['One beat', {walk: 1}], ['12-lead ECG', {ecg: 1}], ['In the muscle cell', {scene: 'myo-ap', step: 0}], ['Cut open', {view: '4ch', flow: 1}]]},
+        {stage: 'One beat', kind: 'lesson', title: 'The spark comes first', text: ['Each beat starts in the sinus node, high in the right atrium. The signal spreads across both atria, pauses at the AV node, then races down to both ventricles.', 'On the EKG, the P wave is the atria, the QRS is the ventricles firing, and the T wave is the ventricles resetting.'],
+          show: [['One beat', {walk: 1}], ['12-lead EKG', {ecg: 1}], ['In the muscle cell', {scene: 'myo-ap', step: 0}], ['Cut open', {view: '4ch', flow: 1}]]},
         {kind: 'lesson', title: 'Fill, then squeeze', text: ['Diastole: the ventricles relax and fill. Systole: they squeeze and push blood out. At rest, filling takes about twice as long as squeezing.', 'Each beat sends out about 70 mL. At 70 beats a minute that is about 5 liters a minute.'],
           table: {head: ['Measure', 'Healthy adult at rest'], rows: [['Heart rate', '60 to 100 a minute'], ['Blood pressure', 'Below 120/80 mmHg'], ['Cardiac output', '4 to 8 L a minute'], ['Ejection fraction', '55 to 70%'], ['Central venous pressure', '2 to 8 mmHg']]},
           show: [['Cut across', {view: 'sax', flow: 1}], ['Cut open', {view: '4ch', flow: 1}], ['Pumping, drawn', {scene: 'mi-organ', step: 0}], ['Ultrasound', {echo: 'A4C'}]]},
@@ -378,9 +378,9 @@
         {stage: 'Learn', kind: 'lesson', title: 'What a blocked coronary artery does', text: ['A fatty plaque in the artery wall cracks open. A clot forms on it within minutes and can block the artery completely.', 'The muscle beyond the block stops squeezing within about a minute. It starts to die after about 20 minutes, from the inside of the wall outward. Most of what can be saved is saved in the first few hours.'],
           clues: ['Pressure or tightness in the chest, often spreading to the arm or jaw', 'Sweating, nausea, shortness of breath', 'Women, older adults and people with diabetes may have little or no chest pain'],
           show: [['A blocked artery', {view: 'front'}], ['The clot forms', {walk: 1}], ['In the muscle', {walk: 2}], ['The pump weakens', {walk: 3}], ['Plaque to clot, close up', {scene: 'mi-cell', step: 1}], ['Healthy heart', {cond: 'normal', view: 'front'}]]},
-        {kind: 'lesson', title: 'Which artery, which wall', text: ['The left anterior descending artery runs down the front of the heart. It feeds the front wall, the front of the wall between the ventricles, and the tip.', 'The ECG shows where the damage is. ST elevation in the chest leads V1 to V4 points to the front wall.'],
+        {kind: 'lesson', title: 'Which artery, which wall', text: ['The left anterior descending artery runs down the front of the heart. It feeds the front wall, the front of the wall between the ventricles, and the tip.', 'The EKG shows where the damage is. ST elevation in the chest leads V1 to V4 points to the front wall.'],
           table: {head: ['Artery', 'Wall', 'ST elevation in'], rows: [['Left anterior descending', 'Front and tip', 'V1 to V4'], ['Right coronary', 'Underside', 'II, III, aVF'], ['Circumflex', 'Side and back', 'I, aVL, V5, V6']]},
-          show: [['The arteries, left side', {cond: 'normal', view: 'left'}], ['Front', {cond: 'normal', view: 'front'}], ['Underside', {cond: 'normal', view: 'below'}], ['The first minutes on the ECG', {walk: 4}], ['Hours to days', {walk: 6}]]},
+          show: [['The arteries, left side', {cond: 'normal', view: 'left'}], ['Front', {cond: 'normal', view: 'front'}], ['Underside', {cond: 'normal', view: 'below'}], ['The first minutes on the EKG', {walk: 4}], ['Hours to days', {walk: 6}]]},
         {kind: 'ask', topic: 'Coronary arteries', q: 'Which artery feeds the front wall of the left ventricle?', answer: 1, show: [['Front', {cond: 'normal', view: 'front'}], ['Left side', {cond: 'normal', view: 'left'}], ['Underside', {cond: 'normal', view: 'below'}]], options: [
           ['The right coronary artery', 'It usually feeds the underside of the heart and the right ventricle.'],
           ['The left anterior descending artery', 'It runs down the groove between the ventricles at the front. A block near its start puts a large part of the left ventricle at risk.'],
@@ -397,12 +397,12 @@
           {in: 'Listen', n: 'Lungs', key: 1, t: 'Fine crackles at both bases. The left ventricle is starting to back up into the lungs.', show: {sim: 'lungs', home: 'normal', view: 'back'}},
           {in: 'Listen', n: 'Both arms', t: 'Blood pressure is the same in both arms, which makes a tear in the aorta less likely.', show: {view: 'back', set: NOCLOT}}]},
         {stage: 'Tests', kind: 'ask', topic: 'First test', q: 'Which test comes first, and how fast?', answer: 3, show: {view: 'below', set: NOCLOT},
-          after: [['His 12-lead ECG', {ecg: 1}], ['What the ECG shows over time', {walk: 4}], ['What you find', {walk: 7}]], options: [
+          after: [['His 12-lead EKG', {ecg: 1}], ['What the EKG shows over time', {walk: 4}], ['What you find', {walk: 7}]], options: [
           ['A troponin blood test, repeated in three hours', 'Troponin takes hours to rise and can be normal this early. Waiting for it costs muscle.', {scene: 'mi-cell', step: 2}],
           ['A chest X-ray, read by a radiologist', 'An X-ray cannot show a blocked coronary artery.', {sim: 'lungs', home: 'normal', view: 'front'}],
-          ['An ultrasound of the heart at the bedside', 'It can show a wall that is not moving, but it must not delay the ECG.', {echo: 'A4C'}],
-          ['A 12-lead ECG within 10 minutes of arrival', 'The ECG is the test that decides treatment. Current guidelines ask for it, and a reading, within 10 minutes of first medical contact.']]},
-        {stage: 'Diagnose', kind: 'ask', topic: 'Recognize', q: 'The ECG shows ST elevation in V1 to V4, with ST depression in II, III and aVF. What is this?', answer: 0, show: {ecg: 1},
+          ['An ultrasound of the heart at the bedside', 'It can show a wall that is not moving, but it must not delay the EKG.', {echo: 'A4C'}],
+          ['A 12-lead EKG within 10 minutes of arrival', 'The EKG is the test that decides treatment. Current guidelines ask for it, and a reading, within 10 minutes of first medical contact.']]},
+        {stage: 'Diagnose', kind: 'ask', topic: 'Recognize', q: 'The EKG shows ST elevation in V1 to V4, with ST depression in II, III and aVF. What is this?', answer: 0, show: {ecg: 1},
           after: [['His heart', {view: 'front'}], ['The clot', {walk: 1}], ['The front wall stops moving', {scene: 'mi-organ', step: 1}], ['Cut open', {view: '4ch', flow: 1}], ['Healthy heart', {cond: 'normal', view: '4ch', flow: 1}]], options: [
           ['A blocked artery at the front of the heart', 'ST elevation in neighboring chest leads with matching depression in the opposite leads is a heart attack from a blocked artery until proven otherwise. The left anterior descending artery is blocked.'],
           ['Inflammation of the sac around the heart', 'That gives ST elevation in nearly every lead, without the opposite depression, and pain that changes with position.', {cond: 'pericarditis', view: 'front'}],
@@ -410,7 +410,7 @@
           ['A tear in the wall of the aorta', 'Pain is usually tearing and goes to the back, with different pressures in the two arms.', {view: 'back'}]]},
         {stage: 'Treat', kind: 'ask', topic: 'Act first', act: 1, q: 'The hospital has a catheter lab that can be ready in 30 minutes. What do you do?', answer: 2, show: [['His heart', {view: 'apex'}], ['Front', {view: 'front'}], ['The blocked artery on X-ray', {walk: 8}]],
           after: [['The artery is opened', {walk: 9}], ['After the stent', {tx: 0, view: 'front'}], ['Cut open', {tx: 0, view: '4ch', flow: 1}], ['Before', {view: 'front'}]], options: [
-          ['Wait for the troponin result before calling anyone', 'The ECG has already made the diagnosis. Every 30 minutes of delay costs muscle and raises the risk of death.', {walk: 5}],
+          ['Wait for the troponin result before calling anyone', 'The EKG has already made the diagnosis. Every 30 minutes of delay costs muscle and raises the risk of death.', {walk: 5}],
           ['Give a clot-dissolving drug through the vein now', 'Clot-dissolving drugs are for when a catheter lab cannot be reached within 120 minutes. Here it can, and opening the artery directly works better and bleeds less.', {walk: 8}],
           ['Chewed aspirin now and straight to the catheter lab', 'Aspirin 162 to 325 mg, chewed, and the artery opened with a balloon and stent. The target is 90 minutes or less from first medical contact to opening the artery.'],
           ['Admit him for pain relief, oxygen and monitoring', 'Comfort does not reopen the artery. The front wall is dying while he waits.', {scene: 'mi-organ', step: 2}]]},
@@ -684,7 +684,7 @@
           {in: 'Listen', n: 'Lungs', key: 1, t: 'Fine crackles halfway up both lungs.', show: {sim: 'lungs', home: 'cardiogenic', view: 'back'}},
           {in: 'Tests', n: 'Chest X-ray', t: 'A large heart, hazy lungs and fluid in the lung fissures.', show: {sim: 'lungs', home: 'cardiogenic', walk: 4, pic: 1}},
           {in: 'Tests', n: 'Heart ultrasound', key: 1, t: 'A large left ventricle that barely squeezes. The mitral valve does not close fully.', show: {echo: 'A4C'}},
-          {in: 'Tests', n: 'ECG', t: 'Fast regular rhythm with a wide QRS. No ST elevation.', show: {ecg: 1}},
+          {in: 'Tests', n: 'EKG', t: 'Fast regular rhythm with a wide QRS. No ST elevation.', show: {ecg: 1}},
           {in: 'Tests', n: 'Blood tests', t: 'BNP 1,850 pg/mL (normal under 100). Troponin normal. Creatinine 1.6 mg/dL, up from his usual 1.1.', show: {walk: 7}}]},
         {stage: 'Diagnose', kind: 'ask', topic: 'Recognize', q: 'What explains his breathlessness?', answer: 3, show: {view: 'back'},
           after: [['His lungs', {sim: 'lungs', home: 'cardiogenic', view: 'front'}], ['Fluid in the air sacs', {sim: 'lungs', home: 'cardiogenic', walk: 1, pic: 1}], ['The days before', {walk: 4}], ['Tonight', {walk: 5}], ['His heart, cut open', cut()], healthy], options: [
@@ -752,7 +752,7 @@
           {in: 'Listen', n: 'Lungs', key: 1, t: 'Clear on both sides. Air is moving well everywhere, yet his oxygen is low.', show: {view: 'back', hide: 1, air: 1}},
           {in: 'Listen', n: 'Heart', t: 'Fast and regular. The second heart sound is loud over the pulmonary valve.', show: {sim: 'heart', home: 'pe', cond: 'normal', view: 'front', listen: 'pulm'}},
           {in: 'Tests', n: 'Chest X-ray', t: 'Nearly normal. A trace of fluid at the right base.', show: {walk: 4, pic: 1}},
-          {in: 'Tests', n: 'ECG', t: 'A fast regular rhythm with signs of strain on the right side of the heart.', show: {sim: 'heart', home: 'pe', ecg: 1}},
+          {in: 'Tests', n: 'EKG', t: 'A fast regular rhythm with signs of strain on the right side of the heart.', show: {sim: 'heart', home: 'pe', ecg: 1}},
           {in: 'Tests', n: 'Blood tests', t: 'Troponin is raised. Lactate and kidney function are normal.', show: {view: 'left', hide: 1}}]},
         {stage: 'Tests', kind: 'ask', topic: 'Choose the test', q: 'A swollen calf, a heart rate over 100, and no better explanation: a clot is likely. Which test now?', answer: 2, show: {view: 'top', hide: 1, air: 1},
           after: [['The clot in his lung arteries', {focus: 1}], ['The clot on the scan', {walk: 5, pic: 1}], ['What you find', {walk: 4}]], options: [

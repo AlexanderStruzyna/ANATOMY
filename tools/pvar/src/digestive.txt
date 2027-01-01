@@ -11,7 +11,7 @@
 ### 👵 | 85 years old with ischemic heart disease
 > Same bleed in an 85-year-old with angina.
 - target | Transfuse at hemoglobin under 8 g/dL (not 7) in active heart disease.
-- watch | Anemia can trigger a type 2 MI; check troponin and ECG.
+- watch | Anemia can trigger a type 2 MI; check troponin and EKG.
 * Restrictive transfusion is safe for most, but the heart needs a little more.
 
 ### 🍷 | Cirrhosis

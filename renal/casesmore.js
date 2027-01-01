@@ -1,7 +1,7 @@
 // More kidney cases (2026-12-09): device problems (blocked irrigation, forgotten stent, dialysis line infection, fistula
 // steal, CRRT filter clotting, a fallen-out suprapubic catheter), plus gentamicin toxicity, calciphylaxis, diuretic
 // resistance, drug hyperkalaemia, pyelonephritis in pregnancy and cystinuria. Same format as cases.js; appended to CASES.
-import {CASES} from './cases.js?v=1036';
+import {CASES} from './cases.js?v=1191';
 const SEPTIC = {temp:38.9, hr:118, sbp:84, dbp:46, rr:24};
 CASES.push(
   {id:'cbiblock', g:'Bladder and prostate', n:'Blocked bladder irrigation after TURP', sum:'Irrigation running, nothing draining, severe suprapubic pain.',
@@ -86,12 +86,12 @@ CASES.push(
     pearl:'If a loop dose did not work, give a bigger dose, not the same dose more often: below the threshold there is no effect at all.',
     tx:{steps:[['ulytes', 'bmp'], ['furo'], ['sglt2'], ['kiv']], harm:{lr:'More fluid in an overloaded patient worsens oxygenation.', ns:'Saline in an overloaded patient worsens oxygenation.'}}},
   {id:'spiroK', g:'Potassium', n:'Hyperkalemia from spironolactone plus an ACE inhibitor', sum:'Weak and slow pulse; K 7.1 on spironolactone, ramipril and trimethoprim.',
-    story:'88-year-old woman (retired office manager) with heart failure on ramipril and spironolactone, started trimethoprim for a UTI 4 days ago, eating poorly. Now weak with a pulse of 44. ECG: peaked T waves, wide QRS 140 ms. K 7.1, creatinine 2.2 (baseline 1.3).',
+    story:'88-year-old woman (retired office manager) with heart failure on ramipril and spironolactone, started trimethoprim for a UTI 4 days ago, eating poorly. Now weak with a pulse of 44. EKG: peaked T waves, wide QRS 140 ms. K 7.1, creatinine 2.2 (baseline 1.3).',
     v:{hr:44, sbp:96, dbp:58}, lab:{k:7.1, cr:2.2, bun:44, hco3:19, na:134}, p:{gfrT:0.55, kSec:0.25, aldo:0.2, dx:'prerenal', cr0:1.3},
     vis:{kid:{side:'both'}}, neph:{gfr:0.6}, level:'nephron', focus:'cd', img:'ecg_hyperk',
     find:['Three hits on collecting-duct K secretion: ACE inhibitor (less aldosterone), spironolactone (blocks its receptor), trimethoprim (blocks ENaC like amiloride)', 'Plus less Na and water reaching the collecting duct from AKI and poor intake', 'Bradycardia and wide QRS: cardiac emergency'],
-    dx:['ECG now; repeat K (exclude hemolysis)', 'Creatinine, glucose, bicarbonate'],
-    mgmt:['IV calcium immediately (stabilizes the membrane; repeat if ECG unchanged)', 'Insulin with glucose and nebulized albuterol to shift K into cells', 'Stop spironolactone, ACE inhibitor and trimethoprim; give a binder; fluids for AKI; dialysis if refractory'],
+    dx:['EKG now; repeat K (exclude hemolysis)', 'Creatinine, glucose, bicarbonate'],
+    mgmt:['IV calcium immediately (stabilizes the membrane; repeat if EKG unchanged)', 'Insulin with glucose and nebulized albuterol to shift K into cells', 'Stop spironolactone, ACE inhibitor and trimethoprim; give a binder; fluids for AKI; dialysis if refractory'],
     pearl:'Trimethoprim behaves like amiloride in the collecting duct: watch K when it is added to RAAS blockers.',
     tx:{steps:[['ecg', 'bmp'], ['calcium'], ['insdex'], ['albuterol'], ['holdace'], ['binder']], harm:{kiv:'Potassium is the problem.', kpo:'Potassium is the problem.'}}},
   {id:'pyelopreg', g:'Infection', n:'Pyelonephritis in pregnancy', sum:'24 weeks pregnant: right flank pain, fever, rigors.',

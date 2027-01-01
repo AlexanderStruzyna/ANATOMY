@@ -1,10 +1,10 @@
-import {SCEN2} from './scen2.js?v=1179';
-import {SCEN3} from './scen3.js?v=1184';
-import {SCEN4} from './scen4.js?v=1041';
-import {SCEN5} from './scen5.js?v=1041';
-import {SCEN6} from './scen6.js?v=1135';
-import {SCEN7} from './scen7.js?v=1043';
-import {deepen} from './scen-deep.js?v=1041';
+import {SCEN2} from './scen2.js?v=1191';
+import {SCEN3} from './scen3.js?v=1191';
+import {SCEN4} from './scen4.js?v=1191';
+import {SCEN5} from './scen5.js?v=1191';
+import {SCEN6} from './scen6.js?v=1191';
+import {SCEN7} from './scen7.js?v=1191';
+import {deepen} from './scen-deep.js?v=1191';
 // ICU cardiac scenarios. Each sets the rhythm, vital signs and haemodynamics, what happens to the 3D heart,
 // and the key findings, management and pitfalls. Study aid only: check your local protocols and current guidelines.
 // vis: inf / kin (coronary territories lad, lcx, rca), dil [RA,RV,LA,LV] in fractions, eff (pericardial fluid, cm),
@@ -241,8 +241,8 @@ export const SCEN = [
  sum:'High potassium destabilizes the heart: peaked T waves, then a wider QRS, then sine wave and arrest.',
  find:['Peaked narrow T waves, PR prolongation, flat P, wide QRS, sine wave', 'Bradycardia and blocks'],
  mgmt:['Calcium gluconate or chloride IV to stabilize the membrane (works in minutes, does not lower K)', 'Shift K into cells: insulin with dextrose, nebulized albuterol, bicarbonate if acidotic', 'Remove K: loop diuretics, binders, dialysis'],
- watch:['Check glucose after insulin; repeat calcium if ECG changes persist'],
- tx:[{label:'Calcium, insulin and dextrose', set:{hr:72, mods:{}, vit:{hr:72}}, note:'ECG normalizes as potassium shifts into cells.'}]},
+ watch:['Check glucose after insulin; repeat calcium if EKG changes persist'],
+ tx:[{label:'Calcium, insulin and dextrose', set:{hr:72, mods:{}, vit:{hr:72}}, note:'EKG normalizes as potassium shifts into cells.'}]},
 
 {id:'tdp', g:'Arrhythmias', title:'Unstable torsades de pointes (long QT)', rhythm:'tdp', hr:230, vit:V({hr:230, sbp:40, dbp:20, spo2:85, ci:0.6}), lead:'II',
  vis:{qv:0.6}, view:'front',
@@ -366,7 +366,7 @@ export const SCEN = [
 {id:'cpb', g:'Cardiac surgery and devices', title:'Open heart surgery: on cardiopulmonary bypass', rhythm:'asys', hr:0,
  vit:V({hr:0, sbp:66, dbp:60, spo2:100, cvp:3, pas:12, pad:8, paop:6, ci:2.4, svo2:76, rr:0}), lead:'II', mods:{vad:true}, dev:['cpb'], see:false, view:'front', layers:{medi:false},
  sum:'Through a median sternotomy the heart is connected to the heart-lung machine. Blood drains from the right atrium, is oxygenated and pumped back into the aorta. A cross-clamp isolates the heart and cold high-potassium cardioplegia stops it in diastole, so the surgeon can work on a still, bloodless heart.',
- find:['Flat ECG and a still heart: cardioplegic arrest, not a cardiac arrest', 'Non-pulsatile arterial pressure; the pump sets the flow (2.2 to 2.4 L/min/m²)', 'MAP usually kept 50 to 80 mmHg; no ventilation needed while on full bypass', 'Systemic heparin with ACT over 400 to 480 s'],
+ find:['Flat EKG and a still heart: cardioplegic arrest, not a cardiac arrest', 'Non-pulsatile arterial pressure; the pump sets the flow (2.2 to 2.4 L/min/m²)', 'MAP usually kept 50 to 80 mmHg; no ventilation needed while on full bypass', 'Systemic heparin with ACT over 400 to 480 s'],
  mgmt:['Perfusionist runs the pump flow, temperature and gases; anesthesia manages depth, MAP and blood products', 'Cardioplegia repeated every 15 to 30 minutes to protect the muscle', 'Before weaning: rewarm, correct K, Ca, Hb and acid-base, ventilate, pace or give inotropes if needed', 'After bypass: protamine reverses heparin; check for bleeding'],
  watch:['Air embolism, aortic dissection at the cannula site, stroke', 'Reperfusion VF when the clamp comes off', 'Vasoplegia and low output after weaning; coagulopathy and bleeding'],
  tx:[{label:'Remove cross-clamp (reperfuse)', seq:[{rhythm:'vf', t:3.5}, {rhythm:'asys', t:1.5}, {rhythm:'nsr', hr:88}], shock:false, set:{rhythm:'nsr', hr:88, mods:{vad:true}, vit:{hr:88, sbp:72, dbp:58, ci:2.4}, vis:{}}, note:'Warm blood washes the cardioplegia out. The heart often fibrillates, then a small internal shock (10 to 20 J with paddles on the heart) restores a rhythm. It beats, but the pump still does most of the work.'},
@@ -395,7 +395,7 @@ export const SCEN = [
  find:['Flat line: confirm in a second lead, check the leads are attached and turn up the gain (fine VF can look flat)', 'No pulse, no breathing', 'P waves alone (ventricular standstill) can respond to pacing'],
  mgmt:['High-quality CPR with as few pauses as possible', 'Epinephrine 1 mg IV/IO as soon as possible, then every 3 to 5 min', 'Not shockable: do not defibrillate', 'Look for and treat the Hs and Ts; consider when to stop if no reversible cause'],
  watch:['Atropine is no longer part of the arrest algorithm', 'Routine pacing in asystole does not help (except P-wave asystole or drug-induced block)'],
- tx:[{label:'CPR, epinephrine and treating the cause', set:{rhythm:'stach', hr:112, vit:{hr:112, sbp:86, dbp:52, spo2:92, cvp:10, ci:2.0, svo2:55, rr:16}}, note:'ROSC: start post-arrest care (MAP 65 or more, SpO₂ 90 to 98%, avoid fever, 12-lead ECG).'}]},
+ tx:[{label:'CPR, epinephrine and treating the cause', set:{rhythm:'stach', hr:112, vit:{hr:112, sbp:86, dbp:52, spo2:92, cvp:10, ci:2.0, svo2:55, rr:16}}, note:'ROSC: start post-arrest care (MAP 65 or more, SpO₂ 90 to 98%, avoid fever, 12-lead EKG).'}]},
 
 {id:'bbccb', g:'Electrolytes, drugs and pacing', title:'Beta-blocker and calcium channel blocker overdose', rhythm:'junc', hr:38,
  vit:V({hr:38, sbp:68, dbp:38, spo2:95, cvp:10, paop:14, ci:1.5, svo2:50, rr:16}), lead:'II', mods:{}, vis:{kin:{lad:0.6, lcx:0.6, rca:0.6}}, view:'front', show:{cond:true}, see:true,
@@ -416,7 +416,7 @@ export const SCEN = [
 {id:'flash', g:'Pericardium, valves and muscle', title:'Hypertensive emergency with flash pulmonary edema', rhythm:'stach', hr:118,
  vit:V({hr:118, sbp:212, dbp:118, spo2:84, cvp:12, pas:58, pad:30, paop:32, ci:2.3, svr:2300, svo2:56, rr:34}), lead:'V5', mods:{lvh:true}, vis:{sept:0.25, dil:[0, 0, 0.1, 0.02]}, view:'4ch',
  sum:'A sudden rise in afterload: a stiff, thick-walled LV cannot empty against the high pressure, LA and pulmonary capillary pressures jump and fluid floods the alveoli within minutes (SCAPE). The patient is usually not fluid overloaded but fluid is redistributed.',
- find:['Severe hypertension, frothy sputum, crackles to the apices, hypoxia', 'LVH on ECG, high PAOP', 'Often normal or preserved EF'],
+ find:['Severe hypertension, frothy sputum, crackles to the apices, hypoxia', 'LVH on EKG, high PAOP', 'Often normal or preserved EF'],
  mgmt:['Sit upright, CPAP or BiPAP', 'High-dose nitroglycerin (bolus 400 to 1000 mcg, then 100 mcg/min or more) to drop preload and afterload fast', 'Loop diuretic once BP is falling, especially if fluid overloaded', 'Lower BP by up to 25% in the first hour'],
  watch:['Morphine is not recommended (more intubations)', 'Avoid fluids and beta-blockers while in pulmonary edema'],
  tx:[{label:'BiPAP and high-dose nitroglycerin', set:{rhythm:'nsr', hr:92, vit:{hr:92, sbp:152, dbp:84, spo2:95, cvp:8, pas:38, pad:18, paop:17, ci:2.7, rr:20}, vis:{dil:[0, 0, 0.04, 0]}}, note:'Afterload and preload fall, the LV empties and the lungs dry in minutes.'}]},
@@ -425,7 +425,7 @@ export const SCEN = [
  vit:V({hr:128, sbp:80, dbp:56, spo2:92, cvp:14, pas:40, pad:24, paop:24, ci:1.6, svo2:46, rr:28}), lead:'V4', st:'myoc', mods:{lowVolt:true}, vis:{kin:{lad:0.25, lcx:0.25, rca:0.3}, inf:{lad:0.35, lcx:0.35, rca:0.35}, dil:[0.02, 0.05, 0.04, 0.08]},
  view:'4ch',
  sum:'A young adult a week after a viral illness. Inflammation of the heart muscle (lymphocytes, edema, myocyte necrosis) makes the whole LV weak. The coronary arteries are normal.',
- find:['Chest pain, breathlessness, cardiogenic shock; troponin raised', 'ECG: sinus tachycardia, diffuse ST and T changes, low voltage, blocks or VT', 'Echo: globally weak, often non-dilated, thickened (edematous) walls; MRI shows late gadolinium enhancement'],
+ find:['Chest pain, breathlessness, cardiogenic shock; troponin raised', 'EKG: sinus tachycardia, diffuse ST and T changes, low voltage, blocks or VT', 'Echo: globally weak, often non-dilated, thickened (edematous) walls; MRI shows late gadolinium enhancement'],
  mgmt:['Inotropes (dobutamine or milrinone) and norepinephrine for shock', 'Early mechanical support (Impella, VA-ECMO) at a transplant center if it worsens: many recover fully', 'Endomyocardial biopsy for giant cell or eosinophilic myocarditis (steroids and immunosuppression)', 'Treat arrhythmias; avoid NSAIDs and exercise for 3 to 6 months'],
  watch:['Can progress from talking to arrest in hours', 'Immune checkpoint inhibitor myocarditis: high-dose steroids'],
  tx:[{label:'Inotropes and Impella', set:{mods:{lowVolt:true, invT:true}, st:null, rhythm:'stach', hr:104, dev:['impella'], vit:{spo2:95, pad:18, pas:30, rr:18, hr:104, sbp:96, dbp:62, cvp:10, paop:16, ci:2.4, svo2:62}}, note:'Flow is supported while the inflamed muscle recovers.'}]},
@@ -463,7 +463,7 @@ export const SCEN = [
 {id:'wellens', g:'Acute coronary syndromes', title:'Wellens syndrome (critical LAD stenosis)', rhythm:'nsr', hr:76,
  vit:V({hr:76, sbp:134, dbp:80, spo2:98, ci:2.8}), lead:'V2', mods:{invTV:true}, vis:{inf:{lad:0.15}}, view:'front',
  sum:'Chest pain yesterday, pain-free now. Deep symmetric T inversion in V1 to V4 marks a critical proximal LAD stenosis that has reperfused for the moment. Without treatment many go on to a large anterior MI within days.',
- find:['Deep symmetric (type B) or biphasic (type A) T waves in V2 and V3, often V1 to V6', 'Pain-free at the time of the ECG, little or no ST elevation, no Q waves, preserved R waves', 'Troponin normal or only mildly raised'],
+ find:['Deep symmetric (type B) or biphasic (type A) T waves in V2 and V3, often V1 to V6', 'Pain-free at the time of the EKG, little or no ST elevation, no Q waves, preserved R waves', 'Troponin normal or only mildly raised'],
  mgmt:['Treat as high-risk NSTE-ACS: aspirin, P2Y12 inhibitor per cardiology, heparin, high-intensity statin', 'Early coronary angiography (within 24 hours) and PCI of the LAD', 'Nitroglycerin and beta blocker for recurrent pain if no contraindication'],
  watch:['Do not stress test: exercise can trigger complete occlusion and a large anterior STEMI', 'Recurrent pain with pseudo-normalized (upright) T waves means the artery has closed again: STEMI pathway'],
  tx:[{label:'Show the biphasic form (type A)', set:{mods:{wellA:true}}, note:'Type A: T up then down in V2 and V3. Same meaning, same plan.'},
@@ -506,7 +506,7 @@ export const SCEN = [
 
 {id:'brugada', g:'Arrhythmias', title:'Brugada syndrome (fever-triggered)', rhythm:'nsr', hr:96,
  vit:V({hr:96, sbp:122, dbp:72, spo2:98, ci:3.1, rr:18}), lead:'V1', mods:{brugada:true}, view:'front', show:{cond:true},
- sum:'A 34-year-old man with a fever collapses at home at night. His ECG shows coved ST elevation in V1 and V2. Brugada syndrome is a sodium channel disorder of the right ventricular outflow tract that causes polymorphic VT and VF, often at rest, asleep or with fever.',
+ sum:'A 34-year-old man with a fever collapses at home at night. His EKG shows coved ST elevation in V1 and V2. Brugada syndrome is a sodium channel disorder of the right ventricular outflow tract that causes polymorphic VT and VF, often at rest, asleep or with fever.',
  find:['Type 1 pattern: coved ST elevation of 2 mm or more in V1 and V2 falling into an inverted T', 'Normal heart structure on echo', 'Family history of sudden death under 45; more common in men and in Southeast Asia'],
  mgmt:['Treat fever promptly with antipyretics (fever unmasks it)', 'ICD after cardiac arrest or arrhythmic syncope', 'VF storm: isoproterenol infusion and quinidine; catheter ablation of the RV outflow tract substrate'],
  watch:['Avoid sodium channel blockers and other triggers: flecainide, procainamide, TCAs, lithium, propofol infusions, cocaine, heavy alcohol (brugadadrugs.org)', 'The pattern comes and goes; a procainamide or ajmaline challenge can unmask it'],
@@ -516,7 +516,7 @@ export const SCEN = [
 {id:'pmvt', g:'Cardiac arrest', title:'Polymorphic VT storm from acute ischemia', rhythm:'pmvt', hr:220,
  vit:V({rr:0, hr:0, sbp:20, dbp:10, spo2:78, cvp:12, ci:0.2, svo2:30}), lead:'II', st:'lad', vis:{qv:0.6, inf:{lad:0.9}, kin:{lad:0.15}, clot:['lad']}, view:'front', show:{cond:true},
  sum:'An anterior STEMI patient keeps falling into fast, chaotic wide-complex rhythms that change shape beat to beat. The baseline QT is normal, so this is ischemic polymorphic VT, not torsades. It recurs until the artery is opened.',
- find:['Wide complexes whose shape and axis change every beat, rate 200 to 250', 'Normal QTc on the ECG between runs', 'Ongoing ST elevation; recurrent episodes (three or more in 24 hours is electrical storm)'],
+ find:['Wide complexes whose shape and axis change every beat, rate 200 to 250', 'Normal QTc on the EKG between runs', 'Ongoing ST elevation; recurrent episodes (three or more in 24 hours is electrical storm)'],
  mgmt:['Pulseless: defibrillate (unsynchronized), CPR, epinephrine', 'Amiodarone 300 mg then 150 mg, or lidocaine', 'Emergency coronary angiography: reperfusion is the definitive treatment', 'For storm: beta blockade (esmolol or propranolol), deep sedation, correct K and Mg; mechanical support if refractory'],
  watch:['Magnesium is first-line for torsades (long QT), not for ischemic polymorphic VT', 'Cannot be synchronized: the machine cannot find a consistent R wave'],
  tx:[{label:'Defibrillate, CPR, amiodarone', set:{rhythm:'stach', hr:116, vis:{qv:0}, vit:{rr:14, hr:116, sbp:88, dbp:56, spo2:92, ci:2.0, svo2:55}}, note:'ROSC, but it will recur until the LAD is opened.'},
@@ -531,7 +531,7 @@ export const SCEN = [
 
 {id:'amyloid', g:'Pericardium, valves and muscle', title:'Cardiac amyloidosis (restrictive)', rhythm:'af', hr:88,
  vit:V({hr:88, sbp:96, dbp:62, spo2:95, cvp:16, pas:46, pad:24, paop:24, ci:2.0, rr:20}), lead:'II', mods:{lowVolt:true, qant:true}, vis:{sept:0.6, dil:[0.2, 0.05, 0.22, -0.1]}, view:'4ch',
- sum:'Misfolded protein (transthyretin in older men, or light chains from a plasma cell disorder) is laid down in the heart muscle. The walls look thick on echo yet the ECG voltage is low: the thickening is infiltrate, not muscle. The stiff ventricles fill poorly, the atria balloon and often fibrillate.',
+ sum:'Misfolded protein (transthyretin in older men, or light chains from a plasma cell disorder) is laid down in the heart muscle. The walls look thick on echo yet the EKG voltage is low: the thickening is infiltrate, not muscle. The stiff ventricles fill poorly, the atria balloon and often fibrillate.',
  find:['Low QRS voltage despite thick walls on echo (voltage-mass mismatch), pseudo-infarct Q waves', 'Sparkling myocardium, apical sparing of longitudinal strain, biatrial enlargement', 'Raised JVP, edema, low BP; often bilateral carpal tunnel syndrome, spinal stenosis or biceps tendon rupture years earlier', 'Positive technetium pyrophosphate scan (transthyretin) or serum free light chains (AL)'],
  mgmt:['Cautious loop diuretics: preload-dependent ventricles', 'Transthyretin: tafamidis (stabilizer) or silencers; AL: chemotherapy with hematology', 'Anticoagulate AF regardless of CHA₂DS₂-VASc (high clot risk)'],
  watch:['Poor tolerance of beta blockers, calcium channel blockers and ACE inhibitors (hypotension, low output)', 'Digoxin binds to amyloid fibrils: toxicity at normal levels', 'Conduction disease and sudden death; heart block may need pacing'],
@@ -549,7 +549,7 @@ export const SCEN = [
  vit:V({hr:112, sbp:92, dbp:58, spo2:93, cvp:14, pas:28, pad:12, paop:10, ci:2.2, svo2:58, rr:24}), lead:'II', mods:{rbbb:true}, vis:{kin:{rca:0.35}, dil:[0.08, 0.16, 0, 0], blood:1, eff:0.15}, view:'front',
  sum:'A steering-wheel impact bruises the heart. The right ventricle lies just behind the sternum, so it takes most of the blow: arrhythmias, RV dysfunction, and rarely septal or valve rupture or free wall rupture with tamponade.',
  find:['Sinus tachycardia, PVCs, new RBBB or AF; troponin raised', 'Chest wall bruising, sternal fracture', 'Echo: RV hypokinesis, small pericardial effusion; raised CVP with clear lungs'],
- mgmt:['ECG for every significant blunt chest injury; a normal ECG plus normal troponin largely rules it out', 'Abnormal ECG or troponin: telemetry for 24 to 48 hours and echo', 'Treat arrhythmias; fluids and inotropes for RV failure', 'FAST scan and surgery for tamponade or rupture'],
+ mgmt:['EKG for every significant blunt chest injury; a normal EKG plus normal troponin largely rules it out', 'Abnormal EKG or troponin: telemetry for 24 to 48 hours and echo', 'Treat arrhythmias; fluids and inotropes for RV failure', 'FAST scan and surgery for tamponade or rupture'],
  watch:['Hypotension in trauma is bleeding until proven otherwise', 'Commotio cordis: a blow during the T wave can cause VF with no structural damage'],
  tx:[{label:'Telemetry, fluids, analgesia', set:{rhythm:'stach', hr:102, mods:{}, vit:{rr:18, hr:102, sbp:108, dbp:66, cvp:12, ci:2.6}}, note:'Most contusions recover over days.'}]},
 
@@ -565,8 +565,8 @@ export const SCEN = [
 {id:'rosc', g:'Cardiac arrest', title:'Post-cardiac arrest care (after ROSC)', rhythm:'stach', hr:112,
  vit:V({hr:112, sbp:84, dbp:50, spo2:91, cvp:12, pas:34, pad:18, paop:18, ci:1.8, svo2:52, rr:16}), lead:'II', st:'rca', vis:{inf:{rca:0.4}, kin:{lad:0.6, lcx:0.6, rca:0.45}}, view:'front',
  sum:'Pulses are back after 18 minutes of VF arrest. The next hours decide the outcome: the brain, heart and every other organ have been without flow (post-cardiac arrest syndrome), and the heart is stunned.',
- find:['Hypotension from myocardial stunning and vasodilation (an inflammatory, sepsis-like state)', 'Comatose; lactate high; ECG may show diffuse ischemia or a STEMI', 'Risk of re-arrest, seizures, fever and hypoxic brain injury'],
- mgmt:['Airway and ventilation: SpO₂ 90 to 98%, normal PaCO₂ (35 to 45); avoid hyperoxia and hyperventilation', 'MAP 65 or more (many aim higher), fluids then norepinephrine; dobutamine for low output', '12-lead ECG: emergency angiography for STEMI or a likely cardiac cause with shock', 'Temperature control: actively prevent fever (99.5 °F, 37.5 °C or less) for at least 36 hours, longer if still unresponsive; some centers cool to 91.4 to 96.8 °F (33 to 36 °C)', 'Glucose 140 to 180; treat seizures; neuroprognosis no earlier than 72 hours after normothermia'],
+ find:['Hypotension from myocardial stunning and vasodilation (an inflammatory, sepsis-like state)', 'Comatose; lactate high; EKG may show diffuse ischemia or a STEMI', 'Risk of re-arrest, seizures, fever and hypoxic brain injury'],
+ mgmt:['Airway and ventilation: SpO₂ 90 to 98%, normal PaCO₂ (35 to 45); avoid hyperoxia and hyperventilation', 'MAP 65 or more (many aim higher), fluids then norepinephrine; dobutamine for low output', '12-lead EKG: emergency angiography for STEMI or a likely cardiac cause with shock', 'Temperature control: actively prevent fever (99.5 °F, 37.5 °C or less) for at least 36 hours, longer if still unresponsive; some centers cool to 91.4 to 96.8 °F (33 to 36 °C)', 'Glucose 140 to 180; treat seizures; neuroprognosis no earlier than 72 hours after normothermia'],
  watch:['Hypotension and hypoxia after ROSC worsen brain injury', 'Shivering during temperature control raises oxygen demand'],
  tx:[{label:'Norepinephrine, ventilate to targets', set:{hr:98, vit:{hr:98, sbp:110, dbp:64, spo2:96, ci:2.2, svo2:62}}, note:'MAP above 65 and normal oxygen and CO₂.'},
      {label:'Angiography and recovery of stunning', set:{rhythm:'nsr', hr:86, st:null, vis:{kin:{lad:0.85, lcx:0.85, rca:0.85}}, vit:{hr:86, sbp:118, dbp:70, spo2:97, ci:2.7, svo2:68}}, note:'Stunned muscle recovers over 24 to 72 hours.'}]},
@@ -594,7 +594,7 @@ export const SCEN = [
  sum:'A patient with known left bundle branch block has crushing chest pain. LBBB distorts the ST segments, so the usual STEMI criteria do not work; the Sgarbossa (and Smith-modified) criteria find the occlusion.',
  find:['Wide QRS with broad notched R in I, aVL, V5 to V6 and deep S in V1 (LBBB)', 'Concordant ST elevation 1 mm or more in a lead with a positive QRS, or concordant ST depression in V1 to V3 = occlusion MI', 'Smith-modified: discordant ST elevation 25% or more of the preceding S wave depth'],
  mgmt:['Positive Sgarbossa or hemodynamic instability: treat as STEMI, activate the cath lab', 'New LBBB alone is no longer an automatic STEMI equivalent', 'Aspirin, P2Y12 inhibitor and heparin per protocol'],
- watch:['A paced rhythm (RV pacing) causes the same problem: apply the same criteria', 'Compare with an old ECG when available'],
+ watch:['A paced rhythm (RV pacing) causes the same problem: apply the same criteria', 'Compare with an old EKG when available'],
  tx:[{label:'Primary PCI of the LAD', set:{st:null, hr:84, vit:{rr:16, hr:84, sbp:118, dbp:72, spo2:97, paop:15, ci:2.6, co:5.3, svr:1200, svo2:67}, vis:{inf:{lad:0.4}, kin:{lad:0.6}, clot:[], stent:['lad']}}, note:'The LAD is open, 5.3 L/min and an index of 2.6; the wide QRS stays, because the cable is still out.'}]},
 
 {id:'scad', g:'Acute coronary syndromes', title:'Spontaneous coronary artery dissection (young woman)', rhythm:'stach', hr:102,
@@ -641,10 +641,10 @@ export const SCEN = [
 {id:'arvc', g:'Arrhythmias', title:'Arrhythmogenic right ventricular cardiomyopathy (ARVC)', rhythm:'vt', hr:182,
  vit:V({hr:182, sbp:96, dbp:62, spo2:97, ci:2.1}), lead:'V1', mods:{invTV:true, rvlow:true, eps:true}, vis:{dil:[0.1, 0.35, 0, 0]}, view:'4ch', show:{cond:true},
  sum:'A 22-year-old runner has palpitations and near-syncope during a race. Desmosome gene mutations let RV muscle be replaced by fat and fibrous tissue, which drives VT from the right ventricle.',
- find:['VT with LBBB morphology (from the RV), often with a superior axis', 'Baseline ECG: T wave inversion V1 to V3, epsilon waves (small notch after the QRS in V1 to V3)', 'Dilated, poorly moving RV with aneurysms on MRI'],
+ find:['VT with LBBB morphology (from the RV), often with a superior axis', 'Baseline EKG: T wave inversion V1 to V3, epsilon waves (small notch after the QRS in V1 to V3)', 'Dilated, poorly moving RV with aneurysms on MRI'],
  mgmt:['Cardioversion or amiodarone for VT', 'ICD for patients who have had VT, syncope or high risk', 'Stop competitive and high-intensity endurance exercise (it speeds disease progression); beta-blocker; screen first-degree relatives'],
  watch:['A leading cause of sudden cardiac death in young athletes, with HCM'],
- tx:[{label:'Cardioversion, then ICD and exercise restriction', set:{mods:{invTV:true, eps:true}, rhythm:'nsr', hr:68, dev:['icd'], vit:{hr:68, sbp:116, dbp:70, ci:2.7}}, note:'Back to sinus rhythm; baseline ECG still shows right precordial T inversion.'}]},
+ tx:[{label:'Cardioversion, then ICD and exercise restriction', set:{mods:{invTV:true, eps:true}, rhythm:'nsr', hr:68, dev:['icd'], vit:{hr:68, sbp:116, dbp:70, ci:2.7}}, note:'Back to sinus rhythm; baseline EKG still shows right precordial T inversion.'}]},
 
 {id:'storm', g:'Electrolytes, drugs and pacing', title:'Thyroid storm with atrial fibrillation', rhythm:'af', hr:156,
  vit:V({hr:156, sbp:148, dbp:58, spo2:95, cvp:9, paop:18, ci:4.4, svr:700, svo2:76, rr:28}), lead:'II', vis:{qa:true, dil:[0.1, 0.05, 0.12, 0.1]}, view:'front',
@@ -656,7 +656,7 @@ export const SCEN = [
 
 {id:'myxed', g:'Pericardium, valves and muscle', title:'Myxedema: bradycardia and pericardial effusion', rhythm:'sbrady', hr:46,
  vit:V({hr:46, sbp:102, dbp:76, spo2:93, cvp:12, ci:1.9, rr:9}), lead:'II', mods:{lowVolt:true, flatT:true, longQT:1.15}, vis:{eff:1.4}, view:'front', layers:{peri:true},
- sum:'A 78-year-old with untreated hypothyroidism is cold, drowsy and puffy. Slow heart, low voltage ECG and a large but slowly accumulated pericardial effusion that rarely causes tamponade.',
+ sum:'A 78-year-old with untreated hypothyroidism is cold, drowsy and puffy. Slow heart, low voltage EKG and a large but slowly accumulated pericardial effusion that rarely causes tamponade.',
  find:['Sinus bradycardia, low QRS voltage, flat T waves, prolonged QT', 'Large pericardial effusion on echo', 'Hypothermia, hyponatremia, hypoventilation (high CO2), narrow pulse pressure with diastolic hypertension'],
  mgmt:['IV levothyroxine (with or without liothyronine), lower doses in coronary disease', 'Stress-dose hydrocortisone BEFORE thyroid hormone until adrenal insufficiency is excluded', 'Passive rewarming, ventilatory support, treat the trigger'],
  watch:['Slow fluid builds up without tamponade because the pericardium stretches; drain only if hemodynamically significant'],
@@ -665,7 +665,7 @@ export const SCEN = [
 {id:'svtwpw', g:'Arrhythmias', title:'Orthodromic AVRT in Wolff-Parkinson-White', rhythm:'svt', hr:212,
  vit:V({hr:212, sbp:98, dbp:64, spo2:98, ci:2.2}), lead:'II', mods:{avrt:true}, vis:{}, view:'front', show:{cond:true},
  sum:'A 19-year-old with a known delta wave has a sudden regular racing heart. The impulse goes down the AV node and back up the accessory pathway: narrow QRS tachycardia, no delta wave during the tachycardia.',
- find:['Regular narrow complex tachycardia 180 to 250', 'Retrograde P waves in the ST segment (RP interval over 70 ms)', 'After conversion: short PR and delta wave on the baseline ECG'],
+ find:['Regular narrow complex tachycardia 180 to 250', 'Retrograde P waves in the ST segment (RP interval over 70 ms)', 'After conversion: short PR and delta wave on the baseline EKG'],
  mgmt:['Vagal maneuvers (modified Valsalva with leg raise), then adenosine', 'Unstable: synchronized cardioversion', 'Catheter ablation of the accessory pathway is curative (over 95%)'],
  watch:['Pre-excited AF (wide, irregular, very fast) is a different emergency: avoid AV nodal blockers (adenosine, verapamil, diltiazem, digoxin, beta-blockers); give procainamide or cardiovert'],
  tx:[{label:'Modified Valsalva, then adenosine', set:{rhythm:'nsr', hr:82, mods:{delta:true}, vit:{hr:82, sbp:118, dbp:72, ci:2.8}}, note:'Sinus rhythm with the delta wave visible again.'}]},
@@ -684,7 +684,7 @@ export const SCEN = [
 {id:'coarct', g:'Congenital heart disease', title:'Coarctation of the aorta in a young adult', rhythm:'nsr', hr:76,
  vit:V({hr:76, sbp:172, dbp:94, spo2:98, cvp:6, paop:13, ci:3.0}), lead:'V5', mods:{lvh:true}, vis:{sept:0.3}, view:'front',
  sum:'A 22-year-old has high blood pressure in the arms, cold legs when running, and weak, delayed femoral pulses. The aorta is narrowed just past the left subclavian artery (at the ligamentum arteriosum).',
- find:['Arm blood pressure higher than leg pressure (over 20 mmHg difference); radio-femoral delay', 'Systolic murmur between the shoulder blades; continuous murmurs from collaterals', 'Chest X-ray: rib notching (enlarged intercostal collaterals) and the "figure 3" sign', 'LVH on ECG and echo; bicuspid aortic valve in about half; associated with Turner syndrome and intracranial (berry) aneurysms'],
+ find:['Arm blood pressure higher than leg pressure (over 20 mmHg difference); radio-femoral delay', 'Systolic murmur between the shoulder blades; continuous murmurs from collaterals', 'Chest X-ray: rib notching (enlarged intercostal collaterals) and the "figure 3" sign', 'LVH on EKG and echo; bicuspid aortic valve in about half; associated with Turner syndrome and intracranial (berry) aneurysms'],
  mgmt:['Measure blood pressure in both arms and a leg', 'CT or MR angiography', 'Balloon angioplasty with a stent (adults) or surgical repair', 'Lifelong blood pressure control and imaging of the repair site'],
  watch:['Persistent hypertension even after repair', 'Aortic dissection, endocarditis, brain aneurysm rupture', 'Newborns with critical coarctation shock when the ductus closes: prostaglandin E1'],
  tx:[{label:'Stent across the coarctation', set:{vit:{sbp:132, dbp:78}, vis:{sept:0.22}}, note:'The gradient is gone; LV hypertrophy regresses slowly. Many still need antihypertensives.'}]},
@@ -710,7 +710,7 @@ export const SCEN = [
 {id:'eisenmenger', g:'Congenital heart disease', title:'Eisenmenger syndrome (reversed shunt through a VSD)', rhythm:'nsr', hr:92,
  vit:V({hr:92, sbp:108, dbp:68, spo2:80, cvp:12, pas:105, pad:52, paop:10, ci:2.2, svo2:54, rr:22}), lead:'V1', mods:{tr:true, rvh:true, ppulm:true}, vis:{rvd:0.7, dil:[0.15, 0.25, 0, -0.05], vsd:1}, dev:['vsd'], see:true, flow:true, view:'4ch',
  sum:'A 34-year-old had a large VSD that was never closed. Years of extra blood flow scarred the lung arteries until pulmonary pressure matched systemic pressure, and the shunt reversed: now blue blood crosses into the left heart.',
- find:['Central cyanosis and clubbing; secondary polycythemia (high hemoglobin)', 'Loud P2; the original VSD murmur has faded', 'RV hypertrophy on the ECG and echo, PA pressure at systemic levels', 'Iron deficiency is common and worsens symptoms'],
+ find:['Central cyanosis and clubbing; secondary polycythemia (high hemoglobin)', 'Loud P2; the original VSD murmur has faded', 'RV hypertrophy on the EKG and echo, PA pressure at systemic levels', 'Iron deficiency is common and worsens symptoms'],
  mgmt:['Do NOT close the defect: it is now the RV\'s pressure relief valve', 'Pulmonary vasodilators (bosentan, sildenafil) improve exercise capacity', 'Air filters on every IV line (paradoxical air embolism)', 'Pregnancy is very high risk: counsel and provide effective contraception'],
  watch:['Avoid sudden drops in SVR (spinal anesthesia, vasodilators): the right-to-left shunt increases', 'Phlebotomy only for true hyperviscosity symptoms, with fluid replacement', 'Hemoptysis, stroke, brain abscess, sudden death'],
  tx:[{label:'Pulmonary vasodilator therapy', set:{vit:{rr:20, spo2:85, pas:94, pad:46, ci:2.5, svo2:58}}, note:'A modest fall in PVR: less right-to-left shunt and better exercise tolerance.'}]},

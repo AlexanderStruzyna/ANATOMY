@@ -16,7 +16,7 @@
     what: '98% of potassium is inside cells. The small amount outside sets the resting membrane potential of heart and muscle, so small changes cause arrhythmias.',
     up: ['Kidney failure', 'ACE inhibitors, ARBs, spironolactone, trimethoprim, NSAIDs, heparin', 'Shift out of cells: acidosis, insulin lack (DKA), digoxin toxicity, succinylcholine', 'Cell breakdown: rhabdomyolysis, tumor lysis, hemolysis, burns', 'Pseudo: hemolyzed sample, fist clenching, very high platelets or white cells'],
     dn: ['GI loss: diarrhea, vomiting or NG suction (renal loss from the alkalosis)', 'Loop and thiazide diuretics', 'Shift into cells: insulin, albuterol, alkalosis, refeeding', 'Low magnesium (kidney cannot hold K until Mg is replaced)', 'Hyperaldosteronism, RTA types 1 and 2'],
-    tip: 'Hyperkalemia with ECG changes: calcium first (protects the heart within minutes, does not lower K), then shift (insulin with glucose, albuterol), then remove (diuretic, binder, dialysis).'});
+    tip: 'Hyperkalemia with EKG changes: calcium first (protects the heart within minutes, does not lower K), then shift (insulin with glucose, albuterol), then remove (diuretic, binder, dialysis).'});
   P('cl', 'Chloride (Cl)', 'mEq/L', 98, 107, 80, 120, 0, [1, 'mmol/L', 0], {s: 'Cl', al: 'chloride',
     what: 'Main extracellular anion. Chloride and bicarbonate trade places: when chloride rises without an anion gap, bicarbonate falls (hyperchloremic acidosis).',
     up: ['Large volumes of 0.9% saline', 'Diarrhea (bicarbonate lost, chloride kept)', 'Renal tubular acidosis', 'Hypernatremia'],
@@ -105,7 +105,7 @@
     what: 'The main ketone in DKA (urine dipsticks mostly see acetoacetate). Over 3 mmol/L supports DKA; use it to track resolution.',
     up: ['DKA, euglycemic DKA (SGLT2 inhibitors)', 'Alcoholic and starvation ketoacidosis'], dn: []});
   P('trop', 'Troponin (high sensitivity)', 'ng/L', 0, 20, null, 100, 0, [1, 'ng/L', 0], {s: 'hs-Trop', al: 'troponin trop tnt tni hs-trop',
-    what: 'Heart muscle protein. A rise and fall above the 99th percentile = myocardial injury; with ischemic symptoms or ECG change = infarction.',
+    what: 'Heart muscle protein. A rise and fall above the 99th percentile = myocardial injury; with ischemic symptoms or EKG change = infarction.',
     up: ['MI type 1 (plaque rupture) and type 2 (supply-demand: anemia, shock, tachycardia)', 'Myocarditis, PE, sepsis', 'CKD (stable chronic rise)'], dn: []});
   P('bnp', 'BNP', 'pg/mL', 0, 100, null, null, 0, [0.289, 'pmol/L', 1], {s: 'BNP', al: 'bnp nt-probnp natriuretic',
     what: 'Released by stretched ventricles. Under 100 pg/mL makes heart failure unlikely; high in heart failure, PE with RV strain, kidney failure.',

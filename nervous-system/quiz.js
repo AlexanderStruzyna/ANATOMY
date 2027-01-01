@@ -1,7 +1,7 @@
 // Quiz tab: Exam review questions from the cases, the muscle and reflex tables, the dermatome key points and a
 // hand-written core bank. A reason after every pick (../deal.js QPICK), correct answers spread evenly across A to D, score by
 // topic, and retry of the missed questions.
-import {CASES, GROUPS} from './cases.js?v=1036';
+import {CASES, GROUPS} from './cases.js?v=1191';
 import {MUSC, NERVES, REFLEX, ROOT_INFO, CRANIAL} from './data.js?v=977';
 
 const $ = s => document.querySelector(s);

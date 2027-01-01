@@ -118,7 +118,7 @@ export const INFO = {
     tid:['Most breast cancers arise in the terminal duct-lobular unit: ductal (~75–80%) or lobular (~10–15%).', 'In pregnancy estrogen grows ducts and progesterone grows lobules; high progesterone blocks milk until the placenta is delivered.', 'Nipple stimulation releases oxytocin, which also contracts the uterus: why breastfeeding helps involution.'],
     clin:'Bloody nipple discharge from one duct is most often an intraductal papilloma, but needs imaging to exclude cancer.'},
   nipple:{t:'Nipple and areola', d:'The nipple carries the openings of the lactiferous ducts; the pigmented areola has Montgomery glands that lubricate it.',
-    tid:['Nipple at about the 4th intercostal space in the non-pendulous breast: a landmark for chest-tube and ECG placement.', 'New nipple inversion, eczema-like change (Paget disease) or bloody discharge needs evaluation.'],
+    tid:['Nipple at about the 4th intercostal space in the non-pendulous breast: a landmark for chest-tube and EKG placement.', 'New nipple inversion, eczema-like change (Paget disease) or bloody discharge needs evaluation.'],
     clin:'Paget disease of the nipple is a sign of underlying ductal carcinoma.'},
   // ---------------- male ----------------
   testis:{t:'Testis', d:'Oval gland (about 4–5 × 3 × 2.5 cm, 15–25 mL) in the scrotum, covered by the tough tunica albuginea, divided into ~250 lobules of seminiferous tubules (sperm production by Sertoli-supported germ cells) with Leydig cells between them making testosterone.',

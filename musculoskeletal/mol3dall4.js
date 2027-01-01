@@ -1,7 +1,7 @@
 // Real-structure 🧬 3D molecule scenes, batch 4 (2026-12-21): the ICU antimicrobial resistance story (KPC carbapenemase,
 // MRSA PBP2a), influenza neuraminidase, the beta-cell KATP channel behind sulfonylurea hypoglycemia, and transthyretin
 // amyloid heart disease. Template: mol3dtpl.js; structures: tools/mol3d/specs.py (batch 4).
-import {drugScene, ION} from './mol3dtpl.js?v=978';
+import {drugScene, ION} from './mol3dtpl.js?v=1191';
 const PDB = (id, what) => `Real structure from the Protein Data Bank (${id}: ${what}). Scale: Å (a membrane is about 40 Å thick). Slowed hugely.`;
 const ENZ = (o) => drugScene({kind: 'enzyme', membrane: false, far: o.far ?? 190, near: o.near ?? 95, ...o});
 const MEM = (o) => drugScene({kind: 'channel', far: o.far ?? 200, ...o});
@@ -72,7 +72,7 @@ const TTR = ENZ({id: 'ttr', title: 'Transthyretin: the protein that misfolds int
     {role: 'meet', t: 'Meet transthyretin', d: 'Every atom of the <b>transthyretin tetramer</b>: four identical chains, each folded into two flat β-sheets. <b>Tafamidis</b> sits in the thyroxine channels running through the center, where the two halves meet.'},
     {role: 'inside', t: 'Inside: the thyroxine channel', d: 'The drug\'s carboxylate makes salt bridges with <b>Lys15</b> at the channel mouth from both sides; its two chlorine atoms tuck into the halogen pockets lined by <b>Leu17, Ala108</b> and <b>Ser117</b> deeper inside. It bridges two chains, stapling the halves together.'},
     {role: 'drug', t: 'A stapled tetramer cannot fall apart', cap: 'Tafamidis holds the dimers together: fewer monomers, less amyloid.', d: 'Dissociation is the slow, rate-limiting step of amyloid formation. Raising the energy barrier for it slows new fibril formation; it does not remove amyloid already deposited, so the benefit appears after 18 months or so (ATTR-ACT trial: lower mortality and fewer heart failure admissions).'},
-    {role: 'bed', t: 'At the bedside', d: 'Looking down one thyroxine channel.', cl: 'Suspect <b>ATTR cardiomyopathy</b> in heart failure with preserved EF and thick walls, especially with low ECG voltage, bilateral carpal tunnel, spinal stenosis, biceps tendon rupture, or intolerance of blood pressure drugs. Diagnose with a <b>technetium pyrophosphate scan</b> (grade 2 or 3) plus serum and urine immunofixation and free light chains to exclude AL amyloid; genetic testing for the variant. Low-dose loop diuretics; avoid digoxin and non-dihydropyridine calcium blockers; anticoagulate atrial fibrillation regardless of score.'}]});
+    {role: 'bed', t: 'At the bedside', d: 'Looking down one thyroxine channel.', cl: 'Suspect <b>ATTR cardiomyopathy</b> in heart failure with preserved EF and thick walls, especially with low EKG voltage, bilateral carpal tunnel, spinal stenosis, biceps tendon rupture, or intolerance of blood pressure drugs. Diagnose with a <b>technetium pyrophosphate scan</b> (grade 2 or 3) plus serum and urine immunofixation and free light chains to exclude AL amyloid; genetic testing for the variant. Low-dose loop diuretics; avoid digoxin and non-dihydropyridine calcium blockers; anticoagulate atrial fibrillation regardless of score.'}]});
 
 export const ALL4 = [KPC, PBP2A, NA, KATP, TTR];
 export const SUGGEST4 = {

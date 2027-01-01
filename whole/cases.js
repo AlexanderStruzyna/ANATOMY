@@ -137,7 +137,7 @@
   C('old-burn', 'old', 'Scald in the bath at 79', F(79, 60), 'Could not get out of a hot bath. Burns to both legs, buttocks and back.', ['dm', 'ckd', 'hfpef', 'frail'], [['burn', {tbsa: 30}]],
     ['Age plus percent burned approximates the risk of death: over 100 here.', 'Thin skin burns deeper at lower temperatures.', 'Stiff heart and poor kidneys: the fluid window is narrow.']);
   C('old-syncope', 'old', 'Blacked out at the wheel', M(77, 84), 'Low-speed crash into a parked car. Cannot remember the moment before. Black stools this week.', ['cad', 'dapt', 'afib'], [['ugib', {src: 'ulcer', sev: 1}], ['ribfx', {side: 'R'}], ['bci', {sev: 1}]],
-    ['Why did he crash? The medical cause of an injury is the first thing missed.', 'Slow bleeding, anemia, a strained heart, then the faint.', 'The chest hit the wheel: was the ECG change there before or after?']);
+    ['Why did he crash? The medical cause of an injury is the first thing missed.', 'Slow bleeding, anemia, a strained heart, then the faint.', 'The chest hit the wheel: was the EKG change there before or after?']);
   C('old-cspine', 'old', 'Fell forward onto her chin', F(83, 57), 'Tripped over a rug. Arms weaker than legs, hands burning. Pressure 92/50, pulse 54.', ['frail', 'hfpef'], [['csci', {sev: 1}], ['facefx', {sev: 1}]],
     ['A stiff arthritic neck injures the cord without breaking a bone.', 'Low pressure with a slow pulse: the cord. Raise it for the cord’s own blood supply.', 'Too much fluid for a stiff heart: a pressor does the work.'], {first: ['collar']});
   // ---------------- pregnancy, obesity, special
@@ -150,7 +150,7 @@
   C('young-compensate', 'sp', 'The athlete who looked fine', M(22, 82), 'College football player, helmet to the left flank. Walked off the field. An hour later: dizzy when standing.', [], [['spleen', {sev: 2}], ['kidlac', {side: 'L', sev: 1}], ['ribfx', {side: 'L'}]],
     ['A resting pulse of 48 rising to 88 is a tachycardia for him.', 'Young vessels clamp down and hold the pressure until the loss is 30 to 40%.', 'The narrowing pulse pressure is the early sign.']);
   C('trach-bleed', 'sp', 'Dialysis, a new fistula and a crash', F(57, 69), 'Passenger in a side-impact crash. Left arm fistula for dialysis. Left arm and left chest injured.', [['esrd', {missed: 0}], 'dm'], [['humerus', {side: 'L'}], ['htx', {side: 'L', sev: 2}], ['spleen', {sev: 1}]],
-    ['No cuff, needle or line on the fistula arm; a tourniquet there costs her the fistula.', 'Uremic platelets bleed more than the count suggests.', 'Blood products and potassium: ECG on, dialysis planned.']);
+    ['No cuff, needle or line on the fistula arm; a tourniquet there costs her the fistula.', 'Uremic platelets bleed more than the count suggests.', 'Blood products and potassium: EKG on, dialysis planned.']);
   C('sp-immune', 'sp', 'Transplant patient with a tender belly after a fall', M(55, 74), 'Kidney transplant 3 years ago, takes tacrolimus and prednisone. Fell from a bicycle onto the handlebar yesterday; now fever and belly pain.', ['steroid', 'dm'], [['bowel'], ['sepsis', {src: 'abdomen', sev: 2}]],
     ['Steroids hide the rigid belly and the high white count.', 'His adrenal glands will not answer to the stress.', 'The transplanted kidney sits in the pelvis, in the path of the infection and of the surgeon.'], {plan: [['ctpan', 1]]});
   // ---------------- burns, crush, cold, heat
@@ -159,7 +159,7 @@
   C('burn-fall', 'env', 'Jumped from a burning building', F(33, 64), 'Jumped from a second-floor window to escape. Burns on legs and back, cannot stand, belly pain.', [], [['burn', {tbsa: 30}], ['pelvis', {sev: 2}], ['spleen', {sev: 2}], ['tibia', {side: 'R', open: 0}]],
     ['A burned patient in shock in the first hour is bleeding from something else.', 'Burns do not cause low pressure this early.', 'Blood for the bleeding first; burn fluid on top once it is controlled.'], {first: ['binder']});
   C('crush-quake', 'env', 'Dug out after nine hours under rubble', M(43, 78), 'Both thighs under a concrete beam for 9 hours. Talking, pulse 96, in pain. The beam is about to be lifted.', [], [['crush', {sev: 3}], ['comp', {side: 'R'}], ['hypoth', {sev: 1}], ['femur', {side: 'L'}]],
-    ['He is alive because the beam is holding back what his legs contain.', 'Fluid before the release, ECG at the release.', 'Dark urine, then no urine.']);
+    ['He is alive because the beam is holding back what his legs contain.', 'Fluid before the release, EKG at the release.', 'Dark urine, then no urine.']);
   C('cold-arrest', 'env', 'Avalanche: cold, bleeding and broken', F(30, 61), 'Skier buried 40 minutes, then a 2-hour evacuation. Core 83.3 °F (28.5 °C), pulse 36, thigh deformed.', [], [['hypoth', {sev: 3}], ['femur', {side: 'R'}], ['spleen', {sev: 1}], ['ribfx', {side: 'R'}]],
     ['At 82.4 °F (28 °C) clotting has almost stopped, and tests done at 98.6 °F (37 °C) look normal.', 'Rough handling can put this heart into ventricular fibrillation.', 'Warming is a treatment for the bleeding.'], {ago: 0});
   C('elec-fall', 'env', 'High-voltage shock and a fall from a pole', M(37, 90), 'Lineman, contact with 7,200 volts, fell 20 feet. Entry wound right hand, exit left foot. Dark urine.', [], [['crush', {sev: 3}], ['burn', {tbsa: 15}], ['bci', {sev: 2}], ['csci', {sev: 1}], ['comp', {side: 'L'}]],

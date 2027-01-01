@@ -68,7 +68,7 @@ S.push({id: 'storm', sim: SIM, lv: 'Organ', title: 'Thyroid storm: a body in ove
     G.label(760, 240, 'Heart: more β receptors', 860, 120, {fs: 13});
     // heat waves
     if (drive > .2) for (let k = 0; k < 5; k++) { ctx.strokeStyle = G.rgba('#ff8040', .5 * drive); ctx.lineWidth = 3; ctx.beginPath(); for (let j = 0; j <= 20; j++) { const y = 380 - j * 8 - (G.t * 40 % 40), x = 520 + k * 50 + Math.sin(j * .6 + G.t * 3) * 8; j ? ctx.lineTo(x, y) : ctx.moveTo(x, y); } ctx.stroke(); }
-    // ECG
+    // EKG
     const af = st * (1 - tx * .8);
     ctx.fillStyle = 'rgba(5,10,14,.85)'; ctx.fillRect(420, 420, 560, 120);
     G.wave(440, 500, 520, 50, u => { const rate = hr / 60 * 2.2; const p = (u * rate + (af > .5 ? Math.sin(u * 37) * .08 : 0)) % 1; const f = af > .5 ? Math.sin(u * 300) * .05 : Math.exp(-(((p - .15) / .03) ** 2)) * .15; return f + Math.exp(-(((p - .3) / .012) ** 2)) + Math.exp(-(((p - .55) / .05) ** 2)) * .25; }, '#5fe08a', 2.5);

@@ -1,11 +1,11 @@
-// Step by step, second set of scenes (rhythm diagrams, ECG shapes, valves, vessels, cells, devices, operations). See walkheart8.js.
+// Step by step, second set of scenes (rhythm diagrams, EKG shapes, valves, vessels, cells, devices, operations). See walkheart8.js.
 (() => {
   'use strict';
   const H = window.HEART6; if (!H) return;
   const anims = K => {
     const {ecgFn, lbl, clamp, heart4} = K, {lerp, ease, g1, hash, RR, line, poly, rad, curve, part, vessel, beat, box, spark, bg, vit, fibers, ring, BLUE, RED, YEL, PALE, OK, BAD, TAU} = K.H8, A = {};
 
-    // ================================================================ rhythm diagram: atria, AV node, ventricles, with the ECG above it
+    // ================================================================ rhythm diagram: atria, AV node, ventricles, with the EKG above it
     // a: atrial beats [time, kind], v: ventricular beats [time, kind], l: links [t0, t1, dir 1 down / -1 up, stops?]. T: length of the loop in seconds.
     const every = (t0, d, T) => { const o = []; for (let t = t0; t < T - 1e-6; t += d) o.push(t); return o; };
     const LAD = {
@@ -47,10 +47,10 @@
     };
     A.ladder8 = (G, p) => {
       G.bg('#12171f', '#04060a'); const c = G.ctx, k = LAD[p.k] ? p.k : 'normal', L = A.ladder8['_' + k] || (A.ladder8['_' + k] = LAD[k]()), x0 = 130, x1 = 975, W = 5, px = (x1 - x0) / W, run = G.turn('lad', .55), t0 = run % L.T, head = .72 * W;
-      box(c, 20, 75, 962, 172); box(c, 20, 262, 962, 232); const ROW = [[290, 340, '#ffb04a', 'Atria'], [346, 406, '#ffe14a', 'AV node'], [412, 470, '#7fd0ff', 'Ventricles']]; ROW.forEach(([a, b, col, n]) => { c.fillStyle = G.rgba(col, .09); c.fillRect(x0, a, x1 - x0, b - a); G.text(74, (a + b) / 2, n, {fs: 15, w: 700, col}); }); G.text(74, 160, 'ECG', {fs: 15, w: 700, col: '#5fe08a'});
+      box(c, 20, 75, 962, 172); box(c, 20, 262, 962, 232); const ROW = [[290, 340, '#ffb04a', 'Atria'], [346, 406, '#ffe14a', 'AV node'], [412, 470, '#7fd0ff', 'Ventricles']]; ROW.forEach(([a, b, col, n]) => { c.fillStyle = G.rgba(col, .09); c.fillRect(x0, a, x1 - x0, b - a); G.text(74, (a + b) / 2, n, {fs: 15, w: 700, col}); }); G.text(74, 160, 'EKG', {fs: 15, w: 700, col: '#5fe08a'});
       c.save(); c.beginPath(); c.rect(x0, 76, x1 - x0, 418); c.clip(); c.strokeStyle = 'rgba(255,255,255,.06)'; c.lineWidth = 1; for (let s = -((run % 1) * px); s < x1 - x0; s += px * .2) { c.beginPath(); c.moveTo(x0 + s, 80); c.lineTo(x0 + s, 490); c.stroke(); }
       const copies = []; for (let n = -1; n <= Math.ceil(W / L.T) + 1; n++) copies.push(n * L.T - t0); const X = t => x0 + t * px, seen = t => clamp((head - t) * 8 + 1, .22, 1), at = (t, w = .09) => clamp(1 - Math.abs(t - head) / w);
-      // ECG: every beat adds its own waves
+      // EKG: every beat adds its own waves
       const ev = []; for (const o of copies) { L.a.forEach(([t, q]) => ev.push([t + o, 'P', q])); L.v.forEach(([t, q]) => ev.push([t + o, 'Q', q])); }
       const E = ev.filter(e => e[0] > -1 && e[0] < W + 1); c.strokeStyle = '#5fe08a'; c.lineWidth = 3; c.lineJoin = 'round'; c.beginPath();
       for (let i = 0; i <= 420; i++) { const t = i / 420 * W; let y = 0; for (const [tt, q, kd] of E) { const d = t - tt; if (d < -.12 || d > .62) continue; if (q === 'P') y += kd === 'f' ? .06 * g1(d, .02, .03) : kd === 'fl' ? .2 * (g1(d, .03, .05) - g1(d, .12, .05) * .7) : kd === 'r' ? -.12 * g1(d, .04, .03) : .14 * g1(d, .04, .032); else if (kd === 'x') y += .33 * Math.sin(tt * 37) * g1(d, .05, .05); else { const w = kd === 'n' || kd === 'q' ? 1 : 2.5, s = kd === 'i' ? -1 : 1; if (kd === 'd') y += .25 * g1(d, -.0, .025); if (kd === 'p') y += 1.1 * g1(d, -.03, .006); y += s * (-.12 * g1(d, 0, .012 * w) + (w > 1 ? .8 : 1) * g1(d, .03 * w, .014 * w) - .25 * g1(d, .06 * w, .014 * w)) + (w > 1 ? -.3 * s : .22) * g1(d, kd === 'q' ? .42 : w > 1 ? .24 : .27, kd === 'q' ? .08 : .05); } } const yy = 185 - y * 82; i ? c.lineTo(X(t), yy) : c.moveTo(X(t), yy); } c.stroke();
@@ -61,7 +61,7 @@
       G.readout(20, 510, 962, [[L.say[0], YEL], [L.say[1], PALE]], 16); G.title(p.title);
     };
 
-    // ================================================================ one ECG beat under the magnifier, changing from one shape to the next
+    // ================================================================ one EKG beat under the magnifier, changing from one shape to the next
     // PR, QRS and QT in seconds; amplitudes in mV; say: what to look at, at: the part it points to
     const N0 = {pa: .15, PR: .16, QRS: .09, QT: .4, q: .08, r: 1.05, s: .22, st: 0, sc: 0, ta: .28, tw: .055, t2: 0, u: 0, j: 0, d: 0, sine: 0, pd: 0, lead: 'V4'}, EC = {
       normal: {say: 'Normal beat', at: 'qrs'}, hyperT: {ta: .85, tw: .075, say: 'Tall, broad T wave: first minutes', at: 't', lead: 'V3'}, stemi: {st: .38, ta: .6, tw: .08, r: .8, say: 'ST segment lifted off the baseline', at: 'st', lead: 'V3'}, stemi3: {st: .26, ta: .42, tw: .08, q: .2, r: .7, say: 'ST up in III and aVF', at: 'st', lead: 'III'}, stlat: {st: .12, ta: .32, say: 'Small ST rise, easy to miss', at: 'st', lead: 'aVL'},
@@ -223,7 +223,7 @@
         if (k === 'gran') for (const [x, y, r] of [[180, 190, 74], [430, 280, 92], [280, 410, 66], [560, 150, 56]]) { c.fillStyle = 'rgba(206,176,206,.95)'; G.blobPath(x, y, r * f + 1, r * .82 * f + 1, x, .08); c.fill(); for (let j = 0; j < 14 * f; j++) { c.fillStyle = 'rgba(96,60,130,.8)'; c.beginPath(); c.ellipse(x + (hash(j) - .5) * r * 1.3 * f, y + (hash(j + 9) - .5) * r * f, 9, 5, j, 0, TAU); c.fill(); } } if (k === 'spongy') { for (let i = 0; i < 9; i++) { const x = 40 + i * 74; c.fillStyle = '#3a060e'; G.blobPath(x, 330 + 30 * Math.sin(i), 26, 150 * (.4 + .6 * f), i, .12); c.fill(); } G.swarm(28, 4, 40, 230, 600, 250, (x, y, i) => G.rbc(x, y, 11, i, '#a02030'), 5); } c.restore(); }
       // the electrical wave meanders where tissue is in the way
       c.save(); c.beginPath(); c.rect(0, 0, 662, 600); c.clip(); if (k !== 'spongy') for (let j = 0; j < 9; j++) { const lag = f * hash(j * 5) * .55, u = clamp((wave - lag) / (1 - .5 * f)); if (u > 0 && u < 1) spark(G, 20 + u * 640, 30 + j * 67, 15, .85); } c.restore();
-      lbl(G, 300, 300, p.l1 || {amyloid: 'Misfolded protein between the cells', fat: 'Fat and scar replace muscle', gran: 'Granuloma: a nest of immune cells', disarray: 'Cells point in all directions', scar: 'Scar between the fibers', spongy: 'Deep pockets where blood stands still'}[k], 200, 540, G.k(1, 2)); if (k !== 'spongy') lbl(G, 500, 380, f > .5 ? 'Signal is delayed and broken up' : 'Signal spreads evenly', 520, 540, G.k(2, 3)); G.readout(680, 90, 302, (p.list || {amyloid: ['Thick on echo, small on ECG', 'Stiff wall: needs high pressure to fill'], fat: ['Thin, weak right wall', 'Islands of living muscle: circuits for VT'], gran: ['On the wiring: heart block', 'In the wall: VT'], disarray: ['Thick, stiff muscle', 'Uneven signals: risk of VT and VF'], scar: ['Scar carries no signal and does not squeeze', 'Signals must go around it'], spongy: ['Thin solid layer squeezes poorly', 'Clots can form in the pockets']}[k]).map((t, i) => [t, i ? PALE : YEL]), 14); vit(G, p, 680, 400, 302); G.title(p.title);
+      lbl(G, 300, 300, p.l1 || {amyloid: 'Misfolded protein between the cells', fat: 'Fat and scar replace muscle', gran: 'Granuloma: a nest of immune cells', disarray: 'Cells point in all directions', scar: 'Scar between the fibers', spongy: 'Deep pockets where blood stands still'}[k], 200, 540, G.k(1, 2)); if (k !== 'spongy') lbl(G, 500, 380, f > .5 ? 'Signal is delayed and broken up' : 'Signal spreads evenly', 520, 540, G.k(2, 3)); G.readout(680, 90, 302, (p.list || {amyloid: ['Thick on echo, small on EKG', 'Stiff wall: needs high pressure to fill'], fat: ['Thin, weak right wall', 'Islands of living muscle: circuits for VT'], gran: ['On the wiring: heart block', 'In the wall: VT'], disarray: ['Thick, stiff muscle', 'Uneven signals: risk of VT and VF'], scar: ['Scar carries no signal and does not squeeze', 'Signals must go around it'], spongy: ['Thin solid layer squeezes poorly', 'Clots can form in the pockets']}[k]).map((t, i) => [t, i ? PALE : YEL]), 14); vit(G, p, 680, 400, 302); G.title(p.title);
     };
 
     // ================================================================ coronary artery or graft in cross-section. p.k: plaque | lyse | graft | aneurysm | spasm ; p.from, p.to: how blocked

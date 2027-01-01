@@ -78,7 +78,7 @@ window.ORGAN_PARTS = {
 ]},
 
 'Conduction system': {aka:['Conduction system', 'SA node', 'AV node', 'Bundle of His', 'Purkinje fibers', 'Sinoatrial node', 'Atrioventricular node'], sum:'Specialized muscle cells that start each beat and spread it in order: SA node, atria, AV node, His bundle, bundle branches, Purkinje fibers.',
- pics:[['Purkinje fibers histology', 'purkinje fibers heart histology'], ['Normal ECG', 'normal sinus rhythm ECG']],
+ pics:[['Purkinje fibers histology', 'purkinje fibers heart histology'], ['Normal EKG', 'normal sinus rhythm EKG']],
  groups:[
  ['Pathway', [
   ['Sinoatrial node', 'Crescent of pacemaker cells at the junction of SVC and right atrium, under the epicardium.', 'Fires 60 to 100 times a minute (funny current If, then calcium spikes).', 'Sick sinus syndrome; supplied by the RCA in about 60%: inferior MI can cause sinus bradycardia. Ivabradine blocks If.'],

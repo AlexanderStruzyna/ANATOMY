@@ -53,7 +53,7 @@
 - Beryllium disease | Works with aerospace metal, electronics or dental alloys. Looks identical; needs a blood test.
 - Lung cancer | Older smoker, one-sided mass.
 = Biopsy through the bronchoscope: granulomas without a dead center, and no germs on stains and cultures.
-* Rule out TB and fungus before giving steroids. Get an ECG and an eye exam.
+* Rule out TB and fungus before giving steroids. Get an EKG and an eye exam.
 
 ## nodulel | A lung nodule found by chance
 @ lungs: nodule
@@ -181,7 +181,7 @@
 @ heart: orthohypo
 - Nerve failure (neurogenic) | Pressure falls, pulse rises less than 0.5 beats per mmHg. Parkinson disease, diabetes, amyloidosis.
 - !Bleeding or dehydration | Pulse rises strongly; black stools, vomiting, diuretics.
-- !Heart rhythm problem or aortic stenosis | Faints sitting or on effort, murmur, abnormal ECG.
+- !Heart rhythm problem or aortic stenosis | Faints sitting or on effort, murmur, abnormal EKG.
 - !Adrenal insufficiency | Weight loss, darker skin, low sodium, high potassium.
 - Drug effect | Alpha-blockers, nitrates, tricyclics, diuretics.
 - Inner ear dizziness (BPPV) | Spinning on rolling over in bed; pressure does not fall.
@@ -203,13 +203,13 @@
 ## carotids | Faints without warning in an older man
 @ heart: carsinus
 - Carotid sinus syndrome | Shaving, collar, head turning; massage gives a pause over 3 seconds WITH the symptoms.
-- !Heart block that comes and goes | Bundle branch block on the ECG, faints sitting or lying: loop recorder.
+- !Heart block that comes and goes | Bundle branch block on the EKG, faints sitting or lying: loop recorder.
 - !Ventricular tachycardia | Old heart attack, weak heart, palpitations first.
 - !Aortic stenosis | On effort, harsh murmur to the neck.
 - Orthostatic hypotension | Only on standing; measure it.
 - Seizure | Confused for minutes afterward, bitten side of the tongue.
 - Vasovagal faint | Warm, sick, sweaty first; young.
-= Carotid sinus massage with ECG and pressure recording, after listening for a bruit.
+= Carotid sinus massage with EKG and pressure recording, after listening for a bruit.
 * Not after a stroke or TIA in the last 3 months.
 
 ## bavdx | Click and murmur at a work physical
@@ -238,9 +238,9 @@
 
 ## cpvtdx | Healthy child who faints during exercise
 @ heart: cpvt
-- CPVT | Normal resting ECG and echo; two-way or polymorphic beats on the treadmill.
+- CPVT | Normal resting EKG and echo; two-way or polymorphic beats on the treadmill.
 - !Long QT syndrome (type 1) | Swimming too, but QTc is long at rest or in recovery.
-- !Hypertrophic cardiomyopathy | Murmur louder on standing, abnormal ECG and echo.
+- !Hypertrophic cardiomyopathy | Murmur louder on standing, abnormal EKG and echo.
 - !Abnormal coronary artery | Chest pain with effort; needs CT angiography.
 - !Arrhythmogenic cardiomyopathy | Inverted T in V1 to V3, enlarged right ventricle.
 - Epilepsy | Confused afterward, not tied to effort. An abnormal rhythm can cause jerks too.
@@ -261,14 +261,14 @@
 
 ## bluebaby | Blue newborn, lungs clear, oxygen does not help
 @ heart: triatresia
-- Tricuspid atresia | LEFT axis on the ECG, small right ventricle.
+- Tricuspid atresia | LEFT axis on the EKG, small right ventricle.
 - !Transposition of the great arteries | Very blue within hours, no murmur, narrow top of the heart on X-ray.
 - !Pulmonary atresia or critical stenosis | Blue as the duct closes, dark lungs on X-ray.
 - Tetralogy of Fallot | Harsh murmur, right axis, boot-shaped heart.
 - !Persistent pulmonary hypertension | Hand higher than foot, after a hard birth, some response to oxygen.
 - Methemoglobinemia | Chocolate-colored blood, SpO₂ about 85%, normal PaO2.
 = Hyperoxia test (PaO2 stays under 100 mmHg), then echo.
-* ECG axis: left and blue means tricuspid atresia until the echo says otherwise.
+* EKG axis: left and blue means tricuspid atresia until the echo says otherwise.
 
 ## ebsteind | Blue lips and a fast rhythm in a young adult
 @ heart: ebstein

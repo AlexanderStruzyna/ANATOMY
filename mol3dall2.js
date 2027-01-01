@@ -1,6 +1,6 @@
 // Real-structure 🧬 3D molecule scenes, batch 3 (template: mol3dtpl.js; structures: tools/mol3d/specs.py).
 // The labeled pocket amino acids are read from each structure (the residues closest to the bound drug), not typed by hand.
-import {drugScene, ION} from './mol3dtpl.js?v=260';
+import {drugScene, ION} from './mol3dtpl.js?v=1191';
 const PDB = (id, what) => `Real structure from the Protein Data Bank (${id}: ${what}). Scale: Å (a membrane is about 40 Å thick). Slowed hugely.`;
 const cellBase = {segment: 'pct', tj: false, capillary: false, mito: 14};
 const ENZ = (o) => drugScene({kind: 'enzyme', membrane: false, far: o.far ?? 190, near: o.near ?? 95, ...o});
@@ -20,7 +20,7 @@ const P2Y12 = MEM({id: 'p2y12', title: 'P2Y12 receptor: how clopidogrel and tica
     {role: 'zoom', t: 'Zoom out: the platelet', cap: 'ADP signal on: fibrinogen receptors (red) become sticky and granules release more ADP.', d: 'A platelet has no nucleus. ADP on <b>P2Y12</b> lowers cAMP, which releases the brake on activation: <b>GPIIb/IIIa</b> switches on, binds fibrinogen and links platelets together, and granules release more ADP and thromboxane to recruit others.'},
     {role: 'zoomdrug', t: 'The platelet on a P2Y12 blocker', cap: 'Receptor blocked: the amplification loop is cut.', d: 'The platelet can still stick to a wound, but the <b>ADP amplification loop</b> is cut. Aspirin blocks the other loop (thromboxane), which is why the two together work better and bleed more.'},
     {role: 'bed', t: 'At the bedside', d: 'Looking down into the ADP pocket with the blocker in place.', cl: 'Dual antiplatelet therapy (aspirin plus a P2Y12 blocker) after stents and acute coronary syndromes. <b>Clopidogrel</b> needs CYP2C19: poor metabolizers get less effect. <b>Prasugrel</b>: avoid with prior stroke or TIA. <b>Ticagrelor</b>: twice daily, can cause breathlessness and pauses. Hold before surgery: clopidogrel and ticagrelor 5 days, prasugrel 7. Bleeding: platelet transfusion works poorly while ticagrelor is still in the blood.'}],
-  cell: {...cellBase, mito: 6, vesicles: 14, vesCol: 0xc98be0, cellCol: 0xd9c08a, lumen: 'Blood plasma', markers: [{side: 'apical', col: 0xd0705a, n: 24, name: 'P2Y12 receptor'}, {side: 'apical', col: 0xe2506a, n: 30, name: 'GPIIb/IIIa (fibrinogen receptor)', drugHide: true}],
+  cell: {...cellBase, platelet: true, mito: 6, vesicles: 14, vesCol: 0xc98be0, cellCol: 0xd9c08a, lumen: 'Blood plasma', markers: [{side: 'apical', col: 0xd0705a, n: 24, name: 'P2Y12 receptor'}, {side: 'apical', col: 0xe2506a, n: 30, name: 'GPIIb/IIIa (fibrinogen receptor)', drugHide: true}],
     flows: [{col: 0xc98be0, r: 2, route: 'out', n: 14, name: 'ADP released', drugOff: true, speed: .08}]}});
 
 const M3R = MEM({id: 'm3r', title: 'M3 muscarinic receptor: how tiotropium and ipratropium open the airways (real structure)', scale: PDB('4U15', 'M3 muscarinic receptor (rat) with tiotropium'),

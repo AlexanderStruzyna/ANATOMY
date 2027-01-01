@@ -3,7 +3,7 @@ import {addTL} from './casestep.js?v=995';
 addTL({
   uraemic:[
     ["Months", "GFR under 10", "Urea, guanidines, indoxyl sulfate, p-cresyl sulfate and other retained solutes build up as clearance falls.", "They inflame serosal surfaces and poison neurons and platelets.", "lv:kidney", {bun:120, cr:9.8}],
-    ["Weeks", "Uremic pericarditis", "Fibrinous inflammation of the pericardium: pleuritic chest pain, a rub, but often no typical ECG changes because the myocardium is spared.", "Effusion can build up and tamponade (low BP, pulsus paradoxus, raised JVP).", "case", {bun:160, hr:104}],
+    ["Weeks", "Uremic pericarditis", "Fibrinous inflammation of the pericardium: pleuritic chest pain, a rub, but often no typical EKG changes because the myocardium is spared.", "Effusion can build up and tamponade (low BP, pulsus paradoxus, raised JVP).", "case", {bun:160, hr:104}],
     ["Days", "Encephalopathy and bleeding", "Confusion, asterixis, myoclonus; platelets do not stick (uremic platelet dysfunction) so mucosal bleeding is common.", "Seizures and coma if untreated.", null, {bun:170, hgb:8.4}],
     ["Treatment", "Dialysis", "Urgent dialysis (heparin-free or minimal heparin with pericarditis). DDAVP for bleeding before procedures. Echo for the effusion; drain if tamponade.", "Pericarditis and confusion usually settle within days of adequate dialysis.", "demo:hd", {bun:70}]],
   citrate:[
@@ -36,7 +36,7 @@ addTL({
   infarct:[
     ["Day 0", "Embolus", "A clot from the left atrium (AF) lodges in a segmental branch of the renal artery (end arteries: no collaterals).", "A wedge of cortex dies.", "case", null],
     ["Hours", "Flank pain", "Sudden flank pain, nausea, hematuria, sometimes fever. Often mistaken for a stone.", "LDH very high with near-normal transaminases; creatinine may rise a little.", "k:k_cortex", {cr:1.4}],
-    ["Diagnosis", "CT with contrast", "Wedge-shaped non-enhancing area with a rim of enhancing capsule (cortical rim sign).", "Look for the source: ECG, echo.", null, null],
+    ["Diagnosis", "CT with contrast", "Wedge-shaped non-enhancing area with a rim of enhancing capsule (cortical rim sign).", "Look for the source: EKG, echo.", null, null],
     ["Treatment", "Anticoagulate", "Anticoagulation; endovascular therapy only for main-artery occlusion seen early.", "The scar remains; prevent the next embolus.", null, null]],
   trauma:[
     ["Hour 0", "Blunt flank blow", "Deceleration and direct impact tear the kidney against the ribs and spine.", "Bleeding into the perirenal space, held by Gerota's fascia.", "case", {hgb:12.0}],

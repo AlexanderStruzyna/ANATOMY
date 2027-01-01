@@ -19,7 +19,7 @@
 2|Low sodium with a story|Recognize the runner, the beer drinker and the bleeding brain.|eah potomania csw
 2|Too little water|Calculate the water deficit, and find the missing hormone or the deaf kidney.|hyperna cdi lithium postobs
 # Calcium
-2|High and low calcium|Treat calcium by symptoms and ECG, and find the cancer, the tablets or the surgery behind it.|hypercal hypocal milkalk
+2|High and low calcium|Treat calcium by symptoms and EKG, and find the cancer, the tablets or the surgery behind it.|hypercal hypocal milkalk
 # Acid and base
 1|Acids that build up|Calculate the anion gap, expect the right carbon dioxide, and treat the cause.|dka lactic eudka
 3|Poisons that turn into acid|Recognize toxic alcohols and salicylate from the gap, and block the enzyme before the harm.|toxalc methanol salicyl

@@ -479,7 +479,7 @@
 ## paraeso | Chest pressure and breathlessness after meals
 @ digestive: paraeso
 - Paraesophageal hernia | Air-fluid level behind the heart, relief with belching, iron deficiency.
-- !Coronary disease | With exertion, risk factors: ECG and troponin first.
+- !Coronary disease | With exertion, risk factors: EKG and troponin first.
 - !Gastric volvulus | Sudden pain, retching with nothing up, tube will not pass.
 - Reflux from a sliding hernia | Heartburn leads, worse lying down.
 - Heart failure | Orthopnea, swelling, raised BNP.

@@ -797,7 +797,7 @@ const AX = {
     b += bshape(up) + `<g transform="translate(${f1(9 * k)} ${f1(2 * k)}) rotate(${f1(3 * k)} 95 102)">${bshape(lo)}${bshape('M90 182 L100 182 L98 196 L93 196Z')}</g>` + crack(zig(82, 101, 108, 101, 4, 1.5), k) + hema(102, 104, 14, 14, k, 3);
     if (k > 0.15) b += arrow(30, 100, f1(60 + 10 * k), 100, '#ff9a8a');
     b += lab(78, 60, 'Sternum', 'end') + lab(230, 140, 'Heart', 'middle', '#f3d7cf') + lab(250, 20, 'Ribs', 'middle', C.mute) + lab(8, 196, 'Front', 'start', C.mute) + (k > 0.4 ? lab(160, 196, 'Check for heart bruising', 'middle', '#ff9a8a') : '');
-    return {title:'Sternal fracture', cap0:'Side view of the breastbone with the heart directly behind it and the ribs curving back.', cap:'A direct blow to the front of the chest (steering wheel or seatbelt) breaks the body of the sternum and the lower piece can be pushed backward. Most heal with pain relief, but the same force can bruise the heart, so get an ECG and troponin and look for spine injury.', b};
+    return {title:'Sternal fracture', cap0:'Side view of the breastbone with the heart directly behind it and the ribs curving back.', cap:'A direct blow to the front of the chest (steering wheel or seatbelt) breaks the body of the sternum and the lower piece can be pushed backward. Most heal with pain relief, but the same force can bruise the heart, so get an EKG and troponin and look for spine injury.', b};
   },
   scapula(k) { // the shoulder blade from behind
     const BODY = 'M100 40 L214 32 Q232 34 236 50 L238 74 Q206 128 136 188 Q122 192 120 178 Q104 120 100 40Z';

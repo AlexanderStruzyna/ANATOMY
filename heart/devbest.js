@@ -5,7 +5,7 @@
 // along cannulas and drains to show which way blood or fluid runs.
 import {THREE, S, get, flyTo, project, applyVis} from './core.js?v=1041';
 import {OV} from './extras.js?v=1174';
-import {insertDevice, stopInsert, hasInsert} from './devins.js?v=1041';
+import {insertDevice, stopInsert, hasInsert} from './devins.js?v=1191';
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 const L = k => S.lmk?.[k] ? V(...S.lmk[k]) : V();
 const OVK = {impella:'imp'}; const obj = k => { const o = OV[OVK[k] || k]; return o?.isObject3D ? o : o?.g?.isObject3D ? o.g : null; };

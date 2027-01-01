@@ -4,10 +4,10 @@
 @ heart: normal
 - Musculoskeletal chest wall pain | Reproduced exactly by pressing on the chest, worse with movement.
 - GERD or esophageal spasm | Burning, related to meals or lying down, better with antacids; spasm can respond to nitroglycerin, so that response does not prove angina.
-- !Acute coronary syndrome | Exertional or rest pressure with ECG changes or a rising troponin; a normal first ECG does not exclude it.
+- !Acute coronary syndrome | Exertional or rest pressure with EKG changes or a rising troponin; a normal first EKG does not exclude it.
 - !Pulmonary embolism | Pleuritic pain, tachycardia, hypoxia, risk factors; Wells score and D-dimer or CTPA.
 - Anxiety or panic | Diagnosis only after dangerous causes are excluded; tingling, hyperventilation, recurrent spells.
-= Normal ECG, troponin, chest film and echo with a benign history; the heart model shows normal anatomy to compare against every other case.
+= Normal EKG, troponin, chest film and echo with a benign history; the heart model shows normal anatomy to compare against every other case.
 
 ## stemi | ST-elevation myocardial infarction
 @ heart: antstemi infstemi latstemi dewinter atypmi sgarb stentthromb
@@ -36,7 +36,7 @@
 - Type 1 MI (plaque rupture) | Ongoing pain after the trigger is fixed, regional wall motion abnormality, culprit lesion.
 - Myocarditis | No trigger, younger, MRI pattern.
 - Takotsubo | Apical ballooning and stress trigger.
-= Troponin rise and ischemic ECG during a clear trigger (GI bleed with hemoglobin falling, tachyarrhythmia, sepsis) that settles when the trigger is treated.
+= Troponin rise and ischemic EKG during a clear trigger (GI bleed with hemoglobin falling, tachyarrhythmia, sepsis) that settles when the trigger is treated.
 * Treat the cause: transfuse to a hemoglobin over 8 g/dL in active ischemia; do not start antiplatelets into an active bleed.
 
 ## cshock | Cardiogenic shock
@@ -108,7 +108,7 @@
 - Aortic stenosis | Murmur gets quieter with Valsalva and louder with squatting; HCM murmur does the opposite.
 - Athlete heart | Symmetric hypertrophy under 15 mm that regresses with detraining, normal diastolic function.
 - Hypertensive heart disease | Long-standing hypertension, concentric hypertrophy, no SAM.
-- Cardiac amyloidosis | Thick walls with low voltage ECG, speckled myocardium.
+- Cardiac amyloidosis | Thick walls with low voltage EKG, speckled myocardium.
 = Echo showing wall thickness 15 mm or more (often septal) with systolic anterior motion of the mitral valve and an LVOT gradient over 30 mm Hg (over 50 at rest or provoked = obstructive).
 * Treat hypotension with fluid and phenylephrine; inotropes and vasodilators make obstruction worse.
 
@@ -173,7 +173,7 @@
 - Atrial flutter | Saw-tooth waves, rate often exactly 150 (2:1 block).
 - AV nodal re-entry | Abrupt onset, regular at 150 to 250, P waves hidden or pseudo-r' in V1; adenosine stops it.
 - Multifocal atrial tachycardia | Three or more P wave shapes, irregular, in COPD; treat the lung disease.
-= 12-lead ECG during the rhythm, often clarified by vagal maneuvers or adenosine to slow the ventricular rate and reveal the atrial activity.
+= 12-lead EKG during the rhythm, often clarified by vagal maneuvers or adenosine to slow the ventricular rate and reveal the atrial activity.
 * Adenosine terminates re-entry through the AV node (AVNRT, orthodromic AVRT) but only unmasks flutter or atrial tachycardia.
 
 ## wpwaf | Pre-excited atrial fibrillation (WPW)
@@ -181,13 +181,13 @@
 - Polymorphic VT | Regular-ish and twisting rather than irregularly irregular with varying width.
 - AF with bundle branch block | Uniform wide QRS shape that does not change beat to beat.
 - Monomorphic VT | Regular, same morphology.
-= Irregular, very fast (often over 250), wide complexes of varying width in a patient with a delta wave on the baseline ECG.
+= Irregular, very fast (often over 250), wide complexes of varying width in a patient with a delta wave on the baseline EKG.
 * Never give AV nodal blockers (adenosine, verapamil, diltiazem, beta blockers, digoxin): they can cause VF. Use procainamide or cardioversion.
 
 ## vt | Ventricular tachycardia with a pulse
 @ heart: vtpulse lvaneur arvc sarcoid
 - SVT with aberrancy | Typical bundle branch block morphology and history of identical narrow-complex SVT; when unsure, treat as VT.
-- Pre-excited tachycardia | Delta waves on baseline ECG.
+- Pre-excited tachycardia | Delta waves on baseline EKG.
 - Hyperkalemia | Very wide sine-wave QRS with peaked T; potassium decides.
 - Pacemaker-mediated tachycardia | Paced complexes at the upper tracking rate; magnet stops it.
 = Wide QRS over 120 ms, regular, with AV dissociation, fusion or capture beats, or concordance in the chest leads, in a patient with structural heart disease.
@@ -202,10 +202,10 @@
 
 ## tdp | Torsades de pointes (long QT)
 @ heart: tdp lqt hypoca
-- Polymorphic VT from ischemia | Normal QT on the baseline ECG; treat ischemia.
+- Polymorphic VT from ischemia | Normal QT on the baseline EKG; treat ischemia.
 - VF | Disorganized without the twisting pattern.
 - Artifact | Movement or tremor on the monitor while the patient has a pulse and is talking.
-- Pre-excited atrial fibrillation (WPW) | Irregular, very fast wide complexes that vary in width without twisting; delta wave on the baseline ECG.
+- Pre-excited atrial fibrillation (WPW) | Irregular, very fast wide complexes that vary in width without twisting; delta wave on the baseline EKG.
 = Polymorphic VT twisting around the baseline in a patient with a long QTc (often over 500 ms) from drugs, low potassium, low magnesium, low calcium or a congenital channelopathy.
 * Unstable or pulseless torsades needs unsynchronized defibrillation first; IV magnesium 2 g is the add-on and prevents recurrence. Pacing or isoproterenol shortens the QT.
 
@@ -223,7 +223,7 @@
 - Hyperkalemia | Bradycardia with peaked T and wide QRS.
 - Hypothyroidism or hypothermia | Slow, cold, Osborn waves.
 - Increased vagal tone | Inferior MI, vomiting, intubation.
-= ECG classifies the block: Mobitz I has a lengthening PR then a dropped beat (usually at the AV node, benign); Mobitz II drops beats without PR change (below the node, needs pacing); complete heart block has P and QRS unrelated.
+= EKG classifies the block: Mobitz I has a lengthening PR then a dropped beat (usually at the AV node, benign); Mobitz II drops beats without PR change (below the node, needs pacing); complete heart block has P and QRS unrelated.
 
 ## pacer | Pacemaker malfunction
 @ heart: pacefail oversense undersense
@@ -238,11 +238,11 @@
 @ heart: hyperk hyperkarrest
 @ renal: hyperk esrdk spiroK
 @ blood: hyperk k_raas
-- Pseudohyperkalemia | Hemolyzed sample, tight tourniquet, very high white cells or platelets; repeat urgently while treating if ECG changes.
+- Pseudohyperkalemia | Hemolyzed sample, tight tourniquet, very high white cells or platelets; repeat urgently while treating if EKG changes.
 - STEMI | Peaked T waves can be hyperacute T waves; look for regional pattern and reciprocal change.
 - Ventricular tachycardia | Wide complex rhythm; potassium decides.
 - Digoxin or beta blocker toxicity | Bradycardia and block; potassium also rises with digoxin overdose.
-= Potassium over 6.5 mmol/L (or any level with ECG changes: peaked T, long PR, wide QRS, sine wave) from kidney failure, drugs (ACE inhibitors, spironolactone, trimethoprim), tissue breakdown or acidosis.
+= Potassium over 6.5 mmol/L (or any level with EKG changes: peaked T, long PR, wide QRS, sine wave) from kidney failure, drugs (ACE inhibitors, spironolactone, trimethoprim), tissue breakdown or acidosis.
 * Calcium first to stabilize the heart, then insulin with dextrose and albuterol to shift, then remove (diuretics, binders, dialysis).
 
 ## hypok | Hypokalemia
@@ -253,12 +253,12 @@
 - Long QT from drugs | U waves can mimic a long QT; potassium decides.
 - Periodic paralysis | Recurrent sudden weakness with low potassium from shift (thyrotoxic).
 - Hypercalcemia | Short QT rather than long.
-= Potassium under 3.5 mmol/L with ECG U waves, flat T and ectopy; urine potassium separates kidney loss (diuretics, aldosterone, magnesium deficiency) from GI loss.
+= Potassium under 3.5 mmol/L with EKG U waves, flat T and ectopy; urine potassium separates kidney loss (diuretics, aldosterone, magnesium deficiency) from GI loss.
 
 ## dissection | Acute aortic dissection
 @ heart: dissection typeb
 @ vascular: dissA dissB dissBc imh
-- !Acute coronary syndrome | ECG changes and troponin; dissection can cause a STEMI by occluding a coronary.
+- !Acute coronary syndrome | EKG changes and troponin; dissection can cause a STEMI by occluding a coronary.
 - !Pulmonary embolism | Hypoxia, RV strain, clot on CTPA.
 - Pericarditis | Positional pain, diffuse ST elevation; but dissection can cause hemopericardium.
 - Renal colic or AAA | Flank pain; dissection extending to the renal arteries mimics it.
@@ -268,7 +268,7 @@
 
 ## takotsubo | Takotsubo (stress) cardiomyopathy
 @ heart: takotsubo
-- !Anterior STEMI | Identical ECG and wall motion; only coronary angiography separates them.
+- !Anterior STEMI | Identical EKG and wall motion; only coronary angiography separates them.
 - Myocarditis | Viral illness, patchy late gadolinium enhancement on MRI.
 - Pheochromocytoma crisis | Catecholamine surge with paroxysmal hypertension; check metanephrines.
 - Neurogenic stunned myocardium | After SAH or brain injury.
@@ -318,7 +318,7 @@
 - Postoperative AF | Common on day 2 to 4.
 - Graft failure or ischemia | New ST changes, regional wall motion problem.
 - Low output from stunning | Low cardiac index with normal filling, needs inotropes.
-= Hemodynamic profile from the PA catheter, chest drains, ECG and echo identifies which of these is happening.
+= Hemodynamic profile from the PA catheter, chest drains, EKG and echo identifies which of these is happening.
 
 ## valve-thromb | Prosthetic valve thrombosis
 @ heart: pvt
@@ -382,11 +382,11 @@
 
 ## amyloid | Cardiac amyloidosis
 @ heart: amyloid
-- Hypertrophic cardiomyopathy | High voltage ECG with thick walls.
+- Hypertrophic cardiomyopathy | High voltage EKG with thick walls.
 - Hypertensive heart disease | High voltage and long hypertension history.
 - Constrictive pericarditis | Normal wall thickness.
 - Fabry disease | Younger, kidney and skin findings.
-= Thick ventricles with low ECG voltage, apical sparing strain pattern, positive technetium pyrophosphate scan (transthyretin) or free light chains with biopsy (AL).
+= Thick ventricles with low EKG voltage, apical sparing strain pattern, positive technetium pyrophosphate scan (transthyretin) or free light chains with biopsy (AL).
 
 ## contusion | Blunt cardiac injury
 @ heart: contusion
@@ -394,15 +394,15 @@
 - Tamponade | Effusion with chamber collapse.
 - Coronary dissection with MI | Regional ST elevation after trauma.
 - Tension pneumothorax | Absent breath sounds.
-= New arrhythmia or ECG change and raised troponin after chest trauma; a normal ECG and troponin effectively rule it out.
+= New arrhythmia or EKG change and raised troponin after chest trauma; a normal EKG and troponin effectively rule it out.
 
 ## cocaine | Cocaine chest pain
 @ heart: cocaine
 - !Aortic dissection | Cocaine raises the risk; check BP in both arms.
 - Acute MI from thrombosis | Persistent ST elevation; go to the cath lab.
 - Pneumothorax or pneumomediastinum | From inhaling deeply.
-- Sympathomimetic toxidrome alone | Hypertension, agitation, hyperthermia, normal ECG.
-= Chest pain after cocaine use with transient ECG changes from vasospasm; give benzodiazepines, nitrates and aspirin, and avoid pure beta blockers.
+- Sympathomimetic toxidrome alone | Hypertension, agitation, hyperthermia, normal EKG.
+= Chest pain after cocaine use with transient EKG changes from vasospasm; give benzodiazepines, nitrates and aspirin, and avoid pure beta blockers.
 
 ## rosc | After return of spontaneous circulation
 @ heart: rosc
@@ -468,12 +468,12 @@
 
 ## syncope | Syncope
 @ heart: vasovagal
-- !Arrhythmia | Syncope during exertion or lying down, palpitations, structural heart disease, abnormal ECG.
+- !Arrhythmia | Syncope during exertion or lying down, palpitations, structural heart disease, abnormal EKG.
 - Orthostatic hypotension | On standing, drugs, dehydration; BP falls 20 systolic.
 - Seizure | Tongue bite, prolonged confusion, head turning.
 - !Outflow obstruction | Aortic stenosis or HCM, syncope on exertion.
 - PE | Syncope with breathlessness and hypoxia.
-= A clear trigger (pain, blood, standing), prodrome of warmth and nausea, quick full recovery and a normal ECG.
+= A clear trigger (pain, blood, standing), prodrome of warmth and nausea, quick full recovery and a normal EKG.
 
 ## ectopy | Frequent ventricular ectopy
 @ heart: bigeminy

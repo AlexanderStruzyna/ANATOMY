@@ -219,7 +219,7 @@
 
 ## drowning | Drowning
 @ lungs: drowning
-- Cardiac arrhythmia causing the drowning | Long QT (type 1 is triggered by swimming) or other arrhythmia caused the drowning; check the ECG.
+- Cardiac arrhythmia causing the drowning | Long QT (type 1 is triggered by swimming) or other arrhythmia caused the drowning; check the EKG.
 - Cervical spine injury | Diving into shallow water: protect the neck and image it.
 - Hypothermia | Cold water lowers core temperature; rewarm before deciding outcome.
 - Seizure | Known epilepsy or a seizure seen in the water.
@@ -291,7 +291,7 @@
 ## boerhaave | Esophageal rupture (Boerhaave)
 @ lungs: boerhaave
 @ digestive: boerh
-- !Myocardial infarction | ECG changes and troponin.
+- !Myocardial infarction | EKG changes and troponin.
 - !Aortic dissection | Pulse deficits, flap on CT.
 - Perforated peptic ulcer | Free air under the diaphragm.
 - Pancreatitis | High lipase with epigastric pain; no air in the mediastinum.

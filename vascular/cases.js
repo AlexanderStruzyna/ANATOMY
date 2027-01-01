@@ -1,6 +1,6 @@
-import {MORE} from './cases2.js?v=1032';
-import {MORE4} from './cases4.js?v=1036';
-import {MORE5} from './cases5.js?v=1032';
+import {MORE} from './cases2.js?v=1191';
+import {MORE4} from './cases4.js?v=1191';
+import {MORE5} from './cases5.js?v=1191';
 import {MORE6} from './cases6.js?v=1036';
 import {MORE7} from './cases7.js?v=995';
 // ICU vascular cases. Each case sets the vital signs (v), lesions on named vessels (les), body-wide
@@ -19,7 +19,7 @@ export const CASES = [
     les:[{t:'dissect', dir:[-0.8, 0.3, 0.5], v:'asc', u:0.514, len:6, s:1.35, flow:0.95}, {t:'dissect', dir:[0, 1, -0.2], v:'arch', u:0.5, len:9, s:1.25, flow:0.9}, {t:'dissect', dir:[0.9, 0, -0.35], v:'desc', u:0.35, len:24, s:1.18, flow:0.85}, {t:'dissect', short:1, dir:[0, 0.4, -0.9], v:'sub_L', u:0.25, len:2, flow:0.55}],
     view:'aorta', hl:['asc', 'arch', 'desc'],
     find:['Pain maximal at onset, tearing, radiating to the back', 'Pulse and BP difference between the arms (left weaker: the flap covers the left subclavian)', 'Aortic regurgitation murmur (tear reaches the valve)', 'Watch for tamponade (muffled sounds, pulsus paradoxus), stroke, limb, bowel or kidney ischemia'],
-    dx:['CT angiogram: intimal flap from the ascending aorta through the arch into the descending aorta (Stanford A, DeBakey I)', 'Bedside echo: dilated root, flap, aortic regurgitation, pericardial effusion', 'ECG: may mimic STEMI if the flap covers the right coronary ostium; giving lytics would be catastrophic'],
+    dx:['CT angiogram: intimal flap from the ascending aorta through the arch into the descending aorta (Stanford A, DeBakey I)', 'Bedside echo: dilated root, flap, aortic regurgitation, pericardial effusion', 'EKG: may mimic STEMI if the flap covers the right coronary ostium; giving lytics would be catastrophic'],
     mgmt:['Opioid analgesia', 'IV beta-blocker first: heart rate 60 to 80', 'Then a vasodilator: systolic 100–120 mmHg', 'Emergency cardiothoracic surgery (without it, about 1 in 4 die within 48 hours)', 'No anticoagulation or thrombolysis'],
     pearl:'Beta-blocker before vasodilator: a vasodilator alone causes reflex tachycardia and more shear on the flap.',
     tx:{steps:[['abc'], ['opioid'], ['esmolol'], ['vasodil'], ['ctA', 'echo'], ['surgA']], harm:{heparin:'Anticoagulation extends the false lumen and risks fatal bleeding.', tpa:'Thrombolysis in dissection is often fatal (rupture, tamponade).', vasodil_first:'Vasodilator before the beta-blocker: reflex tachycardia increases shear on the flap.', fluids:'Aggressive fluid raises the BP and shear (unless tamponade or rupture).', tevar:'Type A needs open surgery: the ascending aorta can not be covered by TEVAR.'}}},
@@ -92,7 +92,7 @@ export const CASES = [
     les:[{t:'occl', v:'pop_R', u:0.82, len:2, sev:1, coll:0.06}],
     view:'legR', hl:['pop_R', 'sfa_R'],
     find:['The 6 Ps: pain, pallor, pulselessness, poikilothermia (cold), paresthesia, paralysis (late = muscle dying)', 'Embolus lodges at bifurcations (femoral, popliteal); sudden onset without previous claudication', 'Rutherford IIa here (numb toes only, no weakness): the leg can be saved if it is opened promptly. Numbness above the toes or any weakness makes it IIb: open it immediately'],
-    dx:['ECG: atrial fibrillation', 'Hand-held Doppler: no arterial signal at the ankle', 'CT angiogram or angiography in the OR'],
+    dx:['EKG: atrial fibrillation', 'Hand-held Doppler: no arterial signal at the ankle', 'CT angiogram or angiography in the OR'],
     mgmt:['IV heparin bolus and infusion immediately', 'Analgesia; keep the leg level and warm, never elevated', 'Embolectomy or catheter thrombectomy within 6 hours', 'After reperfusion watch for compartment syndrome, hyperkalemia, myoglobinuria'],
     pearl:'Paralysis and complete sensory loss mean muscle is dying: minutes count.',
     tx:{steps:[['doppler'], ['heparin'], ['opioid', 'rewarm'], ['ctA', 'ecg'], ['embolect']], harm:{elevate:'Elevating an ischemic limb lowers its perfusion pressure further.', tpa:'Systemic lysis has no role in acute limb ischemia; catheter-directed lysis is for some thromboses in viable limbs.', amput:'The limb is still salvageable (Rutherford IIa).', cilostazol:'Too slow: this is an emergency.'}}},
@@ -177,7 +177,7 @@ export const CASES = [
     les:[{t:'occl', v:'brach_L', u:0.88, len:2, sev:1, coll:0.18}],
     view:'armL', hl:['brach_L', 'rad_L', 'uln_L'],
     find:['Emboli often lodge at the brachial bifurcation', 'The arm has good collaterals around the elbow, so limb loss is rarer than in the leg'],
-    dx:['ECG: AF; Doppler: no signal at the wrist'],
+    dx:['EKG: AF; Doppler: no signal at the wrist'],
     mgmt:['Heparin, then brachial embolectomy under local anesthetic', 'Long-term anticoagulation'],
     pearl:'Do not take the BP or put a line in the ischemic arm.',
     tx:{steps:[['doppler', 'ecg'], ['heparin'], ['embolect'], ['lmwh']], harm:{elevate:'Lowers perfusion.'}}},
@@ -429,7 +429,7 @@ export const CASES = [
     cor:[1, 0.08, 0.9], glob:{perf:0.55, constrict:1, veinFull:1}, shock:{mottle:0.6, pale:0.4},
     view:'chest', hl:['asc'],
     find:['Cold and wet: narrow pulse pressure, vasoconstriction, high filling pressures', 'Pulmonary edema, raised JVP, oliguria, confusion', 'LAD territory (anterior wall) shown dusky on the heart'],
-    dx:['ECG: ST elevation V1–V5', 'Echo: anterior akinesis, EF 20%; exclude mechanical complications (VSD, papillary rupture)'],
+    dx:['EKG: ST elevation V1–V5', 'Echo: anterior akinesis, EF 20%; exclude mechanical complications (VSD, papillary rupture)'],
     mgmt:['Emergency PCI of the culprit artery', 'Norepinephrine for BP, then inotrope (dobutamine) for perfusion', 'Mechanical support (Impella, VA-ECMO) in selected patients; IABP has limited benefit'],
     pearl:'Fluid boluses do not help a wet patient; volume is not the problem.',
     tx:{steps:[['ecg'], ['echo'], ['norepi'], ['pci'], ['dobut'], ['ecmo', 'iabp']], harm:{fluids:'The patient is already wet: more fluid worsens pulmonary edema.', esmolol:'Beta-blockers in cardiogenic shock can cause collapse.', vasodil:'Vasodilators drop an already low BP.'}}},

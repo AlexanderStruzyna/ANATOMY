@@ -1,5 +1,5 @@
 // Step by step for the cases in scen6.js: which picture explains each case, the text beside it, how the 3D heart shows it,
-// and the drawings. walkheart.js reads window.HEART6: m = mechanism per case, stage = 3D view, pat = ECG, chd = cases that
+// and the drawings. walkheart.js reads window.HEART6: m = mechanism per case, stage = 3D view, pat = EKG, chd = cases that
 // use the heart-defect drawing, anims = the extra drawings.
 (() => {
   'use strict';
@@ -168,7 +168,7 @@
       const ad = p.mode === 'lcsd' ? f : 1; c.fillStyle = '#7a8ae0'; R(c, 90, 104, 46, 56, 14); c.fill(); if (ad > .05) G.flow(Math.round(7 * ad), 9, u => [30 + 80 * u, 40 + 60 * u], .3, (x, y) => G.dot(x, y, 7, '#ff7a3a', 8)); if (p.mode === 'bb') { const q = G.k(.6, 1.8); G.dot(113, 60 + 40 * q, 15, '#5fe0ff', 8); lbl(G, 113, 100, 'Beta-blocker sits on the receptor', 260, 60, q); } else lbl(G, 113, 110, p.mode === 'lcsd' ? 'Nerves cut: little norepinephrine' : 'Epinephrine fills the store', 270, 60, G.k(.8, 1.6));
       c.fillStyle = '#4ac0a0'; R(c, 330, 106, 50, 54, 14); c.fill(); if (leak > .2) { G.flow(4, 4, u => [355, 200 - 110 * u], .5, (x, y) => G.ion(x, y, 'Ca', '#9aff7a', 9)); G.flow(6, 7, u => [368 + 6 * Math.sin(u * 9), 90 + 110 * u], .5, (x, y) => G.ion(x, y, 'Na', '#ffd34a', 9)); } G.text(355, 184, 'Exchanger', {fs: 13, col: '#a8f0dc'});
       c.fillStyle = '#ffd34a'; R(c, 490, 106, 46, 54, 14); c.fill(); if (p.mode === 'flec') { G.dot(513, 128, 15 * G.k(.6, 1.6), '#ff5ad1', 8); lbl(G, 513, 128, 'Flecainide plugs the sodium channel', 500, 60, G.k(1, 2)); } G.text(513, 184, 'Na channel', {fs: 13, col: '#ffe9a0'});
-      // voltage and ECG
+      // voltage and EKG
       const x0 = 640; G.text(x0 + 165, 96, 'Voltage of one cell', {fs: 14, col: '#cfe0ec'}); G.wave(x0, 210, 330, 90, u => { const q = (u * 2 + G.t * .3) % 1, a = q < .03 ? q / .03 : q < .35 ? 1 - .25 * (q / .35) : q < .45 ? .75 * (1 - (q - .35) / .1) : 0, d = q > .55 && q < .8 ? Math.sin((q - .55) / .25 * Math.PI) * .42 * leak : 0; return a + d; }, '#ffd34a', 3); if (leak > .5) lbl(G, x0 + 105, 192, 'Late bump: can fire an extra beat', x0 + 165, 260, G.k(2, 3));
       G.wave(x0, 380, 330, 90, ecgFn(leak > .5 ? 'bidir' : 'nsr', leak > .5 ? 180 : 70, G), '#5fe08a', 2.5); G.text(x0 + 165, 450, leak > .5 ? 'Bidirectional VT: every beat flips' : 'Normal beats', {fs: 15, w: 700, col: leak > .5 ? '#ff9a8a' : '#a8f0c0'});
       G.title(p.title || {open: 'CPVT: with epinephrine, a faulty gate leaks calcium between beats and sets off extra beats', bb: 'Beta-blocker: epinephrine cannot overfill the store, so the leak stops', flec: 'Flecainide: a leak can no longer turn into a beat', lcsd: 'Cutting the left sympathetic nerves: the heart is no longer flooded with norepinephrine'}[p.mode]);

@@ -52,7 +52,7 @@
 - Panic attacks with generalized anxiety | Peak in 10 minutes, tingling, worry between attacks, normal tests.
 - !Supraventricular tachycardia | Switches on and off like a light, regular, often over 150 a minute.
 - !Pulmonary embolism | Short of breath that stays, low oxygen, risk factors, painful leg.
-- !Acute coronary syndrome | With exertion, risk factors, ECG changes, troponin.
+- !Acute coronary syndrome | With exertion, risk factors, EKG changes, troponin.
 - Overactive thyroid | Weight loss, tremor, low TSH.
 - Low glucose | Sweaty and hungry, on insulin or a sulfonylurea; better with sugar.
 - Pheochromocytoma | Headache, sweating, very high blood pressure in spells.
@@ -90,7 +90,7 @@
 - !Adrenal insufficiency | Dark skin, low sodium, HIGH potassium, low blood pressure.
 - !Diabetes type 1 | Weight loss with thirst and a high glucose. With skipped insulin: a dangerous eating disorder.
 - Celiac or Crohn disease | Diarrhea, belly pain, iron lack; wants to eat.
-- !Heart block | Pulse does not follow activity; ECG.
+- !Heart block | Pulse does not follow activity; EKG.
 - Overactive thyroid | Weight loss with a FAST pulse.
 = Weight loss with fear of gaining, a slow pulse and low temperature.
 * Normal blood tests do not mean she is safe.
@@ -214,7 +214,7 @@
 - Absence seizures | Child, seconds, no confusion afterward.
 - Functional seizures | Eyes shut, long, waxing and waning, side-to-side shaking.
 - Panic attack | Awake, 10 to 20 minutes, remembers everything.
-- !Fainting or heart rhythm problem | Pale, on standing or exertion, back within seconds; ECG.
+- !Fainting or heart rhythm problem | Pale, on standing or exertion, back within seconds; EKG.
 - !Autoimmune encephalitis | New seizures with memory loss or face and arm jerks over weeks.
 - Low glucose | On insulin; sweaty.
 = A phone video plus an EEG with sharp waves.

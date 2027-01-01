@@ -1,7 +1,7 @@
 ## lmain | Left main ischemia: ST depression with ST elevation in aVR
 @ heart: lmain
 - !Aortic dissection | Tearing pain to the back, unequal arm pressures, wide mediastinum: CT angiography before heparin.
-- Severe anemia or shock from bleeding | Same ECG with open arteries: check hemoglobin and treat the cause.
+- Severe anemia or shock from bleeding | Same EKG with open arteries: check hemoglobin and treat the cause.
 - Severe aortic stenosis | Late-peaking murmur and slow carotid pulse; echo shows the valve.
 - Fast AF or SVT | ST depression clears once the rate is controlled.
 = ST depression in six or more leads with ST elevation in aVR during pain: treat as left main or three-vessel disease until the angiogram says otherwise.
@@ -10,7 +10,7 @@
 @ heart: prinz
 - !STEMI | ST elevation that stays after nitroglycerin: go to the cath lab.
 - Pericarditis | Pain that changes with position, ST elevation in most leads with PR depression, no change with nitroglycerin.
-- Esophageal spasm | Can also ease with nitroglycerin, but the ECG during pain is normal.
+- Esophageal spasm | Can also ease with nitroglycerin, but the EKG during pain is normal.
 - Cocaine or stimulant use | Same spasm with a trigger: ask and test.
 - Microvascular angina | Pain with exertion, no ST elevation, no spasm of the large artery on testing.
 = ST elevation in pain that disappears with nitroglycerin, open arteries on angiography and spasm with acetylcholine.
@@ -81,7 +81,7 @@
 - Myasthenia gravis alone | Droopy lids without raised troponin I or heart block.
 - Viral myocarditis | Recent infection, no immunotherapy.
 - Lyme carditis | Heart block in a young person after a tick bite, normal CK.
-- Statin myopathy | High CK, normal troponin I and ECG.
+- Statin myopathy | High CK, normal troponin I and EKG.
 = Recent checkpoint inhibitor, high troponin and CK, new conduction disease; MRI or biopsy confirms it.
 
 ## gcm | Giant cell myocarditis
@@ -99,7 +99,7 @@
 - Dilated cardiomyopathy | Ridges are present but the ratio is under 2.
 - Apical hypertrophic cardiomyopathy | Spade-shaped cavity, giant inverted T waves, thick solid muscle.
 - Clot at the apex after a heart attack | Thin scar in one artery territory.
-- Normal extra ridges | Athlete or pregnancy with normal function and ECG.
+- Normal extra ridges | Athlete or pregnancy with normal function and EKG.
 = Spongy layer over 2.3 times the solid layer on MRI, WITH weak function, scar, clot or family history.
 
 ## hemochrom | Iron overload cardiomyopathy
@@ -133,7 +133,7 @@
 - Transplant coronary disease | Usually after the first year; narrowed arteries on angiography, no pain.
 - Antibody-mediated rejection | C4d on biopsy, donor-specific antibodies, shock out of proportion.
 - Tamponade | Effusion with paradoxical pulse.
-- Atrial flutter | ECG; itself a reason to look for rejection.
+- Atrial flutter | EKG; itself a reason to look for rejection.
 = Biopsy with T cells and muscle damage (grade 2R or 3R) with a low tacrolimus level.
 
 ## lflgas | Low-flow, low-gradient aortic stenosis
@@ -159,7 +159,7 @@
 - Antidromic WPW tachycardia | Delta wave at rest.
 - VT from an old heart attack | Older patient with scar and a weak ventricle.
 - Brugada syndrome | Coved ST in V1 and V2, events at rest or with fever.
-= Left bundle shape with tall upright II, III and aVF in a person with a normal resting ECG and a normal MRI.
+= Left bundle shape with tall upright II, III and aVF in a person with a normal resting EKG and a normal MRI.
 
 ## fascvt | Posterior fascicular VT
 @ heart: fascvt

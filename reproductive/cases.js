@@ -7,10 +7,10 @@ const POUCH = [0, 81.0, 5.9], R_TUBE = [-4.4, 87.3, 9.3], L_TUBE = [4.4, 87.3, 9
 const blood = (r = [2.2, 1.6, 1.4], at = POUCH) => ({t:'blood', at, r, n:'Blood in the pelvis (hemoperitoneum)'});
 const vagBleed = (rate = 1, n = 'Vaginal bleeding') => ({t:'stream', at:[0, 72.6, 11.4], dir:[0, -1, 0.35], len:7, rate, n});
 import {MORE} from './cases2.js?v=1112';
-import {MORE3} from './cases3.js?v=1112';
+import {MORE3} from './cases3.js?v=1191';
 import {MORE4} from './cases4.js?v=1112';
 import {MORE5} from './cases5.js?v=1112';
-import {MORE6} from './cases6.js?v=1112';
+import {MORE6} from './cases6.js?v=1191';
 export const GROUPS = ['Obstetric emergencies', 'Pregnancy and labor', 'Early pregnancy', 'Gynecology', 'Infections', 'Breast', 'Male and urology', 'Hormones and fertility', 'Development and sex differences', 'Transgender and gender-diverse health'];
 export const CASES = [
   // ======================= obstetric emergencies =======================

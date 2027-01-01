@@ -71,7 +71,7 @@
 @ blood: pancreatitis
 - !Perforated ulcer | Free air, sudden board-like rigidity.
 - !Mesenteric ischemia | Pain out of proportion, lactate; lipase can rise mildly.
-- !Ruptured AAA or inferior MI | Back pain or ECG changes.
+- !Ruptured AAA or inferior MI | Back pain or EKG changes.
 - Cholecystitis or cholangitis | Ultrasound shows the gallbladder disease.
 - Diabetic ketoacidosis | Abdominal pain with high glucose; lipase can rise without pancreatitis.
 = Two of three: typical epigastric pain to the back, lipase over 3 times normal, imaging findings. Then find the cause: gallstones (ALT over 150 suggests), alcohol, triglycerides over 1000 mg/dL, calcium, drugs, ERCP.
@@ -123,7 +123,7 @@
 ## perf | Perforated viscus
 @ digestive: perf coloperf leak bileleak
 - !Pancreatitis | Lipase high, no free air.
-- !Myocardial infarction | Epigastric pain with ECG change.
+- !Myocardial infarction | Epigastric pain with EKG change.
 - Normal postoperative free air | Can last 1 to 2 weeks after surgery; a leak shows fluid, contrast leak and clinical worsening.
 - Bile leak | After cholecystectomy, biloma on ultrasound.
 = Sudden severe pain with peritonism and free air on upright chest film or CT.

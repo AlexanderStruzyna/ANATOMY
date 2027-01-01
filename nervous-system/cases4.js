@@ -6,7 +6,7 @@
 // Kattah 2009 (HINTS), ISNCSCI 2019. Simplified for teaching.
 
 export const TX4 = {
-  abdo:'Rule out cardiac and abdominal causes first: examination, ECG, troponin, lipase, liver tests; CT if indicated', glucC:'Optimize diabetes control (HbA1c); foot and eye checks',
+  abdo:'Rule out cardiac and abdominal causes first: examination, EKG, troponin, lipase, liver tests; CT if indicated', glucC:'Optimize diabetes control (HbA1c); foot and eye checks',
   mriAx:'MRI brain and whole spine with gadolinium (before any lumbar puncture)', onc:'Oncology: radiotherapy to symptomatic sites and systemic or intrathecal treatment',
   neuroS:'Neurosurgical referral for complete (en bloc) resection', syph:'Serum treponemal test, then CSF VDRL, cell count and protein; HIV test',
   penG:'IV aqueous penicillin G 18 to 24 million units a day for 10 to 14 days', htlv:'HTLV-1 antibodies in blood and CSF, plus B12, copper, syphilis and HIV screen',

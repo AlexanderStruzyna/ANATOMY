@@ -2,7 +2,7 @@
 // febrile UTI in a toddler with reflux, normal anion gap acidosis, tenofovir Fanconi syndrome, CKD mineral bone disease,
 // stress incontinence, magnesium toxicity in pre-eclampsia, methanol, a falsely high potassium, Wilms tumour).
 // Same format as cases.js; appended to CASES. Next-step timelines are built automatically for these cases.
-import {CASES} from './cases.js?v=1036';
+import {CASES} from './cases.js?v=1191';
 CASES.push(
   {id:'cystitis', g:'Infection', n:'Burning and frequency in a young woman: uncomplicated cystitis', sum:'Lower UTI with no fever or flank pain: short antibiotic course, no imaging.',
     story:'24-year-old woman (police dispatcher), sexually active, 2 days of burning on passing urine, frequency, urgency and suprapubic discomfort. No fever, no flank pain, no vaginal discharge. Not pregnant.',
@@ -85,14 +85,14 @@ CASES.push(
     tx:{steps:[['abg'], ['osmgap'], ['fomepizole'], ['hd']], harm:{ns:'Fluids alone do not remove the toxin.'}}},
 
   {id:'pseudok', g:'Potassium', n:'Potassium 6.9 in a well patient: pseudohyperkalemia', sum:'A hemolyzed sample (and a very high white count) can fake hyperkalemia.',
-    story:'72-year-old woman (retired professor) with chronic lymphocytic leukemia (white count 210) feels well at a clinic visit. The sample took a long time to collect through a small needle and was sent by tube. Potassium 6.9; ECG normal. Repeat on a heparinized blood gas sample: 4.3.',
+    story:'72-year-old woman (retired professor) with chronic lymphocytic leukemia (white count 210) feels well at a clinic visit. The sample took a long time to collect through a small needle and was sent by tube. Potassium 6.9; EKG normal. Repeat on a heparinized blood gas sample: 4.3.',
     v:{hr:74, sbp:132, dbp:78}, lab:{k:6.9, cr:0.9, wbc:210, na:139, hco3:25}, p:{gfrT:1, dx:'normal'},
     vis:{kid:{side:'both'}}, level:'body', focus:'kidR', img:'',
-    find:['Potassium leaks out of cells after the blood is taken: hemolysis (small needles, tourniquet with fist clenching, pneumatic tubes), delayed processing, very high white cells or platelets', 'The ECG and clinical picture do not match the number', 'Fragile leukemia cells break in tube transport and clotting releases potassium in serum samples'],
-    dx:['Repeat promptly: a non-hemolyzed sample, ideally a whole-blood (blood gas) sample walked to the lab', 'ECG: if it shows hyperkalemia changes, treat first and ask questions later'],
-    mgmt:['No treatment if the repeat is normal and the ECG is normal', 'Ask the lab to flag hemolysis; use plasma rather than serum for very high white counts'],
-    pearl:'Treat the patient and the ECG, but never give insulin and dextrose to a number you have not confirmed in a well patient with a normal ECG.',
-    tx:{steps:[['ecg'], ['abg']], harm:{insdex:'Treating a false potassium causes hypoglycemia.', binder:'Not needed for a false result.', calcium:'Not indicated with a normal ECG and a false result.'}}},
+    find:['Potassium leaks out of cells after the blood is taken: hemolysis (small needles, tourniquet with fist clenching, pneumatic tubes), delayed processing, very high white cells or platelets', 'The EKG and clinical picture do not match the number', 'Fragile leukemia cells break in tube transport and clotting releases potassium in serum samples'],
+    dx:['Repeat promptly: a non-hemolyzed sample, ideally a whole-blood (blood gas) sample walked to the lab', 'EKG: if it shows hyperkalemia changes, treat first and ask questions later'],
+    mgmt:['No treatment if the repeat is normal and the EKG is normal', 'Ask the lab to flag hemolysis; use plasma rather than serum for very high white counts'],
+    pearl:'Treat the patient and the EKG, but never give insulin and dextrose to a number you have not confirmed in a well patient with a normal EKG.',
+    tx:{steps:[['ecg'], ['abg']], harm:{insdex:'Treating a false potassium causes hypoglycemia.', binder:'Not needed for a false result.', calcium:'Not indicated with a normal EKG and a false result.'}}},
 
   {id:'wilms', g:'Vascular and trauma', n:'A smooth tummy lump found at bath time: Wilms tumor', sum:'A 3-year-old with a painless abdominal mass that does not cross the midline.',
     story:'3-year-old boy, well and playing. His mother felt a firm, smooth lump in the left side of his tummy while bathing him. No fever. Blood pressure 118/76 (high for his age). Microscopic hematuria.',
