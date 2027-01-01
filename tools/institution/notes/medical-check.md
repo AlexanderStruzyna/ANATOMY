@@ -813,3 +813,15 @@ No clinician has reviewed these pages. Points without a source that was read:
 - First 12 leads: ST depression of 1.5 to 2 mm in I, II and V4 to V6, ST elevation of 1.4 mm in aVR. The size was chosen for the lesson, the story only says V4 to V6.
 - Ultrasound for parents, brothers and sisters: advice of one report of five families (2008).
 - "Any pressure or faint during hard effort: no sport until somebody has seen where the heart arteries begin": stricter than some guidelines, which leave the choice of the picture to the specialist.
+
+## heart:alcapa (baby whose left heart artery starts at the lung artery), PR 739, 2027-01-01
+- Goal for his oxygen saturation "92 to 95%, no extra oxygen above that": the case data only say "low 90s". The range is ours.
+- Limits for the night before surgery (mean arterial pressure at 50 mmHg or above, call below 45, fluid 5 mL per kg at most) are common practice in heart centers and have no source in the lesson.
+- "If the mean lung artery pressure fell to 23, the step would be 28 mmHg" is an example, not a measured value.
+- Milrinone without a loading dose, and 0.5 micrograms per kg and minute: small trial of 1998 after heart surgery. The US label does not establish safety in children.
+- Furosemide 1 mg per kg for the first dose is the label. Many teams start with 0.5 mg per kg in such a baby.
+- "Usual milk has about 20 kcal in an ounce" is written without a source.
+- Lifting rule after the operation (six weeks, never under the arms) is common practice and has no source.
+- The body surface of 0.28 and 0.47 square meters was worked out from 4.9 kg and 57 cm, and 10.1 kg and 77 cm.
+- Values for the days after the operation and for one year later come from the simulator.
+

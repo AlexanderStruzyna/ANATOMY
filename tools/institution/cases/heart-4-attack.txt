@@ -3719,6 +3719,328 @@ how: "17 years old, cardiac arrest in ventricular fibrillation ten steps behind 
 how: Pressure or a faint <b>during</b> hard effort is the heart until it is proven otherwise, at any age ; An EKG at rest, a normal exercise test and a clean physical do not clear such an artery ; Ask of every ultrasound after a collapse: were both openings seen? ; A CT shows the pocket, the mouth, the bend and the tunnel ; The left artery in the wrong pocket is repaired before sport, and the right one is often only watched ; Medicine slows the pulse, but only the surgeon widens the mouth ; After the repair the heart is tested at full effort, and a new symptom starts the search again ; The best protection for all others is a team that can press and a box that is near
 You can practice his case in <a href="/heart/?case=aaoca" target="_blank" rel="noopener">the heart simulator</a>. Compare him with <a href="case.html?guide=heart:commotio" target="_blank" rel="noopener">the boy who was hit by a baseball</a> and <a href="case.html?guide=heart:cpvt" target="_blank" rel="noopener">the girl whose heart breaks its rhythm when she runs</a>: three young people who fell at sport, and three different causes.
 
+=== heart:alcapa | 45
+
+# The screaming feeds
+@patient
+
+## Drinking is his hill | g0=His heart, 3D
+A baby of ten weeks cannot walk, climb or carry anything. But six to eight times a day he does hard work: he drinks. He sucks, swallows and breathes in turn, his whole body helps, and his heart beats faster. What a hill is for an adult, a bottle is for him.
+Now read his story again with this in mind. He begins to drink and is fine. After a minute he turns pale and sweats, pulls up his knees and screams. Then he stops, and a little later he sleeps, worn out. An adult would say: "When I walk uphill, a pressure comes into my chest, and when I stop, it goes." He says the same thing in the only way he has.
+table: Watch for | Colic | His attacks
+row: When | Mostly in the evening, with or without food | Only while he drinks, after a minute
+row: His skin | Red from screaming | Pale and wet
+row: Afterward | Wide awake, or calm and content | Asleep from exhaustion
+row: His weight | Goes up as it should | Stands still for three weeks
+warn: A baby who sweats while drinking needs somebody who looks at his heart on the same day. Sweat on the forehead of a baby is not a sign of a warm room.
+
+## Why everybody believed in colic | digestive/parietal/2=The acid pump of the stomach
+Nobody here was careless. Babies cry a lot, and only about 5 of 100 who are brought to a doctor for it have a disease [crybaby16]. So "colic" is a good first guess. But it is a guess with a date on it, and his attacks started on the wrong side of that date.
+table: Age | Crying and fussing on a normal day | Babies with colic
+row: The first 6 weeks | About 2 hours | 17 to 25 of 100
+row: 8 to 9 weeks | It becomes less | 11 of 100
+row: 10 to 12 weeks | A little more than 1 hour | Fewer than 1 of 100
+The numbers come from parents of 8,690 babies who kept a diary [colicage17]. In nearly all babies it gets quiet at ten weeks. In him it began at eight. So he was treated for his stomach instead. The picture shows the small pumps that make its acid, and a strong medicine can switch them off. This helps a sore stomach, but it does not help crying.
+num: 44 of 81, and 44 of 81 | babies became calmer with an acid blocker, and just as many with a placebo, which looks the same but holds no medicine | So nobody should wait two weeks for his reflux medicine to work | acidtrial09
+A review of several such trials came to the same answer: acid blockers do not reduce crying [acidbaby15].
+err: To change the formula, then the bottle, then the medicine | Each change costs another week, and his heart has no week to give | Ask three questions first: Does he sweat? Does he grow? Does he breathe fast when he sleeps?
+err: To say "all babies cry" to parents who say that something is wrong | They see him eight times a day, and you see him once | Ask them to film one feeding with the phone, or watch one yourself
+
+## His numbers, and what is normal for a baby | g7p=His numbers and strip
+For an adult these values would be an alarm. For a baby you first have to know what is normal.
+table: Measured | In him | Usual at his age
+row: Heart rate (HR) | 172 beats a minute | 145 at one month, then slowly less [hrkids11]
+row: Breaths | 64 a minute | 44 after birth, then slowly less
+row: Blood pressure | 70/42 mmHg | Low for a baby of ten weeks
+row: Oxygen saturation | 95% | 95% or more
+row: Lactate | 2.7 mmol/L | Below 2
+sum: Mean arterial pressure (MAP) | (70 + 2 × 42) ÷ 3 = 51 mmHg | With this pressure every organ has to be supplied
+sum: Blood in one minute | 2.0 × 0.28 = 0.56 liters | His cardiac index times his body surface in square meters
+sum: Blood with one beat | 560 ÷ 172 = 3.3 mL | Less than a teaspoon, which holds 5 mL
+A small heart cannot simply squeeze harder, so it beats faster. At 172 a minute he has almost used up this way out. The oxygen value of 95% misled everybody, because his lungs put enough oxygen into the blood. It is the delivery that fails.
+tip: The oxygen test after birth looks for babies who are blue. It finds about 76 of 100 dangerous heart defects of this kind [oxytest18]. His defect does not make a baby blue, so the test had to be normal.
+
+## What you find | g3=His four chambers
+Undress him, and look before you touch. A baby who screams tells you less than a baby who sleeps in his father's arm.
+find: The skin sinks in between his ribs | With every breath, 64 times a minute | Blood waits in front of his weak left ventricle, and the lungs become wet and stiff. He needs force for every breath
+find: His liver reaches 4 cm below the ribs | You feel the edge with one finger | In a baby the liver takes up the blood that the heart cannot move. It is his "swollen leg"
+find: An extra heart sound | It sounds like a horse that gallops | Blood falls into a wide chamber that does not relax
+find: A soft murmur at the tip of the heart | While the heart squeezes | The mitral valve leaks. Later you will see why this belongs to the same disease
+find: Cool feet | You notice it when you hold them | His body closes the vessels of the skin to keep the blood for brain and heart
+find: The tests for viruses | No virus was found | This takes away the easy explanation. An inflamed heart muscle is still possible, but it is no longer the first idea
+
+## Two blood tests and a picture of his chest | g5=Inside his left ventricle
+NT-proBNP is a messenger that the heart muscle sends out when it is stretched. In newborns it is high, and then it falls week by week, so one limit for all ages would be wrong.
+sum: The upper limit for a boy of 70 days | About 1,700 pg/mL | From a formula that was made with healthy children [babybnp20]
+sum: How far is he above it? | 28,000 ÷ 1,700 = 16 | Sixteen times the upper limit
+Troponin shows that heart cells are hurt, and his is 640 ng/L. Babies have almost no plaque in their arteries. So with this value in a baby you think of an inflamed muscle first, and of an artery from the wrong place second. The order should be the other way round, because only one of the two can be repaired, and it cannot wait.
+On the X-ray his heart fills two thirds of the width of his chest. In a baby a little more than half can still be normal.
+err: To read the large heart on the X-ray as "a virus" | The picture shows the size, and it does not show the cause | A large heart in a baby means ultrasound today, with the question: where do both heart arteries begin?
+
+## The EKG says it out loud | x:leads/alcapa-I-aVL-V5-V6=His first EKG
+Look at the green boxes. In aVL the line first drops deep down, by about 7 mm, before it rises at all. This is a <b>Q wave</b>. In I, V5 and V6 you see the same, and the T wave behind it points down.
+A deep Q wave is what remains when a part of the wall no longer takes part in the beat. The electrode looks through this silent part, as through a window, at the other side of the heart, whose current runs away from it. These four leads look at the left side wall, and this is the land of the left artery. You would expect such an EKG in a man of 60 years who had a heart attack last year.
+num: 3 mm or more | deep is a Q wave in aVL that speaks for this artery, if the T wave behind it points down | It was one of the best signs when 23 children with this artery were compared with 23 who had a weak heart muscle for other reasons | aqscore01
+num: 20 to 45 of 100 | babies with this artery do not show the Q waves | So a normal EKG does not close the case, but this one almost proves it | qabsent13
+tip: An EKG of a baby takes ten minutes and does not hurt. Every baby with sweat, no weight gain and fast breathing deserves one before the second week of "colic".
+
+? A mother brings her 9-week-old girl, who cries for two hours every evening. She drinks well and without sweating, has gained 7 ounces in the last week, and between the attacks she smiles. What do you tell her? | Evening crying | g1@heart:normal=A healthy heart, to compare
++ "This looks like colic, and it usually ends within weeks" || She grows, drinks without trouble and cries in the evening and not at the bottle. This is the pattern of harmless crying, and it becomes rare after the tenth week.
+- "She needs an ultrasound of her heart before this night ends" || Nothing in her story points to the heart: no sweat, no fast breath, no lost weight. A test for everybody finds little and frightens many.
+- "Try a strong acid blocker for the next four to six weeks" || In trials acid blockers were not better than a fake medicine against crying, and they can bring infections of the lungs.
+- "Let her cry, because babies learn to calm down" || A baby of nine weeks cannot learn this yet. Carrying her and taking turns at night helps the parents and her.
+
+? A 12-week-old boy has a cough and breathes 62 times a minute while he sleeps. He has gained nothing in a month, and his mother says that his hair is wet after each bottle. The office hears a wheeze and gives an inhaler. What is missing? | The wet hair | g3@heart:normal=A healthy heart, to compare
++ An EKG and an ultrasound of his heart || Sweat at the bottle, no weight gain and fast breathing in sleep are signs of a weak heart. Wet lungs can wheeze too, and asthma or wheezing stood in the record of 5 of 9 children who had an artery from the wrong place.
+- A stronger inhaler and a visit in two weeks || If water in the lungs makes the wheeze, an inhaler does not help, and some speed up the heart even more.
+- A test for an allergy to the milk in his formula || This allergy makes vomiting, a rash or blood in the stool. It does not make hair wet and breathing fast.
+- Thicker milk, because he probably spits up a little || It may reduce spitting, but it is more work to suck. His problem is that drinking is already too much work.
+
+# The wrong vessel
+## Before birth nobody could notice it | heart/wrongtrunk/0=Before birth
+Two large vessels leave the heart. The aorta carries red blood to the body, and the lung artery carries dark blood to the lungs. Both heart arteries should start at the aorta. In him only the right one does. The left one starts at the lung artery, a finger's width away. Its full name is long, so you will mostly read the short form <b>ALCAPA</b>: anomalous left coronary artery from the pulmonary artery.
+In his mother's womb this was no problem at all. The lungs were not used yet, their vessels were tight, and the pressure in the lung artery was as high as in the aorta. The blood in both vessels held almost the same amount of oxygen, because it came from the placenta. So the left artery was filled well from the wrong vessel, and his heart grew as it should.
+num: 1 of 300,000 | babies is born with it | Most family doctors never see one, and so it is easily forgotten. That is why it is worth knowing | alcareview23
+sum: How many is that in the United States? | 3,600,000 ÷ 300,000 = 12 | With about 3.6 million births a year, one baby each month in the whole country
+
+## In the second week the pressure falls | heart/wrongtrunk/1=Two weeks old
+With the first breath the lungs open. Their vessels widen, and the heart no longer has to push hard to fill them. The pressure in the lung artery falls sharply on the first day and then more slowly, and after three to four weeks it is nearly as low as in an adult [lungfall86].
+For every other baby this is a relief. For him it is the beginning of the disease, because his left artery hangs on this vessel. Week by week there is less pressure behind its blood, and this blood is now dark as well, since it has not passed the lungs yet.
+So three things change for his left artery at the same time. The pressure behind its blood falls from as high as in the aorta to low. The blood in it becomes poor in oxygen. And the flow, which went forward into the muscle, first stops and then turns around.
+why: This is the reason why he was healthy for weeks. The fault was there on the first day, but it had to wait until the lungs had grown up.
+
+## Ten weeks: the blood runs backward | heart/wrongtrunk/2=The steal
+The heart does not give up. Between the right and the left artery there are fine connections, and when the left side runs short, they become wider. Red blood from the healthy right artery now flows through them into the left one. This could save him.
+But blood goes where the pressure is lowest. In front of it lies the thick muscle of the left ventricle, which is hard to enter. Behind it lies the open door to the lung artery, where almost nothing holds it back. So most of the red blood takes the easy way. It runs backward through the left artery and out into the lung artery, past the muscle that needed it. This is called a <b>steal</b>.
+sum: The push toward the lung artery | 51 − 33 = 18 mmHg | His mean arterial pressure (MAP), and the same value in the lung artery: (46 + 2 × 26) ÷ 3 = 33
+Notice that his lung artery pressure is not normal. It has risen again, because the blood waits in front of his weak left ventricle and backs up through the lungs. This is bad for his breathing, but it slows the steal a little. Keep it in mind for the day before his operation.
+
+## One minute at the bottle | heart/wrongtrunk/3=At the bottle
+Now he drinks. His heart has to work harder, and the muscle asks for more blood. The fine bridges are already as wide as they can be, so nothing more comes. After a minute the left wall runs short, and this hurts. He turns pale because his body closes the vessels of the skin, and he sweats because the alarm nerves fire.
+The inner layer is hit first, and with it two small columns of muscle that stand in the left ventricle and hold the threads of the mitral valve. On ultrasound they shine white, because they have been short of blood for weeks and have scars. A column that does not pull lets its leaf slip, and at the same time the whole chamber grows round and pulls the leaves apart. So the valve leaks, and with each beat a part of the blood goes back toward the lungs.
+So one misplaced artery explains everything that you have found. The pain makes him pale, wet and screaming. The weak wall pumps out only 25% of its blood with each beat, when more than 55% is usual. This number is called the <b>ejection fraction (EF)</b>. Blood waits in front of the weak pump and makes his breath fast and his liver large. And the slipping leaf makes the soft murmur.
+
+>> Put his first ten weeks in the right order | From the womb to the bottle | g1@heart:normal=A healthy heart, to compare
+
+## Asleep, not dead | g2=His heart, cut open
+In an adult with such an EKG you would expect a large scar, and a scar does not come back. In a baby much of the wall is only asleep. Each cell has turned down its work to the little blood that it receives. It no longer pulls, but it lives. This state is called <b>hibernation</b>, like an animal that waits for spring.
+This single fact changes everything for him. An EF of 25% would be a reason to speak about a new heart in many other diseases. In him it is a reason to hurry, because the muscle wakes up when red blood comes.
+num: 28 of 28 | children who were followed for more than a year had a left ventricle of normal strength again | It did not matter how weak it had been before. On average it took 2 to 7 months | alcayear97
+num: 28%, and then normal after 3 months | was the ejection fraction of six babies before and after the operation | Before it, the chamber held more than three times as much blood as it should | alcavol94
+warn: Sleeping muscle can die. Every week of waiting turns a part of it into scar, and this part does not wake up.
+
+
+? A student asks: "If his left artery starts at the wrong vessel, why was he not ill on the first day?" What is the best answer? | The quiet weeks | g5@heart:normal=A healthy heart, to compare
++ The lung artery still had enough pressure to fill it then || Pressure in the lung artery falls on the first day and then over weeks. As long as it was high, blood went forward into the muscle. The trouble came when it was low.
+- The heart of a newborn does not need any oxygen of its own || It beats more than 120 times a minute and needs oxygen from the first beat on. It simply still received enough.
+- His mother's blood supplied his heart for some weeks longer || The connection ends when the cord is cut. What lasts longer is the high pressure in the vessels of the lungs.
+- The artery moved to the wrong vessel after he was born || Arteries find their place in the first weeks of pregnancy. Nothing moved later, only the pressure changed.
+
+? An ultrasound of a 3-month-old girl shows blood that comes OUT of the left heart artery and runs into the lung artery. A student says: "Then the lung artery receives extra blood. Why is this bad?" | The wrong direction | g4@heart:normal=A healthy heart, to compare
++ This blood was meant for the muscle, and it passes it by || The extra blood for the lungs is small and does no harm. The harm is done upstream: the wall of the left ventricle is left without the red blood that the right artery had sent.
+- The lungs cannot bear so much extra blood and fill with water || The amount is small compared with the whole flow through the lungs. The water in her lungs comes from the weak left ventricle.
+- The blood is dark and poisons the vessels of her lungs || It is red blood from the right heart artery, and the vessels of the lungs tolerate red blood well. Nothing is poisoned.
+- The left artery will burst, because blood runs the wrong way || The pressure in it is low, so it does not burst. What it lacks is pressure, not strength.
+
+# Not a virus
+## The wrong name that costs weeks | heart/tcellbrake/2=Inflamed muscle (example)
+Most babies with this artery receive another name first. The heart is large and weak, the troponin is high, and a cold in the family is easy to find. So the record says "myocarditis", an inflammation of the heart muscle by a virus, or "dilated cardiomyopathy", a weak and wide heart without a known cause. Both names lead to waiting: a virus passes, and a weak muscle is treated with medicines.
+table: Where | What happened first
+row: Nine children in Israel [notmyo16] | Four came to the emergency room in danger. In all four the first idea was a virus
+row: Sixteen babies in China [wrongname10] | Nine were said to have a thick inner lining, three a weak muscle, and one a heart attack
+row: Fifteen children sent to a heart center [missecho26] | They had been examined with ultrasound before. In 13 of the 15 the report had another name on it
+None of these teams was lazy. The heart really looks like this in all of these diseases. What was missing was one question: where does the left artery begin?
+err: To write "myocarditis, observe" after the first ultrasound | The word sounds final, and nobody looks again | Write: "Weak left ventricle, cause open. Left heart artery not seen at the aorta"
+
+## Five things that the ultrasound must answer | g7=His heart, seen through
+An ultrasound is the right test, because it comes to the bed and does not hurt. But it finds what the person holding it is looking for. Give the examiner these five questions.
+how: Do you see the mouth of the left artery at the aorta, with blood flowing in? ; Which way does the blood in the left artery run? Away from the aorta or back to the lung artery? ; Is the right artery wider than usual? It works for two ; Do the two small columns in the left ventricle shine white? ; Does the mitral valve leak?
+num: 23 and 23 | children with this artery and with a weak heart muscle of another cause were compared | Five points were counted, one from the EKG and four from the ultrasound. Together they found all 23. They were wrong in about one of ten of the others | aqscore01
+num: 14 of 18 | children were named correctly by the ultrasound of a heart center | One was missed, and three received another name. Even in good hands a second test can be needed | missecho26
+In him the answers are clear. The left artery fills from behind and empties into the lung artery, the columns are bright, and the valve leaks. He has all the signs on one side of the paper.
+
+## The same story as a map | g1p=Where his left artery starts
+If the ultrasound leaves a doubt, a CT with dye shows the start of both arteries within a second. In some hospitals the dye is given through a thin tube in the groin, straight into the aorta. Then you see something that looks odd at first: only one artery fills, the right one, and it is wide. Some beats later the left one appears, from its far end, and at last a faint cloud enters the lung artery.
+For such a small boy each test has a price, and the team chooses the one with the smallest.
+table: Test | What it gives | What it costs him
+row: Ultrasound | The direction of the blood, the strength, the valve | Nothing but patience
+row: CT with dye | The exact place of both mouths | Some X-rays, and dye for small kidneys
+row: Tube through the groin | The best picture of the flow | Anesthesia in a weak baby, and a risk for the leg artery
+row: MRI | How much of the wall is scar | Up to an hour of sleep with medicines
+tip: If the EKG shows the deep Q waves and the ultrasound shows blood running backward, no further picture is needed. Then the next call goes to the surgeon and not to the CT.
+
+## Can it be found in older children and adults? | g11=His heart, see-through
+About 85 of 100 show it as babies. In the others the bridges from the right artery are so strong that the muscle stays alive for years. They come with a murmur, with pain during sport, or with a heart that stops. A review of 60 years found 279 adults, most of them women, and they were about 37 years old at their operation [alcaadult26].
+So the same artery has two faces. The baby has few bridges and a weak heart. The adult has many bridges, a stronger heart and a lifelong risk of a dangerous rhythm. Both are operated on, and for both it is never "too late to look".
+num: 85 and 15 of 100 | are the shares of the baby form and of the later form | In a school-age child with a leaking mitral valve and no other reason, somebody should look at both heart arteries | alcareview23
+
+@alike A large, weak heart in a baby | g3@heart:normal=A healthy heart, to compare
+dx: ! Viral myocarditis | A fever or a cold in the last two weeks, small QRS waves, and both heart arteries start at the aorta | The muscle is inflamed everywhere, not only on the left side wall
+dx: ! Narrow aorta behind the arm arteries | Strong pulses at the arms and weak ones at the groin, and a lower pressure in the legs | The left ventricle pumps against a closed gate
+dx: ! A very fast rhythm that went on for days | A heart rate above 220 that never changes, even in sleep | The muscle becomes tired and recovers when the rhythm is normal again
+dx: Dilated cardiomyopathy | No deep Q waves in I and aVL, and both arteries are seen in the right place | The cause lies in the genes or stays unknown. It is the name that remains when all others are ruled out
+dx: Low calcium | Cramps or a long QT, and a calcium value far below normal | Without calcium the muscle cannot pull
+dx: ! Kawasaki disease | Fever for five days or more, red eyes and lips, a rash | The heart arteries become inflamed and wide, and a clot can close them
+settle: The first EKG and a careful ultrasound sort out most of them within an hour. Until both heart arteries were seen, no baby with a weak heart should carry the name "virus".
+trap: A runny nose proves nothing, because in winter every second family has one. Look at aVL before you look at the nose.
+
+? A 4-month-old boy has a large heart and an EF of 30%. His brother has a cold. His EKG shows a Q wave of 5 mm in aVL with an inverted T wave. The report says "myocarditis, control in one week". What do you do? | The report is ready | g2@heart:normal=A healthy heart, to compare
++ Call today and ask if both heart arteries were seen || This Q wave speaks for a side wall without blood. If nobody has seen where the left artery begins, the cause is still open, and a week is too long.
+- Wait for the week, because a virus needs some time to pass || If it is a virus, nothing is lost by asking. If it is not, he loses a week in which sleeping muscle turns into scar.
+- Ask for strong medicines against the inflammation tonight || They would treat a name that nobody has proven. And they would not bring one drop of blood to the side wall.
+- Repeat the troponin every six hours until it falls || The number tells you that cells are hurt, and you know that already. It does not tell you why.
+
+? An 8-year-old girl has a leaking mitral valve, and nobody knows why. She feels a pressure in her chest in gym class. The valve itself looks normal on ultrasound. What should be looked at next? | A valve without a reason | g5@heart:normal=A healthy heart, to compare
++ Where her two heart arteries begin and how the blood runs || A healthy leaf leaks when the muscle column behind it lacks blood. Pressure with effort fits to this, and some children with this artery are found only at school age.
+- Whether her teeth are healthy, because germs can attack valves || Germs on a valve make fever and growths on the leaves. Her valve looks normal, and she has pain during effort.
+- Whether she is afraid of gym class and breathes too fast || Fear can press on the chest, but it does not make a valve leak. First the leak needs a reason.
+- Whether the valve can be replaced before she grows further || A new valve does not grow with her, and it would leave the cause untouched. First find out why it leaks.
+
+# Before surgery
+## Why pure oxygen would hurt him | heart/wrongtrunk/4=Too much oxygen
+Almost every sick child receives oxygen as the first thing, and nobody would blame you. In him it is a trap. Oxygen is the strongest opener of the vessels in the lungs. When they open, the pressure in the lung artery falls, and this is the place where his left artery ends. The step behind the muscle becomes deeper, and more of the red blood falls down it instead of entering the wall.
+Breathing too fast does the same, because it washes carbon dioxide out of the blood, and the vessels of the lungs open then as well. This is why a hand that squeezes the breathing bag too eagerly can bring his heart to a stop.
+num: 5.0 to 2.8 Wood units | fell the resistance of the lung vessels when 18 patients with a hole in the heart breathed pure oxygen | The blood flow through the lungs rose from about three times to nearly five times the flow through the body. The same door opens in him | oxygenlung13
+Not every child reacts the same way. In another study the resistance fell in 16 of 21 children [oxykids84]. But nobody can tell beforehand whether he is one of them.
+sum: What holds the steal back | 51 − 33 = 18 mmHg | His mean arterial pressure (MAP), and the one in the lung artery. If this one fell to 23, the step would be 51 − 23 = 28 mmHg, half as much again
+So he breathes room air as long as his oxygen saturation stays in the low 90s. If it falls below that, he receives only as much oxygen as he needs to come back there.
+err: To turn the oxygen up because the monitor shows 93% | It looks like care, and it takes blood from his heart muscle | Write the goal at the bed: "92 to 95%. No extra oxygen above that"
+
+## Two medicines in small steps | g9=His left ventricle, cut across
+He cannot be repaired in the next hour. The team needs a heart surgeon, an operating room and a heart-lung machine for a child of 11 pounds. Until then two medicines help him, and both are given with a light hand.
+<b>Furosemide</b> lets the kidneys pass more water. Less water waits in front of his left ventricle, the lungs become softer, and he breathes with less force. Too much of it empties the vessels, and then the pressure in the aorta falls, which is the only push that his heart muscle has.
+<b>Milrinone</b> blocks an enzyme that breaks down a messenger inside the heart cell. The cell pulls a little harder and lets go sooner. In the vessels the same messenger relaxes the wall, so the weak pump pushes against less resistance, and less blood leaks back through the mitral valve.
+num: 1 mg for each kg | is the first dose of furosemide for a child, into the vein over one to two minutes | For him that is 4.9 mg. The next step comes after two hours at the earliest, and more than 6 mg per kg is not recommended | furlab26
+num: 18% more flow, 12% less pressure | was the result of the first large dose of milrinone in children after heart surgery | His mean arterial pressure (MAP) is 51 mmHg, and 12% of it would be 6. This is why many teams leave out the large first dose and start with the slow drip | milrikids99
+num: 58 of 100 | children on milrinone after surgery had fewer than 100,000 platelets | So his blood count is checked each day | milribaby98
+sum: His drip at 0.5 micrograms per kg and minute | 0.5 × 4.9 × 60 = 147 micrograms an hour | This is the smaller of the two rates in that study. The US label says that safety in children is not established [milrilab26]
+
+## Did it help? | g6=His heart from the left
+Look at him first, and then at the numbers. Before, his ribs showed with every breath. Now he breathes more slowly and with less force.
+table: Measured | Before | With both medicines
+row: Heart rate (HR) | 172 a minute | 162 a minute
+row: Blood pressure | 70/42 mmHg | 72/42 mmHg
+row: Breaths | 64 a minute | 52 a minute
+row: Pulmonary artery occlusion pressure (PAOP) | 24 mmHg | 20 mmHg
+row: Cardiac index | 2.0 | 2.3
+row: Oxygen saturation | 95% | 94%
+sum: Blood in one minute | 2.3 × 0.28 = 0.64 liters | Before, it was 0.56 liters
+sum: Blood with one beat | 640 ÷ 162 = 4.0 mL | Before, it was 3.3 mL
+He is better, and he is not well. All values moved by a small step in the right direction, and not one is normal. The medicines have only bought a day or two, because they cannot turn the blood around.
+err: To wait with the surgery because "he responds so well" | The muscle still lives on very little blood, and each week a part of it dies | Use the better hours for the operation. That is what they were made for
+
+## Five things that can go wrong tonight | c:art/3=Where the artery line lies
+His heart lives close to the edge. What another child would hardly notice can push him over it, and then the ventricle flutters and no blood flows. Everybody who comes to his bed should know this list.
+table: Well meant | What it does to him | Better
+row: A large fluid bolus | His left ventricle is full already, and the water goes into the lungs | 5 mL per kg at most, slowly, and only after asking the heart team
+row: Adenosine for a "fast rhythm" | It opens the small heart vessels, and the steal grows | Read the EKG first. At 172 he has a sinus rhythm
+row: Fast breaths with the bag | The lung vessels open | Count aloud, and keep the carbon dioxide normal
+row: A strong vessel opener | The pressure in the aorta falls | Keep the mean arterial pressure (MAP) at 50 mmHg or above
+row: One needle after the other | He screams for minutes, and this is the bottle all over again | One calm person, all blood tests in one draw, sugar on the pacifier
+sum: How much is 5 mL per kg? | 5 × 4.9 = 25 mL | About five teaspoons. A bolus of 20 mL per kg would be 98 mL
+watch: Call at once when he becomes gray, when his MAP falls below 45 mmHg, when he stops crying and does not look at you, or when wide beats appear on the monitor.
+
+## Small meals through the nose | c:ng/3=A thin tube to the stomach
+He needs food, and sucking is what hurts him. Both can be solved with a thin tube through the nose. The milk runs slowly, he holds a pacifier and does not have to work for it.
+A baby with a heart defect burns more than others, because his heart and his breathing muscles work day and night. When such a baby does not grow, this is the reason and not bad parenting.
+num: 376 and 278 kJ | for each kg and day is what babies with a heart defect burn, and what healthy babies burn | That is 35% more. The authors advise at least 100 kJ more for each kg | babyfuel03
+sum: What he burns in a day | 376 × 4.9 = 1,842 kJ, or 440 kcal | Divide by 4.184 to change kJ into kcal
+sum: How much milk is that? | 440 ÷ 20 = 22 ounces | Usual milk has about 20 kcal in an ounce. With this he only keeps his weight and does not grow yet
+Before the operation the team says when the last meal may run. Write this time on the door, because he cannot complain about hunger in words, and a long hungry scream is dangerous for him.
+
+## His parents have to hear it today | g12=The side wall of his heart
+His mother has said for two weeks that something is wrong. Now it turns out that she was right, and that it is his heart. Two feelings come at once: relief and guilt. Say three things, in this order, and then stop.
+how: <b>What it is.</b> "One of the two arteries of his heart starts at the wrong vessel. His heart muscle receives too little blood when he drinks. That is the pain that you saw" ; <b>What it is not.</b> "You did nothing that caused this, and no formula would have helped. You told us the right thing, and it took us two weeks to hear it" ; <b>What comes now.</b> "A surgeon can move the artery to the right place. We want to do it in the next days, and much of the muscle will wake up afterward" ; Let them ask. Their first question is often: "Will he die?" An honest answer is: "It is a big operation for a small heart. In the United States about 97 of 100 children go home after it" ; Ask them to tell it back to you in their own words
+num: 20 of 703 | children died in the hospital after this repair between 2007 and 2016 | That is 2.8%. The odds were 4.6 times as high for a child who was in shock before | alcaus19
+tip: Show them how they can hold him with all the lines. A baby who lies on a familiar chest cries less, and this is treatment too.
+
+? He breathes room air, and his oxygen saturation is 93%. A colleague who helps out tonight wants to give him oxygen through a mask until it reads 100%, "to be on the safe side". What do you say? | 93 percent | g5=Inside his left ventricle
++ "Please leave it. More oxygen would take blood from his heart" || In him the pressure in the lung artery holds the steal back. Oxygen lowers this pressure. In the low 90s his blood carries enough.
+- "Good idea. A sick heart can never have too much oxygen in the blood" || It sounds logical, but the oxygen content would hardly rise, while the way out of his left artery would become wider.
+- "Yes, but only for an hour, until the next blood test has come back" || The vessels of the lungs react within minutes. An hour is long enough to bring his heart to the edge.
+- "We should breathe for him with the bag, which is faster than a mask" || Fast breaths wash out carbon dioxide, and this opens the same vessels. He breathes on his own and does not need it.
+
+? A 3-month-old girl with the same artery waits for her operation. Now she is gray, her pressure is 54/28, her heart rate 190, her liver large and her feet cold. What is the best next step? | Before the operation | g1@heart:normal=A healthy heart, to compare
++ Call the heart surgeons and support her with a drip || Her pump is failing, and the cause can be repaired. Medicine or a heart-lung machine carries her to the operating room, and every hour of shock makes the operation more dangerous.
+- Give 20 mL per kg of fluid in ten minutes and measure again || A large liver says that her heart is full already. More fluid stretches the weak chamber further and fills the lungs.
+- Put off the operation until she has recovered and weighs more || She cannot recover while the cause remains. Waiting for weight means waiting for more scar.
+- Give pure oxygen and breathe for her quickly with the bag || Both open the vessels of the lungs, and even less blood then goes through the wall of her heart.
+
+# The new artery
+## The button is moved | heart/wrongtrunk/5=The button is moved
+The surgeon opens his chest in the middle, and a heart-lung machine takes over the work of heart and lungs. Then the heart is stopped with a cold solution, because nobody can sew on a heart the size of a large walnut while it beats.
+Now comes the step that gives the operation its name. The surgeon does not cut the artery itself. The mouth of the artery is cut out together with a small round piece of the wall of the lung artery, like a button with a thread. This button is swung over to the aorta and sewn into a hole that was made for it. A patch closes the gap in the lung artery. Nothing foreign lies in the artery itself, so it can grow with him.
+table: Measured | Before the operation | Some days later
+row: Heart rate (HR) | 162 a minute | 142 a minute
+row: Blood pressure | 72/42 mmHg | 80/48 mmHg
+row: Pulmonary artery occlusion pressure (PAOP) | 20 mmHg | 12 mmHg
+row: Cardiac index | 2.3 | 2.8
+row: Oxygen saturation | 94% | 98%
+sum: Blood with one beat | 2.8 × 0.28 = 0.78 liters a minute, and 780 ÷ 142 = 5.5 mL | Two thirds more than the 3.3 mL on his first day
+why: With two arteries from the aorta there is no open door anymore. The bridges between right and left are no longer needed, and oxygen is no longer a danger for him.
+
+## The first nights | g10=His ventricles from above
+The artery is in the right place, and still his heart is not strong on the first evening. Three things come together: the muscle has been short of blood for weeks, it was stopped for more than an hour during the operation, and blood that comes back after a long break makes it swell. In the first night it may even be weaker than before. The team knows this and waits for it with help at hand.
+how: Keep the drips that support his heart running, and lower only one of them at a time ; Watch the EKG for new deep or raised lines in I, aVL, V5 and V6. They can mean that the moved artery is bent or narrow ; Look at the two thin wires that come out of his skin. They can pace his heart if it becomes too slow ; Measure what the chest drain brings each hour. If it suddenly stops and his pressure falls, blood may press on the heart from outside ; Give medicine against pain by the clock and not only when he cries
+num: 141 hours | on the ventilator was the middle value for babies in one hospital, and 15 to 16 days in intensive care | Children older than one year needed 10 hours and 3 days. In this small hospital 4 of 23 children died early | alcahalf26
+If all this is not enough, a pump outside the body can carry him for some days while his muscle rests. This is called ECMO (extracorporeal membrane oxygenation).
+num: 74 of 100 | children with this artery who needed ECMO before or after surgery went home | It is a bridge with an end. Most hearts need only time | alcaecmo26
+In 21 American centers 12 of 100 children needed it when this artery was their only heart defect [alcamulti25].
+
+## The muscle wakes up | heart/wrongtrunk/6=One year later
+One year has passed. He is 14 months old, 30 inches (77 cm) tall and weighs 22 pounds (10.1 kg). At this age many children take their first steps. His heart pumps three times as much blood in a minute as on the day when you met him, because it is stronger and because he has grown.
+sum: Blood in one minute | 3.6 × 0.47 = 1.69 liters | His cardiac index of 3.6 times his new body surface
+sum: Blood with one beat | 1,690 ÷ 112 = 15 mL | A tablespoon. On the first day it was less than a teaspoon
+num: 40, then 50, then 65 of 100 | was the middle ejection fraction (EF) of 19 children before surgery, after one month and after six months | All of them had a normal heart muscle after half a year | alcahalf26
+In him the EF went from 25% to 60%. Not every cell came back. A thin strip near the inner surface is scar, and it stays. But the wall around it does the work, and he will never notice it in daily life.
+
+## Why nobody touched his valve | g1=His mitral valve
+His mitral valve leaked before the operation, and the surgeon looked at it and left it alone. This surprises many people. But the leaves of this valve were healthy. Only the columns that hold them were short of blood, and the ring was pulled wide by the round ventricle. When blood comes back, the columns pull again, the chamber shrinks, and the leaves meet.
+num: 88 of 100 | babies had a normal left ventricle again some years after the repair | About 12 of 100 still had a moderate or severe leak. In older children the valve recovered less often, and half of them kept such a leak | alcamr18
+So the age matters. In a baby you wait and look again. In a school-age child the columns may be scarred for good, and then the valve sometimes needs a repair of its own. In him only a trace of the leak is left after one year.
+err: To promise that the valve will be fine because he is young | One of eight keeps a real leak, and the parents should not find out by accident | Say: "Most of these valves recover. We look at it with each ultrasound"
+
+## What goes home with him | g4=Heart and great arteries
+In one hospital babies went home after about three weeks [alcahalf26]. His parents learned in the hospital to fear each bottle. Now they have to learn that he may drink again, and this needs practice under your eyes.
+how: <b>Drinking.</b> He drinks as much as he wants. Sweat, a pale face or a stop after a minute is a reason to call on the same day ; <b>Weight.</b> Weigh him each week at first. He should catch up, because his heart no longer burns the food ; <b>Lifting.</b> For about six weeks lift him with one hand under his bottom and one behind his head, and never under his arms, until the breastbone has healed ; <b>The scar.</b> Keep it clean and dry, and call for fever, redness or a clicking breastbone ; <b>Protection from the RSV virus.</b> He needs an antibody shot in his first winter, and another one after the operation ; <b>His development.</b> A large operation in the first year can slow speech and movement. Checks at fixed ages find this early [brainchd24]
+num: 50 mg | of nirsevimab, the antibody against RSV, is the dose for a baby below 5 kg | From 5 kg on it is 100 mg. The heart-lung machine thins it out, so the label asks for one more dose as soon as he is stable after surgery | nirselab26
+
+## A checkup for life | g8=His heart with two arteries
+He is healthy now, and he still has a heart that needs a date in the calendar. The moved artery can become narrow at the seam, and this happens slowly and without pain. Because the old bridges can open again, even a closed artery may stay hidden for years.
+num: 6 of 69 | children needed another operation within about nine years | Of all 71 children in this hospital 4 died, and 3 of them in their first year | alcanine26
+num: 3 of 6 | young people who were examined for a suspected problem years after the repair had a closed left artery | It is a small and selected group. All six had a normal EF, so strength alone proves nothing | alcamri11
+table: At the yearly visit | What the team looks for
+row: EKG | New Q waves or sunken lines on the left side
+row: Ultrasound | EF, the movement of the side wall, the mitral valve, the flow in the artery
+row: At school age, a test with effort | Whether the muscle receives enough when it works hard
+row: CT or MRI | The seam, and how much scar there is
+One sentence belongs in his papers and later in his own head: "My left heart artery was moved when I was a baby." With it, any emergency room in the world will look in the right place first.
+
+? It is the third night after the operation. He is pink and his feet are warm, but the ultrasound shows an EF of 28%. His father says: "So it did not work." What is the best answer? | The third night | g2=His heart, cut open
++ "It did. His muscle needs weeks to months to wake up" || Warm feet show that the flow is better. In studies the strength was still low in the first days and normal after about half a year.
+- "You are right, and we should talk about a new heart for him now" || That would be far too early. In nearly all children the muscle recovers once the artery brings red blood.
+- "The ultrasound is often wrong in babies, so we do not count it" || The measurement is right. What matters is what it means, and on day three it means that the muscle is still tired.
+- "His valve leaks, and we will have to open his chest again tonight" || The leak follows the weak muscle and usually becomes smaller with it. Nothing here calls for a second operation.
+
+? A 13-year-old girl had this artery moved when she was four months old. Now she feels a pressure in her chest when she runs. Her EKG at rest and her EF are normal. What is the right plan? | Thirteen years later | g3@heart:normal=A healthy heart, to compare
++ No sport for now, a test with effort and a picture of the artery || The seam can become narrow while she grows. At rest, old bridges hide it. Pressure with effort after such an operation is the artery until the opposite is proven.
+- She may go on, because a normal EF rules out a problem with the artery || The strength at rest can be normal even when the artery is closed. Her complaint comes with effort, so she has to be tested with effort.
+- An acid blocker for four weeks, because heartburn is common at her age || It is common, but it does not come with running and go with rest. With her history the heart comes first.
+- A talk about stress at school, and a new visit when it happens more often || Waiting for more attacks is dangerous here. The next one may be the one that stops her heart.
+
+# Remember
+## His case in one minute | g0=His heart, 3D
+A ten-week-old boy turned pale after a minute at the bottle, sweated, screamed and fell asleep. It was called colic, then reflux, and two weeks passed. He had stopped growing, he breathed 64 times a minute, and his liver was large.
+His EKG showed deep Q waves in I and aVL, and his ejection fraction (EF) was 25%. The ultrasound gave the reason: the left heart artery came out of the lung artery, and the blood in it ran backward. As the pressure in his lungs fell after birth, his heart muscle had lost its supply.
+Milrinone and a little furosemide carried him to the operating room, without extra oxygen. A surgeon moved the artery to the aorta. One year later his EF is 60%, the valve hardly leaks, and he weighs twice as much as on the day when he came.
+
+## What you hand over | g6=His heart from the left
+how: "Ten weeks old, 4.9 kg, left heart artery from the lung artery, proven by ultrasound. Surgery is planned for the next days" ; "Ejection fraction (EF) 25%, mitral valve leaks, pulmonary artery occlusion pressure (PAOP) 20 mmHg" ; "Heart rate 162, blood pressure 72/42, mean arterial pressure (MAP) 52 mmHg, 52 breaths a minute, 94% on room air. The goal is 92 to 95%. No extra oxygen above that" ; "Milrinone 0.5 micrograms per kg and minute. Furosemide 4.9 mg for each dose, and at least two hours between two doses" ; "No adenosine, no large bolus, no fast breathing with the bag. All three can stop his heart" ; "Milk through the tube. The operating team tells us the hour of the last meal. Keep him calm with the pacifier" ; "Call for gray skin, a MAP below 45, or wide beats" ; "The ECMO team knows about him. His parents know what he has and what comes next"
+
+## What to take with you | g3=His four chambers
+how: Drinking is the exercise test of a baby. Pale, wet and screaming at the bottle means heart until the opposite is shown ; Colic comes in the evening in a baby who grows, and it ends around the tenth week ; A deep Q wave in aVL with a T wave that points down belongs to an old man or to this artery ; A weak heart in a baby is not "a virus" before both heart arteries were seen at the aorta ; He was well at birth because the pressure in the lung artery was high, and he became ill when it fell ; Oxygen, fast breathing and adenosine make the steal worse ; The muscle sleeps, and it wakes up when the artery is moved. So a low EF is a reason to hurry and never a reason to give up ; The repaired artery is checked for life
+You can practice his case in <a href="/heart/?case=alcapa" target="_blank" rel="noopener">the heart simulator</a>. Compare him with <a href="case.html?guide=heart:aaoca" target="_blank" rel="noopener">the runner whose left artery starts at the wrong place of the aorta</a>: there the artery has enough pressure but a door that closes, and here the door is open but the pressure is missing.
+
 === heart:stentthromb | 45
 # Day 21
 @patient
