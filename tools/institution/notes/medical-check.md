@@ -996,3 +996,22 @@ No clinician has reviewed these pages. Points without a source that was read:
 - Home tablets: amlodipine and hydrochlorothiazide may come back only if the way out stays free while she bears down; "pause on fever days" is careful advice.
 - The card for the next anesthesia makes an exception for anaphylaxis and cardiac arrest. Is the wording right for you?
 - "Measure the wall again after six to twelve months": common teaching.
+
+## heart:hemochrom (51-year-old man, airline mechanic, iron overload cardiomyopathy), PR 768, 2027-01-01
+- Ejection fraction of 35% and full volume of 112 mL: the simulator gives the rhythm and cardiac index only. The ejection fraction was worked out from a stroke volume of 39 mL and a heart that is stiff and not very wide. 58% and 133 mL after a year likewise.
+- Body surface 1.98 m² from 180 cm and 78 kg.
+- "About 18 grams too much" is the middle of the 15 to 20 grams in the simulator. The story does not give a measured amount.
+- Gathering began at 18 years of age: our assumption for the arithmetic (1.5 mg a day).
+- Free iron enters through calcium gates, rust picture for radicals: Papingiotis 2026 (abstract).
+- Deferoxamine and deferiprone are NOT approved in the US for hereditary hemochromatosis. The lesson says so. Reasons given: one case report (2016), the American Heart Association statement on thalassemia (2013), reviews. Dose of 40 mg/kg over 8 to 12 hours is the label dose into a vein for transfusional overload. Please check whether you would teach this for a T2* of 8 ms.
+- First bag "planned for tomorrow" in a man with a cardiac index of 2.1 and 102/62: timing is ours. Please check.
+- "If hemoglobin falls below 11, the next bag waits": ACG 2019, read through a web search. AASLD 2011 says no more than 20% below the earlier value.
+- Ferritin goal 50 to 100 ng/mL: ACG 2019. EASL 2022 aims below 50 first and below 100 later.
+- Metoprolol succinate "only when the water is leaving": general heart failure practice and label.
+- Apixaban with liver disease: only "check liver, platelets and clotting first". No statement on the degree of liver disease.
+- Dapagliflozin with little insulin reserve: from the label warning on ketoacidosis (pancreatic insulin deficiency).
+- Testosterone replacement: no dose, left to the heart team.
+- Hepatitis A and B vaccination: asked about, no source cited.
+- Life insurance and gene tests: general, no source cited in this lesson.
+- Donation: FDA rule and Red Cross since 2022, from a 2023 article.
+- Recovery table ("often much better", "rarely gone"): AASLD 2011 table 8 in plain words.
