@@ -428,12 +428,12 @@ export const SCEN = [
  watch:['Can progress from talking to arrest in hours', 'Immune checkpoint inhibitor myocarditis: high-dose steroids'],
  tx:[{label:'Inotropes and Impella', set:{mods:{lowVolt:true, invT:true}, st:null, rhythm:'stach', hr:104, dev:['impella'], vit:{spo2:95, pad:18, pas:30, rr:18, hr:104, sbp:96, dbp:62, cvp:10, paop:16, ci:2.4, svo2:62}}, note:'Flow is supported while the inflamed muscle recovers.'}]},
 
-{id:'wenck', g:'Electrolytes, drugs and pacing', title:'Wenckebach (Mobitz I) in inferior MI', rhythm:'mob1', hr:77, vit:V({hr:58, sbp:112, dbp:68, ci:2.6}), lead:'II', st:'rca', vis:{inf:{rca:0.5}, kin:{rca:0.4}, clot:['rca']}, view:'inferior', show:{cond:true}, see:true,
- sum:'The RCA supplies the AV node in most people. Ischemia and high vagal tone slow AV conduction: the PR lengthens beat by beat until one P wave is not conducted, then the cycle restarts.',
- find:['Progressive PR prolongation then a dropped QRS (grouped beating)', 'Narrow QRS: the block is in the AV node', 'Inferior ST elevation II, III, aVF'],
- mgmt:['Treat the MI: reperfusion (PCI) usually fixes the block', 'Observe if stable; atropine 1 mg if symptomatic bradycardia', 'Pacing rarely needed (unlike Mobitz II)'],
+{id:'wenck', g:'Electrolytes, drugs and pacing', title:'Wenckebach (Mobitz I) in inferior MI', rhythm:'mob1', hr:77, vit:V({hr:58, sbp:112, dbp:68, ci:2.6}), lead:'II', st:'rca', vis:{inf:{rca:0.3}, kin:{rca:0.6}, stent:['rca']}, view:'inferior', show:{cond:true}, see:true,
+ sum:'His right coronary artery was stented 12 hours ago for an inferior infarct. That artery also feeds the AV node in most people, and the node is still stunned: ischemia and high vagal tone slow conduction, so the PR lengthens beat by beat until one P wave is not conducted, then the cycle restarts.',
+ find:['Progressive PR prolongation then a dropped QRS (grouped beating)', 'Narrow QRS: the block is in the AV node', 'Inferior ST elevation II, III and aVF, resolving since the stent'],
+ mgmt:['His artery is already open: watch on the monitor, the node recovers over hours to days', 'Atropine 1 mg only if the slow rate gives him symptoms; aminophylline if atropine fails', 'Pacing rarely needed (unlike Mobitz II); no nodal blockers'],
  watch:['Nodal blockers (beta-blockers, diltiazem, digoxin) worsen it', 'Look for RV infarct with inferior MI (avoid nitrates)'],
- tx:[{label:'PCI to the RCA', set:{rhythm:'nsr', hr:72, st:null, vit:{hr:72, sbp:118, dbp:70}, vis:{inf:{rca:0.2}, kin:{rca:0.7}, clot:[], stent:['rca']}}, note:'AV conduction recovers once the node is perfused again.'}]},
+ tx:[{label:'Watch on the monitor', wa:['ladder8', {k:'normal', title:'As the stunned node recovers, every P wave is followed by a beat again'}], set:{rhythm:'nsr', hr:72, st:null, vit:{hr:72, sbp:118, dbp:70, ci:2.8}, vis:{inf:{rca:0.15}, kin:{rca:0.8}, clot:[], stent:['rca']}}, note:'The artery is already open. As the node recovers from the infarct and the vagal surge settles, conduction returns to normal within hours to days.'}]},
 
 {id:'hypok', g:'Electrolytes, drugs and pacing', title:'Hypokalemia (U waves and ectopy)', rhythm:'pvc', hr:92, vit:V({hr:92, sbp:118, dbp:70}), lead:'V3', mods:{uWave:true}, vis:{}, view:'front',
  sum:'Potassium 2.4 mEq/L after diuretics and vomiting. Low potassium slows repolarization and makes the myocardium irritable: U waves, a long QU interval and ectopic beats that can trigger torsades or VF.',
