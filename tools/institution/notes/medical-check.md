@@ -903,3 +903,14 @@ No clinician has reviewed these pages. Points without a source that was read:
 - The mask starts with a low pressure because his blood pressure is low. No number is given.
 - Limits for the phone call (3 pounds in a day, 5 in a week) are the usual ones of the American Heart Association and carry no source in the lesson.
 - The lesson does not mention a clot-preventing injection in the hospital or a vaccine against flu and pneumonia.
+
+## heart:hfpef (79-year-old woman, retired church secretary, a stiff heart), PR 754, 2027-01-01
+- The 2026 pathway of the American College of Cardiology for a stiff heart was read only through the College's own summaries on acc.org, not in full text. The lesson cites it for one point: an SGLT2 inhibitor comes first.
+- H2FPEF score of 8: she takes only amlodipine, so the point for two or more tablets is 0.
+- Furosemide 20 to 40 mg a day for someone who never took it is from the 2022 US guideline. The target weight, one to two pounds a day and "stop when the neck is flat" are usual practice without a source.
+- Diltiazem in the place of amlodipine is our suggestion, because it slows the pulse and lowers the pressure. It can raise the level of apixaban a little. Would you choose metoprolol?
+- Aim for a pulse of 70 to 90 is ours. The guideline says below 100 to 110.
+- Acetaminophen not more than 3,000 mg a day at her age has no source in the lesson.
+- The numbers of semaglutide and tirzepatide come from different trials and must not be compared with each other.
+- Body surface of 2.05 m² is worked out from 160 cm and 95 kg.
+- The walking plan (two minutes more each week, standing up from a chair) is ours.

@@ -335,3 +335,311 @@ You have seen how fourteen pounds of water can begin with a letter from an insur
 <a href="/heart/?case=hfref" target="_blank" rel="noopener">Open him in the heart simulator</a>, listen to the gallop, and watch the pressures fall.
 <a href="case.html?guide=heart:tachycm" target="_blank" rel="noopener">Read about a heart that became weak from a fast rhythm</a> and could recover.
 <a href="case.html?guide=heart:cshock" target="_blank" rel="noopener">Read about a heart that no longer supplies the body</a>, which is what waits behind the door at which he stood.
+
+=== heart:hfpef | 44
+
+# Twelve steps
+@patient
+
+## Ask about the stairs | g0=Her heart, 3D
+Twelve steps lead up to her bedroom. Three months ago she climbed them while she was talking, and today she has to stop in the middle. Many people of her age explain this with their weight or their years, and they stop going upstairs instead of telling anyone. So do not ask only whether she is short of breath, because she may say no. Ask what she no longer does.
+- <b>How many steps before you stop?</b> This number can be compared next week, like a blood value.
+- <b>How many pillows?</b> She needs three. When she lies flat, blood flows back from her legs, and her heart cannot take it in.
+- <b>What do you take that nobody has prescribed?</b> Ibuprofen for her joints, on most days. Many people do not count it as a medicine because it is sold without a prescription.
+- <b>Since when is your pulse uneven?</b> She noticed it last week. The breathlessness is older, so the rhythm did not start her illness, but it has made it worse.
+why: Breathlessness that comes with effort and goes with rest is easy to miss in an office, because everyone looks well in a chair. If you are not sure, walk down the hall with her and measure her pulse and her oxygen saturation again.
+
+## Her numbers | g4p=Her strip and numbers
+She is 5 ft 3 in (160 cm) tall and weighs 209 pounds (95 kg), which gives her a body surface of 2.05 square meters.
+table: Measured | In her | Usual at rest
+row: Heart rate (HR) | 104, uneven | 60 to 100
+row: Blood pressure | 162/88 mmHg | below 130/80
+row: Breaths | 22 a minute | 12 to 20
+row: Oxygen saturation | 94% | 95% or more
+row: Ejection fraction (EF) | 62% | 55% or more
+sum: Blood in one minute | 2.6 × 2.05 = 5.3 liters | Usual: 4 to 8. At rest she has enough
+sum: Blood with each beat | 5,300 ÷ 104 = 51 mL | Usual: 60 to 100. Each beat brings little, and only the fast pulse makes up for it
+sum: Blood in the full ventricle | 51 ÷ 0.62 = 82 mL | Usual: 100 to 150. The chamber is not weak but too small
+Look at the last three lines together. Her heart throws out a normal share of its blood, and still it is failing, because there is so little in it. This is called <b>heart failure with preserved ejection fraction (HFpEF)</b>, and about 3 million people in the US have it [hfpefjama23].
+
+## What you find | g4=Her heart, 3D
+find: Her pulse | It is uneven, and no two gaps are the same | Her atria no longer beat but tremble, which is called atrial fibrillation
+find: The veins of her neck | They are full up to 10 cm of water | The right side of her heart cannot take in the blood that waits
+find: Her lungs | You hear crackles at the bottom on both sides | The pressure behind the left side presses water into them
+find: Her legs | They are swollen up to the knees, and your thumb leaves a dent | Water sinks down, and her blood pressure tablet adds to it, as you will see later
+find: A sound that is missing | You do not hear a fourth heart sound | This sound comes from an atrium that pushes blood against a stiff wall. Hers no longer pushes
+how: Press with your thumb on her shin, and not only at the ankle, because shoes and socks can hide a dent there ; Have her sit up at 45 degrees when you look at her neck, and turn her head a little to the left. Under a lot of soft tissue the veins are easier to see from the side, with a flashlight ; Count her pulse for a whole minute with the stethoscope on her heart, since weak beats do not reach the wrist
+
+## What her blood tells | endocrine/beta-cell/2=A cell that makes insulin
+table: Test | In her | What it says
+row: N-terminal pro-B-type natriuretic peptide (NT-proBNP) | 2,100 pg/mL | Her heart is stretched. In people with much body fat this number stays lower than the illness deserves
+row: Creatinine | 1.2 mg/dL | It looks almost normal, but see below
+row: Potassium | 4.6 mEq/L (usual: 3.5 to 5) | There is room for a medicine that raises it a little
+row: Hemoglobin | 11.6 g/dL (usual for women: 12 or more) | A mild anemia, so each liter of blood carries less oxygen. Her iron should be measured
+row: Hemoglobin A1c | 7.6% | Her sugar has been a little high for three months. Years of this stiffen small vessels
+sum: Her filter rate (eGFR) | Creatinine of 1.2 mg/dL in a woman of 79 = about 46 [ckdepi21] | Usual: 90 or more. Half of her kidney function is gone, and the creatinine hides it
+The last line decides about the doses of three medicines that she will need. Work it out for every older person, because little muscle makes little creatinine.
+
+? A 76-year-old man tells you that he feels fine. His daughter says: "He has been sleeping on the sofa downstairs since October." Which question helps you most? | The sofa downstairs | g1@heart:normal=A healthy heart, to compare
++ "What happens when you climb the stairs to your bedroom?" || People give up what makes them breathless, and then they feel fine. The stairs show what the chair hides.
+- "Do you have pain in your chest when you are sitting here?" || A chair puts no load on the heart, so the answer will probably be no.
+- "Is the sofa really more comfortable than your old bed is?" || He may say yes, and the reason stays hidden.
+- "Would you like to have some tablets so that you can sleep?" || Before he receives a tablet, you should know why he moved downstairs.
+
+? A 74-year-old woman is breathless on the stairs, and her legs are swollen. Her ultrasound says: "Ejection fraction 65%." A student concludes: "So it cannot be her heart." What do you answer? | 65 percent | g5@heart:normal=A healthy heart, to compare
++ "The number tells how well it empties. It does not tell how well it fills" || A stiff chamber can throw out a normal share of a small amount. About half of all people with heart failure have such a heart.
+- "You are right. Above 50% the lungs or the weight must be the reason" || Many people with heart failure have a normal ejection fraction, and they become just as breathless.
+- "65% is too high, so her heart beats too strongly and damages her legs" || 65% is a usual value, and a strong heart does not make legs swell.
+- "The ultrasound must be wrong, because swollen legs mean a weak pump" || The measurement can be right, since there is more than one way to fail.
+
+# A stiff heart
+## A healthy heart lets blood in | heart/stiffpump/0=A healthy heart opens
+We usually think of the heart as a fist that closes, but between two beats it has to open, and this is work too. The muscle lets go within a fraction of a second, the wall springs back, and blood falls from the atrium into the ventricle almost by itself. At the very end the atrium squeezes and adds the last portion.
+A healthy ventricle is as soft as a new balloon in this moment, so it fills completely while the pressure in front of it stays low, at 6 to 12 mmHg.
+
+## Thirty years of pressure | heart/stiffpump/1=A thick wall, a small room
+Her blood pressure has been high for 30 years, and with each beat her left ventricle had to push against it. Muscle that lifts heavy loads grows thicker, in the heart as well as in the arm. But the heart has no space to grow outward, because the sac around it holds it, so the thick wall takes its space from the chamber.
+Between the muscle cells more and more <b>collagen</b> is laid down, which is the tough material of scars and tendons. It makes the wall firm. What was a soft balloon is now more like the wall of a garden hose.
+
+## The small vessels join in | heart/stiffpump/2=Small vessels in the wall
+For a long time people believed that high blood pressure alone was to blame. Today the smallest vessels of the heart are seen as a second cause. Fat around the organs is not only a store but sends out messengers that keep the whole body in a low state of alarm, and years of high sugar add to it. The lining of the smallest vessels becomes inflamed, and some of them disappear.
+Muscle cells that receive less blood and less of the relaxing messenger from these vessels let go more slowly after each beat. So the same wall becomes stiff for two reasons: because of what lies between the cells, and because of what happens inside them.
+This is why her weight, her diabetes and her heart belong to one illness, and why a medicine against one of them can help the others.
+
+## Little comes in, much waits outside | heart/stiffpump/3=Little in, much waiting
+Now her ventricle holds only 82 mL, and it lets even these in only under pressure. The left atrium has to push against a stiff wall all day, so it becomes wide, like the crowd in front of a narrow door.
+sum: Her left atrium | 48 × 2.05 = about 98 mL | Usual: up to 34 mL for each square meter, which would be 70 mL for her
+sum: The pressure in front of the left side | 22 mmHg | Usual: 6 to 12. It is measured as pulmonary artery occlusion pressure (PAOP)
+An atrium that has been stretched for years does not stay healthy. Its muscle becomes scarred, and one day it loses its order.
+
+## The last push is lost | heart/stiffpump/4=No last push, no time
+One week ago her atria began to tremble. In <b>atrial fibrillation (AF)</b> they no longer squeeze, so the last portion of blood is missing. A young, soft heart hardly notices it. For her stiff heart this portion was the one that mattered.
+At the same time her pulse went up, and a faster pulse takes its time from the pause and not from the beat. The pause is the only time in which the ventricle can fill. The bar under the picture shows it: compare how long the filling part is here, in the healthy heart at the start of this chapter, and on the stairs on the next page.
+sum: Time for one beat at 104 a minute | 60 ÷ 104 = 0.58 seconds | More than half of it is needed for squeezing, and the rest is too short for a stiff wall
+sum: Time for one beat at 78 a minute | 60 ÷ 78 = 0.77 seconds | Almost all of the added time belongs to the filling
+
+## On the stairs | heart/stiffpump/5=On the stairs
+In the chair her heart can just keep up. On the stairs her legs ask for three times as much blood, and a healthy heart would answer by filling more and beating faster. Hers cannot fill more. It can only beat faster, and then there is even less time for the filling, so the blood stands still in front of it, the pressure climbs within a minute, and water is pressed into her lungs.
+When she stops on the seventh step, the pressure falls, and she can breathe again. That is the whole mystery of her twelve steps.
+
+>> From high blood pressure to the stairs | How thirty years went wrong | g2@heart:normal=A healthy heart, to compare
+
+? A 77-year-old woman with a stiff heart feels well at a pulse of 70. With a fever her pulse climbs to 120, and water collects in her lungs, although her blood pressure is unchanged. Why? | 70 and 120 | g3@heart:normal=A healthy heart, to compare
++ The pause between two beats becomes too short for her ventricle to fill || Blood that does not get in waits in front of the heart, and the pressure there presses water into the lungs.
+- The heart becomes tired after some hours and squeezes with less strength || In a stiff heart the strength is often still there. Think of the other half of the beat.
+- The fever melts the collagen in the wall, and the chamber becomes wider || Collagen does not melt at the temperature of a fever.
+- At 120 beats the valves no longer have time to close, and all of them leak || Healthy valves close easily even at 180 beats a minute.
+
+? A 30-year-old man and a 79-year-old woman both develop atrial fibrillation with a pulse of 100. He feels only a flutter, and she can no longer climb the stairs. What explains the difference best? | The same rhythm | g4@heart:normal=A healthy heart, to compare
++ His soft ventricle fills without the push of the atrium, and hers does not || In a stiff ventricle the last push brings a large part of the filling. When it is lost, less blood goes out and more waits.
+- Young people have more blood, so that they can lose a part without feeling it || The amount of blood is not much different. What counts is how easily the chamber opens.
+- His rhythm is a harmless kind, and hers is a dangerous one of the ventricles || Both have the same rhythm. The hearts that it meets are different.
+- She is afraid of the stairs since her pulse is uneven, and he is not afraid || Fear can add to it, but it does not fill lungs with water.
+
+# Heart or weight?
+## Points that add up | g1=Her heart, 3D
+How can you be sure that it is the heart and not only her weight? Nobody can see stiffness from outside. But there is a score of six simple questions, and it is worked out within a minute. Its name is a reminder of its parts: <b>H2FPEF</b>.
+table: Letter | Question | Her points
+row: H (heavy) | Is the body mass index above 30? Hers is 37 | 2
+row: H (hypertensive) | Are there two or more tablets against high blood pressure? She takes only amlodipine | 0
+row: F (fibrillation) | Is there atrial fibrillation? | 3
+row: P (pulmonary pressure) | Is the systolic pressure in the lung artery above 35 mmHg? Hers is 48 | 1
+row: E (elder) | Is the age above 60? | 1
+row: F (filling) | Is the ultrasound number E/e′ above 9? Hers is 18 | 1
+sum: Her score | 2 + 0 + 3 + 1 + 1 + 1 = 8 of 9 points | Above 5 points the probability is higher than 95% [hfpefjama23]
+Each additional point doubles the odds [hfpscore18]. So the score does not replace the ultrasound, but it tells you how hard you should look.
+
+## What the ultrasound shows | g2=Her heart, 3D
+photo: heart/img/hfpef.jpg | Ultrasound picture of another patient with the same kind of wall: thick and bright, with a small chamber inside | hugovillarroelabrego, Public domain | https://commons.wikimedia.org/wiki/File:FIGURA_10.jpg
+table: Measured | In her | What it means
+row: Wall | Thick all around | Thirty years of high blood pressure
+row: Ejection fraction (EF) | 62% | It empties well
+row: Left atrium | 48 mL for each square meter (usual: up to 34) | The pressure has been high for months or years, and not only today
+row: E/e′ | 18 (usual: below 8 to 10) | Blood rushes in fast (E) while the wall moves slowly (e′). This points to a high pressure in front of it
+row: Systolic pressure in the lung artery | 48 mmHg (usual: up to 35) | The jam reaches back through the lungs
+The left atrium is the memory of this illness. Blood pressure and pulse change within minutes, but an atrium needs months to become wide.
+
+## Tall spikes, and no waves before them | x:leads/hfpef-II-V1-V5=Her EKG, all 12 leads
+Look at lead II in the orange box and at V1 in the blue box. Before each spike there should be a small, round wave from the atria, and you will not find one. The line trembles a little instead, and the gaps between the spikes are all different. That is atrial fibrillation.
+Now look at V5 in the green box. The spikes are tall, because a thick wall makes more electricity.
+This helps in another question as well. There is an illness that looks just like hers in the ultrasound, with a thick wall and a large atrium, in which a protein called <b>amyloid</b> lies between the muscle cells. Amyloid makes no electricity, so the wall is thick and the spikes are small. Her tall spikes speak against it.
+num: 6 of 100 | people with this kind of heart failure and a thick wall had amyloid in the heart when someone looked for it | 286 people over 60. It was 10 of 100 among men and 2 of 100 among women | amylhf21
+watch: Ask about operations for carpal tunnel on both hands, about dizziness when standing up, and about numb feet. If these come together with a thick wall and small spikes, a special scan is needed, because amyloid has its own treatment.
+
+## The weight hides the signal | musculoskeletal/oa-joint/1=A knee joint that becomes rough
+Her NT-proBNP is 2,100 pg/mL, which is clearly raised. But suppose that it had been 110. Could you have sent her home?
+No, and this is one of the traps of her illness. People with much body fat make less of this hormone, so a heart can be in trouble while the number looks calm.
+num: 67 of 100 | people with this illness were found by the usual limit of 125 when their body mass index was 35 or more | With a lower body mass index it was 82 of 100. So a third of the heavy ones would have been missed | peptfat25
+The weight misleads in a second way. Knees with worn cartilage hurt on stairs too, so a person may stop because of the knees and say nothing about the breath. Ask: "What stops you first, the knees or the air?"
+
+@alike Breathless on the stairs | g4@heart:normal=A healthy heart, to compare
+dx: ! A narrow aortic valve | A rough noise that is loudest at the top of the chest and can be heard in the neck, and fainting on stairs | It is common at this age, and the ultrasound shows it
+dx: ! Clots in the lungs | Breathlessness that began within a day, one leg thicker than the other | Atrial fibrillation and little walking make clots more likely
+dx: Chronic obstructive pulmonary disease (COPD) | Years of smoking, a long breath out, wheezing, and neck veins that are flat | Heart and lungs can both be ill
+dx: Anemia | Pale skin inside the eyelids, and a hemoglobin below 8 to 10 g/dL | A milder anemia makes a stiff heart worse but does not explain it alone
+dx: Amyloid in the heart | A thick wall with small spikes, and carpal tunnel on both sides | It needs its own scan and its own medicines
+settle: A score of 8, a large atrium, full neck veins and crackles on both sides point to a stiff heart with too much water.
+trap: "She is 79 and has a body mass index of 37, so of course she is short of breath." Weight and age are reasons to look at the heart. They are not the end of the search.
+
+? A 70-year-old man has had trouble on stairs for half a year. His body mass index is 41. His NT-proBNP is 95 pg/mL, and the report says "heart failure unlikely". His neck veins are full. What do you do? | The calm number | g1@heart:normal=A healthy heart, to compare
++ I ask for an ultrasound of his heart, because his weight can lower this number || Full neck veins count more than a calm laboratory value. In people with much body fat the usual limit misses about one in three.
+- I trust the number, because a laboratory value is more exact than my two eyes || The value is exact, but the limit was made for people with less body fat.
+- I repeat the test each week until it is high enough to send him to a specialist || It may stay low for months while the water collects.
+- I tell him to lose weight first, since nobody can judge his heart before that || The ultrasound can judge it today, and he needs help now.
+
+# Slower and drier
+## Water out, with care | g5=Her heart, 3D
+Too much water waits in front of her heart, so the first medicine is <b>furosemide</b>, which makes the kidneys send out salt and water. She has never taken it, so she begins with 20 to 40 mg a day [hf22], as a tablet if she can go home and into a vein if she has to stay.
+With a stiff heart there is a special danger on the other side. A wide, weak ventricle hardly notices a little less blood. A small, stiff one needs a certain pressure to open at all, and if you take away too much water, it stays half empty, so her blood pressure falls as soon as she stands up.
+sum: The pressure in front of the left side | from 22 down to 15 mmHg | That is the aim. Usual would be 6 to 12, but in her this could already be too little
+how: Weigh her each morning before breakfast, and aim for a loss of one to two pounds a day ; Measure her blood pressure lying down and again after standing for one and three minutes ; Check sodium, potassium and creatinine after three to seven days ; Stop going down when her legs are thin and her neck veins are flat, or when she becomes dizzy, and write down this weight as her target
+warn: At 79 a fall is as dangerous as water in the lungs. A water tablet in the evening sends her to the bathroom in the dark, so she takes it in the morning.
+
+## Give her heart time | heart/af/3=What reaches the ventricles
+Now comes the medicine that she will feel the most. If the pulse falls from 104 to about 80, each pause becomes longer, and the stiff wall has time to let blood in.
+There are two good ways. <b>Diltiazem</b> slows the node between atria and ventricles and also lowers the blood pressure. <b>Metoprolol</b> does the same by blocking the signals of the nerves. In a weak heart diltiazem would be wrong, because it takes strength from the muscle, but hers squeezes well.
+table: | Diltiazem | Metoprolol
+row: What speaks for it | It can take the place of her amlodipine, so the number of tablets stays the same | It helps when the heart arteries are narrow too
+row: What you watch for | Constipation, swollen ankles, a slow pulse | Tiredness, a slow pulse, wheezing
+row: Never together | Both at once can stop the node | Both at once can stop the node
+num: below 100 to 110 beats | a minute at rest is the usual aim, and how she feels decides about the rest | In a trial with 614 people a stricter limit of 80 brought nothing more, but few of them had heart failure | race10
+err: To push her pulse down to 50, because slower seems to be better | Her small ventricle cannot throw out more than a certain amount with each beat. 74 mL × 50 = 3.7 liters a minute would be too little for her | Aim for 70 to 90, and ask her how the stairs feel
+
+## The tablet from the drugstore | x:mol/cox2-3=A pain medicine at work
+She takes ibuprofen on most days, and nobody knew it. It eases her knees, but the same messenger that it blocks also keeps the vessels of her kidneys open. Without it the kidneys hold back salt and water, and furosemide loses a part of its effect.
+num: about one fifth higher | were the odds of a hospital stay for heart failure while people took a pain medicine of this kind | Worked out from the records of millions of people in four countries | nsaidhf16
+And there is a second reason. She will soon take a medicine against clots, and together with ibuprofen it can make her stomach bleed.
+"Stop it" is not enough, because her knees will still hurt tomorrow. Offer her something else:
+how: A gel with diclofenac on both knees, because only little of it reaches the blood ; Acetaminophen for bad days, not more than 3,000 mg a day at her age ; A cane on the side of the better knee, and a railing on both sides of the stairs ; Exercises for the thigh, since a strong muscle carries a part of the load ; Less weight, because each pound less takes about four pounds off the knee
+num: 60 of 100 | people had much less pain with a pain gel after 6 to 12 weeks | With a gel without medicine it was about 50 of 100, so the rubbing helps a little too | gelpain16
+
+## No clot, no stroke | blood/cascade/5=Where apixaban cuts
+In an atrium that only trembles, blood stands still in a small pouch and can clot, and a piece of this clot can close an artery in her brain. How high is her risk? The score for it is called CHA₂DS₂-VASc.
+table: Question | Her points
+row: Heart failure | 1
+row: High blood pressure | 1
+row: Age of 75 or older | 2
+row: Diabetes | 1
+row: Woman | 1
+sum: Her score | 1 + 1 + 2 + 1 + 1 = 6 points | From 3 points on, the guideline clearly advises a woman to take a medicine against clots [af23]
+She receives <b>apixaban</b>, 5 mg twice a day. Next year she will be 80, and someone may want to halve the dose because of her age. That would be wrong: the half dose needs two of three signs, which are an age of 80, a weight of 132 pounds (60 kg) or less, and a creatinine of 1.5 mg/dL or more [eliqlab26]. She would have only one.
+<a href="case.html?guide=heart:afrvr" target="_blank" rel="noopener">Another patient with the same rhythm</a> shows what happens in the pouch.
+
+## Back to an even beat? | heart/af/4=The atria adapt to it
+Slowing the pulse helps, but it does not bring back the last push. For her stiff heart an even beat would be worth a lot, and it is easier to get back early than late, because each week in atrial fibrillation changes the atria a little more.
+num: 5.7 and 7.9 of 100 | people died, had a stroke or came to the hospital each year, when the even beat was brought back early and when only the pulse was slowed | 798 people with heart failure, and more than half of them had a stiff heart like hers | af23
+how: First apixaban for three weeks without a gap, or an ultrasound through the esophagus that shows no clot ; Then a shock under short sleep, in step with her heartbeat ; If the trembling comes back, think of an ablation, in which the spots that fire are closed off. The guideline calls it useful in people with a stiff heart and symptoms [af23] ; The blood thinner goes on, whatever her rhythm is
+Her atrium is large, so the even beat may not last. In the simulator she stays in atrial fibrillation with a slow pulse, and even this helps her a lot.
+
+## The day after tomorrow | heart/stiffpump/6=Slower and drier
+table: | On arrival | After some days
+row: Heart rate (HR) | 104 | 78
+row: Blood pressure | 162/88 mmHg | 136/78 mmHg
+row: Oxygen saturation | 94% | 97%
+row: Central venous pressure (CVP) | 12 mmHg | 8 mmHg
+row: Pressure in front of the left side | 22 mmHg | 15 mmHg
+sum: Blood in one minute | 2.8 × 2.05 = 5.7 liters | Before: 5.3
+sum: Blood with each beat | 5,700 ÷ 78 = 74 mL | Before: 51. More time, more filling
+Nobody made her heart stronger, and nobody made it softer. It only has more time and less water in front of it. But the wall is as thick as before, and her blood pressure should still come below 130/80. So the real treatment begins now.
+
+? A 72-year-old man with a stiff heart (ejection fraction 60%) has received furosemide for a week. He has lost 15 pounds. His legs are thin, and his neck veins are flat. When he stands up, his blood pressure falls from 128 to 92 mmHg, and he becomes dizzy. What is next? | Dizzy when standing | g2@heart:normal=A healthy heart, to compare
++ I give less furosemide, because his ventricle no longer fills enough || A stiff chamber needs some pressure to open. His flat neck veins show that the water is gone.
+- I go on, because his heart disease has not been healed after one week || Furosemide removes water and heals nothing. There is no more water to remove.
+- I give him a tablet that raises the blood pressure, and go on as before || Then two medicines would work against each other, and he would still lack blood.
+- I tell him to stand up faster, so that his body can get used to it soon || He would fall. Slow standing helps for the moment, but the cause remains.
+
+? A 78-year-old woman with a stiff heart has atrial fibrillation, and her pulse is 96. She climbs one floor without stopping. A student wants to raise her metoprolol until the pulse is 55. What do you say? | 96 or 55 | g5@heart:normal=A healthy heart, to compare
++ "She feels well below 100. At 55 her small ventricle would bring too little" || Each beat can carry only a limited amount, so a stiff heart needs a certain number of beats.
+- "Good idea, because a stiff heart should have as much time as it can get" || More time helps only until the chamber is full. After that, fewer beats mean less blood.
+- "Her pulse should be over 110, so that the body receives enough oxygen" || At such a speed the pause is too short for her.
+- "The pulse does not matter at all, as long as she takes her blood thinner" || The blood thinner protects her brain. The pulse decides how she breathes.
+
+# The next years
+## A sugar tablet for the heart | renal/nephron-drugs/1=Where it works in the kidney
+For many years no medicine was known that really changed the course of a stiff heart. That has changed. The first choice today is an <b>SGLT2 inhibitor</b>, such as empagliflozin or dapagliflozin, 10 mg once a day [acchfpef26]. It was made for diabetes, because it lets sugar leave with the urine, but it helps the heart also in people without diabetes.
+num: about one fifth fewer | people died of their heart or came to the hospital with heart failure | 12,251 people with a heart like hers. Most of the gain was fewer hospital stays, and it began within weeks | sgltpool22
+For her it is a good match, because it also treats her diabetes and protects her kidneys. Her filter rate of 46 is high enough, since the limit to begin is 25 [farxlab26].
+how: Tell her that sugar in the urine can cause an itching yeast infection, and that it can be treated ; Before an operation she stops it three days earlier ; On days with vomiting, or when she cannot eat, she leaves it out, because the blood can become acidic ; Look at the furosemide again after one or two weeks, since both remove water
+
+## A weekly injection | endocrine/glp1/2=The brain hears "enough"
+Her body mass index is 37, and the fat around her organs sends out the messengers that make her heart stiff. So losing weight is not about looks but is a treatment of the heart. Medicines that imitate a hormone of the bowel, such as <b>semaglutide</b> and <b>tirzepatide</b>, quiet the hunger. They are meant for people with a body mass index of 30 or more.
+num: 10 and 15 of 100 | died of their heart or became worse within about two years, with tirzepatide and without it | 731 people. The gain was fewer bad turns and not fewer deaths | tirzsummit25
+num: 8 of 100 pounds | more were lost in a year with semaglutide than without it, and people could walk about 19 yards farther in six minutes | 1,145 people. They also felt clearly better | semapool24
+sum: What this could mean for her | 8.4% of 209 = about 18 pounds | Her knees would carry about 70 pounds less with each step
+At 79 there is one more thing to think of. With the fat she also loses muscle, and she needs every bit of it for her stairs. So she should eat enough protein and train her legs, and the dose goes up slowly.
+watch: Nausea is common in the first weeks. If she hardly eats or drinks, furosemide and the SGLT2 inhibitor have to pause, otherwise her kidneys run dry.
+
+## A brake for the salt hormone | renal/raas/3=Where aldosterone works
+<b>Finerenone</b> blocks aldosterone, the hormone that holds salt and lets collagen grow in the heart. It is the next step when the water comes back in spite of the first medicines.
+num: about one sixth fewer | bad turns and deaths from the heart | 6,001 people with a heart that empties well or almost well. Deaths alone were not clearly fewer | fineart24
+sum: Her dose | A filter rate of 46 means 10 mg a day first, and 20 mg after four weeks [finelab26] | With healthy kidneys it would be twice as much
+It can raise the potassium, so there is a door here as well: below or at 5.0 it may begin. Hers is 4.6. Measure it again after four weeks, and tell her that salt substitutes are made of potassium.
+
+## Swollen by a tablet | g3p=How her body reacts
+Before you give her a second water tablet, look at the list of what she takes. <b>Amlodipine</b> opens small arteries, but it does not open the veins behind them, so more water is pressed out at the ankles. This is not heart failure, and a water tablet hardly helps against it.
+num: 15 of 100 | women had swollen ankles with amlodipine, and 5 of 100 with a tablet without medicine | Among men it was 6 and 1 of 100 | amlo26
+How do you tell the two apart? Water from the heart comes with pounds on the scale, full neck veins and short breath. Water from the tablet stays at the ankles, and the neck is flat. She has both, and this is one more reason to replace amlodipine with diltiazem.
+
+## Walk, even when nobody pays | vascular/vein-valve/0=Each step pumps blood up
+People with a stiff heart avoid what makes them breathless, so their muscles shrink, and then a shorter way makes them breathless too. Training turns this around, and it works at least as well as in people with a weak heart. Still, Medicare pays for a supervised program only when the heart is weak [exhfpef23].
+num: 100 people | with a stiff heart and a high body weight walked three times a week, ate less, did both or did neither | Each of the two helped, and both together helped twice as much | walkdiet16
+how: On the first day she walks as long as she can still talk, and writes down the minutes ; Each week two minutes more, five days a week ; Twice a week she stands up from a chair ten times without using her arms ; On the stairs she takes one step at a time, breathes out while she climbs, and has a chair at the top
+
+## A mask for the night | g2p@lungs:osa=Her breathing stops at night
+She has sleep apnea, and the mask lies in the closet. Each time her throat closes, her oxygen falls, her blood pressure jumps, and the chest pulls at the thin wall of the atrium. This happens many times each night.
+num: 39 and 20 of 100 | lost the signs of a stiff heart within a year, with the mask and without it | 126 people with sleep apnea and narrow heart arteries. It was a small trial, so the number is not firm | maskhf26
+Ask her why she does not use it, instead of telling her that she should. Often the mask does not fit, the nose is dry, or the noise disturbs someone. Each of these has an answer: another shape, a humidifier, or a newer and quieter machine.
+
+## Her plan on one page | heart/stiffpump/7=Months later, if it goes well
+table: What | Goal | Who looks at it
+row: Weight | Her dry weight, measured each morning. She calls at 3 pounds more in a day or 5 in a week | She does
+row: Blood pressure | Below 130/80, without dizziness | She does, twice a week
+row: Pulse | 70 to 90 at rest | Her watch or her fingers
+row: Steps before she stops | Twelve, and then the next floor | She writes it on the calendar
+row: Potassium and creatinine | After one and four weeks, then every three to six months | Her office
+row: Iron | Once now, because of the hemoglobin of 11.6 | Her office
+row: Painkillers | Gel and acetaminophen, never ibuprofen or naproxen | The pharmacist, with each new medicine
+The number of stairs is the best line of this table. It costs nothing, she understands it, and it is the reason why she came.
+
+? A 75-year-old man with a stiff heart takes an SGLT2 inhibitor, furosemide and apixaban. For two days he has had diarrhea and can hardly drink. What should he do? | Two days of diarrhea | g3@heart:normal=A healthy heart, to compare
++ Leave out the SGLT2 inhibitor and furosemide and call, but go on with apixaban || Both remove water that he no longer has, and the first can make the blood acidic. A clot does not wait for his bowel.
+- Take all three as always, because a medicine for the heart must never be paused || A rule that fits every day does not fit a day without water.
+- Leave out all three until he is well, so that his stomach has less work to do || Without apixaban a clot can form within days.
+- Take twice the amount of furosemide, because his body will swell after such days || He is losing water. More furosemide would dry out his kidneys.
+
+? A 73-year-old woman takes amlodipine. Her ankles are swollen in the evening. Her weight is unchanged, her neck veins are flat, and she climbs two floors easily. What do you think of first? | Ankles in the evening | g4@heart:normal=A healthy heart, to compare
++ The tablet opens small arteries, and the water stays at her ankles || Unchanged weight, flat veins and good breath speak against the heart. Another blood pressure tablet can solve it.
+- Her heart is failing, and she needs a strong water tablet tonight || Then you would expect more pounds, full veins and less breath.
+- She has a clot in both legs at once, and she must not walk any more || A clot usually sits in one leg, and it hurts.
+- Her kidneys have stopped, and she should no longer drink anything || Then her weight would climb day by day.
+
+# Remember
+## Tell it in one minute | g6p=What to watch
+how: <b>Who:</b> "79-year-old retired church secretary, 209 pounds, high blood pressure for 30 years, diabetes, sleep apnea" ; <b>What:</b> "Heart failure with a stiff ventricle, ejection fraction 62%, and new atrial fibrillation" ; <b>Why now:</b> "The rhythm took her filling time, and ibuprofen held the water" ; <b>Done:</b> "Furosemide, diltiazem instead of amlodipine, apixaban 5 mg twice a day, ibuprofen stopped" ; <b>Now:</b> "Pulse 78, 136/78, 97%, two pillows less" ; <b>Started:</b> "An SGLT2 inhibitor. Her filter rate is 46" ; <b>Open:</b> "Even beat in three weeks? Iron, mask, a talk about the weekly injection"
+Do not leave out the ejection fraction. Someone who hears only "heart failure" may think of a weak heart and give her the wrong treatment.
+
+## Seven things to keep | g1=Her heart, 3D
+<b>1.</b> A heart has two jobs, and letting blood in is one of them. A normal ejection fraction does not rule out heart failure.
+<b>2.</b> Ask about the stairs and about what someone no longer does.
+<b>3.</b> A stiff heart needs time. A fast, uneven pulse takes it away.
+<b>4.</b> Take out the water, but not all of it. Measure the blood pressure while she stands.
+<b>5.</b> In a person with much body fat, a calm NT-proBNP does not prove a healthy heart.
+<b>6.</b> Ibuprofen holds water, and amlodipine swells ankles. Look at the list before you add a tablet.
+<b>7.</b> An SGLT2 inhibitor, less weight, walking and a lower blood pressure change the years that follow.
+
+? A 71-year-old woman with a body mass index of 38 asks: "My heart pumps normally. Why should I take a medicine for it?" Her ejection fraction is 63%, and water has been in her lungs twice. Which answer fits best? | It pumps normally | g1@heart:normal=A healthy heart, to compare
++ "It empties well but fills poorly. The medicine lowers the risk that the water comes back" || This names her problem and what the medicine is for. It does not promise a longer life, which has not been shown for sure.
+- "You are right, and you need the water tablet only on the days when you cannot breathe" || Water in the lungs twice shows that waiting for bad days is dangerous.
+- "It will make your heart beat with more strength, so that more blood can come out of it" || Strength is not what she lacks. The medicine does not work in this way.
+- "It melts the scars in your heart, and after one year you will not need it any longer" || No medicine is known to do this.
+
+? An 80-year-old man with a stiff heart is brought in with a pulse of 138, atrial fibrillation and water in his lungs. His blood pressure is 150/90 mmHg, and he is awake. Yesterday he climbed stairs. What helps him most right now? | 138 beats | g2@heart:normal=A healthy heart, to compare
++ Slow the pulse and take out water, so that his ventricle has time to fill || At 138 beats a stiff heart has almost no pause. Each beat that is spared gives time to the others.
+- Two liters of fluid, because a small ventricle needs more blood to fill up || The blood is already waiting in front of it. More fluid would go to the lungs.
+- A medicine that makes the heart squeeze harder, such as dobutamine in a vein || His heart squeezes well. This medicine would make the pulse even faster.
+- Only oxygen, and then wait until the rhythm becomes even again by itself || Oxygen is right, but the jam in front of his heart grows with each minute.
+
+## Where to go from here | g5p=After slowing and drying
+You have seen that a heart can fail although it squeezes well, and that twelve steps can tell more than one number in a report.
+<a href="/heart/?case=hfpef" target="_blank" rel="noopener">Open her in the heart simulator</a>, and watch how the chamber fills when the pulse becomes slower.
+<a href="case.html?guide=heart:hfref" target="_blank" rel="noopener">Compare her with a wide, weak heart</a>. The swollen legs are the same, and almost everything else is different.
