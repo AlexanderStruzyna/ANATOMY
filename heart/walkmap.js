@@ -16,7 +16,7 @@
     septic: [art('wide', {say: 'Nitric oxide makes the muscle let go'}), organs(.6, {warm: 1, lac: 5}), cell('tired', 'Toxins and nitric oxide stun the muscle')],
     tamponade: [['pcurve8', {k: 'slow'}], ['sept8', {k: 'tamp'}], organs(.25, {lac: 8})],
     pe: [['embol8', {k: 'dvt'}], ['embol8', {k: 'lungs'}], ['sept8', {k: 'pe'}]],
-    hfref: [re('dilate'), ['back8', {}], lung(28)],
+    hfref: [re('dilate', {ef: [60, 18]}), ['back8', {}], lung(28)],
     hcm: [fib('disarray'), ['lvot7', {mode: 'open'}], lad('vtvf')],
     as: [valve('calc'), out(['First symptom', '2 years', '5 years'], ['After symptoms start, half are gone in 2 to 5 years', 'A new valve changes that'], {y: 'Survival (sketch)', good: [.95, .75], bad: [.95, .12], gn: 'With a new valve', bn: 'Without a new valve'}), re('thick')],
     ms: [valve('fuse'), lung(23), ['laa8', {k: 'clot'}]],

@@ -10834,4 +10834,279 @@ S.push({id: 'nervestorm', sim: 'heart', lv: 'Cell', title: 'The nerve ending tha
   }
 });
 
+
+// ---------------------------------------------------------------- the wide weak heart, a month without his tablets
+S.push({id: 'widepump', sim: 'heart', lv: 'Organ', title: 'The wide pump: a month without his tablets',
+  zin: 'myo-ap', zout: 'organ',
+  kw: /dilated cardiomyopathy|HFrEF|reduced ejection fraction|four pillars|resynchron|CRT|left bundle|functional mitral/i,
+  src: [['The four medicines that change the outcome in a weak heart, and what each one does (AHA/ACC/HFSA 2022)', P('35379503')],
+    ['Pacing both sides when the left bundle is blocked: fewer deaths and less heart failure (NEJM 2005)', P('15753115')],
+    ['Sacubitril-valsartan against enalapril in a weak heart (NEJM 2014)', P('25176015')],
+  ],
+  steps: [{t: 'A healthy heart, for comparison', d: '<b>What you see:</b> a heart cut open from the front. The left chamber measures about <b>5 cm</b> across when it is full, its wall is thick, and a little over half of what is inside leaves with each beat: an ejection fraction of about <b>60%</b>.<br><b>Why the size matters:</b> a chamber this size does the same work with far less wall tension than a wide one. Size, not effort, is what is wrong in him.<br><b>Use it:</b> keep this picture in mind for the next step.'},
+    {t: 'His heart, these three years', d: '<b>What you see:</b> the same view in him. The chamber measures <b>7.1 cm</b>, the wall is stretched thin, and about <b>18%</b> of the contents leave with each beat.<br><b>Why it ended up this way:</b> a weakened heart is stretched by the blood it fails to eject, and a wider chamber needs more tension in the wall for the same pressure, so it stretches further. That is remodeling, and the tablets he was taking are what hold it back.<br><b>The good news:</b> this is the part that four medicines can partly reverse, slowly, over months.'},
+    {t: 'A month without the tablets', d: '<b>What you see:</b> what comes back when the medicines stop. The kidney senses less flow and releases renin, angiotensin is made, the nerves pour out norepinephrine, and aldosterone follows.<br><b>What that does:</b> arteries tighten, so the weak heart has to push against more; the kidney holds on to salt, and water follows the salt. Both are helpful in bleeding, and harmful here.<br><b>At the bedside:</b> he gained 14 pounds in a month and his pressure is 96/68, a low pressure with very tight vessels, not a relaxed one.'},
+    {t: 'The valve that stopped meeting', d: '<b>What you see:</b> the mitral valve from the side. Its ring has been stretched by the wide chamber, and the two leaflets, which are a normal size, no longer reach each other. A gap is left in the middle.<br><b>What happens each beat:</b> part of every squeeze goes backward into the left atrium instead of forward into the body. The atrium stretches, the pressure in it rises, and that pressure is passed straight back to the lungs.<br><b>The point:</b> the valve is not diseased. The chamber it hangs in is. Fix the size and the leak shrinks.'},
+    {t: 'Two walls out of step', d: '<b>What you see:</b> his left bundle is blocked, so the signal no longer arrives at both walls at once. The septum pulls first while the side wall is still slack, and by the time the side wall pulls, the septum is already giving way.<br><b>What it costs:</b> blood is shifted from one wall to the other instead of being ejected. The ECG shows it: QRS <b>154 ms</b>, wide and notched.<br><b>What can be done:</b> if it stays this wide on good medicines, a pacemaker with a lead on each side can bring the two walls back together.'},
+    {t: 'Water everywhere', d: '<b>What you see:</b> where the retained water goes. The pressure in front of the left heart is <b>28 mmHg</b>, so water is pushed out of the lung capillaries into the air sacs, and his oxygen falls to <b>89%</b>. On the right side the pressure in the veins is <b>15</b>, so the liver swells and the legs pit.<br><b>Where he is:</b> pulse <b>108</b>, pressure <b>96/68</b>, output <b>3.4 L/min</b> against a resistance of <b>1,470</b>: cold and wet.<br><b>What to do:</b> take the water off and open the vessels; do not start a beta-blocker today.'},
+    {t: 'Furosemide, and the tablets back', d: '<b>What you see:</b> furosemide blocks the salt pump in the loop of the kidney tubule, so the salt stays in the urine and the water follows it out.<br><b>What changes:</b> the pressure in front of the left heart falls from 28 to <b>16</b>, the pressure in the veins from 15 to <b>8</b>, oxygen rises to <b>95%</b>, pulse <b>88</b>, pressure <b>104/66</b>, and output rises to <b>4.35 L/min</b> as the vessels open.<br><b>What has not changed:</b> the chamber is just as wide. Drying him out treats the congestion, not the heart.'},
+    {t: 'Months later, if it goes well', d: '<b>What you see:</b> the four medicines that change the ending, taken every day: a blocker of angiotensin with a neprilysin inhibitor, a beta-blocker, a mineralocorticoid antagonist and an SGLT2 inhibitor. Because his QRS stayed wide, a pacemaker with a lead on each side was added.<br><b>What changes:</b> both walls pull together again, the chamber comes down a little, the leak shrinks with the ring, and he can walk further.<br><b>What it takes:</b> months, every day, and the reason to take them on the day he feels well.'},
+  ],
+  draw(G) { const c = G.ctx, T = G.TAU, D = this.D = this.D || {step: -1, at: 0};
+    if (D.step !== G.step) { D.step = G.step; D.at = G.t; }
+    const since = G.t - D.at, n = G.step, sh = (a, b) => G.narrow ? b : a,
+      cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lp = (a, b, u) => a + (b - a) * u,
+      hs = i => { const v = Math.sin(i * 127.1 + 11.7) * 43758.5; return v - Math.floor(v); };
+    G.bg('#14101a', '#050408');
+    const LB = (x, y, t, lx, ly, o = {}) => G.label(x, y, t, lx, ly, G.clean ? Object.assign({}, o, {fs: (o.fs || 15) * 1.32}) : o);
+    const wt = '#e8eef4', g1 = '#5fe08a', rd = '#ff7a6a', am = '#ffd9a0', bl = '#9fd8ff', vi = '#c9a1e8',
+      MUS = '#9e2b38', BLD = '#49090f', VLV = '#ecdcc6', WIRE = '#cfd9e2';
+    const panel = (x, y, w, lines, ttl, col) => { const h = 22 + lines.length * 22 + (ttl ? 16 : 0);
+      c.fillStyle = 'rgba(8,12,20,.92)'; c.beginPath(); c.roundRect(x, y, w, h, 10); c.fill(); G.taken(x, y, w, h);
+      c.strokeStyle = G.rgba(col, .5); c.lineWidth = 1.5; c.stroke();
+      if (ttl) G.text(x + 12, y + 22, ttl, {al: 'left', fs: 12, col: col, raw: 1});
+      lines.forEach(([s, cc], i) => G.text(x + 12, y + (ttl ? 48 : 26) + i * 22, s, {al: 'left', fs: 13, col: cc || wt, raw: 1})); };
+    const tagt = (px, py, t, col, al, fs) => { const f = fs || 12,
+      bw = t.length * f * (G.clean ? .76 : .56) + 14, bh = f * (G.clean ? 1.5 : 1.25) + 8,
+      bx = al === 'right' ? px - bw + 7 : al === 'left' ? px - 7 : px - bw / 2;
+      c.fillStyle = 'rgba(6,10,18,.9)'; c.beginPath(); c.roundRect(bx, py - bh + 6, bw, bh, 6); c.fill();
+      G.text(px, py, t, {al: al, fs: f, col: col, raw: 1}); };
+    const arw = (x1, y1, x2, y2, col, w = 3) => { const a = Math.atan2(y2 - y1, x2 - x1), h = 7 + w;
+      c.strokeStyle = col; c.lineWidth = w; c.lineCap = 'round'; c.beginPath(); c.moveTo(x1, y1);
+      c.lineTo(x2 - Math.cos(a) * h * .6, y2 - Math.sin(a) * h * .6); c.stroke();
+      c.fillStyle = col; c.beginPath(); c.moveTo(x2, y2);
+      c.lineTo(x2 - Math.cos(a - .42) * h, y2 - Math.sin(a - .42) * h);
+      c.lineTo(x2 - Math.cos(a + .42) * h, y2 - Math.sin(a + .42) * h); c.closePath(); c.fill(); };
+    const hr = [72, 92, 96, 100, 104, 108, 88, 80][n], per = 60 / hr, ph = (G.t / per) % 1,
+      sq = u => { u = ((u % 1) + 1) % 1; return u < .34 ? Math.sin(u / .34 * Math.PI) : 0; };
+
+    // the heart cut open from the front: right chamber at the left, left chamber at the right, atria above
+    const heart4 = (cx, cy, s, o = {}) => { const lv = o.lv || 1, wall = o.wall == null ? 1 : o.wall, ef = o.ef == null ? .6 : o.ef,
+      dl = o.dys ? .13 : 0, bS = sq(ph), bL = sq(ph - dl / per), beat = Math.max(bS, bL),
+      LRX = 52 * s * lv, LRY = 76 * s * Math.pow(lv, .45), WT = 17 * s * wall,
+      LCX = cx + 30 * s + (lv - 1) * 14 * s, LCY = cy + 4 * s,
+      RCX = cx - 54 * s - (lv - 1) * 50 * s, RCY = cy - 6 * s, RRX = 32 * s, RRY = 60 * s,
+      mv = a => ef * (bS * (.5 - .5 * Math.cos(a)) + bL * (.5 + .5 * Math.cos(a))),
+      LP = (a, k) => { const t = Math.sin(a);
+        return [LCX + LRX * k * Math.cos(a) * (1 - .3 * (t > 0 ? t * t : 0)), LCY + LRY * k * t]; },
+      LCH = a => { const p = LP(a, 1 - mv(a)); return p; },
+      LOUT = a => { const p = LCH(a), dx = p[0] - LCX, dy = p[1] - LCY, d = Math.hypot(dx, dy) || 1;
+        return [p[0] + dx / d * WT, p[1] + dy / d * WT]; },
+      RP = (a, k) => { const t = Math.sin(a);
+        return [RCX + RRX * k * Math.cos(a) * (1 - .25 * (t > 0 ? t * t : 0)), RCY + RRY * k * t]; };
+      const N2 = 72, lout = [], lch = [];
+      for (let i = 0; i <= N2; i++) { lout.push(LOUT(i / N2 * T)); lch.push(LCH(i / N2 * T)); }
+      c.beginPath();                                                                  // the right chamber's thin muscle, under the septum
+      for (let i = 0; i <= N2; i++) { const p = RP(i / N2 * T, 1), dx = p[0] - RCX, dy = p[1] - RCY, d = Math.hypot(dx, dy) || 1;
+        const q = [p[0] + dx / d * 9 * s, p[1] + dy / d * 9 * s]; i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1]); }
+      c.closePath(); c.fillStyle = '#8d2330'; c.fill();
+      c.strokeStyle = 'rgba(255,200,190,.3)'; c.lineWidth = 1.6; c.stroke();
+      c.beginPath(); lout.forEach((p, i) => i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])); c.closePath();
+      c.fillStyle = MUS; c.fill();
+      const rb = 1 - .22 * bS;
+      c.beginPath(); for (let i = 0; i <= N2; i++) { const p = RP(i / N2 * T, rb); i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1]); }
+      c.closePath(); c.fillStyle = BLD; c.fill();
+      c.strokeStyle = 'rgba(255,200,190,.25)'; c.lineWidth = 1.3; c.stroke();
+      c.save(); c.beginPath(); lout.forEach((p, i) => i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])); c.closePath();
+      for (let i = N2; i >= 0; i--) { const p = lch[i]; i === N2 ? c.moveTo(p[0], p[1]) : c.lineTo(p[0], p[1]); } c.closePath();
+      c.clip('evenodd'); c.strokeStyle = 'rgba(255,186,176,.2)'; c.lineWidth = 1.5;
+      for (let i = 0; i < 44; i++) { const a = i / 44 * T, p = LCH(a), q = LOUT(a);
+        c.beginPath(); c.moveTo(lp(p[0], q[0], .15), lp(p[1], q[1], .15)); c.lineTo(lp(p[0], q[0], .9), lp(p[1], q[1], .9)); c.stroke(); }
+      c.restore();
+      c.strokeStyle = 'rgba(255,205,196,.4)'; c.lineWidth = 1.7;
+      c.beginPath(); lout.forEach((p, i) => i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])); c.closePath(); c.stroke();
+      c.beginPath(); lch.forEach((p, i) => i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])); c.closePath();
+      const gg = c.createRadialGradient(LCX - LRX * .3, LCY - LRY * .25, 3, LCX, LCY, LRY * 1.1);
+      gg.addColorStop(0, '#6d1019'); gg.addColorStop(1, '#330509'); c.fillStyle = gg; c.fill();
+      c.save(); c.clip();
+      for (let i = 0; i < 8; i++) { const a = (G.t * .16 + i / 8) % 1 * T + i, r = (.3 + .55 * hs(i)) * (1 - .25 * beat);
+        G.rbc(LCX + Math.cos(a) * LRX * r, LCY + Math.sin(a) * LRY * r * .9, 7 * s, i, '#c4242f', .5); }
+      c.restore();
+      const MX = LCX - 6 * s, MY = LCY - LRY * .92, LAX = LCX + 14 * s, LAY = MY - 46 * s * (1 + .3 * (o.leak || 0));   // left atrium above the valve
+      c.fillStyle = '#7e2833'; c.beginPath(); c.ellipse(LAX, LAY, 42 * s * (1 + .22 * (o.leak || 0)), 32 * s, 0, 0, T); c.fill();
+      c.strokeStyle = 'rgba(255,190,180,.3)'; c.lineWidth = 1.4; c.stroke();
+      c.fillStyle = '#44090f'; c.beginPath(); c.ellipse(LAX, LAY, 33 * s * (1 + .22 * (o.leak || 0)), 23 * s, 0, 0, T); c.fill();
+      c.fillStyle = '#6d2129'; c.beginPath(); c.ellipse(RCX - 22 * s, RCY - RRY - 26 * s, 33 * s, 25 * s, -.2, 0, T); c.fill();
+      c.fillStyle = '#3a0a10'; c.beginPath(); c.ellipse(RCX - 22 * s, RCY - RRY - 26 * s, 25 * s, 17 * s, -.2, 0, T); c.fill();
+      const gapM = (o.leak || 0) * 13 * s, shut = bS > .1;                            // the mitral leaflets
+      c.fillStyle = VLV;
+      for (const dd of [-1, 1]) { c.save(); c.translate(MX + dd * (6 * s + (shut ? gapM : 0)), MY + 4 * s);
+        c.rotate(dd * (shut ? .12 : 1.05)); c.beginPath(); c.moveTo(0, 0);
+        c.quadraticCurveTo(dd * 5 * s, 14 * s, dd * 2 * s, 30 * s); c.lineTo(dd * -4 * s, 30 * s);
+        c.quadraticCurveTo(dd * -2 * s, 14 * s, 0, 0); c.closePath(); c.fill(); c.restore(); }
+      if (o.leak && shut) for (let i = 0; i < 5; i++) { const u = ((G.t * 1.4 + i / 5) % 1);   // blood going backward
+        G.rbc(MX + Math.sin(u * 6 + i) * 7 * s, lp(MY, LAY, u), 6 * s, i, '#ff5a60', .9 * (1 - u * .4)); }
+      if (o.dys) { const eS = bS > .12, eL = bL > .12;                                // which wall is pulling now
+        if (eS) arw(LCH(Math.PI)[0] - 26 * s, LCY, LCH(Math.PI)[0] - 4 * s, LCY, am, 3.4);
+        if (eL) arw(LCH(0)[0] + 26 * s, LCY, LCH(0)[0] + 4 * s, LCY, bl, 3.4); }
+      return {LCX, LCY, LRX, LRY, LCH, LOUT, RCX, RCY, RRX, RRY, MX, MY, LAX, LAY, WT, beat, bS, bL};
+    };
+    const caliper = (h2, txt, col) => { const y = h2.LCY, x0 = h2.LCH(Math.PI)[0], x1 = h2.LCH(0)[0];
+      c.strokeStyle = col; c.lineWidth = 2; c.setLineDash([5, 4]);
+      c.beginPath(); c.moveTo(x0, y); c.lineTo(x1, y); c.stroke(); c.setLineDash([]);
+      for (const [x, d] of [[x0, 1], [x1, -1]]) { c.beginPath(); c.moveTo(x, y - 9); c.lineTo(x, y + 9); c.stroke();
+        arw(x + d * 16, y, x + d * 3, y, col, 2); }
+      tagt((x0 + x1) / 2, y - 14, txt, col, 'center', sh(13, 12.5)); };
+    const kidney = (x, y, s2, o = {}) => { c.fillStyle = '#9c5a58'; c.beginPath();      // a kidney with its loop
+      c.moveTo(x - 30 * s2, y - 42 * s2); c.quadraticCurveTo(x + 34 * s2, y - 54 * s2, x + 34 * s2, y);
+      c.quadraticCurveTo(x + 34 * s2, y + 54 * s2, x - 30 * s2, y + 42 * s2);
+      c.quadraticCurveTo(x - 6 * s2, y, x - 30 * s2, y - 42 * s2); c.closePath(); c.fill();
+      c.strokeStyle = 'rgba(255,200,190,.35)'; c.lineWidth = 1.5; c.stroke();
+      c.strokeStyle = '#e8d2c4'; c.lineWidth = 4 * s2; c.lineCap = 'round';
+      c.beginPath(); c.moveTo(x + 14 * s2, y - 26 * s2); c.lineTo(x + 6 * s2, y + 14 * s2);
+      c.quadraticCurveTo(x + 16 * s2, y + 30 * s2, x + 24 * s2, y + 10 * s2); c.lineTo(x + 26 * s2, y - 24 * s2); c.stroke();
+      if (o.block) { c.strokeStyle = rd; c.lineWidth = 3;                               // furosemide on the salt pump
+        c.beginPath(); c.moveTo(x - 2 * s2, y + 4 * s2); c.lineTo(x + 20 * s2, y + 26 * s2);
+        c.moveTo(x + 20 * s2, y + 4 * s2); c.lineTo(x - 2 * s2, y + 26 * s2); c.stroke(); }
+      for (let i = 0; i < 5; i++) { const u = ((G.t * .5 + i / 5) % 1);                 // salt kept, or let go
+        const col = o.hold ? am : bl, yy = o.hold ? lp(y + 30 * s2, y - 20 * s2, u) : lp(y + 10 * s2, y + 76 * s2, u);
+        c.fillStyle = G.rgba(col, .9 - .4 * u); c.beginPath(); c.arc(x + 14 * s2 + Math.sin(u * 7 + i) * 7 * s2, yy, 4.6 * s2, 0, T); c.fill(); }
+      tagt(x, y + 66 * s2, o.hold ? 'salt and water held' : 'salt out, water follows', o.hold ? am : bl, 'center', sh(12, 11.5)); };
+    const airsac = (x, y, r, wet) => { c.fillStyle = '#141d25'; c.beginPath(); c.arc(x, y, r, 0, T); c.fill();
+      c.strokeStyle = '#dde9f2'; c.lineWidth = 2.4; c.stroke();
+      c.save(); c.beginPath(); c.arc(x, y, r - 2, 0, T); c.clip();
+      c.fillStyle = 'rgba(96,176,226,.72)'; c.fillRect(x - r, y + r - 2 * r * wet, r * 2, r * 2);
+      c.strokeStyle = 'rgba(190,226,248,.9)'; c.lineWidth = 1.6;
+      c.beginPath(); c.moveTo(x - r, y + r - 2 * r * wet); c.lineTo(x + r, y + r - 2 * r * wet); c.stroke(); c.restore();
+      c.strokeStyle = '#b84a52'; c.lineWidth = r * .3; c.beginPath(); c.arc(x, y, r + r * .3, .5, 2.7); c.stroke(); };
+    const leg = (x, y, s2, sw) => { const W = (14 + 11 * sw) * s2, A = (7 + 6 * sw) * s2;
+      c.fillStyle = G.mix('#c9a294', '#d8c0b4', sw); c.beginPath();
+      c.moveTo(x - W, y - 62 * s2); c.quadraticCurveTo(x - W * 1.5, y - 6 * s2, x - A, y + 54 * s2);
+      c.lineTo(x + A, y + 54 * s2); c.quadraticCurveTo(x + W * 1.5, y - 6 * s2, x + W, y - 62 * s2);
+      c.closePath(); c.fill(); c.strokeStyle = 'rgba(40,20,20,.35)'; c.lineWidth = 1.4; c.stroke();
+      c.fillStyle = G.mix('#c9a294', '#d8c0b4', sw); c.beginPath();                      // the foot
+      c.moveTo(x - A, y + 52 * s2); c.lineTo(x + A, y + 52 * s2); c.lineTo(x + A + 4 * s2, y + 66 * s2);
+      c.quadraticCurveTo(x + 26 * s2, y + 74 * s2, x - A - 4 * s2, y + 72 * s2); c.closePath(); c.fill(); c.stroke();
+      if (sw > .4) { c.fillStyle = 'rgba(90,60,60,.45)'; c.beginPath(); c.ellipse(x - 2 * s2, y + 16 * s2, 9 * s2, 7 * s2, 0, 0, T); c.fill(); } };
+    const pill = (x, y, s2, col, txt) => { c.save(); c.translate(x, y); c.rotate(-.3);
+      c.fillStyle = '#efe6fb'; c.beginPath(); c.roundRect(-20 * s2, -9 * s2, 40 * s2, 18 * s2, 9 * s2); c.fill();
+      c.save(); c.beginPath(); c.rect(-20 * s2, -9 * s2, 20 * s2, 18 * s2); c.clip();
+      c.fillStyle = col; c.beginPath(); c.roundRect(-20 * s2, -9 * s2, 40 * s2, 18 * s2, 9 * s2); c.fill(); c.restore();
+      c.strokeStyle = 'rgba(40,30,60,.4)'; c.lineWidth = 1.2; c.beginPath(); c.roundRect(-20 * s2, -9 * s2, 40 * s2, 18 * s2, 9 * s2); c.stroke(); c.restore();
+      G.text(x, y + 28 * s2, txt, {al: 'center', fs: sh(11.5, 11), col: wt, raw: 1}); };
+
+    const CX = sh(292, 286), CY = sh(300, 292), S2 = sh(1.46, 1.34);
+    let H = null;
+    if (n === 0) {                                                                    // a healthy heart, for comparison
+      H = heart4(CX, CY, S2, {lv: 1, wall: 1, ef: .6});
+      caliper(H, '5.0 cm', g1);
+      LB(H.LOUT(.2)[0], H.LOUT(.2)[1], 'Thick wall, small chamber', sh(340, 300), sh(120, 116), {col: g1, fs: 14});
+      LB(H.LCX, H.LCY + H.LRY * .7, 'About 60% leaves with each beat', sh(36, 26), sh(470, 486), {col: g1, fs: 14});
+      if (!G.clean) panel(sh(26, 22), sh(120, 116), sh(214, 214), [['Left chamber 5 cm', g1], ['Ejection fraction 60%', g1]], 'Healthy', am);
+    } else if (n === 1) {                                                             // his heart, these three years
+      H = heart4(CX, CY, S2, {lv: 1.42, wall: .52, ef: .18, leak: .3});
+      caliper(H, '7.1 cm', rd);
+      LB(H.LOUT(.35)[0], H.LOUT(.35)[1], 'Wall stretched thin', sh(340, 300), sh(120, 116), {col: rd, fs: 14});
+      LB(H.LCX - 20, H.LCY + H.LRY * .72, 'Only about 18% leaves each beat', sh(36, 26), sh(470, 486), {col: rd, fs: 14});
+      if (!G.clean) panel(sh(26, 22), sh(118, 114), sh(246, 246), [['Chamber 7.1 cm, not 5', rd], ['A wider chamber needs', wt], ['more wall tension, so it widens', wt]], 'Three years of it', am);
+    } else if (n === 2) {                                                             // a month without the tablets
+      H = heart4(sh(150, 146), sh(318, 300), sh(1.02, .96), {lv: 1.42, wall: .52, ef: .18, leak: .4});
+      const rx = sh(392, 372), ry = sh(140, 128);
+      kidney(rx, ry, sh(.92, .82), {hold: 1});
+      arw(rx + sh(46, 40), ry, sh(500, 470), ry, G.rgba(am, .8), 2.6);
+      { const vx = sh(540, 512), vy = sh(140, 128), sqz = cl((since - .8) / 2.4);       // the vessels tighten
+        c.fillStyle = '#b8434c'; c.beginPath(); c.arc(vx, vy, sh(34, 30), 0, T); c.fill();
+        c.fillStyle = '#330509'; c.beginPath(); c.arc(vx, vy, sh(34, 30) * (.55 - .3 * sqz), 0, T); c.fill();
+        tagt(vx, vy + sh(52, 46), 'arteries tighten', rd, 'center', sh(12, 11.5)); }
+      { const ny = sh(330, 318), nx = sh(392, 372);                                     // the nerves pour out
+        c.strokeStyle = '#e3d6b4'; c.lineWidth = 7; c.lineCap = 'round';
+        c.beginPath(); c.moveTo(nx - sh(40, 34), ny - 30); c.quadraticCurveTo(nx, ny - 6, nx + sh(44, 38), ny - 24); c.stroke();
+        for (let i = 0; i < 6; i++) { const u = ((G.t * .6 + i / 6) % 1);
+          c.fillStyle = G.rgba('#ffd24a', .9 - .5 * u); c.beginPath();
+          c.arc(nx - sh(40, 34) + u * sh(84, 72), ny - 26 + Math.sin(u * 5 + i) * 10 + u * 26, 5, 0, T); c.fill(); }
+        tagt(nx + sh(4, 2), ny + sh(34, 30), 'norepinephrine, all day', am, 'center', sh(12, 11.5)); }
+      { const wx = sh(540, 500), wy = sh(432, 430);                                     // fourteen pounds of it
+        c.strokeStyle = WIRE; c.lineWidth = 3; c.beginPath(); c.arc(wx, wy, sh(40, 34), -2.6, -.54); c.stroke();
+        c.beginPath(); c.moveTo(wx, wy); c.lineTo(wx + Math.cos(-1.05) * sh(34, 28), wy + Math.sin(-1.05) * sh(34, 28)); c.stroke();
+        tagt(wx, wy + sh(30, 26), '+14 lb in a month', rd, 'center', sh(12.5, 12)); }
+      LB(H.LCX, H.LCY, 'The same weak, wide heart', sh(36, 26), sh(470, 486), {col: wt, fs: 14});
+      if (!G.clean) panel(sh(26, 22), sh(120, 116), sh(214, 214), [['Renin, angiotensin,', wt], ['norepinephrine, aldosterone', wt], ['all back without the tablets', am]], 'What returned', am);
+    } else if (n === 3) {                                                             // the valve that stopped meeting
+      const vx = sh(286, 280), vy = sh(318, 308), s3 = sh(1.0, .92), gap = 15 * s3 * cl((since - .4) / 2.6);
+      c.fillStyle = '#7e2833'; c.beginPath(); c.ellipse(vx, vy - 130 * s3, 150 * s3, 76 * s3, 0, 0, T); c.fill();   // the atrium above
+      c.fillStyle = '#44090f'; c.beginPath(); c.ellipse(vx, vy - 130 * s3, 136 * s3, 62 * s3, 0, 0, T); c.fill();
+      c.fillStyle = MUS; c.beginPath(); c.roundRect(vx - 190 * s3, vy + 10 * s3, 380 * s3, 150 * s3, 16); c.fill();  // the chamber below
+      c.fillStyle = '#330509'; c.beginPath(); c.roundRect(vx - 176 * s3, vy + 22 * s3, 352 * s3, 140 * s3, 12); c.fill();
+      for (const dd of [-1, 1]) { c.fillStyle = '#b4646c'; c.beginPath();                // the stretched ring
+        c.ellipse(vx + dd * (110 * s3 + gap), vy, 26 * s3, 18 * s3, 0, 0, T); c.fill();
+        c.strokeStyle = 'rgba(255,200,190,.4)'; c.lineWidth = 1.5; c.stroke();
+        c.fillStyle = VLV; c.save(); c.translate(vx + dd * (110 * s3 + gap), vy + 10 * s3); c.rotate(dd * .5);
+        c.beginPath(); c.moveTo(0, 0); c.quadraticCurveTo(dd * -34 * s3, 42 * s3, dd * -62 * s3, 74 * s3);
+        c.lineTo(dd * -44 * s3, 80 * s3); c.quadraticCurveTo(dd * -22 * s3, 40 * s3, dd * 16 * s3, 6 * s3); c.closePath(); c.fill();
+        c.strokeStyle = 'rgba(90,50,40,.5)'; c.lineWidth = 1.4; c.stroke(); c.restore();
+        c.strokeStyle = 'rgba(230,214,198,.7)'; c.lineWidth = 2;                         // the cords holding them
+        for (let i = 0; i < 3; i++) { c.beginPath(); c.moveTo(vx + dd * (52 * s3 + gap - i * 8 * s3), vy + 86 * s3);
+          c.lineTo(vx + dd * (86 * s3 + gap + i * 16 * s3), vy + 150 * s3); c.stroke(); } }
+      for (let i = 0; i < 9; i++) { const u = ((G.t * 1.1 + i / 9) % 1);                  // the leak, every beat
+        G.rbc(vx + Math.sin(u * 5 + i) * 11 * s3, lp(vy + 40 * s3, vy - 150 * s3, u), 8 * s3, i, '#ff5a60', .95 - .35 * u); }
+      arw(vx + 40 * s3, vy + 30 * s3, vx + 6 * s3, vy - 70 * s3, G.rgba(rd, .85), 3);
+      LB(vx, vy + 4 * s3, 'The leaflets no longer reach each other', sh(36, 26), sh(470, 486), {col: VLV, fs: 14});
+      LB(vx + 30 * s3, vy - 130 * s3, 'Part of every beat goes backward', sh(340, 300), sh(120, 116), {col: rd, fs: 14});
+      if (!G.clean) panel(sh(26, 22), sh(116, 112), sh(232, 232), [['The valve is normal', wt], ['The chamber it hangs in is not', am]], 'Why it leaks', am);
+    } else if (n === 4) {                                                             // two walls out of step
+      H = heart4(CX, CY, S2, {lv: 1.42, wall: .52, ef: .18, leak: .4, dys: 1});
+      { const bx = sh(380, 300), by = sh(438, 462), bw = sh(210, 280);                   // who pulls when
+        c.strokeStyle = 'rgba(180,196,210,.6)'; c.lineWidth = 2;
+        c.beginPath(); c.moveTo(bx, by); c.lineTo(bx + bw, by); c.stroke();
+        const mark = (u, col, t) => { const x = bx + u * bw;
+          c.strokeStyle = col; c.lineWidth = 3; c.beginPath(); c.moveTo(x, by - 14); c.lineTo(x, by + 14); c.stroke();
+          G.text(x, by + sh(32, 30), t, {al: 'center', fs: sh(12, 11.5), col: col, raw: 1}); };
+        mark(.2, am, 'septum'); mark(.72, bl, 'side wall');
+        arw(bx + .24 * bw, by - 24, bx + .68 * bw, by - 24, G.rgba(wt, .6), 2);
+        G.text(bx + .46 * bw, by - sh(32, 30), '130 ms apart', {al: 'center', fs: sh(12, 11.5), col: wt, raw: 1}); }
+      LB(H.LCH(Math.PI)[0] - 10, H.LCY - 20, 'Septum pulls first', sh(36, 26), sh(120, 116), {col: am, fs: 14});
+      LB(H.LCH(0)[0] + 10, H.LCY + 20, 'Side wall still slack, then late', sh(340, 300), sh(470, 486), {col: bl, fs: 14});
+      if (!G.clean) panel(sh(26, 22), sh(440, 440), sh(240, 240), [['QRS 154 ms, wide and notched', rd], ['Blood shifted, not ejected', rd]], 'Left bundle blocked', am);
+    } else if (n === 5) {                                                             // water everywhere
+      H = heart4(sh(146, 142), sh(306, 292), sh(.98, .92), {lv: 1.42, wall: .52, ef: .18, leak: .5});
+      const lx = sh(306, 292), ly = sh(96, 86);
+      for (let i = 0; i < 3; i++) airsac(lx + sh(58, 50) + i * sh(86, 76), ly + sh(70, 62), sh(32, 28), .5 + .22 * Math.sin(since + i));
+      tagt(lx + sh(142, 126), ly + sh(136, 122), 'air sacs wet: oxygen 89%', bl, 'center', sh(12.5, 12));
+      arw(H.LAX + 40, H.LAY - 20, lx + sh(40, 34), ly + sh(60, 54), G.rgba(bl, .8), 3);
+      tagt(lx + sh(8, 4), ly + sh(22, 18), '28 mmHg behind the left heart', bl, 'center', sh(12.5, 12));
+      leg(sh(380, 340), sh(392, 400), sh(.92, .84), 1); leg(sh(470, 430), sh(392, 400), sh(.92, .84), 1);
+      tagt(sh(426, 386), sh(484, 488), 'legs pit, liver swollen: veins at 15', am, 'center', sh(12.5, 12));
+      LB(H.LCX, H.LCY + 30, 'Cold and wet: 3.4 L/min against tight vessels', sh(36, 26), sh(540, 546), {col: rd, fs: 14});
+    } else if (n === 6) {                                                             // furosemide, and the tablets back
+      H = heart4(sh(160, 150), sh(310, 296), sh(1.04, .96), {lv: 1.4, wall: .54, ef: .2, leak: .3});
+      caliper(H, '7.1 cm', am);
+      kidney(sh(420, 400), sh(196, 180), sh(1.0, .88), {block: 1, hold: 0});
+      for (let i = 0; i < 3; i++) airsac(sh(480, 452) + (i - 1) * sh(58, 52), sh(426, 430), sh(24, 21), .12);
+      tagt(sh(480, 452), sh(474, 478), 'sacs drying: oxygen 95%', g1, 'center', sh(12.5, 12));
+      LB(sh(420, 400), sh(196, 180), 'Salt stays in the urine, water follows', sh(344, 300), sh(120, 116), {col: bl, fs: 14});
+      LB(H.LCX, H.LCY + 40, 'The chamber is just as wide', sh(36, 26), sh(470, 486), {col: am, fs: 14});
+      if (!G.clean) panel(sh(26, 22), sh(120, 116), sh(216, 216), [['28 \u2192 16 mmHg', g1], ['Veins 15 \u2192 8', g1], ['Output 3.4 \u2192 4.35 L/min', g1]], 'What changed', am);
+    } else {                                                                          // months later, if it goes well
+      H = heart4(CX, CY - sh(20, 24), S2 * .96, {lv: 1.3, wall: .62, ef: .3, leak: .18});
+      { const bx = H.RCX - 74 * S2, by = H.RCY - H.RRY - 62 * S2;                        // the pacemaker and its two leads
+        c.fillStyle = '#c3ccd6'; c.beginPath(); c.roundRect(bx - 22, by - 16, 44, 32, 8); c.fill();
+        c.strokeStyle = '#6e7885'; c.lineWidth = 1.5; c.stroke();
+        c.strokeStyle = WIRE; c.lineWidth = 3.4; c.lineCap = 'round';
+        c.beginPath(); c.moveTo(bx + 18, by + 6); c.quadraticCurveTo(H.RCX, H.RCY - 40 * S2, H.RCX + 6 * S2, H.RCY + H.RRY * .72); c.stroke();
+        c.beginPath(); c.moveTo(bx + 20, by + 12); c.quadraticCurveTo(H.LCX - 30 * S2, H.LCY - H.LRY * 1.2, H.LCH(.25)[0] + 16 * S2, H.LCY - 10 * S2); c.stroke();
+        for (const p of [[H.RCX + 6 * S2, H.RCY + H.RRY * .72], [H.LCH(.25)[0] + 16 * S2, H.LCY - 10 * S2]]) {
+          c.fillStyle = H.bS > .08 ? '#9effc8' : WIRE; c.beginPath(); c.arc(p[0], p[1], 6, 0, T); c.fill(); }
+        tagt(bx, by - 26, 'a lead on each side', WIRE, 'center', sh(12, 11.5)); }
+      { const py = sh(500, 512), px0 = sh(120, 100), dx = sh(112, 104);
+        [[vi, 'ARNI'], ['#9fd8ff', 'beta-blocker'], ['#ffd9a0', 'MRA'], ['#9effc8', 'SGLT2']].forEach((q, i) => pill(px0 + i * dx, py, sh(1, .92), q[0], q[1])); }
+      LB(H.LCX, H.LCY, 'Both walls pull together again', sh(340, 300), sh(120, 116), {col: g1, fs: 14});
+      LB(H.LCH(Math.PI)[0], H.LCY + H.LRY * .6, 'A little smaller, and the leak with it', sh(36, 26), sh(430, 446), {col: g1, fs: 14});
+    }
+    const beats = [];                                                                 // his strip
+    for (let k = 0; k < 26; k++) { const tt = D.at + (Math.floor((G.t - D.at) / per) - k) * per;
+      if (tt > 0) beats.push({t: tt, p: 1, wide: n === 0 ? 0 : n === 7 ? .5 : 1, st: 0, tw: n === 0 ? 1 : .9}); }
+    G.ecg(620, 44, 356, 180, beats, ['A healthy heart at 72', 'Wide QRS, pulse 92', 'Pulse 96, pressure 96/68', 'Pulse 100, leak on every beat',
+      'QRS 154 ms: left bundle blocked', 'Pulse 108, cold and wet', 'Pulse 88 after the water came off', 'Paced on both sides, pulse 80'][n]);
+    const rows = [[['Chamber 5 cm', g1], ['Ejection fraction 60%', g1], ['Wall 9 mm', g1], ['A normal heart', g1]],
+      [['Chamber 7.1 cm', rd], ['Ejection fraction 18%', rd], ['Wall stretched thin', rd], ['Three years of widening', am]],
+      [['A month without tablets', rd], ['+14 lb, pressure 96/68', rd], ['Vessels tight, salt held', rd], ['Output 3.4 L/min, SVR 1,470', rd]],
+      [['Mitral ring stretched', rd], ['Leak back into the atrium', rd], ['Pressure in front 28 mmHg', rd], ['The valve itself is normal', wt]],
+      [['QRS 154 ms', rd], ['Septum early, side wall late', rd], ['Blood shifted, not ejected', rd], ['A lead on each side can fix it', am]],
+      [['Pulse 108, 96/68', rd], ['Oxygen 89%, veins 15', rd], ['In front of the left heart 28', rd], ['Output 3.4 L/min, CI 1.8', rd], ['Cold and wet', rd]],
+      [['Pulse 88, 104/66', g1], ['Oxygen 95%, veins 8', g1], ['In front of the left heart 16', g1], ['Output 4.35 L/min, SVR 1,300', g1], ['The chamber stays wide', am]],
+      [['Four medicines, every day', g1], ['Pacing both walls together', g1], ['Chamber a little smaller', g1], ['Months, not days', am]]][n];
+    G.readout(620, 262, 356, G.clean ? rows.slice(0, 3) : rows, 15);
+  }
+});
+
 })();

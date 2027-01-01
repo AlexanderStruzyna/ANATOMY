@@ -114,13 +114,13 @@ export const SCEN = [
  tx:[{label:'Systemic thrombolysis', set:{rhythm:'stach', hr:104, mods:{}, vit:{rr:22, hr:104, sbp:108, dbp:68, spo2:93, cvp:10, pas:32, pad:14, ci:2.4, svo2:64}, vis:{pe:0.3, rvd:0.3, dil:[0.02,0.05,0,0]}}, note:'The clot shrinks, PA pressure falls and the RV starts to recover.'}]},
 
 {id:'hfref', g:'Pericardium, valves and muscle', title:'Decompensated heart failure (dilated cardiomyopathy)', rhythm:'stach', hr:108,
- vit:V({hr:108, sbp:96, dbp:68, spo2:89, cvp:15, pas:52, pad:28, paop:28, co:3.4, ci:1.8, svr:1500, svo2:52, rr:28}), lead:'V5',
+ vit:V({hr:108, sbp:96, dbp:68, spo2:89, cvp:15, pas:52, pad:28, paop:28, co:3.4, ci:1.8, svo2:52, rr:28}), lead:'V5',
  mods:{mr:true, lbbb:true}, vis:{dil:[0.06, 0.1, 0.16, 0.26], kin:{lad:0.4, lcx:0.4, rca:0.45}}, view:'4ch',
  sum:'A large, thin-walled, weakly contracting LV (EF around 20%). The mitral ring stretches, so the valve leaks, raising left atrial pressure.',
  find:['Raised PAOP with large v waves (mitral regurgitation)', 'Crackles, S3, JVD, edema', 'Low CI, high SVR ("cold and wet")'],
  mgmt:['IV loop diuretic (furosemide) and vasodilators if BP allows', 'Inotrope (dobutamine, milrinone) for low output with poor perfusion', 'Non-invasive ventilation for pulmonary edema', 'Guideline-directed medical therapy once stable: ARNI, beta-blocker, MRA, SGLT2 inhibitor'],
  watch:['Hypotension with vasodilators; arrhythmias with inotropes; electrolytes with diuresis'],
- tx:[{label:'Diuresis and afterload reduction', set:{rhythm:'nsr', hr:88, vit:{rr:18, hr:88, sbp:104, dbp:66, spo2:95, cvp:8, pas:36, pad:18, paop:16, ci:2.3, svo2:62}, vis:{dil:[0.03,0.05,0.1,0.22]}}, note:'Congestion improves; the ventricle stays large.'}]},
+ tx:[{label:'Diuresis and afterload reduction', set:{rhythm:'nsr', hr:88, vit:{rr:18, hr:88, sbp:104, dbp:66, spo2:95, cvp:8, pas:36, pad:18, paop:16, ci:2.3, co:4.35, svo2:62}, vis:{dil:[0.03,0.05,0.1,0.22]}}, note:'Congestion improves; the ventricle stays large.'}]},
 
 {id:'hcm', g:'Pericardium, valves and muscle', title:'Hypertrophic cardiomyopathy with LVOT obstruction', rhythm:'stach', hr:112,
  vit:V({rr:20, hr:112, sbp:88, dbp:58, spo2:96, cvp:8, paop:18, ci:2.0, svo2:58}), lead:'V5', mods:{lvh:true, invT:true, sepq:true},
