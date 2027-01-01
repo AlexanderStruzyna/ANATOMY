@@ -3,7 +3,7 @@
 // Drawn shapes on top of the real heart; the timings are typical, not exact.
 import {smooth} from '../lump.js?v=1';
 import {THREE, S, get} from './core.js?v=1041';
-import {findLAA} from './extras.js?v=1041';
+import {findLAA} from './extras.js?v=1174';
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z), L = k => V(...S.lmk[k]);
 let G = null, site = 'laa', f = 0, clot, ghost, smoke, emb, embGlow, path = null, embT = -1, built = false;

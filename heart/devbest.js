@@ -4,7 +4,7 @@
 // see-through rib cage is drawn round the chest devices, short labels mark the entry, route and tip, and beads move
 // along cannulas and drains to show which way blood or fluid runs.
 import {THREE, S, get, flyTo, project, applyVis} from './core.js?v=1041';
-import {OV} from './extras.js?v=1041';
+import {OV} from './extras.js?v=1174';
 import {insertDevice, stopInsert, hasInsert} from './devins.js?v=1041';
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 const L = k => S.lmk?.[k] ? V(...S.lmk[k]) : V();

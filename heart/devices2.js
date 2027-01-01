@@ -3,7 +3,7 @@
 // Positions come from landmarks measured on the BodyParts3D meshes; shapes are schematic.
 import {smooth} from '../lump.js?v=1';
 import {THREE, S, get} from './core.js?v=1041';
-import {OV as X} from './extras.js?v=1041';
+import {OV as X} from './extras.js?v=1174';
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 const L = k => V(...S.lmk[k]);
