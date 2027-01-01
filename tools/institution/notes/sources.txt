@@ -1090,3 +1090,30 @@ castalt22 | Liu, long ST segment and torsades from low calcium (Ann Noninvasive 
 pace19 | PACE study, blood salts and the QT interval in 330 people on dialysis (BMC Nephrol 2019) | https://pubmed.ncbi.nlm.nih.gov/30999887/
 singer15 | Randolph, thyroid surgery in 27 professional singers and speakers (Thyroid 2015) | https://pubmed.ncbi.nlm.nih.gov/25790153/
 highv21 | Huang, high notes after thyroid surgery, 775 people (Front Endocrinol 2021) | https://pubmed.ncbi.nlm.nih.gov/34867830/
+achdgl25 | 2025 ACC/AHA/HRS/ISACHD/SCAI guideline, adults with congenital heart disease | https://www.ahajournals.org/doi/10.1161/CIR.0000000000001402
+fonhow25 | Gewillig, how the output is controlled in a Fontan circulation (Interdiscip Cardiovasc Thorac Surg 2025) | https://pubmed.ncbi.nlm.nih.gov/39906971/
+fonphy22 | Van De Bruaene, late failure of the Fontan circulation (Front Cardiovasc Med 2022) | https://pubmed.ncbi.nlm.nih.gov/35360011/
+fonman16 | Clift, caring for adults with a Fontan circulation (Eur Respir Rev 2016) | https://pubmed.ncbi.nlm.nih.gov/27903666/
+fonreg26 | Zoupas, long-term results in 7,854 people with a Fontan circulation (Ann Thorac Surg 2026) | https://pubmed.ncbi.nlm.nih.gov/42838369/
+fonkor26 | Korean registry, late rhythm problems in 1,492 people with a Fontan circulation (Europace 2026) | https://pubmed.ncbi.nlm.nih.gov/42732893/
+fonanz26 | Australian and New Zealand Fontan registry (JTCVS Open 2026) | https://pubmed.ncbi.nlm.nih.gov/42604323/
+fonabl26 | Kamp, 204 ablations in adults with a Fontan circulation (JACC Clin Electrophysiol 2026) | https://pubmed.ncbi.nlm.nih.gov/41879565/
+fondcc16 | Lin, 216 cardioversions in 57 people with a Fontan circulation (Pediatr Cardiol 2016) | https://pubmed.ncbi.nlm.nih.gov/27421846/
+fontee14 | Yousef, clots before cardioversion in congenital heart disease (Pediatr Cardiol 2014) | https://pubmed.ncbi.nlm.nih.gov/24748037/
+fonarr23 | Review of atrial rhythm problems in adults with a Fontan circulation, 2023 | https://pmc.ncbi.nlm.nih.gov/articles/PMC10423191/
+fonliv25 | Armstrong, liver samples of 71 people with a Fontan circulation (BMJ Open Gastroenterol 2025) | https://pubmed.ncbi.nlm.nih.gov/40764044/
+fonhcc26 | Onishi, liver cancer in Fontan liver disease, 120 people (Hepatol Commun 2026) | https://pubmed.ncbi.nlm.nih.gov/41758049/
+fonmed26 | Medicines of 639 people with a Fontan circulation (J Am Heart Assoc 2026) | https://pubmed.ncbi.nlm.nih.gov/42714413/
+fonven25 | Plotkin, own breathing and ventilator compared in 35 children (J Cardiothorac Vasc Anesth 2025) | https://pubmed.ncbi.nlm.nih.gov/40850855/
+fonvti26 | Adams, small and large ventilator breaths in 30 people with a Fontan circulation (Paediatr Anaesth 2026) | https://pubmed.ncbi.nlm.nih.gov/41277797/
+fonami21 | Kawada, amiodarone in 61 adults with a Fontan circulation (Heart 2021) | https://pubmed.ncbi.nlm.nih.gov/33115764/
+fonpre25 | Attachaipanich, 1,260 pregnancies with a Fontan circulation (Proc Bayl Univ Med Cent 2025) | https://pubmed.ncbi.nlm.nih.gov/40557230/
+fonpro25 | PROFAT registry, 108 pregnancies with a Fontan circulation (Eur J Prev Cardiol 2025) | https://pubmed.ncbi.nlm.nih.gov/40695560/
+foncon19 | Abarbanell, contraception in congenital heart disease (Congenit Heart Dis 2019) | https://pubmed.ncbi.nlm.nih.gov/30681774/
+fonstr26 | Wikner, strength training for ten weeks with a Fontan circulation (Cardiol Young 2026) | https://pubmed.ncbi.nlm.nih.gov/41424146/
+fonct20 | Cooke, a lung CT that misled in a woman with a Fontan circulation (Radiol Case Rep 2020) | https://pubmed.ncbi.nlm.nih.gov/32983296/
+triecg01 | Keating, tricuspid atresia in 27 children (Cardiovasc J S Afr 2001) | https://pubmed.ncbi.nlm.nih.gov/11717697/
+tricdc25 | CDC, about tricuspid atresia | https://www.cdc.gov/heart-defects/about/tricuspid-atresia.html
+chdblo26 | Akdas, blood thinners after an atrial rhythm in 458 adults (Swiss Med Wkly 2026) | https://pubmed.ncbi.nlm.nih.gov/43237355/
+hepari26 | Heparin injection, US label, 2026 | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0413f511-6b34-4c15-e48b-3fad08baacbe
+fonple26 | Protein loss through the bowel after the Fontan operation, 573 people (J Thorac Cardiovasc Surg 2026) | https://pubmed.ncbi.nlm.nih.gov/41260410/

@@ -12,7 +12,7 @@ export const MORE4 = [
   exam:['RR 28, SpO2 97% on a non-rebreather, HR 126, BP 104/62, T 97 °F (36.1 °C)', 'Soot around the nostrils and in the mouth, singed nasal hairs, swollen lips, hoarse voice, early inspiratory stridor', 'Deep burns across the face and the front of the neck; the skin is leathery and insensate', 'Weight 80 kg; burn surface estimated 38% by the Rule of Nines'],
   cxr:'Normal at this stage: inhalation injury takes 24 to 48 hours to show. Note it anyway as the baseline.',
   labs:'Co-oximetry: carboxyhemoglobin 19%. Lactate 4.2 mmol/L. Glucose 132 mg/dL. Base deficit −6.',
-  pat:{age:34, sex:'M', ht:180, wt:80, COHb:0.19, lact:4.2, upper:0.5, stridor:0.7, drive:1.5, HR0:124, MAP0:76, preload:0.5, anxiety:0.6, pain:0.8, temp:36.1, shunt:0.06, VO2:230},
+  pat:{age:34, sex:'M', ht:180, wt:80, COHb:0.19, lact:4.2, upper:0.5, stridor:0.7, drive:1.5, HR0:114, MAP0:67, preload:0.5, anxiety:0.6, pain:0.8, temp:36.1, shunt:0.3, VO2:230, PP:50, now:[28,0.3]},
   start:{dev:'nrb', devSet:{L:15}}, vs:{soot:0.6, posture:'semi'},
   dx:{co:true, stridorRisk:true, burnAirway:true, burn:true},
   img:'smoke',
