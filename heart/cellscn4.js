@@ -3711,4 +3711,244 @@ S.push({id: 'hourglass', sim: 'heart', lv: 'Organ', title: 'Too little in the gl
       : [['10 to 12 g of salt, 2 to 3 liters a day', g1], ['A waist-high garment over the belly', g1], ['Training that starts lying down, 3 months', g1], ['Standing: 47 mL a beat, 96 a minute, 116/74', g1]];
     G.readout(620, 262, 356, G.clean ? rows.slice(0, 3) : rows, 15); }});
 
+S.push({id: 'newheart', sim: 'heart', lv: 'Tissue', title: 'A heart with no nerves, and the cells that came to reject it',
+  zin: 'myo-ap', zout: 'body',
+  kw: /transplant|rejection|tacrolimus|denervat|allograft/i,
+  src: [['Atropine after heart transplantation: AV block or sinus arrest in 5 of 25 (Transplantation 2004)', P('15114081')],
+    ['ISHLT grading of cardiac allograft rejection, 2004 revision (2005)', P('16297770')],
+    ['Sympathetic reinnervation of the sinus node after transplantation (Circulation 2000)', P('10851211')],
+    ['ISHLT guidelines for the care of heart transplant recipients (2010)', P('20643330')]],
+  steps: [{t: 'A heart with no nerves', d: '<b>What you see:</b> the line where his new heart was sewn in two years ago, and the nerves that stop at it. The vagus nerve, which normally holds the heart back, and the sympathetic nerves, which speed it up, were cut when the old heart came out. They end at the join.<br><b>What that changes:</b> with nothing holding it back, the donor sinus node runs at its own pace, <b>102 a minute at rest</b>, and it speeds up slowly with exercise because only the adrenaline in the blood reaches it. <b>136/86.</b><br><b>Two things that follow:</b> a blocked artery in this heart may give him no chest pain at all, which is why it is looked for by imaging rather than by symptoms. And <b>atropine must not be given</b>: it works by blocking the vagus, and there is no vagus here. In 25 stable transplant patients given atropine, 5 developed complete heart block or sinus arrest, at any dose.'},
+    {t: 'Two sinus nodes in one chest', d: '<b>What you see:</b> a piece of his own old right atrium, left behind as a cuff when the donor heart was sewn in, and the donor atrium below it. Each has a sinus node, and each fires.<br><b>His own cuff</b> still has its nerves, so it runs at <b>76 a minute</b> and rises and falls with his breathing. Its wave spreads across the cuff and stops dead at the scar: scar tissue does not conduct.<br><b>The donor node</b> runs at <b>102</b> and drives every beat you can feel.<br><b>On the strip:</b> two sets of P waves that march through each other at different rates, and only one of them is ever followed by a QRS. The wide QRS is a right bundle branch block, which is very common in these hearts and is not by itself a sign of trouble.'},
+    {t: 'The level fell, and the cells came', d: '<b>What you see:</b> a small vessel inside the heart muscle, and his own T cells leaving it. <b>Tacrolimus 3.1 ng/mL</b>, against a goal of 8 to 10: he missed two doses on a trip, and a low level for even a few days is enough.<br><b>What tacrolimus does:</b> it blocks the switch inside a T cell that turns on interleukin-2, the signal a T cell uses to tell itself and its neighbors to multiply. With the brake off, T cells that recognize the donor heart as foreign wake up, stick to the vessel wall, squeeze between the cells lining it, and divide.<br><b>Three weeks of tiredness</b> is what that looks like from outside. There is no fever and no chest pain.'},
+    {t: 'Rejection, seen down a microscope', d: '<b>What you see:</b> what the pathologist sees. Groups of T cells sit between the muscle cells in <b>several separate places</b>, and a few muscle cells have been damaged by them. That pattern has a name, <b>grade 2R</b>, and it is the grade that is treated.<br><b>Why he is tired:</b> the wall is swollen and stiff with the cells and the fluid between them, so the heart fills less well and squeezes less well. The ejection fraction has fallen from normal to <b>45%</b>, there is a new third heart sound, and his BNP is <b>640 pg/mL</b>.<br><b>What it is not:</b> there is no dead wedge of muscle here and no blocked artery. This is his immune system at work on every part of the heart at once.'},
+    {t: 'Taking a crumb of muscle', d: '<b>What you see:</b> how the diagnosis is actually made. A sheath goes into the <b>right internal jugular vein</b> in his neck, and a bioptome, a long wire with small jaws, is passed down the superior vena cava, through the right atrium, across the <b>tricuspid valve</b>, and onto the wall between the ventricles.<br><b>What it takes:</b> three or four pieces of muscle, each <b>1 to 2 mm</b> across, from the right side of the septum. They are read under a microscope and graded.<br><b>Why there:</b> the septum is thick, it is easy to reach from the neck, and rejection is spread through the whole heart, so a crumb from one place tells you about all of it. The risks are small but real: the valve can be injured by repeated biopsies, and very rarely the wall is perforated.'},
+    {t: 'After the treatment', d: '<b>What you see:</b> the same muscle three weeks later. Three days of <b>methylprednisolone 1,000 mg</b> a day shut down the T cells that had gathered, and his <b>tacrolimus is back at 9.2 ng/mL</b> to stop it happening again.<br><b>What came back:</b> the ejection fraction is <b>58%</b>, the third heart sound is gone, and a repeat biopsy shows grade 0R, no rejection.<br><b>What did not change:</b> the heart is still denervated, so his resting pulse stays around <b>96</b> and atropine is still the wrong drug. <b>128/80.</b><br><b>The thing to take away:</b> the only warning he had was three weeks of tiredness, and the only reason it was caught was that somebody checked a drug level and then took a biopsy.'}],
+  draw(G) { const c = G.ctx, T = G.TAU, D = this.D = this.D || {step: -1, at: 0};
+    if (D.step !== G.step) { D.step = G.step; D.at = G.t; } const since = G.t - D.at, n = G.step,
+      cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lp = (a, b, u) => a + (b - a) * u, beats = [],
+      sh = (a, b) => G.narrow ? b : a, TC = '#8fd0ff', NRV = '#f0e2b4', SCAR = '#d8d0c0';
+    G.bg('#131820', '#05060a');
+    const tcell = (x, y, r, i, a = 1) => { c.save(); c.globalAlpha = a;
+      c.fillStyle = '#4a7ea8'; c.beginPath(); c.arc(x, y, r, 0, T); c.fill();
+      c.strokeStyle = TC; c.lineWidth = 2; c.stroke();
+      c.fillStyle = '#20405a'; c.beginPath(); c.ellipse(x + r * .1, y, r * .62, r * .58, hash(i) * 3, 0, T); c.fill();
+      c.restore(); };
+    const HEART = (x, y, s, bt) => { c.save(); c.translate(x, y); c.scale(s, s);
+      c.strokeStyle = '#9c2a36'; c.lineWidth = 20; c.lineCap = 'round';
+      c.beginPath(); c.moveTo(-4, -64); c.quadraticCurveTo(14, -122, -44, -128); c.stroke();
+      c.strokeStyle = '#4a6a9a'; c.lineWidth = 17;
+      c.beginPath(); c.moveTo(-34, -70); c.quadraticCurveTo(-66, -104, -100, -90); c.stroke();
+      c.fillStyle = G.mix('#7a1c28', '#a03a46', bt); c.beginPath(); c.ellipse(-30, -56, 40, 30, -.2, 0, T); c.fill();
+      c.beginPath(); c.ellipse(36, -54, 33, 27, .2, 0, T); c.fill();
+      c.fillStyle = G.mix('#8e2430', '#c05060', bt); c.beginPath();
+      c.moveTo(-62, -30); c.bezierCurveTo(-94, 46, -38, 114, 8, 94); c.bezierCurveTo(64, 72, 80, -8, 52, -42); c.closePath(); c.fill();
+      c.strokeStyle = 'rgba(240,170,158,.35)'; c.lineWidth = 3; c.stroke(); c.restore(); };
+    const suture = (x0, y0, x1, y1, w) => { c.strokeStyle = SCAR; c.lineWidth = w; c.lineCap = 'round';
+      c.beginPath(); c.moveTo(x0, y0); c.lineTo(x1, y1); c.stroke();
+      const L = Math.hypot(x1 - x0, y1 - y0), ux = (x1 - x0) / L, uy = (y1 - y0) / L, nx = -uy, ny = ux;
+      c.strokeStyle = '#8e8676'; c.lineWidth = 2.4;
+      for (let i = 0; i < Math.floor(L / 16); i++) { const t0 = (i + .5) * 16;
+        c.beginPath(); c.moveTo(x0 + ux * t0 - nx * w * .8, y0 + uy * t0 - ny * w * .8);
+        c.lineTo(x0 + ux * t0 + nx * w * .8, y0 + uy * t0 + ny * w * .8); c.stroke(); } };
+
+    if (n === 0) {   // ---- the nerves stop at the join
+      const bt = ((G.t * 102 / 60) % 1) < .3 ? 1 : 0;
+      HEART(214, 386, 1.42, bt);
+      for (let i = 0; i < 2; i++) { const x = 118 + i * 170, col = i ? NRV : '#9be08a';   // vagus and sympathetic
+        c.strokeStyle = col; c.lineWidth = 9; c.lineCap = 'round';
+        c.beginPath(); c.moveTo(x, 36); c.quadraticCurveTo(x + (i ? 26 : -22), 120, x + (i ? 14 : -10), 182); c.stroke();
+        for (let k = 0; k < 3; k++) { c.strokeStyle = col; c.lineWidth = 3;   // the cut, frayed end
+          c.beginPath(); c.moveTo(x + (i ? 14 : -10), 182); c.lineTo(x + (i ? 14 : -10) - 12 + k * 12, 200 + (k % 2) * 6); c.stroke(); }
+        const u = (G.t * .5 + i / 2) % 1;
+        if (u < .64) G.dot(lp(x, x + (i ? 14 : -10), u / .64), lp(36, 182, u / .64), 6, col, 6, .9);
+        else { const f = (u - .64) / .36; G.dot(x + (i ? 14 : -10), 182 + f * 4, 7, '#ff7a6a', 8, 1 - f); } }
+      G.text(92, 236, sh('The vagus ends here', 'Vagus ends here'), {fs: 13, col: '#9be08a', w: 170});
+      G.text(300, 272, sh('The sympathetic nerves end here', 'Sympathetic ends here'), {fs: 13, col: NRV, w: 200});
+      suture(70, 218, 368, 214, 12);
+      G.text(219, 200, sh('THE JOIN, TWO YEARS OLD', 'THE JOIN'), {fs: 12, col: '#cfc8b8', raw: 1});
+      { c.fillStyle = 'rgba(8,14,20,.9)'; c.beginPath(); c.roundRect(384, 274, 210, 126, 12); c.fill();
+        c.strokeStyle = 'rgba(159,179,194,.4)'; c.lineWidth = 1.4; c.stroke(); G.taken(378, 268, 222, 138);
+        G.text(489, 308, 'AT REST, DOING NOTHING', {fs: 12, col: '#9fb3c2', raw: 1});
+        G.text(489, 352, '102 a minute', {fs: 22, col: am, raw: 1});
+        G.text(489, 386, '136/86', {fs: 18, col: '#cfdbe4', raw: 1}); }
+      { c.fillStyle = 'rgba(40,10,14,.85)'; c.beginPath(); c.roundRect(384, 424, 210, 134, 12); c.fill();
+        c.strokeStyle = 'rgba(255,122,106,.6)'; c.lineWidth = 1.8; c.stroke(); G.taken(378, 418, 222, 146);
+        G.text(489, 458, 'NEVER ATROPINE', {fs: 14, col: rd, raw: 1});
+        G.text(489, 492, 'It blocks a vagus', {fs: 13, col: '#cfdbe4', raw: 1});
+        G.text(489, 514, 'that is not there.', {fs: 13, col: '#cfdbe4', raw: 1});
+        G.text(489, 544, '5 of 25 blocked or stopped', {fs: 13, col: am, raw: 1}); }
+      G.label(214, 356, sh('Nothing crosses the join', 'Nothing crosses'), 180, 560, {fs: 14, col: SCAR});
+    } else if (n === 1) {   // ---- two sinus nodes
+      const u1 = (since * 76 / 60) % 1, u2 = (since * 102 / 60) % 1;
+      c.fillStyle = '#8e3440'; c.beginPath(); c.ellipse(230, 150, 190, 74, 0, 0, T); c.fill();   // his own cuff
+      c.strokeStyle = '#d8949a'; c.lineWidth = 3; c.stroke();
+      c.save(); c.beginPath(); c.ellipse(230, 150, 190, 74, 0, 0, T); c.clip();
+      c.strokeStyle = 'rgba(255,198,188,.16)'; c.lineWidth = 4;
+      for (let i = 0; i < 9; i++) { c.beginPath(); c.moveTo(60 + i * 42, 84); c.lineTo(40 + i * 42, 216); c.stroke(); }
+      if (u1 < .55) { c.strokeStyle = G.rgba('#9be08a', .85 * (1 - u1 / .55)); c.lineWidth = 7;
+        c.beginPath(); c.arc(112, 128, u1 / .55 * 230, 0, T); c.stroke(); }
+      c.restore();
+      G.glow(112, 128, u1 < .14 ? 54 : 34, '#9be08a', u1 < .14 ? .5 : .2);
+      c.fillStyle = '#c8e8a8'; c.beginPath(); c.ellipse(112, 128, 26, 18, -.2, 0, T); c.fill();
+      c.strokeStyle = '#e8ffd0'; c.lineWidth = 2.4; c.stroke();
+      suture(36, 232, 430, 232, 15);
+      G.text(230, 228, sh('THE SCAR: NOTHING CONDUCTS ACROSS IT', 'THE SCAR'), {fs: 12, col: '#3a3428', raw: 1});
+      c.fillStyle = '#8e2430'; c.beginPath(); c.ellipse(230, 360, 200, 104, 0, 0, T); c.fill();   // the donor atrium
+      c.strokeStyle = '#f0a89a'; c.lineWidth = 3; c.stroke();
+      c.save(); c.beginPath(); c.ellipse(230, 360, 200, 104, 0, 0, T); c.clip();
+      c.strokeStyle = 'rgba(255,198,188,.16)'; c.lineWidth = 4;
+      for (let i = 0; i < 10; i++) { c.beginPath(); c.moveTo(40 + i * 42, 252); c.lineTo(20 + i * 42, 468); c.stroke(); }
+      if (u2 < .5) { c.strokeStyle = G.rgba('#ffd76a', .9 * (1 - u2 / .5)); c.lineWidth = 8;
+        c.beginPath(); c.arc(126, 300, u2 / .5 * 280, 0, T); c.stroke(); }
+      c.restore();
+      G.glow(126, 300, u2 < .13 ? 62 : 40, '#ffd76a', u2 < .13 ? .55 : .22);
+      c.fillStyle = '#e8d28a'; c.beginPath(); c.ellipse(126, 300, 30, 21, -.2, 0, T); c.fill();
+      c.strokeStyle = '#fff0b8'; c.lineWidth = 2.6; c.stroke();
+      { const dn = u2 < .5 ? cl(u2 / .5) : 1;   // down to the ventricles
+        c.strokeStyle = G.rgba('#ffd76a', .8); c.lineWidth = 5;
+        c.beginPath(); c.moveTo(230, 462); c.lineTo(230, 462 + dn * 74); c.stroke();
+        c.fillStyle = '#9c2a36'; c.beginPath();
+        c.moveTo(104, 478); c.bezierCurveTo(104, 572, 212, 588, 232, 562); c.bezierCurveTo(258, 588, 360, 564, 356, 480); c.closePath(); c.fill();
+        c.strokeStyle = '#f0a89a'; c.lineWidth = 3; c.stroke();
+        for (let i = 0; i < 7; i++) { c.strokeStyle = 'rgba(255,198,188,.16)'; c.lineWidth = 4;
+          c.beginPath(); c.moveTo(120 + i * 36, 482); c.lineTo(112 + i * 36, 560); c.stroke(); }
+        G.text(230, 524, sh('The ventricles: every beat you feel', 'Every beat you feel'), {fs: 14, col: '#ffd0c4', raw: 1}); }
+      G.text(112, 92, sh('His own node: 76, with his breathing', 'His own node: 76'), {fs: 13, col: '#9be08a', w: 250});
+      G.text(330, 150, sh('HIS OWN OLD ATRIUM, LEFT AS A CUFF', 'HIS OWN CUFF'), {fs: 12, col: 'rgba(255,208,196,.75)', raw: 1});
+      G.text(336, 398, sh('THE DONOR HEART', 'THE DONOR HEART'), {fs: 12, col: 'rgba(255,208,196,.75)', raw: 1});
+      G.text(126, 264, sh('The donor node: 102', 'Donor node: 102'), {fs: 13, col: '#ffd76a', w: 190});
+      { c.fillStyle = 'rgba(8,14,20,.9)'; c.beginPath(); c.roundRect(452, 96, 146, 180, 12); c.fill();
+        c.strokeStyle = 'rgba(159,179,194,.4)'; c.lineWidth = 1.4; c.stroke(); G.taken(446, 90, 158, 192);
+        G.text(525, 130, 'ON THE STRIP', {fs: 12, col: '#9fb3c2', raw: 1});
+        G.text(525, 168, 'Two sets of', {fs: 14, col: '#cfdbe4', raw: 1});
+        G.text(525, 192, 'P waves', {fs: 16, col: '#cfdbe4', raw: 1});
+        G.text(525, 226, 'Only one set', {fs: 13, col: am, raw: 1});
+        G.text(525, 250, 'is followed by', {fs: 13, col: am, raw: 1});
+        G.text(525, 272, 'a QRS', {fs: 13, col: am, raw: 1}); }
+    } else if (n === 2) {   // ---- the level fell, the T cells came out
+      const VS = [[0, 150], [150, 142], [320, 156], [460, 148]];
+      G.duct(VS, 52, {wall: '#b4565e', lum: '#3a0a12', wt: 3});
+      for (let i = 0; i < 5; i++) { const u = ((G.t * .1 + i / 5) % 1), Pp = G.along(VS, u); G.rbc(Pp[0], Pp[1] + 12, 11, i, '#8e1a22', .85); }
+      for (let i = 0; i < 5; i++) { const u = ((G.t * .07 + i / 5 + .1) % 1), Pp = G.along(VS, u);
+        const out = cl((u - .45) * 4); tcell(Pp[0], Pp[1] - 16 + out * 54, 14, i, 1);
+        if (out > .1 && out < .9) { c.strokeStyle = G.rgba(TC, .5); c.lineWidth = 1.6;
+          c.beginPath(); c.ellipse(Pp[0], Pp[1] + 26, 20, 9, 0, 0, T); c.stroke(); } }
+      { const grow = cl((since - 1.2) / 3.2);   // and they multiply outside
+        const seeds = [[96, 300], [206, 346], [322, 308], [128, 414], [268, 432], [372, 392]];
+        for (let i = 0; i < seeds.length; i++) { const u = cl(grow * 6 - i * .8); if (u <= 0) continue;
+          tcell(seeds[i][0], seeds[i][1], 15, i + 9, Math.min(1, u * 3));
+          if (u > .5) tcell(seeds[i][0] + 26, seeds[i][1] + 16, 14, i + 20, Math.min(1, (u - .5) * 4));
+          if (u > .8) tcell(seeds[i][0] - 20, seeds[i][1] + 22, 13, i + 31, Math.min(1, (u - .8) * 5)); } }
+      G.text(230, 502, sh('They stick, squeeze out, and multiply', 'They squeeze out and multiply'), {fs: 15, col: TC, w: 400});
+      { c.fillStyle = 'rgba(8,14,20,.9)'; c.beginPath(); c.roundRect(470, 96, 126, 400, 14); c.fill();
+        c.strokeStyle = 'rgba(159,179,194,.4)'; c.lineWidth = 1.4; c.stroke(); G.taken(464, 90, 138, 412);
+        G.text(533, 130, 'TACROLIMUS', {fs: 12, col: '#9fb3c2', raw: 1});
+        const X = 514, Y0 = 156, H = 260, v2y = v => Y0 + H * (1 - v / 14);
+        c.fillStyle = 'rgba(255,255,255,.08)'; c.fillRect(X - 16, Y0, 32, H);
+        c.fillStyle = 'rgba(95,224,138,.3)'; c.fillRect(X - 16, v2y(10), 32, v2y(8) - v2y(10));
+        G.text(570, v2y(9) + 5, '8 to 10', {fs: 12, col: g1, raw: 1});
+        c.fillStyle = rd; c.fillRect(X - 16, v2y(3.1), 32, Y0 + H - v2y(3.1));
+        c.strokeStyle = '#ffffff'; c.lineWidth = 2; c.beginPath(); c.moveTo(X - 22, v2y(3.1)); c.lineTo(X + 22, v2y(3.1)); c.stroke();
+        G.text(533, 456, '3.1 ng/mL', {fs: 17, col: rd, raw: 1});
+        G.text(533, 484, 'two doses missed', {fs: 12, col: am, raw: 1}); }
+      G.label(230, 200, sh('A small vessel inside the heart muscle', 'A vessel in the muscle'), 210, 560, {fs: 13, col: '#ff9a8a'});
+    } else if (n === 3) {   // ---- grade 2R down a microscope
+      for (let r = 0; r < 5; r++) for (let q = 0; q < 6; q++) {   // the muscle cells
+        const x = 26 + q * 98, y = 110 + r * 84, hurt = (r === 1 && q === 2) || (r === 3 && q === 4);
+        c.fillStyle = hurt ? '#6a3038' : '#9c3a44'; c.beginPath(); c.roundRect(x, y, 88, 62, 16); c.fill();
+        c.strokeStyle = hurt ? '#a06068' : '#d8949a'; c.lineWidth = 2.6; c.stroke();
+        for (let i = 0; i < 6; i++) { c.strokeStyle = hurt ? 'rgba(255,198,188,.10)' : 'rgba(255,198,188,.22)'; c.lineWidth = 3;
+          c.beginPath(); c.moveTo(x + 8 + i * 13, y + 5); c.lineTo(x + 5 + i * 13, y + 57); c.stroke(); }
+        c.fillStyle = '#51306f'; c.beginPath(); c.ellipse(x + 44, y + 31, 13, 8, 0, 0, T); c.fill();
+        if (hurt) { c.strokeStyle = rd; c.lineWidth = 3;
+          c.beginPath(); c.moveTo(x + 26, y + 16); c.lineTo(x + 62, y + 46); c.moveTo(x + 62, y + 16); c.lineTo(x + 26, y + 46); c.stroke(); } }
+      { const grow = cl((since - .5) / 2.6), NESTS = [[120, 178], [336, 176], [206, 346], [420, 352], [128, 432]];
+        for (let i = 0; i < NESTS.length; i++) { const u = cl(grow * 5 - i * .7); if (u <= 0) continue;
+          for (let k = 0; k < 5; k++) { const a = k / 5 * T + i;
+            tcell(NESTS[i][0] + Math.cos(a) * 19, NESTS[i][1] + Math.sin(a) * 15, 11, i * 7 + k, Math.min(1, u * 2)); } } }
+      { c.fillStyle = 'rgba(8,14,20,.92)'; c.beginPath(); c.roundRect(336, 458, 260, 126, 12); c.fill();
+        c.strokeStyle = 'rgba(255,122,106,.6)'; c.lineWidth = 1.6; c.stroke(); G.taken(330, 452, 272, 138);
+        G.text(466, 492, 'GRADE 2R: THE ONE THAT IS TREATED', {fs: 12, col: '#9fb3c2', raw: 1});
+        G.text(466, 528, 'EF 45%, a new S3', {fs: 16, col: rd, raw: 1});
+        G.text(466, 560, 'BNP 640 pg/mL', {fs: 16, col: rd, raw: 1}); }
+      G.label(120, 178, sh('Groups of T cells in several places', 'T cells in several places'), 120, 74, {fs: 14, col: TC});
+      G.label(336, 176, sh('A few muscle cells damaged', 'Muscle cells damaged'), 380, 74, {fs: 13, col: rd});
+    } else if (n === 4) {   // ---- the biopsy
+      c.fillStyle = 'rgba(176,144,124,.55)'; c.beginPath();   // the chest, seen from the front
+      c.moveTo(26, 300); c.bezierCurveTo(30, 238, 86, 216, 134, 212); c.bezierCurveTo(196, 208, 268, 232, 286, 300);
+      c.lineTo(300, 556); c.bezierCurveTo(300, 580, 26, 580, 24, 556); c.closePath(); c.fill();
+      c.strokeStyle = 'rgba(216,180,158,.45)'; c.lineWidth = 2.5; c.stroke();
+      c.strokeStyle = 'rgba(232,212,190,.3)'; c.lineWidth = 9;   // a hint of ribs
+      for (let i = 0; i < 5; i++) { c.beginPath(); c.moveTo(34, 300 + i * 52); c.quadraticCurveTo(158, 330 + i * 52, 280, 300 + i * 52); c.stroke(); }
+      c.fillStyle = '#b89480'; c.beginPath(); c.moveTo(96, 140); c.lineTo(160, 138); c.lineTo(168, 230); c.lineTo(88, 232); c.closePath(); c.fill();
+      c.fillStyle = '#c8a890'; c.beginPath(); c.ellipse(128, 96, 54, 46, -.06, 0, T); c.fill();
+      { const VP = [[110, 142], [122, 212], [150, 288], [178, 344]];   // the right internal jugular vein, then the SVC
+        G.duct(VP, 30, {wall: '#4a6a9a', lum: '#14243a', wt: 3});
+        G.text(68, 190, sh('Right neck vein', 'Neck vein'), {fs: 12, col: '#8fb8e0', raw: 1}); }
+      HEART(196, 440, 1.12, ((G.t * 102 / 60) % 1) < .3 ? 1 : 0);
+      { const PATH = [[110, 142], [124, 224], [154, 300], [184, 360], [206, 404], [222, 444]], run = cl((since - .4) / 3.2);
+        c.strokeStyle = '#dfe6ee'; c.lineWidth = 7; c.lineCap = 'round';
+        c.beginPath(); for (let i = 0; i <= 30; i++) { const u = i / 30 * run; const Pp = G.along(PATH, u); c.lineTo(Pp[0], Pp[1]); } c.stroke();
+        const Tp = G.along(PATH, run), op = run > .94 ? Math.abs(Math.sin((since - 3.4) * 3)) : 1;
+        c.strokeStyle = '#eef4fa'; c.lineWidth = 4;
+        c.beginPath(); c.moveTo(Tp[0], Tp[1]); c.lineTo(Tp[0] + 14, Tp[1] - 8 * op); c.moveTo(Tp[0], Tp[1]); c.lineTo(Tp[0] + 14, Tp[1] + 8 * op); c.stroke(); }
+      G.text(252, 372, sh('Across the tricuspid valve', 'Across the valve'), {fs: 12, col: '#cfdbe4', w: 210});
+      { c.fillStyle = 'rgba(8,14,20,.92)'; c.beginPath(); c.roundRect(366, 96, 230, 200, 14); c.fill();   // the crumb, life size
+        c.strokeStyle = 'rgba(159,179,194,.4)'; c.lineWidth = 1.4; c.stroke(); G.taken(360, 90, 242, 212);
+        G.text(481, 130, 'WHAT IT TAKES', {fs: 12, col: '#9fb3c2', raw: 1});
+        for (let i = 0; i < 3; i++) { const x = 412 + i * 70;
+          c.fillStyle = '#a03a46'; c.beginPath(); c.ellipse(x, 192, 17 + hash(i) * 5, 14 + hash(i + 3) * 4, hash(i) * 3, 0, T); c.fill();
+          c.strokeStyle = '#d8949a'; c.lineWidth = 1.6; c.stroke(); }
+        c.strokeStyle = '#9fb3c2'; c.lineWidth = 2;
+        c.beginPath(); c.moveTo(395, 232); c.lineTo(429, 232); c.moveTo(395, 226); c.lineTo(395, 238); c.moveTo(429, 226); c.lineTo(429, 238); c.stroke();
+        G.text(481, 256, '1 to 2 mm each', {fs: 15, col: '#cfdbe4', raw: 1});
+        G.text(481, 284, 'three or four of them', {fs: 12, col: '#9fb3c2', raw: 1}); }
+      { c.fillStyle = 'rgba(10,14,20,.85)'; c.beginPath(); c.roundRect(366, 330, 230, 120, 12); c.fill();
+        c.strokeStyle = 'rgba(255,176,58,.5)'; c.lineWidth = 1.4; c.stroke(); G.taken(360, 324, 242, 132);
+        G.text(481, 366, 'FROM THE SEPTUM', {fs: 12, col: '#9fb3c2', raw: 1});
+        G.text(481, 402, 'Rejection is everywhere,', {fs: 13, col: '#cfdbe4', raw: 1});
+        G.text(481, 426, 'so one crumb speaks', {fs: 13, col: '#cfdbe4', raw: 1});
+        G.text(481, 448, 'for the whole heart', {fs: 13, col: '#cfdbe4', raw: 1}); }
+    } else {   // ---- after the treatment
+      const gone = cl((since - .4) / 2.4);
+      for (let r = 0; r < 3; r++) for (let q = 0; q < 5; q++) {
+        const x = 30 + q * 96, y = 136 + r * 92;
+        c.fillStyle = '#a84450'; c.beginPath(); c.roundRect(x, y, 86, 64, 16); c.fill();
+        c.strokeStyle = '#e8a8ae'; c.lineWidth = 2.6; c.stroke();
+        for (let i = 0; i < 6; i++) { c.strokeStyle = 'rgba(255,210,200,.24)'; c.lineWidth = 3;
+          c.beginPath(); c.moveTo(x + 8 + i * 13, y + 6); c.lineTo(x + 5 + i * 13, y + 58); c.stroke(); }
+        c.fillStyle = '#51306f'; c.beginPath(); c.ellipse(x + 43, y + 32, 13, 8, 0, 0, T); c.fill(); }
+      for (let i = 0; i < 4; i++) { const u = cl(gone * 4 - i * .5); if (u >= 1) continue;
+        tcell([120, 330, 180, 400][i], [192, 198, 350, 362][i], 11, i, 1 - u); }
+      G.text(260, 442, sh('No T cells left between the cells', 'No T cells left'), {fs: 15, col: g1, w: 420});
+      { c.fillStyle = 'rgba(8,14,20,.9)'; c.beginPath(); c.roundRect(40, 476, 250, 106, 12); c.fill();
+        c.strokeStyle = 'rgba(95,224,138,.5)'; c.lineWidth = 1.4; c.stroke(); G.taken(34, 470, 262, 118);
+        G.text(165, 510, 'METHYLPREDNISOLONE', {fs: 12, col: '#9fb3c2', raw: 1});
+        G.text(165, 546, '1,000 mg a day, 3 days', {fs: 15, col: g1, raw: 1});
+        G.text(165, 572, 'Repeat biopsy: grade 0R', {fs: 13, col: g1, raw: 1}); }
+      { c.fillStyle = 'rgba(8,14,20,.9)'; c.beginPath(); c.roundRect(320, 476, 266, 106, 12); c.fill();
+        c.strokeStyle = 'rgba(95,224,138,.5)'; c.lineWidth = 1.4; c.stroke(); G.taken(314, 470, 278, 118);
+        G.text(453, 510, 'TACROLIMUS 9.2 ng/mL', {fs: 12, col: '#9fb3c2', raw: 1});
+        G.text(453, 546, 'EF 58%, no S3', {fs: 15, col: g1, raw: 1});
+        G.text(453, 572, '96 a minute, 128/80', {fs: 14, col: g1, raw: 1}); }
+      { c.fillStyle = 'rgba(40,10,14,.8)'; c.beginPath(); c.roundRect(214, 60, 252, 48, 10); c.fill();
+        c.strokeStyle = 'rgba(255,122,106,.6)'; c.lineWidth = 1.6; c.stroke(); G.taken(208, 54, 264, 60);
+        G.text(340, 92, 'Still denervated: still no atropine', {fs: 14, col: rd, raw: 1}); }
+    }
+    // ---------------------------------------------------------------- the strip: two rates at once
+    { const hr = n === 5 ? 96 : 102, per = 60 / hr, pr = 60 / 76;
+      for (let k = 0; k < 12; k++) { const tt = D.at + (Math.floor((G.t - D.at) / per) - k) * per; if (tt > 0) beats.push({t: tt, p: 1, wide: 1}); }
+      for (let k = 0; k < 10; k++) { const tt = D.at + (Math.floor((G.t - D.at) / pr) - k) * pr + .31; if (tt > 0) beats.push({t: tt, only: 1}); }
+      G.ecg(620, 44, 356, 180, beats, ['EKG: 102 a minute, wide QRS, and extra P waves at 76',
+        'EKG: two sets of P waves, 102 and 76', 'EKG: 102 a minute, unchanged', 'EKG: 102 a minute, wide QRS',
+        'EKG: 102 a minute during the biopsy', 'EKG: 96 a minute, wide QRS'][n]); }
+    const rows = n === 0 ? [['No vagus and no sympathetic nerves', am], ['102 a minute at rest, 136/86', wt], ['He may feel no chest pain at all', am], ['Atropine: 5 of 25 blocked or stopped', rd]]
+      : n === 1 ? [['His own atrial cuff fires at 76', wt], ['Its wave stops dead at the scar', am], ['The donor node drives every beat, 102', wt], ['Wide QRS: a right bundle branch block', wt]]
+      : n === 2 ? [['Tacrolimus 3.1, goal 8 to 10', rd], ['Two doses missed on a trip', am], ['T cells leave the vessel and multiply', rd], ['Three weeks of tiredness, no fever', wt]]
+      : n === 3 ? [['T cells between the muscle cells', rd], ['Several places, a few cells damaged', rd], ['Grade 2R: the grade that is treated', am], ['EF 45%, new S3, BNP 640', rd]]
+      : n === 4 ? [['Right neck vein, then the tricuspid valve', wt], ['Three or four crumbs, 1 to 2 mm', wt], ['Taken from the wall between the ventricles', wt], ['Rejection is spread through the whole heart', am]]
+      : [['Methylprednisolone 1,000 mg, 3 days', g1], ['Tacrolimus back to 9.2 ng/mL', g1], ['EF 58%, no S3, biopsy grade 0R', g1], ['Still denervated: 96 a minute, no atropine', am]];
+    G.readout(620, 262, 356, G.clean ? rows.slice(0, 3) : rows, 15); }});
+
 })();

@@ -2,7 +2,7 @@ import {SCEN2} from './scen2.js?v=1089';
 import {SCEN3} from './scen3.js?v=1041';
 import {SCEN4} from './scen4.js?v=1041';
 import {SCEN5} from './scen5.js?v=1041';
-import {SCEN6} from './scen6.js?v=1050';
+import {SCEN6} from './scen6.js?v=1135';
 import {SCEN7} from './scen7.js?v=1043';
 import {deepen} from './scen-deep.js?v=1041';
 // ICU cardiac scenarios. Each sets the rhythm, vital signs and haemodynamics, what happens to the 3D heart,
@@ -574,9 +574,10 @@ export const SCEN = [
  sum:'The donor heart is connected to the recipient\'s great vessels but not to the nervous system. Without vagal tone it beats at 90 to 110 at rest, speeds up slowly with exercise (through circulating catecholamines), and the patient may feel no angina when the coronary arteries narrow.',
  find:['Resting sinus tachycardia 90 to 110 with little variation; RBBB is common', 'Sometimes two sets of P waves: the recipient\'s remnant atrial cuff fires but cannot conduct', 'Rejection: new arrhythmia, falling voltage, heart failure; cardiac allograft vasculopathy presents silently'],
  mgmt:['Immunosuppression (tacrolimus, mycophenolate, steroids): check levels and interactions', 'Surveillance biopsies and angiography; treat rejection with high-dose steroids', 'For symptomatic bradycardia: pacing, isoproterenol or epinephrine'],
- watch:['Atropine does not work (no vagal innervation); adenosine has an exaggerated effect: use a much smaller dose', 'Infection risk is high; drug interactions with azoles and macrolides raise tacrolimus levels'],
- tx:[{label:'Give atropine 1 mg (try it)', set:{hr:102, vit:{hr:102}}, note:'No change: the denervated heart has no vagal tone for atropine to block.'},
-     {label:'Isoproterenol infusion', set:{hr:124, vit:{svo2:76, ci:3.5, hr:124, sbp:136, dbp:70}}, note:'Direct beta-1 stimulation still works.'}]},
+ watch:['Atropine is contraindicated, not merely useless: in 5 of 25 transplant patients it caused complete AV block or sinus arrest, at any dose. Adenosine has an exaggerated effect: use a much smaller dose', 'Infection risk is high; drug interactions with azoles and macrolides raise tacrolimus levels'],
+ tx:[{label:'Methylprednisolone 1,000 mg a day for 3 days', set:{hr:100, vit:{hr:100, sbp:134, dbp:84, ci:3.0}}, wa:['card6', {icon:'shot', title:'Shutting down the T cells that gathered', items:['Grade 2R is treated; grade 1R usually is not', '1,000 mg into a vein each day for 3 days', 'Watch his glucose: the diabetes came from steroids', 'Repeat the biopsy in 1 to 2 weeks']}], note:'High-dose steroid is the first treatment for grade 2R cellular rejection. The tiredness and the third heart sound settle over days.'},
+     {label:'Tacrolimus back to 8 to 10 ng/mL', set:{hr:96, vit:{hr:96, sbp:128, dbp:80, cvp:6, ci:3.2}}, wa:['card6', {icon:'talk', title:'Why the level fell to 3.1', items:['Two doses missed on a trip', 'Take the trough just before the morning dose', 'Azoles and macrolides push the level up', 'Creatinine 1.6: tacrolimus narrows the kidney vessels']}], note:'Rejection came from a low level, so the level is what has to be fixed. Ask how the doses are taken before raising the dose.'},
+     {label:'If his pulse were slow: isoproterenol', set:{hr:124, vit:{svo2:76, ci:3.5, hr:124, sbp:136, dbp:70}}, note:'Direct beta-1 stimulation still works on a denervated heart. Atropine is not an alternative: it works by blocking the vagus, and this heart has none. Of 25 stable transplant patients given atropine, 5 developed complete AV block or sinus arrest, at any dose, so it is contraindicated (PubMed 15114081).'}]},
 
 {id:'asd', g:'Pericardium, valves and muscle', title:'Atrial septal defect with paradoxical embolism', rhythm:'nsr', hr:84,
  vit:V({hr:84, sbp:122, dbp:74, spo2:96, cvp:8, pas:38, pad:16, ci:3.4}), lead:'V1', mods:{rbbb:true, rad:true}, vis:{dil:[0.2, 0.22, 0, -0.04], rvd:0.25}, dev:['asd'], view:'4ch',

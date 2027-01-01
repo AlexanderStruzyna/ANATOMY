@@ -410,7 +410,7 @@ transplant:{who:'47-year-old Iranian-American man, architect, 2 years after a he
  hx:'Transplant for dilated cardiomyopathy. Takes tacrolimus, mycophenolate, prednisone 5 mg, pravastatin, aspirin. New diabetes from steroids. Mild chronic kidney disease from tacrolimus.',
  ex:'HR 102 at rest (denervated), BP 136/86. New S3, mild edema. Healed sternotomy.',
  labs:'Tacrolimus trough 3.1 ng/mL (low, target 8 to 10), creatinine 1.6 mg/dL, glucose 168 mg/dL, BNP 640 pg/mL, donor-specific antibodies newly positive.',
- img:'ECG: sinus tachycardia, two sets of P waves (remnant recipient atrial cuff). Echo: new mild drop in EF to 45%, thickened walls. Endomyocardial biopsy: acute cellular rejection grade 2R. Atropine does not speed a denervated heart; use isoproterenol or epinephrine if needed.'},
+ img:'ECG: sinus tachycardia, two sets of P waves (remnant recipient atrial cuff). Echo: new mild drop in EF to 45%, thickened walls. Endomyocardial biopsy: acute cellular rejection grade 2R. Atropine does not speed a denervated heart and can stop it: use isoproterenol or epinephrine if needed.'},
 asd:{who:'41-year-old woman, yoga instructor, with a sudden stroke',
  story:'Sudden right arm weakness and difficulty finding words, starting while she strained to lift a heavy box. Resolved over an hour. She also had a long car trip last week.',
  hx:'Had a murmur in childhood that "went away". Mild breathlessness on hills for 2 years. Takes an oral contraceptive. Non-smoker.',
