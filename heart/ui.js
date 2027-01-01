@@ -1,9 +1,9 @@
 import {THREE, S, U, LAYERS, VIEWS, init, tick, setView, flyTo, setCut, moveCut, applyVis, pickAt, get, setAorticOpen, mitralShape, stopFly, aimLight, warm, defaultDist, project, setShift, skipNextRender} from './core.js?v=931';
 import * as LES from './lesion3d.js?v=931';
 import * as __C from './core.js?v=931'; window.__simC = __C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
-import {Engine, Monitor, Live12, RHYTHMS, LEADS, ST_SETS, draw12, PACED, EXTRA as EKX} from './rhythm.js?v=1025';
+import {Engine, Monitor, Live12, RHYTHMS, LEADS, ST_SETS, draw12, PACED, EXTRA as EKX} from './rhythm.js?v=1027';
 import {RX, DX} from './explain.js?v=931';
-import {SCEN, GROUPS} from './scen.js?v=1025';
+import {SCEN, GROUPS} from './scen.js?v=1027';
 import {PT} from './patients.js?v=1025';
 window.__heartPT = PT;   // patient stories, also read by walkheart.js
 // words the shared case search (casefind.js) also matches: summary, story, findings, diagnosis
@@ -17,10 +17,10 @@ import * as FLOW from './flow.js?v=931';
 import {MEDS, MED_GROUPS, applyMeds, rhythmEffect} from './meds.js?v=931';
 import {IMG} from './images.js?v=931';
 import {STUDY} from './study.js?v=990';
-import * as L3 from './leads3d.js?v=1025';
-import {PEARL, together} from './pearls.js?v=931';
-import {LEADDIR, leadOf} from './rhythm.js?v=1025';
-import {CH, PROC, LEVELS, actName, actInfo} from './challenge.js?v=931';
+import * as L3 from './leads3d.js?v=1027';
+import {PEARL, together} from './pearls.js?v=1027';
+import {LEADDIR, leadOf} from './rhythm.js?v=1027';
+import {CH, PROC, LEVELS, actName, actInfo} from './challenge.js?v=1027';
 import * as CL from './clot.js?v=931';
 import * as HS from './sounds.js?v=931';
 import * as DRP from './drips.js?v=931';
