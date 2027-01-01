@@ -760,3 +760,25 @@ No clinician has reviewed these pages. Points without a source that was read:
 - "Mostly 10 to 20 years" for a tissue valve is general knowledge.
 - Gout after surgery: 52 people in one hospital. The short course of a cortisone-like medicine is clinical practice, and its effect on healing and blood sugar is not discussed.
 - The words for the family, the team table and the handover are our own.
+
+## heart:lmain (retired bus driver, 67, narrowed left main artery), PR 732, 2027-01-01
+- Body surface 2.07 m² from 173 cm and 89 kg. From it 4.1 liters a minute, 38 mL a beat, later 5.6 liters and 65 mL are calculated.
+- "An opening of 0.45 mm and 1% of the area" is arithmetic with the average width of 4.5 mm. Dye pictures give a rough percentage only, and very tight narrowings are often overestimated.
+- "What pushes the blood" is the diastolic pressure in the cuff minus PAOP (39, 50 and 57 mmHg). In a real coronary artery the pressure behind the narrowing counts. The comparison value (75 minus 8) is an example of a healthy person.
+- His 12 leads were redrawn: ST down by 1 to 2 mm in I, II, aVF and V3 to V6, up by 1.5 mm in aVR.
+- The study on aVR (99 people) comes from one center. "Call now" in the lesson is stricter than its authors, who speak of an urgent but not automatic heart laboratory alarm. He has shock signs and pain that goes on, which the guideline of 2025 names as reasons for less than two hours.
+- The guideline of 2025 was read in its published summaries: within two hours for pain that does not stop or unstable circulation; stent or bypass at once in shock; no oxygen at 90% or more; no routine second platelet tablet when the pictures come within 24 hours.
+- Waiting with the second platelet tablet: the seven trials excluded people with a raised ST line. Half an hour is our estimate.
+- "No nitroglycerin below 90 mmHg systolic or after a fall by 30 or more" is the usual rule, and it has no source on that page.
+- Norepinephrine does not narrow the trunk "because it is stiff": a simplification.
+- Dopamine against norepinephrine: a collection of small trials in different kinds of shock from the heart.
+- Metoprolol is withheld because of COMMIT. Heart rate 108, systolic pressure 94 and wet lungs are all signs of risk for shock.
+- Insulin above 180 mg/dL, glucose every hour, and metformin and lisinopril paused: usual practice.
+- The four trials on stent or bypass left out people in shock. The lesson says so. That a stent is "probably the faster rescue" for him is our judgment.
+- The heart attack numbers of the four trials are spontaneous heart attacks. Those caused by the procedure depend on the definition and are not mentioned.
+- OPTIMAL (2026) found no benefit of ultrasound from inside. Other studies and the European guideline favor it. The lesson gives both sides in one sentence.
+- Vein grafts 61% and chest wall artery 85% after ten years come from operations done in the 1980s. The note of the simulator case says "more than 9 of 10" for the artery.
+- The defibrillator for good is decided after three months of medicines: guideline practice, no source on that page.
+- "Below 130/80 mmHg" and LDL below 55: guidelines. HbA1c is not given in his record.
+- The page on fairness (Black and white people after a bypass) should be read by somebody who knows the subject well. Tone and choice of words are ours.
+- The mailbox plan for the first weeks, the sentences for the family and the handover are our own wording.

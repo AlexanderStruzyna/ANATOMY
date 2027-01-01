@@ -1853,3 +1853,18 @@ tearclip24 | A clip for torn papillary muscles, 23 people (2024) | https://pubme
 tearlong08 | Mayo Clinic, 54 people after surgery for a torn papillary muscle (2008) | https://pubmed.ncbi.nlm.nih.gov/18809799/
 surgout95 | Gout after surgery, 52 people (1995) | https://pubmed.ncbi.nlm.nih.gov/7832383/
 colchlab26 | US label of colchicine | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5102af58-15b1-1516-e063-6294a90a50e3
+trunkimg23 | Imaging of the left main artery, a review (2023) | https://pubmed.ncbi.nlm.nih.gov/39076882/
+avrocc19 | 99 people with a raised aVR and many sunken leads (Am J Med 2019) | https://pubmed.ncbi.nlm.nih.gov/30639554/
+nordopa17 | Dopamine or norepinephrine in shock from the heart, meta-analysis (2017) | https://pubmed.ncbi.nlm.nih.gov/29069037/
+pretreatb21 | A second platelet tablet before the pictures, seven trials (JAMA Netw Open 2021) | https://pubmed.ncbi.nlm.nih.gov/34797371/
+urgbypass25 | Platelet tablets before an urgent bypass, 102 people (2025) | https://pubmed.ncbi.nlm.nih.gov/40074926/
+lmfour21 | Stent or bypass for the left main artery, four trials (Lancet 2021) | https://pubmed.ncbi.nlm.nih.gov/34793745/
+noble26 | NOBLE trial after ten years (Lancet 2026) | https://pubmed.ncbi.nlm.nih.gov/41936368/
+lmdiab24 | Left main artery and diabetes, four trials (Circulation 2024) | https://pubmed.ncbi.nlm.nih.gov/38465592/
+optimal26 | Ultrasound from inside for left main stents, 806 people (N Engl J Med 2026) | https://pubmed.ncbi.nlm.nih.gov/41911017/
+graftten04 | Bypass grafts after ten years, US veterans (2004) | https://pubmed.ncbi.nlm.nih.gov/15582312/
+cabgaf25 | Atrial fibrillation after bypass surgery, 1,483 people (2025) | https://pubmed.ncbi.nlm.nih.gov/41242757/
+posdelir21 | Who becomes confused after heart surgery, 13,286 people (2021) | https://pubmed.ncbi.nlm.nih.gov/33902644/
+smartst18 | SMART trial, rules after a cut breastbone (2018) | https://pubmed.ncbi.nlm.nih.gov/29602750/
+hiber06 | Sleeping heart muscle before and after new blood (2006) | https://pubmed.ncbi.nlm.nih.gov/16516079/
+cabgrace26 | Black and white people after bypass surgery in the US, 1.16 million stays (2026) | https://pubmed.ncbi.nlm.nih.gov/41935862/
