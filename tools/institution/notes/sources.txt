@@ -1262,3 +1262,37 @@ ceftlab26 | Ceftriaxone injection, US label (Hospira), 2026 | https://dailymed.n
 doxylab26 | Doxycycline tablets, US label (Epic), 2026 | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2b402587-8ecc-4fea-83ad-8071345b6356
 ceftbile23 | Matsumi, gallbladder sludge, 523 people (Digestion 2023) | https://pubmed.ncbi.nlm.nih.gov/36907172/
 lymejhr26 | Taylor, a hard first day on ceftriaxone (Case Rep Infect Dis 2026) | https://pubmed.ncbi.nlm.nih.gov/41743628/
+csaha24 | Cheng, AHA scientific statement on cardiac sarcoidosis (Circulation 2024) | https://pubmed.ncbi.nlm.nih.gov/38634276/
+csdiag26 | Lehtonen, how to diagnose sarcoidosis of the heart (Circulation 2026) | https://pubmed.ncbi.nlm.nih.gov/42475441/
+csguide26 | Imazio, a guide to sarcoidosis of the heart (Curr Cardiol Rep 2026) | https://pubmed.ncbi.nlm.nih.gov/42814173/
+sarcats20 | American Thoracic Society guideline on sarcoidosis (2020) | https://pubmed.ncbi.nlm.nih.gov/32293205/
+csblock24 | Maizels, 30 people with an unexplained block (Am J Med 2024) | https://pubmed.ncbi.nlm.nih.gov/38113953/
+csblock14 | Nery, 32 people with an unexplained block (J Cardiovasc Electrophysiol 2014) | https://pubmed.ncbi.nlm.nih.gov/24602015/
+csblock11 | Kandolin, 72 people with an unexplained block (Circ Arrhythm Electrophysiol 2011) | https://pubmed.ncbi.nlm.nih.gov/21427276/
+csscar26 | Bawaskar, scar on MRI and block, 232 people (Circ Arrhythm Electrophysiol 2026) | https://pubmed.ncbi.nlm.nih.gov/43231245/
+cslate26 | Bakker, late diagnosis in 105 people (Heart Rhythm 2026) | https://pubmed.ncbi.nlm.nih.gov/43258868/
+csrace25 | Cardiac Sarcoidosis Consortium, 619 people (Circ Arrhythm Electrophysiol 2025) | https://pubmed.ncbi.nlm.nih.gov/40557494/
+sarcwomen16 | Dumas, sarcoidosis in 116,430 US women (Ann Am Thorac Soc 2016) | https://pubmed.ncbi.nlm.nih.gov/26501211/
+csround18 | Papageorgiou, ablation in 83 people with sarcoidosis (Europace 2018) | https://pubmed.ncbi.nlm.nih.gov/28444174/
+csabl22 | Adhaduk, ablation in 401 people with sarcoidosis (Am J Cardiol 2022) | https://pubmed.ncbi.nlm.nih.gov/35504741/
+csmap15 | Kumar, where the scars lie, 21 people (Circ Arrhythm Electrophysiol 2015) | https://pubmed.ncbi.nlm.nih.gov/25527825/
+cswall19 | Okasha, 49 hearts with sarcoidosis (J Am Heart Assoc 2019) | https://pubmed.ncbi.nlm.nih.gov/31070111/
+cspiece21 | Ezzeddine, biopsy of the heart in 79 people (J Cardiovasc Electrophysiol 2021) | https://pubmed.ncbi.nlm.nih.gov/34314091/
+csfood21 | Christopoulos, food before the PET scan, 356 people (J Nucl Cardiol 2021) | https://pubmed.ncbi.nlm.nih.gov/31111450/
+csfast21 | Sankaran, a whole day without carbohydrates, 94 scans (J Med Imaging Radiat Oncol 2021) | https://pubmed.ncbi.nlm.nih.gov/33103345/
+cspet24 | Kafil, PET and the future, 5,250 people (JACC Cardiovasc Imaging 2024) | https://pubmed.ncbi.nlm.nih.gov/39115497/
+csgiant21 | Nordenswan, sarcoidosis and giant cell myocarditis in Finland (J Am Heart Assoc 2021) | https://pubmed.ncbi.nlm.nih.gov/33660520/
+chasm20 | Birnie, plan of the CHASM trial, prednisone and methotrexate (Am Heart J 2020) | https://pubmed.ncbi.nlm.nih.gov/31911261/
+predmeth25 | PREDMETH, prednisone or methotrexate, 138 people (N Engl J Med 2025) | https://pubmed.ncbi.nlm.nih.gov/40387020/
+csrelapse22 | Cardiac sarcoidosis under steroids, a review of 21 studies (Eur Respir J 2022) | https://pubmed.ncbi.nlm.nih.gov/34531273/
+csstop25 | After the end of methotrexate, 12 people (Respir Med 2025) | https://pubmed.ncbi.nlm.nih.gov/40316030/
+calsarc14 | Calcium and vitamin D tablets in 301 people with sarcoidosis (J Bone Miner Res 2014) | https://pubmed.ncbi.nlm.nih.gov/24753153/
+calsarc13 | Calcium in 1,606 people with sarcoidosis (Sarcoidosis Vasc Diffuse Lung Dis 2013) | https://pubmed.ncbi.nlm.nih.gov/24071882/
+calpill26 | Too much calcium after vitamin D, 16 reports (Horm Mol Biol Clin Investig 2026) | https://pubmed.ncbi.nlm.nih.gov/43114053/
+bonester23 | American College of Rheumatology, bones under steroids (2022 guideline) | https://pubmed.ncbi.nlm.nih.gov/37845798/
+mtxlab26 | Methotrexate tablets, US label (DailyMed) | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=70c09984-2b36-424f-8b27-3fd0cd4e833d
+predlab26 | Prednisone tablets, US label (DailyMed) | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=60bb6698-d1fc-4720-9954-266a3d650f0d
+csimm26 | Immune cells in sarcoidosis, a review (Arterioscler Thromb Vasc Biol 2026) | https://pubmed.ncbi.nlm.nih.gov/41410048/
+langhans12 | How giant cells form in the dish (Int Immunol 2012) | https://pubmed.ncbi.nlm.nih.gov/22058328/
+csmri19 | MRI of the chest with an older pacemaker, 120 people (Heart Rhythm 2019) | https://pubmed.ncbi.nlm.nih.gov/31150818/
+csuk26 | Ahmed, 275 people with sarcoidosis of the heart and a device (Curr Probl Cardiol 2026) | https://pubmed.ncbi.nlm.nih.gov/42727898/

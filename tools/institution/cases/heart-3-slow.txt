@@ -1451,3 +1451,277 @@ And since no one should win back his heart and lose an eye, somebody closes his 
 - Nothing, because Lyme disease needs a rash || The rash is a gift and not a condition. It is missing or overlooked in more than half of these people.
 - A date for a permanent pacemaker tomorrow || It may be needed in the end. But a cause that could heal has not been looked for yet.
 - A test of the stool for bacteria || The bacteria of Lyme disease come through the skin. They do not live in the bowel.
+
+=== heart:sarcoid | 38
+# In the meeting
+@patient
+
+## Her numbers at 176 beats a minute | x:leads/sarcoid-II-V1=Her 12 leads
+She sits upright and answers every question, and still her numbers are not good. Read them in two groups. The first rows tell you how well she copes with the racing. The last rows come from the laboratory, and they point to a cause that lies much further back. Cardiac index comes from the simulator.
+table: Number | In her, and what is usual | What it tells you
+row: Pulse | 176 a minute, regular, with wide beats. Usual: 60 to 100 | This is a ventricular tachycardia (VT): the racing comes from the ventricles
+row: Blood pressure and mean arterial pressure (MAP) | 92/60 mmHg, MAP 71. Usual MAP: 70 to 105 | Just enough for her brain, and nothing in reserve
+row: Breaths and oxygen saturation (SpO2) | 20 a minute and 95%. Usual: 12 to 20 and 95 to 100% | Her lungs still manage, although you hear a few crackles
+row: Cardiac index | 2.0 L/min/m². Usual: 2.5 to 4 | So many beats, and still too little blood
+row: B-type natriuretic peptide (BNP) | 420 pg/mL. Usual: below 100 | The walls of her heart are stretched
+row: Potassium | 4.0 mEq/L. Usual: 3.5 to 5 | Normal, so a lack of potassium did not start this
+row: Calcium | 10.6 mg/dL. Usual: 8.5 to 10.5 | A little too high. Keep this number in mind
+row: Angiotensin-converting enzyme (ACE) | 88 U/L. Usual: each laboratory has its own limit, often between 50 and 85 | High as well. It belongs to the same story as the calcium
+
+## How little one beat sends out | g2p=One beat in numbers
+One would expect that a heart that beats more than twice as fast moves more than twice as much blood. In her it is the other way round, and two short sums show why.
+sum: Time for one beat | 60 ÷ 176 = 0.34 seconds | In this time the ventricle has to squeeze, open again and fill. At 78 beats it has 0.77 seconds
+sum: Blood with one beat, for each square meter of her body | 2,000 ÷ 176 = 11 milliliters | The ventricle closes before it is full, and it squeezes from the side instead of all at once
+sum: The same with a calm rhythm | 2,600 ÷ 78 = 33 milliliters | These are her numbers after the treatment. One calm beat sends out as much as three of the fast ones
+Her body makes up for it with tight vessels and with those 176 beats. That works for a while, because she is 45. But a heart that works this hard needs more blood itself, and it receives less.
+
+## Why does her pacemaker do nothing? | x:ins/ppm-2=A pacemaker and its wires
+She asks this herself, and it is a good question. After all, a device that looks after her rhythm lies below her collarbone.
+It works as it should. A pacemaker waits for silence. If no beat comes for about a second, it sends one. At 176 beats there is no silence, so it has nothing to add, and it has no means of taking a beat away.
+Another device can do that. An <b>implantable cardioverter-defibrillator (ICD)</b> is a pacemaker too, but it also watches for racing. It can overtake a fast rhythm with a few quick beats, or end it with a shock. Why she has the one and not the other is the key to this case.
+tip: Many pacemakers save a short recording of every fast rhythm. So have hers read out today. It may show that this was not the first time
+
+? A 67-year-old man received a pacemaker two years ago because his heart was too slow. Now it races at 150 beats a minute. His wife asks why the device does not stop it. What do you tell her? | The device is silent | g3=His kind of heart
++ It fills in beats that are missing, and it cannot end extra ones || A pacemaker steps in when nothing comes. Against racing he needs something else: a medicine, a shock from outside, or a device that can also give shocks.
+- The battery is empty, because a good device controls every rhythm || No pacemaker controls every rhythm. An empty battery would show itself in the other direction, with a pulse that is too slow.
+- The device causes the racing, because it drives the heart all the time || It rests as long as enough beats of his own arrive. In rare cases a pacemaker does take part in a <a href="case.html?guide=heart:pmt" target="_blank" rel="noopener">fast rhythm</a>, and this is checked. But it is not the usual reason.
+- It waits for a fall in blood pressure and then stops the racing || It cannot feel his blood pressure. And when his pressure falls, it still has no means to end the rhythm.
+
+# Clumps and scars
+## Immune cells build a ball around nothing | heart/granuloma/1=Cells form a clump
+Sarcoidosis begins with a false alarm. T cells, the scouts of the immune system, behave as if they had found an intruder, and they call macrophages. These are large cells that swallow whatever does not belong in the body. Here they find nothing that they could swallow, and yet they do not leave.
+They move together, and some of them melt into giant cells with many nuclei. T cells stand around them like a fence. Such a ball is called a <b>granuloma</b> [csimm26]. In a laboratory dish giant cells formed only when T cells touched the others and sent them their messengers [langhans12]. So the ball lives on a conversation between cells, and this is the place where her medicines will work.
+What starts it, nobody knows. A germ or a dust is suspected, together with traits that run in families [csguide26]. It is not an infection that she could pass on to her students.
+num: 3.8 times the rate | of new sarcoidosis in Black women, compared with white women | In 116,430 American women who were followed for 22 years. This number proves nothing in her. It only says that the disease should come to mind early | sarcwomen16
+
+## They settle where the wires run | heart/granuloma/0=Where the wire runs
+In her lungs the clumps made little trouble. In the heart everything depends on the place, and they like a very bad one. In a study of 49 hearts with this disease more than 90 of 100 had it in the wall between the two ventricles, the <b>septum</b> [cswall19].
+Through the top of this wall runs the bundle of His. It is the only wire that brings the signal from the atria to the ventricles, and there it divides into its branches. In the lung one clump more or less is hardly felt. Here a single one can cut the line.
+
+## A year ago, the line was cut | heart/granuloma/2=The line is cut
+She was 44 when the clumps reached the bundle. Her atria went on calling, and not one call arrived. This is complete heart block. She received a pacemaker with two wires, and from that day on every P wave had its beat again.
+For that day it was right. But a device replaces a wire and leaves the clumps where they are. So they went on for a whole year, and no pain and no slow pulse gave them away, because the pacemaker covered every gap.
+
+## Where clumps were, scars remain | heart/granuloma/3=Scar with living strands
+A clump does not stay forever. It shrinks, or it is replaced. But the muscle cells in and around it have died, and the body fills such a hole with scar.
+Scar conducts no current. Between two bands of scar, though, thin strands of living muscle remain, and the current can squeeze through them. It is slow there, like a stream that has to find its way between stones. In 21 people with this disease, specialists searched the heart for the source of the racing, and in all of them it ran around scars. In the left ventricle the scars lay in patches, and the top of the septum was one of the favorite places [csmap15].
+
+## This morning, the current ran in a circle | heart/granuloma/4=Round and round
+One beat met the scar at the wrong moment. On one side the strand was still tired, and the wave stopped. On the other side it went in, crept along, and came out at the far end when the muscle there was awake again. So it started the next beat, came back to the entrance, and went in once more.
+One such round takes 0.34 seconds in her, which makes 176 beats a minute. The wave spreads from cell to cell, far away from the quick wires, and therefore every beat on her EKG is wide.
+Nothing in this circle ends it by itself. It can only be broken from outside. How long a round lasts was measured in 83 people with this disease, and the average was 0.36 seconds [csround18]. Her heart does what this illness usually does.
+
+>> Put the way from the first clump to this morning in the right order | Clumps and scars | g2=Her heart, 3D
+
+? A 51-year-old woman has had sarcoidosis of the heart for six years. Now her heart races again. Her MRI shows old scar. Her PET scan, which shows clumps that are still active, shows none at all. Her sister asks whether she should take more prednisone. What do you think? | Will more prednisone help? | g4=Her kind of heart
++ No, because it calms clumps, and hers are gone || The racing runs around a scar, and no steroid can take a scar away. What helps her is a device, a medicine for the rhythm, or an ablation that closes the way through the scar.
+- Yes, because prednisone slowly dissolves the scar || Scar stays for life. Prednisone works on living immune cells, and the scan found none.
+- Yes, because racing always means that the clumps are back || Clumps can start it, but so can old scar. That is exactly why the scan was made.
+- No, because people with a sick heart must never take steroids || They may, and with active clumps they often should. In her there is simply nothing for them to calm.
+
+? A 36-year-old man has had sarcoidosis of the lungs for a year. He feels well, climbs stairs without trouble, and has never fainted. He has read that the disease can reach the heart. Which test does he need now? | Does he need a heart test? | g1=His kind of heart
++ An EKG, and questions at each visit || The guideline of the American Thoracic Society suggests an EKG for people without complaints [sarcats20]. If it shows a block, or if he ever reports racing or a faint, the large pictures follow.
+- None, because he would feel it in time || The first thing that somebody feels can be a faint. A beginning block shows on an EKG long before that.
+- An MRI and a PET scan every year || Without any sign the chance of finding something is small. These tests come when a question or the EKG gives a reason.
+- A piece of his heart muscle || This means a catheter in the heart. Nobody does it in a man without a single sign.
+
+# One cause
+## The answer was already in her file | g0=The septum, 3D
+Before the pacemaker was put in, an MRI of her heart was taken. It showed bright patches in the top of the septum, in the middle of the wall. In a heart attack the scar begins at the inner lining, because the blood arrives there last. Patches in the middle of the wall do not fit that, and they do not fit a worn wire either.
+Four years ago somebody wrote "sarcoidosis" in her lung file, and a year ago somebody wrote "bright patches" in her heart file. Nobody laid the two side by side.
+How often is this disease behind a block that nobody can explain? Three hospitals searched for it.
+table: Where | Who was examined | Sarcoidosis of the heart
+row: Canada [csblock14] | 32 people of 18 to 60 years | 11 of them, so one in three
+row: Israel [csblock24] | 30 people of 18 to 65 years | One in three, proven with a piece of tissue
+row: Finland [csblock11] | 72 people of 18 to 55 years | 14, and 4 more with its dangerous relative, giant cell myocarditis
+So a block before the age of 60 without a reason is a reason to search. A review of 2026 says when: the large pictures come <b>before</b> the device, if there is time for it [csdiag26]. Afterward the metal spoils the picture, and the choice of the device depends on the answer.
+
+## Two pictures for two questions | g1p=Clumps in the septum
+An MRI and a PET scan look at the same heart, and they do not show the same thing. She needs both, because scar and active clumps are treated in different ways.
+table: Question | MRI with contrast | PET scan with sugar
+row: How does it work? | The contrast stays longer in places where cells are missing | The sugar is slightly radioactive. Hungry immune cells take up much of it
+row: What lights up? | Scar, and sometimes swelling | Clumps that are active now
+row: What did it show in her? | Patches in the top of the septum | The same place glows
+row: What does it mean for her? | There is a scar that a current can run around | There is something that medicines can calm
+Her pacemaker belongs to an older kind that was not built for an MRI. That is not a complete no. In 120 people with such older devices an MRI of the chest caused no more trouble than one of the head, in a hospital with a team for it [csmri19]. But metal beside the heart blurs the picture. The PET scan does not mind the metal.
+
+## The day before the scan, no bread | x:mol/glut4-2=Sugar on its way in
+Here one sandwich can spoil a whole examination. The healthy heart muscle likes sugar as well. If she eats bread, fruit or rice, her whole heart glows, and the clumps disappear in the light.
+So she persuades her heart to burn fat for a day. The healthy muscle then leaves the sugar alone, and only the immune cells still take it.
+how: The day before: at least two meals with more than 35 grams of fat and less than 3 grams of carbohydrates. Eggs, cheese, meat, fish, olive oil ; No bread, fruit, milk, juice, sweets or chewing gum. Let her write down everything she eats ; Then nothing but water until the scan, as long as the department asks for ; Look at her list before the injection. If there was a cookie on it, it is better to come another day
+num: 78 of 100, then 91 of 100 | scans in which the healthy heart stayed dark, before and after people received exact instructions with examples | 356 people had the same diet. What made the difference was how well it had been explained | csfood21
+num: 30 of 100, then 4 of 100 | scans that could not be read clearly, after one fat meal and after a whole day of them | In both groups a fast of 12 to 18 hours followed | csfast21
+
+## Look at her from her eyes to her shins | g5=Heart;g3@lungs:sarcoid=Airways, example
+The heart is hard to reach, but this illness likes to leave traces in places that you can see and touch. Each trace makes the diagnosis safer, and some of them need help of their own.
+find: Her eyes | She had an inflamed eye once. Now they look clear. | An inflammation inside the eye can take away her sight without pain. The guideline suggests an eye examination for everybody with this disease [sarcats20]
+find: Her skin | Look at her nose, her scars and her shins. | In the large registry 23 of 100 Black patients and 12 of 100 white patients had it in the skin [csrace25]. A small piece of skin under the microscope can save her a procedure at the heart
+find: Her lungs | A few crackles on both sides. | They may be water from the racing, or old traces of the sarcoidosis. Listen again when the rhythm is calm
+find: The place of the pacemaker | Healed well, not red, not warm. | This matters twice. An infection there would reach the heart along the wires, and her new medicines will make it harder to fight one
+find: Troponin | Slightly raised. | The racing alone can do this, and so can active clumps. A heart attack would be a third reason, so it is measured again after some hours
+find: ACE and calcium | 88 U/L and 10.6 mg/dL. | The cells of the clumps make ACE, and a form of vitamin D that raises the calcium. High values fit, normal values exclude nothing, and neither proves the disease [csguide26]
+
+## Which piece of tissue? | g1p@lungs:sarcoid=A clump, cut open
+Final proof is a granuloma under the microscope. It would be logical to take it from the heart, and it is often the wrong place to begin.
+The clumps lie in patches, and the forceps take only a tiny piece. Taken without a map, only 20 to 30 of 100 samples find them, and with the help of the pictures about half [csguide26]. In a hospital with much experience and an electrical map it was 16 of 79 people [cspiece21].
+A lymph node in the chest or a spot on the skin is easier to reach, and it can answer the same question. Her lungs were examined four years ago, so ask for the report of that time. If a granuloma was found then, the proof is there, and the pictures of her heart do the rest.
+The heart itself is still needed in one situation: when everything gets worse within days or weeks. Then giant cell myocarditis has to be excluded, and that cannot wait.
+
+@alike What else blocks and races in a young heart? | g1=Her heart, 3D
+dx: ! Giant cell myocarditis | Healthy until last week, and now a weak heart, a block and wild rhythms, worse every day | Here immune cells destroy muscle everywhere at the same time, and not in patches
+dx: ! Lyme disease of the heart | A walk in tick country in early summer, a ring on the skin, and a block that changes within an hour | Germs make the AV node swell. It recovers with an antibiotic, and racing from the ventricles is uncommon
+dx: Arrhythmogenic right ventricular cardiomyopathy (ARVC) | Racing during sport, a relative who died young, and hardly ever a block | The muscle of the right ventricle turns into fat and scar. The wires are spared for a long time
+dx: A change in the gene for lamin | A father with a pacemaker at 45, a brother with a weak heart, and weak shoulders or hips | The shell of the cell nucleus is built wrongly. Wires and muscle fail in the same family
+dx: ! An old heart attack | Chest pain years ago, a high cholesterol, and a scar that starts at the inner lining | The scar fits exactly the region of one artery
+settle: In her the lungs decide. One known disease explains the block at 44, the racing at 45, the patches in the middle of the septum and the calcium. Two rare diseases in one young woman would be a much greater accident
+trap: The label "no cause found". It sounds like an answer, and it ends the search. In 33 of 105 people with this illness more than half a year passed before anybody named it, and 64 of 100 of them became worse in that time [cslate26]
+
+? A 50-year-old woman has a complete block, and nobody knows why. Her pressure is good, she lies on a monitor, and a pacing wire is ready. The pacemaker is planned for tomorrow at 8. What should happen before that? | Tomorrow at 8 | g5=Her kind of heart
++ An MRI of her heart, and a talk about the kind of device || She is safe for the moment, so there is time. One in three people in her situation has sarcoidosis, and then she should receive a device that can also give shocks.
+- Nothing, because every hour with a block is dangerous || It would be true if she were gray or fainting. She is stable and guarded, and the picture is much better without metal in the chest.
+- A course of prednisone, to see whether the block goes away || A trial without a picture blurs everything that the scan would show later, and it treats a disease that nobody has found yet.
+- A test of the ACE level, because it settles the question || It is too often normal in people who have the disease, and it can be high in others. It can point, and it cannot settle.
+
+? A 55-year-old man comes for a PET scan of his heart. He tells you that he followed the diet yesterday, and that he had a bagel and a glass of orange juice this morning, because the appointment was so late. What do you do? | A bagel at seven | g3=His kind of heart
++ Tell the department and ask for a new day || After the bagel his healthy muscle burns sugar. His whole heart would glow, and nobody could say what belongs to the disease.
+- Nothing, because he followed the diet yesterday || Yesterday's work is undone by one breakfast with sugar and starch. The fast before the scan is part of it.
+- Give him insulin, so that the sugar leaves the blood || Insulin pushes the sugar straight into the heart muscle, which is the opposite of what he needs.
+- Let him wait for two hours and then begin || The switch from sugar to fat takes much longer. That is why a whole day is planned for it.
+
+# Break the circle
+## The first ten minutes | heart/granuloma/5=One shock
+She talks, and her pressure is 92/60 mmHg. That is enough for a short explanation, and not enough for a long morning. The circle has to be broken, and a shock does it in one moment: it excites all cells at once, so the wave finds nobody awake on its way, and it dies.
+how: Say what you see and what will happen: "Your heart is running in a circle. We will give you a short sleep, and then we will stop it" ; Oxygen, a drip, and the pads on her chest. Keep them at least 3 inches (8 cm) away from the pacemaker, because the current could harm the device and the spot where its wires touch the heart ; A 12-lead EKG now, while it is racing. It shows the specialists later where the circle lies ; A short sleep medicine in a small dose, since most of them lower the pressure ; Switch on SYNC, check the marks on the beats, then give the shock, for example 100 J [als25] ; Look at the strip, feel her pulse, and keep the pads on. The circle may start again, or her pacemaker may fail for a moment
+If she becomes drowsy or her pressure falls further, nobody waits for the sleep medicine or for the EKG.
+
+## What one shock gives back | g5p=Before and after
+A second later every P wave has a beat behind it again. Her sinus node sets the pace, her pacemaker carries the order over the broken line, and both ventricles squeeze. Nothing else was done to her, and look at the numbers.
+table: Number | At 176 | At 78
+row: Blood pressure and mean arterial pressure (MAP) | 92/60 mmHg, MAP 71 | 116/70 mmHg, MAP 85
+row: Cardiac index | 2.0 L/min/m² | 2.6 L/min/m²
+row: Breaths | 20 a minute | 14 a minute
+row: Oxygen left in the blood that returns to the heart (SvO2) | 56%. Usual: 65 to 75% | 66%
+The last row tells the same story from the other side. During the racing so little blood arrived that her body took more oxygen out of every drop. Now enough comes, and more is left over.
+why: The shock ended one round. It changed neither the scar nor the clumps, and the next round can begin tonight. Everything that follows in this lesson is there to prevent that
+
+## Look after the device that kept silent | x:leads/sarcoid~after-II-V1=After the shock
+She has lived on her pacemaker for a year, because her own line is cut. So after the shock there are two questions for the device specialist, and both are answered today.
+Does every spike still reach the heart? The current of a shock can run down a wire and burn the spot where its tip touches the muscle. Then the same spike is suddenly too weak. It is tested within the hour, and the pads stay on until then. And what has the device recorded? If it saved earlier runs, you learn when this really began.
+
+## If the circle comes back | g4=Her heart, 3D
+Scar stays, so many people with this illness have more than one attack. There are three ways to make the next one less likely, and each has a price.
+table: The way | What it does | The price in her
+row: Calm the clumps | Less irritation around the scar, and no new scar | Medicines that weaken the immune system
+row: Amiodarone | Slows the current and lets the muscle sleep longer | It can inflame the lungs, and hers are ill already, so a new cough would be hard to read [amiotab25]
+row: Ablation | Heat closes the strand that the current uses | The circle often lies deep in the septum, close to what is left of the wires
+num: 55 of 100 | had another attack after their first ablation | 401 people with sarcoidosis, most of them ill for a long time. After several ablations it was 37 of 100. So it makes the attacks fewer, and it does not replace the device | csabl22
+
+## From a pacemaker to a defibrillator | x:ins/ppm-3=The device and its wires
+After this morning there is no doubt left. Whoever has had such a racing from sarcoidosis should have a device that can end it [csguide26]. But was there a doubt a year ago? A study of 232 people with sarcoidosis and a serious block gives an answer.
+num: 48 of 100, and 3 of 100 | had dangerous racing or an arrest within ten years: with scar on the MRI, and without | Her MRI showed scar. So the picture from a year ago already spoke for the other device | csscar26
+num: 46 of 100 | people with a reason as strong as hers used their defibrillator or had another attack within five years | So it does not lie in her chest for decoration | csuk26
+The operation is smaller than she fears. The old cut is opened, the old box comes out, and one new wire goes through the same vein into the right ventricle. This wire carries a coil for the shock. The wire in the atrium can stay. The new device paces her as before, it watches for racing at the same time, and if possible it is one that allows an MRI.
+
+## Mistakes that are made with a woman like her | g0=Her heart, 3D
+err: Calling it a panic attack, because she was in a meeting and is only 45 | Fear makes a pulse of 120 or 130. It does not make wide beats at 176 | Count, print the 12 leads, and ask for the history of the pacemaker
+err: Giving diltiazem because "it is fast and regular" | It opens the vessels and weakens the squeeze. With a racing from the ventricles the pressure can collapse | A wide, fast rhythm in a sick heart is treated as VT until somebody proves the opposite
+err: Blaming the pacemaker and laying a magnet on it | The device is silent. A magnet makes it send beats at a fixed pace into a racing heart | Leave it alone, and have it read out
+err: Being content with a calm rhythm and sending her home with a tablet | The reason for the racing is still in her septum | No discharge without a plan for three things: the clumps, the scar and the device
+
+? A 47-year-old woman with sarcoidosis of the lungs has had a complete block since yesterday. Her MRI shows bright patches in the septum. The ultrasound shows that her heart is strong, with an ejection fraction of 60%. Which device do you expect? | A strong heart with a scar | g3=Her kind of heart
++ One that can pace and also give shocks || The scar decides, and not the strength. In people with such a scar and a block almost half had dangerous racing within ten years.
+- A simple pacemaker, because her heart is strong || This is exactly what the woman in this lesson received. A strong squeeze does not protect against a circle around a scar.
+- None, because the block will go away with prednisone || In some people it does. But nobody can promise it, it takes weeks, and until then she needs every single beat.
+- A vest that gives shocks, until she is 50 || A vest can bridge some weeks. It hardly helps against a block, and her scar will not be gone at 50.
+
+? A 63-year-old man has a pacemaker below his left collarbone. He is in a racing rhythm with wide beats, his blood pressure is 74/40 mmHg, and he needs a shock. Somebody has put one pad directly on top of the pacemaker. What do you do? | A pad on the pacemaker | g2=His kind of heart
++ Move the pad to the side, and then shock || A hand's width is enough, and it takes three seconds. The current then runs through his heart and not through the box and its wires.
+- Shock at once, because every second counts || With 74/40 he is very ill, but he has a pulse. Three seconds for the pad are well spent, and the shock works better.
+- No shock, because he has a pacemaker || A pacemaker never forbids a shock that somebody needs. Without the shock he may die.
+- Remove the pacemaker first || This is an operation. He would not live to see the end of it.
+
+# Calm the clumps
+## Prednisone ends the false alarm | x:mol/gr-2=Prednisone in its place
+The shock has bought time. Now comes the part that should have begun a year ago. Prednisone goes into the immune cells, turns the orders for their messengers down, and the conversation in the clump stops. Without it the T cells leave, and the ball falls apart.
+How much, and for how long? No trial has settled it. Most specialists begin with 30 to 60 mg a day for one to three months, and then go down in small steps over 6 to 12 months [csguide26]. A trial that compares two plans gives at most 30 mg a day [chasm20]. The scar stays as it is. But what is swollen today and still alive can recover, and sometimes the cut line works again.
+num: 34 of 100 | had the illness back again in spite of prednisone alone | Nine studies with 351 people. This is why most specialists add a second medicine early | csrelapse22
+
+## Methotrexate, on one day of the week | blood/marrow/0=Quick cells in the marrow
+Nobody wants to take prednisone for years. So she begins with a second medicine that works slowly and can take over when the prednisone goes down. In a trial with 138 people whose sarcoidosis was in the lungs it did as well as prednisone after 24 weeks [predmeth25]. For the heart such a trial is still running.
+It slows cells that divide quickly, and immune cells in a clump do. The price is paid by other quick cells: in the mouth, in the gut and in the bone marrow. Folic acid protects them.
+warn: This medicine is taken <b>once a week, never every day</b>. People have died because they took it daily by mistake [mtxlab26]. Write the day on the box, for example "Sunday", and let her repeat it in her own words
+how: Before the first tablet: blood count, liver, kidneys, and a pregnancy test. It can kill an unborn child ; A safe contraception as long as she takes it and for 6 months after the last dose [mtxlab26] ; Folic acid as the specialist orders it ; Little alcohol or none, because both burden the liver ; A sore mouth, a fever or a new dry cough means: no further tablet, and a call the same day
+
+## What prednisone costs her | endocrine/cortisol-ex/2=Too much cortisol (example)
+For some months she will carry a dose that the whole body notices. If she knows what is coming, she will not stop the tablets in alarm, and you will find the harm before it grows.
+table: What can happen | How it shows | What you do about it
+row: The blood sugar rises | Thirst, many trips to the bathroom, often only in the afternoon | Measure it in the afternoon too, and not only before breakfast
+row: The potassium falls | Nothing at first, then extra beats | Measure it after one week. For a heart with a scar each tenth counts
+row: Sleep and mood change | Awake at 3 in the morning, full of plans or in tears | Take it in the morning. Tell her family as well
+row: Infections come more easily | Little fever, because prednisone hides it | A wound that weeps at the new device is shown the same day
+row: The eye | Cloudy lens, higher pressure in the eye | The eye doctor sees her anyway, because of her earlier inflammation
+row: The adrenal glands fall asleep | Weakness and a low pressure when it is stopped suddenly | Never stop it from one day to the next [predlab26]
+
+## Calcium tablets? Not without a look | g2@endocrine:sarcoid=The calcium glands (example)
+Prednisone makes bones thin. So many people are handed calcium and vitamin D together with it, without much thought. In her this needs a thought.
+The cells in her clumps turn vitamin D into its strongest form, and they do it without asking the body. This is why her calcium is already 10.6 mg/dL. More vitamin D from outside can add fuel. The picture shows the neck of another patient with the same problem: four small glands behind the thyroid normally raise the calcium. In this disease they are not the cause, and they shrink and fall silent.
+num: 97 of 1,606 | people with sarcoidosis had too much calcium in the blood | So 6 of 100. In 42 of 100 of them the kidneys had suffered | calsarc13
+num: 14.8 mg/dL | average calcium at the worst moment in people who fell ill after they had taken vitamin D | These are only 16 reports of bad cases. But most of them had begun with a normal calcium | calpill26
+Is it forbidden, then? No. Among 301 people with sarcoidosis 104 took these tablets, and none of them had too much calcium because of it [calsarc14]. Both can be true: most people bear it well, and a few are harmed. So look first, and then decide.
+how: Measure calcium before anything is given, which the guideline strongly recommends for everybody with this disease [sarcats20] ; Measure <b>both</b> forms of vitamin D. The stored form is often low while the strong form is high, and whoever sees only the first reaches for the tablets ; Have the bone density measured early. Whoever takes prednisone for more than three months should have it [bonester23] ; If her bones need help and her calcium is high, there are other medicines for the bones
+
+## How do you see that it works? | g5=Her heart, 3D
+She cannot feel it, and neither can you. Her pulse is steady because the device makes it so. Therefore the PET scan is repeated after 3 to 6 months [csguide26], with the same strict diet on the day before.
+If the glow is gone, prednisone goes down step by step. If it is still there, the plan changes: more of the second medicine, or an antibody that catches one of the messengers.
+num: 8.4 times the odds | of a bad event when the glow does not go away under treatment | From studies with 5,250 people, where this was the strongest sign of all | cspet24
+And afterward? Twelve people who had done well stopped methotrexate after almost four years. In eleven the heart stayed quiet. In one the racing came back after half a year, as a storm of attacks [csstop25]. So the end of the medicine is a date for a scan, and not for a goodbye.
+
+## What she asks before she goes home | g2=Her heart, 3D
+table: Her question | The answer | Why
+row: When can I go back to my school? | When the new wire has healed in and the dose goes down, often after some weeks | She may teach. For some time she should avoid a room full of coughing children without a mask
+row: May I have a flu shot? | Yes, and it is a good idea. Vaccines that contain living germs are not allowed | Under these medicines a weakened germ could make her ill [mtxlab26]
+row: What does a shock feel like? | Like a kick in the chest. One shock, and you feel well: call the office. Two shocks, or one and you feel ill: call 911 | The device has done its work after the first. After the second something is going on
+row: Can my children get it? | They cannot catch it. It is a little more common in some families | They should mention it if they ever have a cough that stays, or a faint
+row: Will I ever be rid of it? | In many people it becomes quiet. The device stays, because the scar stays | This is honest, and it is good news compared with this morning
+
+## What you hand over | g1=Her heart, 3D
+- <b>Who she is.</b> A 45-year-old middle school principal. Sarcoidosis of the lungs for four years, an inflamed eye once, a pacemaker for a complete block since last year.
+- <b>What happened.</b> Racing and dizziness in a meeting. A ventricular tachycardia at 176 a minute, with a blood pressure of 92/60 mmHg. One synchronized shock ended it.
+- <b>What is behind it.</b> Bright patches in the septum on last year's MRI, and active clumps in the same place on the PET scan: sarcoidosis of the heart.
+- <b>How she is now.</b> 116/70 mmHg, 78 a minute, each beat carried by the pacemaker. She has no safe rhythm of her own.
+- <b>What is running.</b> Prednisone in the morning, methotrexate on Sundays only, folic acid. The change to a defibrillator is planned.
+- <b>What must not happen.</b> No methotrexate on any other day, no sudden end of the prednisone, no vitamin D before both forms are measured.
+- <b>What is still open.</b> The report on her lungs from four years ago, the eye doctor, the bone density, and the next PET scan in 3 to 6 months.
+
+? A 60-year-old man with sarcoidosis has a painful, raw mouth and a fever. He was given methotrexate a week ago. He says: "I take it every morning, all six tablets, as it says on the box." What is happening? | Every morning | g5=His kind of heart
++ A weekly dose, taken every day, harms his marrow || Six tablets were meant for one day of the week, and his blood cells can no longer be replaced. He goes to the hospital now, his blood count is checked, and there is an antidote, a special form of folic acid.
+- A harmless beginning, which passes with a mouthwash || The raw mouth is the first place where you see that cells no longer grow back. The same is happening in his bone marrow, and the fever shows it.
+- The sarcoidosis has reached his mouth || It can appear there, but not within a week, and not with a fever. The box explains everything.
+- He is allergic and needs another medicine from tomorrow on || An allergy shows itself with a rash and a swelling. A new prescription would not help him, because the overdose is already in his body.
+
+? A 49-year-old woman with active sarcoidosis begins with 40 mg of prednisone a day. Her neighbor gives her a bottle of vitamin D, "for the bones." Her last blood test is a year old. What do you advise? | A bottle from the neighbor | g4=Her kind of heart
++ Keep it closed until her calcium is measured || Both forms of vitamin D belong to the same blood test. Active clumps can turn vitamin D into its strongest form. Most people bear the tablets well, but in some the calcium rises so high that the kidneys fail.
+- Take it, because everybody on prednisone needs it || For most other illnesses that would be a fair answer. In sarcoidosis the body may already have too much of the strong form.
+- Never take it, because it is poison in sarcoidosis || That goes too far. In one large group 104 people took such tablets, and none was harmed by them.
+- Take it, and stop the prednisone to save the bones || The prednisone treats the clumps. Stopped suddenly, it also leaves her without the hormone of her own sleeping glands.
+
+# Remember
+## Her case in one minute | g6=Her heart, 3D
+Four years ago immune cells built small clumps in her lungs. Nobody thought of her heart. But the clumps were there too, in the worst place, at the top of the wall between her ventricles. First they cut the wire, and she received a pacemaker. It filled every gap, and so it also covered the disease.
+Where the clumps had been, scar grew, with thin living strands between the bands. This morning the current found a way through them and ran in a circle, 176 times a minute. Her pacemaker could only watch. One shock broke the circle.
+Now three things are treated at once: the clumps with prednisone and methotrexate, the scar with a device that can end the next circle, and the wire with the same device, which carries every beat.
+
+## What to take with you | g3=Her heart, 3D
+- <b>A block before 60 without a reason</b> is a question, not a diagnosis. In one of three people the answer is sarcoidosis.
+- <b>First the picture, then the device.</b> Scar on the MRI decides whether a pacemaker is enough.
+- <b>A pacemaker adds beats.</b> It never takes one away.
+- <b>Clumps and scar are two things.</b> Medicines calm the first, and only a device or an ablation answers the second.
+- <b>The PET scan begins in the kitchen.</b> One bagel spoils it.
+- <b>Methotrexate has one day in the week.</b> Say it, write it, and let it be repeated.
+- <b>Ask for the calcium</b> before anybody hands out vitamin D.
+
+? A 39-year-old man, a bus mechanic, faints at work. His EKG shows a complete block, and his troponin is a little raised. On both shins he has tender red lumps, and an old tattoo has swollen up since spring. Which question leads you to the cause? | A tattoo that swells | g4=His kind of heart
++ Do his skin and his heart have one and the same disease? || Lumps on the shins and a swollen tattoo are typical places for granulomas. A small piece of this skin may explain his heart, and it spares him a catheter.
+- Has he taken too much of a medicine that slows the heart? || This is asked in everybody, and it takes a minute. But no tablet makes lumps on the shins and a tattoo swell.
+- Is his tattoo infected, and has the germ reached his valve? || An infected valve can cause a block. But a tattoo that has been swollen since spring, without fever, speaks for something slow.
+- Did his father have a pacemaker too? || It is a good question for the gene of lamin. It would explain his heart, and it would leave his skin without an answer.
