@@ -1564,3 +1564,16 @@ painlessmi12 | Heart attacks without chest pain, 1.1 million people (JAMA 2012) 
 papiinf12 | A pressure index for the right ventricle (Catheter Cardiovasc Interv 2012) | https://pubmed.ncbi.nlm.nih.gov/21954053/
 rvischemia98 | Why the right ventricle resists (J Am Coll Cardiol 1998) | https://pubmed.ncbi.nlm.nih.gov/9449958/
 dobulab25 | Dobutamine injection, US label | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=89becb0c-da60-4f43-0a98-29ff7a9eca58
+hidden10 | Only a lowered line in front, 1,198 people (JACC Cardiovasc Interv 2010) | https://pubmed.ncbi.nlm.nih.gov/20723851/
+backlead99 | A raised line only on the back, 33 people (J Am Coll Cardiol 1999) | https://pubmed.ncbi.nlm.nih.gov/10483956/
+closednst17 | Closed artery without a raised line, seven studies (Eur Heart J 2017) | https://pubmed.ncbi.nlm.nih.gov/29020244/
+dysl26 | 2026 ACC/AHA guideline on cholesterol and other blood fats | https://pubmed.ncbi.nlm.nih.gov/41824590/
+fhworld20 | How many people have inherited high cholesterol (J Am Coll Cardiol 2020) | https://pubmed.ncbi.nlm.nih.gov/32439005/
+fhgene16 | The gene error and the heart arteries, 26,025 people (J Am Coll Cardiol 2016) | https://pubmed.ncbi.nlm.nih.gov/27050191/
+fhkids19 | Statins since childhood, 20 years later (N Engl J Med 2019) | https://pubmed.ncbi.nlm.nih.gov/31618540/
+ezetlab26 | Ezetimibe tablets, US label (Organon), 2026 | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=174e45e0-45bb-48b7-9e60-8f6cfc1d22bb
+pcskfh15 | Evolocumab in inherited high cholesterol, 331 people (Lancet 2015) | https://pubmed.ncbi.nlm.nih.gov/25282519/
+pcskacute19 | Evolocumab begun in the hospital, 308 people (J Am Coll Cardiol 2019) | https://pubmed.ncbi.nlm.nih.gov/31479722/
+ldlctt10 | Lower LDL, fewer attacks, 170,000 people in 26 studies (Lancet 2010) | https://pubmed.ncbi.nlm.nih.gov/21067804/
+statadh19 | Missed statin tablets, 347,104 veterans (JAMA Cardiol 2019) | https://pubmed.ncbi.nlm.nih.gov/30758506/
+lpadan08 | Lipoprotein(a) and heart attacks in Copenhagen (Circulation 2008) | https://pubmed.ncbi.nlm.nih.gov/18086931/
