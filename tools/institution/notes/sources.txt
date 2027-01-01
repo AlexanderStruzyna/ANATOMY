@@ -1646,3 +1646,22 @@ stresswell14 | A heart attack after a stress test with a medicine (Case Rep Emer
 leavemi07 | Leaving against advice after a heart attack (Am J Med 2007) | https://pubmed.ncbi.nlm.nih.gov/18060925/
 earlycath20 | Early or late picture of the arteries, 14 studies (Catheter Cardiovasc Interv 2020) | https://pubmed.ncbi.nlm.nih.gov/31111670/
 womsmoke11 | Smoking and the heart, women and men, 3.9 million people (Lancet 2011) | https://pubmed.ncbi.nlm.nih.gov/21839503/
+shovel95 | Franklin, what heavy snow shoveling asks of the heart, 10 men (JAMA 1995) | https://pubmed.ncbi.nlm.nih.gov/7869560/
+shovelcad92 | Sheldahl, snow shoveling with coronary artery disease, 41 men (JACC 1992) | https://pubmed.ncbi.nlm.nih.gov/1401611/
+snowblow94 | Sheldahl, snow blower and shovel compared, 26 men (Int J Cardiol 1994) | https://pubmed.ncbi.nlm.nih.gov/7514155/
+snowfall17 | Auger, snowfall and heart attacks, 128,073 hospital stays (CMAJ 2017) | https://pubmed.ncbi.nlm.nih.gov/28202557/
+snowaha24 | American Heart Association, snow shoveling and cold weather | https://newsroom.heart.org/news/snow-shoveling-cold-temperatures-combine-for-perfect-storm-of-heart-health-hazards
+coldarm22 | Valtonen, arm work in the cold with narrow coronary arteries (Eur J Appl Physiol 2022) | https://pubmed.ncbi.nlm.nih.gov/34655331/
+coldclot21 | Parkkila, cold, exercise and clotting, 16 men (BMC Cardiovasc Disord 2021) | https://pubmed.ncbi.nlm.nih.gov/33593303/
+septum93 | Xiao, how the left ventricle moves in this block, 48 people (Br Heart J 1993) | https://pubmed.ncbi.nlm.nih.gov/8435243/
+splits94 | Xiao, the second heart sound in this block, 43 people (Int J Cardiol 1994) | https://pubmed.ncbi.nlm.nih.gov/7960260/
+sgarbo96 | Sgarbossa, a heart attack behind a left bundle branch block (NEJM 1996) | https://pubmed.ncbi.nlm.nih.gov/8559200/
+smithq15 | Meyers, the new rule tested, 294 people (Am Heart J 2015) | https://pubmed.ncbi.nlm.nih.gov/26678648/
+barcelo20 | Di Marco, a new way to read the EKG in this block, 484 people (JAHA 2020) | https://pubmed.ncbi.nlm.nih.gov/32627643/
+lbbed09 | Chang, this block and heart attacks in 7,937 visits (Am J Emerg Med 2009) | https://pubmed.ncbi.nlm.nih.gov/19857407/
+lbbtrop19 | Nestelberger, EKG signs and troponin in this block, 247 people (Heart 2019) | https://pubmed.ncbi.nlm.nih.gov/31142594/
+pacedsg21 | Dodd, PERFECT, closed arteries in paced hearts, 251 people (Ann Emerg Med 2021) | https://pubmed.ncbi.nlm.nih.gov/34172301/
+lbbswan87 | Morris, lung artery catheters in people with this block (Arch Intern Med 1987) | https://pubmed.ncbi.nlm.nih.gov/3675104/
+stentlate20 | Madhavan, trouble later than one year after a stent, 25,032 people (JACC 2020) | https://pubmed.ncbi.nlm.nih.gov/32057373/
+crtqrs13 | Cleland, QRS width and pacing of both ventricles, 3,782 people (Eur Heart J 2013) | https://pubmed.ncbi.nlm.nih.gov/23900696/
+smithq12 | Smith, a quarter instead of 5 mm, 162 EKGs (Ann Emerg Med 2012) | https://pubmed.ncbi.nlm.nih.gov/22939607/
