@@ -3452,35 +3452,35 @@ tip: After every collapse during sport record twelve leads as early as you can. 
 - "Your heart is worn out, and you should never run such a distance again" || Nothing here shows lasting damage. A life without running would take away something healthy for no reason.
 
 # The wrong door
-## Before birth, the arteries find their pockets | g1=His heart, 3D
+## Before birth, the arteries find their pockets | heart/wrongdoor/0=The right door
 Follow the blood out of a healthy heart. It passes the aortic valve, and right behind the valve the wall of the aorta bulges out in three small pockets, one behind each leaf of the valve. Their name is <b>sinus</b>, like the hollow spaces in the skull, but they have nothing to do with the sinus node.
 In the first weeks before birth the two heart arteries grow toward these pockets and open into them. The left artery finds the left pocket, the right artery finds the right one, and the third pocket stays empty. Each artery leaves straight, through a round mouth as wide as the artery itself.
 In a few children one artery takes the wrong pocket, and nobody notices. The heart grows, the child runs and plays, and no test at birth looks for it.
 num: 6 of 5,169 | schoolchildren in Texas had the left artery at the wrong pocket, with a stretch inside the wall | They were scanned for a study, and nobody had known of it. In another 17 the right artery began at the left pocket | schoolmri18
 sum: How rare is his side? | 6 ÷ 5,169 = 0.12% | About one child in 860, so a large high school may have one or two
 
-## His left artery starts in the wrong pocket | g1p=The wrong pocket
+## His left artery starts in the wrong pocket | heart/wrongdoor/1=His door
 In him the left artery begins at the right pocket, next to the right artery. This alone would not hurt him. Three other things come with it, and they are the real problem.
 First, the mouth is not round. It is a slit, like a buttonhole. Second, the artery does not leave straight, but bends away sharply along the wall. Third, its first stretch runs <b>inside the wall of the aorta</b>, as a pipe runs inside the wall of a house. Only then does it come out between the aorta and the lung artery and go to the left side, where it belongs.
 num: 2.0 mm, and then 3.1 mm | was the width of such arteries at the start and farther on | Nine boys, seven of them with the right artery in the wrong place, and two with the left | slitmouth16
 sum: How much of the opening is left at the start? | 2.0 × 2.0 ÷ (3.1 × 3.1) = 0.42 | Less than half of the area that the artery has later
 why: In older people a heart artery becomes narrow because fat and calcium sit in its wall. His wall is clean and healthy. It is only built in the wrong place, and this is why no cholesterol value could have warned anybody.
 
-## For years, enough blood passes | g3p=At rest
+## For years, enough blood passes | heart/wrongdoor/2=Sitting still
 A heart at rest is easy to please. It needs little blood, and it has plenty of time to take it, because the left ventricle fills its own arteries mainly in the pause between two beats. At a pulse of 60 each round takes a whole second.
 And the small vessels behind the narrow start help. They open wider than in other people, pull more blood through, and make up for what the slit holds back. So he could sit in class, sleep, ride his bicycle and even run easily for miles, and his heart never complained.
 But this help has an end. Once all the small vessels are wide open, they cannot open further.
 num: 70 to 80% | of the oxygen in the blood is taken out by the left ventricle, even at rest | A leg muscle takes far less at rest and can take more when it works. The heart cannot, so it needs more blood instead | coroflow08
 why: This is why he looked healthy for 17 years. He was healthy, up to a certain speed.
 
-## The last sprint asks for five times as much | g4p=At full effort
+## The last sprint asks for five times as much | heart/wrongdoor/3=The last sprint
 On the last stretch of the race everything comes together. His left ventricle now needs about six times as much oxygen as at rest. Since it can hardly take more out of each drop, about five times as much blood has to come [coroflow08]. All of it has to pass the slit.
 sum: The fastest pulse to expect at 17 | 208 − 0.7 × 17 = 196 a minute | In teenagers this formula fits better than 220 minus the age [teenpulse19]
 sum: Time for one round of the heart | 60 ÷ 196 = 0.31 seconds | A third of the time that he has at rest, and the pause shrinks most
 At the same time the aorta works against him. It swells with each strong beat, and the stretch that lies in its wall is pressed flat from the side. Ultrasound from inside three such arteries showed 49 to 70% of the opening missing already at rest, and more with medicines that act like exercise [ivusleft06].
 tip: You will often read that the artery is pinched between the aorta and the lung artery, like a finger between two balls. The ultrasound pictures speak more for the wall as the place where it becomes narrow [hiddenath20]. This is not fully settled, and for the patient the danger is the same.
 
-## The inner layer starves, and the rhythm breaks | g2=His chambers
+## The inner layer starves, and the rhythm breaks | heart/wrongdoor/4=Ten steps later
 The blood that still comes reaches the outer layer of the wall first. The inner layer lies at the end of the line, so it runs short before the others. Its cells lose their charge, start signals of their own, and pass on others too slowly. Then one early beat is enough, and the order of the whole chamber falls apart. This is ventricular fibrillation. The muscle trembles, and no blood leaves the heart.
 num: 25 during, 2 right after | That is when 27 young athletes with such an artery died | All of them on the field, at high effort. In 23 of the 27 it was the left artery, as in him | wrongsinus00
 num: 21 of 21 | military recruits who died with an artery from the wrong pocket had the left one | They were found in 25 years of records, among 126 sudden deaths without an injury | recruits04
@@ -3531,7 +3531,7 @@ sum: How often does a first ultrasound miss it? | 24 ÷ 58 = 41% | In 58 childre
 err: To read "normal ultrasound" and to stop there | This often means only the walls and the valves | Ask the person who did it: "Did you see both openings, each in its own pocket, with the blood flowing in?"
 err: To order the next ultrasound in a year | He has already been without a pulse | After a collapse during sport a CT or an MRI follows now
 
-## The CT draws the map | g4=The great arteries
+## The CT draws the map | g1p=What the CT shows
 For this picture a dye with iodine runs into a vein, and the CT takes its images between two beats within seconds. A slow pulse makes them sharp. So the metoprolol that he receives anyway helps here too.
 table: What the surgeon has to know | In him
 row: Which pocket does the left artery use? | The right one
@@ -3606,14 +3606,14 @@ row: An operation at the mouth of the artery | It takes away the slit, the bend 
 num: 93% | of children with a left artery between the two great vessels were advised to have an operation | 25 children of the whole study were operated on. After 4 years none of them had symptoms, and none had a limit on exercise | leftdoor23
 For him the decision is clear, because his heart has already stood still. For a child who never felt anything it takes more talks, and both answers can be reasonable when it is the right artery.
 
-## The surgeon takes the roof off | g8p=The repair
+## The surgeon takes the roof off | heart/wrongdoor/5=The roof comes off
 The name of the operation is <b>unroofing</b>, and it means exactly what it says. The first stretch of his artery lies in the wall of the aorta like a tunnel, and the tunnel has a thin roof on the side of the blood. If this roof is cut away, the slit becomes a wide, long opening, and the artery now leaves from the left pocket, where it should have started.
 how: He sleeps, and the breastbone is opened in the middle ; A heart-lung machine takes over, so that the heart can stand still ; The surgeon opens the aorta just above the valve and looks for the slit ; A fine probe shows how far the tunnel runs ; The roof is cut away along its whole length, and small stitches fix the edges ; The aorta is closed, the heart beats again, and ultrasound shows the blood flowing in
 num: 87% | of 395 operations for such arteries were done in this way | 45 hospitals took part. Four patients died, one of them already in extreme danger before | unroof20
 num: 51 of 64 | patients with a proven shortage of blood had none afterward | But 13 others had a new one. This is why everybody is tested again after the operation, also those who feel well | unroof20
 why: No foreign material stays inside, and no artery is moved. The same wall that closed the door becomes the new, wide doorway.
 
-## When a hinge of the valve is in the way | g8=His heart, cut open
+## When a hinge of the valve is in the way | g8p=The repair
 In some children the tunnel passes behind the place where two leaves of the aortic valve are fixed to the wall. This place is a hinge. If the surgeon cuts through it, the leaves lose their hold, and the valve can begin to leak.
 table: Way of operating | When it fits | What to look for afterward
 row: Take off the roof | The tunnel lies above the hinge | Is the opening wide? Is the valve tight?

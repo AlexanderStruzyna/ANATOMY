@@ -3,7 +3,7 @@ import {SCEN3} from './scen3.js?v=1197';
 import {SCEN4} from './scen4.js?v=1191';
 import {SCEN5} from './scen5.js?v=1191';
 import {SCEN6} from './scen6.js?v=1191';
-import {SCEN7} from './scen7.js?v=1201';
+import {SCEN7} from './scen7.js?v=1211';
 import {deepen} from './scen-deep.js?v=1191';
 // ICU cardiac scenarios. Each sets the rhythm, vital signs and haemodynamics, what happens to the 3D heart,
 // and the key findings, management and pitfalls. Study aid only: check your local protocols and current guidelines.
