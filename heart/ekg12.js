@@ -10,7 +10,7 @@
 // "lvaneur~after": the patient of this case after the first treatment that the case names
 import {Engine, EXTRA, RHYTHMS, LEADS, ST_SETS, leadOf} from './rhythm.js?v=1050';
 import {SCEN} from './scen.js?v=1050';
-import {BY} from './ekgrhythms.js?v=1050';
+import {BY} from './ekgrhythms.js?v=1052';
 
 const D2R = Math.PI / 180, unit = a => { const n = Math.hypot(...a); return a.map(x => x / n); };
 // leads that are not part of the standard twelve: direction in the horizontal plane (degrees from the patient's left), tilt, gain

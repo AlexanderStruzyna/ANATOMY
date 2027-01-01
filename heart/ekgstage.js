@@ -2,10 +2,10 @@
 // inner surface (ekgwire.js), at the moment that the strip shows (ekgflow.js), seen from one of a few fixed places, with names
 // beside the heart and thin lines to the places they mean.
 import {THREE, S, U, get, project, setCut, applyVis, flyTo, stopFly, flying} from './core.js?v=1041';
-import * as EM from './ekgmap.js?v=1050';
+import * as EM from './ekgmap.js?v=1052';
 import * as EW from './ekgwire.js?v=1041';
-import {passes, lastTwo} from './ekgflow.js?v=1050';
-import * as SN from './ekgnode.js?v=1050';
+import {passes, lastTwo} from './ekgflow.js?v=1052';
+import * as SN from './ekgnode.js?v=1052';
 import * as FLOW from './flow.js?v=1041';
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z), un = v => v.clone().normalize(), L = k => V(...S.lmk[k]), sn = () => un(U.sn.value), AVN = V(-1.27, -0.69, -0.83);
@@ -45,7 +45,7 @@ export function namesOf(x) {
   if (f.src === 'ra') put(x.id === 'pacnc' ? 'hira' : 'low', ect || 'This spot fires fast', 'spark'); if (f.src === 'avn') put('his', ect || 'The beat starts here', 'spark'); if (f.src === 'rvot') put('rvot', ect || 'The beat starts here', 'spark'); if (f.src === 'lv') put('wall', ect || 'The beat starts here', 'spark');
   if (f.src === 'wander') { put('sa', 'Sinus node', 'spark'); put('low', 'Second spot', 'spark'); put('lefta', 'Third spot', 'spark'); } if (f.src === 'multi') { put('rvot', 'First spot', 'spark'); put('wall', 'Second spot', 'spark'); } if (f.src === 'spin') put('wall', 'The source keeps moving');
   if (f.block && f.block !== 'sa') { const t = {avn:f.loop === 'flutter' ? 'AV node: lets only some waves through' : 'Blocked in the AV node', his:'Blocked below the AV node', lbb:'Left bundle branch blocked', rbb:'Right bundle branch blocked'}[f.block]; put(f.block === 'avn' ? 'node' : f.block, t, f.loop === 'flutter' ? '' : 'block'); }
-  if (f.esc) put(f.esc === 'his' ? 'his' : 'wall', f.esc === 'his' ? 'Backup beat from the junction' : 'Backup beat from the ventricle', 'spark'); if (f.slow) put('node', 'Slow through the AV node'); if (f.path || f.loop === 'avrt') put('ap', 'Extra pathway');
+  if (f.esc) put(f.esc === 'his' ? 'his' : 'rvs', f.esc === 'his' ? 'Backup beat from the junction' : 'Backup beat from the ventricle', 'spark'); if (f.slow) put('node', 'Slow through the AV node'); if (f.path || f.loop === 'avrt') put('ap', 'Extra pathway');
   if (f.pace) { const w = {apace:['wa'], ddd:['wa', 'wv'], biv:['wi', 'wl']}[x.id] || (x.id === 'tcp' ? [] : ['wv']), t = {wa:'Wire in the right atrium', wv:'Wire in the right ventricle', wi:'Wire in the right ventricle', wl:'Wire to the left ventricle'}; for (const k of w) put(k, t[k]); }
   if (f.loop === 'avnrt') { put('fast', 'Fast way'); put('slow', 'Slow way'); } if (f.loop === 'flutter') put('tv', 'One wave circles around this ring'); if (f.loop === 'vt') put('wall', 'The wave circles around a scar'); if (f.chaos) put(f.chaos === 'a' ? 'ra' : 'lv', f.chaos === 'a' ? 'The atria quiver' : 'The ventricles quiver'); return l;
 }
@@ -53,7 +53,7 @@ const WHERE = {sa:() => V(-3.75, 4.0, 0.1), node:() => EW.at('node'), avn:() => 
   exit:() => EW.at('exit'), vagus:() => EW.at('vagus'), symp:() => EW.at('symp'), artery:() => EW.at('artery'), coat:() => EW.at('sa'), hira:() => V(-3.0, 1.8, 0.7), low:() => L('aR').add(V(-0.9, -0.5, 0.1)), lefta:() => L('cLA').add(V(0.8, 0.6, -0.4)), rvot:() => V(0.35, 1.7, 2.5), wall:() => L('cLV').add(V(1.5, 0.5, 0.2)), apex:() => L('apex'), tv:() => L('aR'), mv:() => L('aL'), ap:AP, svc:() => L('SVC'),
   vein:() => V(2.0, 2.75, -3.5), pouch:() => V(3.55, 2.0, -0.35), clot:() => V(3.62, 1.92, 0.55), isth:() => V(-3.1, -2.45, -0.5),
   wa:() => tip('ppmA'), wv:() => tip('ppmV'), wi:() => tip('rv'), wl:() => tip('lv'),
-  sept:() => EW.at('his').lerp(L('apex'), 0.45), rbb:() => EW.at('his').lerp(L('apex'), 0.3).addScaledVector(sn(), -0.6), lbb:() => EW.at('his').lerp(L('apex'), 0.3).addScaledVector(sn(), 0.65)};
+  sept:() => EW.at('his').lerp(L('apex'), 0.45), rvs:() => EW.at('his').lerp(L('apex'), 0.55).addScaledVector(sn(), -0.75), rbb:() => EW.at('his').lerp(L('apex'), 0.3).addScaledVector(sn(), -0.6), lbb:() => EW.at('his').lerp(L('apex'), 0.3).addScaledVector(sn(), 0.65)};
 const OV = () => window.__ex?.OV || {}, tip = k => OV().tips?.[k]?.clone();   // the devices of the simulator (extras.js) and the tips of the pacing wires
 export const spot = k => WHERE[k]?.() || null;
 let hid = []; const hide = l => { for (const i of hid) S.hidden.delete(i); hid = l.filter(i => !S.hidden.has(i)); for (const i of hid) S.hidden.add(i); };   // parts that this view leaves out

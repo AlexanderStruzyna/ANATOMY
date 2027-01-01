@@ -239,6 +239,9 @@ see: This large protein sits in the wall of a muscle cell like a gate in a fence
 = cav-1~closed | Verapamil inside the gate | You look into the gate. The labeled places hold verapamil in the middle of the channel.
 see: Here you look through the protein into the channel for calcium. The labels name the places that touch <b>verapamil</b>. It hangs in the middle of the channel like a cork, and less calcium gets into the cell. In her healthy heart this can stop the attack. In a heart with a scar the same cork only weakens the squeeze.
 
+= cav-0~artery | The gate in an artery wall | One gate for calcium in the wall of a muscle cell. Amlodipine keeps gates like this one shut in the arteries.
+see: This large protein sits in the wall of a muscle cell. Each time it opens, <b>calcium</b> (white) comes in, and the muscle tightens. In the arteries amlodipine keeps gates of this kind shut for many hours, so the arteries stay wide and the pressure falls. The label names verapamil, because this protein was photographed together with that medicine.
+
 = cav-0~strip | The gate that carries the slow signal | One gate for calcium in the wall of a heart cell. In the slow strip it does the work that sodium does elsewhere.
 see: This large protein sits in the wall of a heart cell. When the signal arrives, it opens, and <b>calcium</b> (white) comes in. It opens more slowly than a gate for sodium, and less charge flows. So the signal crawls from cell to cell. The label names verapamil, because this protein was photographed together with the medicine that plugs it.
 

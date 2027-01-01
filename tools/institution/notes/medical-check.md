@@ -187,3 +187,22 @@ No clinician has reviewed these pages. Points without a source that was read:
 - Birth control without estrogen, an ultrasound in the middle of a pregnancy, and the order ablation, operation, pregnancy.
 - Her hemoglobin comes down in the months after the operation.
 - The ablation numbers come from a children's hospital (median age 9), the cone numbers from one hospital that does it often, the exercise numbers from 14 and 21 people.
+
+## heart:chb (retired dentist, 84, complete heart block), PR 661, 2027-01-01
+No clinician has reviewed these pages. Points without a source that was read:
+- All pressures, cardiac index and SvO2 come from the simulator. All usual ranges, and 60 to 100 mL as the blood of one beat at rest.
+- The explanation of the waves in the neck (cannon waves) and of the changing first heart sound.
+- The place of his spare cell (right ventricle) is read from his drawn leads V1 and I.
+- CT of the head first, although he takes no blood thinner. The numbers of the bleeds come from people aged 85 on average after a simple fall.
+- He eats nothing until the heart team decides; no medicine to sleep in the first night; paused amlodipine may come back later.
+- The pads, the drip and atropine once, without waiting for it: order taken from the 2025 life support guideline as read in its abstract and in the lesson on pacing through the skin. The atropine numbers come from 131 people treated outside the hospital and in the emergency room.
+- The numbers about temporary wires come from one hospital that looked back at 518 people.
+- The infection numbers (89 of about 900) come from one study that looked back.
+- The numbers without a pacemaker come from 68 people treated from 1958 to 1968.
+- The trial of the tip at the left branch (LEAP-Block, December 2026) could be read only as an abstract; its people were 67 years old on average. The 2023 guideline for physiologic pacing was read as an abstract.
+- The 2018 guideline on slow rhythms was read in its short official version ("guidelines made simple").
+- Golf after six weeks and no driving in the first week come from patient pages of a large clinic that could be read only through a web search. Hospitals differ.
+- "About 13 years" for the battery is the forecast of the devices in one study (153 months), not a measured life span.
+- Hiccups in step with the pulse as a sign of a moved tip, and 911 for new faintness.
+- Medicines of the family of beta blockers in eye drops can slow the AV node.
+
