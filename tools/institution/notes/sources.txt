@@ -2019,3 +2019,32 @@ cbtcabg09 | Treating depression after a bypass (2009) | https://pubmed.ncbi.nlm.
 freedom19 | FREEDOM, long follow-up: bypass or stents in diabetes (2019) | https://pubmed.ncbi.nlm.nih.gov/30428398/
 backwork21 | Back to work after heart surgery, 45 studies (2022) | https://pubmed.ncbi.nlm.nih.gov/34057755/
 drivecabg07 | Driving after heart surgery, 74 patients (2007) | https://pubmed.ncbi.nlm.nih.gov/17461360/
+waitheart05 | Why men and women wait with a heart attack (2005) | https://pubmed.ncbi.nlm.nih.gov/15590222/
+latestemi26 | Heart attacks that come after 12 hours, 6,140 people (2026) | https://pubmed.ncbi.nlm.nih.gov/43123519/
+mottling23 | Blotchy skin in shock from the heart, 660 people (2023) | https://pubmed.ncbi.nlm.nih.gov/37672139/
+gapsmall89 | The gap between the two pressures in a weak heart (1989) | https://pubmed.ncbi.nlm.nih.gov/2913385/
+fortyloss71 | How much muscle is lost in shock from the heart (1971) | https://pubmed.ncbi.nlm.nih.gov/5087702/
+livershock23 | Liver values in shock from the heart, 698 people (2023) | https://pubmed.ncbi.nlm.nih.gov/37410589/
+shockstage26 | The five stages of shock from the heart, newest version (2026) | https://pubmed.ncbi.nlm.nih.gov/43245992/
+stageten19 | Five stages of shock and survival, 10,004 people (2019) | https://pubmed.ncbi.nlm.nih.gov/31548097/
+heartpower04 | The power of the heart and survival in shock (2004) | https://pubmed.ncbi.nlm.nih.gov/15261929/
+shockteam19 | A team and a fixed plan for shock from the heart (2019) | https://pubmed.ncbi.nlm.nih.gov/30947919/
+cathshock26 | A catheter in the lung artery in shock, 14 studies (2026) | https://pubmed.ncbi.nlm.nih.gov/41894663/
+shocklevel26 | Shock from the heart in hospitals of four levels (2026) | https://pubmed.ncbi.nlm.nih.gov/42104977/
+shockacc25 | American guidance on shock from the heart (2025) | https://pubmed.ncbi.nlm.nih.gov/40100174/
+maptrial26 | Plan of the NORshock trial, 55 or 65 mmHg (2026) | https://pubmed.ncbi.nlm.nih.gov/42703766/
+epinor18 | Epinephrine or norepinephrine after a heart attack (2018) | https://pubmed.ncbi.nlm.nih.gov/29976291/
+milridobu21 | Milrinone or dobutamine in shock from the heart (2021) | https://pubmed.ncbi.nlm.nih.gov/34347952/
+shockyear01 | SHOCK trial, survival after one year (2001) | https://pubmed.ncbi.nlm.nih.gov/11176812/
+onlyone17 | CULPRIT-SHOCK trial, one artery or all (2017) | https://pubmed.ncbi.nlm.nih.gov/29083953/
+shockplate26 | DAPT-SHOCK-AMI trial, cangrelor or ticagrelor (2026) | https://pubmed.ncbi.nlm.nih.gov/42998670/
+dangersh24 | DanGer Shock trial, a pump in the left ventricle (2024) | https://pubmed.ncbi.nlm.nih.gov/38587239/
+dangerlow25 | DanGer Shock trial, sorted by blood pressure (2025) | https://pubmed.ncbi.nlm.nih.gov/40884241/
+balloonsix19 | IABP-SHOCK II trial, six years later (2019) | https://pubmed.ncbi.nlm.nih.gov/30586721/
+machine23 | ECLS-SHOCK trial, a heart and lung machine (2023) | https://pubmed.ncbi.nlm.nih.gov/37634145/
+pumpharm20 | Harm from the pump, 11 studies (2020) | https://pubmed.ncbi.nlm.nih.gov/32691215/
+pumpkidney24 | DanGer Shock trial, the kidneys (2024) | https://pubmed.ncbi.nlm.nih.gov/39462276/
+pumplactate25 | DanGer Shock trial, the first 72 hours (2025) | https://pubmed.ncbi.nlm.nih.gov/39462240/
+bestworst21 | Best case and worst case, a way to talk with families (2021) | https://pubmed.ncbi.nlm.nih.gov/34039930/
+comfort26 | Comfort care after a heart attack with shock (2026) | https://pubmed.ncbi.nlm.nih.gov/42275681/
+shocklater26 | Three months after shock from the heart, 118 people (2026) | https://pubmed.ncbi.nlm.nih.gov/42470413/
