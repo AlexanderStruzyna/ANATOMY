@@ -1336,3 +1336,30 @@ sickday26 | Medicines on days of illness, for and against (Am J Kidney Dis 2026)
 tmpk11 | Antoniou, an antibiotic with spironolactone and high potassium (BMJ 2011) | https://pubmed.ncbi.nlm.nih.gov/21911446/
 ckdepi21 | Inker, the 2021 formula for kidney function (N Engl J Med 2021) | https://pubmed.ncbi.nlm.nih.gov/34554658/
 atenlab26 | Atenolol tablets, US label (DailyMed) | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d9cdc2ed-99bf-0d6a-e053-2a95a90a0262
+pmhelp26 | When a pacemaker fails, a first plan for emergency teams (Emerg Med J 2026) | https://pubmed.ncbi.nlm.nih.gov/42686387/
+pmdan14 | Kirkfeldt, problems after a new pacemaker, 5,918 people in Denmark (Eur Heart J 2014) | https://pubmed.ncbi.nlm.nih.gov/24347317/
+pmhol12 | Udo, problems after a first pacemaker, 1,517 people (Heart Rhythm 2012) | https://pubmed.ncbi.nlm.nih.gov/22182495/
+pmthr99 | How the needed voltage changes after the operation (Pacing Clin Electrophysiol 1999) | https://pubmed.ncbi.nlm.nih.gov/10234710/
+pmlife96 | Crossley, less output and a longer battery, 122 people (Circulation 1996) | https://pubmed.ncbi.nlm.nih.gov/8901754/
+flecpm19 | A 91-year-old with flecainide and a pacemaker that lost its beats (Am J Case Rep 2019) | https://pubmed.ncbi.nlm.nih.gov/31467262/
+flecpm24 | Flecainide found at a pacemaker operation (BMJ Case Rep 2024) | https://pubmed.ncbi.nlm.nih.gov/38514158/
+kpace15 | Sanson, weakness and lost pacing in high potassium, 119 reported people (J Emerg Med 2015) | https://pubmed.ncbi.nlm.nih.gov/25766426/
+pmxray25 | Devices on a chest X-ray, a guide (Radiology 2025) | https://pubmed.ncbi.nlm.nih.gov/40358448/
+leadless26 | Pacemakers without wires, 55 studies together (Heart Rhythm O2 2026) | https://pubmed.ncbi.nlm.nih.gov/41908186/
+leadold25 | Pacemakers without wires in people over 80 and 90 (J Cardiovasc Electrophysiol 2025) | https://pubmed.ncbi.nlm.nih.gov/40631802/
+pmninety24 | One wire or two in people over 90 with a complete block (Br J Cardiol 2024) | https://pubmed.ncbi.nlm.nih.gov/39555470/
+pmshould15 | The shoulder after a new device, 176 people (Int J Rehabil Res 2015) | https://pubmed.ncbi.nlm.nih.gov/26164799/
+pmold96 | Shen, life after a pacemaker beyond 80, 157 people (Ann Intern Med 1996) | https://pubmed.ncbi.nlm.nih.gov/8779460/
+magnet25 | What a magnet does to a heart device, a guide (Anaesth Crit Care Pain Med 2025) | https://pubmed.ncbi.nlm.nih.gov/41022207/
+twiddle26 | When a device is turned in its pocket, 31 people (Curr Probl Cardiol 2026) | https://pubmed.ncbi.nlm.nih.gov/41297646/
+leadhole26 | When a wire goes through the heart wall, a review (Heart Rhythm O2 2026) | https://pubmed.ncbi.nlm.nih.gov/41695519/
+pmdem13 | Devices in people with dementia, 134 and 134 people (Pacing Clin Electrophysiol 2013) | https://pubmed.ncbi.nlm.nih.gov/23822919/
+insul98 | When the coat of a wire fails, 290 wires (Pacing Clin Electrophysiol 1998) | https://pubmed.ncbi.nlm.nih.gov/9507543/
+leaddx18 | How to recognize a failing wire, a review (Card Electrophysiol Clin 2018) | https://pubmed.ncbi.nlm.nih.gov/30396573/
+pmsafe25 | Hauser, a backup mode that held back its spikes (Heart Rhythm O2 2025) | https://pubmed.ncbi.nlm.nih.gov/40917172/
+leadout26 | Pulling or leaving a wire without infection, studies together (Pacing Clin Electrophysiol 2026) | https://pubmed.ncbi.nlm.nih.gov/42454624/
+leadcap17 | Pulled or capped wires in people on Medicare (Circulation 2017) | https://pubmed.ncbi.nlm.nih.gov/28830879/
+phonemag21 | The magnets in phones and watches, measured (Heart Rhythm 2021) | https://pubmed.ncbi.nlm.nih.gov/34600610/
+appl24 | Electric cars, phones, watches and heart devices, ten studies (J Interv Card Electrophysiol 2024) | https://pubmed.ncbi.nlm.nih.gov/38443707/
+toolbsc00 | Distances for tools and devices, Boston Scientific guide | https://www.bostonscientific.com/content/dam/lifebeat-online/en/documents/BSC_Electromagnetic_Compatibility_Guide.pdf
+toolmic15 | Distances for tools, patient manual of a Medtronic pacemaker (FDA 2015) | https://www.accessdata.fda.gov/cdrh_docs/pdf15/p150033c.pdf
