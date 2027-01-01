@@ -335,7 +335,7 @@ UI.labelMode = 'auto';
 function updLabels() {
   const host = $('#labels'); const want = new Set(); const c = UI.case, mode = UI.labelMode;
   const lesK = new Set((c?.les || []).map(l => l.v).filter(k => S.vk[k]));
-  if (mode !== 'off' && !(mode === 'auto' && UI.wounds?.length && S.see === 0)) {   // a wound seen on solid skin: no vessel names over it
+  if (mode !== 'off' && !S.cutThru && !(mode === 'auto' && UI.wounds?.length && S.see === 0)) {   // a wound seen on solid skin: no vessel names over it; nor over the body cut through (vsteps.js), which carries its own names
     if (c && mode === 'auto') { for (const k of lesK) want.add(k); for (const k of S.hl) if (want.size < 4) want.add(k); }
     else { if (UI.focus) { for (const k of UI.focus.core) want.add(k); for (const k of UI.focus.keys) if (want.size < 16) want.add(k); } else for (const k of LBL[UI.view] || LBL.body) want.add(k); for (const k of S.hl) want.add(k); }
   }

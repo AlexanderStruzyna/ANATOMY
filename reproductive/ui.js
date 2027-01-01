@@ -24,7 +24,7 @@ export const UI = {caseId:null, vit:{...NORMAL}, vitNow:null, fhr:null};
 window.__sim = {C, UI};
 const stage = $('#stage');
 const err = m => { const e = $('#err'); e.style.display = 'block'; e.textContent = m; };
-addEventListener('error', e => err('Error: ' + e.message));
+addEventListener('error', e => { if (!/ResizeObserver/.test(e.message)) err('Error: ' + e.message); });      // (a resize that takes two frames is not a fault)
 addEventListener('unhandledrejection', e => err('Error: ' + (e.reason?.message || e.reason)));
 
 C.init(stage);
@@ -117,6 +117,11 @@ function setLabels(ids) {
   for (const ov of S.ov) { const n = ov.userData.ov?.n2 || ov.userData.ov?.n; if (!n || typeof n !== 'string' || ov.userData.ov.t === 'xf') continue; const el = document.createElement('div'); el.className = 'lbl dev'; el.textContent = n.length > 42 ? n.slice(0, 40) + '…' : n; $('#labels').appendChild(el); labs.push({o:ov, el}); }
 }
 UI.setLabels = setLabels;
+// the names on the face of the body cut through (cutview.js); null: the names of the case come back
+UI.cutLabels = L => {
+  if (!L) { setLabels((UI.caseId && caseById(UI.caseId)?.hl) || []); return; } $('#labels').innerHTML = ''; labs = [];
+  L.forEach((q, i) => { const el = document.createElement('div'); el.className = 'lbl cutn'; el.textContent = q.t; el.style.borderColor = q.c; $('#labels').appendChild(el); labs.push({o:C.get().root, el, at:q.p, pri:i ? 0.2 + i * 0.05 : 0}); });
+};
 const tmpB = new THREE.Box3(), tmpV = new THREE.Vector3(), NM = names($('#labels')), BODY = [-28, 0, -4, 28, 172, 22];
 // nothing picked, no case: the view is named like the plate of an atlas. [part, name, near which place [x, y, z] (null: any)]; the first ones stay when there is not room for all
 const PLATE = {
@@ -181,7 +186,7 @@ function buildBars() {
 function syncTools() {
   $('#tF').setAttribute('aria-pressed', S.sex === 'F'); $('#tM').setAttribute('aria-pressed', S.sex === 'M');
   $('#tNames').setAttribute('aria-pressed', !!UI.names);
-  $('#tCut').textContent = '✂ Cut: ' + ['none', 'midline (side)', 'front half'][S.cut]; $('#tCut').setAttribute('aria-pressed', S.cut > 0);
+  $('#tCut').textContent = '✂ Cut: ' + ['none', 'midline (side)', 'front half', 'at the problem'][S.cut]; $('#tCut').setAttribute('aria-pressed', S.cut > 0);
   $('#tSkin').textContent = 'Skin: ' + ['off', 'see-through', 'solid'][UI.skin || 0];
   const pr = !!S.preg && !S.preg.pp; $('#tP').setAttribute('aria-pressed', pr); $('#tNP').setAttribute('aria-pressed', !pr); $('#pregSw').style.display = S.sex === 'F' ? '' : 'none';
   $('#tIso').textContent = '◎ Focus: ' + (!S.focus ? 'off' : S.focus.mode === 'ghost' ? 'faint surroundings' : 'on its own'); $('#tIso').setAttribute('aria-pressed', !!S.focus);

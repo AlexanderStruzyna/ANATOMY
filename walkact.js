@@ -109,5 +109,5 @@
     document.body.classList.add('waon'); if (!raf) raf = requestAnimationFrame(tick); return true;
   }
   function stop() { document.body.classList.remove('waon'); st = null; cancelAnimationFrame(raf); raf = 0; under([]); clear(); hooks.forEach(function (h) { if (h.el) h.el.remove(); if (h.ln) h.ln.remove(); }); hooks = []; LVL = 0; try { window.__WALKACT && window.__WALKACT.stop && window.__WALKACT.stop(); } catch (e) {} }
-  window.WalkAct = {step: step, stop: stop, handles: function () { return !!PARTS[SIM]; }, state: function () { return {n: items.length, les: les.length, lvl: LVL}; }};
+  window.WalkAct = {step: step, stop: stop, relabel: function (kind) { if (st && st.kind === kind) hookBuild(kind); }, handles: function () { return !!PARTS[SIM]; }, state: function () { return {n: items.length, les: les.length, lvl: LVL}; }};
 })();

@@ -743,7 +743,7 @@ export function setLayer(id, v) { S.layer[id] = v; applyLayers(); emit('layers')
 export function applyLayers() {
   // focus mode (S.iso = set of vessel keys): only those vessels, a faint skeleton for orientation, and any part layers in S.isoKeep
   const iso = S.iso, keep = S.isoKeep || new Set(['bone']);
-  const cover = !!(S.woundOn || S.onSkin) && S.see === 0 && !iso;   // see below
+  const cover = !!(S.woundOn || S.onSkin) && S.see === 0 && !iso && !S.cutThru;   // see below
   for (const p of S.parts) if (p.mesh) p.mesh.visible = (!cover || p.c === 'skin') && !!S.layer[p.layer] && !(iso && p.c === 'pv' && S.dev?.emboli) && !(p.c === 'skin' && S.see === 2) && (!iso || ((keep.has(p.layer) || keep.has(p.n) || keep.has('~' + p.n)) && p.c !== 'skin') || (p.c === 'ves' && iso.has(p.ves)));
   // a surgical wound looked at on solid skin (built cases): nothing under the skin is drawn, because the limb vessels lie close
   // enough to the surface of this skin model to poke through it
@@ -756,12 +756,12 @@ export function applyLayers() {
   for (const p of S.organs) if (p.mesh) p.mesh.material.opacity = iso && keep.has('~' + p.n) ? 0.29 : 0.35;      // an organ as glass, for what lies in it
   // skin: 0 solid, 1 see-through, 2 hidden
   MAT.skin.opacity = S.see === 1 ? 0.13 : 1; MAT.skin.transparent = S.see !== 0; MAT.skin.depthWrite = S.see === 0; MAT.skin.needsUpdate = true;      // (solid skin is drawn with the solid parts: otherwise the soft shade in the creases of what lies under it shows on it)
-  brainLook();
+  brainLook(); if (S.cutThru) S.cutThru();      // vsteps.js cuts the body through: everything stays solid for that step
 }
 // the brain is solid, like a specimen with its vessels on it; it turns to glass for a vessel that runs under it or inside, and in the focus mode of a case
 const INNER = /^(mca|mcai|mcas|aca|acom|pcom|achor|pca|lstr|thal|heub|icerv|bvr|galen|strs|iss|cma|acb\d+|scb|sca|pcb\d+)(_[RL])?$/;
 function brainLook() {
-  const m = MAT.brain, g = !!S.iso || [...S.hl].some(k => INNER.test(k)) || S.les.some(l => INNER.test(l.v)); if (!m || m.userData.see === g) return; m.userData.see = g;
+  const m = MAT.brain, g = !S.cutThru && (!!S.iso || [...S.hl].some(k => INNER.test(k)) || S.les.some(l => INNER.test(l.v))); if (!m || m.userData.see === g) return; m.userData.see = g;
   m.opacity = g ? 0.48 : 1; g ? m.color.setRGB(1.95, 1.3, 1.4) : m.color.setScalar(1); m.depthWrite = !g; for (const p of S.brain) p.mesh.renderOrder = g ? 6.6 : 1;
   // as glass only its outermost surface is seen, not all gyri one behind the other: after everything that may lie inside, the depth of that surface is laid down first
   if (g && !shell) {

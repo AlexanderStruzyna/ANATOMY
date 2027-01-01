@@ -95,6 +95,7 @@ function build(c) {
     const others = (c.les || []).filter(x => x !== l && S.vk[x.v]).map(x => `${leg(x) ? 'widened vein' : {sten:'narrowing', occl:'block', clot:'clot', aneur:'aneurysm', dissect:'dissection', spasm:'spasm', bleed:'bleeding', compress:'compression', comp:'compression', rev:'reversed flow'}[x.t] || x.t} in the ${short(S.vk[x.v].name).toLowerCase()}`);
     st.push({k:'where', t:'Where the problem is', txt:`The main problem is in the ${esc(ob.name.toLowerCase())}.` + (others.length > 4 ? ` The same happens in ${others.length} other vessels.` : others.length ? ` Also: ${esc(others.join('; '))}.` : '') + ' The route shows how blood gets there' + (kind === 'a' ? ' from the heart.' : ' and back to the heart.'), anim:'route', l, cam:'lesion'});
     st.push({k:'mech', t:'What is going wrong', txt:c.mech || window.VMECH?.[c.id]?.m || (leg(l) ? MECH.varix : MECH[ty]) || MECH.occl, scene:c.scene, list:(c.find || []).slice(0, 1), anim:'vessel', type:ty, kind, l, grow:true, cam:'lesion'});
+    if (window.CutStep) st.push({k:'cut', t:'Cut through at the problem', txt:cutSay(c, l) + ' ' + window.CutStep.key(cutKey(c, l)), anim:'cut3d', l, cam:'cut'});
     const dk = downKind(c, l);
     st.push({k:'down', t:'What it does downstream', txt:c.down || window.VMECH?.[c.id]?.d || DOWN[dk], scene:c.scene, list:(c.find || []).slice(1, 3), anim:'down', dk, l, cam:'pulse'});
   }
@@ -701,10 +702,61 @@ function drawTxScene(st, t) {
   drawVessel(o, t, st._dt || 0.016);
 }
 
+// ---------------- the step "Cut through at the problem" (../cutstep.js) ----------------
+// the body is cut straight across at the lesion; everything is solid for that moment, and the muscles come from ../cutmuscle.js (this model has none)
+let cut0 = null;
+function zoneOf(p) { const x = Math.abs(p.x); return p.y > 146 ? 'head' : p.y > 133 && x < 9 ? 'neck' : x > 19 ? (p.y > 126 ? 'shoulder' : p.y > 88 ? 'arm' : 'hand') : p.y > 118 ? 'chest' : p.y > 94 ? 'belly' : p.y > 78 ? 'pelvis' : p.y > 48 ? 'thigh' : p.y > 8 ? 'lower leg' : 'foot'; }
+// the place of the cut: the worst spot of the main lesion; in a pulmonary embolism the biggest clot in the lung arteries
+const bigEmb = c => (c.emb || []).slice().sort((a, b) => b.r - a.r)[0];
+function cutAt(c, l) { const e = bigEmb(c), ob = S.vk[l.v], p = C.vPoint(l.v, l.u), s = CL && ob.sick ? CL.spot(ob, l) : null; if (e) p.fromArray(e.p[e.p.length >> 1]); else if (s) p.fromArray(s.p); return p; }
+const cutZone = (c, l) => zoneOf(cutAt(c, l)), vname = (ob, y) => ob.k === 'desc' ? (y < 111 ? 'Abdominal aorta' : 'Descending thoracic aorta') : ob.name.replace(/\s*\(.*\)$/, '');
+const CUTTXT = {head:'You see the skull, the brain in it and the vessels that run on and between the folds.', neck:'You see the spine at the back, the airway in front, and on each side the carotid artery with the jugular vein beside it.', shoulder:'You see the shoulder with its muscles, the bone, and the vessels on their way to the arm.', arm:'You see the bone, the muscles around it, and the vessels that run between them.',
+  hand:'You see the ends of the forearm bones or the small bones of the wrist and hand, the tendons, and the small arteries between them.',
+  chest:'You see the lungs, the heart and the great vessels in front of the spine.', belly:'You see the aorta and the big vein (vena cava) right in front of the spine, with the bowel and the organs in front of them.', pelvis:'You see the hip bones, the bladder and bowel, and the vessels to the legs along the side walls.', thigh:'You see the thigh bone, the muscle groups around it, and the main artery and vein lying together between them.', 'lower leg':'You see the shin bone and the calf bone, the muscles in their compartments, and the small arteries that run between them.', foot:'You see the bones of the foot and the vessels between them.'};
+const cutKey = (c, l) => { const z = cutZone(c, l); return z === 'head' ? ['fat', 'bone', 'brain', 'artery', 'veinb'] : /chest|belly|pelvis/.test(z) ? ['fat', 'muscle', 'bone', z === 'chest' ? 'lung' : 'organ', ...(z === 'chest' ? [] : ['gut']), 'artery', 'veinb'] : ['fat', 'muscle', 'bone', 'artery', 'veinb']; };
+function cutSay(c, l) { const ob = S.vk[l.v], e = bigEmb(c), n = esc(vname(ob, cutAt(c, l).y).toLowerCase()), close = !ob.sick ? '' : e ? ` Then the picture goes close to the ${n}, where the clot came from, cut across and enlarged.` : ' Then the picture goes close to the vessel itself, cut across and enlarged.';
+  return `The 3D body is cut straight across at the ${e ? 'lung arteries, where the clot is stuck' : n + ', where the problem is'}, and seen from above, front of the body at the bottom of the picture. ` + CUTTXT[cutZone(c, l)] + ' This is how the vessel lies on a CT slice.' + close + ' Turn the body to look from other angles.'; }
+let CL = null, near = null; import('./cutlook.js?v=931').then(m => { CL = m; }).catch(e => console.warn('cutlook', e));
+function cutOn(st) {
+  const X = window.__X3D, T = X.THREE, l = st.l, foc = !!UI.focus; if (foc && UI.unfocus) UI.unfocus(true); const p = cutAt(cs, l), at = p.y, z = zoneOf(p), root = C.get().root;
+  if (!cut0) cut0 = {foc, layer:{...S.layer}, see:S.see, mats:new Map(), obs:[], sw:C.U.uSwell.value}; C.U.uSwell.value = 0;      // (a swollen skin is moved by its shader, the painted face is not)
+  for (const k of Object.keys(S.layer)) S.layer[k] = true; S.see = 0;
+  S.cutThru = () => { for (const q of S.parts) { const m = q.mesh && q.mesh.material; if (!m || q.c === 'ves') continue; if (!cut0.mats.has(m)) cut0.mats.set(m, [m.opacity, m.depthWrite, m.side]); m.opacity = 1; m.depthWrite = true; if (m.side !== T.FrontSide) { m.side = T.FrontSide; m.needsUpdate = true; } } };
+  C.applyLayers(); if (cut0.face) CL.drop(cut0.face); for (const ob of cut0.obs) ob.mesh.userData.nocap = false; cut0.obs = [];
+  if (CL) { cut0.face = CL.faces(S, at, cs.emb); root.add(cut0.face); cut0.obs = [...cut0.face.userData.obs]; for (const ob of cut0.obs) ob.mesh.userData.nocap = true; }
+  X.renderer.clippingPlanes = [new T.Plane(new T.Vector3(0, -1, 0), at)]; window.CutCap?.set(true);
+  const d = ({head:36, neck:40, shoulder:40, arm:26, hand:19, chest:54, belly:50, pelvis:50, thigh:38, 'lower leg':30, foot:28})[z] * (X.camera.aspect < 1.1 ? 1.3 : 1), t = new T.Vector3(p.x * ({head:0.2, neck:0.3, chest:0.15, belly:0.15, pelvis:0.15, thigh:0.85, foot:0.9})[z], at, /chest|belly|pelvis/.test(z) ? 7 : z === 'head' ? 8 + Math.max(0, p.z - 11) * 0.6 : p.z);
+  if (!isFinite(t.x)) t.x = p.x; C.flyTo(t.toArray(), t.clone().add(new T.Vector3(0, 0.9, 0.52).normalize().multiplyScalar(d)).toArray(), 900);
+  const pools = S.les.filter(q => q.t === 'bleed' && S.vk[q.v]).map(q => { const b = C.vPoint(q.v, q.u).add(new T.Vector3(...(q.off || [0, 0, 0]))), r = (q.size || [2, 2, 2])[1]; return Math.abs(b.y - at) < r * 0.8 ? ['Leaked blood', new T.Vector3(b.x, at, b.z)] : null; }).filter(Boolean).slice(0, 1);
+  const wide = /chest|belly|pelvis/.test(z), ves = S.ves.map(v => ({c:v.kind === 'a' ? 'art' : 'vein', n:vname(v, at), mesh:v.mesh}));
+  window.CutStep.show({id:cs.id, ax:'y', at, p:[p.x, at, p.z], R:wide ? 12 : z === 'head' ? 9 : 8, marks:[[cs.emb ? 'Clot in the lung artery' : vname(S.vk[l.v], at), new T.Vector3(p.x, at, p.z)], ...pools], parts:() => S.parts.filter(q => q.c !== 'ves').concat(ves)});
+  if (z !== 'head') window.CutMuscle?.show({unpack:() => import('./meshpack.js?v=931'), root, ax:'y', at}).catch(e => console.warn('muscles', e));
+}
+function cutOff() {
+  if (!cut0) return; const o = cut0; cut0 = null; S.cutThru = null; window.CutStep?.off(); window.CutMuscle?.hide(); window.__X3D.renderer.clippingPlanes = []; window.CutCap?.set(false);
+  C.U.uSwell.value = o.sw; if (o.face) CL.drop(o.face); for (const ob of o.obs) ob.mesh.userData.nocap = false;
+  for (const [m, [a, w, s]] of o.mats) { m.opacity = a; m.depthWrite = w; if (m.side !== s) { m.side = s; m.needsUpdate = true; } } Object.assign(S.layer, o.layer); S.see = o.see; C.applyLayers(); if (o.foc && UI.case && UI.focusProblem) UI.focusProblem(); }      // back to the close view of the case it was in
+const BRAINV = /^(mca|aca|acom|pcom|achor|pca|lstr|thal|heub|icerv|bvr|galen|strs|iss|sss|cma|acb|scb|sca_|sca\d|pcb|mcb|basilar|aica|pica|sig|trs|cort)/;      // these run in clear fluid, not in fat
+// the picture of this step: the body with its names, then the diseased vessel itself, enlarged
+function drawCut(st, t) {
+  const ob = S.vk[st.l.v]; if (!near || near.id !== cs.id || near.l !== st.l) near = {id:cs.id, l:st.l, b:CL && ob && ob.sick ? CL.big(ob, st.l) : null, ok:!!CL};
+  const b = near.b, on = follow && window.CutStep.on(), u = !b ? 0 : !on ? 1 : (stT % 20) < 8 ? 0 : ease(clamp((stT % 20 - 8) / 1.2)) * (1 - ease(clamp((stT % 20 - 19.2) / 0.8)));
+  if (u < 1) { if (!window.CutStep.paint(ctx, W, H, cs.id, stT, LAB && stT > 1.4 && u < 0.05 ? (x, y, s, lx, ly) => label(lx, ly, s, x, y, {fs:15}) : null)) text(W / 2, H / 2, follow ? 'Cutting the 3D body…' : 'Switch on "3D follows" to see the cut on the body', {fs:17}); }
+  if (u <= 0) return; const D = (H - 74) * (0.35 + 0.65 * u), cx = W / 2, cy = H / 2 + 12;
+  ctx.save(); ctx.globalAlpha = u; if (BRAINV.test(ob.k)) { const g = ctx.createRadialGradient(cx, cy, 40, cx, cy, W * 0.6); g.addColorStop(0, '#3b5468'); g.addColorStop(1, '#16222c'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); } else ctx.drawImage(fatCv(), 0, 0, W, H); ctx.translate(cx, cy); const p = 1 + 0.012 * Math.sin(t * HR / 60 * TAU) * (ob.kind === 'a' ? 1 : 0); ctx.scale(p, p); ctx.shadowColor = 'rgba(0,0,0,.7)'; ctx.shadowBlur = 14; ctx.drawImage(b.cv, -D / 2, -D / 2, D, D); ctx.restore();
+  if (u < 0.98) return; text(W / 2, 16, short(vname(ob, C.vPoint(st.l.v, st.l.u).y)) + ', cut across and enlarged', {fs:18, bg:'rgba(6,12,18,.82)'});
+  const L = b.labs.slice().sort((p, q) => p[1] - q[1]), h = Math.ceil(L.length / 2); [L.slice(0, h), L.slice(h)].forEach((S1, s) => S1.sort((p, q) => p[2] - q[2]).forEach((o, i) => label(s ? W - 88 : 88, 58 + (i + 0.5) * (H - 90) / S1.length, o[0], cx + o[1] * D, cy + o[2] * D, {fs:16, mw:150})));
+  let cm = 5; for (const v of [0.05, 0.1, 0.2, 0.5, 1, 2, 5]) if (v * b.k * D > 34) { cm = v; break; } const w = cm * b.k * D; ctx.save(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(W - 14 - w, H - 12); ctx.lineTo(W - 14, H - 12); ctx.stroke(); ctx.restore(); text(W - 14 - w / 2, H - 25, cm < 1 ? cm * 10 + ' mm' : cm + ' cm', {fs:14, bg:'rgba(6,12,18,.7)'});
+}
+window.__CUTCAP = {kind:m => { if (m.name === 'embolus') return false; if (m.name === 'hematoma') return ['organ', 0x6a0f18, 0x2c0408]; const p = m.userData.part, v = m.userData.ves; if (v) return v.kind === 'a' ? ['hollow', 0xe0b0a0, 0x8a0f14] : v.kind === 'p' ? ['hollow', 0xa98ab8, 0x3a1038] : ['hollow', 0x8a90c0, 0x3a1038]; if (!p) return null; const n = p.n || ''; if (p.c === 'pa') return ['hollow', 0xa9a4d0, 0x4a3078]; if (p.c === 'pv') return ['hollow', 0xe0b0a0, 0x8a0f14];
+  return p.c === 'ves' || p.c === 'cor' || p.c === 'cv' ? false : p.c === 'organ' ? (/kidney/i.test(n) ? ['kidney', 0x9a4a38, 0x6a2220] : /liver/i.test(n) ? ['organ', 0x7c2f24, 0x4a1a16] : /spleen/i.test(n) ? ['organ', 0x5a2238, 0x3a1424] : /pancreas/i.test(n) ? ['lob', 0xe0b98c, 0xb98a5a] : /gallbladder/i.test(n) ? ['hollow', 0x7d9a45, 0x33501a] : /bladder/i.test(n) ? ['hollow', 0xd8b0a0, 0xd4c58a] : ['hollow', 0xd9938c, 0x5a2326]) : null; }};
+{ const w = setInterval(() => { if (window.CutCap) { clearInterval(w); if (!cut0) window.CutCap.set(false); } }, 200); }   // painted cut faces belong to this step only
+
 // ---------------- 3D follow ----------------
 let saved = null;
 function save3D() { if (saved) return; saved = {les:S.les.map(l => l._full ? l._full.slice() : null), hl:[...S.hl], pulses:!!S.showPulses}; }
 function restore3D() {
+  cutOff();
   if (!saved) return; S.les.forEach((l, i) => { if (l._full && saved.les[i]) l._full = saved.les[i]; });
   if (!saved.pulses && S.showPulses) C.showPulses(false); window.PulseSite?.hide(); saved = null;
 }
@@ -721,7 +773,7 @@ function flyNear(p, dist) {
 }
 function lesionDist(l) { const ob = S.vk[l.v]; const r = ob && ob.R ? ob.R[0] : 0.4; return clamp(10 + r * 14, 10, 34); }
 function camFor(st) {
-  if (!follow || !cs) return; const c = cs, l = st.l || mainLesion(c);
+  if (!follow || st.cam !== 'cut') cutOff(); if (!follow || !cs) return; if (st.cam === 'cut') { window.PulseSite?.hide(); if (S.showPulses) C.showPulses(false); cutOn(st); return; } const c = cs, l = st.l || mainLesion(c);
   window.PulseSite?.hide();
   if (st.cam === 'focus') { if (!UI.focusProblem || !UI.focusProblem()) UI.goView && UI.goView(c.view || 'body'); return; }
   if (st.cam === 'lesion' && l) { if (!UI.focus) UI.focusProblem && UI.focusProblem(); setTimeout(() => flyNear(C.vPoint(l.v, l.u), lesionDist(l)), UI.focus ? 0 : 950); C.setHighlight(c.hl || [l.v]); return; }
@@ -765,7 +817,7 @@ function makePanel() {
   q('.vlb').onclick = () => { LAB = !LAB; q('.vlb').style.opacity = LAB ? 1 : 0.5; };
   q('.vpr').onclick = () => go(cur - 1); q('.vnx').onclick = () => go(cur + 1);
   q('.vpl').onclick = () => { paused = !paused; q('.vpl').textContent = paused ? '▶' : '⏸'; q('.vpl').setAttribute('aria-label', paused ? 'Play' : 'Pause'); };
-  q('.vfo').onchange = e => { follow = e.target.checked; if (follow) camFor(steps[cur]); else if (window.Walk3D) window.Walk3D.stop(); };
+  q('.vfo').onchange = e => { follow = e.target.checked; if (!follow) cutOff(); if (follow) camFor(steps[cur]); else if (window.Walk3D) window.Walk3D.stop(); };
   q('.vau').onchange = e => { autoAdv = e.target.checked; };
   cv.onclick = () => { stT = 0; initParts(90); };
   // drag and resize
@@ -795,7 +847,7 @@ function go(i) {
   lesionScale(st.k === 'mech' ? 0.05 : st.k === 'out' ? 1 : 1);
   camFor(st);
   // the shared 3D stage plays the step at the lesion (walk3d.js)
-  try { if (follow && window.Walk3D) window.Walk3D.step({t: st.t, sy: {k: i === 0 ? 'wide' : st.anim === 'tx' || st.k === 'tx' ? 'tx' : st.k === 'mech' ? 'cause' : i === steps.length - 1 ? 'after' : /test|imaging|scan|doppler|exam/i.test(st.t) ? 'test' : 'organ'}}, i, steps.length, cs.n); } catch (e) {}
+  try { if (follow && window.Walk3D) window.Walk3D.step({t: st.t, sy: {k: i === 0 ? 'wide' : st.anim === 'tx' || st.k === 'tx' ? 'tx' : st.k === 'mech' ? 'cause' : st.k === 'cut' ? 'cut' : i === steps.length - 1 ? 'after' : /test|imaging|scan|doppler|exam/i.test(st.t) ? 'test' : 'organ'}}, i, steps.length, cs.n); } catch (e) {}
 }
 function frame(now) {
   raf = requestAnimationFrame(frame); if (!pan || !pan.classList.contains('on') || pan.classList.contains('min')) return;
@@ -811,7 +863,8 @@ function frame(now) {
   if (K) { K.scene = 'vs' + cur; K.fx = false; K.lab = false; K.rows = null; K.begin('vs' + cur); K.t = t; K.lt = stT; K.k = (a, b) => ease((stT - a) / (b - a)); K.fk = 1; }
   FX = false; WAIT = [];
   try {
-    if (st.anim === 'own') { ctx.save(); ctx.scale(W / 640, H / 363); st.draw(ctx, 640, 363, t); ctx.restore(); }
+    if (st.anim === 'cut3d') drawCut(st, t);
+    else if (st.anim === 'own') { ctx.save(); ctx.scale(W / 640, H / 363); st.draw(ctx, 640, 363, t); ctx.restore(); }
     else if (st.anim === 'monitor') drawMonitor(st.vit, t);
     else if (st.anim === 'route') drawRoute(st, t);
     else if (st.scene && ['vessel', 'down', 'tx'].includes(st.anim) && drawOwn(st, t)) { if (st.anim === 'tx' && follow && st.scene === 'valve') { const [a, b] = st.frac; lesionScale(1 - lerp(a, b, ease(clamp((stT - 0.6) / 5))) * 0.96); } }
@@ -842,7 +895,7 @@ function open(c) {
 }
 function close() { try { window.CWSPLIT && window.CWSPLIT.unpin('walk'); } catch (e) {} if (pan) pan.classList.remove('on', 'cwdock'); restore3D(); try { window.Walk3D && window.Walk3D.stop(); } catch (e) {} if (raf) { cancelAnimationFrame(raf); raf = 0; } lastNow = 0; }
 document.addEventListener('case', e => { if (pan && pan.classList.contains('on') && (!e.detail || e.detail.id !== cs?.id)) close(); });
-window.VSteps = {open, close, steps:() => steps, go:i => go(i), cur:() => cur};
+window.VSteps = {open, close, steps:() => steps, go:i => go(i), cur:() => cur, seek:t => { stT = t; }};      // seek: tests jump to a moment of the step
 // deep link: ?steps=<case id>
 const qs = new URLSearchParams(location.search).get('steps');
 if (qs) { const w = () => { if (window.ready && window.__sim) { const UIx = window.__sim.UI; UIx.loadCase && UIx.loadCase(qs); setTimeout(() => open(UIx.case), 300); } else setTimeout(w, 300); }; w(); }
@@ -851,7 +904,7 @@ if (qs) { const w = () => { if (window.ready && window.__sim) { const UIx = wind
 // labels on the real lesions of the 3D body while Step by step plays (drawn by ../walkact.js)
 { const SAY = {occl:'Blocked: little or no blood gets past this point', sten:'Narrowed: less blood gets through', aneur:'Aneurysm: the wall is weak and bulges outward', dissect:'Dissection: blood has split the layers of the wall',
     clot:'Clot inside the vessel', clotA:'Clot blocking the artery', bleed:'Bleeding from the vessel', spasm:'Spasm: the vessel wall has clamped down', dil:'Widened vessel', comp:'Squeezed from the outside', compress:'Squeezed from the outside', rev:'Blood flows backward here'};
-  window.__WALKACT = {labels:() => { const X = window.__X3D, S0 = X && X.S, out = []; if (!S0 || !S0.les) return out; const seen = new Set();
+  window.__WALKACT = {labels:kind => { if (kind === 'cut') return window.CutStep ? window.CutStep.labels() : []; const X = window.__X3D, S0 = X && X.S, out = []; if (!S0 || !S0.les) return out; const seen = new Set();
     for (const l of S0.les) { const ob = S0.vk[l.v], say = l.say || (l.t === 'aneur' && /^(gsv|ssv|perfv)/.test(l.v) ? 'Varicose vein: stretched, its valves leak' : SAY[l.t]); if (!ob || !say || !ob.P || seen.has(l.v + l.t)) continue; seen.add(l.v + l.t);
       const c = Math.round((l.u || 0) * (ob.n - 1)), p = new X.THREE.Vector3(ob.P[c * 3], ob.P[c * 3 + 1], ob.P[c * 3 + 2]);
       out.push({name:ob.name || 'Vessel', say, col:/clot|occl/.test(l.t) ? '#b48aff' : '#ff6a5a', at:() => (ob.mesh ? ob.mesh.localToWorld(p.clone()) : p)}); }

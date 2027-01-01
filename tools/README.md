@@ -235,7 +235,7 @@ The bones simulator draws every treatment on the real model. Which file does wha
 
 ### The step "Cut through at the problem" (cutstep.js, 2026-12-31)
 
-Step by step in the bones, digestive and hormone simulators has a step after the cause that cuts the 3D body at the problem (the nerves simulator has its own in
+Step by step in the bones, digestive, hormone, kidney, vessels and reproductive simulators has a step after the cause that cuts the 3D body at the problem (the nerves simulator has its own in
 `nervous-system/stage3d.js`). `cutstep.js` (root) adds the step (`sy.k = 'cut'`), names up to seven parts that the plane crosses, copies the live 3D picture into the
 step box and writes the color key; each simulator's `ui.js` moves its own slice tool there in `cutHere()` and puts everything back in `uncut()` / `cutLeave()`.
 - Load `cutstep.js` before `ui.js`: the player can open before later files have arrived, and the step would be missing.
@@ -244,6 +244,23 @@ step box and writes the color key; each simulator's `ui.js` moves its own slice 
 - `window.__CUTCAP.empty` (1 trunk, 2 skull, 3 both): the space of organs that a model does not draw is hatched gray on the cut face, not painted as fat.
 - The names on the model come from `walkact.js` (`window.__WALKACT.labels(kind)`). On phones the 3D view is lifted to z-index 9990, so the label layer must sit above it.
 - Nerves: `POWER` in `nervous-system/cases.js` sets the painted power grades of 36 cases, so that they match the exam text of the case.
+- Muscles: the kidney, vessels and reproductive models have few muscles, so their cut faces would be mostly fat. `cutmuscle.js` loads the muscles of the bones
+  simulator once (`cutmuscle.json`, `cutmuscle.mpk`, 1.1 MB, all models share one body frame) and shows those that the plane crosses. Rebuild: `tools/cutmuscle/build.py`.
+- Kidney: `cutSpot` / `cutSay` in `renal/ui.js` (kidney, stone, graft, bladder or prostate). `cutcap.js` kind `kidney` paints capsule, cortex, pyramids and the fatty middle
+  open to the hilum; it needs a true face (one-sided material), two-sided kidneys stay a plain organ. A bluish second color means polycystic.
+- Vessels: `vascular/vsteps.js` has a player of its own (step `k: 'cut'`, `cutAt`, `cutZone`, `cutKey`). `vascular/cutlook.js` paints every vessel's face from the real
+  cross-section of its lesion (`lesions3d.js`: wall, plaque, clot, flap, blood) and draws the enlarged slice; those meshes carry `userData.nocap`. `S.cutThru` keeps the
+  body solid. No step where no vessel is damaged: neuro, anaph, air, sepsis, htn, cardio, tamp, tension.
+- Reproductive: `reproductive/cutview.js` (`plan`, `on`, `off`, `frame`), called by `timeline.js` for the stage with `cut3`. `plan(c)` takes the zone from the first highlighted
+  part (`hl`): down the middle, pregnancy, across, liver, breast, testes, penis, vulva; `OWN` overrides zone, part, plane and name for a case, `TXT` says what to look for.
+  For the moment of the cut `solid()` makes every material opaque and one-sided, closes open shapes, pushes the skin out over a pregnant womb (`bulge`), fills the womb
+  with fluid or blood (`room`), packs a molar pregnancy with sacs, seats the breast on the chest; `loose()` puts all of it back. Findings get their color from their name
+  (`FIND`). No step: ppsych, pnd, pdph, contramig, magtox.
+- `cutcap.js` hooks for these: `userData.nocap` (the simulator paints this face), `userData.capHole` (a box in which the face is left out), `userData.capV` (order of painting: small
+  = on top), `CutCap.forget(mesh)` after a part changed its color or shape.
+- `cutstep.js` marks: `[name, point, mesh, reach, 1]` puts the name on the cut face of that mesh, and the 1 keeps other names out of it; `hid(point)` drops names behind something.
+- `reproductive/babyback.js` lays a smooth sheet over the back of the baby model, which was made of separate rings with slits.
+- Check every case: no-op `renderer.render` first, then 145 cases take under a minute in four pages; compare layers, materials, shapes and outlines before and after.
 
 ### Cut faces of the slice tools (cutcap.js, 2026-12-30)
 

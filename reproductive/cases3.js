@@ -225,7 +225,7 @@ export const MORE3 = [
   {id:'malebc', g:'Breast', sex:'M', n:'Male breast cancer', sum:'Hard, painless lump behind the nipple in a 67-year-old man.',
     story:'67-year-old man with a hard, painless lump just behind and to one side of the left nipple, noticed 2 months ago. The nipple is slightly pulled in. His sister had breast cancer at 45. A firm lymph node in the left axilla.',
     v:v({}), g2:{},
-    ov:[{t:'mass', at:[11.6, 121.0, 22.0], r:[0.95, 0.85, 0.7], col:0xf0e8d0, n:'Hard eccentric breast cancer'}, {t:'mass', at:[16.5, 126.5, 15.0], r:0.55, col:0xd8c8a8, n:'Axillary lymph node'}],
+    ov:[{t:'mass', at:[11.6, 121.0, 20.8], r:[0.95, 0.85, 0.7], col:0xf0e8d0, n:'Hard eccentric breast cancer'}, {t:'mass', at:[16.5, 126.5, 15.0], r:0.55, col:0xd8c8a8, n:'Axillary lymph node'}],
     hl:[], ctx:['FMA79979', 'FMA79980', 'FMA45874', 'FMA45875'], view:'pelvis',
     find:['Hard, painless, eccentric lump (gynecomastia is central, rubbery and tender), nipple retraction, discharge, skin tethering', 'About 1% of breast cancers; most are hormone receptor positive', 'Risk: BRCA2 mutation, Klinefelter syndrome, estrogen exposure, radiation, family history'],
     dx:['Mammogram and ultrasound, core needle biopsy; genetic testing (BRCA2) for every man with breast cancer'],

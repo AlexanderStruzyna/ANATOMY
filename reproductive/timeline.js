@@ -13,6 +13,7 @@ import {TL2} from './tlrep2.js?v=977';
 import {TL3} from './tlrep3.js?v=977';
 import {TX} from './tx.js?v=977';
 import * as FX from './stepfx.js?v=977';
+import * as CUT from './cutview.js?v=977';
 const {S} = C;
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, ch => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'})[ch]);
@@ -139,11 +140,16 @@ function partName(id) { return S.byId[id]?.n || S.lineK[id]?.n || {gravid:'Uteru
 
 export function initTimeline(ui) { UI = ui; UI.tlStop = stop; UI.tlStart = start; }
 export function hasTL(id) { return !!ALL[id]; }
-function stop() { clearInterval(playT); playT = 0; cur = null; FX.clear(); bar(false); }
+// the stage "Cut through at the problem" (cutview.js) comes right after the picture of the illness is complete
+function withCut(tl, c) {
+  const p = CUT.plan(c), st = tl.st.slice(); if (!p) return tl; let i = st.findIndex(s => !s.br && (s.k ?? 1) >= 1); if (i < 0) i = st.map(s => !s.br).lastIndexOf(true); if (i < 0) return tl; const s = st[i];
+  const x = {t:'Cut open', h:'Cut through at the problem', d:p.d, key:p.key, k:s.k, v:s.v, fx:[], cut3:true, kind:'cut'}; for (const q of ['preg', 'ov', 'add', 'nob', 'fhr']) if (q in s) x[q] = s[q]; st.splice(i + 1, 0, x); return {...tl, st};
+}
+function stop() { CUT.off(UI); clearInterval(playT); playT = 0; cur = null; FX.clear(); bar(false); }
 
 export function render(c) {
   const box = $('#tlbox'); if (!box) return; stop();
-  const tl = ALL[c.id] || autoTL(c);
+  const tl = withCut(ALL[c.id] || autoTL(c), c);
   cur = {c, tl, br:'t', i:-1};
   const hasBr = tl.st.some(s => s.br);
   box.innerHTML = `<div class="tl"><div class="tlhd"><b>🎬 Step by step: what happens, then what that causes</b><span class="small"> ${tl.st.filter(s => !s.br).length} stages${hasBr ? ', then two endings' : ''}. At each step the model animates (blood flow, instruments, medicines arriving, contractions), and the monitor and labs change.</span></div>
@@ -170,7 +176,7 @@ function pause() { clearInterval(playT); playT = 0; syncPlay(); }
 function syncPlay() { const b = $('#tlPlay'); if (b) b.textContent = playT ? '⏸ Pause' : '▶ Auto'; const p = document.querySelector('#tlbar [data-a=play]'); if (p) { p.textContent = playT ? '⏸' : '⏯'; p.setAttribute('aria-pressed', !!playT); } }
 
 function go(i) {
-  if (!cur) return; const st = stages(); i = Math.max(0, Math.min(st.length - 1, i)); const prevI = cur.i; if (prevI < 0) UI.look?.(''); cur.i = i; const s = st[i], c = cur.c;
+  if (!cur) return; const st = stages(); i = Math.max(0, Math.min(st.length - 1, i)); const prevI = cur.i; if (prevI < 0) UI.look?.(''); cur.i = i; const s = st[i], c = cur.c; if (CUT.is()) { CUT.off(UI); UI.caseView?.(c); }
   // pregnancy state: the case's own, with the stage's changes on top (null = not pregnant at this point)
   if ('preg' in s) C.setPreg(s.preg === null ? null : {...(c.preg || {}), ...s.preg}); else C.setPreg(c.preg ? {...c.preg} : null);
   // findings: scale bleeding and flows with k; hide all at k = 0
@@ -184,27 +190,28 @@ function go(i) {
   for (const o of s.add || []) C.addOverlay(o);
   if (S.cut) C.setCut(S.cut);
   // grow or shrink the findings smoothly from where the last step left them
-  FX.easeOverlays(prevI < 0 ? 0 : lastK, k); lastK = k;
+  FX.easeOverlays(s.cut3 ? k : prevI < 0 ? 0 : lastK, k); lastK = k;      // (the cut is laid through the finding at its full size)
   UI.setLabels?.(c.hl || []);
   // treatment stages with no vitals written move the monitor toward the case's recovery values as the findings settle
   UI.vit = {...NORMAL, ...(s.v || (s.br === 't' ? mid(c.v, {...NORMAL, ...(c.g2 || {})}, Math.min(1, Math.max(0.25, 1 - k))) : c.v))}; UI.vitNow = null;
   UI.fhr = s.fhr !== undefined ? s.fhr : (C.pregInfo() && S.preg && !S.preg.pp && S.preg.week >= 24 ? (k >= 0.9 ? c.fhr || 'normal' : 'normal') : null);
   if (s.cam === 'case') UI.caseView?.(c); else if (s.cam) C.view(s.cam);
+  if (s.cut3) CUT.on(c, UI);
   FX.play(s.fx || autoFx(s, c));
   const nxt = st[i + 1];
-  $('#tlCard').innerHTML = `<div class="tlh"><span class="tlt ${s.br || ''}">${esc(s.t)}</span> <b>${esc(s.h)}</b></div><p>${esc(s.d)}</p>
+  $('#tlCard').innerHTML = `<div class="tlh"><span class="tlt ${s.br || ''}">${esc(s.t)}</span> <b>${esc(s.h)}</b></div><p>${esc(s.d)}</p>${s.key && window.CutStep ? `<p class="small">${window.CutStep.key(s.key)}</p>` : ''}
     ${s.w ? `<p class="small">👁 Watch: ${esc(s.w)}</p>` : ''}
     <div class="kv"><div><b>${UI.vit.hr}</b><span>HR</span></div><div><b>${UI.vit.sbp}/${UI.vit.dbp}</b><span>BP</span></div><div><b>${UI.vit.spo2}%</b><span>SpO₂</span></div><div><b>${UI.vit.rr}</b><span>RR</span></div><div><b>${(+UI.vit.t).toFixed(1)}</b><span>Temp</span></div></div>
     ${s.lab ? `<table class="hd">${Object.entries(s.lab).map(([a, b]) => `<tr><td>${esc(a)}</td><td>${esc(b)}</td></tr>`).join('')}</table>` : ''}
     ${nxt ? `<p class="small" style="margin-top:6px">Next: <b>${esc(nxt.h)}</b> (${esc(nxt.t)})</p>` : `<p class="small" style="margin-top:6px">End of this path.${cur.tl.st.some(x => x.br) ? ' Switch the ending above to compare.' : ''}</p>`}`;
   $('#tlNext').textContent = nxt ? 'Next ▶' : 'Done'; $('#tlPrev').disabled = i === 0;
   chips();
-  bar(true, s, i, st.length);
+  bar(true, s, i, st.length); if (s.cut3) CUT.frame();
 }
 
 // ---------- the floating step bar over the model ----------
 function sceneFor(c, s) {
-  if (!window.CellView) return null; const txt = c.n + ' ' + (c.sum || '') + ' ' + s.h + ' ' + s.d;
+  if (!window.CellView || s.cut3) return null; const txt = c.n + ' ' + (c.sum || '') + ' ' + s.h + ' ' + s.d;
   if (s.cell) return s.cell;
   if (c.id === 'ec' || c.id === 'contramig') return 'contra';
   let best = null, bn = 0; for (const sc of CellView.scenes()) { if (!sc.kw || sc.own) continue; const m = txt.match(new RegExp(sc.kw.source, 'gi')); if (m && m.length > bn) { bn = m.length; best = sc.id; } }
@@ -221,13 +228,13 @@ function bar(on, s, i, n) {
     b.innerHTML = `<div class="tbh"><span class="tbg" title="Drag to move">⠿</span><span class="tbt"></span><span class="tbsp"></span>
       <button class="btn sm" data-a="prev" aria-label="Back one step">◀</button><button class="btn sm go" data-a="next" aria-label="Next step">Next ▶</button><button class="btn sm" data-a="play" aria-label="Play the steps automatically">⏯</button>
       <button class="btn sm" data-a="cell" aria-label="Close-up of the cells">🔬</button><button class="btn sm" data-a="min" aria-label="Fold the step text">–</button><button class="btn sm" data-a="x" aria-label="Close the step bar">✕</button></div>
-      <div class="tbb"><div class="tbbr"></div><b class="tbhd"></b><p class="tbd"></p><p class="tbw small"></p></div>`;
+      <div class="tbb"><div class="tbbr"></div><b class="tbhd"></b><p class="tbd"></p><p class="tbk small"></p><p class="tbw small"></p></div>`;
     $('#stage').appendChild(b);
     b.querySelector('[data-a=prev]').onclick = () => { if (!cur) return; pause(); go(Math.max(0, cur.i - 1)); };
     b.querySelector('[data-a=next]').onclick = () => { if (!cur) return; pause(); if (cur.i >= stages().length - 1) return stop(); go(cur.i + 1); };
     b.querySelector('[data-a=play]').onclick = () => { if (!cur) return; playT ? pause() : play(); };
-    b.querySelector('[data-a=min]').onclick = () => { b.classList.toggle('min'); b.querySelector('[data-a=min]').textContent = b.classList.contains('min') ? '+' : '–'; };
-    b.querySelector('[data-a=x]').onclick = () => { try { window.CWSPLIT && window.CWSPLIT.unpin('pin'); } catch (e) {} pause(); FX.clear(); b.classList.remove('on'); document.body.classList.remove('tlon'); cellOff(); };
+    b.querySelector('[data-a=min]').onclick = () => { b.classList.toggle('min'); b.querySelector('[data-a=min]').textContent = b.classList.contains('min') ? '+' : '–'; CUT.frame(); };
+    b.querySelector('[data-a=x]').onclick = () => { try { window.CWSPLIT && window.CWSPLIT.unpin('pin'); } catch (e) {} pause(); if (CUT.is()) { CUT.off(UI); UI.caseView?.(cur.c); } FX.clear(); b.classList.remove('on'); document.body.classList.remove('tlon'); cellOff(); };
     b.querySelector('[data-a=cell]').onclick = () => { const id = b.dataset.cell; if (id && window.CellView) CellView.open(id); };
     // drag by the header (mouse and touch); size by the corner (CSS resize)
     const hd = b.querySelector('.tbh'); let sx, sy, ox, oy, dr = false;
@@ -238,7 +245,8 @@ function bar(on, s, i, n) {
   b.classList.add('on'); /* phones held upright: the 3D stays at the top of the screen with this bar right under it */ try { const SP = window.CWSPLIT; if (SP && SP.phone() && !SP.off) SP.pin(b, {h: 44}); } catch (e) {};
   b.querySelector('.tbt').innerHTML = `<b>${i + 1}/${n}</b> <span class="tlt ${s.br || ''}">${esc(s.t)}</span>`;
   b.querySelector('.tbhd').textContent = s.h;
-  b.querySelector('.tbd').textContent = innerWidth > 740 ? s.d : sentences(s.d).slice(0, 2).join(' ');   // in its own column (tidyall.js) there is room for the whole text
+  b.querySelector('.tbd').textContent = innerWidth > 740 ? s.d : sentences(s.d).slice(0, s.cut3 ? 3 : 2).join(' ');   // in its own column (tidyall.js) there is room for the whole text
+  b.querySelector('.tbk').innerHTML = s.key && window.CutStep ? window.CutStep.key(s.key) : '';
   b.querySelector('.tbw').textContent = s.w ? '👁 ' + s.w : '';
   const hasBr = cur.tl.st.some(x => x.br) && s.br;
   b.querySelector('.tbbr').innerHTML = hasBr ? `<span class="seg"><button class="btn sm" data-br="t" aria-pressed="${cur.br === 't'}">With treatment</button><button class="btn sm" data-br="u" aria-pressed="${cur.br === 'u'}">If untreated</button></span>` : '';
