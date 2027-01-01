@@ -782,3 +782,22 @@ No clinician has reviewed these pages. Points without a source that was read:
 - "Below 130/80 mmHg" and LDL below 55: guidelines. HbA1c is not given in his record.
 - The page on fairness (Black and white people after a bypass) should be read by somebody who knows the subject well. Tone and choice of words are ours.
 - The mailbox plan for the first weeks, the sentences for the family and the handover are our own wording.
+
+## heart:prinz (pastry chef, 49, a heart artery that cramps at night), PR 734, 2027-01-01
+- Body surface 1.69 m² from 163 cm and 63 kg. From it 4.4 liters a minute in pain and 4.9 after nitroglycerin, 64 mL a beat.
+- Her PAOP of 12 mmHg and CI of 2.6 in pain come from the simulator. A catheter in the lung artery would not be placed in such an attack.
+- "The opening that is left: 0.25% of the area" is arithmetic for a round opening.
+- Rho-kinase with a clock of its own: review of 2023 (Japanese groups). Much of it was shown in pigs and in white blood cells of patients.
+- The treadmill numbers (13 of 13 and 2 of 13) and the numbers on propranolol come from the group of Yasue, 1979 and 1983. Small groups.
+- In the United States the JCSA score is rarely used. It was made in Japan, mostly in men (1,090 of 1,429). Median follow-up 32 months.
+- The US guideline of 2023 was read in its official slide set (diagnostic signs, calcium blocker first, nitrate second).
+- "The hour counts": the time to the highest level (10 to 14 hours) is from the US label of one capsule. That evening dosing prevents more attacks than morning dosing has not been tested in a trial that we know.
+- "Stopping at the earliest after a year without attacks, slowly, with an EKG worn at home" is our summary of two studies from the 1980s. The review of 2023 advises to go on without a limit.
+- Aspirin in the first minutes although a cramp is likely: because a clot cannot be excluded. High doses of aspirin can make a cramp worse, which the lesson does not say.
+- "A second tablet of nitroglycerin if the systolic pressure is above 100 mmHg": a teaching aid.
+- "If an attack lasts longer than 15 minutes, or several in one night: hospital" is our own limit. The lesson says 911 after five minutes without relief.
+- Stopping calcium blockers and nitrates before the acetylcholine test: practice in the laboratories, no source on that page.
+- Rimegepant with diltiazem: no second dose within 48 hours, and a warning about Raynaud phenomenon, both from the US label. Diltiazem counts as a moderate inhibitor of CYP3A4. Taking it every other day to prevent migraine is not discussed.
+- Nicotine patches "only after asking, but better than a pack": our judgment, no study in people with this disease.
+- Ancestry: the disease is found more often in Japan. The lesson does not mention it, to avoid the thought that it is a disease of one group. Her record says Japanese American.
+- White fingers and calcium blockers: most of the 38 trials tested nifedipine, not diltiazem.

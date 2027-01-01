@@ -1868,3 +1868,33 @@ posdelir21 | Who becomes confused after heart surgery, 13,286 people (2021) | ht
 smartst18 | SMART trial, rules after a cut breastbone (2018) | https://pubmed.ncbi.nlm.nih.gov/29602750/
 hiber06 | Sleeping heart muscle before and after new blood (2006) | https://pubmed.ncbi.nlm.nih.gov/16516079/
 cabgrace26 | Black and white people after bypass surgery in the US, 1.16 million stays (2026) | https://pubmed.ncbi.nlm.nih.gov/41935862/
+yasuewalk79 | Treadmill in the morning and in the afternoon, 13 people with variant angina (1979) | https://pubmed.ncbi.nlm.nih.gov/428106/
+spasmtone83 | Cramp of the heart arteries, a review (1983) | https://pubmed.ncbi.nlm.nih.gov/6339104/
+migrspasm00 | Migraine and white fingers in 100 people with vasospastic angina (2000) | https://pubmed.ncbi.nlm.nih.gov/10783043/
+spasmmech23 | How a heart artery cramps, a review (2023) | https://pubmed.ncbi.nlm.nih.gov/37456775/
+spasmfaint86 | Fainting and dangerous rhythms in 254 people with coronary spasm (1986) | https://pubmed.ncbi.nlm.nih.gov/3756600/
+spasmbreath97 | Fast breathing as a test for coronary spasm (1997) | https://pubmed.ncbi.nlm.nih.gov/9294979/
+fucardio20 | 5-fluorouracil and the heart, a review (2020) | https://pubmed.ncbi.nlm.nih.gov/32266582/
+spasmsmoke93 | Smoking as a risk for coronary spasm, 351 people (Circulation 1993) | https://pubmed.ncbi.nlm.nih.gov/8419026/
+spasmtrip07 | Sumatriptan in the heart artery, 9 people (2007) | https://pubmed.ncbi.nlm.nih.gov/16890312/
+spasminf21 | Heart attacks caused by a cramp, 991 people (2021) | https://pubmed.ncbi.nlm.nih.gov/34213596/
+spasmclot89 | Clotting in the blood during attacks of variant angina (Circulation 1989) | https://pubmed.ncbi.nlm.nih.gov/2532074/
+spasmcare23 | Treatment of coronary artery spasm, a review (2023) | https://pubmed.ncbi.nlm.nih.gov/37456765/
+cormica18 | CorMicA trial, testing smooth heart arteries (2018) | https://pubmed.ncbi.nlm.nih.gov/30266608/
+achsafe16 | Problems during tests that provoke a spasm, a review (2016) | https://pubmed.ncbi.nlm.nih.gov/27234219/
+nlcft25 | Coronary function testing in the Netherlands, 1,207 people (JAMA Cardiol 2025) | https://pubmed.ncbi.nlm.nih.gov/39969865/
+spasmcca95 | Calcium blockers in variant angina, a review (1995) | https://pubmed.ncbi.nlm.nih.gov/7489536/
+spasmscore13 | A risk score for vasospastic angina, 1,429 people in Japan (2013) | https://pubmed.ncbi.nlm.nih.gov/23916938/
+spasmwomen13 | Women and men with vasospastic angina in Japan (2013) | https://pubmed.ncbi.nlm.nih.gov/23363662/
+diltlab24 | Diltiazem extended-release capsules, US label | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a66ad880-cdab-435a-a6f2-574cfdfd1ac3
+spasmremit83 | Variant angina can become quiet, 100 people (1983) | https://pubmed.ncbi.nlm.nih.gov/6863757/
+spasmrebound84 | Spasm after surgery when the calcium blocker was stopped (1984) | https://pubmed.ncbi.nlm.nih.gov/6732337/
+spasmquit94 | Stopping to smoke with variant angina, 37 people (1994) | https://pubmed.ncbi.nlm.nih.gov/8045660/
+gepants26 | How gepants work against migraine, a review (Headache 2026) | https://pubmed.ncbi.nlm.nih.gov/42265882/
+rimetriptan25 | Rimegepant for people who cannot take triptans, 585 people (2025) | https://pubmed.ncbi.nlm.nih.gov/41255093/
+nurteclab26 | Rimegepant, US label | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9ef08e09-1098-35cc-e053-2a95a90a3e1d
+spasmmag89 | Magnesium against attacks of variant angina, 20 people (Circulation 1989) | https://pubmed.ncbi.nlm.nih.gov/2917390/
+spasmasa16 | Aspirin in vasospastic angina, 777 people (2016) | https://pubmed.ncbi.nlm.nih.gov/27400315/
+spasmnitro15 | Long-acting nitrates in vasospastic angina, 1,429 people (Eur Heart J 2015) | https://pubmed.ncbi.nlm.nih.gov/25189599/
+raynaudccb17 | Calcium blockers for white fingers, 38 trials (Cochrane 2017) | https://pubmed.ncbi.nlm.nih.gov/29237099/
+spasmclock84 | The daily clock of variant angina, 13 people (1984) | https://pubmed.ncbi.nlm.nih.gov/6741840/
