@@ -45,7 +45,7 @@
     mob2: [fib('scar', {l1: 'Scar in the wiring below the AV node'}), lad('mob2')],
     endocarditis: [bio('valve', {off: 1}), ['embol8', {k: 'lungs', septic: 1}], valve('hole')],
     hypothermia: [e('normal', 'cold', DEG(98.6, 92)), e('cold', 'osborn', DEG(92, 85)), vf(0, 4, {say: 'Below about 82 °F a bump or a rough move can start VF'})],
-    digoxin: [e('normal', 'dig'), lad('bidir'), level([[0, .15], [.15, .55], [.4, .8], [1, .95]], [[0, 'Dose'], [.5, '6 h'], [1, '12 h']], {y: 'Potassium in the blood (sketch)', zone: .7, zn: 'Danger', hr: 34, note: 'The Na/K pumps are blocked, so potassium stays outside the cells'})],
+    digoxin: [e('normal', 'dig'), lad('wenckpvc'), level([[0, .15], [.15, .55], [.4, .8], [1, .95]], [[0, 'Dose'], [.5, '6 h'], [1, '12 h']], {y: 'Potassium in the blood (sketch)', zone: .7, zn: 'Danger', hr: 34, note: 'The Na/K pumps are blocked, so potassium stays outside the cells'})],
     pah: [art('pah'), ['sept8', {k: 'pe', say: 'The right side is full and tight: the left cannot fill'}]],
     cpb: [level([[0, .02], [.1, .95], [.6, .85], [.72, .8], [.8, .1], [1, .04]], [[0, 'Start'], [.4, 'On bypass'], [.8, 'Protamine']], {y: 'Heparin effect (sketch)', beads: 0, weak: 0, hr: 78, say: 'No clots in the circuit', note: 'ACT over 400 to 480 seconds before the pump starts'}), ['pumpc8', {k: 'still'}], ['pumpc8', {k: 'off'}]],
     cabg: [['drain8', {k: 'bleed'}], ['laa8', {k: 'stasis'}], ['plaque8', {k: 'graft'}]],
