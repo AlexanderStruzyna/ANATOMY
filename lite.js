@@ -19,7 +19,7 @@
   var W = window, now = function () { return performance.now(); };
   function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function put(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
-  var SOFT = /swiftshader|llvmpipe|softpipe|software|basic render/i, DAY = 864e5, SLOW = 'anat.gfx.slow2';
+  var SOFT = /swiftshader|llvmpipe|softpipe|software|basic render/i, DAY = 864e5, SLOW = 'anat.gfx.slow3';
   var pref = get('anat.gfx') || 'auto', coarse = false; try { coarse = matchMedia('(pointer: coarse)').matches; } catch (e) {}
   // which graphics does this browser use? asked once per tab
   function gpu() {
@@ -210,7 +210,7 @@
   }
   function attach(r) {
     if (!r || r.__lite || !r.render || !r.domElement) return;
-    var st = r.__lite = {r: r, want: r.getPixelRatio(), at: 1, q: soft ? 3 : 0, qi: soft ? 1 : 0, h: false, up: 0, dn: 0, drew: -1e9, moved: -1e9, hash: -1e9, t: -1e9, sig: 0, clock: 0, same: 0, pix: 0, check: false, sub: 0, n: 0, calls: 0, single: true, force: true, sizes: '', slowN: 0, seen: 0};
+    var st = r.__lite = {r: r, want: r.getPixelRatio(), at: 1, q: soft ? 3 : 0, qi: soft ? 1 : 0, h: false, up: 0, dn: 0, drew: -1e9, moved: -1e9, hash: -1e9, t: -1e9, sig: 0, clock: 0, same: 0, pix: 0, check: false, sub: 0, n: 0, calls: 0, single: true, force: true, sizes: '', slowN: 0, seen: 0, js: 0, fin: -1e9, news: now(), sum: 0, must: false, probe: false, line: false, lt: 0};
     ALL.push(st); var _r = st._r = r.render, _s = r.setSize, _c = r.clear; st._pr = r.setPixelRatio;
     r.setPixelRatio = function (v) { if (!on || st.own) return st._pr.apply(r, arguments); if (v === undefined) return; if (Math.abs(v - st.want) < 0.01 && st.n) return; st.want = v; st.force = true; st.own = true; st._pr.call(r, v * (st.n ? st.at : 1)); st.own = false; };
     r.setSize = function (w, h, css) {
@@ -223,7 +223,10 @@
       if (st.skip) { st.skip = false; try { return _r.apply(r, arguments); } finally { st.skip = true; } }
       if (!r.domElement.isConnected || r.getRenderTarget()) return _r.apply(r, arguments); if (unseen(st)) { if (!st.away) st.away = [sc, cam]; return; } eye(st, cam);
       if (!on) {
-        watch(st); if (!st.open) { st.open = true; st.last = [sc, cam]; st.t = now(); st.go = prep(st, sc, cam); if (st.go) st.n++; Promise.resolve().then(function () { st.open = false; }); }
+        if (!st.open) {
+          st.open = true; st.last = [sc, cam]; var b0 = st.t = now(); st.go = !st.probe && !(starting(st, b0) && rests(st, b0)) && prep(st, sc, cam); st.must = false; if (st.go) { st.n++; st.miss = false; watch(st); } else late(st);
+          Promise.resolve().then(function () { st.open = false; if (!st.go) return; st.fin = now(); st.js = st.js ? st.js * 0.7 + (st.fin - b0) * 0.3 : st.fin - b0; });
+        }
         return st.go ? paint(st, arguments) : undefined;
       }
       var go = ask(st, sc, cam); st.calls++;
@@ -240,12 +243,38 @@
   // A browser may also hand out few pictures by its own choice (a window behind others, a side panel that is not in front, about
   // one a second then). A card that is really slow is busy for most of the time between two pictures; otherwise nothing is wrong
   // with it. (2026-12-28: a fast Mac had been put in light mode that way; the mark got a new name so that such old ones are void.)
+  // (2027-01-01: computers with a slow processor but a sound graphics card were put in light mode 13 s after opening, which then built
+  // every surface anew. The time of a picture now starts when the program has handed it over, a program that takes long
+  // itself to put the picture together does not count, and nothing is judged while the simulator is still starting. Where real3d.js draws, it first makes the moving
+  // picture smaller and keeps the full look (its section 14), so light mode is only for what stays slow even then. New mark again.)
   var last = 0, mean = 16, t0 = now();
   function watch(st) {
-    if (pref !== 'auto' || coarse || document.hidden) { last = 0; return; }
+    if (coarse || document.hidden || W.__boot) { last = 0; return; }
     var t = now(); if (last && t - last > 1 && t - last < 1500) mean = mean * 0.9 + (t - last) * 0.1; last = t;
-    if (t - t0 < 9000 || t - st.seen < 400 || mean < 50 || !document.hasFocus()) { if (mean < 40) st.slowN = 0; return; }
-    st.seen = t; Promise.resolve().then(function () { fence(st, t, function (ms) { if (ms > 60 && ms > mean * 0.45) { if (++st.slowN >= 8) { put(SLOW, Date.now()); start(); } } else st.slowN = 0; }); });
+    if (mean < 40) { st.slowN = 0; st.line = false; return; }
+    var ask = t - st.seen >= 400; if (!ask && !st.line) return; if (ask) st.seen = t;
+    var judge = ask && pref === 'auto' && mean >= 50 && t - t0 > 9000 && t - st.news > 3000 && document.hasFocus();
+    // real3d.js makes a moving picture smaller by itself. With it: slow is over 80 ms in its smallest picture, or over 300 at rest
+    var top = t - (st.r.__r3dPace || -1e9) > 1500 ? 60 : hand() && st.r.__r3dLow ? 80 : 300;
+    // One picture at a time: pictures waiting in line behind a slow chip hold the page, follow the hand late and come in uneven pairs.
+    st.probe = true;
+    Promise.resolve().then(function () { fence(st, now(), function (ms) {
+      var chip = st.js < mean * 0.35; st.probe = false; st.line = chip && ms > 25; if (!judge) return;      // chip: the program had its share of the picture ready quickly, so it is not the processor that is slow
+      if (chip && ms > top && ms > mean * 0.45) { if (++st.slowN >= 8) { put(SLOW, Date.now()); start(); } } else st.slowN = 0;
+    }); });
+  }
+  // ---- 9. while a simulator is starting, drawing must not hold the rest back (every device). Until the many parts are bundled, one picture
+  // takes a slow processor 50 to 150 ms. Drawn without a pause, they left nothing for the work that is still to be done: bundling,
+  // simpler shapes, pictures of the tissues, menus. So for as long as new things keep arriving, a picture that took long is followed by
+  // a rest of one and a half times its length, unless a hand is moving the model. Quick devices never rest.
+  // (The brain sets __boot while it starts and spaces its pictures itself.)
+  function starting(st, t) {
+    if (t - t0 > 30000 || W.__boot) return false; var i = st.r.info, s = i.memory.geometries + i.memory.textures * 1e4 + (i.programs ? i.programs.length : 0) * 1e7;
+    if (s !== st.sum) { st.sum = s; st.news = t; } return t - st.news < 2500;
+  }
+  function rests(st, t) { return st.n > 2 && !st.must && st.js > 12 && t - st.fin < Math.min(350, st.js * 1.5) && !hand(); }
+  function late(st) {                  // views that only draw on demand get the picture that was left out
+    st.miss = true; if (st.lt) return; st.lt = setTimeout(function () { st.lt = 0; if (st.miss && !on && st.last && !document.hidden && st.r.domElement.isConnected) { if (now() - st.t > 90) st.r.render(st.last[0], st.last[1]); if (st.miss) late(st); } }, now() - st.news < 2500 ? 500 : 120);
   }
   function start() { if (on) return; on = true; look(); ALL.forEach(function (s) { s.want = Math.max(s.want, s.r.getPixelRatio()); s.force = true; }); }
   function look() { document.documentElement.classList.toggle('lite', on); }
@@ -318,5 +347,5 @@
   var L = W.__lite = {drawn: 0, moving: moving, size: size, get on() { return on; }, soft: soft, gpu: name, pref: pref, all: ALL, start: start,
     ready: function (r, sc, cam) { return !r.__lite || prep(r.__lite, sc, cam); },   // for one-off pictures: false = ask again next frame
     unseen: function (r) { return !!r.__lite && unseen(r.__lite); },              // hidden behind the picture of a lesson: nothing to prepare
-    ok: function (r) { return !on || !r.__lite || !r.domElement.isConnected ? true : ask(r.__lite); }};
+    ok: function (r) { var s = r.__lite; if (!s || !r.domElement.isConnected) return true; if (on) return ask(s); if (s.open) return s.go; return s.must = true; }};
 })();

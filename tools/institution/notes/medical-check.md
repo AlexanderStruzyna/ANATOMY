@@ -852,3 +852,16 @@ No clinician has reviewed these pages. Points without a source that was read:
 - Driving after four to six weeks, flying after about two weeks, the two flights of stairs, work after six to twelve weeks: common advice, no source on the page.
 - The rule to keep the arms in the tube: reviews of small studies. Some hospitals still teach the strict rules.
 - LDL cholesterol goal below 55 mg/dL: 2026 dyslipidemia guideline, as in the other lessons.
+
+## heart:cshock (64-year-old man, restaurant owner, a front-wall heart attack for almost a day, in shock), PR 745, 2027-01-01
+- Height, weight and body surface (5 ft 10 in, 168 lb, 1.94 m²) are ours. Flow, filling pressures and the numbers after each device come from the simulator.
+- Stage C on arrival by the 2026 SCAI definition, stage D if the first steps do not help. The simulator's own card says "C to D".
+- Carbon dioxide of 39 mmHg is worked out from his pH 7.21 and bicarbonate 15. For this pH it is too high (he does not breathe enough to make up for the acid). Is the wording right?
+- The breathing tube is described as a team decision. Order of tube, pump and stent?
+- Norepinephrine from 0.05 mcg/kg/min and dobutamine 5 mcg/kg/min have no source of their own in the lesson. Mean arterial pressure (MAP) goal of 65 mmHg for him?
+- The US labels of dobutamine and milrinone say that data in acute heart attacks are missing. Is our sentence about this fair?
+- A microaxial pump in him: the trial excluded people who were unconscious after an arrest. He fits. Limits for cardiac power (0.6 W) and the pulmonary artery pulsatility index (0.9) are from older groups.
+- Later days (dialysis, third day, the walk home) are written as "Suppose that ..." and are not part of his story in the simulator.
+- Follow-up: ejection fraction again after 40 days, the weight rule of 3 pounds in a day or 5 in a week, head raised and legs kept level while the pump lies in the groin. Please check.
+- Ticagrelor crushed through a tube or cangrelor while he cannot swallow: is this the usual choice?
+
