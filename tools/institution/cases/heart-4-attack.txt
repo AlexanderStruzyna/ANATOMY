@@ -2929,7 +2929,7 @@ At this point many people have been sent home with the sentence "Your arteries a
 num: 151 of 391 | people whose chest pain seemed to come from the heart had no narrow place in the pictures | They were the ones in a trial from Scotland who were then tested further, and many of them had a cramp or a problem of the smallest vessels | cormica18
 err: "Coronary arteries normal" is the last line of her record | The next person who reads it will stop thinking of her heart | Write instead: "No narrow place. ST rise of 3 mm during pain on this date. Cramp of the artery suspected"
 
-## A drop of acetylcholine | heart/nightcramp/5=Her angiogram
+## A drop of acetylcholine | heart/nightcramp/6=Her angiogram
 There is a test that asks the artery directly. Acetylcholine is a messenger that her own nerves use. In a healthy artery it makes the lining send nitric oxide, and the artery becomes wider. Where the lining is ill, the messenger reaches the muscle first and orders it to tighten.
 In her the picture changes within a minute. At the spot with the flat plaque the artery shrinks by 95%, she says "That is it, that is my pain", and the ST line rises. Nitroglycerin is given into the artery, and it opens.
 how: Calcium blockers and long-acting nitrates are stopped before the test if her doctor agrees, because they would hide the cramp ; A thin pacing wire can be placed beforehand, because the same messenger slows the heart ; Acetylcholine is given in small, rising steps, and the EKG runs all the time ; After each step a picture is taken, and she is asked what she feels ; Nitroglycerin is ready in the syringe before the first drop is given
@@ -2978,7 +2978,7 @@ tip: Say it in one sentence that she can repeat at work: "One of my heart arteri
 - A mask for sleeping gas, so that he does not notice anything until the test is over || He has to stay awake, because his words "this is my pain" are part of the result.
 
 # Quiet nights
-## The capsule belongs to the evening | heart/nightcramp/6=Diltiazem in the gate
+## The capsule belongs to the evening | heart/nightcramp/5=Diltiazem in the gate
 Diltiazem sits in the small gates through which calcium streams into the muscle cells of the artery. Less calcium comes in, so the ring cannot tighten as hard. It is a shield and not a rescue: it does not end an attack quickly, but it prevents the next one.
 Her capsule releases the medicine slowly and reaches its highest level 10 to 14 hours after she has swallowed it [diltlab24]. That is why the hour counts.
 sum: Taken at nine in the evening | At four in the morning it is 7 hours old, and the level is still rising | It protects her when she needs it
