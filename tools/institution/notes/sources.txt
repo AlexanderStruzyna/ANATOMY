@@ -1363,3 +1363,30 @@ phonemag21 | The magnets in phones and watches, measured (Heart Rhythm 2021) | h
 appl24 | Electric cars, phones, watches and heart devices, ten studies (J Interv Card Electrophysiol 2024) | https://pubmed.ncbi.nlm.nih.gov/38443707/
 toolbsc00 | Distances for tools and devices, Boston Scientific guide | https://www.bostonscientific.com/content/dam/lifebeat-online/en/documents/BSC_Electromagnetic_Compatibility_Guide.pdf
 toolmic15 | Distances for tools, patient manual of a Medtronic pacemaker (FDA 2015) | https://www.accessdata.fda.gov/cdrh_docs/pdf15/p150033c.pdf
+watchaf22 | Fitbit Heart Study, a watch that warns of atrial fibrillation (Circulation 2022) | https://pubmed.ncbi.nlm.nih.gov/36148649/
+senseami80 | Two pacemakers that missed beats during a heart attack (Klin Wochenschr 1980) | https://pubmed.ncbi.nlm.nih.gov/7464009/
+pmvfib04 | Fibrillation started by a temporary pacemaker, two patients (BMJ 2004) | https://pubmed.ncbi.nlm.nih.gov/15155506/
+rcavf26 | A missed beat, a closing artery, a fibrillation (Ann Noninvasive Electrocardiol 2026) | https://pubmed.ncbi.nlm.nih.gov/41363079/
+savepace07 | SAVE PACe, fewer paced beats, less atrial fibrillation (N Engl J Med 2007) | https://pubmed.ncbi.nlm.nih.gov/17804844/
+sssaf23 | Sick sinus syndrome and atrial fibrillation, 35 studies (Int J Cardiol 2023) | https://pubmed.ncbi.nlm.nih.gov/37023861/
+watchmag26 | Watches with an EKG and the magnet mode, tested (J Am Heart Assoc 2026) | https://pubmed.ncbi.nlm.nih.gov/41404751/
+watchsafe21 | Watches and heart devices in 171 people (Europace 2021) | https://pubmed.ncbi.nlm.nih.gov/33038213/
+pmecg26 | How to read the EKG of a pacemaker in three steps (J Electrocardiol 2026) | https://pubmed.ncbi.nlm.nih.gov/42475968/
+pmpvc16 | A wide beat that a pacing wire missed (JA Clin Rep 2016) | https://pubmed.ncbi.nlm.nih.gov/29497660/
+tempvt26 | Blind spikes after heart surgery, three patients (J Cardiothorac Vasc Anesth 2026) | https://pubmed.ncbi.nlm.nih.gov/42624689/
+hemat22 | Bruises after 5,918 device operations in Denmark (J Arrhythm 2022) | https://pubmed.ncbi.nlm.nih.gov/36237873/
+perfmayo05 | Blood around the heart after 4,280 new pacemakers (Heart Rhythm 2005) | https://pubmed.ncbi.nlm.nih.gov/16171740/
+microperf26 | A tip just through the wall, and hiccups (JACC Case Rep 2026) | https://pubmed.ncbi.nlm.nih.gov/42684231/
+perfct17 | Which picture finds a wire through the wall? (Europace 2017) | https://pubmed.ncbi.nlm.nih.gov/27353321/
+perfct19 | X-ray, ultrasound and CT in 52 people (Eur Radiol 2019) | https://pubmed.ncbi.nlm.nih.gov/30019144/
+oxipara19 | The oxygen clip finds a pressed heart (Am J Cardiol 2019) | https://pubmed.ncbi.nlm.nih.gov/30477799/
+perfapex26 | Tip at the apex or elsewhere, 1,923 people (Pacing Clin Electrophysiol 2026) | https://pubmed.ncbi.nlm.nih.gov/41891149/
+perfout25 | Moving 38 wires that had gone through (J Cardiovasc Electrophysiol 2025) | https://pubmed.ncbi.nlm.nih.gov/40926290/
+perfrev25 | Perforation by a pacing wire, 153 people (Cardiology 2025) | https://pubmed.ncbi.nlm.nih.gov/41231723/
+perfech13 | An ultrasound 24 hours after 968 operations (Circ J 2013) | https://pubmed.ncbi.nlm.nih.gov/23269085/
+doacsac23 | Blood in the sac on a blood thinner, 11 people (Isr Med Assoc J 2023) | https://pubmed.ncbi.nlm.nih.gov/37381939/
+pccmeta21 | Clotting factors against a bleeding on apixaban (J Thromb Thrombolysis 2021) | https://pubmed.ncbi.nlm.nih.gov/34024021/
+steradr24 | Guideline on tired adrenal glands after steroids (Eur J Endocrinol 2024) | https://pubmed.ncbi.nlm.nih.gov/38714321/
+leadless21 | With or without a wire, 15,408 people on Medicare (JAMA Cardiol 2021) | https://pubmed.ncbi.nlm.nih.gov/34319383/
+thinback15 | When to start a blood thinner again, 17 people (Int Heart J 2015) | https://pubmed.ncbi.nlm.nih.gov/25503659/
+perfct07 | Wires through the wall that nobody noticed, 100 CTs (Pacing Clin Electrophysiol 2007) | https://pubmed.ncbi.nlm.nih.gov/17241311/
