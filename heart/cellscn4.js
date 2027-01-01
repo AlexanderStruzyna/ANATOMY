@@ -1044,4 +1044,152 @@ S.push({id: 'lymenode', sim: 'heart', lv: 'Tissue', title: 'From the tick to the
       : n === 3 ? [['P waves 69, pulse 52, beats narrow', am], ['Waits 0.32, 0.38, 0.42, then one is lost', rd], ['112/68, light-headed on the trail', am], ['Block at the node, so atropine can help', wt]]
       : [['A P before every beat again: 72 a minute', g1], ['118/70, cardiac index 2.8', g1], ['IV first, then tablets, two to three weeks', wt], ['No permanent pacemaker: this block goes', g1]];
     G.readout(620, n >= 3 ? 300 : 262, 356, rows, 15); }});
+// heart:sarcoid, 45 years: clumps of cells in the top of the wall, then scar, then a loop
+S.push({id: 'granuloma', sim: 'heart', lv: 'Tissue', title: 'Clumps in the wall, scar, and a loop', zin: 'myo-ap', zout: 'conduct',
+  kw: /sarcoid|granuloma|giant cell|heart block young|scar|ventricular tachycardia|septal scar|ICD upgrade/i,
+  src: [['Diagnosis and management of cardiac sarcoidosis, AHA statement 2024', P('38634276')],
+    ['Management of cardiac sarcoidosis, European Heart Journal 2024', P('38923509')],
+    ['The immunopathogenesis of sarcoidosis, 2024', P('38734536')],
+    ['Ventricular tachycardia in cardiac sarcoidosis, 2021', P('34430947')],
+    ['HRS consensus on arrhythmias in cardiac sarcoidosis, 2014', P('24819193')]],
+  steps: [
+    {t: 'The top of the wall, four years ago', d: '<b>What you see:</b> the top of the wall between the two ventricles, cut so that you can see through it. The left ventricle is on the left, the right ventricle on the right. Running down inside the muscle are the bundle of His and, just below it, the start of the left and the right branch. Everything the ventricles do has to come through this small piece of wall.<br><b>How fast it normally goes:</b> the wave crosses from the top of the wall to both branches in about 0.05 s, which is why the beat on the ECG is narrow (0.08 s). Nothing in the picture is fragile; it is simply all in one place.<br><b>What is already happening:</b> a few white cells travel in a small vessel through the muscle: T cells, which hand out orders, and macrophages, which do the work. In her lungs they have been gathering for four years.<br><b>Why the heart is the danger:</b> sarcoid in the lungs is often quiet and can settle by itself. The same clumps in this small piece of wall stop the beat or start a fast rhythm, and that is what kills people with sarcoidosis.'},
+    {t: 'The macrophages build a clump', d: '<b>What you see:</b> T cells settle in the muscle and call macrophages in. The macrophages crowd together, flatten against each other and some of them fuse: several cells become one large cell with its nuclei pushed around the rim. Around the outside sits a collar of T cells. That ball of cells is a <b>granuloma</b>.<br><b>What is not in it:</b> no bacteria, no virus, nothing to kill, and no dead mush in the middle. That dead middle is what tuberculosis makes; sarcoid clumps stay solid, which is one way a pathologist tells them apart.<br><b>Why it happens:</b> nobody knows what the immune system is answering. Something inhaled, some protein the body no longer recognises. What is clear is that the clumps are the reaction, not the cause.<br><b>What it does to the muscle:</b> nothing at first. The clump pushes the muscle cells aside and they go on working around it. Her heart is normal on an echo at this point.'},
+    {t: 'Clumps around the bundle: the block', d: '<b>What you see:</b> three clumps have grown around the bundle of His. The wave comes down from the atria, reaches them and stops: the clumps push the conducting cells apart and swell the tissue between them, and the signal has nowhere to jump to. Nothing below is being told to beat.<br><b>What it looked like a year ago:</b> she fainted at work. The ECG showed P waves marching on their own with nothing following them, and she was given a dual-chamber pacemaker: one wire in the atrium, one in the right ventricle. The wire takes over and the ventricle answers it.<br><b>The question that was not asked:</b> complete heart block in someone under 60, with no heart attack and no valve operation behind it, is sarcoid until proved otherwise. An MRI or a PET scan at that moment shows the clumps, and steroids started then can bring conduction back in some people.<br><b>Why a pacemaker is not enough:</b> it keeps the rate up, and it does nothing about what the clumps leave behind.'},
+    {t: 'The clumps shrink, the scar stays', d: '<b>What you see:</b> a year of steroids later, the clumps are smaller and quieter. Where they sat there are now white bands of scar running through the muscle, and between the bands a few strands of living muscle have survived.<br><b>What scar is:</b> collagen. It carries no signal at all, so the wave has to go around it. Those surviving strands between the bands become narrow alleys where the wave can only crawl.<br><b>Her scans:</b> the MRI before her pacemaker showed patchy enhancement right here, in the upper part of the septum, and the PET showed the clumps were still active. Steroids calm the inflammation; they do not take away the scar.<br><b>Why this step matters more than the block:</b> a blocked heart can be paced. This pattern, islands of dead tissue with living alleys between them, is the thing that makes a fast rhythm possible, and a pacemaker cannot protect her from that.'},
+    {t: 'The loop: 176 a minute', d: '<b>What you see:</b> a beat enters one of those narrow alleys. Inside the alley it crawls, because there is so little muscle to carry it. By the time it comes out the other end, the muscle all around has finished its beat and is ready again, so the wave turns and goes straight back in. Around and around: that is <b>reentry</b>.<br><b>The arithmetic:</b> one lap takes 0.34 s. Sixty seconds divided by 0.34 gives about <b>176</b> laps, and every lap sends one beat out into the ventricles. Because it starts in the muscle and not in the wiring, the beat is wide.<br><b>Her numbers:</b> 176 a minute, 92/60, dizzy in the middle of a staff meeting. The ventricles have about a third of a second to fill, so little blood is moved and her pressure falls.<br><b>Why her pacemaker does nothing:</b> it is built to make beats when they are missing, not to stop them. It can see this rhythm but it cannot end it. Only a shock, or a drug, or an ablation of the alley can.'},
+    {t: 'One shock, and what is left', d: '<b>What you see:</b> the shock fires every cell in the picture at the same moment, including the alley. With every cell busy at once, the wave at the head of the loop runs into tissue that cannot answer, and the loop stops. The rhythm that comes back is her own sinus node, with the pacemaker following it.<br><b>Timed, not random:</b> the shock is synchronized to her own beat, so that it cannot land on a T wave and start something worse. With a pressure of 92/60 and a patient who is awake, this is the treatment, with sedation first.<br><b>Her numbers after it:</b> 78 a minute, 116/70, and the dizziness gone.<br><b>What has not changed:</b> the scar is still there and so are the clumps. That is why she needs an implantable defibrillator rather than the pacemaker she has, and immunosuppression for the active inflammation. In cardiac sarcoid, if pacing is needed at all, the device put in should be a defibrillator.'}],
+  draw(G) { const c = G.ctx, T = G.TAU, D = this.D = this.D || {step: -1, at: 0};
+    if (D.step !== G.step) { D.step = G.step; D.at = G.t; } const since = G.t - D.at, n = G.step,
+      cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)),
+      SX0 = 150, SX1 = 468, blocked = n >= 2, scar = n >= 3, pace = n >= 2, loop = n === 4,
+      cyc2 = since % 12, pacedNow = n !== 2 || cyc2 > 4.4;
+    G.bg('#140e12', '#050306');
+    // the two cavities and the wall between them
+    c.save(); c.fillStyle = '#3a0f17'; c.fillRect(0, 0, SX0, 604); c.fillRect(SX1, 0, 614 - SX1, 604);
+    const mg = c.createLinearGradient(SX0, 0, SX1, 604); mg.addColorStop(0, '#9a4440'); mg.addColorStop(1, '#5e2126'); c.fillStyle = mg; c.fillRect(SX0, 0, SX1 - SX0, 604);
+    c.save(); c.beginPath(); c.rect(SX0, 0, SX1 - SX0, 604); c.clip();
+    c.strokeStyle = 'rgba(255,206,182,.16)'; c.lineWidth = 9; c.lineCap = 'round';
+    for (let i = 0; i < 11; i++) { const x = SX0 + 14 + i * 29; c.beginPath(); c.moveTo(x, -10); c.bezierCurveTo(x + 16, 180, x - 16, 400, x + 8, 614); c.stroke(); }
+    c.strokeStyle = 'rgba(255,226,206,.1)'; c.lineWidth = 2;
+    for (let i = 0; i < 120; i++) { const x = SX0 + hash(i) * (SX1 - SX0), y = hash(i + 3) * 604; c.beginPath(); c.moveTo(x - 9, y); c.lineTo(x + 9, y); c.stroke(); }
+    c.restore(); c.restore();
+    if (n <= 2) G.label(SX0 + 40, 560, 'Muscle of the wall between the ventricles', 180, 584, {fs: 14, col: '#ffd0c0'});
+    G.label(70, 300, 'Left ventricle', 66, 272, {fs: 14, col: '#ff9a8a'});
+    G.label(550, 300, 'Right ventricle', 556, 272, {fs: 14, col: '#ff9a8a'});
+    // the wiring inside the wall
+    const HIS = [[306, 40], [302, 96], [298, 140], [296, 186]], SPL = [296, 186],
+      LB = [[296, 186], [268, 240], [238, 320], [216, 430]], LB2 = [[296, 186], [244, 226], [200, 286], [176, 378]],
+      RB = [[296, 186], [340, 242], [376, 330], [398, 440]];
+    const curve = pts => { c.beginPath(); c.moveTo(pts[0][0], pts[0][1]); for (let i = 1; i < pts.length - 1; i++) c.quadraticCurveTo(pts[i][0], pts[i][1], (pts[i][0] + pts[i + 1][0]) / 2, (pts[i][1] + pts[i + 1][1]) / 2); c.lineTo(pts[pts.length - 1][0], pts[pts.length - 1][1]); };
+    const cord = (pts, w, dead) => { c.save(); c.lineCap = 'round'; c.lineJoin = 'round'; c.strokeStyle = 'rgba(30,14,10,.45)'; c.lineWidth = w + 5; curve(pts); c.stroke();
+      c.strokeStyle = dead ? '#9c968d' : '#f2e3bb'; c.lineWidth = w; curve(pts); c.stroke();
+      if (!dead) { c.strokeStyle = 'rgba(255,250,224,.55)'; c.lineWidth = Math.max(1, w - 4); curve(pts); c.stroke(); } c.restore(); };
+    cord(HIS, 11, blocked); cord(LB, 8, blocked); cord(LB2, 7, blocked); cord(RB, 8, blocked);
+    G.label(302, 110, 'Bundle of His', 96, 96, {fs: 14, col: '#ffe9a0'});
+    G.label(214, 420, 'Left branch', 84, 448, {fs: 14, col: '#ffe9a0'});
+    G.label(396, 430, 'Right branch', 470, 452, {fs: 14, col: '#ffe9a0'});
+    // a small vessel through the muscle, with the cells that will build the clumps
+    if (n <= 1) { c.save(); c.strokeStyle = '#8e2f32'; c.lineWidth = 20; c.lineCap = 'round';
+      c.beginPath(); c.moveTo(SX0 - 20, 470); c.bezierCurveTo(250, 520, 330, 380, SX1 + 20, 360); c.stroke();
+      c.strokeStyle = '#c4474a'; c.lineWidth = 13; c.stroke(); c.restore();
+      const VES = [[SX0 - 20, 470], [250, 505], [340, 396], [SX1 + 20, 360]];
+      for (let i = 0; i < 5; i++) { const u = (G.t * .09 + i / 5) % 1, p = G.along(VES, u), big = i % 2 === 0;
+        c.save(); c.fillStyle = big ? '#d7c7e8' : '#9fc0e0'; c.strokeStyle = 'rgba(40,40,70,.5)'; c.lineWidth = 2;
+        c.beginPath(); c.ellipse(p[0], p[1], big ? 13 : 9, big ? 11 : 8, 0, 0, T); c.fill(); c.stroke();
+        c.fillStyle = big ? 'rgba(90,70,120,.7)' : 'rgba(50,70,110,.85)'; c.beginPath(); c.ellipse(p[0] - 2, p[1], big ? 5 : 6, big ? 4 : 5, 0, 0, T); c.fill(); c.restore(); }
+      G.label(300, 450, 'T cells and macrophages passing through', 250, 522, {fs: 14, col: '#cfd8ee'}); }
+    // one clump of cells: fused macrophages with their nuclei at the rim, a collar of T cells, nothing in the middle
+    const clump = (x, y, r, a) => { c.save(); c.globalAlpha *= a == null ? 1 : a;
+      const gd = c.createRadialGradient(x - r * .3, y - r * .3, r * .2, x, y, r); gd.addColorStop(0, '#e9d9ea'); gd.addColorStop(1, '#b49ec0');
+      c.fillStyle = gd; c.beginPath(); c.arc(x, y, r, 0, T); c.fill(); c.strokeStyle = 'rgba(70,50,80,.6)'; c.lineWidth = 2.5; c.stroke();
+      c.strokeStyle = 'rgba(120,96,130,.7)'; c.lineWidth = 2;
+      for (let i = 0; i < 6; i++) { const aa = i / 6 * T + .4; c.beginPath(); c.arc(x + Math.cos(aa) * r * .45, y + Math.sin(aa) * r * .45, r * .42, 0, T); c.stroke(); }
+      c.fillStyle = 'rgba(86,62,98,.85)';
+      for (let i = 0; i < 9; i++) { const aa = i / 9 * T + .2, rr = r * .62; c.beginPath(); c.ellipse(x + Math.cos(aa) * rr, y + Math.sin(aa) * rr, r * .14, r * .11, aa, 0, T); c.fill(); }
+      for (let i = 0; i < 12; i++) { const aa = i / 12 * T + .1, rr = r + 11 + Math.sin(G.t * .6 + i) * 3, px = x + Math.cos(aa) * rr, py = y + Math.sin(aa) * rr;
+        c.fillStyle = '#9fc0e0'; c.beginPath(); c.ellipse(px, py, 7, 6, 0, 0, T); c.fill(); c.fillStyle = 'rgba(50,70,110,.85)'; c.beginPath(); c.ellipse(px, py, 4, 3.4, 0, 0, T); c.fill(); }
+      c.restore(); };
+    if (n === 1) { const grow = cl(since / 5);
+      for (let i = 0; i < 9; i++) { const u = cl((since - .3 - i * .25) / 2.4), a = hash(i) * T, r0 = 130 + hash(i + 3) * 60,
+          x = 300 + Math.cos(a) * r0 * (1 - u), y = 330 + Math.sin(a) * r0 * .6 * (1 - u);
+        if (u >= 1) continue; c.save(); c.globalAlpha *= .9; c.fillStyle = '#d7c7e8'; c.strokeStyle = 'rgba(40,40,70,.5)'; c.lineWidth = 2;
+        c.beginPath(); c.ellipse(x, y, 13, 11, 0, 0, T); c.fill(); c.stroke(); c.fillStyle = 'rgba(90,70,120,.7)'; c.beginPath(); c.ellipse(x - 2, y, 5, 4, 0, 0, T); c.fill(); c.restore(); }
+      clump(300, 330, 30 + grow * 34);
+      G.label(300, 330, 'Macrophages merge into one large cell', 180, 106, {fs: 14, col: '#e0cfe8'});
+      G.label(300 + 78, 330 + 40, 'A collar of T cells around it', 450, 562, {fs: 14, col: '#9fc0e0'});
+      G.label(300, 330 - 30, 'No germ inside, and no dead middle', 440, 96, {fs: 14, col: '#e0cfe8'}); }
+    if (n === 2) { clump(236, 150, 44); clump(372, 164, 38); clump(300, 252, 40);
+      G.label(372, 164, 'Three clumps around the bundle', 430, 96, {fs: 14, col: '#e0cfe8'}); }
+    // the scar the clumps leave, with living alleys between the bands
+    const BANDS = [[[160, 300], [226, 328], [296, 308], [364, 336], [432, 320]], [[168, 474], [240, 456], [316, 486], [390, 462], [448, 484]],
+      [[418, 338], [440, 386], [428, 434], [446, 474]]], ALLEY = [[198, 322], [188, 390], [200, 458]];
+    if (scar) { c.save();
+      const band = (pts, r0, seed) => { const N = 30, A = [], B3 = [];
+        for (let i = 0; i <= N; i++) { const u = i / N, p = G.along(pts, u), p2 = G.along(pts, Math.min(1, u + .03)), p0 = G.along(pts, Math.max(0, u - .03)),
+            dx = p2[0] - p0[0], dy = p2[1] - p0[1], m = Math.hypot(dx, dy) || 1, nx = -dy / m, ny = dx / m,
+            w = r0 * (.5 + .5 * Math.abs(Math.sin(i * .83 + seed)) + .34 * hash(i + seed)) * (i === 0 || i === N ? .3 : 1);
+          A.push([p[0] + nx * w, p[1] + ny * w]); B3.push([p[0] - nx * w, p[1] - ny * w]); }
+        c.beginPath(); c.moveTo(A[0][0], A[0][1]); for (const q of A.slice(1)) c.lineTo(q[0], q[1]);
+        for (let i = B3.length - 1; i >= 0; i--) c.lineTo(B3[i][0], B3[i][1]); c.closePath();
+        c.fillStyle = '#edebe3'; c.fill(); c.strokeStyle = 'rgba(160,158,150,.85)'; c.lineWidth = 2.5; c.stroke();
+        c.save(); c.clip(); c.strokeStyle = 'rgba(196,194,186,.9)'; c.lineWidth = 2;
+        for (let i = 0; i < 14; i++) { const p = G.along(pts, i / 14); c.beginPath(); c.moveTo(p[0] - 16, p[1] - 12 + hash(i + seed) * 22); c.lineTo(p[0] + 18, p[1] - 14 + hash(i + seed * 2) * 26); c.stroke(); } c.restore(); };
+      BANDS.forEach((B2, i) => band(B2, 19, i * 4 + 1));
+      band(ALLEY, 12, 9); c.save(); c.lineCap = 'round'; c.strokeStyle = 'rgba(166,60,56,.95)'; c.lineWidth = 8; curve(ALLEY); c.stroke();
+      c.strokeStyle = 'rgba(226,120,100,.5)'; c.lineWidth = 3; curve(ALLEY); c.stroke(); c.restore(); c.restore();
+      clump(348, 402, 20, .75); clump(262, 230, 17, .7);
+      G.label(300, 336, 'White scar: it carries no signal', 168, 92, {fs: 14, col: '#e6e4dc'});
+      G.label(194, 396, 'A living alley through the scar', 150, 562, {fs: 14, col: '#ffb0a4'});
+      if (n === 3) G.label(348, 402, 'The clumps are smaller now', 430, 562, {fs: 14, col: '#e0cfe8'}); }
+    // the pacing wire in the right ventricle
+    if (pace) { const WL = [[614, 36], [584, 110], [558, 220], [542, 340], [520, 444], [492, 486]];
+      G.duct(WL, 4, {wall: '#c2ced8', lum: '#66707a', wt: 2});
+      const u = (G.turn('gr_p', (n === 4 ? 78 : 78) / 60) % 1), spk = pacedNow && !loop && u > .18 && u < .26;
+      G.dot(492, 486, 9, spk ? '#ffffff' : '#9fb3c2', spk ? 16 : 4);
+      if (spk) { c.save(); c.globalAlpha *= .5; c.strokeStyle = '#eaf6ff'; c.lineWidth = 5; c.beginPath(); c.arc(492, 486, 20 + (u - .18) * 1500, 0, T); c.stroke(); c.restore(); }
+      G.label(492, 486, 'The wire in the right ventricle', 440, 520, {fs: 14, col: '#a9e4f6'}); }
+    // what the wave is doing in this step
+    const shock = n === 5 && (since % 5) < .3;
+    if (n <= 1) { const u = G.turn('gr_w', 72 / 60) % 1, q = cl(u / .18);
+      if (q < 1) { for (const L of [HIS, LB, LB2, RB]) { const p = G.along(L, q); G.glow(p[0], p[1], 22, '#ffe88a', .7); G.dot(p[0], p[1], 8, '#fffbe0', 10); } } }
+    if (n === 2 || n === 3) { const u = G.turn('gr_w2', 78 / 60) % 1, q = cl(u / .1);
+      if (q < 1) { const p = G.along(HIS, q * .6); G.glow(p[0], p[1], 22, '#ffe88a', .7); G.dot(p[0], p[1], 8, '#fffbe0', 10); }
+      else if (u < .5) { c.save(); c.strokeStyle = '#ff6a5a'; c.lineWidth = 7; c.lineCap = 'round'; const x = 298, y = 152, s = 18;
+        c.beginPath(); c.moveTo(x - s, y - s); c.lineTo(x + s, y + s); c.moveTo(x + s, y - s); c.lineTo(x - s, y + s); c.stroke(); c.restore(); }
+      if (pacedNow) { const pu = G.turn('gr_p', 78 / 60) % 1, pq = cl((pu - .22) / .5);
+        if (pq > 0 && pq < 1) { c.save(); c.globalAlpha *= .3 * (1 - pq); c.strokeStyle = '#ffd37a'; c.lineWidth = 5;
+          c.beginPath(); c.arc(492, 486, pq * 520, 0, T); c.stroke(); c.restore(); } }
+      if (n === 2) G.label(298, 176, 'The signal stops here', 160, 300, {fs: 14, col: '#ff9a8a'}); }
+    if (loop || n === 5) {
+      const LOOP = [[196, 330], [190, 396], [198, 462], [268, 496], [350, 494], [408, 458], [424, 396], [406, 334], [340, 306], [262, 306]];
+      c.save(); c.globalAlpha *= .55; c.strokeStyle = '#ffd37a'; c.lineWidth = 6; c.setLineDash([10, 8]);
+      c.beginPath(); c.moveTo(LOOP[0][0], LOOP[0][1]); for (const p of LOOP.slice(1)) c.lineTo(p[0], p[1]); c.closePath(); c.stroke(); c.restore();
+      if (loop) { const ph = (G.t % .34) / .34, u = ph < .55 ? (ph / .55) * .26 : .26 + ((ph - .55) / .45) * .74,
+          p = G.along(LOOP.concat([LOOP[0]]), u);
+        G.glow(p[0], p[1], 30, '#ffe88a', .85); G.dot(p[0], p[1], 10, '#fffbe0', 14);
+        c.save(); c.globalAlpha *= .5; c.strokeStyle = '#ffd37a'; c.lineWidth = 6;
+        for (let i = 1; i < 5; i++) { const q2 = G.along(LOOP.concat([LOOP[0]]), (u - i * .03 + 1) % 1); G.dot(q2[0], q2[1], 7 - i, '#ffd37a', 4, .5 - i * .08); } c.restore();
+        G.label(194, 396, 'In the alley it crawls', 130, 520, {fs: 14, col: '#ffe9a0'});
+        G.label(360, 494, 'Out, and straight back in', 300, 566, {fs: 14, col: '#ffe9a0'});
+        G.text(300, 396, 'one lap 0.34 s', {fs: 17, col: '#ffd37a', w: 700}); } }
+    if (n === 5) { if (shock) { c.save(); c.globalAlpha *= .8 * (1 - (since % 5) / .3); c.fillStyle = '#ffffff'; c.fillRect(0, 0, 614, 604); c.restore(); }
+      if ((since % 5) < 3.2) { c.save(); c.globalAlpha *= cl((3.2 - (since % 5)) / .6); G.label(300, 300, 'Every cell fires at once: the loop has nowhere to go', 230, 96, {fs: 15, col: '#ffffff'}); c.restore(); } }
+    // her strip
+    const B = [], t0 = G.t - 5;
+    if (n <= 1) { const pd = 60 / 72; for (let k = Math.ceil(t0 / pd); k * pd <= G.t; k++) B.push({t: k * pd, p: 1}); }
+    else if (n === 2) { const pd = 60 / 78; for (let k = Math.ceil(t0 / pd); k * pd <= G.t; k++) { const t = k * pd, on = ((t - D.at) % 12) > 4.4;
+        if (on) B.push({t, p: 1, spike: 1, wide: 1}); else B.push({t, only: 1}); } }
+    else if (n === 4) { const pd = 60 / 176; for (let k = Math.ceil(t0 / pd); k * pd <= G.t; k++) B.push({t: k * pd, wide: 1}); }
+    else if (n === 5) { const pd = 60 / 78; for (let k = Math.ceil(t0 / pd); k * pd <= G.t; k++) { const t = k * pd; if (((t - D.at) % 5) > .3 || (t - D.at) < .3) B.push({t, p: 1, spike: 1, wide: 1}); } }
+    else { const pd = 60 / 78; for (let k = Math.ceil(t0 / pd); k * pd <= G.t; k++) B.push({t: k * pd, p: 1, spike: 1, wide: 1}); }
+    G.ecg(620, 44, 356, 180, B.filter(b => b.t > t0 - 1 && b.t <= G.t).sort((a, b) => a.t - b.t),
+      n <= 1 ? 'EKG: a P before every narrow beat' : n === 2 ? 'EKG: P waves alone, then the wire' : n === 4 ? 'EKG: wide and fast, 176' : 'EKG: P, spike, wide beat', 0);
+    const rows = n === 0 ? [['Top of the wall to both branches in 0.05 s', g1], ['QRS 0.08 s: narrow', g1], ['Four years of sarcoid in her lungs', wt]]
+      : n === 1 ? [['The clump is cells, not infection', wt], ['Nobody knows what starts it', wt], ['Her echo is still normal', g1]]
+      : n === 2 ? [['A year ago: complete block at 45', rd], ['Block under 60: look for this', am], ['Dual-chamber pacemaker then', wt]]
+      : n === 3 ? [['Steroids calm the clumps', g1], ['Scar does not go away', am], ['PET still active in the septum', am]]
+      : n === 4 ? [['176 a minute, wide beats', rd], ['92/60, dizzy in a staff meeting', rd], ['One lap 0.34 s is 176 a minute', am], ['A pacemaker cannot stop this', wt]]
+      : [['Synchronized shock, with sedation', wt], ['Back to 78 a minute', g1], ['116/70, the dizziness gone', g1], ['She needs a defibrillator, not a pacemaker', am]];
+    G.readout(620, 262, 356, rows, 15); }});
 })();
