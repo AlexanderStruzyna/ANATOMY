@@ -825,3 +825,15 @@ No clinician has reviewed these pages. Points without a source that was read:
 - The body surface of 0.28 and 0.47 square meters was worked out from 4.9 kg and 57 cm, and 10.1 kg and 77 cm.
 - Values for the days after the operation and for one year later come from the simulator.
 
+
+## heart:kawasaki (3-year-old boy, day six of the fever), PR 741, 2027-01-01
+- His size (3 ft 2 in, 96 cm, 32 pounds, 14.5 kg, body surface 0.62 square meters) is ours. All doses are worked out from it.
+- The Z-score sum uses 2.4 mm as the usual width and 0.4 mm as one step. This fits the formula of the Boston group for the left front artery (0.31471 x BSA^0.36783 minus 0.02449 cm, one step 0.02974 + 0.01649 x BSA cm), which we saw only in a search extract. It gives 4.5 for 4.2 mm, like the simulator's data.
+- Peeling fingertips and 640,000 platelets on day six are early. The page says that both usually come in the second or third week.
+- The steps for the incomplete form, the limit of 36 hours after the infusion and the 10 to 20 of 100 with a returning fever come from the American statement of 2017, read through its abstract and search extracts.
+- The dates of the ultrasounds (1, 2 and 6 weeks, 1 year) are a common schedule. The heart doctor sets the real one.
+- Aspirin 30 to 50 mg per kg and day, then 3 to 5 mg per kg and day. Some hospitals in the United States still start with 80 to 100.
+- The points for the risk (Z-score 2, below six months 1, Asian family 1, CRP 13 or more 1) come from the abstract of the North American score of 2019.
+- The simulator gives only immune globulin and aspirin. The lesson says that the team should discuss a steroid or infliximab today.
+- Table of reactions to the infusion, the warning about ibuprofen, the helmet, and the rule to stop aspirin for six weeks after a chickenpox vaccine have no source on the page.
+- Blood thinners for a giant bulge: named as a choice of the heart center, no doses.
