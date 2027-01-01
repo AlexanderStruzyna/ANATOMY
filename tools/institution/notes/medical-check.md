@@ -149,3 +149,25 @@ Points to weigh:
 - The repeat infusion recipe (100 mL of 10% in 1 liter at 50 to 100 mL an hour) is British as well, and its dose per hour does not use his weight.
 - The survey on the Chvostek sign found it more often with a higher calcium. The page says that the sign proves little, and that the blood test decides.
 - PubMed 42791097 (bleeding and low calcium) counts events before discharge, and its two percentages come from people with and without a bleed.
+
+## heart:fontan (illustrator, fast rhythm in a Fontan circulation), PR 656, 2027-01-01
+No clinician has reviewed these pages. Points without a source that was read:
+- The 2025 ACC/AHA guideline for adults with congenital heart disease could be read only in excerpts from a web search, not in full. These statements rest on it: end such a rhythm soon; transesophageal ultrasound before every cardioversion however short the rhythm; a stronger blood thinner after more than 30 seconds of atrial flutter or fibrillation, aspirin or a blood thinner before that; yearly liver pictures and blood tests; a search for a cause after a new rhythm; exercise programs; no estrogen; normal rhythm before rate control.
+- Usual laboratory and pressure ranges, and "her good days" for the atrium (7 mmHg) and the heart rate. These come from the simulator after the treatment.
+- Her early history: the record names three operations and only the last one. The size of the first tube (3.5 mm), the age at the Glenn operation and the order are the usual road, and the page says so. That the lung vessels of a newborn are too tight for a Glenn.
+- The fenestration as the overflow of a bathtub, and the small hole as the cause of her 92%.
+- The push through the kidneys as MAP minus CVP.
+- Wider lung vessels as the reason that 44% more blood flows with 1 mmHg more push after the shock.
+- Filters and no air in the lines, pads stuck on at once, nothing to eat or drink, her oxygen target of 90 to 95%.
+- Sleeping medicines that open the veins, small doses, and the table about the ventilator except the two studies with a code.
+- Pads front to back and 200 joules (simulator). Ibutilide and other medicines for ending the rhythm are not named.
+- Daily life: breathing out while lifting, standing up every hour, 2 lb overnight or 5 lb in a week, the vaccines.
+- Thyroid and liver tests before amiodarone and about every six months.
+- Newer blood thinners that must not be used with a badly scarred liver (search excerpt only), warfarin and amiodarone in pregnancy, stronger periods with a copper device.
+- The look-alikes except the CT trap and the protein loss.
+- The 48-hour rule in other people with a fast atrial rhythm (known from the 2023 AF guideline, no code on the page).
+Points to weigh:
+- The studies on clots are small (7 people) or count clots at any time, mostly with older kinds of the operation (57 people).
+- The amiodarone study comes from Japan, one center, 61 adults.
+- Ventilator numbers come from children (35) and from 30 patients under anesthesia.
+- The record does not say which kind of tunnel she has. The page gives the difference in risk and says so.
