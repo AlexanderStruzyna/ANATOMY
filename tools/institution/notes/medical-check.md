@@ -404,3 +404,16 @@ No clinician has reviewed these pages. Points without a source that was read:
 - First aid 2024: read through a search summary (safe position first, then squeezing, lower body preferred, call for help after 1 to 2 minutes).
 - Smelling salts irritate the lungs: general knowledge.
 - Whether the nerve to the vessels really falls silent is open: silent in the recordings of 1998, still firing in 9 of 10 people in 2010. The lesson and the close-up name both.
+
+## heart:carsinus (retired tailor, 74, faints while shaving), PR 694, 2027-01-01
+- Height, weight and body surface (1.9 m²) were chosen for this case. Blood volumes in liters follow from them.
+- "11 mmHg in each second" is the mean over the pause. A real curve falls faster at first and then more slowly, so "almost nothing after ten seconds" is a rough guide.
+- The numbers of the test with the pacemaker (longest gap 1 second, 104/60 mmHg) and after atropine (134 to 104 mmHg) were chosen for this case. The simulator shows only the result after the operation. Please check whether a fall of 30 mmHg is a fair example of a smaller vessel part.
+- The test with atropine 1 mg and the tilted test come from a review (2014). Whether a US clinic would do all three rounds before a pacemaker is open.
+- Amlodipine goes on: a judgment. The small study of 1998 found no clear difference in fainting and a slower return of the pressure with such medicines.
+- Going on with "what if the vessels were the main problem": fluids and salt are general advice. Midodrine was tested in 10 people.
+- Falls: SAFE PACE (2001, everybody knew) against SAFEPACE 2 (2010, blinded). The lesson promises fewer faints and not fewer falls.
+- Driving: Danish registers, and "until the device has been checked". The rules of the states differ.
+- Bone density after a broken wrist in a man of 74: general advice, no guideline was read on this.
+- "No central line on the right side of the neck without a monitor": judgment, no source.
+- The look-alike table is general knowledge.
