@@ -7848,4 +7848,295 @@ S.push({id: 'stentclot', sim: 'heart', lv: 'Organ', title: 'Three weeks of bare 
   }
 });
 
+S.push({id: 'tipclot', sim: 'heart', lv: 'Organ', title: 'Still water in the tip: a clot that went to his brain',
+  zin: 'myo-ap', zout: 'organ',
+  kw: /lv thrombus|apical|akinet|mural thrombus|embol|stroke after|anticoagulat|thrombectomy|virchow/i,
+  src: [['How often a clot turns up after a heart attack (up to 15 of 100, and up to 25 of 100 front-wall ones), and why plain echo misses it (JAMA Cardiol 2018)', P('29800958')],
+    ['Warfarin or a direct anticoagulant for a clot in the left ventricle: the two dissolve them about equally well (meta-analysis, 1,955 patients)', P('33517885')],
+    ['Pulling the clot out of a brain artery beats medicine alone when a large vessel is blocked (HERMES, Lancet 2016)', P('26898852')],
+    ['The first 24 hours after a stroke: leave the pressure alone unless it is very high (AHA 2019 guideline)', P('31662037')],
+  ],
+  steps: [{t: 'Day 2: the tip has stopped moving', d: '<b>What you see:</b> his left ventricle cut from base to tip. The back and side walls still squeeze. The front wall and the <b>tip</b> are pale and do not move at all: that muscle died when the front artery closed, and his ejection fraction is <b>30%</b>. Blood streams past the tip on its way out, and inside the tip it turns slowly in place instead of leaving.<br><b>What to do:</b> notice the still water. Three things now sit together in that corner: blood that does not move, a raw inner surface where the lining died, and blood that clots more easily after a heart attack. That is the whole recipe, and an echo at discharge is what finds it.'},
+    {t: 'Day 5: threads start to catch', d: '<b>What you see:</b> the inner surface of the tip, magnified. The smooth lining is gone, and the raw surface underneath is what blood was never meant to touch. <b>Fibrin</b> threads reach across it, red cells are caught between them, and a flat layer grows along the wall.<br><b>What to do:</b> nothing of this hurts, and nothing of it shows on a tracing. It is why every large front-wall heart attack gets an echo of the tip before the patient goes home, and a picture with contrast or an MRI when the tip cannot be seen well.'},
+    {t: 'Day 10: a clot on a narrow foot', d: '<b>What you see:</b> the flat layer has grown into a rounded clot <b>1.8 cm</b> across, and it sits on a narrow foot. With every beat, 88 a minute, it swings in the stream. A piece about <b>3 mm</b> across tears off and is carried out of the ventricle.<br><b>What to do:</b> a clot that moves and has a narrow foot is the dangerous kind. He was sent home on two antiplatelet drugs, which stop platelets sticking to a stent; they do very little against a clot built of fibrin in still blood. That needs an anticoagulant.'},
+    {t: 'The way up, in about a second', d: '<b>What you see:</b> the piece leaves through the aortic valve, rides up the arch, turns into the left carotid artery, and follows it into the brain. It goes as far as the artery stays wide enough and stops in an <b>upper branch of the left middle cerebral artery</b>. The brain behind it turns gray within minutes.<br><b>What to do:</b> that branch feeds the area for the right arm and for speech, which is exactly what he lost over lunch. Note the time he was last well, get the scan, and call the stroke team: the clot is a piece of heart clot, not a plaque.'},
+    {t: 'Pulling it back out', d: '<b>What you see:</b> a catheter threaded up the same road, a wire mesh opened inside the clot so the mesh grips it, and the whole thing drawn back out. The gray area turns pink again as the blood comes back.<br><b>What to do:</b> leave his pressure alone. <b>128/76</b> is what is feeding the edge of that stroke, and dropping it is one of the few ways to make the damage bigger. Once the scan shows how big the stroke is, an anticoagulant is started, carefully.'},
+    {t: 'Three months: the tip is quiet and clean', d: '<b>What you see:</b> the same ventricle. On an anticoagulant the clot has melted away and the inner surface is smooth scar. The tip is still as quiet as it was: the muscle that died does not come back, and the still water is still there.<br><b>What to do:</b> a repeat picture after 3 to 6 months decides when to stop. While he needs a stent drug as well, the two together are kept to the shortest time that is safe, with a stomach-protecting tablet beside them.'},
+  ],
+  draw(G) { const c = G.ctx, T = G.TAU, D = this.D = this.D || {step: -1, at: 0};
+    if (D.step !== G.step) { D.step = G.step; D.at = G.t; }
+    const since = G.t - D.at, n = G.step, sh = (a, b) => G.narrow ? b : a,
+      cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lp = (a, b, u) => a + (b - a) * u;
+    G.bg('#151b24', '#070b10');
+    const LB = (x, y, t, lx, ly, o = {}) => G.label(x, y, t, lx, ly, G.clean ? Object.assign({}, o, {fs: (o.fs || 15) * 1.32}) : o);
+    const MUS = '#8e2834', PALE = '#cfa9a2', CAV = '#2a0c10', CLOTC = '#7a1018', FIB = '#eae2d2',
+      BRN = '#d9c0b4', GRY = '#6d747c', VES = '#c8424a', MET = '#dbe6f0';
+    const panel = (x, y, w, lines, ttl, col) => { const h = 22 + lines.length * 22 + (ttl ? 16 : 0);
+      c.fillStyle = 'rgba(8,16,22,.92)'; c.beginPath(); c.roundRect(x, y, w, h, 10); c.fill(); G.taken(x, y, w, h);
+      c.strokeStyle = G.rgba(col, .5); c.lineWidth = 1.5; c.stroke();
+      if (ttl) G.text(x + 12, y + 22, ttl, {al: 'left', fs: 12, col: col, raw: 1});
+      lines.forEach(([s, cc], i) => G.text(x + 12, y + (ttl ? 48 : 26) + i * 22, s, {al: 'left', fs: 13, col: cc || wt, raw: 1}));
+      return h; };
+    const beat = (G.t * 88 / 60) % 1, sq = Math.pow(Math.sin(cl(beat / .42) * Math.PI), .7) * (beat < .42 ? 1 : 0);
+    // his left ventricle, cut from the base to the tip. The front wall and the tip never move.
+    const lv = (cx, cy, s, o = {}) => {
+      const rx = 52 * s, ry = 86 * s, th = 21 * s, A0 = -.3 * Math.PI, A1 = 1.3 * Math.PI,
+        dead = a => Math.cos(a) < -.2 || Math.sin(a) > .46,
+        k = a => 1 - (dead(a) && o.pale ? 0 : .15 * (o.sq ?? sq)),
+        inn = a => [cx + Math.cos(a) * rx * k(a), cy + Math.sin(a) * ry * k(a)],
+        out = a => [cx + Math.cos(a) * (rx + th), cy + Math.sin(a) * (ry + th * .85)];
+      { const ax = cx - rx * .66, ay = cy - ry * 1.3;                                         // the way out: the aorta
+        c.strokeStyle = '#b8434c'; c.lineWidth = 30 * s; c.lineCap = 'round';
+        c.beginPath(); c.moveTo(cx - rx * .3, cy - ry * .64); c.lineTo(ax, ay); c.stroke();
+        c.strokeStyle = '#3a0d12'; c.lineWidth = 18 * s; c.stroke();
+        o.aorta = [ax, ay]; }
+      c.fillStyle = '#7d2330'; c.beginPath();                                                 // the muscle
+      for (let i = 0; i <= 90; i++) { const a = lp(A0, A1, i / 90), p = out(a); c.lineTo(p[0], p[1]); }
+      for (let i = 90; i >= 0; i--) { const a = lp(A0, A1, i / 90), p = inn(a); c.lineTo(p[0], p[1]); }
+      c.closePath(); c.fill();
+      if (o.pale) { const B0 = .3 * Math.PI, B1 = 1.3 * Math.PI;                               // the part that died
+        c.fillStyle = G.mix(MUS, PALE, .94); c.beginPath();
+        for (let i = 0; i <= 60; i++) { const a = lp(B0, B1, i / 60), p = out(a); c.lineTo(p[0], p[1]); }
+        for (let i = 60; i >= 0; i--) { const a = lp(B0, B1, i / 60), p = inn(a); c.lineTo(p[0], p[1]); }
+        c.closePath(); c.fill();
+        c.strokeStyle = G.rgba('#f0d8d0', .8); c.lineWidth = 2.5 * s; c.beginPath();            // where live muscle ends
+        let p0 = inn(B0), p1 = out(B0); c.moveTo(p0[0], p0[1]); c.lineTo(p1[0], p1[1]);
+        p0 = inn(B1); p1 = out(B1); c.moveTo(p0[0], p0[1]); c.lineTo(p1[0], p1[1]); c.stroke(); }
+      c.fillStyle = CAV; c.beginPath();                                                        // the cavity
+      for (let i = 0; i <= 90; i++) { const a = lp(A0, A1, i / 90), p = inn(a); c.lineTo(p[0], p[1]); }
+      c.closePath(); c.fill();
+      c.strokeStyle = 'rgba(255,190,180,.16)'; c.lineWidth = 2 * s;                            // muscle fibers
+      for (let i = 0; i < 22; i++) { const a = lp(A0, A1, i / 21), p = inn(a), q = out(a);
+        c.beginPath(); c.moveTo(p[0], p[1]); c.lineTo(q[0], q[1]); c.stroke(); }
+      const bl = inn(A1), br = inn(A0), mv = o.sq ?? sq, shut = mv > .2;                        // the valve at the base
+      c.strokeStyle = '#f0d9c8'; c.lineWidth = 6 * s; c.lineCap = 'round';
+      c.beginPath(); c.moveTo(bl[0], bl[1]);
+      c.quadraticCurveTo(cx - rx * .42, cy - ry * .58, cx - rx * (shut ? .08 : .44), cy - ry * (shut ? .6 : .38)); c.stroke();
+      c.beginPath(); c.moveTo(br[0], br[1]);
+      c.quadraticCurveTo(cx + rx * .42, cy - ry * .58, cx + rx * (shut ? .08 : .44), cy - ry * (shut ? .6 : .38)); c.stroke();
+      { c.strokeStyle = '#f0d9c8'; c.lineWidth = 4.5 * s; c.lineCap = 'round';                  // the aortic valve
+        c.beginPath(); c.moveTo(cx - rx * .52, cy - ry * .84); c.lineTo(cx - rx * .2, cy - ry * .68); c.stroke(); }
+      c.strokeStyle = '#8e4a52'; c.lineWidth = 3 * s; c.beginPath();                           // the outline
+      for (let i = 0; i <= 90; i++) { const a = lp(A0, A1, i / 90), p = out(a); c.lineTo(p[0], p[1]); }
+      c.stroke();
+      const tip = [cx, cy + ry * .94], aor = o.aorta || [cx - rx * .62, cy - ry * 1.32];
+      if (o.scar) { c.strokeStyle = G.rgba('#f0e2d2', .95); c.lineWidth = 6 * s; c.lineCap = 'round';
+        c.beginPath();                                                                           // smooth scar on the inside
+        for (let i = 0; i <= 50; i++) { const a = lp(.34 * Math.PI, 1.26 * Math.PI, i / 50), p = inn(a);
+          c.lineTo(p[0], p[1]); } c.stroke(); }
+      if (o.raw) { c.strokeStyle = G.rgba('#e07a74', .95); c.lineWidth = 6 * s; c.setLineDash([7 * s, 5 * s]);
+        c.beginPath(); c.arc(cx, cy, rx * .92, .4 * Math.PI, 1.28 * Math.PI); c.stroke(); c.setLineDash([]); }
+      if (o.flow) { const F = [[cx + rx * .54, cy - ry * .8], [cx + rx * .5, cy + ry * .1], [cx + rx * .16, cy + ry * .46],
+          [cx - rx * .3, cy + ry * .12], [cx - rx * .34, cy - ry * .6], [cx - rx * .56, cy - ry * 1.1]];
+        for (let i = 0; i < 10; i++) { const u = ((G.t * .26 + i / 10) % 1) * (F.length - 1),
+            k2 = Math.min(F.length - 2, Math.floor(u)), f = u - k2;
+          G.rbc(lp(F[k2][0], F[k2 + 1][0], f), lp(F[k2][1], F[k2 + 1][1], f), 9, i, '#c8242c', .92); }
+        for (let i = 0; i < 6; i++) { const a = (G.t * .42 + i / 6) * T;                        // and turning in the tip
+          G.rbc(cx + Math.cos(a) * rx * .4, cy + ry * .66 + Math.sin(a) * ry * .15, 9, i + 4, '#8e1f26', .9); }
+        c.strokeStyle = G.rgba('#8e1f26', .55); c.lineWidth = 2; c.setLineDash([6, 5]);         // the eddy it turns in
+        c.beginPath(); c.ellipse(cx, cy + ry * .66, rx * .4, ry * .15, 0, 0, T); c.stroke(); c.setLineDash([]); }
+      if (o.clot > 0) { const rr = 25 * s * o.clot, sw = Math.sin(G.t * 2.2) * (o.swing || 0), up = -rr * (o.stalk ? 1.9 : 1);
+        c.save(); c.translate(cx, cy + ry * .9); c.rotate(sw);
+        if (o.stalk) { c.strokeStyle = '#5e0d14'; c.lineWidth = 8 * s; c.lineCap = 'round';
+          c.beginPath(); c.moveTo(0, 0); c.lineTo(0, up + rr * .8); c.stroke(); }
+        c.fillStyle = '#5e0d14'; c.beginPath();
+        for (let i = 0; i <= 34; i++) { const a = i / 34 * T, rad = rr * (1 + .09 * Math.sin(a * 3 + 1.2));
+          c.lineTo(Math.cos(a) * rad, up + Math.sin(a) * rad * .92); }
+        c.closePath(); c.fill();
+        c.strokeStyle = G.rgba(FIB, .45); c.lineWidth = 2; c.stroke();                          // a pale fibrin rim
+        c.strokeStyle = G.rgba(FIB, .34); c.lineWidth = 1.4;
+        for (let i = 0; i < 16; i++) { const a = hash(i * 7) * T, dd = rr * hash(i * 3) * .7;
+          c.beginPath(); c.moveTo(Math.cos(a) * dd, up + Math.sin(a) * dd);
+          c.lineTo(Math.cos(a) * (dd + 8), up + Math.sin(a) * (dd + 8)); c.stroke(); }
+        c.restore(); }
+      return {cx, cy, rx, ry, th, tip, aor, base: [cx, cy - ry]}; };
+    // his head from the side, with the middle cerebral artery fanning out inside it
+    const head = (cx, cy, s, o = {}) => {
+      const X = v => cx + v * s, Y = v => cy + v * s;
+      c.fillStyle = '#e9d4c4'; c.beginPath();                                                   // the head, facing left
+      c.moveTo(X(4), Y(-92));
+      c.bezierCurveTo(X(-46), Y(-90), X(-74), Y(-60), X(-76), Y(-24));                           // forehead
+      c.bezierCurveTo(X(-78), Y(-12), X(-84), Y(-8), X(-90), Y(-2));                             // brow to the nose
+      c.lineTo(X(-74), Y(10)); c.lineTo(X(-80), Y(18));                                          // nose and lip
+      c.bezierCurveTo(X(-76), Y(34), X(-66), Y(44), X(-50), Y(48));                              // chin
+      c.bezierCurveTo(X(-30), Y(58), X(-16), Y(66), X(-6), Y(86));                               // jaw into the neck
+      c.lineTo(X(44), Y(86));
+      c.bezierCurveTo(X(44), Y(52), X(62), Y(40), X(70), Y(14));                                 // back of the neck and skull
+      c.bezierCurveTo(X(80), Y(-24), X(54), Y(-90), X(4), Y(-92));
+      c.closePath(); c.fill();
+      c.strokeStyle = G.rgba('#c2a293', .9); c.lineWidth = 2 * s; c.stroke();
+      c.fillStyle = '#c8a898'; c.beginPath(); c.ellipse(X(28), Y(4), 13 * s, 17 * s, .2, 0, T); c.fill();   // the ear
+      c.save(); c.beginPath();                                                                    // the brain inside the skull
+      c.moveTo(X(-60), Y(-26));
+      c.bezierCurveTo(X(-58), Y(-66), X(-20), Y(-80), X(6), Y(-78));
+      c.bezierCurveTo(X(40), Y(-76), X(60), Y(-48), X(58), Y(-14));
+      c.bezierCurveTo(X(56), Y(12), X(36), Y(26), X(10), Y(24));
+      c.bezierCurveTo(X(-14), Y(22), X(-30), Y(34), X(-44), Y(18));
+      c.bezierCurveTo(X(-56), Y(6), X(-61), Y(-8), X(-60), Y(-26));
+      c.closePath(); c.clip(); c.fillStyle = BRN; c.fill();
+      c.strokeStyle = G.rgba('#a88578', .75); c.lineWidth = 2.6 * s;                              // folds
+      for (let i = 0; i < 9; i++) { const a = i * 1.1; c.beginPath();
+        const x0 = X(-54 + (i % 3) * 36 + Math.sin(a) * 6), y0 = Y(-62 + Math.floor(i / 3) * 28 + Math.cos(a) * 5);
+        c.moveTo(x0, y0); c.bezierCurveTo(x0 + 12 * s, y0 - 9 * s, x0 + 24 * s, y0 + 9 * s, x0 + 34 * s, y0 - 2 * s); c.stroke(); }
+      if (o.grey > 0) { c.fillStyle = G.rgba(GRY, .85 * cl(o.grey)); c.beginPath();               // the area that lost its blood
+        c.moveTo(X(-56), Y(-40)); c.lineTo(X(-10), Y(-64)); c.lineTo(X(8), Y(-24));
+        c.lineTo(X(-30), Y(6)); c.lineTo(X(-52), Y(-8)); c.closePath(); c.fill(); }
+      c.restore();
+      c.strokeStyle = VES; c.lineWidth = 8 * s; c.lineCap = 'round'; c.lineJoin = 'round';        // the carotid, up the neck
+      c.beginPath(); c.moveTo(X(10), Y(94)); c.quadraticCurveTo(X(2), Y(50), X(-4), Y(16)); c.stroke();
+      c.lineWidth = 6.5 * s; c.beginPath(); c.moveTo(X(-4), Y(16));                               // the trunk inside the brain
+      c.quadraticCurveTo(X(-20), Y(4), X(-34), Y(-8)); c.stroke();
+      c.lineWidth = 4.6 * s;                                                                      // its branches
+      [[-34, -8, -54, -34], [-34, -8, -26, -48], [-34, -8, -2, -30], [-34, -8, 12, -4]].forEach(([x0, y0, x1, y1]) => {
+        c.beginPath(); c.moveTo(X(x0), Y(y0));
+        c.quadraticCurveTo(X((x0 + x1) / 2 - 5), Y((y0 + y1) / 2 - 3), X(x1), Y(y1)); c.stroke(); });
+      const stop = [X(-30), Y(-30)];
+      if (o.stuck) { c.fillStyle = CLOTC; c.beginPath(); c.arc(stop[0], stop[1], 8 * s, 0, T); c.fill();
+        c.strokeStyle = '#ffd98a'; c.lineWidth = 2; c.stroke(); }
+      return {stop, entry: [X(10), Y(94)], cx, cy, s}; };
+
+    if (n === 0 || n === 5) {
+      const H = lv(sh(188, 182), sh(292, 286), sh(1.8, 1.84), {pale: 1, flow: 1, scar: n === 5, clot: 0});
+      if (n === 0) {
+        LB(H.cx - H.rx * .86, H.cy - H.ry * .1, sh('The front wall is pale and does not move', 'Front wall: still'),
+          sh(44, 44), sh(52, 46), {col: PALE, fs: 14});
+        LB(H.cx, H.cy + H.ry * .72, sh('In the tip the blood turns in place instead of leaving', 'In the tip it turns in place'),
+          sh(150, 160), sh(540, 544), {col: '#c8242c', fs: 14});
+        if (!G.clean) panel(sh(348, 342), sh(186, 182), sh(250, 256), [['Ejection fraction 30%', am],
+          ['Blood that stands still', am], ['A raw inner surface', am], ['Clotting turned up after an MI', am]],
+          'THE THREE THINGS TOGETHER', '#8fd8ff');
+      } else {
+        LB(H.cx, H.cy + H.ry * .72, sh('The clot is gone and the surface is smooth scar', 'Gone: smooth scar'),
+          sh(150, 160), sh(540, 544), {col: '#e8d8c8', fs: 14});
+        LB(H.cx - H.rx * .86, H.cy - H.ry * .1, sh('The same wall, still quiet: dead muscle does not come back', 'Still quiet'),
+          sh(44, 44), sh(52, 46), {col: PALE, fs: 14});
+        if (!G.clean) panel(sh(348, 342), sh(186, 182), sh(250, 256), [['On an anticoagulant, 3 months', g1],
+          ['Most clots melt away by then', g1], ['A picture decides when to stop', g1],
+          ['Shortest safe time on three drugs', am]], 'THREE MONTHS LATER', g1);
+      }
+    }
+    else if (n === 1) {
+      const H = lv(sh(104, 100), sh(286, 280), sh(1.05, 1.08), {pale: 1, raw: 1, flow: 1});
+      const zx = sh(400, 396), zy = sh(250, 244), zw = sh(258, 264), zh = sh(200, 204);          // the raw surface, magnified
+      c.fillStyle = '#3a1418'; c.beginPath(); c.roundRect(zx - zw / 2, zy - zh / 2, zw, zh, 14); c.fill();
+      c.save(); c.beginPath(); c.roundRect(zx - zw / 2, zy - zh / 2, zw, zh, 14); c.clip();
+      c.fillStyle = G.mix(MUS, PALE, .8); c.fillRect(zx - zw / 2, zy + zh * .16, zw, zh);        // the dead muscle under it
+      c.strokeStyle = '#e07a74'; c.lineWidth = 5; c.setLineDash([9, 6]);                          // the raw surface
+      c.beginPath(); c.moveTo(zx - zw / 2, zy + zh * .16); c.lineTo(zx + zw / 2, zy + zh * .16); c.stroke(); c.setLineDash([]);
+      const gr = cl(since / 5);
+      c.strokeStyle = G.rgba(FIB, .6); c.lineWidth = 1.4;                                         // a net of fibrin
+      for (let i = 0; i < 34; i++) { const x0 = zx - zw / 2 + hash(i * 3) * zw, y0 = zy + zh * .16,
+          a = -.5 - hash(i * 5) * 2.1, ln = (26 + hash(i * 7) * 44) * gr;
+        c.beginPath(); c.moveTo(x0, y0); c.quadraticCurveTo(x0 + Math.cos(a) * ln * .6 + 10, y0 + Math.sin(a) * ln * .5,
+          x0 + Math.cos(a) * ln, y0 + Math.sin(a) * ln); c.stroke(); }
+      for (let i = 0; i < 12; i++) { const x0 = zx - zw / 2 + hash(i * 11 + 2) * zw;              // red cells caught
+        G.rbc(x0, zy + zh * .16 - 10 - hash(i * 13) * 34 * gr, 9, i, '#a81f27', .95); }
+      c.fillStyle = G.rgba('#8e1f26', .85);                                                       // the flat layer growing
+      c.fillRect(zx - zw / 2, zy + zh * .16 - 11 * gr, zw * gr, 11 * gr);
+      c.restore();
+      c.strokeStyle = G.rgba('#9fb3c2', .6); c.lineWidth = 2.5; c.beginPath();
+      c.roundRect(zx - zw / 2, zy - zh / 2, zw, zh, 14); c.stroke();
+      G.text(zx, zy + zh / 2 + 22, 'the inner surface of the tip', {fs: 12, col: '#9fb3c2', raw: 1});
+      LB(zx, zy + zh * .16, sh('Fibrin threads reach across the raw surface and catch red cells', 'Threads catch red cells'),
+        sh(300, 300), sh(52, 46), {col: FIB, fs: 14});
+      LB(H.cx, H.cy + H.ry * .82, sh('The lining of the tip died with the muscle', 'The lining died too'),
+        sh(60, 62), sh(470, 474), {col: '#e07a74', fs: 14});
+      if (!G.clean) panel(sh(300, 296), sh(404, 398), sh(300, 304), [['Nothing hurts, nothing shows on a tracing'],
+        ['An echo of the tip before he goes home', g1], ['Contrast or MRI if the tip is unclear', g1]], 'DAY 5', '#8fd8ff');
+    }
+    else if (n === 2) {
+      const H = lv(sh(188, 182), sh(292, 286), sh(1.8, 1.84), {pale: 1, flow: 1, clot: 1, stalk: 1, swing: .2});
+      const fly = cl((since - 3.2) / 3);                                                          // the piece that tears off
+      if (fly > 0) { const px = lp(H.cx + 12, H.cx + H.rx * .3, fly), py = lp(H.cy + H.ry * .6, H.cy - H.ry * 1.05, fly);
+        c.fillStyle = CLOTC; c.beginPath(); c.arc(px, py, 7, 0, T); c.fill();
+        c.strokeStyle = G.rgba(rd, .7); c.lineWidth = 2; c.setLineDash([4, 4]);
+        c.beginPath(); c.moveTo(H.cx + 12, H.cy + H.ry * .6); c.lineTo(px, py); c.stroke(); c.setLineDash([]); }
+      const bx = sh(330, 330), by = sh(424, 418);                                                  // how big it is
+      c.strokeStyle = '#8fd8ff'; c.lineWidth = 2; c.lineCap = 'round';
+      c.beginPath(); c.moveTo(bx, by); c.lineTo(bx + 86, by); c.stroke();
+      c.beginPath(); c.moveTo(bx, by - 7); c.lineTo(bx, by + 7); c.moveTo(bx + 86, by - 7); c.lineTo(bx + 86, by + 7); c.stroke();
+      G.text(bx + 43, by - 14, '1.8 cm', {fs: 13, col: '#8fd8ff', raw: 1});
+      c.beginPath(); c.moveTo(bx, by + 44); c.lineTo(bx + 14, by + 44); c.stroke();
+      c.beginPath(); c.moveTo(bx, by + 37); c.lineTo(bx, by + 51); c.moveTo(bx + 14, by + 37); c.lineTo(bx + 14, by + 51); c.stroke();
+      G.text(bx + 48, by + 49, '3 mm: the piece', {al: 'left', fs: 13, col: rd, raw: 1});
+      if (!G.clean) panel(sh(344, 338), sh(170, 166), sh(252, 258), [['A clot that swings, on a narrow foot', am],
+        ['Two antiplatelet drugs do little here', am], ['Fibrin in still blood needs a thinner', g1]], 'DAY 10, 88 A MINUTE', rd);
+      LB(H.cx, H.cy + H.ry * .84, sh('1.8 cm, on a narrow foot, swinging with every beat', 'Swinging on a narrow foot'),
+        sh(140, 150), sh(540, 544), {col: CLOTC, fs: 14});
+      LB(H.cx + H.rx * .3, H.cy - H.ry * .9, sh('A 3 mm piece tears off and leaves through the valve', 'A 3 mm piece tears off'),
+        sh(44, 44), sh(52, 46), {col: rd, fs: 14});
+    }
+    else if (n === 3) {
+      const H = lv(sh(88, 86), sh(452, 446), sh(.64, .66), {pale: 1, clot: .7, stalk: 1, sq: .2});
+      const Hd = head(sh(440, 436), sh(182, 178), sh(1.05, 1.07), {grey: cl((since - 3.6) / 1.6), stuck: since > 3.4});
+      const path = [[H.aor[0], H.aor[1]], [sh(124, 120), sh(396, 390)], [sh(170, 166), sh(358, 352)],
+        [sh(246, 242), sh(368, 362)], [sh(340, 336), sh(352, 346)],
+        [Hd.entry[0], Hd.entry[1]], [Hd.stop[0], Hd.stop[1]]];
+      c.strokeStyle = VES; c.lineWidth = 11; c.lineCap = 'round'; c.lineJoin = 'round';             // the road: aorta, arch, carotid
+      c.beginPath(); c.moveTo(path[0][0], path[0][1]);
+      for (let i = 1; i < path.length; i++) c.lineTo(path[i][0], path[i][1]); c.stroke();
+      c.strokeStyle = G.rgba('#f0a0a4', .5); c.lineWidth = 3; c.stroke();
+      const u = cl(since / 3.4), seg = u * (path.length - 1), si = Math.min(path.length - 2, Math.floor(seg)),
+        f = seg - si, px = lp(path[si][0], path[si + 1][0], f), py = lp(path[si][1], path[si + 1][1], f);
+      c.fillStyle = CLOTC; c.beginPath(); c.arc(px, py, 8, 0, T); c.fill();
+      c.strokeStyle = '#ffd98a'; c.lineWidth = 2; c.stroke();
+      G.text(sh(172, 168), sh(338, 332), 'aortic arch', {fs: 12, col: '#f0a0a4', raw: 1});
+      G.text(sh(318, 314), sh(392, 386), 'left carotid', {fs: 12, col: '#f0a0a4', raw: 1});
+      LB(Hd.stop[0], Hd.stop[1], sh('It stops in an upper branch of the left middle cerebral artery', 'Stops in an upper branch'),
+        sh(300, 300), sh(52, 46), {col: CLOTC, fs: 14});
+      LB(Hd.cx - 34, Hd.cy - 34, sh('The gray area: his right arm and his speech', 'Right arm and speech'),
+        sh(430, 420), sh(486, 490), {col: GRY, fs: 14});
+      if (!G.clean) panel(sh(16, 14), sh(150, 146), sh(246, 252), [['Out through the aortic valve'],
+        ['Up the arch, into the left carotid'], ['As far as the artery stays wide'], ['About one second, start to stop', am]],
+        'THE WAY UP', '#8fd8ff');
+    }
+    else {
+      const Hd = head(sh(150, 146), sh(300, 294), sh(1.5, 1.54), {grey: cl(1 - (since - 3.4) / 3), stuck: since < 4.6});
+      const gx = sh(432, 428), gy = sh(236, 230), gw = sh(316, 322);                                // the branch, magnified
+      c.fillStyle = '#20111a'; c.beginPath(); c.roundRect(gx - gw / 2, gy - 72, gw, 144, 14); c.fill();
+      c.save(); c.beginPath(); c.roundRect(gx - gw / 2, gy - 72, gw, 144, 14); c.clip();
+      c.strokeStyle = VES; c.lineWidth = 44; c.lineCap = 'round';                                   // the artery
+      c.beginPath(); c.moveTo(gx - gw / 2 - 10, gy + 30); c.lineTo(gx + gw / 2 + 10, gy - 16); c.stroke();
+      c.strokeStyle = '#3a0d12'; c.lineWidth = 30; c.stroke();
+      const pull = cl((since - 3.4) / 3), kx = lp(gx + 14, gx - gw / 2 - 20, pull), ky = lp(gy - 4, gy + 34, pull);
+      c.fillStyle = CLOTC; c.beginPath(); c.ellipse(kx, ky, 26, 15, -.16, 0, T); c.fill();           // the piece
+      c.strokeStyle = MET; c.lineWidth = 3; c.lineCap = 'round';                                     // the mesh around it
+      const open = cl((since - 1.8) / 1.4);
+      if (open > 0) { for (let i = 0; i < 7; i++) { const a = i / 7 * T;
+          c.beginPath(); c.ellipse(kx, ky, 30 * open, 18 * open, a, 0, T); c.stroke(); } }
+      c.strokeStyle = MET; c.lineWidth = 6;                                                          // the catheter
+      c.beginPath(); c.moveTo(gx - gw / 2 - 12, gy + 36); c.lineTo(kx - 26 * open, ky + 4); c.stroke();
+      for (let i = 0; i < 7; i++) { const u2 = ((G.t * .3 + i / 7) % 1);                              // blood coming back
+        if (pull < .3) break;
+        G.rbc(lp(gx - gw / 2, gx + gw / 2, u2), gy + 30 - u2 * 46, 9, i, '#c8242c', .9 * pull); }
+      c.restore();
+      c.strokeStyle = G.rgba('#9fb3c2', .6); c.lineWidth = 2.5; c.beginPath();
+      c.roundRect(gx - gw / 2, gy - 72, gw, 144, 14); c.stroke();
+      G.text(gx, gy + 94, 'the blocked branch, magnified', {fs: 12, col: '#9fb3c2', raw: 1});
+      if (!G.clean) panel(sh(296, 292), sh(398, 392), sh(302, 306), [['A mesh opens inside the clot and grips it', g1],
+        ['The gray area turns pink again', g1], ['128/76: leave the pressure alone', am],
+        ['The thinner starts once the scan is read', '#9fb3c2']], 'PULLING IT BACK OUT', g1);
+      LB(gx, gy - 30, sh('A wire mesh opens inside the clot, then draws it out', 'A mesh grips it and draws it out'),
+        sh(300, 300), sh(52, 46), {col: MET, fs: 14});
+      LB(Hd.cx - 44, Hd.cy - 44, sh('The area turns pink as the blood comes back', 'It turns pink again'),
+        sh(110, 116), sh(540, 544), {col: '#e0a0a0', fs: 14});
+    }
+    // his own tracing: V2, ten days after the front wall died
+    { const hr = n === 3 ? 92 : 88, per = 60 / hr, beats = [];
+      for (let k = 0; k < 16; k++) { const tt = D.at + (Math.floor((G.t - D.at) / per) - k) * per;
+        if (tt > 0) beats.push({t: tt, p: 1, st: n === 5 ? .02 : .05, tw: -.7}); }
+      G.ecg(620, 44, 356, 180, beats, G.narrow ? 'EKG V2, ' + hr + '/min'
+        : ['EKG (V2): day 2, the front wall is gone', 'EKG (V2): day 5, nothing new to see',
+          'EKG (V2): day 10, 88 a minute, sinus', 'EKG (V2): during the stroke, 92 a minute',
+          'EKG (V2): unchanged through it all', 'EKG (V2): three months on'][n]); }
+    { const rows = [[['Pulse 88, BP 128/76'], ['Ejection fraction 30%', am], ['Output 4.7 L/min, index 2.3'], ['Stroke volume 53 mL', '#9fb3c2']],
+      [['Day 5: no symptom, no change'], ['Fibrin on a raw surface', am], ['Echo of the tip before discharge', g1], ['Contrast or MRI if unclear', '#9fb3c2']],
+      [['A 1.8 cm clot on a narrow foot', rd], ['A 3 mm piece breaks away', rd], ['Antiplatelets do little against it', am], ['An anticoagulant is the answer', g1]],
+      [['Right arm 2 out of 5, speech lost', rd], ['Left middle cerebral artery, upper branch', rd], ['Stroke scale 9', am], ['Last well 45 minutes ago', '#9fb3c2']],
+      [['The piece is out, the branch is open', g1], ['BP 128/76: do not lower it', am], ['Output 4.7 L/min, index 2.3'], ['The thinner starts after the scan', '#9fb3c2']],
+      [['The clot has melted away', g1], ['Smooth scar where it sat', g1], ['The tip is still quiet', am], ['A picture decides when to stop', '#9fb3c2']]][n];
+      G.readout(620, 262, 356, G.clean ? rows.slice(0, 3) : rows, 15); }
+  }
+});
+
 })();
