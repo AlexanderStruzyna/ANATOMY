@@ -2082,3 +2082,17 @@ fourtablets25 | van Essen, medicines for a weak heart, 89 trials (J Am Coll Card
 strongsafe24 | Warning signs on the fast road of STRONG-HF, 542 people (J Card Fail 2024) | https://pubmed.ncbi.nlm.nih.gov/37820896/
 crtpool22 | Cleland, pacing both walls, 1,738 people (Eur J Heart Fail 2022) | https://pubmed.ncbi.nlm.nih.gov/35490339/
 fourcost26 | Milton, the price of heart failure medicines (Heart Fail Rev 2026) | https://pubmed.ncbi.nlm.nih.gov/42663770/
+acchfpef26 | American College of Cardiology, pathway for a stiff heart (July 2026) | https://www.acc.org/latest-in-cardiology/journal-scans/2026/07/22/17/25/updated-acc-ecdp-addresses-management-of-hfpef
+hfpefjama23 | Redfield and Borlaug, the stiff heart, a review (JAMA 2023) | https://pubmed.ncbi.nlm.nih.gov/36917048/
+hfpscore18 | Reddy, six questions that point to a stiff heart (Circulation 2018) | https://pubmed.ncbi.nlm.nih.gov/29792299/
+sgltpool22 | Vaduganathan, SGLT2 inhibitors in heart failure, 21,947 people (Lancet 2022) | https://pubmed.ncbi.nlm.nih.gov/36041474/
+tirzsummit25 | Packer, tirzepatide for a stiff heart, 731 people (N Engl J Med 2025) | https://pubmed.ncbi.nlm.nih.gov/39555826/
+semapool24 | Butler, semaglutide for a stiff heart, 1,145 people (Lancet 2024) | https://pubmed.ncbi.nlm.nih.gov/38599221/
+fineart24 | Solomon, finerenone for a stiff heart, 6,001 people (N Engl J Med 2024) | https://pubmed.ncbi.nlm.nih.gov/39225278/
+peptfat25 | Body weight and the limits for NT-proBNP (Circulation 2025) | https://pubmed.ncbi.nlm.nih.gov/39840432/
+nsaidhf16 | Arfe, pain medicines and heart failure in four countries (BMJ 2016) | https://pubmed.ncbi.nlm.nih.gov/27682515/
+gelpain16 | Derry, pain gels for sore joints, 39 studies (Cochrane 2016) | https://pubmed.ncbi.nlm.nih.gov/27103611/
+walkdiet16 | Kitzman, walking and eating less with a stiff heart, 100 people (JAMA 2016) | https://pubmed.ncbi.nlm.nih.gov/26746456/
+amylhf21 | AbouEzzeddine, amyloid behind a stiff heart (JAMA Cardiol 2021) | https://pubmed.ncbi.nlm.nih.gov/34431962/
+maskhf26 | A mask for the night and signs of a stiff heart (Sleep Med 2026) | https://pubmed.ncbi.nlm.nih.gov/42250441/
+exhfpef23 | Training with a stiff heart, statement of two US heart societies (2023) | https://pubmed.ncbi.nlm.nih.gov/36958952/
