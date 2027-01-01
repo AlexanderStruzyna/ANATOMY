@@ -8,17 +8,17 @@ function fit(cv) {
   return {w, h, d};
 }
 // ---------------------------------------------------------------- ECG and pleth synthesis
-const ECG = {buf:[], pl:[], co:[], br:[], n:0, ph:0, last:0, sweep:0, beatT:0};
-function ecgAt(t, rr) {   // t seconds since the beat; a sinus complex
+const ECG = {buf:[], pl:[], co:[], br:[], n:0, ph:0, last:0, sweep:0, beatT:0, k:1};
+function ecgAt(t, rr, af) {   // t seconds since the beat; a sinus complex, without its P wave in atrial fibrillation
   const g = (m, s, a) => a * Math.exp(-((t - m) ** 2) / (2 * s * s));
   const k = Math.min(1, rr / 0.8);
-  return g(0.08 * k, 0.025, 0.12) + g(0.2, 0.009, -0.12) + g(0.22, 0.011, 1.05) + g(0.245, 0.01, -0.28) + g(0.42 * Math.sqrt(k), 0.05, 0.28);
+  return (af ? 0.03 * Math.sin(Sx.t * 41) + 0.025 * Math.sin(Sx.t * 57) : g(0.08 * k, 0.025, 0.12)) + g(0.2, 0.009, -0.12) + g(0.22, 0.011, 1.05) + g(0.245, 0.01, -0.28) + g(0.42 * Math.sqrt(k), 0.05, 0.28);
 }
 export function monitorStep(dt) {
-  const hr = Sx.arrest ? 0 : Sx.HR, rr = hr > 0 ? 60 / hr : 99;
+  const hr = Sx.arrest ? 0 : Sx.HR, rr = hr > 0 ? 60 / hr * (Sx.af ? ECG.k : 1) : 99;   // ECG.k: each beat of atrial fibrillation has another length
   ECG.beatT += dt;
-  if (hr > 0 && ECG.beatT > rr) ECG.beatT -= rr;
-  let e = hr > 0 ? ecgAt(ECG.beatT, rr) : 0;
+  if (hr > 0 && ECG.beatT > rr) { ECG.beatT -= rr; ECG.k = 0.7 + Math.random() * 0.6; }
+  let e = hr > 0 ? ecgAt(ECG.beatT, 60 / hr, Sx.af) : 0;
   if (Sx.arrest) e = Sx.pea ? ecgAt((Sx.t % 1.4), 1.4) * 0.6 : 0.02 * Math.sin(Sx.t * 3);
   if (Sx.cpr) e += 0.45 * Math.sin(Sx.t * 2 * Math.PI * 1.8);
   e += (Math.random() - 0.5) * 0.02;

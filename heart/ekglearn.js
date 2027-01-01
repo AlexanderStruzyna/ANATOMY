@@ -2,7 +2,7 @@
 // strip and its own words. The written steps come from tools/institution/ekg/learn/*.txt (ekgsteps.js is made from them); a rhythm that
 // has none yet gets steps from the words of the rhythm library. ekg.js runs the strip and the heart, this file builds the panel.
 // A step: {t: title, v: view, l: names on the heart, r: rhythm or story, b: beat, a, z: from, to, s: seconds, live, m: marks on the strip, ph: part of a beat, p: words, why, ekg, go: [other rhythm, words]}
-import {phasesOf, ODD} from './ekgphase.js?v=1031';
+import {phasesOf, ODD} from './ekgphase.js?v=1032';
 import * as ES from './ekgstage.js?v=1031';
 
 let DATA = null, SRC = {}, wait = null;

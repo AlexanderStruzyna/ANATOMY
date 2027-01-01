@@ -10,7 +10,7 @@
 'use strict';
 const W = 600, H = 340, TAU = Math.PI * 2;
 let TX = {};
-import('./tx.js?v=995').then(m => { TX = m.TX || {}; }).catch(() => {});
+import('./tx.js?v=1032').then(m => { TX = m.TX || {}; }).catch(() => {});
 const hash = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
 const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 const ease = u => { u = clamp(u); return u * u * (3 - 2 * u); };
@@ -216,7 +216,7 @@ function bg(c1 = '#1a0f14', c2 = '#07060a') { const g = ctx.createRadialGradient
 function title(s) { text(10, 18, s, {al:'left', fs:17, w:700, col:'#9fd8ea', bg:'rgba(6,12,18,.7)'}); }
 // heartbeat phase helpers
 let HR = 76;
-const beat = t => (t * HR / 60) % 1;
+const beat = t => C && C.beatPh ? C.beatPh(t * HR / 60) : (t * HR / 60) % 1;   // uneven in atrial fibrillation
 const artV = (ph, mono) => mono ? 0.35 + 0.65 * Math.exp(-(((ph - 0.2) / 0.16) ** 2)) : 0.18 + 1.25 * Math.exp(-(((ph - 0.13) / 0.07) ** 2)) - 0.35 * Math.exp(-(((ph - 0.3) / 0.05) ** 2)) + 0.12 * Math.exp(-(((ph - 0.42) / 0.06) ** 2));
 
 // ---------------- the vessel cutaway (longitudinal) ----------------
@@ -398,7 +398,7 @@ function drawMonitor(v, t) {
     for (let i = 0; i <= 200; i++) { const u = i / 200; if (Math.abs(u - sweep) < 0.02) { ctx.stroke(); ctx.beginPath(); continue; } const tt = t - (sweep - u + (u > sweep ? 1 : 0)) * 4.5; const yy = y - fn(beat(tt), tt) * h; i ? ctx.lineTo(20 + u * 390, yy) : ctx.moveTo(20 + u * 390, yy); }
     ctx.stroke(); ctx.restore(); text(22, y - h - 6, lab, {al:'left', fs:15, col});
   };
-  const ecg = p => 0.12 * Math.exp(-(((p - 0.1) / 0.03) ** 2)) - 0.12 * Math.exp(-(((p - 0.185) / 0.008) ** 2)) + Math.exp(-(((p - 0.2) / 0.012) ** 2)) - 0.25 * Math.exp(-(((p - 0.215) / 0.01) ** 2)) + 0.25 * Math.exp(-(((p - 0.42) / 0.05) ** 2));
+  const ecg = (p, tt) => (S && S.af ? 0.03 * Math.sin(tt * 41) + 0.025 * Math.sin(tt * 57 + 1) : 0.12 * Math.exp(-(((p - 0.1) / 0.03) ** 2))) - 0.12 * Math.exp(-(((p - 0.185) / 0.008) ** 2)) + Math.exp(-(((p - 0.2) / 0.012) ** 2)) - 0.25 * Math.exp(-(((p - 0.215) / 0.01) ** 2)) + 0.25 * Math.exp(-(((p - 0.42) / 0.05) ** 2));
   const art = p => { const up = p < 0.12 ? p / 0.12 : 0; const s = p < 0.12 ? up : Math.exp(-(p - 0.12) * 3.2) * (1 + 0.08 * Math.exp(-(((p - 0.36) / 0.03) ** 2))) - (p > 0.32 && p < 0.35 ? 0.06 : 0); return clamp(s, 0, 1.1); };
   const sp = p => Math.max(0, Math.sin(clamp((p - 0.16) / 0.45) * Math.PI)) * (0.6 + 0.4 * Math.exp(-(((p - 0.3) / 0.08) ** 2)));
   trace(90, 60, ecg, '#5fe08a', 'II');

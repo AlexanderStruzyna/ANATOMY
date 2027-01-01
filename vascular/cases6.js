@@ -5,7 +5,7 @@
 const N = {hr:78, sbp:122, dbp:74, spo2:98, rr:15, t:36.9, cvp:7, lac:1.1, uop:60};
 const v = o => ({...N, ...o});
 export const MORE6 = [
-  {id:'postepi', g:'Brain and neck', n:'Nosebleed that will not stop: posterior epistaxis', sum:'Blood pouring down the throat despite pinching the nose.',
+  {id:'postepi', rh:'af', g:'Brain and neck', n:'Nosebleed that will not stop: posterior epistaxis', sum:'Blood pouring down the throat despite pinching the nose.',
     story:'74-year-old man (retired florist) on apixaban for atrial fibrillation, BP 184/96. Bleeding from both nostrils and down the back of the throat for 90 minutes despite 20 minutes of firm pinching and an anterior pack. Spitting out clots.',
     v:v({hr:108, sbp:184, dbp:96, rr:20}), g2:{hr:84, sbp:142, dbp:82, rr:16},
     les:[{t:'bleed', v:'sphp_R', u:0.8, off:[0, 0, 0.6], size:[0.8, 0.9, 0.8]}],
