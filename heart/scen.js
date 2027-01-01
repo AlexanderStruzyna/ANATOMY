@@ -287,13 +287,14 @@ export const SCEN = [
  tx:[{label:'IABP and urgent surgery', set:{hr:98, dev:['iabp'], mods:{}, vit:{cvp:9, pad:18, pas:34, hr:98, rr:18, sbp:104, dbp:62, spo2:96, paop:16, ci:2.4, svo2:62}, vis:{mr:0}}, note:'The balloon unloads the LV while the valve is replaced.'}]},
 
 {id:'vsr', g:'Acute coronary syndromes', title:'Ventricular septal rupture after MI', rhythm:'stach', hr:118,
- vit:V({hr:118, sbp:84, dbp:54, spo2:92, cvp:15, pas:48, pad:22, paop:20, co:3.4, ci:1.9, svr:1300, svo2:78, rr:28}), lead:'V2', st:'lad',
+ vit:V({hr:118, sbp:84, dbp:54, spo2:92, cvp:15, pas:48, pad:22, paop:20, co:3.4, ci:1.9, svr:1150, svo2:81, rr:28}), lead:'V2', st:'lad',
  vis:{inf:{lad:1}, kin:{lad:0.1}, vsd:1}, dev:['vsd'], see:true, flow:true, view:'4ch',
  sum:'The infarcted septum tears 3 to 5 days after MI. Blood shunts left to right, overloading the right heart and lungs.',
- find:['New harsh holosystolic murmur, often with a thrill', 'Oxygen step-up from RA to PA on the PA catheter (high PA SvO₂)', 'Thermodilution cardiac output reads falsely high (about 6 L/min here): it measures the extra blood going round the lungs. The numbers shown are the true flow to the body'],
+ find:['New harsh holosystolic murmur, often with a thrill', 'Oxygen step-up from RA to PA on the PA catheter (high PA SvO₂)', 'Thermodilution cardiac output reads falsely high (about 8 L/min here): it measures the lung circuit, which carries the same blood round again. The numbers shown are the true flow to the body'],
  mgmt:['Afterload reduction and mechanical support (IABP, Impella or ECMO)', 'Surgical or percutaneous closure'],
  watch:['Watch the blood flow: some red cells cross the septum into the RV in systole'],
- tx:[{label:'Surgical patch closure', set:{hr:96, vis:{vsd:0}, dev:[], vit:{hr:96, rr:16, sbp:106, dbp:64, spo2:96, cvp:9, pas:32, pad:14, paop:12, ci:2.5, svo2:66}}, note:'The shunt is closed.'}]},
+ tx:[{label:'Balloon pump in the aorta', set:{hr:110, dev:['vsd', 'iabp'], vit:{hr:110, rr:26, sbp:88, dbp:46, spo2:94, cvp:14, pas:44, pad:19, paop:17, co:4.0, ci:2.2, svr:920, svo2:78}}, note:'Less resistance on the way out, so less of each beat crosses the hole. A bridge, not a repair.'},
+      {label:'Surgical patch closure', set:{hr:96, vis:{vsd:0}, dev:[], vit:{hr:96, rr:16, sbp:106, dbp:64, spo2:96, cvp:9, pas:32, pad:14, paop:12, co:4.5, ci:2.5, svr:1230, svo2:66}}, note:'The shunt is closed.'}]},
 
 {id:'takotsubo', g:'Pericardium, valves and muscle', title:'Takotsubo (stress) cardiomyopathy', rhythm:'stach', hr:108,
  vit:V({rr:20, hr:108, sbp:96, dbp:62, cvp:9, paop:18, ci:2.2, svo2:60}), lead:'V3', st:'tako', mods:{},
