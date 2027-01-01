@@ -7,9 +7,9 @@
 //   tq                            the height of the T wave and the size of the QRS of each lit lead in mm, and the one divided by the other
 //   big                           one beat of the first lit lead, enlarged, with its epsilon wave named
 // "lvaneur~after": the patient of this case after the first treatment that the case names
-import {Engine, EXTRA, RHYTHMS, LEADS, ST_SETS, leadOf} from './rhythm.js?v=1030';
-import {SCEN} from './scen.js?v=1030';
-import {BY} from './ekgrhythms.js?v=1030';
+import {Engine, EXTRA, RHYTHMS, LEADS, ST_SETS, leadOf} from './rhythm.js?v=1031';
+import {SCEN} from './scen.js?v=1031';
+import {BY} from './ekgrhythms.js?v=1031';
 
 const D2R = Math.PI / 180, unit = a => { const n = Math.hypot(...a); return a.map(x => x / n); };
 // leads that are not part of the standard twelve: direction in the horizontal plane (degrees from the patient's left), tilt, gain

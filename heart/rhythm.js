@@ -48,7 +48,7 @@ const P_LOW = [-0.03, 0.06, 0.05], P_LEFT = [-0.06, -0.05, -0.04], P_HIGH = [0.0
 const Q_DELTA = [-0.25, -0.35, 0.65], Q_J = [0.5, -0.75, 0.25];
 const T_NORM = [0.32, -0.3, 0.17], T_INV = [-0.42, 0.4, -0.22], T_WELL = [0.25, -0.15, -0.5], T_RVS = [0.35, 0.22, -0.3];
 const T_PE = [0.3, 0.2, -0.45], T_LATINV = [-0.3, -0.25, 0.25];   // right heart strain: inverted in III and V1 to V4. Lateral: inverted in I, aVL, V5 and V6
-const Q_RVH = [-0.95, -0.42, 0.8], Q_NA = [-0.42, 0.3, 0.04], Q_LATQ = [-0.72, -0.1, 0.02];   // thick right ventricle; the late sodium-channel vector (R in aVR, S in I); lost side wall (Q in I, aVL, V5, V6)
+const Q_RVH = [-0.95, -0.42, 0.8], Q_NA = [-0.42, 0.3, 0.04], Q_LATQ = [-0.72, -0.1, 0.02], Q_APEX_INF = [0.38, -0.15, 0.42];   // thick right ventricle; the late sodium-channel vector (R in aVR, S in I); lost side wall (Q in I, aVL, V5, V6)
 const U_VEC = [0.043, -0.072, 0.128], U_ST = [-0.061, 0.066, -0.052];   // low potassium
 const T_STRAIN = [-0.3, 0.15, 0.32], T_LBBB = [-0.35, 0.12, 0.42], T_RBBB = [0.12, 0, -0.18], DIG = [-0.45, 0.32, 0.22];
 const OLD_ST = nrm([-0.12, 0.05, 1]), T_OLD = [0.28, -0.3, -0.1], AVR_ST = nrm([-0.7, 0.6, 0]), DEW_ST = nrm([0.25, -0.35, 0.9]), DEW_T = nrm([0.2, -0.2, 0.95]);
@@ -56,11 +56,13 @@ const F_AF = nrm([-0.3, -0.5, 0.8]), F_FL = nrm([0.1, 0.9, 0.45]);
 const W_RVP = nrm([0.35, 0.75, -0.6]), W_BIV = nrm([-0.6, 0.35, 0.6]), W_VT = nrm([-0.55, 0.62, 0.7]), W_PVC = nrm([0.3, -0.85, -0.55]), W_ESC = nrm([0.6, -0.25, -0.7]), W_FASC = nrm([0.3, 0.8, 0.55]);
 // ST vectors: injury current points toward the injured wall, so leads facing it show elevation and opposite leads depression
 export const ST_SETS = {
-  lad:{v:nrm([0.35, 0.15, 0.92]), m:0.34, name:'anterior (proximal LAD)'},
+  lad:{v:nrm([0.35, 0.42, 0.92]), m:0.35, name:'anterior (proximal LAD)'},
   rca:{v:nrm([-0.28, -0.95, 0.15]), m:0.3, name:'inferior (RCA)'},
   lcx:{v:nrm([0.85, 0.05, -0.55]), m:0.26, name:'lateral and posterior (circumflex)'},
   lbmi:{v:nrm([0.97, 0.12, 0.1]), m:0.46, name:'anterior and lateral, on top of a left bundle branch block'},   // strong enough to lift the ST segment in leads where the block pulls it down (I, aVL, V5, V6)
   isch:{v:nrm([-0.55, 0.65, 0.15]), m:0.15, name:'diffuse subendocardial ischemia'},
+  sub:{v:nrm([-0.55, 0.65, 0.15]), m:0.085, name:'diffuse subendocardial ischemia'},   // slight: shock, a fast rate
+  front:{v:nrm([0.35, 0.15, 0.92]), m:0.12, name:'the front wall, 1 to 2 mm: spasm of the artery, a clot, or a normal variant'},
   peri:{v:nrm([0.55, -0.7, 0.45]), m:0.13, name:'diffuse (pericarditis)'},
   myoc:{v:nrm([0.55, -0.7, 0.45]), m:0.12, name:'diffuse (myocarditis)'},
   tako:{v:nrm([0.5, -0.29, 0.8]), m:0.19, name:'across the front, without the mirror image in II, III and aVF (stress cardiomyopathy)'},
@@ -329,11 +331,12 @@ export class Engine {
       else {
         // oldant: scar of an old anterior infarct (left ventricular aneurysm). No forces toward the front: QS waves in V1 to V4, with a small ST elevation and low T waves that stay
         if (m.oldant || m.qant) { add([-0.06, -0.12, -0.86], amp * g(x, 0.02, 0.011)); add([0.34, -0.66, -0.42], amp * g(x, 0.033, 0.009)); }
-        else { add(m.lafb ? Q_SEPT_LAF : Q_SEPT, amp * (m.sepq ? 2.1 : 1) * g(x, 0.012 * w, 0.006 * w)); add(m.lafb ? Q_APEX_LAF : Q_APEX, amp * g(x, 0.03 * w, 0.009 * w)); }
+        else { add(m.lafb ? Q_SEPT_LAF : Q_SEPT, amp * (m.sepq ? 2.1 : 1) * g(x, 0.012 * w, 0.006 * w)); add(m.lafb ? Q_APEX_LAF : m.infq ? Q_APEX_INF : Q_APEX, amp * g(x, 0.03 * w, 0.009 * w)); }
         add(m.lafb ? Q_LVF_LAF : Q_LVF, amp * lv * (m.lvhv ? 1.3 : 1) * (m.rvh ? 0.3 : m.rad ? 0.4 : m.latq ? 0.6 : 1) * g(x, 0.047 * w, 0.0105 * w));
         if (m.rad) add([-0.85, -0.6, 0.25], amp * g(x, 0.05 * w, 0.011 * w));   // rad: right axis from a loaded right ventricle (I negative, aVF positive, taller R in V1)
         if (m.rvh) add(Q_RVH, amp * (m.lafb ? 0.55 : 1) * g(x, 0.05 * w, 0.012 * w));   // rvh: thick right ventricle: tall R in V1, deep S in V5 and V6, right axis
         if (m.latq) add(Q_LATQ, amp * g(x, 0.016, 0.011));                             // latq: deep, wide Q waves in I, aVL, V5 and V6
+        if (m.infq) add([0.06, 0.62, 0.06], amp * g(x, 0.016, 0.011));                 // infq: deep, wide Q waves in II, III and aVF: old or finished inferior heart attack
         if (m.naR) add(Q_NA, g(x, 0.108, 0.016));                                     // naR: sodium channel block: the last 40 ms point up and to the right
         add(Q_BASE, amp * (rb ? 0.4 : 1) * g(x, 0.068 * w, 0.01 * w));
         if (rb) add(Q_RBBB, amp * g(x, 0.1, 0.022));

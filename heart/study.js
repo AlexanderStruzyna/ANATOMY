@@ -1,7 +1,7 @@
 // Study notes per case: how the condition progresses over time (some stages change the 3D heart and monitor),
 // and which drugs to choose or avoid, with the reason. Typical adult teaching content; follow local protocols.
-import {STUDY6} from './scen6.js?v=1030';
-import {STUDY7} from './scen7.js?v=1030';
+import {STUDY6} from './scen6.js?v=1031';
+import {STUDY7} from './scen7.js?v=1031';
 export const STUDY = {
   ...STUDY6, ...STUDY7,
   normal:{course:[
@@ -241,7 +241,7 @@ export const STUDY = {
   hyperk:{course:[
     {when:'K 5.5 to 6.5', text:'Peaked, narrow T waves.', set:{mods:{peakedT:true}}},
     {when:'K 6.5 to 8', text:'P waves flatten and disappear, PR prolongs, QRS widens.', set:{mods:{peakedT:true, wideQRS:true}}},
-    {when:'K over 8', text:'QRS merges with the T wave into a sine wave, then VF or asystole. ECG changes can be absent even at high levels.', set:{rhythm:'vt', hr:120, mods:{peakedT:true, wideQRS:true, sine:true}, vit:{sbp:70, dbp:40}}}],
+    {when:'K over 8', text:'QRS merges with the T wave into a sine wave, then VF or asystole. ECG changes can be absent even at high levels.', set:{rhythm:'sine', hr:76, mods:{sine:true}, vit:{sbp:70, dbp:40}}}],
     use:['Calcium (chloride or gluconate) first to stabilize the membrane if the ECG is changed', 'Shift K into cells: insulin 10 units with glucose, albuterol nebulizer', 'Remove K: loop diuretic, potassium binders, dialysis', 'Sodium bicarbonate if acidotic'],
     avoid:['Potassium-containing fluids and drugs that raise K (ACE inhibitors, spironolactone, NSAIDs, succinylcholine)', 'Insulin without glucose (hypoglycemia)', 'Relying on the ECG to rule out danger']},
 

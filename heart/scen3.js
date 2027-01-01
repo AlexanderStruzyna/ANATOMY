@@ -58,8 +58,8 @@ export const SCEN3 = [
  watch:['IV access above the diaphragm', 'Magnesium toxicity (pre-eclampsia): give calcium. Local anesthetic toxicity (epidural): give lipid emulsion'],
  tx:[{label:'CPR with left uterine displacement, then resuscitative hysterotomy at 4 minutes', set:{rhythm:'stach', hr:124, mods:{}, vit:{hr:124, sbp:92, dbp:54, spo2:93, cvp:8, ci:2.6, svo2:60, rr:16}}, note:'Delivering the baby relieves aortocaval compression: venous return improves and ROSC follows. Then find the cause (CTPA or bedside echo for PE, amniotic fluid embolism, bleeding).'}]},
 
-{id:'hyperkarrest', g:'Cardiac arrest', title:'Dialysis patient missed sessions: hyperkalemic arrest', rhythm:'pea', hr:30, lead:'II',
- vit:V({rr:0, hr:0, sbp:25, dbp:12, spo2:75, cvp:14, ci:0, svo2:30}), mods:{pulseless:true, peakedT:true, wideQRS:true}, view:'front', show:{cond:true},
+{id:'hyperkarrest', g:'Cardiac arrest', title:'Dialysis patient missed sessions: hyperkalemic arrest', rhythm:'sine', hr:54, lead:'II',
+ vit:V({rr:0, hr:0, sbp:25, dbp:12, spo2:75, cvp:14, ci:0, svo2:30}), mods:{pulseless:true, sine:true}, view:'front', show:{cond:true},
  sum:'A 54-year-old on hemodialysis missed two sessions. He became weak, then collapsed. Slow, very wide complexes merging into a sine wave; no pulse. Potassium on the blood gas 8.9.',
  find:['Progression with rising potassium: peaked T waves, flat P waves, long PR, wide QRS, sine wave, then VF or asystole', 'Clues: dialysis fistula on the arm, missed sessions, ACE inhibitors, spironolactone, NSAIDs, trimethoprim', 'The ECG can look surprisingly normal even with a very high potassium: treat the number'],
  mgmt:['CPR; IV calcium (10 mL of 10% calcium chloride or 30 mL of 10% calcium gluconate) to stabilize the heart membrane', 'Shift potassium into cells: insulin 10 units with glucose, albuterol, sodium bicarbonate in acidosis', 'Remove potassium: emergency dialysis (can be started during prolonged CPR)'],
