@@ -569,4 +569,83 @@ S.push({id: 'threewires', sim: 'heart', lv: 'Organ', title: 'Three ways down: ri
       : n === 4 ? [['Atria 120, beats 40', rd], ['Faster above, slower below', rd], ['Atropine can make this worse', am]]
       : [['Atria 84, beats 84', g1], ['Two of his own, the third from the wire', wt], ['BP 118/70', g1]];
     G.readout(620, 300, 356, rows, 15); }});
+// heart:wenck, 59 years: the AV node, its own small artery from the right coronary, and the two things that slow it after a lower heart attack
+S.push({id: 'avnode', sim: 'heart', lv: 'Tissue', title: 'Inside the AV node: adenosine, the vagus, and a wait that grows', zin: 'myo-ap', zout: 'conduct',
+  kw: /\bav node|atrioventricular node|wenckebach|mobitz i\b|adenosine|vagal|atropine|aminophylline|theophylline|inferior (mi|infarct)/i,
+  src: [['Atropine-resistant AV block in inferior infarction: the role of adenosine (JACC 1986)', P('3760393')],
+    ['Aminophylline in atropine-resistant atrioventricular block', P('1885491')],
+    ['The two faces of adenosine in the heart, review 2015', P('25354187')],
+    ['ACC/AHA/HRS bradycardia and conduction delay guideline, 2018', P('30412709')]],
+  steps: [
+    {t: 'The node and its own small artery', d: '<b>What you see:</b> the AV node, a flat nest of small, slow cells in the floor of the right atrium. Every beat of the atria has to cross it, and it is fed by <b>one thin artery</b>, which in about 9 of 10 people branches from the <b>right coronary artery</b> where it turns at the back of the heart.<br><b>Why the node is slow on purpose:</b> its cells are small, poorly connected and work with calcium rather than sodium, so the signal crawls. That built-in delay of about 0.16 s is what lets the atria empty into the ventricles before they squeeze.<br><b>Why this patient:</b> his blocked artery was the right coronary, and a stent was placed last night. The same vessel feeds this node, which is why his wait is now longer than it was.'},
+    {t: 'The hurt wall leaks adenosine', d: '<b>What you see:</b> purple adenosine drifting up from the lower wall and sitting down on the node cells. A cell short of oxygen burns its energy store, and what is left over is <b>adenosine</b>.<br><b>What it does to the node:</b> it lands on A1 receptors, opens potassium channels and shuts calcium channels. The cell becomes harder to excite, so the signal takes longer to cross: the PR interval grows.<br><b>Why this block is not dangerous like the others:</b> the hold-up is <b>inside the node</b>, above the wiring, so the beats stay narrow and a reliable backup at 40 to 60 a minute sits just below.<br><b>And it passes:</b> as the stented wall recovers over hours to days, the adenosine stops coming. Most of these blocks are gone within 2 to 3 days.'},
+    {t: 'The vagus nerve pulls on it as well', d: '<b>What you see:</b> green acetylcholine from vagus endings on the same cells. The lower wall of the heart is full of vagal receptors, and a fresh infarct there sets them off (the Bezold-Jarisch reflex).<br><b>What the patient feels:</b> nausea, sweating, yawning, a slow pulse and a falling blood pressure, often right after the artery is opened.<br><b>Two brakes, one node:</b> adenosine and acetylcholine use different receptors but end on the same potassium channel, so they add up. That is why this wait grows so much further than either alone.<br><b>Useful at the bedside:</b> this part answers to atropine within a minute, which is how it can be told apart from the adenosine part.'},
+    {t: 'Three waves, then one dies in the node', d: '<b>What you see:</b> each wave leaves the node a little later than the last, until one gets no further. The cross sits <b>inside the node</b>, not below it.<br><b>His numbers:</b> P waves every 0.78 s (77 a minute), waits of <b>0.20, then 0.30, then 0.36 s</b>, then a P wave with nothing after it. Beat to beat: 0.88, 0.84, then a hole of 1.40 s. Pulse 58, pressure 112/68, beats narrow.<br><b>Why the waits grow:</b> each wave leaves the cells a little less recovered than the one before, so the next needs longer. The dropped beat gives the node the rest it needed, and the next wait is the shortest of the group.<br><b>How to read the strip quickly:</b> the beats come in groups, the gap is shorter than two of the other gaps, and the first PR after the gap is the shortest one.'},
+    {t: 'Atropine and aminophylline clear the node', d: '<b>What you see:</b> blue atropine sitting in the acetylcholine places and orange aminophylline in the adenosine places. Neither is a stimulant: both simply take the brakes off.<br><b>The doses:</b> atropine <b>1 mg</b> into a vein, repeated every 3 to 5 minutes up to 3 mg. It works here because this block sits in the node. Where atropine is not enough and the cause is a fresh lower infarct, <b>aminophylline</b> is the drug that blocks adenosine, and has brought back conduction where atropine failed.<br><b>The numbers afterwards:</b> every P wave is followed by a beat again, the wait is back to about 0.16 s, and the pulse and pressure come up.<br><b>What still matters:</b> pads on the chest while the infarct is fresh, check the potassium and the drug list, and remember that this block almost always goes away by itself. A permanent pacemaker is rarely needed for it.'}],
+  draw(G) { const c = G.ctx, T = G.TAU, D = this.D = this.D || {step: -1, at: 0};
+    if (D.step !== G.step) { D.step = G.step; D.at = G.t; } const n = G.step, cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+    G.bg('#1a1218', '#050307');
+    const pd = .78, ado = n >= 1 && n <= 3, ach = n >= 2 && n <= 3, drug = n === 4, sick = n >= 1 ? 1 : 0,
+      kP = Math.floor(G.turn('av_a', 1 / pd)), u = G.turn('av_a', 1 / pd) % 1, s = u * pd, g = kP % 4,
+      PR = n === 3 ? [.2, .3, .36, .36][g] : [.16, .24, .3, .3, .16][n], drop = n === 3 && g === 3;
+    const IN = [[214, 62], [244, 140], [268, 196], [300, 248]], ND = [[300, 248], [348, 286], [398, 316], [442, 342]], OUT = [[442, 342], [492, 420], [524, 516]];
+    // the tissue the node lies in, then the floor of the right atrium above and the lower wall below
+    c.save(); const tg = c.createLinearGradient(0, 40, 620, 560); tg.addColorStop(0, '#6d2a30'); tg.addColorStop(.5, '#5a2128'); tg.addColorStop(1, '#45181f');
+    c.fillStyle = tg; c.fillRect(0, 0, 620, 600); c.strokeStyle = 'rgba(255,190,170,.12)'; c.lineWidth = 3;
+    for (let i = 0; i < 12; i++) { c.beginPath(); c.moveTo(-20, 60 + i * 46); c.bezierCurveTo(180, 30 + i * 48, 420, 96 + i * 44, 640, 50 + i * 47); c.stroke(); } c.restore();
+    c.save(); c.fillStyle = '#8e3038'; c.beginPath(); c.moveTo(0, 36); c.quadraticCurveTo(300, 96, 600, 58); c.lineTo(600, 16); c.lineTo(0, 0); c.closePath(); c.fill();
+    c.fillStyle = sick ? G.mix('#7e2f37', '#5a5060', .75) : '#7e2f37'; c.beginPath(); c.moveTo(0, 524); c.quadraticCurveTo(300, 486, 620, 530); c.lineTo(620, 600); c.lineTo(0, 600); c.closePath(); c.fill(); c.clip(); c.strokeStyle = G.rgba(sick ? '#b8a8c8' : '#ffb0a0', .22); c.lineWidth = 3; for (let i = 0; i < 6; i++) { c.beginPath(); c.moveTo(-20, 520 + i * 16); c.quadraticCurveTo(300, 486 + i * 16, 640, 532 + i * 16); c.stroke(); } c.restore();
+    G.label(120, 60, 'Floor of the right atrium', 150, 22, {fs: 15, col: '#ffd0c0'});
+    G.label(150, 556, sick ? 'Lower wall: short of oxygen since last night' : 'Lower wall of the heart', 200, 586, {fs: 15, col: sick ? '#c8b0d8' : '#ffd0c0'});
+    // his right coronary artery with the stent, and the thin branch that feeds the node
+    const RCA = [[0, 566], [140, 548], [300, 542], [420, 556]], NA = [[316, 542], [330, 470], [344, 400], [360, 352]];
+    G.duct(RCA, 16, {wall: '#c4666f', lum: '#5a1018', wt: 8}); G.duct(NA, 7, {wall: '#c4666f', lum: '#5a1018', wt: 4});
+    c.save(); c.strokeStyle = '#c4666f'; c.lineWidth = 3; c.lineCap = 'round'; for (let i = 0; i < 4; i++) { const a = -1.9 + i * .5; c.beginPath(); c.moveTo(360, 352); c.lineTo(360 + Math.cos(a) * 54, 352 + Math.sin(a) * 40); c.stroke(); } c.restore();
+    c.save(); c.strokeStyle = '#cfe0ec'; c.lineWidth = 2.5; for (let i = 0; i < 9; i++) { const x = 92 + i * 12; c.beginPath(); c.moveTo(x, 536); c.lineTo(x + 10, 566); c.moveTo(x + 10, 536); c.lineTo(x, 566); c.stroke(); } c.restore();
+    G.label(136, 552, 'His stent, put in last night', 130, 500, {fs: 14, col: '#cfe0ec'});
+    G.flow(7, 1, v => G.along(RCA, v), .22, (x, y, i) => G.rbc(x, y, 9, i, '#d8323c'));
+    G.flow(3, 2, v => G.along(NA, v), .18, (x, y, i) => G.rbc(x, y, 7, i, '#d8323c'));
+    G.label(352, 404, 'The node has one small artery of its own', 470, 470, {fs: 15, col: '#ffb0a0'});
+    // the node: many small slow cells
+    c.save(); c.translate(362, 288); c.rotate(-.18); const ng = c.createRadialGradient(-30, -20, 10, 0, 0, 170); ng.addColorStop(0, '#f6e2b0'); ng.addColorStop(1, '#c79a62');
+    c.fillStyle = ng; c.beginPath(); c.ellipse(0, 0, 168, 92, 0, 0, T); c.fill(); c.strokeStyle = 'rgba(90,60,30,.5)'; c.lineWidth = 2;
+    for (let i = 0; i < 64; i++) { const a = hash(i) * T, r = Math.sqrt(hash(i + 5)) * .92, x = Math.cos(a) * 152 * r, y = Math.sin(a) * 80 * r; c.save(); c.translate(x, y); c.rotate(Math.sin(x / 48 + y / 30) * .9 + hash(i + 9) * .5); c.fillStyle = G.mix('#fff0cc', '#cfa76a', hash(i + 3)); c.lineWidth = 1.4; c.beginPath(); c.ellipse(0, 0, 19 + hash(i + 2) * 7, 6.5, 0, 0, T); c.fill(); c.stroke(); c.restore(); }
+    c.strokeStyle = 'rgba(120,84,40,.8)'; c.lineWidth = 4; c.beginPath(); c.ellipse(0, 0, 168, 92, 0, 0, T); c.stroke(); c.restore();
+    G.label(362, 288, 'AV node', 300, 214, {fs: 17, col: '#ffe9a0'});
+    // the cords in from the atria and out to the bundle
+    const cord = (Pp, col, w) => { c.save(); c.strokeStyle = col; c.lineWidth = w; c.lineJoin = c.lineCap = 'round'; c.beginPath(); c.moveTo(Pp[0][0], Pp[0][1]); for (let i = 1; i < Pp.length; i++) c.lineTo(Pp[i][0], Pp[i][1]); c.stroke(); c.restore(); };
+    cord(IN, '#e0b06a', 8); cord(OUT, '#f2c450', 9);
+    G.label(500, 430, 'On to the His bundle', 520, 500, {fs: 15, col: '#ffe0a0'});
+    // what sits on the cells
+    const dock = (i, col) => { const a = hash(i * 7) * T, r = Math.sqrt(hash(i * 3 + 1)) * .8; return [362 + Math.cos(a) * 150 * r - Math.sin(-.18) * 0, 288 + Math.sin(a) * 76 * r]; };
+    if (ado) G.flow(9, 3, v => { const [dx, dy] = dock(Math.floor(v * 9) + 1, 0); return [dx + (v < .5 ? 0 : 0), 520 - v * (520 - dy)]; }, .14, (x, y, i) => { c.save(); c.fillStyle = '#b07ae0'; c.strokeStyle = '#e0c0ff'; c.lineWidth = 1.5; c.beginPath(); for (let k = 0; k < 6; k++) { const a = k / 6 * T; c[k ? 'lineTo' : 'moveTo'](x + Math.cos(a) * 9, y + Math.sin(a) * 9); } c.closePath(); c.fill(); c.stroke(); c.restore(); });
+    if (ach) { const V = [[0, 70], [110, 140], [210, 196], [286, 228]]; G.duct(V, 6, {wall: '#bfe8c8', lum: '#2a5a3a', wt: 3}); G.label(150, 170, 'Vagus nerve', 120, 124, {fs: 15, col: '#9fe8b0'});
+      G.flow(7, 4, v => { const [dx, dy] = dock(Math.floor(v * 7) + 20, 0); return [286 + (dx - 286) * v, 228 + (dy - 228) * v]; }, .2, (x, y, i) => G.dot(x, y, 7, '#7fe8a0', 5)); }
+    if (drug) { G.flow(6, 5, v => { const [dx, dy] = dock(Math.floor(v * 6) + 20, 0); return [120 + (dx - 120) * v, 470 - v * (470 - dy)]; }, .2, (x, y) => G.dot(x, y, 8, '#7fc8ff', 6));
+      G.flow(6, 6, v => { const [dx, dy] = dock(Math.floor(v * 6) + 1, 0); return [560 - v * (560 - dx), 520 - v * (520 - dy)]; }, .2, (x, y) => G.dot(x, y, 8, '#ffb03a', 6));
+      G.label(150, 470, 'Atropine takes the nerve place', 140, 430, {fs: 15, col: '#9fd8ff'});
+      G.label(560, 520, 'Aminophylline takes the adenosine place', 520, 566, {fs: 15, col: '#ffc060'}); }
+    // the wave on its way through, and where it stops
+    const sp = (x, y, a = 1) => { c.save(); c.globalAlpha *= a; G.glow(x, y, 26, '#fff0b0', .7); G.dot(x, y, 10, '#fffbe8', 10); c.restore(); };
+    const died = drop && s > .06 + (PR - .06) * .62;
+    if (s < .06) { const [x, y] = G.along(IN, s / .06); sp(x, y); }
+    else if (s < PR) { const q = (s - .06) / (PR - .06); if (drop && q > .62) { const [x, y] = G.along(ND, .62); sp(x, y, cl(2 - (q - .62) * 6)); }
+      else { const [x, y] = G.along(ND, q); sp(x, y); } }
+    else if (s < PR + .12 && !drop) { const [x, y] = G.along(OUT, (s - PR) / .12); sp(x, y); }
+    if (died) { const [x, y] = G.along(ND, .62); c.save(); for (const [lw, col] of [[12, '#4a0a0a'], [7, '#ff5a4a']]) { c.strokeStyle = col; c.lineWidth = lw; c.beginPath(); c.moveTo(x - 20, y - 16); c.lineTo(x + 20, y + 16); c.moveTo(x + 20, y - 16); c.lineTo(x - 20, y + 16); c.stroke(); } c.restore();
+      G.label(x, y, 'This wave dies inside the node', 468, 172, {fs: 16, col: '#ff9a8a'}); }
+    // his strip and the wait meter
+    const B = [], t0 = G.t - 5;
+    for (let k = Math.ceil(t0 / pd); k * pd <= G.t; k++) { const t = k * pd, gg = ((k % 4) + 4) % 4, pr = n === 3 ? [.2, .3, .36, 0][gg] : PR;
+      if (n === 3 && gg === 3) B.push({t, only: 1}); else B.push({t: t + pr, p: 1}); }
+    G.ecg(620, 44, 356, 180, B, n === 3 ? 'EKG: longer, longer, dropped' : n === 4 ? 'EKG: a beat after each P' : 'EKG: late beat after each P');
+    c.save(); c.fillStyle = 'rgba(5,10,14,.86)'; c.fillRect(620, 236, 356, 54); if (G.taken) G.taken(620, 236, 356, 54);
+    c.fillStyle = 'rgba(255,255,255,.12)'; c.fillRect(636, 266, 324, 14); c.fillStyle = PR > .2 ? '#ff8a6a' : '#5fe08a'; c.fillRect(636, 266, 324 * (PR / .45), 14);
+    c.fillStyle = '#ffd34a'; c.fillRect(636 + 324 * (.2 / .45) - 2, 262, 3, 22); G.text(798, 252, 'Wait in the node ' + PR.toFixed(2) + ' s   (normal to 0.20)', {fs: 14, col: '#cfdbe4'}); c.restore();
+    const rows = n === 0 ? [['Every beat has to cross this one nest', wt], ['Fed by one branch of the right coronary', wt], ['Its delay is 0.16 s on purpose', g1]]
+      : n === 1 ? [['Adenosine from the hurt wall', am], ['Potassium out, calcium shut: harder to excite', wt], ['The wait grows, the beats stay narrow', am]]
+      : n === 2 ? [['Vagus on top of the adenosine', am], ['Both end on the same potassium channel', wt], ['Nausea, sweating, slow pulse', am]]
+      : n === 3 ? [['P waves 77, beats 58', am], ['Waits 0.20, 0.30, 0.36, then a hole of 1.40 s', rd], ['The wave dies in the node: beats stay narrow', am], ['BP 112/68', wt]]
+      : [['Atropine 1 mg, up to 3 mg', g1], ['Aminophylline where atropine is not enough', g1], ['Every P has a beat again, wait 0.16 s', g1], ['It usually goes away in 2 to 3 days', wt]];
+    G.readout(620, 300, 356, rows, 15); }});
 })();
