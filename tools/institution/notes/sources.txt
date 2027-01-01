@@ -2262,3 +2262,28 @@ piptazlab26 | Piperacillin and tazobactam injection, US label | https://dailymed
 bileshock16 | Septic shock from infected bile ducts and late drainage, 260 people (2016) | https://pubmed.ncbi.nlm.nih.gov/27506331/
 bilelai92 | Drainage through a camera or an operation, 82 people (N Engl J Med 1992) | https://pubmed.ncbi.nlm.nih.gov/1584258/
 bilestay26 | Gallbladder operation in the same stay after infected bile ducts, 171 people (2026) | https://pubmed.ncbi.nlm.nih.gov/42029962/
+ironacg19 | American College of Gastroenterology, guideline on hemochromatosis (Am J Gastroenterol 2019) | https://pubmed.ncbi.nlm.nih.gov/31335359/
+ironeasl22 | European guideline on hemochromatosis (J Hepatol 2022) | https://pubmed.ncbi.nlm.nih.gov/35662478/
+ironaasld11 | US liver society, guideline on hemochromatosis (Hepatology 2011) | https://pmc.ncbi.nlm.nih.gov/articles/PMC3149125/
+ironasia23 | Asian Pacific guideline on hemochromatosis (Hepatol Int 2023) | https://pmc.ncbi.nlm.nih.gov/articles/PMC10224841/
+ironheart26 | Papingiotis, iron in the heart muscle, a review (Heart Fail Rev 2026) | https://pubmed.ncbi.nlm.nih.gov/42566087/
+ironheart14 | Gulati, the heart in hemochromatosis, a review (Cardiol Rev 2014) | https://pubmed.ncbi.nlm.nih.gov/24503941/
+irontstar09 | Kirk, MRI of iron in the heart, 652 people (Circulation 2009) | https://pubmed.ncbi.nlm.nih.gov/19801505/
+ironstrain22 | MRI before and after blood letting in hemochromatosis (J Thorac Imaging 2022) | https://pubmed.ncbi.nlm.nih.gov/35426858/
+ironthal13 | American Heart Association, the heart in thalassemia (Circulation 2013) | https://pubmed.ncbi.nlm.nih.gov/23775258/
+ironman16 | A man of 52 whose heart recovered (Can J Cardiol 2016) | https://pubmed.ncbi.nlm.nih.gov/27789107/
+ironukb19 | Pilling, two changed HFE genes in the UK Biobank, 2,890 people (BMJ 2019) | https://pubmed.ncbi.nlm.nih.gov/30651232/
+ironliver20 | Atkins, liver cancer with two changed HFE genes (JAMA 2020) | https://pubmed.ncbi.nlm.nih.gov/33231665/
+ironscar18 | Barton, scarred livers in 368 people (Ann Hepatol 2018) | https://pubmed.ncbi.nlm.nih.gov/30145563/
+ironback06 | Falize, scars that go back, 36 people (Hepatology 2006) | https://pubmed.ncbi.nlm.nih.gov/16871557/
+ironlive96 | Niederau, long-term survival in hemochromatosis (Gastroenterology 1996) | https://pubmed.ncbi.nlm.nih.gov/8613000/
+ironcelt01 | Lucotte, where the gene change is frequent, 53 populations (Blood Cells Mol Dis 2001) | https://pubmed.ncbi.nlm.nih.gov/11500066/
+ironjoint15 | Oppl and Zwerina, hemochromatosis and its joints (Z Rheumatol 2015) | https://pubmed.ncbi.nlm.nih.gov/26197713/
+ironsugar82 | Hemoglobin A1c during blood letting (Diabete Metab 1982) | https://pubmed.ncbi.nlm.nih.gov/7106343/
+ironlibido99 | A man of 28 with low testosterone (Tidsskr Nor Laegeforen 1999) | https://pubmed.ncbi.nlm.nih.gov/10494202/
+ironrhythm21 | Hemochromatosis and the heart in hospital records (Int J Cardiol 2021) | https://pubmed.ncbi.nlm.nih.gov/34343533/
+desflab26 | Deferoxamine (Desferal) for injection, US label, 2026 | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a7174843-5965-49fc-b842-f7eff7b48bbc
+feprlab26 | Deferiprone (Ferriprox) tablets, US label, 2026 | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=946718ff-df43-1baa-74d1-e5bcfbe8ad86
+irondiet26 | National Institute of Diabetes and Digestive and Kidney Diseases, eating with hemochromatosis | https://www.niddk.nih.gov/health-information/liver-disease/hemochromatosis/eating-diet-nutrition
+oysterhan23 | CDC health alert on Vibrio vulnificus, 2023 | https://www.cdc.gov/han/2023/han00497.html
+irongive23 | Blood of donors with hemochromatosis helps patients (2023) | https://pmc.ncbi.nlm.nih.gov/articles/PMC10690737/
