@@ -2,14 +2,14 @@
 // dip", falls on a thiazide, a collapsed marathon runner, sterile pyuria with weight loss) and problems around spine
 // and pelvic surgery and spinal cord injury. Same format as cases.js; appended to CASES. Next-step timelines are
 // built automatically for these cases.
-import {CASES} from './cases.js?v=1032';
+import {CASES} from './cases.js?v=1036';
 CASES.push(
   {id:'asbconf', g:'Infection', n:'Confused older adult with a "positive urine dip"', sum:'Asymptomatic bacteriuria is not the cause: look for dehydration, drugs and constipation.',
-    story:'88-year-old woman in a care home is more confused and sleepy. No fever, no urinary symptoms. The urine dip is positive for leukocytes and nitrites, and the staff ask for antibiotics. She has drunk little for 3 days and is constipated; she was recently started on oxybutynin.',
+    story:'88-year-old woman in a nursing home is more confused and sleepy. No fever, no urinary symptoms. The urine dip is positive for leukocytes and nitrites, and the staff ask for antibiotics. She has drunk little for 3 days and is constipated; she was recently started on oxybutynin.',
     v:{hr:96, sbp:108, dbp:62, temp:36.8}, lab:{cr:1.5, bun:44, na:148, k:4.4}, p:{vol:-2, gfrT:0.9, frac:0.005, dx:'prerenal', cr0:0.9},
     vis:{kid:{side:'both'}, urine:'#c8902a', urineA:0.85}, neph:{gfr:0.5, adh:1}, level:'nephron', focus:'cd', img:'pyuria',
-    find:['Bacteriuria is present in up to half of women in care homes and does NOT cause confusion by itself', 'Delirium causes: dehydration (high sodium and urea), anticholinergic drugs, constipation, retention, pain, infection elsewhere', 'Without fever, dysuria, flank pain or sepsis, a positive dip is not a UTI'],
-    dx:['Do not dip urine in older adults without urinary symptoms', 'Bloods, bladder scan, medication review, look for other infection'],
+    find:['Bacteriuria is present in up to half of women in nursing homes and does NOT cause confusion by itself', 'Delirium causes: dehydration (high sodium and urea), anticholinergic drugs, constipation, retention, pain, infection elsewhere', 'Without fever, dysuria, flank pain or sepsis, a positive dip is not a UTI'],
+    dx:['Do not dip urine in older adults without urinary symptoms', 'Blood tests, bladder scan, medication review, look for other infection'],
     mgmt:['Fluids, stop anticholinergic drugs, treat constipation', 'Antibiotics only for symptomatic infection (IDSA 2019: do not treat asymptomatic bacteriuria in older adults with delirium alone)'],
     pearl:'Treating bacteriuria in delirium causes C. difficile and resistance, and misses the real cause.',
     tx:{steps:[['bmp'], ['bscan'], ['lr'], ['stopdrug']], harm:{abx:'Asymptomatic bacteriuria: antibiotics add harm (C. difficile, resistance) without helping the delirium.', furo:'She is dry: diuretics worsen the kidney injury.'}}},

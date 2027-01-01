@@ -67,7 +67,7 @@ window.ORGAN_PARTS = {
  ]],
  ['Semilunar valves', [
   ['Pulmonary valve', 'Three cusps at the top of the RV outflow tract.', 'Prevents backflow from the pulmonary artery.', 'Pulmonary stenosis in Noonan syndrome and tetralogy of Fallot.'],
-  ['Aortic valve', 'Right, left and non-coronary cusps; area 3 to 4 cm².', 'Prevents backflow from the aorta.', 'Aortic stenosis (calcific or bicuspid): angina, syncope, heart failure; area under 1 cm² is severe; TAVI. Bicuspid valve in about 1 to 2% of people.', 'aortic stenosis calcified valve'],
+  ['Aortic valve', 'Right, left and non-coronary cusps; area 3 to 4 cm².', 'Prevents backflow from the aorta.', 'Aortic stenosis (calcific or bicuspid): angina, syncope, heart failure; area under 1 cm² is severe; TAVR. Bicuspid valve in about 1 to 2% of people.', 'aortic stenosis calcified valve'],
   ['Sinuses of Valsalva', 'Three bulges in the aortic root behind the cusps; coronary arteries open from the right and left sinuses.', 'Eddies help close the valve and fill the coronaries in diastole.', 'Aneurysms of the sinus can rupture into the right heart.'],
   ['Nodule and lunule', 'Thickened center (nodule of Arantius) and thin crescent edges of each cusp.', 'Seal the closed valve.'],
  ]],
@@ -84,7 +84,7 @@ window.ORGAN_PARTS = {
   ['Sinoatrial node', 'Crescent of pacemaker cells at the junction of SVC and right atrium, under the epicardium.', 'Fires 60 to 100 times a minute (funny current If, then calcium spikes).', 'Sick sinus syndrome; supplied by the RCA in about 60%: inferior MI can cause sinus bradycardia. Ivabradine blocks If.'],
   ['Internodal and Bachmann bundle', 'Preferential pathways across the right atrium and to the left atrium.', 'Carry the impulse to the AV node and left atrium (P wave).', 'Bachmann bundle block causes interatrial block (wide notched P).'],
   ['Atrioventricular node', 'In the triangle of Koch (septal right atrium near the coronary sinus).', 'Slows conduction about 0.1 s so the ventricles fill (PR interval); filters fast atrial rhythms.', 'Target of adenosine, beta-blockers, calcium-channel blockers and digoxin; AV block (1st, Mobitz I, Mobitz II, complete). Supplied by the RCA in about 85%.'],
-  ['Bundle of His', 'Penetrates the fibrous skeleton into the top of the muscular septum.', 'Only normal electrical link between atria and ventricles.', 'His-bundle pacing mimics normal activation; injured in valve surgery and TAVI.'],
+  ['Bundle of His', 'Penetrates the fibrous skeleton into the top of the muscular septum.', 'Only normal electrical link between atria and ventricles.', 'His-bundle pacing mimics normal activation; injured in valve surgery and TAVR.'],
   ['Right bundle branch', 'Thin bundle down the septum and moderator band.', 'Activates the right ventricle.', 'RBBB: RSR\' in V1, wide S in I and V6; new RBBB can signal PE.'],
   ['Left bundle branch and fascicles', 'Wide sheet splitting into anterior and posterior fascicles.', 'Activates the left ventricle.', 'New LBBB with symptoms may be STEMI equivalent (Sgarbossa criteria); bifascicular block.'],
   ['Purkinje fibers', 'Large pale cells under the endocardium with fast conduction (2 to 4 m/s).', 'Spread excitation from apex upward so ventricles squeeze from apex to base.', 'Can fire on their own at 20 to 40/min (ventricular escape); sources of ectopy and VF triggers.', 'purkinje fibers'],

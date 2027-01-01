@@ -238,7 +238,7 @@ export const MORE4 = [
     mgmt:['Resuscitate, transfuse, endoscopic glue (cyanoacrylate) injection of the gastric varix', 'Splenectomy cures it (removes the inflow); splenic artery embolization is an alternative', 'Treat the pancreatic cause'],
     pearl:'Gastric varices with no esophageal varices and a normal liver: think splenic vein thrombosis.',
     tx:{steps:[['abc'], ['blood'], ['endo'], ['emboliz']], harm:{tips:'TIPS does not help: the problem is upstream of the portal vein.'}}},
-  {id:'gdableed', g:'Visceral', n:'Bleeding duodenal ulcer eroding the gastroduodenal artery', sum:'Melaena and shock in a man taking ibuprofen.',
+  {id:'gdableed', g:'Visceral', n:'Bleeding duodenal ulcer eroding the gastroduodenal artery', sum:'Melena and shock in a man taking ibuprofen.',
     story:'58-year-old man (paralegal) who takes ibuprofen daily for back pain. Black tarry stools for a day, then dizziness and fresh blood. Endoscopy: a deep posterior duodenal bulb ulcer with a spurting vessel; endoscopic clips fail.',
     v:v({hr:128, sbp:86, dbp:50, lac:4.2, uop:15, cvp:2}), g2:{hr:94, sbp:110, dbp:66, lac:2, uop:40},
     les:[{t:'bleed', v:'gda', u:0.6, off:[0.6, 0, 1], size:[1.4, 1.6, 1.4]}],

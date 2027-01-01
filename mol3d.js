@@ -12,9 +12,9 @@ import {SCENES as S1, SUGGEST} from './mol3dscn.js?v=260';
 import {NAK} from './mol3dnak.js?v=260';
 import {KIDNEY} from './mol3dkid.js?v=260';   // real-structure kidney scenes (engine: mol3dreal.js)
 import {ALL, SUGGEST2} from './mol3dall.js?v=1032';   // real-structure scenes for every simulator (template: mol3dtpl.js)
-import {ALL2, SUGGEST3} from './mol3dall2.js?v=260';   // batch 3
-import {ALL4, SUGGEST4, KW4} from './mol3dall4.js?v=974';   // batch 4: KPC, PBP2a, neuraminidase, KATP, transthyretin
-import {ALL5, SUGGEST5, KW5} from './mol3dall5.js?v=260';   // batch 5: more everyday US medicines
+import {ALL2, SUGGEST3} from './mol3dall2.js?v=1036';   // batch 3
+import {ALL4, SUGGEST4, KW4} from './mol3dall4.js?v=1036';   // batch 4: KPC, PBP2a, neuraminidase, KATP, transthyretin
+import {ALL5, SUGGEST5, KW5} from './mol3dall5.js?v=1036';   // batch 5: more everyday US medicines
 import {PHYS, SUGGEST_PHYS} from './mol3dphys.js?v=260';   // physiology scenes: the cardiac action potential and EKG
 const SCENES = [NAK, ...KIDNEY, ...PHYS, ...ALL, ...ALL2, ...ALL4, ...ALL5, ...S1.filter(s => s.id !== 'nak')];
 for (const k in SUGGEST2) SUGGEST[k] = [...new Set([...SUGGEST2[k], ...(SUGGEST3[k] || []), ...(SUGGEST[k] || [])])];

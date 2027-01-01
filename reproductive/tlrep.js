@@ -23,7 +23,7 @@ export const TL = {
     S('32 weeks', 'The lower segment stretches', 'In the third trimester the isthmus thins and lengthens into the lower uterine segment. The placenta cannot stretch with it, so villi shear off and maternal sinuses open: bright red, painless bleeding, often after sex or with no trigger.', {k:0.4, v:{hr:96, sbp:112, dbp:66}}),
     S('Arrival', 'Painless bright red bleeding', 'Soft, non-tender uterus (unlike abruption), fetus usually fine because the blood is maternal. Never a digital vaginal exam until ultrasound excludes previa: a finger can tear the placenta.', {k:1, cam:'case'}),
     U('Hours later', 'A bigger bleed', 'Repeated bleeds get heavier. A large one causes maternal shock and fetal hypoxia; with a previous cesarean, previa often comes with accreta and massive bleeding at delivery.', {k:1.7, v:{hr:138, sbp:78, dbp:42, rr:28}, fhr:'late'}),
-    T('Hour 1', 'Admit and stabilize', 'Two large IVs, group and crossmatch, Kleihauer test and anti-D if Rh-negative, CTG. Betamethasone 12 mg IM, two doses 24 h apart (24–34 weeks); magnesium for neuroprotection if delivery under 32 weeks is likely.', {k:0.5, v:{hr:100, sbp:110, dbp:66}}),
+    T('Hour 1', 'Admit and stabilize', 'Two large IVs, group and crossmatch, Kleihauer test and anti-D if Rh-negative, fetal monitoring. Betamethasone 12 mg IM, two doses 24 h apart (24–34 weeks); magnesium for neuroprotection if delivery under 32 weeks is likely.', {k:0.5, v:{hr:100, sbp:110, dbp:66}}),
     T('36–37+6 weeks', 'Planned cesarean', 'Stable patients are delivered by planned cesarean at 36 0/7–37 6/7 weeks, before labor starts. Bleeding that will not settle, labor, or fetal compromise means cesarean sooner.', {k:0, v:{hr:88, sbp:114, dbp:70}}),
   ]},
   abruption:{st:[
@@ -122,7 +122,7 @@ export const TL = {
     S('Arrival', 'High-riding, horizontal testis', 'Sudden severe pain, vomiting, a high horizontal testis and absent cremasteric reflex. Do not wait for ultrasound when the story fits.', {k:1, cam:'case'}),
     U('6 → 24 h', 'Salvage falls with time', 'Salvage is ~90–100% within 6 hours, ~50% at 12 hours and under 10% after 24 hours. A dead testis is removed.', {k:1.3, v:{hr:118}}),
     T('If delayed', 'Manual detorsion', 'If operating room is not immediately available: rotate outward ("open the book", medial to lateral), 1–3 turns, guided by pain relief. It does not replace surgery.', {k:0.5}),
-    T('Operating room', 'Detorsion and fixation of both testes', 'Scrotal exploration, untwist, check perfusion, fix (orchidopexy) and fix the other side too because the deformity is usually bilateral.', {k:0, v:{hr:84}}),
+    T('Operating room', 'Detorsion and fixation of both testes', 'Scrotal exploration, untwist, check perfusion, fix (orchiopexy) and fix the other side too because the deformity is usually bilateral.', {k:0, v:{hr:84}}),
   ]},
   inversion:{st:[
     S('Third stage', 'Cord traction before separation', 'Strong traction on the cord with the placenta still attached to the fundus, a fundal placenta, a short cord, or a relaxed uterus pulls the fundus inside-out.', {preg:{pp:1, boggy:1, ppH:19}, k:0, v:{hr:92, sbp:118, dbp:72}, cam:'belly'}),

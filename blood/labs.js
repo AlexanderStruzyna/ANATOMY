@@ -105,7 +105,7 @@
     what: 'The main ketone in DKA (urine dipsticks mostly see acetoacetate). Over 3 mmol/L supports DKA; use it to track resolution.',
     up: ['DKA, euglycemic DKA (SGLT2 inhibitors)', 'Alcoholic and starvation ketoacidosis'], dn: []});
   P('trop', 'Troponin (high sensitivity)', 'ng/L', 0, 20, null, 100, 0, [1, 'ng/L', 0], {s: 'hs-Trop', al: 'troponin trop tnt tni hs-trop',
-    what: 'Heart muscle protein. A rise and fall above the 99th centile = myocardial injury; with ischemic symptoms or ECG change = infarction.',
+    what: 'Heart muscle protein. A rise and fall above the 99th percentile = myocardial injury; with ischemic symptoms or ECG change = infarction.',
     up: ['MI type 1 (plaque rupture) and type 2 (supply-demand: anemia, shock, tachycardia)', 'Myocarditis, PE, sepsis', 'CKD (stable chronic rise)'], dn: []});
   P('bnp', 'BNP', 'pg/mL', 0, 100, null, null, 0, [0.289, 'pmol/L', 1], {s: 'BNP', al: 'bnp nt-probnp natriuretic',
     what: 'Released by stretched ventricles. Under 100 pg/mL makes heart failure unlikely; high in heart failure, PE with RV strain, kidney failure.',
@@ -141,7 +141,7 @@
   P('hgb', 'Hemoglobin (Hgb)', 'g/dL', 12.0, 17.5, 7.0, 20, 1, [10, 'g/L', 0], {s: 'Hgb', al: 'hemoglobin hemoglobin hgb hb',
     what: 'Oxygen-carrying protein. Women 12–15.5, men 13.5–17.5 g/dL. Acute bleeding lowers it only after fluids dilute the blood (hours).',
     up: ['Dehydration (relative)', 'Polycythemia vera', 'Smoking, altitude, COPD, testosterone, EPO'], dn: ['Bleeding', 'Hemolysis', 'Iron, B12 or folate lack', 'Kidney failure (low EPO), chronic disease', 'Marrow failure or infiltration', 'Dilution (fluids)'],
-    tip: 'Restrictive transfusion: give red cells for Hgb under 7 g/dL in most ICU patients (under 8 with acute coronary syndrome or cardiac surgery). Each unit raises Hgb by about 1 g/dL.'});
+    tip: 'Restrictive transfusion: give red cells for Hgb under 7 g/dL in most ICU patients (under 7.5 in cardiac surgery, under 8 with known heart disease, under 10 in an acute heart attack). Each unit raises Hgb by about 1 g/dL.'});
   P('hct', 'Hematocrit (Hct)', '%', 36, 50, 20, 60, 0, [0.01, 'L/L', 2], {s: 'Hct', al: 'hematocrit hematocrit hct pcv',
     what: 'Fraction of blood volume made of red cells, about 3 times the hemoglobin. Over 60% thickens blood (hyperviscosity).', up: ['Polycythemia', 'Dehydration'], dn: ['Anemia']});
   P('rbc', 'Red cells (RBC)', '\u00d710\u2076/\u00b5L', 4.2, 5.9, null, null, 2, [1, '\u00d710\u00b9\u00b2/L', 2], {s: 'RBC', al: 'red cell count rbc erythrocytes',
@@ -281,9 +281,9 @@
     {k: 'anc', n: 'Absolute neutrophil count', u: '\u00d710\u00b3/\u00b5L', lo: 1.5, f: L => L.wbc * (L.neut + L.band) / 100, d: 2, why: 'WBC \u00d7 (neutrophils + bands) %. Under 1.5 neutropenia, under 1.0 moderate, under 0.5 severe (fever = neutropenic sepsis).'},
     {k: 'mentz', n: 'Mentzer index', u: '', f: L => L.mcv < 80 ? L.mcv / L.rbc : null, d: 1, why: 'MCV / RBC in microcytosis. Under 13 favors thalassemia trait; over 13 favors iron deficiency.'},
     {k: 'tsat', n: 'Transferrin saturation', u: '%', lo: 20, hi: 45, f: L => L.fe / L.tibc * 100, d: 0, why: 'Iron / TIBC. Under 20% = not enough iron for red cell production; over 45% repeatedly = check for hemochromatosis.'},
-    {k: 'rpi', n: 'Reticulocyte production index', u: '', f: L => L.hct < 40 ? L.retic * (L.hct / 45) / (L.hct >= 35 ? 1 : L.hct >= 25 ? 1.5 : L.hct >= 20 ? 2 : 2.5) : null, d: 1, why: 'Retic % \u00d7 (Hct/45) \u00f7 maturation time. Over 2 = marrow answering (bleeding, hemolysis); under 2 = production problem.'},
+    {k: 'rpi', n: 'Reticulocyte production index', u: '', f: L => L.hct < 40 ? L.retic * (L.hct / 45) / (L.hct > 35 ? 1 : L.hct > 25 ? 1.5 : L.hct > 15 ? 2 : 2.5) : null, d: 1, why: 'Retic % \u00d7 (Hct/45) \u00f7 maturation time. Over 2 = marrow answering (bleeding, hemolysis); under 2 = production problem.'},
     {k: 'rf', n: 'Liver R factor', u: '', f: L => (L.alt > 56 || L.alp > 147) ? (L.alt / 56) / (L.alp / 147) : null, d: 1, why: '(ALT/ULN) / (ALP/ULN). 5 or more = hepatocellular injury; 2 or less = cholestatic; between = mixed.'},
-    {k: 'meld', n: 'MELD-Na', u: '', f: L => meldNa(L), d: 0, why: 'From bilirubin, INR, creatinine and sodium. 3-month mortality in cirrhosis: under 10 about 2%, 20\u201329 about 20%, 30\u201339 about 50%, 40 or more over 70%.'},
+    {k: 'meld', n: 'MELD-Na', u: '', f: L => meldNa(L), d: 0, why: 'From bilirubin, INR, creatinine and sodium. Since 2023 the US liver waiting list uses MELD 3.0, which adds sex and albumin, so its number can differ by a few points. 3-month mortality in cirrhosis: under 10 about 2%, 20\u201329 about 20%, 30\u201339 about 50%, 40 or more over 70%.'},
     {k: 'dic', n: 'ISTH overt DIC score', u: '', f: L => (L.plt < 50 ? 2 : L.plt < 100 ? 1 : 0) + (L.dd > 4 ? 3 : L.dd > 0.5 ? 2 : 0) + (L.pt - 12.3 > 6 ? 2 : L.pt - 12.3 >= 3 ? 1 : 0) + (L.fib < 100 ? 1 : 0), d: 0, hi: 4,
       why: 'Platelets, D-dimer, PT prolongation and fibrinogen. 5 or more with an underlying cause = overt DIC. Repeat daily: the trend matters.'},
     {k: 'fena', n: 'FENa', u: '%', f: L => L.una && L.ucr ? (L.una * L.cr) / (L.na * L.ucr) * 100 : null, d: 2, why: '(UNa \u00d7 PCr) / (PNa \u00d7 UCr) \u00d7 100. Under 1% prerenal (also contrast, early obstruction, GN, hepatorenal); over 2% ATN. Diuretics raise it: use FEUrea (under 35% prerenal).'},

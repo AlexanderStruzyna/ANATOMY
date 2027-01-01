@@ -1,7 +1,7 @@
 // Real-structure 🧬 3D molecule scenes, batch 4 (2026-12-21): the ICU antimicrobial resistance story (KPC carbapenemase,
 // MRSA PBP2a), influenza neuraminidase, the beta-cell KATP channel behind sulfonylurea hypoglycemia, and transthyretin
 // amyloid heart disease. Template: mol3dtpl.js; structures: tools/mol3d/specs.py (batch 4).
-import {drugScene, ION} from './mol3dtpl.js?v=1031';
+import {drugScene, ION} from './mol3dtpl.js?v=1041';
 const PDB = (id, what) => `Real structure from the Protein Data Bank (${id}: ${what}). Scale: Å (a membrane is about 40 Å thick). Slowed hugely.`;
 const ENZ = (o) => drugScene({kind: 'enzyme', membrane: false, far: o.far ?? 190, near: o.near ?? 95, ...o});
 const MEM = (o) => drugScene({kind: 'channel', far: o.far ?? 200, ...o});
@@ -14,7 +14,7 @@ const KPC = ENZ({id: 'kpc', title: 'KPC carbapenemase: how Klebsiella destroys m
   steps: [
     {role: 'meet', t: 'Meet KPC-2', d: 'Every atom of <b>KPC-2</b>, the carbapenemase of <i>Klebsiella pneumoniae</i>. The shallow groove across its middle is the active site, where <b>avibactam</b> is now bound.'},
     {role: 'inside', t: 'Inside: a serine blade and a water pump', d: '<b>Ser70</b> sits at the bottom of the groove, made more reactive by <b>Lys73</b> beside it. <b>Ser130</b> and <b>Thr235 to Thr237</b> hold the drug\'s carboxylate. <b>Glu166</b>, on a flexible loop, aims a water molecule at the bond that Ser70 forms.'},
-    {role: 'act', t: 'Meropenem in, broken meropenem out', cap: 'KPC opens the β-lactam ring of <b>meropenem</b> (blue): the broken drug (grey) cannot bind its target.', d: 'Most β-lactamases are stuck by carbapenems for minutes. KPC is shaped so that the opened carbapenem is cut free quickly, which is what makes it a <b>carbapenemase</b>.'},
+    {role: 'act', t: 'Meropenem in, broken meropenem out', cap: 'KPC opens the β-lactam ring of <b>meropenem</b> (blue): the broken drug (gray) cannot bind its target.', d: 'Most β-lactamases are stuck by carbapenems for minutes. KPC is shaped so that the opened carbapenem is cut free quickly, which is what makes it a <b>carbapenemase</b>.'},
     {role: 'drug', t: 'Avibactam takes the blade', cap: 'Avibactam bonds to Ser70: meropenem and ceftazidime are left alone.', d: 'Avibactam is not a β-lactam. It forms a bond with Ser70 that water cannot cut, then slowly closes back into its ring and comes off <b>intact</b>, ready to block another enzyme. The partner drug (ceftazidime) is then free to kill the bacterium.'},
     {role: 'bed', t: 'At the bedside', d: 'Looking down the groove with avibactam on Ser70.', cl: 'Suspect CRE after travel or hospital stays abroad, long-term care, prior carbapenems. The lab confirms the enzyme (Carba NP, mCIM or PCR: KPC, NDM, VIM, IMP, OXA-48): <b>the type picks the drug</b>. KPC or OXA-48: ceftazidime-avibactam or meropenem-vaborbactam. NDM or VIM: aztreonam-avibactam or cefiderocol. Contact precautions and screening of contacts. Adjust doses to kidney function.'}]});
 

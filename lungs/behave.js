@@ -57,7 +57,7 @@ export const BEH = {
     fx:I => ({secr:I, cough:0.9 * I + 0.1}), side:() => { Sx.secrClear = Math.max(0, (Sx.secrClear || 0) - 0.0006); },
     see:'Saw-tooth ripples on the flow and pressure curves (secretions moving in the tube), rising peak pressure with a normal plateau (resistance), coarse sounds, cough spikes, falling VTe.',
     why:'Mucus in the tube and large airways; the tube itself triggers the cough reflex.',
-    fix:['Suction the tube (closed in-line suction, pre-oxygenate).', 'Humidify; chest physiotherapy; treat infection if the sputum changes.', 'A little opioid calms the cough reflex; do not sedate deeply just for coughing.'], tx:['suction', 'fentBolus']},
+    fix:['Suction the tube (closed in-line suction, pre-oxygenate).', 'Humidify; chest physical therapy; treat infection if the sputum changes.', 'A little opioid calms the cough reflex; do not sedate deeply just for coughing.'], tx:['suction', 'fentBolus']},
   biting:{n:'Biting the tube', ic:'😬', ent:() => lighten(5, 25),
     I:() => Sx.biteBlock ? 0.05 : clamp(1 - 0.85 * sed(), 0, 1),
     fx:I => ({bite:I}),

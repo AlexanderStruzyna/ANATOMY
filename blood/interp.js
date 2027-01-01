@@ -23,7 +23,7 @@
     if (ph < 7.35) prim = hc < 22 && pc <= 45 ? 'met-acid' : pc > 45 && hc >= 22 ? 'resp-acid' : hc < 22 && pc > 45 ? 'mixed-acid' : 'met-acid';
     else if (ph > 7.45) prim = hc > 26 && pc >= 35 ? 'met-alk' : pc < 35 && hc <= 26 ? 'resp-alk' : pc < 35 && hc > 26 ? 'mixed-alk' : 'met-alk';
     else if (hc < 22 && pc < 35) prim = 'normal-ph-mixed-low'; else if (hc > 26 && pc > 45) prim = 'normal-ph-mixed-high';
-    steps.push(`1. pH ${ph.toFixed(2)}: ${ph < 7.35 ? 'acidaemia' : ph > 7.45 ? 'alkalaemia' : 'normal range'}.`);
+    steps.push(`1. pH ${ph.toFixed(2)}: ${ph < 7.35 ? 'acidemia' : ph > 7.45 ? 'alkalemia' : 'normal range'}.`);
     if (prim === 'met-acid' || prim === 'mixed-acid' || (prim === 'normal-ph-mixed-low' && agc > 14)) {
       const w = 1.5 * hc + 8;
       steps.push(`2. HCO3 ${r0(hc)} is low: metabolic acidosis.`);
@@ -36,11 +36,11 @@
         if (ctx.osm || L.osm !== 288) steps.push(`6. Osmolar gap = ${r0(L.osm)} \u2212 ${r0(2 * L.na + L.glu / 18 + L.bun / 2.8)} = ${r0(og)}: ${og > 10 ? 'HIGH. Think methanol or ethylene glycol (or isopropanol, propylene glycol); send levels and give fomepizole.' : 'not raised.'}`);
         const cause = [];
         if (L.lac > 4) cause.push(`lactate ${r1(L.lac)}`); else if (L.lac > 2) cause.push(`lactate ${r1(L.lac)} (part)`);
-        if (L.bhb > 3 || (L.bhb > 1.5 && hc < 18)) cause.push(`ketones (\u03b2-OHB ${r1(L.bhb)})${L.glu < 250 ? ', with glucose under 250: euglycemic DKA (SGLT2 inhibitor), alcoholic or starvation ketoacidosis' : ''}`);
-        if (L.bun > 60 || L.cr > 4) cause.push('uraemia');
+        if (L.bhb > 3 || (L.bhb > 1.5 && hc < 18)) cause.push(`ketones (\u03b2-OHB ${r1(L.bhb)})${L.glu < 200 ? ', with glucose under 200: euglycemic DKA (SGLT2 inhibitor), alcoholic or starvation ketoacidosis' : ''}`);
+        if (L.bun > 60 || L.cr > 4) cause.push('uremia');
         steps.push(`Causes to look for (GOLDMARK: glycols, oxoproline, L- and D-lactate, methanol, aspirin, renal failure, ketones): ${cause.length ? 'here: ' + cause.join('; ') + '.' : 'none of lactate, ketones, uremia or salicylate explains it on these labs: check osmolar gap, toxic alcohols, D-lactate, 5-oxoproline (chronic acetaminophen).'}`);
       } else {
-        steps.push('5. Normal anion gap (hyperchloremic) acidosis: diarrhea, large-volume saline, renal tubular acidosis, ureteric diversion, carbonic anhydrase inhibitors, early kidney disease.');
+        steps.push('5. Normal anion gap (hyperchloremic) acidosis: diarrhea, large-volume saline, renal tubular acidosis, ureteral diversion, carbonic anhydrase inhibitors, early kidney disease.');
         if (L.una != null && L.uk != null && L.ucl != null) { const u = L.una + L.uk - L.ucl; steps.push(`6. Urine anion gap = ${r0(L.una)} + ${r0(L.uk)} \u2212 ${r0(L.ucl)} = ${r0(u)}: ${u < 0 ? 'negative, the kidney is excreting acid as ammonium: GI loss (diarrhea) or saline.' : 'positive, the kidney cannot excrete acid: renal tubular acidosis.'}`); }
       }
       add(ph < 7.2 || hc < 10 ? 3 : 2, 'Acid-base', `${agc > 14 ? 'High' : 'Normal'} anion gap metabolic acidosis${pc > w + 2 ? ' with respiratory acidosis' : pc < w - 2 ? ' with respiratory alkalosis' : ''}`, `pH ${ph.toFixed(2)}, HCO3 ${r0(hc)}, PaCO2 ${r0(pc)}, anion gap ${r0(agc)}.`, steps);

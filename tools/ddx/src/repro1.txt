@@ -96,12 +96,12 @@
 
 ## rfm | Reduced fetal movements and growth restriction
 @ reproductive: rfm
-- Normal fetal sleep cycle | Movements return within 2 hours with a normal CTG.
-- Fetal growth restriction | Estimated weight under the 10th centile, abnormal umbilical artery Doppler; placental cause.
+- Normal fetal sleep cycle | Movements return within 2 hours with a normal nonstress test.
+- Fetal growth restriction | Estimated weight under the 10th percentile, abnormal umbilical artery Doppler; placental cause.
 - !Stillbirth | No heartbeat on ultrasound.
 - Placental abruption | Pain or bleeding with a tender uterus.
 - Feto-maternal hemorrhage | Sinusoidal pattern and a positive Kleihauer-Betke test.
-= CTG then ultrasound for growth, fluid and Doppler; growth restriction at 36 weeks with abnormal Doppler means planned delivery.
+= Nonstress test, then ultrasound for growth, fluid and Doppler; growth restriction at 36 weeks with abnormal Doppler means planned delivery.
 
 ## rhd | Rh(D) alloimmunization prevention
 @ reproductive: rhd

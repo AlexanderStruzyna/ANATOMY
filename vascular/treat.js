@@ -3,7 +3,7 @@
 // the patient slowly worsens until you act. Extreme: faster decline, surprise complications, and harmful choices cost more.
 import * as C from './core.js?v=1032';
 import {TX, TX_CATS} from './tx.js?v=1032';
-import {CASES, caseById} from './cases.js?v=1032';
+import {CASES, caseById} from './cases.js?v=1036';
 import {DEV} from './devices.js?v=995';
 const fitN = (c, k) => window.VTXFIT?.[c.id]?.[k]?.[0] || TX[k].n, fitW = (c, k) => window.VTXFIT?.[c.id]?.[k]?.[1] || TX[k].why || '';   // txfit.js: this patient's own words
 const {S} = C;

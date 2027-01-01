@@ -35,7 +35,7 @@ window.ORGAN_PARTS = {
  ['Gross parts', [
   ['Upper esophageal sphincter', 'Cricopharyngeus at C6, the narrowest point of the gut.', 'Stays closed at rest to keep air out and stop reflux into the airway; relaxes to swallow.', 'Zenker diverticulum bulges just above it (Killian triangle).'],
   ['Cervical esophagus', 'C6 to the thoracic inlet, behind the trachea.', 'Conducts the bolus.', 'Recurrent laryngeal nerves run in the tracheo-esophageal groove: injured in neck surgery.'],
-  ['Thoracic esophagus', 'Behind the trachea, left atrium and aorta in the posterior mediastinum.', 'Conducts the bolus by peristalsis.', 'An enlarged left atrium indents it (seen on barium swallow); TOE probes sit here.'],
+  ['Thoracic esophagus', 'Behind the trachea, left atrium and aorta in the posterior mediastinum.', 'Conducts the bolus by peristalsis.', 'An enlarged left atrium indents it (seen on barium swallow); TEE probes sit here.'],
   ['Three anatomical narrowings', 'At cricopharyngeus, where the aortic arch and left main bronchus cross, and at the diaphragmatic hiatus.', 'Normal narrow points.', 'Where swallowed objects and pills lodge (pill esophagitis).'],
   ['Lower esophageal sphincter', 'A physiological high-pressure zone 3 to 4 cm long at the gastro-esophageal junction, helped by the right crus of the diaphragm.', 'Prevents reflux.', 'Low LES tone causes GORD; failure to relax is achalasia.'],
   ['Z-line (squamocolumnar junction)', 'Wavy line where pale squamous lining meets salmon-pink gastric lining.', 'Marks the end of the esophageal lining.', 'Salmon tongues above it suggest Barrett esophagus.', 'z line esophagus endoscopy'],
@@ -59,7 +59,7 @@ window.ORGAN_PARTS = {
  groups:[
  ['Regions', [
   ['Cardia', 'Small zone around the gastro-esophageal opening.', 'Mucous glands protect against reflux of acid.'],
-  ['Fundus', 'Dome above the cardia, under the left hemidiaphragm; usually holds a gas bubble.', 'Receptive relaxation stores food.', 'The gastric air bubble on an erect chest X-ray; fundal varices bleed in splenic vein thrombosis.'],
+  ['Fundus', 'Dome above the cardia, under the left hemidiaphragm; usually holds a gas bubble.', 'Receptive relaxation stores food.', 'The gastric air bubble on an upright chest X-ray; fundal varices bleed in splenic vein thrombosis.'],
   ['Body', 'Largest part, between fundus and the angular notch.', 'Main acid- and pepsin-secreting region (oxyntic mucosa).', 'Autoimmune gastritis destroys body parietal cells: B12 deficiency (pernicious anemia).'],
   ['Antrum', 'Distal third, from the angular incisure to the pylorus.', 'Grinds food; G cells release gastrin.', 'H. pylori gastritis and gastric ulcers favor the antrum and lesser curve.'],
   ['Pylorus and pyloric sphincter', 'Thick ring of circular muscle at the outlet.', 'Meters chyme into the duodenum in small squirts.', 'Infant pyloric stenosis: projectile non-bilious vomiting, hypochloremic metabolic alkalosis.'],
@@ -127,8 +127,8 @@ window.ORGAN_PARTS = {
  pics:[['Colonoscopy of normal colon', 'normal colon colonoscopy'], ['Colonic crypts', 'colon mucosa histology crypts goblet']],
  groups:[
  ['Gross parts', [
-  ['Cecum', 'Blind pouch below the ileocecal valve in the right iliac fossa; widest part of the colon.', 'Receives ileal contents, mixes and absorbs water.', 'Widest diameter means highest wall tension (Laplace): perforates first in distal obstruction; cecum over 12 cm is dangerous.'],
-  ['Appendix', 'Narrow tube from the cecum where the taeniae converge; base at McBurney point.', 'Lymphoid tissue; may reseed the microbiome.', 'Appendicitis from luminal obstruction; pain moves from umbilicus to right iliac fossa.', 'appendix histology cross section'],
+  ['Cecum', 'Blind pouch below the ileocecal valve in the right lower quadrant; widest part of the colon.', 'Receives ileal contents, mixes and absorbs water.', 'Widest diameter means highest wall tension (Laplace): perforates first in distal obstruction; cecum over 12 cm is dangerous.'],
+  ['Appendix', 'Narrow tube from the cecum where the taeniae converge; base at McBurney point.', 'Lymphoid tissue; may reseed the microbiome.', 'Appendicitis from luminal obstruction; pain moves from umbilicus to right lower quadrant.', 'appendix histology cross section'],
   ['Ascending colon and hepatic flexure', 'Retroperitoneal on the right, turning under the liver.', 'Water absorption, fermentation.', 'Right-sided cancers bleed occultly: iron-deficiency anemia.'],
   ['Transverse colon', 'Intraperitoneal, hangs on the transverse mesocolon.', 'Mixing and absorption.', 'Toxic megacolon (above 6 cm) in severe colitis or C. difficile.'],
   ['Splenic flexure', 'High in the left upper quadrant, a watershed between SMA and IMA territories.', 'Turns down to the descending colon.', 'Classic site of ischemic colitis after hypotension.'],
@@ -250,7 +250,7 @@ window.ORGAN_PARTS = {
  ['Gross parts', [
   ['Capsule and trabeculae', 'Thin fibrous capsule with inward trabeculae carrying vessels.', 'Support.', 'Thin capsule ruptures easily in blunt trauma and infectious mononucleosis (avoid contact sport).'],
   ['Hilum', 'Where splenic artery and vein enter, in the splenorenal ligament with the pancreatic tail.', 'Vascular gateway.'],
-  ['Splenic notches', 'Notched superior border.', 'Helps identify an enlarged spleen on exam: it enlarges toward the right iliac fossa.'],
+  ['Splenic notches', 'Notched superior border.', 'Helps identify an enlarged spleen on exam: it enlarges toward the right lower quadrant.'],
   ['Accessory spleens (splenunculi)', 'Small nodules of splenic tissue in about 10% of people.', 'Same function.', 'Can cause relapse of ITP after splenectomy.'],
  ]],
  ['Microscopic structure', [

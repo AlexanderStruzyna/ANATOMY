@@ -36,7 +36,7 @@ window.EXAMX_Q = [
  ['SIADH', 'Hypovolemic hyponatremia', 'Primary polydipsia', 'Pseudohyponatremia from high lipids'],
  'Hypotonic plasma with inappropriately concentrated urine, urine sodium over 30 and clinical euvolemia, with normal thyroid and adrenal function, is SIADH. A low urate supports it.',
  ['Hypovolemia would hold sodium back: urine sodium under 30.', 'Primary polydipsia gives urine osmolality under 100.', 'Pseudohyponatremia has a NORMAL measured osmolality.']],
-['Sodium and water', 'A chronically hyponatremic patient (Na 112) is fitting. What is the first step?',
+['Sodium and water', 'A chronically hyponatremic patient (Na 112) is having a seizure. What is the first step?',
  ['3% saline 100–150 mL over 10 minutes', 'Isotonic saline at 250 mL an hour', 'Fluid restriction to 800 mL a day', 'Correct the sodium to 135 over 12 hours'],
  'Severe symptoms need a quick, small rise: boluses of hypertonic saline until the seizures stop or sodium rises 4–6. Then hold the total rise to 10 to 12 mEq/L in 24 hours (8 if high risk). Full answer: 100–150 mL of 3% saline over 10 minutes, repeated to raise sodium 4–6 mEq/L.',
  ['Isotonic saline can lower sodium further in SIADH.', 'Restriction is too slow for a seizing patient.', 'Fast full correction causes osmotic demyelination, which appears days later and is permanent.']],
@@ -90,7 +90,7 @@ window.EXAMX_Q = [
  ['Vitamin B12 level', 'Direct antiglobulin test', 'ADAMTS13 activity', 'Hemoglobin electrophoresis'],
  'Megaloblastic anemia destroys red cell precursors inside the marrow (ineffective erythropoiesis), which looks like hemolysis: high LDH and bilirubin with low haptoglobin, but a LOW reticulocyte count. Full answer: Vitamin B12 (with methylmalonic acid).',
  ['A positive Coombs would mean immune hemolysis, which does not raise the MCV to 122.', 'ADAMTS13 is for TTP: platelets would be very low with schistocytes.', 'Electrophoresis is for hemoglobinopathies, which are microcytic.']],
-['Red cells', 'Which set of results confirms intravascular hemolysis?',
+['Red cells', 'Which set of results points to hemolysis?',
  ['High LDH, low haptoglobin, high indirect bilirubin', 'High LDH, high haptoglobin, high direct bilirubin', 'Low LDH, low reticulocytes, high ferritin', 'Normal LDH with a high MCHC alone'],
  'Hemoglobin released into plasma is mopped up by haptoglobin, which is consumed; heme is broken down to unconjugated bilirubin; the marrow answers with reticulocytes.',
  ['Free hemoglobin uses up haptoglobin, and direct bilirubin rises when bile cannot leave the liver.', 'That is marrow failure or inflammation.', 'A high MCHC alone suggests spherocytes or an artifact.']],
@@ -180,7 +180,7 @@ window.EXAMX_Q = [
  ['The patient is short of oxygen and needs it.', 'Lung-protective settings are correct if ventilated.', 'Reporting lets the donor be checked.']],
 ['Transfusion', 'What is the usual red cell transfusion threshold for a stable ICU patient?',
  ['Hemoglobin 7 g/dL', 'Hemoglobin 10 g/dL', 'Hematocrit 30% in everyone', 'Whenever hemoglobin falls by 1 g/dL'],
- 'Restrictive thresholds match or beat liberal ones across trials, with fewer transfusion reactions and no more ischemia, except in acute coronary syndrome and cardiac surgery where 8 is used.',
+ 'Restrictive thresholds match or beat liberal ones across trials, with fewer transfusion reactions and no more ischemia, except in a few groups: 7.5 in cardiac surgery, 8 with known heart disease, and 10 in an acute heart attack (AABB 2023 and 2025).',
  ['A threshold of 10 increases exposure without benefit.', 'Fixed hematocrit targets have been abandoned.', 'The trend alone is not an indication.']],
 // ---------- liver, kidney, pancreas ----------
 ['Liver and kidney', 'ALT 3800, AST 4200, INR 3.2, confusion, no previous liver disease. What does the INR tell you?',
@@ -254,4 +254,4 @@ window.EXAMX_Q = [
  ['Urine sodium without osmolality can mislead.', 'Hypertonic saline is for severe symptoms, not for everyone.', 'Cortisol matters but is not the first step.']],
 ];
 // Questions whose correct option was reworded: new id -> the id used before, so progress saved on a device still counts (read by examx.js).
-window.EXAMX_IDS = {'1s3ivha':'1sni2v8','1tigh0y':'lk3cs9','12kwy3t':'1cc71kv','i2h2vx':'1pgko5r','1ve9vgk':'ba0i60','5i24br':'acndu','d1b7mh':'7ftgk8','1gzhjub':'1bx32ck','1ukd5f':'1i8st4j','1gf70ve':'k0m6tb','1wb8uwa':'1ejdkmu','1fvot4':'jdx9sc','8u39oa':'1nvzs98','172xzy0':'o6ruqd','exed9d':'gptxpc','ksthfs':'10es140','1tvqpad':'sd36lh','1k4j3t9':'1p5i882','1wkha7k':'1kodj9o','1tnhkeh':'1k6m3qk','w4k138':'1981l4t','1wxrer4':'6ub8fb','hn2oi5':'1wepddc','9sdgsr':'8w6tp3','1ab8mz6':'1un8lsh','1ktm3k4':'1oqkwto','shqei':'9q5i0h','1hzc4z4':'12urhnx','1mipbm8':'eouv5d','15b6sx':'ed82he','yuy876':'wia9b7','pk3cla':'xlyn56','1hu1sw6':'dhmpz1','dc8ozi':'1a8u82','4gkbm1':'1e0zft','1al8g0o':'1guk441','qd97px':'trs8si','5l81re':'dwdhgo','uwy67u':'16yhrup','4hj281':'ii27hn','12uh1hx':'wm86hl','18lk3nv':'1jdf92y'};
+window.EXAMX_IDS = {'1s3ivha':'1sni2v8','1tigh0y':'lk3cs9','12kwy3t':'1cc71kv','i2h2vx':'1pgko5r','1ve9vgk':'ba0i60','5i24br':'acndu','d1b7mh':'7ftgk8','1gzhjub':'1bx32ck','1ukd5f':'1i8st4j','1gf70ve':'k0m6tb','1wb8uwa':'1ejdkmu','1fvot4':'jdx9sc','8u39oa':'1nvzs98','172xzy0':'o6ruqd','exed9d':'gptxpc','ksthfs':'10es140','1tvqpad':'sd36lh','1k4j3t9':'1p5i882','1wkha7k':'1kodj9o','1tnhkeh':'1k6m3qk','w4k138':'1981l4t','1wxrer4':'6ub8fb','hn2oi5':'1wepddc','9sdgsr':'8w6tp3','1ab8mz6':'1un8lsh','1ktm3k4':'1oqkwto','shqei':'9q5i0h','1hzc4z4':'12urhnx','1mipbm8':'eouv5d','15b6sx':'ed82he','yuy876':'wia9b7','pk3cla':'xlyn56','1hu1sw6':'dhmpz1','dc8ozi':'1a8u82','4gkbm1':'1e0zft','1al8g0o':'1guk441','qd97px':'trs8si','5l81re':'dwdhgo','uwy67u':'16yhrup','4hj281':'ii27hn','12uh1hx':'wm86hl','18lk3nv':'1jdf92y','1azl3pa':'ba0i60','1dk130s':'k0m6tb'};

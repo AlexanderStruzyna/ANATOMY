@@ -1,7 +1,7 @@
 // More kidney cases (2026-12-09): device problems (blocked irrigation, forgotten stent, dialysis line infection, fistula
 // steal, CRRT filter clotting, a fallen-out suprapubic catheter), plus gentamicin toxicity, calciphylaxis, diuretic
 // resistance, drug hyperkalaemia, pyelonephritis in pregnancy and cystinuria. Same format as cases.js; appended to CASES.
-import {CASES} from './cases.js?v=1032';
+import {CASES} from './cases.js?v=1036';
 const SEPTIC = {temp:38.9, hr:118, sbp:84, dbp:46, rr:24};
 CASES.push(
   {id:'cbiblock', g:'Bladder and prostate', n:'Blocked bladder irrigation after TURP', sum:'Irrigation running, nothing draining, severe suprapubic pain.',
@@ -55,7 +55,7 @@ CASES.push(
     iso:false, vis:{bladder:{dist:0.5}, dev:['spc']}, level:'body', focus:'bladder', near:'bladder', view:[0.35, 0.3, 1], img:'dysref',
     find:['A mature track starts to close within about 30-60 minutes', 'In spinal injury above T6 a full bladder can trigger autonomic dysreflexia', 'Bleeding from the track is usually minor'],
     dx:['Bladder scan', 'Check the old catheter is intact (balloon fragments)'],
-    mgmt:['Replace with a sterile catheter of the same or one size smaller through the track as soon as possible (patients or carers are often taught to)', 'If it will not pass: a urethral catheter to drain the bladder now, and urology to dilate or re-site', 'Secure the tubing to stop it happening again'],
+    mgmt:['Replace with a sterile catheter of the same or one size smaller through the track as soon as possible (patients or caregivers are often taught to)', 'If it will not pass: a urethral catheter to drain the bladder now, and urology to dilate or re-site', 'Secure the tubing to stop it happening again'],
     pearl:'An established suprapubic track closes fast: put a catheter back in within the hour, even a smaller one, to keep it open.',
     tx:{steps:[['bscan'], ['spc']], harm:{}}},
   {id:'gentatn', g:'Acute kidney injury', n:'Gentamicin toxicity: non-oliguric ATN with low magnesium', sum:'Day 9 of gentamicin: creatinine up, urine output normal, low Mg and K.',

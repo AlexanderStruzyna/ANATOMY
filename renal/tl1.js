@@ -88,12 +88,12 @@ addTL({
     ["Day 3", "Bigger dose plus a second site", "Double the loop dose; add a thiazide (DCT), acetazolamide (proximal) or SGLT2 inhibitor.", "Sequential nephron blockade: brisk diuresis; watch K and Na.", "drug:thiazide", {uo:250, k:3.5, na:131}],
     ["Day 6", "Euvolemic", "Weight down 6 kg, oxygen off. Creatinine may rise slightly, which is acceptable.", "Discharge on a dose that keeps the weight stable.", null, {cr:2.0, spo2:96}]],
   colic:[
-    ["Hour 0", "Stone leaves the kidney", "A 5 mm calcium oxalate stone breaks free from a papilla and enters the ureter.", "It sticks at one of three narrow points: PUJ, pelvic brim, or vesicoureteric junction.", "case", null],
+    ["Hour 0", "Stone leaves the kidney", "A 5 mm calcium oxalate stone breaks free from a papilla and enters the ureter.", "It sticks at one of three narrow points: UPJ, pelvic brim, or vesicoureteric junction.", "case", null],
     ["Hour 1", "Colic", "The ureter contracts hard against the stone; pressure in the collecting system stretches the capsule.", "Waves of severe loin-to-groin pain, nausea, restlessness; microscopic hematuria.", "k:ureter", {hr:104}],
     ["Hours", "Partial obstruction", "Early on, prostaglandins dilate the afferent arteriole; over hours renal blood flow and GFR on the blocked side fall. One blocked kidney barely raises creatinine because the other compensates.", "Fever now would mean an infected obstructed kidney: an emergency.", "k:k_cal", null],
     ["Treatment", "Pain relief and passage", "NSAIDs (lower ureteric pressure), alpha-blocker for distal stones 5-10 mm. Most under 5 mm pass within weeks.", "If not passing, infection, single kidney or AKI: urology.", null, null]],
   infstone:[
-    ["Day 0", "Stone blocks the PUJ", "Urine stagnates above the stone; bacteria multiply.", "Pus under pressure in the collecting system: pyonephrosis.", "case", {temp:38.2}],
+    ["Day 0", "Stone blocks the UPJ", "Urine stagnates above the stone; bacteria multiply.", "Pus under pressure in the collecting system: pyonephrosis.", "case", {temp:38.2}],
     ["Hours", "Bacteremia", "High pressure pushes bacteria and endotoxin across the urothelium into the blood (pyelovenous backflow).", "Rigors, septic shock.", null, {temp:39.4, sbp:82, lac:3.8}],
     ["Action", "Antibiotics alone fail", "Antibiotics cannot sterilize a closed space.", "Urgent drainage: nephrostomy or retrograde stent.", "demo:nephR", null],
     ["After drainage", "Pus drains", "Pressure off; sepsis settles; the stone is treated weeks later.", "Culture the drained urine.", "dev:nephR", {temp:37.8, sbp:112}]],
@@ -124,8 +124,8 @@ addTL({
     ["Weeks", "Obstruction", "Bilateral hydronephrosis with back pain and high ESR.", "AKI.", "k:ureter", {cr:3.0}],
     ["Treatment", "Stent and steroids", "Stents to drain, steroids to shrink the fibrosis.", "Ureters often free up.", "demo:stentR", null]],
   puj:[
-    ["Birth", "Narrow pelvi-ureteric junction", "An abnormal muscle segment or a crossing lower-pole vessel narrows the PUJ.", "Dilated pelvis upstream.", "case", null],
-    ["Trigger", "Big fluid load", "Beer or a big drink makes high urine flow; the PUJ cannot cope.", "Dietl's crisis: flank pain after drinking.", null, null],
+    ["Birth", "Narrow pelvi-ureteric junction", "An abnormal muscle segment or a crossing lower-pole vessel narrows the UPJ.", "Dilated pelvis upstream.", "case", null],
+    ["Trigger", "Big fluid load", "Beer or a big drink makes high urine flow; the UPJ cannot cope.", "Dietl's crisis: flank pain after drinking.", null, null],
     ["Treatment", "Pyeloplasty", "Surgery cuts out the narrow part.", "Relieves pain and protects the kidney.", null, null]],
   postobs:[
     ["Hour 0", "Catheter in", "Bladder decompressed after chronic retention.", "Retained urea and salt now pour out.", "dev:foley", {cr:3.4}],

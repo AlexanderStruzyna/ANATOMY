@@ -8,7 +8,7 @@
 //   cam: 'where' (frame the problem), 'close', 'slice', 'wide' or a view id; w: short "Watch:" cue for the 3D view.
 import * as C from './core.js?v=978';
 import {TL} from './tl1.js?v=978';
-import {TL2} from './tl2.js?v=978';
+import {TL2} from './tl2.js?v=1036';
 import {TL3} from './tl3.js?v=978';
 import {TL4} from './tl4.js?v=978';
 

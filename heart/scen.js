@@ -1,10 +1,10 @@
-import {SCEN2} from './scen2.js?v=1031';
-import {SCEN3} from './scen3.js?v=1031';
-import {SCEN4} from './scen4.js?v=1031';
-import {SCEN5} from './scen5.js?v=1031';
-import {SCEN6} from './scen6.js?v=1031';
-import {SCEN7} from './scen7.js?v=1031';
-import {deepen} from './scen-deep.js?v=1031';
+import {SCEN2} from './scen2.js?v=1041';
+import {SCEN3} from './scen3.js?v=1041';
+import {SCEN4} from './scen4.js?v=1041';
+import {SCEN5} from './scen5.js?v=1041';
+import {SCEN6} from './scen6.js?v=1041';
+import {SCEN7} from './scen7.js?v=1041';
+import {deepen} from './scen-deep.js?v=1041';
 // ICU cardiac scenarios. Each sets the rhythm, vital signs and haemodynamics, what happens to the 3D heart,
 // and the key findings, management and pitfalls. Study aid only: check your local protocols and current guidelines.
 // vis: inf / kin (coronary territories lad, lcx, rca), dil [RA,RV,LA,LV] in fractions, eff (pericardial fluid, cm),
@@ -381,7 +381,7 @@ export const SCEN = [
  vit:V({hr:90, sbp:112, dbp:64, spo2:96, cvp:9, pas:28, pad:12, paop:11, ci:2.6, svo2:66}), lead:'II', dev:['cabg', 'chest', 'epi', 'swires'], vis:{stent:[]}, see:false, view:'front',
  sum:'Three-vessel coronary disease bypassed: the left internal mammary artery to the LAD and saphenous vein grafts from the aorta to the right coronary and an obtuse marginal branch. First hours in the cardiac ICU.',
  find:['Grafts: LIMA to LAD (the most important, best long-term patency), vein grafts to the RCA and circumflex system', 'Chest tubes, epicardial pacing wires and sternal wires in place', 'Typical targets: MAP 65 to 90 (avoid hypertension straining the suture lines), CI over 2.2, Hb over 7.5 to 8'],
- mgmt:['Bleeding: chest tube output over 200 mL/h for 2 h, or a sudden stop with falling BP (tamponade)', 'Rewarm, keep K about 4.5 and Mg over 2 to prevent arrhythmias, glucose under 180', 'Aspirin within 6 h, beta-blocker for AF prevention, statin; early extubation and mobilization', 'Sternal precautions; watch the leg vein-harvest site'],
+ mgmt:['Bleeding: chest tube output over 200 mL/h for 2 h, or a sudden stop with falling BP (tamponade)', 'Rewarm, correct low potassium and magnesium, glucose under 180', 'Aspirin within 6 h, beta-blocker for AF prevention, statin; early extubation and mobilization', 'Sternal precautions; watch the leg vein-harvest site'],
  watch:['Post-op AF (25 to 40%, peaks day 2 to 3)', 'Tamponade, graft spasm or occlusion (new ST change, VT/VF)', 'Vasoplegia, low output syndrome, kidney injury, delirium, sternal wound infection'],
  tx:[{label:'Graft spasm (LIMA)', set:{st:'lad', hr:108, rhythm:'stach', vit:{hr:108, sbp:92, dbp:56, ci:2.0, paop:16, svo2:58}, vis:{inf:{lad:0.4}, kin:{lad:0.5}}}, note:'New anterior ST elevation after CABG: graft spasm or occlusion. Treatment: nitroglycerin or a calcium channel blocker for spasm, urgent angiography if it persists.'},
      {label:'Post-op AF', set:{rhythm:'af', hr:128, vit:{hr:128, sbp:98, dbp:60, ci:2.2}, vis:{qa:1}}, note:'Common on day 2 to 3. Rate control (beta blocker, amiodarone), anticoagulate if over 48 h; cardiovert if unstable.'},

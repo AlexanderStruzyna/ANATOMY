@@ -65,7 +65,7 @@
       ['Months', 'Half have another attack. Splenectomy after a second one or one that nearly killed. Penicillin, vaccines, hydroxyurea from 9 months.']]});
 
   add('Poisoning and envenoming', {id: 'leadpb', sc: {s: ['marrow'], tx: 0, k: 'toxin'}, n: 'Two-year-old with belly pain, few words and small red cells: lead poisoning', sex: 'M', age: 2,
-    story: 'A 26-month-old boy is seen for constipation, belly pain and tantrums. He had 20 words at 18 months and now uses 8. He eats dirt and chews the window sill. The family rents a 1920s row house where the landlord is sanding the windows. His father works in a battery recycling plant and comes home in his work clothes. A finger-prick lead test was high.',
+    story: 'A 26-month-old boy is seen for constipation, belly pain and tantrums. He had 20 words at 18 months and now uses 8. He eats dirt and chews the window sill. The family rents a 1920s row house where the landlord is sanding the windows. His father works in a battery recycling plant and comes home in his work clothes. A fingerstick lead test was high.',
     L: {rbc: 4.5, hgb: 9.4, hct: 29, mcv: 64, mch: 20.9, rdw: 19, retic: 2.1, wbc: 8.4, plt: 390, ferr: 7, fe: 22, tibc: 470, cr: 0.3, bun: 9, k: 4.1, na: 138, alt: 24, ast: 32, tbili: 0.7},
     man: ['rbc'], ctx: {child: 1, sex: 'M'},
     find: ['Venous lead level 52 µg/dL. The level that calls for action is 3.5. There is no safe level',
@@ -76,7 +76,7 @@
     dx: 'Lead poisoning (52 µg/dL) with iron deficiency.',
     why: 'Lead looks like calcium and iron to the body, so it slips through the same doors. It blocks two enzymes that build heme (ALA dehydratase and ferrochelatase), so red cells come out small and pale. It also blocks the enzyme that clears old RNA: those are the dots. In the brain it disturbs calcium signals while connections are being pruned, and that harm to learning and attention stays. Bone stores it for decades and releases it slowly. What else could it be? Plain iron deficiency (common, and often found with it), thalassemia trait, autism or hearing loss for the speech, constipation from diet.',
     tx: ['blood_film', 'leadsource', 'bowelirr', 'succimer', 'ironlead'], bad: ['edtabal', 'wait', 'prbc'], smear: 'lead',
-    next: [['Today', 'Confirm with blood from a vein (skin dust makes finger-pricks read high). Call the poison center (1-800-222-1222) and the health department. A safe place to sleep tonight.'],
+    next: [['Today', 'Confirm with blood from a vein (skin dust makes fingersticks read high). Call the poison center (1-800-222-1222) and the health department. A safe place to sleep tonight.'],
       ['Weeks 1 to 3', 'Succimer for 19 days. Lead level at the end and 2 to 3 weeks later: a rebound is expected as bone gives lead back.'],
       ['Months', 'Iron until ferritin is normal. Hearing test, development check and early intervention now, not after problems at school.'],
       ['Prevention', 'Test at 12 and 24 months (required with Medicaid). Wet mopping, washed hands, father changes and showers at work, cold tap water run before use.']]});

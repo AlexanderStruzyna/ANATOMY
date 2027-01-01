@@ -111,7 +111,7 @@ export const TL2 = {
     S('Childhood', 'Iron absorption unchecked', 'HFE C282Y homozygosity lowers hepcidin, so ferroportin keeps exporting iron from gut cells into blood whatever the body needs.', {k:0.2, cam:'liv', lab:{'Transferrin saturation':'52%', Ferritin:'280'}}),
     S('Middle age', 'Iron overload', 'Men present at 40 to 50; women later, as menstruation sheds iron. Iron free radicals scar the liver, pancreas (diabetes), heart (cardiomyopathy), joints (2nd and 3rd MCP arthritis), pituitary and skin (bronze).', {k:1}),
     U('Later', 'Cirrhosis and HCC', 'Ferritin over 1000 strongly predicts cirrhosis; HCC risk is then about 20-fold.', {k:1.6, org:{liv:{uC:1, uSc:0.92}}, add:[{t:'mass', at:'seg6', s:[0.9, 0.9, 0.9], key:'Hepatocellular carcinoma'}], lab:{Ferritin:'4200', AFP:'120'}}),
-    T('Treatment', 'Venesection', 'Remove 500 mL of blood weekly until ferritin is about 50, then 3 to 4 times a year. Started before cirrhosis, life expectancy is normal. Screen first-degree relatives.', {k:0.4, lab:{Ferritin:'60', 'Transferrin saturation':'38%'}}),
+    T('Treatment', 'Phlebotomy', 'Remove 500 mL of blood weekly until ferritin is about 50, then 3 to 4 times a year. Started before cirrhosis, life expectancy is normal. Screen first-degree relatives.', {k:0.4, lab:{Ferritin:'60', 'Transferrin saturation':'38%'}}),
   ]},
 
   wilson:{st:[

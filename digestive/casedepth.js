@@ -1,6 +1,6 @@
-import {MORE_DEPTH} from './cases2.js?v=978';
-import {MORE3_DEPTH} from './cases3.js?v=978';
-import {MORE4_DEPTH} from './cases4.js?v=978';
+import {MORE_DEPTH} from './cases2.js?v=1036';
+import {MORE3_DEPTH} from './cases3.js?v=1036';
+import {MORE4_DEPTH} from './cases4.js?v=1036';
 import {MORE5_DEPTH} from './cases5.js?v=978';
 import {MORE6_DEPTH} from './cases6.js?v=978';
 // Mechanism (pathophysiology) and the guideline or trial sources each case was checked against.

@@ -65,7 +65,7 @@ window.EXAMX_PICS = [["img/ms.jpg","Rheumatic mitral stenosis: thickened, fused 
 ["img/peripartum.jpg","Peripartum cardiomyopathy: the left ventricle dilates and thins, and the ejection fraction falls, late in pregnancy or soon after","Muhammad Sanusi, CC0"],
 ["img/transplant.jpg","A heart transplant operation. The new heart has no nerve supply, so it speeds up only slowly, from circulating epinephrine","Henryk Michalak, Klinika Kardiochirurgii w Łodzi, CC BY-SA 4.0"],
 ["img/sgarb.jpg","Left bundle branch block: broad QRS, broad notched R in V6, deep S in V1. Sgarbossa looks for ST changes that go the same way as the QRS","Madhero88, CC BY-SA 3.0"],
-["img/tavrchb.jpg","Chest X-ray after transcatheter aortic valve implantation (TAVI): the metal frame sits right beside the AV node and bundle of His","Hellerhoff, CC BY-SA 4.0"],
+["img/tavrchb.jpg","Chest X-ray after transcatheter aortic valve replacement (TAVR): the metal frame sits right beside the AV node and bundle of His","Hellerhoff, CC BY-SA 4.0"],
 ["img/lyme.jpg","Erythema migrans, the \"bull's-eye\" rash of Lyme disease. Lyme carditis causes heart block that can change from minute to minute","James Gathany, CDC, Public domain"],
 ["img/commotio.jpg","The risk zone for commotio cordis: a blow over the heart during the T wave can trigger ventricular fibrillation","Agateller, Public domain"],
 ["img/lvaneur.jpg","Left ventricular aneurysm: a thin scarred bulge at the apex after an anterior infarct, a source of clot and ventricular tachycardia","Patrick J. Lynch, medical illustrator, CC BY 2.5"],

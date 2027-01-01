@@ -131,7 +131,7 @@ export const TL2 = {
     T('Family', 'Genetic testing', 'Test every patient for BRCA; relatives with a mutation can have risk-reducing salpingo-oophorectomy.', {k:0, fx:[{a:'glow', on:['tube_R', 'ovary_R'], col:OK}]}),
   ]},
   tca:{st:[
-    S('Childhood', 'An undescended testis', 'Cryptorchidism raises the risk of germ cell tumors in both testes, even after orchidopexy.', {k:0, fx:[{a:'glow', on:['FMA7211'], col:'#40c8ff'}]}),
+    S('Childhood', 'An undescended testis', 'Cryptorchidism raises the risk of germ cell tumors in both testes, even after orchiopexy.', {k:0, fx:[{a:'glow', on:['FMA7211'], col:'#40c8ff'}]}),
     S('Months', 'Germ cell neoplasia in situ becomes a tumor', 'Abnormal germ cells in the tubules become seminoma or non-seminoma; they make AFP, β-hCG and LDH.', {k:0.6, fx:[{a:'ring', at:'FMA7211', col:CA}]}),
     S('Now', 'A painless firm lump', 'Hard, painless, within the testis. Scrotal ultrasound: hypoechoic intratesticular mass.', {k:1, cam:'case', fx:[{a:'tool', kind:'probe', from:'skin', to:'FMA7211', txt:'Ultrasound: intratesticular mass'}], lab:{AFP:'320 ng/mL', 'β-hCG':'45 IU/L', LDH:'410 U/L'}}),
     S('Spread', 'To the para-aortic nodes first', 'Testicular lymph drains with the testicular vessels to the para-aortic nodes at the renal hila, not the inguinal nodes.', {k:1, fx:[{a:'flow', line:'tsv_R', col:CA, r:0.18, sp:0.7}, {a:'arrow', at:'ln_pa', txt:'Para-aortic nodes'}]}),

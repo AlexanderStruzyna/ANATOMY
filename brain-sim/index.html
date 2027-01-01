@@ -3546,7 +3546,7 @@ const EMIV=[['glu','Check glucose; thiamine, then dextrose if low'],['benz','Lor
  ['evd','External ventricular drain'],['hob','HOB 30°, head midline'],['osm','Mannitol or 23.4% saline (bridge)'],['surg','Remove the blockage (cyst resection)'],
  ['bp','Lower BP about 20 to 25% (nicardipine or clevidipine)'],['stop','Stop the trigger (tacrolimus)'],['mag','Magnesium sulfate (if eclampsia)'],['aed','Levetiracetam (seizures)'],
  ['clamp','Desmopressin clamp: limit sodium rise to 8 per day'],['relower','Re-lower sodium (D5W + desmopressin)'],['sup','Supportive care: airway, swallow check, PT'],
- ['prereq','Correct prerequisites (temp 36+, SBP 100+, no sedatives)'],['exam','Brain death exam (2 clinicians if required)'],['apnea','Apnea test'],['anc','Ancillary test: nuclear flow scan'],['ddavp','Desmopressin for diabetes insipidus'],['press','Vasopressin for low BP'],['opo','Notify organ procurement organization']];
+ ['prereq','Correct prerequisites (temp 36+, SBP 100+, MAP 75+, no sedatives)'],['exam','Brain death exam (2 clinicians if required)'],['apnea','Apnea test'],['anc','Ancillary test: nuclear flow scan'],['ddavp','Desmopressin for diabetes insipidus'],['press','Vasopressin for low BP'],['opo','Notify organ procurement organization']];
 KIND.emerg={unitMin:60,tmax:72,speeds:[[0.25,'15 min / s'],[1,'1 h / s'],[4,'4 h / s']],sp:1,iv:EMIV};
 const EMM={unitMin:1,tmax:120,speeds:[[0.5,'30 s / s'],[2,'2 min / s'],[5,'5 min / s']],sp:2},EMD={unitMin:1440,tmax:14,speeds:[[0.1,'2.4 h / s'],[0.5,'12 h / s'],[1,'1 day / s']],sp:0.5};
 PRE.emg=[['ese','Status epilepticus (convulsive)',Object.assign({kind:'emerg',type:'se',side:'L',ivk:['glu','benz','aed2','intub','anes','ceeg']},EMM)],
@@ -3939,7 +3939,7 @@ const QB={
   ['Neuro ICU','When hypertonic saline is used for raised ICP, a common sodium goal is:','145 to 155 mEq/L',['125 to 130 mEq/L','135 to 140 mEq/L','Above 170 mEq/L'],'Check sodium every 4 to 6 h. Avoid rapid swings and stop well short of 160 to 170.',['This is too low. Water would move into the brain.','This is normal, but it draws hardly any water out of the brain.','This high, the risk of seizures, kidney injury and death goes up.']],
   ['Neuro ICU','GCS falls to 7. Priority?','Secure the airway',['Repeat the GCS in 4 hours','Give a sedative','Start tube feeds'],'GCS 8 or less means the patient may not protect the airway. Intubate, then look for the cause.',['A fall like this is an emergency. Four hours is far too long.','It lowers the level of consciousness further and hides the exam.','At this level of consciousness the stomach contents can end up in the lungs. Feeding has to wait.']],
   ['Neuro ICU','The head of bed for a patient with raised ICP should be:','30 degrees, head midline',['Flat','Trendelenburg','90 degrees with the neck flexed'],'This helps venous drainage from the head without dropping CPP. Avoid neck flexion or tight ET tube ties.',['Lying flat raises the intracranial pressure (ICP) in most patients.','With the head down, blood collects in the head and the pressure climbs.','A bent neck blocks the veins, and sitting this high can lower the flow to the brain.']],
-  ['Neuro ICU','Fever in a brain-injured patient should be:','Treated, because it raises metabolic demand and ICP',['Ignored unless above 40','Treated only once cultures have grown','Left alone, because it helps to fight infection'],'Each degree raises brain metabolism. Aim for normothermia with antipyretics and cooling.',['Harm starts at a much lower temperature than that.','The heat does harm now, whatever the cause turns out to be.','In an injured brain the harm is greater than any help against infection.']]]};
+  ['Neuro ICU','Fever in a brain-injured patient should be:','Treated, because it raises metabolic demand and ICP',['Ignored unless above 104 °F (40 °C)','Treated only once cultures have grown','Left alone, because it helps to fight infection'],'Each degree raises brain metabolism. Aim for normothermia with antipyretics and cooling.',['Harm starts at a much lower temperature than that.','The heat does harm now, whatever the cause turns out to be.','In an injured brain the harm is greater than any help against infection.']]]};
 const QBT={ /* subtype extras */
  gbm:[['Tumor care','Standard treatment after maximal safe resection of glioblastoma:','Radiation with temozolomide, then temozolomide (Stupp)',['Observation only','Whole-brain radiation alone','Chemotherapy without radiation'],'The Stupp regimen remains standard. Tumor-treating fields can be added.',['Without more treatment this tumor is usually back within months.','It harms healthy brain, and this tumor usually returns near its first site.','Drugs alone control this tumor less well.']]],
  pit:[['Pituitary','After transsphenoidal surgery, urine output is 400 mL/h with low specific gravity and rising sodium. Likely cause?','Diabetes insipidus',['SIADH','Cerebral salt wasting','Normal post-op diuresis only'],'Low ADH means dilute polyuria and hypernatremia. Replace losses and give desmopressin.',['In SIADH there is little urine, and the sodium falls.','In this condition the sodium falls.','After normal operation fluids the urine slows down again, and the sodium does not rise.']],['Pituitary','A macroadenoma pressing on the optic chiasm causes:','Bitemporal hemianopia',['Homonymous hemianopia','Monocular blindness on both sides','Central scotoma only'],'Crossing nasal fibers at the chiasm carry the temporal fields of both eyes.',['This comes from damage further back, on one side.','This needs damage to both eyes or both optic nerves.','This comes from the retina or from the optic nerve itself.']]],
@@ -4129,7 +4129,7 @@ for(const s of SIM){const m=s.mesh.material;if(!m||!m.color)continue;const deep=
 <script type="text/x-brainwait" src="partsimg.js?v=462i9" defer></script>
 <script type="text/x-brainwait" src="partsreuse.js?v=477" defer></script>
 <script type="text/x-brainwait" src="../organparts.js?v=241" defer></script>
-<script type="text/x-brainwait" src="qx.js?v=695" defer></script>
+<script type="text/x-brainwait" src="qx.js?v=1036" defer></script>
 <script type="text/x-brainwait" src="exampics.js?v=477" defer></script>
 <script type="text/x-brainwait" src="cellscn.js?v=830" defer></script><script type="text/x-brainwait" src="cellscn2.js?v=1032" defer></script><script type="text/x-brainwait" src="cellscn3.js?v=826" defer></script><script src="../animlook.js?v=300"></script><script src="../tissuefx.js?v=745" defer></script><script type="text/x-brainwait" src="../cellview.js?v=827" defer></script><script type="text/x-brainwait" src="../bloodlink.js?v=669" defer></script>
 <script type="text/x-brainwait" src="../examx.js?v=691" data-sim="brain-sim" data-name="Brain" data-banks="@brain" data-pane="#p-quiz" defer></script><script type="text/x-brainwait" src="../txfind.js?v=903" data-sel="#ivs" data-min="6" defer></script><script type="text/x-brainwait" src="../casefind.js?v=214" data-sel="#grps" data-items="button[data-p]" defer></script><script type="text/x-brainwait" src="rimgdata.js?v=477" defer></script><script type="text/x-brainwait" src="realimg.js?v=1" defer></script>
@@ -4138,9 +4138,9 @@ for(const s of SIM){const m=s.mesh.material;if(!m||!m.color)continue;const deep=
 <script type="text/x-brainwait" src="artnotes.js?v=214" defer></script>
 <script type="text/x-brainwait" src="artview.js?v=606" defer></script>
 <script type="text/x-brainwait" src="cases2.js?v=694" defer></script>
-<script type="text/x-brainwait" src="cases3.js?v=694" defer></script>
+<script type="text/x-brainwait" src="cases3.js?v=1036" defer></script>
 <script type="text/x-brainwait" src="cases4.js?v=720" defer></script>
-<script type="text/x-brainwait" src="cases5.js?v=694" defer></script>
+<script type="text/x-brainwait" src="cases5.js?v=1036" defer></script>
 <script type="text/x-brainwait" src="cases6.js?v=694" defer></script>
 <script type="text/x-brainwait" src="cases7.js?v=811" defer></script>
 <script type="text/x-brainwait" src="cases8.js?v=782" defer></script>
@@ -4158,26 +4158,26 @@ for(const s of SIM){const m=s.mesh.material;if(!m||!m.color)continue;const deep=
 <script type="text/x-brainwait" src="viewfav.js?v=640" data-sim="brain-sim" defer></script>
 <script type="text/x-brainwait" src="../selglow.js?v=261" defer></script>
 <script type="text/x-brainwait" src="glowwire.js?v=1" defer></script>
-<script type="text/x-brainwait" src="casedeep.js?v=676" defer></script>
+<script type="text/x-brainwait" src="casedeep.js?v=1036" defer></script>
 <script type="text/x-brainwait" src="qzcount.js?v=691" defer></script>
 <script type="text/x-brainwait" src="bodywire.js?v=1" defer></script>
 <script type="text/x-brainwait" src="../bodyctl.js?v=903" data-sim="brain-sim" defer></script>
 <script type="text/x-brainwait" src="txclear.js?v=903" defer></script>
 <script type="text/x-brainwait" src="devscn.js?v=887" defer></script>
 <script type="text/x-brainwait" src="devinfo.js?v=880" defer></script>
-<script type="module" src="cutaway.js?v=830" data-sim="brain-sim" data-three="../nervous-system/"></script>
+<script type="module" src="cutaway.js?v=1036" data-sim="brain-sim" data-three="../nervous-system/"></script>
 <script type="text/x-brainwait" src="nt.js?v=676" defer></script>
 <script type="text/x-brainwait" src="ntstroke.js?v=564" defer></script>
 <script type="text/x-brainwait" src="ntimg.js?v=483" defer></script>
 <script type="text/x-brainwait" src="brainmr.js?v=483" defer></script>
-<script type="text/x-brainwait" src="nttests.js?v=676" defer></script>
+<script type="text/x-brainwait" src="nttests.js?v=1036" defer></script>
 <script type="text/x-brainwait" src="evdreal.js?v=2" defer></script>
 <script type="text/x-brainwait" src="headct.js?v=470" defer></script>
 <script type="text/x-brainwait" src="mixui.js?v=676" defer></script>
 <script type="text/x-brainwait" src="nibuild.js?v=457" defer></script>
 <script type="text/x-brainwait" src="layoutfix.js?v=565" defer></script>
 <script type="text/x-brainwait" src="bestview.js?v=414" defer></script>
-<script type="text/x-brainwait" src="../caseindex.js?v=786" defer></script>
+<script type="text/x-brainwait" src="../caseindex.js?v=1036" defer></script>
 <script type="text/x-brainwait" src="../crosslink.js?v=563" data-sim="brain-sim" defer></script>
 <script src="../casetab.js?v=540" data-sim="brain-sim" defer></script>
 <script type="text/x-brainwait" src="ddxdata.js?v=676" defer></script>
@@ -4196,7 +4196,7 @@ for(const s of SIM){const m=s.mesh.material;if(!m||!m.color)continue;const deep=
 <script type="text/x-brainwait" src="walkbrain.js?v=880"></script>
 <script type="text/x-brainwait" src="walktx.js?v=668"></script>
 <script type="text/x-brainwait" src="tx3d.js?v=564"></script>
-<script type="text/x-brainwait" src="caseplus.js?v=676"></script>
+<script type="text/x-brainwait" src="caseplus.js?v=1037"></script>
 <script type="text/x-brainwait" src="tidy.js?v=903"></script>
 <script type="text/x-brainwait" src="treatpane.js?v=903"></script>
 <script type="text/x-brainwait" src="cutreal.js?v=426"></script>
@@ -4209,12 +4209,12 @@ for(const s of SIM){const m=s.mesh.material;if(!m||!m.color)continue;const deep=
 <script type="text/x-brainwait" src="devshunt.js?v=883"></script>
 <script type="text/x-brainwait" src="devtap.js?v=884"></script>
 <script type="text/x-brainwait" src="devmonx.js?v=886"></script>
-<script type="text/x-brainwait" src="devskin.js?v=886"></script>
+<script type="text/x-brainwait" src="devskin.js?v=1036"></script>
 <script type="text/x-brainwait" src="devflap.js?v=887"></script>
 <script type="text/x-brainwait" src="devstim.js?v=887"></script>
 <script type="text/x-brainwait" src="devendo.js?v=888"></script>
 <script type="text/x-brainwait" src="viewmodes.js?v=640"></script>
 <script type="text/x-brainwait" src="thickview.js?v=564"></script>
-<script type="module" src="mol3d.js?v=1032" data-sim="brain-sim" data-three="../nervous-system/"></script>
+<script type="module" src="mol3d.js?v=1036" data-sim="brain-sim" data-three="../nervous-system/"></script>
 <script src="../scanmark.js?v=485" defer></script><script src="../realscan.js?v=567" defer></script><script src="../realbuild.js?v=485" defer></script><script src="../angio.js?v=565" defer></script><script src="../scanview.js?v=463" defer></script>
 </body></html>
