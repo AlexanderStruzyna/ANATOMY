@@ -491,6 +491,9 @@ on: warfarin
 not: reverse | reversal
 like: antiphospholipid | long aPTT | mechanical valve | valve | rheumatic => In this patient the newer blood thinners protect less well than warfarin.
 
+= vkor-3~her | Warfarin in its pocket | You look under the cap of the protein. Warfarin sits where vitamin K should go.
+see: This protein stands in the liver cell and recharges vitamin K after each use. Warfarin has taken the place of the vitamin, so the liver can no longer finish four of the clotting proteins. The finished ones in her blood go on working until they wear out, and this is why the tablet needs days.
+
 = vkor-2~vitamin | Vitamin K and warfarin | Warfarin blocks the protein that recharges vitamin K. Fresh vitamin K goes around the block.
 see: The liver builds four of the clotting proteins with the help of vitamin K, and this green protein charges the vitamin again after each use. In the picture, warfarin blocks it. A large amount of fresh vitamin K goes around the block, and the liver can build working proteins again. That takes many hours. A patient who is bleeding now also needs clotting proteins that are ready to work (PCC).
 on: vitamin K | phytonadione

@@ -2209,3 +2209,32 @@ mavalab26 | Mavacamten (Camzyos) capsules, US label | https://dailymed.nlm.nih.g
 afilab26 | Aficamten (Myqorzo) tablets, US label | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=fd778507-1274-4d1a-a659-5431d55c543a
 athpit24 | Reading an athlete's EKG, common mistakes, a review (Card Electrophysiol Clin 2024) | https://pubmed.ncbi.nlm.nih.gov/38280813/
 hcmguidenew26 | US guideline on hypertrophic cardiomyopathy, 2026 version | https://pubmed.ncbi.nlm.nih.gov/43186068/
+ridgerisk26 | Many ridges in a wide, weak heart, 1,160 people (Circulation 2026) | https://pubmed.ncbi.nlm.nih.gov/42546101/
+ridgemeta20 | Spongy left ventricle, 28 studies, 2,501 people (Circ Cardiovasc Imaging 2020) | https://pubmed.ncbi.nlm.nih.gov/31959004/
+ridgepanel23 | Expert panel on ridges in the left ventricle (JACC Cardiovasc Imaging 2023) | https://pubmed.ncbi.nlm.nih.gov/36764891/
+ridgemri05 | Petersen, ridges measured with MRI (J Am Coll Cardiol 2005) | https://pubmed.ncbi.nlm.nih.gov/15992642/
+ridgesport20 | Ridges and exercise in healthy people, PESA study, 705 scans (JACC 2020) | https://pubmed.ncbi.nlm.nih.gov/33032733/
+ridgerun13 | Gati, ridges in trained athletes (Heart 2013) | https://pubmed.ncbi.nlm.nih.gov/23393084/
+ridgebaby14 | Gati, new ridges in first pregnancies, 102 women (Circulation 2014) | https://pubmed.ncbi.nlm.nih.gov/25006201/
+ridgelimit08 | Kohli, are the limits too sensitive? (Eur Heart J 2008) | https://pubmed.ncbi.nlm.nih.gov/17993472/
+ridgescore26 | Casas, what predicts trouble in a heart with many ridges (JACC Cardiovasc Imaging 2026) | https://pubmed.ncbi.nlm.nih.gov/42841847/
+ridgeclot22 | Clots in hearts with many ridges, children and adults (Open Heart 2022) | https://pubmed.ncbi.nlm.nih.gov/35613828/
+ridgefam19 | Families of people with many ridges, 113 families (J Am Coll Cardiol 2019) | https://pubmed.ncbi.nlm.nih.gov/30947911/
+abcdtwo07 | Johnston, the ABCD2 score after a brief attack (Lancet 2007) | https://pubmed.ncbi.nlm.nih.gov/17258668/
+tiadef09 | American Heart Association, what a TIA is and how to examine it (Stroke 2009) | https://pubmed.ncbi.nlm.nih.gov/19423857/
+tiaed23 | American Heart Association, TIA in the emergency department (Stroke 2023) | https://pubmed.ncbi.nlm.nih.gov/36655570/
+tiarisk26 | Who has another stroke after a TIA, 86,810 people (Circulation 2026) | https://pubmed.ncbi.nlm.nih.gov/41849763/
+fluentwords25 | Lui and Wroten, Wernicke aphasia (StatPearls 2025) | https://pubmed.ncbi.nlm.nih.gov/28722980/
+migaura26 | Migraine aura and what resembles it (Ophthalmologie 2026) | https://pubmed.ncbi.nlm.nih.gov/42496728/
+strokeprev21 | AHA/ASA guideline, preventing another stroke (Stroke 2021) | https://pubmed.ncbi.nlm.nih.gov/34024117/
+weakesus21 | NAVIGATE ESUS, people with a weak left ventricle (JAMA Neurol 2021) | https://pubmed.ncbi.nlm.nih.gov/34694346/
+implantrec14 | CRYSTAL AF, a recorder under the skin after a stroke, 441 people (N Engl J Med 2014) | https://pubmed.ncbi.nlm.nih.gov/24963567/
+warflab26 | Warfarin tablets, US label, 2026 | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3318a0f5-8085-42b1-956d-ba5b453065fa
+pillstroke25 | Hormones for birth control and stroke, Denmark (BMJ 2025) | https://pubmed.ncbi.nlm.nih.gov/39938934/
+lamingene17 | Genes and the picture of a weak heart, 48 studies, 8,097 people (Clin Res Cardiol 2017) | https://pubmed.ncbi.nlm.nih.gov/27576561/
+laminrisk19 | Score for dangerous rhythms with a lamin gene change (Circulation 2019) | https://pubmed.ncbi.nlm.nih.gov/31155932/
+carrier25 | Healthy relatives who carry the gene, 130 people (JACC Heart Fail 2025) | https://pubmed.ncbi.nlm.nih.gov/40848704/
+familydcm22 | Weak hearts in families, 1,220 people and their relatives (JAMA 2022) | https://pubmed.ncbi.nlm.nih.gov/35103767/
+genelaw20 | National Human Genome Research Institute, genetic discrimination | https://www.genome.gov/about-genomics/policy-issues/Genetic-Discrimination
+tiredtia09 | Tired after a small stroke or a TIA, 149 people (Stroke 2009) | https://pubmed.ncbi.nlm.nih.gov/19131658/
+befast26 | American Stroke Association, warning signs of a stroke | https://www.stroke.org/en/about-stroke/stroke-symptoms
