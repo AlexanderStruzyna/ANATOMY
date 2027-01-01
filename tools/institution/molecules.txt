@@ -248,9 +248,6 @@ see: This large protein sits in the wall of a heart cell. When the signal arrive
 = cav-1~circle | Verapamil inside the calcium gate | You look into the gate. The labels name the places that hold verapamil.
 see: You look from above into the channel for calcium. The labels name the places that touch <b>verapamil</b>. It hangs in the middle of the channel, and less calcium gets through. The slow strip needs this calcium to pass the signal on. The fast wires use sodium, so they go on as before.
 
-= b1ar-0~hill | Epinephrine's receptor on the hill | A relative of epinephrine lies in the receptor of a heart cell. On the hill thousands of these seats are taken.
-see: This protein, the <b>beta-1 receptor</b>, sits in the wall of the heart cells. When your patient climbs, nerves and adrenal glands send norepinephrine and epinephrine, and they settle in this pocket. Each time the cell hears the same order: beat faster, squeeze harder. Both cost oxygen. In the picture a medicine that is closely related to epinephrine lies in the pocket. A beta blocker such as metoprolol fits into the same place and gives no order, which is why his pulse stays lower on the same hill.
-
 = b1ar-1~wake | Isoproterenol in the seat of epinephrine | You look into the receptor. The labeled places hold isoproterenol.
 see: You look through the wall of a heart cell into the <b>beta-1 receptor</b>. The labels name the places that hold isoproterenol, a relative of epinephrine. While it sits there, the cell gets the order: faster and stronger. The team uses it for some minutes to wake the spot that it is looking for. A few minutes after the drip has stopped, the effect is gone.
 
@@ -516,6 +513,15 @@ like: chest drain | pleura | empyema => Here the threads divide the pus in the c
 see: The body has a protein that dissolves clots again, plasminogen. To cut up a clot it first has to hold on to the threads of the clot. In the picture you see this grip, and tranexamic acid sits in it. The protein slips off, and the clot stays. Tranexamic acid does not make new clots. It protects those that the body has already made, so it has to be given early: in injured patients it lowered deaths from bleeding when it was given within 3 hours, and raised them when it was given later. [crash11]
 on: tranexamic | \bTXA\b | aminocaproic
 like: heavy periods | menstru | during periods | fibroid | von willebrand => During a period the lining of the womb makes a lot of this dissolving protein. The tablets hold it back, and less blood is lost.
+
+= p2y12-0~drip | The ear of the platelet, covered | A medicine sits in the receptor P2Y12, so the call for help is no longer heard.
+see: The red protein is <b>P2Y12</b>, and it stands in the thin wall of a platelet. Above it is the blood, below it the inside of the cell. Platelets call each other with a messenger named ADP, and this protein is the ear that hears it. In the picture a test substance (AZD1283) covers the ear. Cangrelor works at the same place. Because it comes straight from the vein, it is there at once, and because it lets go again, the ear is free soon after the drip has ended.
+
+= p2y12-1~tablets | The place where all three tablets work | You look into the receptor P2Y12. The labels name the building blocks that line the pocket.
+see: You see <b>P2Y12</b> as a colored ribbon. The pocket in the middle is the place where the messenger ADP wakes the platelet. Ticagrelor lies in this protein for some hours and leaves again, which is why he has to take it twice a day. Prasugrel and clopidogrel stay bound until the platelet dies, so one tablet a day is enough. The names with numbers belong to the building blocks around the pocket, and you need not learn them.
+
+= p2y12-3~awake | A platelet that hears the call | No medicine covers the ear. The platelet becomes sticky and calls others.
+see: This is one platelet, cut open. Without ticagrelor its receptor <b>P2Y12</b> is free, and the messenger ADP arrives. The platelet answers in two ways. It changes the red receptors on its surface (GPIIb/IIIa), so that they can hold on to fibrinogen and, through it, to the next platelet. And it empties small stores of its own ADP, which wakes the neighbors too. The inside is drawn like that of an ordinary cell. A real platelet has no nucleus.
 
 = p2y12-2 | A platelet blocker at work | A medicine fills the place where platelets hear the call for help.
 see: A platelet that has stuck to a wound calls others with a messenger, ADP. This red protein in the wall of the platelet is the ear for that call. In the picture a medicine fills it, and the platelet no longer answers. Clopidogrel and ticagrelor work here. Platelets live for 7 to 10 days, so an effect that lasts means that the next wound bleeds longer too.

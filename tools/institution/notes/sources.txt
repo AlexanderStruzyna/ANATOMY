@@ -1773,3 +1773,34 @@ sildnitro00 | Webb, sildenafil with nitroglycerin in stable angina (J Am Coll Ca
 anginaml26 | MedlinePlus, stable angina and when to call 911 | https://medlineplus.gov/ency/article/000198.htm
 trainpci04 | Hambrecht, a year of training against a stent, 101 men (Circulation 2004) | https://pubmed.ncbi.nlm.nih.gov/15007010/
 dpp02 | Diabetes Prevention Program, 3,234 people (N Engl J Med 2002) | https://pubmed.ncbi.nlm.nih.gov/11832527/
+prestige17 | Adriaenssens, a look into 217 closed stents (Circulation 2017) | https://pubmed.ncbi.nlm.nih.gov/28720725/
+cathst12 | Armstrong, when stents close, 7,315 events (JACC Cardiovasc Interv 2012) | https://pubmed.ncbi.nlm.nih.gov/22361596/
+stentheal11 | Drug-eluting stents and healing of the wall (Circ J 2011) | https://pubmed.ncbi.nlm.nih.gov/21617321/
+stemiheal18 | Covered wires after 2 weeks and 4 months, 47 people (Circ J 2018) | https://pubmed.ncbi.nlm.nih.gov/29998921/
+discheal17 | Covered wires after 1, 2 and 3 months, DISCOVERY 1TO3 (2017) | https://pubmed.ncbi.nlm.nih.gov/29246909/
+platelife16 | The life of a platelet (Platelets 2016) | https://pubmed.ncbi.nlm.nih.gov/27100842/
+onoff09 | Gurbel, how fast ticagrelor begins and ends (Circulation 2009) | https://pubmed.ncbi.nlm.nih.gov/19923168/
+stentstemi10 | Heart attack from a closed stent, 118 people (Am Heart J 2010) | https://pubmed.ncbi.nlm.nih.gov/20362728/
+dutchst09 | Dutch registry of closed stents, 21,009 people (J Am Coll Cardiol 2009) | https://pubmed.ncbi.nlm.nih.gov/19371823/
+stclot05 | Iakovou, who is at risk of a closed stent (JAMA 2005) | https://pubmed.ncbi.nlm.nih.gov/15870416/
+nuisance10 | Small bleedings with two platelet tablets, 2,811 people (Am Heart J 2010) | https://pubmed.ncbi.nlm.nih.gov/20435198/
+nuisance08 | Small bleedings and stopping the tablet (Am J Cardiol 2008) | https://pubmed.ncbi.nlm.nih.gov/19064014/
+nosebleed20 | US guideline on nosebleeds, AAO-HNS 2020 | https://bulletin.entnet.org/home/article/21247790/clinical-practice-guideline-nosebleed-epistaxis
+nosehome26 | Nosebleed, first aid at home (MedlinePlus) | https://medlineplus.gov/ency/article/003106.htm
+nosefaq21 | How to prevent a nosebleed (AAO-HNS) | https://www.entnet.org/wp-content/uploads/2021/04/epistaxis_nosebleed_faqstable_patient.pdf
+ticwhy12 | Why ticagrelor makes people short of breath (Thromb Haemost 2012) | https://pubmed.ncbi.nlm.nih.gov/23070079/
+ticbreath11 | Storey, short of breath in the PLATO study (Eur Heart J 2011) | https://pubmed.ncbi.nlm.nih.gov/21804104/
+onlung10 | Lungs and hearts of people with ticagrelor (J Am Coll Cardiol 2010) | https://pubmed.ncbi.nlm.nih.gov/20620737/
+force25 | Changing or stopping ticagrelor, FORCE-ACS, 4,278 people | https://pmc.ncbi.nlm.nih.gov/articles/PMC12115549/
+paris13 | Mehran, what happens after stopping, PARIS (Lancet 2013) | https://pubmed.ncbi.nlm.nih.gov/24004642/
+premier06 | Who stops within 30 days, PREMIER (Circulation 2006) | https://pubmed.ncbi.nlm.nih.gov/16769908/
+revasc21 | 2021 ACC/AHA/SCAI guideline on opening arteries, slide set | https://professional.heart.org/-/media/PHD-Files-2/Science-News/2/2021/2021-Coronary-Artery-Revascularization-Guideline-Slide-Set.pdf
+suckclot18 | Sucking out large clots, TOTAL (J Am Coll Cardiol 2018) | https://pubmed.ncbi.nlm.nih.gov/30261959/
+ivusnet24 | Stone, stents placed with a look inside, 22 trials (Lancet 2024) | https://pubmed.ncbi.nlm.nih.gov/38401549/
+kengr25 | US label of cangrelor | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=88b434fa-8891-4fd5-9d86-7ea64667c08f
+cangphx13 | Cangrelor during a stent, CHAMPION PHOENIX (N Engl J Med 2013) | https://pubmed.ncbi.nlm.nih.gov/23473369/
+cloplab26 | US label of clopidogrel | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=edae8df1-caf9-ff72-1304-5ae8b355f8e7
+ultidapt24 | Ticagrelor alone after one month, ULTIMATE-DAPT (Lancet 2024) | https://pubmed.ncbi.nlm.nih.gov/38599220/
+dentalada26 | Platelet tablets and work on the teeth (American Dental Association) | https://www.ada.org/resources/ada-library/oral-health-topics/oral-anticoagulant-and-antiplatelet-medications-and-dental-procedures
+periop24 | 2024 AHA/ACC guideline on operations and the heart, slide set | https://professional.heart.org/-/media/PHD-Files-2/Science-News/2/2024/2024-Guideline-for-Perioperative-Cardiovascular-Management-slide-set.pdf
+teachback22 | Saying it back before going home, 107 people (Worldviews 2022) | https://pubmed.ncbi.nlm.nih.gov/36366791/
