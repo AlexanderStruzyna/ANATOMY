@@ -2108,6 +2108,365 @@ You have seen that a strong heart can send too little, and that the cure was not
 <a href="case.html?guide=heart:aaoca" target="_blank" rel="noopener">Read about a coronary artery that starts on the wrong side</a>, the other hidden reason why young athletes collapse.
 <a href="case.html?guide=heart:commotio" target="_blank" rel="noopener">Read about a blow to the chest in a ball game</a>, where the AED decides everything.
 
+=== heart:dynlvoto | 45
+
+# More makes it worse
+@patient
+
+## When more means less | g0=Her heart, 3D
+"We turned up the medicine that raises the pressure, and the pressure went down." Most people hear this and think that she needs still more, because in septic shock this is often true. But look at the order of events. Her pressure did not drift down through the night. It fell after each step up, again and again, and a thing that follows the pump like a shadow may come from the pump.
+Four explanations are possible, and it takes two minutes to walk through them.
+- <b>The medicine does not arrive.</b> The line is kinked, the bag is empty, or the wrong rate was typed in.
+- <b>Something new has happened</b>, such as a bleeding or air beside a lung.
+- <b>The infection is stronger</b> than the medicine, at least for now.
+- <b>The medicine does exactly what it always does</b>, and in this one heart this is harmful.
+The first three would lower her pressure even if nobody touched the pump. Only the fourth one waits for the next step.
+num: under 5 minutes | pass until epinephrine in a vein begins to raise the pressure | Within 15 minutes after a change its effect is gone again, so you can judge each step while you stand there | epishocklab26
+how: Follow the tubing with your finger from the bag to her skin ; read the concentration and the rate aloud while a colleague checks the order ; write the last three steps on a sheet of paper, each with its time and the pressure ten minutes later ; put your stethoscope on her chest, because a sound that was not there this morning is news ; ask for the ultrasound machine before anyone touches the pump again.
+
+## Her numbers | g7p=Her strip and numbers
+She is 5 ft 1 in (155 cm) tall and weighs 128 pounds (58 kg), which gives her a body mass index of 24 and a body surface of 1.58 square meters.
+table: Measured | In her | Usual, or the goal
+row: Heart rate (HR) | 132 | 60 to 100
+row: Blood pressure | 72/44 mmHg | about 120/80
+row: Mean arterial pressure (MAP) | 53 mmHg | 60 to 65 is the first goal in septic shock from age 65 on [sscuse26]
+row: Breaths in a minute | 28 | 12 to 20
+row: Oxygen saturation (SpO2) with 4 liters | 92% | 95 to 100% without any
+row: Temperature | 102.4 °F (39.1 °C) | 97 to 99 °F
+row: Central venous pressure (CVP), in front of the right heart | 4 mmHg | 2 to 8
+row: Pressure in front of the left heart (PAOP) | 17 mmHg | 6 to 12
+row: Cardiac index | 1.8 liters for each square meter | 2.5 to 4
+row: Oxygen left in the returning blood (SvO2) | 52% | 65 to 75%
+row: Lactate | 6.8 mmol/L, this morning 4.1 | below 2
+The pressure in front of the left heart comes from a thin tube that lies in a lung artery. PAOP is short for pulmonary artery occlusion pressure.
+
+## Three clues that do not fit | g2p=Her pump, beat by beat
+Germs in the blood open the arteries, so each beat meets little resistance. A healthy heart answers by pumping more than usual, and that is why many people in early septic shock have warm hands and a bounding pulse. Now compare this with her.
+sum: Blood in one minute | 1.8 × 1.58 = 2.8 liters | A healthy woman of her size pumps 4 to 6 liters, and with a fever even more
+sum: Blood with each beat | 2,800 ÷ 132 = 21 mL | This is about four teaspoons. Usual: 60 to 100 mL
+sum: Her mean arterial pressure (MAP), worked out | (72 + 2 × 44) ÷ 3 = 53 mmHg | It counts the resting phase twice, because the heart spends more time there
+- <b>The first clue</b> is the small beat. The heart races, yet almost nothing comes out.
+- <b>The second clue</b> is the gap between the two sides. In front of the right heart there are only 4 mmHg, so she is dry. In front of the left heart there are 17, as if blood were waiting at a closed gate.
+- <b>The third clue</b> is the returning blood, which carries only 52% of its oxygen. Her organs take what they can from the little that comes by.
+
+## What you find | g7=Her heart;g4=Cut across
+You need both hands and a stethoscope, and you begin far away from the heart.
+find: Her hands and her trunk | The trunk is warm, but the hands are cool | The fever warms her, and yet too little blood reaches the fingers
+find: The veins of her neck | Flat, even while she lies down | Her blood vessels are not full. A weak heart or a heart that is squeezed from outside would fill these veins
+find: The left edge of her breastbone | A harsh murmur during the squeeze, and this morning it was not there | A valve does not become narrow within a day, so something inside the heart must have moved into the stream
+find: Under the right ribs | She winces when you press there | The gallbladder and the bile duct lie below this spot, and the infection sits there
+find: The whites of her eyes | Look for yellow, because her bilirubin is 4.2 mg/dL (usual: up to 1.2) | Bile is damming up, and this will matter later, when the source is treated
+
+## Two parents of one number | vascular/sepsis-endo/3=Septic vessels (example)
+Her lactate has gone from 4.1 to 6.8, and lactate is usually read like this: the tissues lack oxygen, so give more pressure. Epinephrine spoils this simple reading. It drives muscle cells to burn sugar faster than they can use it up, and lactate is left over, although oxygen is there [epilactate05]. A part of every rise during an infusion is therefore only smoke from a busy engine.
+How do you find out which part is which? Look at the two things that the medicine does not fake, the hands and the returning blood. In her the hands are cool and only 52% comes back, so at least a good part of this lactate is real hunger.
+err: "The lactate goes up, so the epinephrine has to go up" | The medicine itself can raise this number, and then each step seems to ask for the next one | Press a fingertip and look at the returning blood, and after the medicine has been stopped, measure the lactate again in two hours
+
+? A 68-year-old man with pneumonia and septic shock has been on epinephrine for two hours. His mean arterial pressure (MAP) is 68 mmHg, his hands are warm, a pressed fingertip turns pink in two seconds, and the oxygen in his returning blood (SvO2) is 73%. But his lactate has gone from 3.0 to 4.6. What is the best reading? | Two parents | g1@heart:normal=A healthy heart, to compare
++ The infusion itself makes part of it, so keep watching || Epinephrine makes muscle cells burn sugar faster than they need, and lactate is left over. His hands and the returning blood say that enough oxygen arrives, so nothing has to be turned up
+- His organs starve although all other signs look good || Hunger shows itself in cool hands, a slow fingertip and little oxygen in the returning blood, and he has none of the three
+- The laboratory must have mixed up two tubes || A second sample never hurts, but a rise in the first hours of this infusion is so common that an error is not the likely reason
+- His liver has failed within these two hours || A failing liver clears lactate slowly, but it does not fail this fast without any other sign, and the story names something nearer
+
+? A 71-year-old woman in septic shock receives epinephrine. Ten minutes after the first step up her systolic pressure is 94 mmHg, after the second 86 and after the third 78. Her tubing and the pump are in order. What do you do now? | The order of events | g3@heart:normal=A healthy heart, to compare
++ Stop turning it up, and look at her heart with ultrasound || Three falls after three steps point to the medicine itself. An ultrasound shows within minutes what her heart does with it, and until then a further step would be a blind one
+- Go up by a fourth step, since the first three were too small || If three steps in the same direction have each made it worse, a fourth one is not a new idea but the same one
+- Give furosemide, because she is breathing fast || Fast breathing has many reasons, and taking water from a person whose pressure is falling can empty her heart still further
+- Leave the pump alone and measure again in an hour || An hour is long at a pressure of 78, and the pattern is already clear after three steps
+
+# Empty and strong
+
+## Years of pressure thicken the wall | heart/emptyfist/0=Years of pressure
+A muscle that lifts a weight every day becomes thicker, and the heart is no exception. For 25 years her left ventricle has pushed against a high blood pressure, 100,000 times a day, and the wall between the two ventricles, the <b>septum</b>, now measures 17 mm, when up to 9 mm is usual in a woman. Its upper end bulges a little, just below the door to the aorta, and so the way out has become a narrow hallway.
+On an ordinary day nobody notices. In the town of Framingham, people with such a bulge did not die earlier than their neighbors [septumfram09]. Nobody has overlooked an illness here. She has carried a narrow spot that needed one very bad day.
+num: 52 of 3,562 | adults in Framingham had a thick upper septum when a routine ultrasound was made | The odds were 2.6 times as high with every ten years of age, and they rose with the systolic pressure | septumfram09
+num: 79 of 100 | parts of the blood left the heart with each beat in 21 older people, most of them women, whose high blood pressure had made the heart small, thick and strong | In healthy people of the same age it was 59 of 100. A small chamber that empties itself almost completely is the soil for what follows | smallheart85
+
+## Germs open her vessels | heart/emptyfist/1=Slack and leaking
+Two days ago bacteria multiplied in her dammed bile and went into the blood. Her own immune system answered with an alarm, and this alarm does two things to the vessels at the same time.
+- <b>The small arteries go slack.</b> The heart now pushes against almost nothing, so it can empty itself further than ever before.
+- <b>The finest vessels leak.</b> Water leaves the blood and sits in the tissues, and the veins bring back less.
+So the heart is filled less at the front and held back less at the end. In most people this is a problem of too little pressure. In her it is also a problem of shape, because a chamber with little in it has its walls close together.
+Two of her own tablets point in the same direction. Amlodipine opens the arteries, and hydrochlorothiazide takes out water through the kidneys. If she swallowed them on the two days with fever, they have helped the germs.
+
+## The chamber runs empty | heart/emptyfist/2=Almost empty
+Fever, pain and low pressure tell the sinus node to hurry, and her pulse climbs to 132. A heart fills only while it rests, and the faster it beats, the more of this rest is taken away.
+sum: Time for one beat at a pulse of 72 | 60 ÷ 72 = 0.83 seconds | More than half of it is rest, in which blood can come in
+sum: Time for one beat at a pulse of 132 | 60 ÷ 132 = 0.45 seconds | The squeeze itself needs about as long as before, so the time for filling is cut the most
+Little blood comes back, there is little time to let it in, and a thick wall is slow to give way. At the end of the filling her chamber holds so little that the septum and the mitral valve almost touch before the squeeze has even begun.
+
+## The pump goes up one step | heart/emptyfist/3=One step up
+Her pressure is low, so norepinephrine is running, and because this is not enough, epinephrine is added. This is an ordinary decision. Epinephrine turns on the <b>beta-1 receptors</b> of the heart, and each beat becomes harder and faster. When 330 people with septic shock received either epinephrine or a pair of other medicines, no clear difference in survival was found [catsepi07]. In a heart that is tired and well filled, a harder squeeze brings out more blood.
+Her heart is neither tired nor full. It already squeezes out nearly all it has, and now it does so more fiercely, with even less time to fill. You cannot wring more water out of a dry cloth by twisting harder.
+
+## The stream shuts the gate | heart/emptyfist/4=The gate is shut
+Now the last piece moves. In the narrow hallway below the aortic valve the blood has to hurry, and the bulge of the septum turns the stream toward the front leaflet of the <b>mitral valve</b>. The stream catches the leaflet from behind, pushes it forward, and presses it against the septum in the middle of the beat. The way out is shut by the heart's own door.
+sum: Pressure inside her left ventricle | 72 + 84 = 156 mmHg | The muscle works as hard as in a person with very high blood pressure
+sum: What arrives in her arm | 156 − 84 = 72 mmHg | The rest is used up in the gap, and it is called the outflow gradient
+While the leaflet is at the septum, it is missing at its own place. So a part of the blood runs back into the left atrium and dams up toward the lungs. This explains the 17 mmHg in front of a heart that is almost empty. In English the whole event is called systolic anterior motion, or SAM: during the squeeze, the leaflet moves to the front.
+
+>> From the first tablet to the closed gate | Put the chain in order | g4@heart:normal=A healthy heart, to compare
+
+## A circle that turns by itself | g6p=How her body reacts
+Her pressure falls, and everyone in the room reacts in the way they have learned. The pump goes up. The heart squeezes harder, the gate shuts earlier in the beat, and her pressure falls again. Every person in this circle does something sensible, and together they make her worse.
+There is only one place where you can step out of it, and that is the pump. Nobody can change the thick wall today, and the germs need hours. But the dose of a medicine can be changed within seconds.
+num: 47 of 218 | people with septic shock had a narrowing inside the left ventricle when their heart was looked at early | This is about one in five. Their chambers were small and squeezed out 82% of their blood | emptyhigh15
+num: 55 of 100 | of them died within 28 days, and without the narrowing it was 33 of 100 | This does not prove that the narrowing killed them, because sicker people are also emptier and receive more medicine | emptyhigh15
+num: 1.9 of 100 | people with septic shock had the full picture that she has, with the leaflet at the septum, a large leak and water in the lungs | It is rare enough to be forgotten, and frequent enough to be met every year in a busy unit | emptyvaso20
+
+? A 79-year-old man has a thick heart wall from high blood pressure. Two days after a hip operation he bleeds into his thigh, and his pressure falls. Which change would make the way out of his left ventricle WIDER? | Wide or narrow? | g1@heart:normal=A healthy heart, to compare
++ More blood in the chamber before each beat || Blood holds the walls and the leaflet apart. This is why replacing what he has lost helps him twice, once for the pressure and once for the shape of his heart
+- A faster pulse || With a faster pulse there is less time to fill, so the chamber becomes smaller and its walls come closer together
+- Arteries that are opened with a medicine || When the arteries give way, the heart empties further in each beat, and in the end nothing is left between the walls
+- A medicine that makes the muscle squeeze harder || A harder squeeze brings the walls together earlier and speeds up the stream
+
+? A 66-year-old woman in septic shock has a pressure of 150 mmHg inside her left ventricle and a systolic pressure of 80 in her arm. Where have the other 70 gone? | The missing pressure | g4@heart:normal=A healthy heart, to compare
++ In a narrow place between the chamber and the aorta || Blood that is forced through a gap loses pressure there. The difference has a name, the outflow gradient, and hers is 70 mmHg
+- Into her legs, because the germs have opened the vessels there || Slack vessels lower the pressure in the whole body, but then the heart would not have 150 inside. The loss happens before the blood reaches the aorta
+- Nowhere, because the cuff on the arm is simply wrong || A cuff can be wrong by a few points in shock, but not by 70, and a line in the artery would show the same
+- Into her lungs, which have drowned || Some blood may leak back toward the lungs, but pressure does not get lost there. What the arm is missing has been spent on the way out
+
+# The probe
+
+## Two minutes with the probe | g1=Her heart, 3D
+Nobody can feel a small chamber from outside, and a pressure line cannot show it either. An ultrasound probe can, at her bed and without moving her. You do not have to be a heart specialist to answer four plain questions.
+how: Is the left chamber full or empty? Hers is tiny, and at the end of the squeeze it is a slit ; How strongly does it squeeze? Hers squeezes so hard that the walls meet ; Is one wall thicker than the others? Her septum measures 17 mm ; What does the front leaflet do during the squeeze? Hers swings forward and touches the septum, and a jet runs back into the left atrium.
+If the first two answers are "empty" and "very strong" in a person whose pressure keeps falling, look at the leaflet twice. In a busy unit this picture is easily taken for good news, because a strong heart looks healthy. Here the strength is the problem.
+err: "The heart squeezes at 80%, so the heart is not the reason" | This number says which share of the blood leaves the chamber. It does not say how little there was to begin with | Always name two things, the share that leaves and the size of the chamber
+err: "She is hard to see through the ribs, so we leave it" | In a thin chest with fast breathing the first window is often poor | Try the window below the breastbone, and if it stays dark, ask for a probe in the esophagus [emptybun26]
+
+## A curve like a dagger | heart/emptyfist/5=Dagger or dome
+With the same probe you can measure how fast the blood runs. It is the trick that you know from a passing ambulance: what comes toward you sounds higher, and the faster it comes, the higher it sounds. The machine draws this speed as a curve, and the shape of the curve tells you what kind of narrowing it is.
+- <b>A stiff aortic valve</b> is narrow from the first moment to the last, so its curve is round and has its peak early or in the middle.
+- <b>Her gap</b> is open at the start and closes during the beat, so the speed rises slowly and then shoots up late. The curve looks like a dagger.
+sum: From speed to pressure | 4 × 4.6 × 4.6 = about 84 mmHg | The rule is four times the speed in meters a second, multiplied by itself. In a free way out the blood runs at about 1 meter a second, and this gives only 4 mmHg
+num: 30 mmHg | and more is called an obstruction of the way out | Hers is almost three times as much. But the number belongs to this minute, because it changes with each dose and each liter | emptyrev16
+Write the time, the dose of each pump and the pressure beside every gradient. Without them nobody can compare the next one.
+
+## Five numbers that tempt you | g5=Her heart, 3D
+Each of her numbers, seen alone, calls for a treatment that is right in most people. Read the table slowly, since these are the five things that she would have received from a good team which did not know the picture.
+table: What you see | What it tempts you to do | What it would do in her
+row: 92% oxygen and fast breathing | Furosemide, to dry the lungs | The water comes from the leaking valve. A drier heart leaks more
+row: A cardiac index of 1.8 with 52% coming back | Dobutamine, for a weak pump | The pump is not weak. It would squeeze even harder
+row: 17 mmHg in front of the left heart | No more fluid | Her chamber is empty although the pressure in front of it is high
+row: A mean arterial pressure (MAP) of 53 | The next step of epinephrine | The gate shuts earlier
+row: A pulse of 132 | A beta blocker at once | Right in the end, but dangerous as long as she is empty
+warn: The same five numbers can come from a heart that is really weak, and then dobutamine may be right. The numbers cannot decide this. The picture can, and it costs two minutes.
+
+## Her 12 leads and her troponin | x:leads/dynlvoto-I-V5-V6=Her 12 leads
+Look at the green boxes, I, V5 and V6. The spikes are tall, because there is much muscle under them. After each spike the line slopes down and ends in a T wave that points down, which is the usual sign of a thick wall that is short of blood. Without an old EKG nobody can say whether this is from today. So call her family doctor for one.
+Her <b>troponin</b> is 180 ng/L (usual: below about 15 in women), and in a 74-year-old with changes like these someone will say "heart attack". Count what her muscle is going through. It works against 156 mmHg, it beats 132 times a minute, and its arteries are filled at a diastolic pressure of 44, in a resting phase that has almost disappeared. That is enough to harm muscle without a clot.
+err: "High troponin and a changed EKG, so give nitroglycerin and heparin" | Nitroglycerin opens the veins and arteries, and the chamber becomes emptier still. Heparin makes her bleed more easily, and tonight her bile duct has to be opened | Repeat the troponin and the EKG after the way out is open. If the changes stay, or one wall does not move, think of a clot again
+tip: The murmur, the dagger and the leaflet belong together. If you hear a new murmur in a person with fever and the leaflet does NOT touch the septum, look for germs on a valve.
+
+@alike When the pressure falls although the pump goes up | g1@heart:normal=A healthy heart, to compare
+dx: A way out that shuts itself | The pressure falls within minutes after every step up, and a harsh murmur is new | A small, strong chamber and a leaflet that is pushed against the septum
+dx: ! A heart weakened by the sepsis itself | The chamber is wide and moves slowly, and a harder squeeze helps | Poisons of the alarm and tired cell engines. It is found in 5 to 32 of 100 people with sepsis [sepsisheart25]
+dx: ! Bleeding | The hemoglobin falls, and a belly or a thigh becomes tight | The chamber is small and strong here too, so look for the blood and not only at the heart
+dx: ! Air under pressure beside a lung | One side of the chest is silent, often soon after a neck line or on a ventilator | The air presses on the big veins, and nothing reaches the heart
+dx: ! A clot in the lung | The neck veins are full, and the right side of the heart is wide | The left side is empty because nothing passes through the lungs
+dx: Adrenal glands that do not answer | Low sodium and low sugar, often after weeks of steroid tablets | Without cortisol the vessels hardly react to any pump
+dx: A fault in the line | The pressure jumps when the arm is moved or a bag is changed | The medicine comes in gusts or not at all
+settle: One ultrasound of the heart, and of both lungs with the same probe, separates most of these within five minutes. It is the first test in every shock that does not follow the rules.
+trap: A way out that shuts itself can hide behind each of the others, because bleeding, a clot and sepsis all empty the left chamber. Finding a bleeding does not mean that you may stop looking.
+
+? A 77-year-old woman is in septic shock. The ultrasound shows a tiny left ventricle that squeezes out 85% of its blood, and a leaflet that touches the septum. A colleague says: "The heart is excellent. It must be the vessels." What do you answer? | What a strong squeeze hides | g1@heart:normal=A healthy heart, to compare
++ "It is strong but empty, and the leaflet blocks the exit" || The share that leaves says nothing about the amount. An empty chamber with a leaflet at the septum sends little to the body, no matter how hard it works
+- "Right, 85% is better than normal, so we can forget the heart" || A share of 85% means that almost nothing is left in the chamber. From a tiny chamber even this share is very little blood
+- "85% is too high, so she must have a second infection inside the heart" || Germs in the heart damage valves or make the muscle weak. They do not make the chamber small and strong
+- "Then dobutamine will make an excellent heart even better" || Dobutamine makes the squeeze harder and the beat faster, and both push the leaflet into the way more often
+
+? A 70-year-old man has a murmur and a low pressure. His Doppler curve is round, its peak lies in the middle of the beat, and it stays the same after a liter of fluid. What is the most likely narrow place? | The shape of the curve | g4@heart:normal=A healthy heart, to compare
++ A stiff aortic valve that is narrow all the time || A stiff valve does not change within the beat or with the filling, so its curve is round and looks the same after the fluid
+- A leaflet that swings into the way out during the beat || Then the curve would rise slowly and shoot up late, and it would become smaller after a liter of fluid
+- A hole between the two ventricles || Through a hole the blood runs to the right side during the whole squeeze, and the probe finds it at another place
+- No narrow place at all, because the curve is round || A round curve can be very high. Its shape tells where the narrowing is, and its height tells how tight it is
+
+# Stop and fill
+
+## First, turn it off | g8=Her heart, 3D
+To take a pressure medicine away from a woman with a pressure of 72 feels wrong, and your hand will hesitate. But you have seen what it does in her. So you do not jump, you walk down quickly. Norepinephrine goes on running at the same rate, a colleague starts the first half liter of fluid, and you lower the epinephrine every few minutes until it is off.
+The body clears it fast. Half of it is gone in less than five minutes [epishocklab26], and if the picture is right, the pressure begins to rise <b>while the dose goes down</b>. This is the strongest proof you can get, and it is a treatment as well.
+Dobutamine and milrinone belong on the same list. Both make the heart squeeze harder, and milrinone stays in the blood for hours.
+how: Say aloud what you are about to do, and why, so that nobody turns the pump up again behind your back ; lower the rate in small steps and read the pressure after each ; keep the line free of fast flushes, because a rest of epinephrine in the tubing would reach her all at once ; when it is off, take the syringe out of the pump and write the time on the chart ; put a note on the screen: "No epinephrine, no dobutamine, no milrinone".
+err: "We cannot stop it while her pressure is 72" | You would be right in any other person. In her the medicine is the reason for the 72 | Lower it in steps and watch. If the pressure does not rise within 15 minutes, you have lost little, and you look for another cause
+
+## One liter, in two halves | heart/emptyfist/6=Off, and one liter in
+Fluid is the medicine that changes the shape of her heart. A fuller chamber holds the septum and the leaflet apart, as water in a balloon holds its walls apart. She receives 500 mL of a balanced solution in about 15 minutes, then the probe goes back on her chest, and after this look the second half follows.
+sum: What the guideline suggests | 30 × 58 = 1,740 mL | At least 30 mL for each kilogram in the first three hours of septic shock, adapted to the person [sscadult26]
+sum: Her gradient | 84 − 40 = 44 mmHg less | One medicine was stopped and water was given, and the gap is half as large
+sum: Blood with each beat now | 3,800 ÷ 114 = 33 mL | With the epinephrine running it was 21 mL
+Her pulse falls to 114, and her pressure rises to 90/54. In front of the right heart there are now 8 mmHg instead of 4. In front of the left heart the number goes DOWN, from 17 to 14, although a liter has gone in. This surprises everyone the first time. When the leaflet returns to its place, the valve leaks less, and less blood dams up behind it.
+num: 87 of 100 | people with this narrowing in septic shock pumped clearly more blood after fluid, and the narrowing became smaller by about half | So wet lungs in this picture are no reason to withhold it, as long as you look after each portion | emptyhigh15
+watch: Count her breaths and read the oxygen after each half. If the breaths rise and the gradient does not fall, stop the fluid, because then the water stays in her lungs.
+
+## Tighten the arteries, leave the heart alone | heart/emptyfist/7=Tighter arteries
+Her arteries are still slack, so she still needs a medicine that closes them. It should have no effect on the strength of the heart, and two medicines fit.
+- <b>Vasopressin</b> works through its own receptors on the arteries (V1). In septic shock it starts at 0.01 units a minute and goes up by 0.005 every 10 to 15 minutes, and above 0.07 there is little experience [vasolab26].
+- <b>Phenylephrine</b> works on the alpha receptors of the arteries and hardly touches the heart. It is often the fastest one to get, because it lies in every operating room.
+When the arteries tighten, the pressure in the aorta rises and holds against the stream. The blood leaves more slowly, and the leaflet is pushed less. <b>Norepinephrine</b> stays the first medicine in septic shock for everyone else. It has a small effect on the beta receptors too, and in her even this little can count. So it goes down as vasopressin goes up.
+num: 78 to 35 mmHg | was the fall of the gradient in ten people with septic shock and a closed way out, when vasopressin was added | They needed less than a third of the norepinephrine afterward, and their lungs took up oxygen better | emptyvaso20
+warn: Vasopressin can close the small arteries of the fingers, the skin and the bowel too far. Look at her fingertips and toes every hour, and take new belly pain seriously.
+
+## How much pressure is enough? | c:art/4=A line in the wrist artery
+An hour later her pressure is 108/66 and her pulse 102. Everyone is relieved, and nobody wants to touch anything. But the goal was not "as high as possible".
+sum: After the fluid | (90 + 2 × 54) ÷ 3 = 66 mmHg | The first goal was already reached here
+sum: With vasopressin | (108 + 2 × 66) ÷ 3 = 80 mmHg | This is more than she needs
+For people of 65 and older the guideline of 2026 suggests a mean arterial pressure (MAP) of 60 to 65 mmHg at the start [sscuse26]. More pressure is not free, because it has to be paid for with more medicine and colder fingers. So the vasopressin can go down a little, as long as the gradient stays low.
+Then look at the person. Press the tip of a finger firmly for ten seconds and let go. If the color is back within three seconds, blood is reaching the smallest vessels.
+num: 1,467 people | with early septic shock took part in a trial in which one half was treated by this fingertip test | They needed the support of machines and pressure medicines for a shorter time. The test costs nothing and can be repeated every hour | refillshock25
+
+## Slow her down, but only now | heart/emptyfist/8=Slower and gentler
+She is filled, and her arteries hold. The gradient is still about 30, and her pulse is 102. Now the beta blocker that would have been dangerous an hour ago becomes the right medicine. <b>Esmolol</b> lets the heart beat more slowly and squeeze more gently, and half of it is gone in nine minutes [esmlab25]. If you have made a mistake, you have made a short one.
+sum: Her first rate | 50 × 58 = 2,900 micrograms a minute | This is 2.9 mg a minute. In her the large first dose over one minute is left out, because her pressure has only just recovered
+Be honest about what is known. The guideline of 2026 advises <b>against</b> beta blockers as a treatment of septic shock [sscuse26]. They were tried to calm the pulse of people with open arteries, and this brought no benefit. In her esmolol does not treat the sepsis. It opens a shut gate, and the ultrasound shows at the bedside whether it does.
+num: 37 of 100 | died within 28 days when they received a beta blocker for a fast pulse in septic shock, and without it 25 of 100 | The trial was stopped early. So a fast pulse alone is never a reason for esmolol in septic shock | stressl23
+err: "Her pulse is 132, so esmolol first" | The pulse is fast because she is empty. If you slow an empty heart, her blood flow falls with each beat that you take away | The order is off, fill, tighten, slow
+
+## What each step has bought | g11p=Her numbers over time
+table: Step | Pulse and pressure | Each beat | Gradient
+row: At the start | 132, 72/44 | 21 mL | 84
+row: Epinephrine off, 1 liter in | 114, 90/54 | 33 mL | 40
+row: Vasopressin | 102, 108/66 | 42 mL | about 30
+row: Esmolol | 84, 116/66 | 56 mL | about 10
+Read the third column from top to bottom. Her pulse has become slower with each step, and still her body receives more blood, because every beat brings more than the pulse has lost.
+sum: At the end | 84 × 56 = 4.7 liters a minute | At the start it was 2.8 liters, with a heart that worked much harder
+Nothing in this table was done to make her heart stronger. All four steps gave it room, something to push against, and time.
+
+## What could shut it again | g9=Her heart, 3D
+The thick septum is still there, and the next hours are full of well-meant orders. Hang this list on her bed.
+- <b>Nitroglycerin and other medicines that open vessels.</b> Of 12 older people with small, strong hearts who received one, six had a severe fall of pressure, and one died [smallheart85].
+- <b>Furosemide</b>, when somebody hears her lungs and not her story.
+- <b>A balloon pump in the aorta.</b> It takes away exactly the pressure that holds the gate open.
+- <b>A breathing tube.</b> The sleeping medicine opens the vessels, and the machine keeps blood out of the chest. If she needs one, fill her first, have phenylephrine in your hand, and keep the pressure at the end of each breath (PEEP) low [emptybun26].
+- <b>Atrial fibrillation.</b> Without the push of the atria a stiff ventricle stays half empty. If her pressure falls with it, she needs an electric shock to bring the rhythm back, and not hours of waiting.
+watch: Listen for the murmur every hour, at the same place. If it becomes louder, her gate is closing again, and you will often hear it before the monitor shows it.
+
+? A 75-year-old woman in septic shock has a leaflet that touches the septum. Epinephrine has been stopped and she has received 500 mL. Her gradient has fallen from 90 to 62 mmHg, her breathing is unchanged, and the chamber is still small. What comes next? | The next half liter | g1@heart:normal=A healthy heart, to compare
++ The second 500 mL, and then another look || The gradient has fallen, she breathes as before, and there is still room in the chamber. All three speak for going on, and the look afterward tells you when to stop
+- Furosemide, before the water reaches her lungs || Her breathing has not become worse, and the chamber is still small. Taking water out would undo what has just been gained
+- Dobutamine, now that there is something to pump || The narrow place is still there. A harder squeeze would close it again
+- Nothing more, since a gradient of 62 is harmless || From 30 mmHg on it is called an obstruction, and 62 still takes much of the pressure that she needs
+
+? A 72-year-old man has the same picture after a bowel operation. He has been filled, and his pressure is 84/46. Which medicine raises his pressure without making his heart squeeze harder? | Arteries, not the heart | g3@heart:normal=A healthy heart, to compare
++ Vasopressin || It closes the arteries through receptors of its own and leaves the strength of the heart alone. The higher pressure in the aorta also holds against the stream
+- Dobutamine || Its main effect is a harder squeeze, and it even opens some arteries. Both would shut his way out
+- Milrinone || It makes the heart squeeze harder and opens the arteries, and its effect lasts for hours
+- Epinephrine || It tightens arteries at higher doses, but it always drives the heart as well, and this is what he must be spared
+
+? A 69-year-old man with septic shock has a pulse of 124. His heart is of normal thickness and moves normally on the ultrasound, and there is no gradient. Someone suggests esmolol "to calm the heart". What do you answer? | Not for everyone | g5@heart:normal=A healthy heart, to compare
++ "No, his fast pulse is an answer to the shock" || The pulse makes up for the small flow. Without a shut way out there is nothing that a beta blocker could open, and the guideline of 2026 advises against it in septic shock
+- "Yes, every fast pulse in septic shock should be slowed" || This was tested, and the trial was stopped because there was no benefit and a hint of harm
+- "Yes, but only with the large first dose" || The large first dose lowers the pressure at once. In shock this is the last thing he needs
+- "No, because esmolol lasts for two days" || It is the shortest of all beta blockers, and half of it is gone in nine minutes. The reason against it is another one
+
+# The source
+
+## A stone behind the fever | digestive/gallstone/3=A stone in the duct (example)
+Her heart is out of danger for now, but germs still run into her blood. Everything that was done at the pumps buys time for one thing, and this is to let the infected bile out.
+The ultrasound of her belly shows stones, a swollen gallbladder and a <b>wide bile duct</b>. Together with the bilirubin of 4.2 mg/dL it means that a stone most likely sits in the main duct, as in the picture. Bile that cannot leave is a warm broth for bacteria, and the pressure behind the stone pushes them into the blood.
+Two names describe this. An infected gallbladder is called <b>cholecystitis</b>, and infected bile ducts are called <b>cholangitis</b>. She has signs of both. In the Tokyo Guidelines an infection of this kind that makes the circulation fail is the severest of three grades, and it has to be drained as soon as the circulation allows it [bileflow18].
+num: about 200,000 | people in the United States have an inflamed gallbladder each year | In most of them a stone blocks the exit, and most never come near intensive care | gallrev22
+
+## Blood first, then the antibiotic | vascular/sepsis-endo/1=Germs in the blood (example)
+Two blood cultures from two places come first, because after the first dose the germs may no longer grow in the bottle. But the cultures may not delay the dose. In septic shock the antibiotic should run within one hour after somebody has thought of it [sscadult26].
+num: 4 of 100 | was the rise in the odds of dying with each hour that the antibiotic came later, in 49,331 people with sepsis | It sounds small, but six hours of waiting add up | abxhour17
+A usual choice for germs from the bile is <b>piperacillin with tazobactam</b>. Its dose depends on the kidneys, and hers have suffered, since her creatinine is 1.7 mg/dL (usual for a woman: up to 1.1). Work out how much blood they still clean.
+sum: Age and weight | (140 − 74) × 58 = 3,828 | The older and lighter a person is, the less they clean
+sum: Divided by 72 times the creatinine | 3,828 ÷ (72 × 1.7) = 31 | For a man this would be the result
+sum: For a woman | 31 × 0.85 = 27 mL a minute | Between 20 and 40 the label gives 2.25 g every six hours instead of 3.375 g [piptazlab26]
+err: "Her kidneys are weak, so we start with the small dose" | In the first day of a shock the medicine spreads into much more water than usual, and a low level helps the germs | Give the first dose in full. Reduce the later ones, and work it out anew each day, because her kidneys may recover within two days
+
+## A way out past the stone | heart/emptyfist/9=A stent past the stone
+How do you let bile out when a stone sits in front of the exit? A doctor leads a long, flexible camera through her mouth and stomach to the small opening where the bile enters the bowel. A wire slips past the stone, and a short plastic tube follows over it. This tube is called a <b>stent</b>. Cloudy bile shoots into the bowel, and the pressure behind the stone is gone. The whole way is called ERCP, which is short for endoscopic retrograde cholangiopancreatography.
+Tonight the stone itself may stay where it is. To take it out needs more time and a cut in the opening, and that bleeds easily while her blood clots badly. The stent only has to do one thing, namely to open the way.
+num: 3.4 | times the odds of dying when the bile was let out later than 12 hours after the shock began | 260 people with septic shock from infected bile ducts. Those who lived had their drainage after about 9 hours, and those who died after 22 | bileshock16
+num: 10 and 32 of 100 | died in the hospital after a drainage through the camera, and after an operation | 82 people with severely infected bile ducts. This is why nobody cuts first | bilelai92
+how: Before: pressure, pulse and gradient are steady, and platelets and clotting are known ; The anesthesia team hears of the gate first, because propofol opens the vessels and lowers the pressure: small doses, vasopressin running, phenylephrine drawn up ; During: one person looks only at the pressure and the murmur ; After: bile goes to the laboratory, so that the antibiotic can be narrowed.
+watch: In the first hour afterward more germs can reach the blood, and the pressure may dip once more. Keep the vasopressin running and the fluid ready, and leave the epinephrine in the cupboard.
+
+## Everything off, one by one | g10=Her heart, 3D
+Suppose that on the third day her temperature is normal, the lactate is below 2, and her bilirubin is falling. Now the pumps can go, and the order matters again. The gate must not lose its support before the vessels have found their own strength.
+how: Lower the norepinephrine first, until it is off ; then take the vasopressin down by 0.005 units a minute every hour ; look for the murmur after each step ; stop the esmolol last, when her pulse stays below 90 without it, or change it to a tablet.
+The label advises to begin with this slow way down after eight hours of steady pressure without the other medicines [vasolab26]. In the first hours after it has stopped, some people pass liters of thin urine, and the sodium climbs. So measure both.
+Then there are the liters that leaked into her tissues. In this phase the guideline suggests helping the water out [sscuse26]. In her this is done slowly, with a small dose and a look at the chamber, because furosemide in a hurry would take her back to the first day.
+
+## The stone goes first, the gallbladder later | digestive/gallstone/2=Inflamed, duct open (example)
+The stent has solved today's problem but not the cause. Two appointments follow.
+- <b>The stone in the duct</b> is taken out in a second ERCP, when her blood clots well again and no pump is running. The stent comes out on the same day.
+- <b>The gallbladder</b> is taken out through small cuts, because the next stone is waiting in it. This is best done before she goes home, as soon as her heart and her lungs are steady. If they need longer, it is done some weeks later [gallflow18].
+num: 57 of 100 | people had trouble with stones again when the operation was put off, and nobody when it was done in the same stay | 34 people with the severest grade of infected bile ducts. Nobody drew lots, and those who waited were often the sicker ones | bilestay26
+num: 15 or 29 of 100 | people over 65 had died two years later, 15 with and 29 without the operation | Those who were not operated on were often sicker from the start. Even so, age alone is no reason to leave it in | gallrev22
+
+## Her two tablets | x:mol/ncc-3=Her water tablet at work
+For 25 years she has taken amlodipine and hydrochlorothiazide, and for 25 years they were reasonable. Now you know a heart that does badly when its vessels are wide and its chamber is dry, and these two tablets do just that. Both stay off while she is in the hospital.
+What will she take at home? This depends on the next ultrasound, when she is well, drinks enough and has no fever.
+table: If the way out is | Then
+row: Free at rest and while she bears down | Both tablets may come back in small steps, if she pauses them on days with fever, vomiting or diarrhea
+row: Narrow while she bears down | A beta blocker, or verapamil, is the better choice, because both let the heart fill longer
+row: Narrow at rest | The same, and a heart specialist looks for an inherited cause
+Of nine older people with a small, strong heart who received a beta blocker or a medicine like verapamil, all nine felt better [smallheart85]. Nine is a small number, but it points the same way as everything you have seen in her.
+tip: Give her one rule that is easy to keep: "On a day when I have a fever or cannot drink, I call before I take my blood pressure tablets."
+
+## Was it only the high blood pressure? | g1p=What went wrong
+Her septum measures 17 mm. From 15 mm on, <b>hypertrophic cardiomyopathy</b>, the inherited kind, is possible as well [emptyrev16], if nothing else explains the thickness. In her 25 years of high pressure may explain it, and perhaps they do not explain all of it. The illness is not limited to the young.
+num: 1,110 people | with this illness were 75 or older in one clinic, and two of three were women | 72 of 100 also had high blood pressure, and their upper septum measured 17 mm on average. So the two can live in the same heart | oldthick21
+Three simple things help to decide, and none of them is urgent.
+- <b>Ask about her family.</b> Has anyone died young and suddenly, or carried a defibrillator?
+- <b>Treat the pressure well</b> and measure the wall again after six to twelve months. A wall that high pressure has built becomes thinner, and an inherited one does not.
+- <b>Take a picture with MRI</b> when she is well, if the question stays open.
+
+? A 76-year-old man has an infected gallbladder and a closed way out of his left ventricle. After fluid and vasopressin his pressure is 104/60, and his gradient is 15 mmHg. The ward asks whether the drain can wait until the morning, "because he is so much better". What do you say? | Time that was bought | g1@heart:normal=A healthy heart, to compare
++ "No, he is well enough now to have it done" || The circulation was treated so that the drain becomes possible. This is the calm hour for it, before the infection empties his vessels once more
+- "Yes, the antibiotic alone will clean the gallbladder" || An antibiotic hardly reaches bile that stands still behind a stone. Without a way out the germs keep coming
+- "Yes, a good pressure means that the infection is over" || The pressure is good because of fluid and a pump. The fever, the white cells and the full gallbladder are still there
+- "No, he should have his gallbladder removed tonight" || A large operation with anesthesia opens the vessels and shakes a heart that has just become calm. A drain under numb skin is the smaller step
+
+? A 78-year-old woman goes home after the same illness. At rest and while she bears down, the way out of her left ventricle is free. Her blood pressure is 158/84, and her septum is thick. What do you tell her about amlodipine, which she took for years? | The tablet at home | g5@heart:normal=A healthy heart, to compare
++ "Take it again, but pause it on fever days" || High pressure has made her wall thick, so it has to be treated. The tablet becomes a danger only when she is dry or has a fever, and a pause on those days takes this danger away
+- "Never take it again, it is poison for you" || Her way out is free even while she bears down, and a pressure of 158 thickens the wall further. Without a treatment the narrow spot would grow
+- "Take two of them, because 158 is an emergency" || A pressure of 158 without complaints is no emergency. It is lowered over weeks
+- "Take it only when you have a headache" || High pressure rarely causes a headache. A tablet that is taken only now and then protects neither the heart nor the brain
+
+# Remember
+
+## Tell it in one minute | g11=Her heart, 3D
+At seven in the evening the next team comes, and her pressure looks good. This is the dangerous moment, because the one thing they must not do is what every team does by reflex. So begin with it.
+"This is a 74-year-old woman with septic shock from a blocked, infected bile duct, and she must NOT receive epinephrine, dobutamine or milrinone. Her heart is small and thick, with a septum of 17 mm, and when it is empty or driven, a mitral leaflet shuts the way out. On epinephrine she had 72/44 with a gradient of 84. We stopped it, gave one liter, and added vasopressin and then esmolol. Now she has 116/66, a pulse of 84, a gradient of about 10, and no murmur. If her pressure falls, listen first, then give 250 mL and look with the probe. Phenylephrine lies ready at the bed. A stent lets the bile out, and the antibiotic is due at ten."
+tip: Say the forbidden medicines at the beginning and once more at the end. People remember the first and the last sentence of a handover best.
+
+## A card for the next anesthesia | g2=Her heart, 3D
+Soon she will be put to sleep for the operation on her gallbladder, and a doctor who does not know her will read "high blood pressure" and nothing else. The same three things can meet again then: an empty stomach since the evening, vessels that open with the sleeping medicine, and a low pressure that somebody treats with ephedrine or epinephrine.
+Give her a card for her wallet and write the same words into her record.
+how: My heart wall is thick, and in January 2027 the way out of my heart closed during an infection ; I need fluid before an anesthesia, and I should not be dry for long ; if my pressure falls, please use phenylephrine or vasopressin ; please avoid epinephrine, ephedrine and dobutamine, except for a severe allergic reaction or a cardiac arrest ; please call the people who did my last heart ultrasound.
+warn: In a severe allergic reaction or in a cardiac arrest she receives epinephrine like everyone else, because there it saves lives. The card is a warning and not a ban for ever.
+
+## Seven things to keep | g6=Her heart, 3D
+- If a pressure falls after each step up, suspect the medicine before you suspect the patient.
+- Little in front of the right heart and much in front of the left means that something is in the way or leaking between them.
+- A heart that empties itself almost completely may be a heart in need.
+- A new harsh murmur in a person with shock calls for an ultrasound within minutes.
+- The order is off, fill, tighten, slow. The same medicine can be wrong at ten o'clock and right at eleven.
+- Water in the lungs can come from a leaking valve in a person who is dry.
+- Whatever you do at the pumps, the germs must come out.
+
+? An 81-year-old woman in septic shock is on norepinephrine and epinephrine. At midnight you find a new harsh murmur, her hands are cool, and the last three steps of epinephrine brought her pressure from 90 down to 74. The ultrasound machine will be here in ten minutes. What can you already do? | The first ten minutes | g1@heart:normal=A healthy heart, to compare
++ Raise her legs, start 500 mL, and do not turn the pump up || All three steps help a heart whose way out has closed, they do little harm if something else is the reason, and the probe will soon tell you more
+- Nothing, because without a picture every step is a guess || The pattern and the murmur already say a lot, and there is a step that costs little and can be taken back at any time
+- Give a beta blocker, because her pulse is fast || She has not been filled yet, and nobody has seen her heart. If it is a weak heart, a beta blocker could stop it
+- Add dobutamine to support the heart || If her way out is closed, this is the worst choice of all. If her heart is weak, ten minutes will show it
+
+? A 73-year-old man had this illness last spring. Today he was stung by a bee, his whole skin is red, his throat is swelling, and his systolic pressure is 70 mmHg. His wife shows you a card that says "Avoid epinephrine". What do you do? | The card and the bee | g5@heart:normal=A healthy heart, to compare
++ Epinephrine into the thigh now, and plenty of fluid || In a severe allergic reaction it is the one medicine that opens the throat and closes the leaking vessels. The fluid protects his heart at the same time, and the card itself should name this exception
+- Follow the card and give only an antihistamine || An antihistamine helps against the itch. It opens no throat and raises no pressure, and he could die within minutes
+- Give vasopressin through the nose and wait || There is no such treatment for a severe allergic reaction, and waiting is what he cannot afford
+- Call the clinic that wrote the card first || A phone call takes longer than his airway can hold. Somebody else can call while he is treated
+
+## Where to go from here | g3=Her heart, 3D
+You have met a woman whose medicine was right for almost everyone and wrong for her, and you have seen that a probe, a stopped pump and a liter of water can do more than a fourth step.
+<a href="/heart/?case=dynlvoto" target="_blank" rel="noopener">Open her in the heart simulator</a>, give the three treatments one after the other, and listen to the murmur after each of them.
+The same gate shuts in other people for other reasons. In <a href="case.html?guide=heart:hcm" target="_blank" rel="noopener">a young basketball player</a> the thick wall is inherited, and in <a href="case.html?guide=heart:takotsubo" target="_blank" rel="noopener">a widow on the day of the funeral</a> the tip of the heart is stunned while the base squeezes on. If you compare the three, you will find that water, a slower pulse and a firm pressure help in all of them, and that the reason decides what comes afterward.
+
 === heart:lvnc | 45
 
 # The lost words
