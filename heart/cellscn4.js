@@ -2312,4 +2312,229 @@ S.push({id: 'devslime', sim: 'heart', lv: 'Cell', title: 'Slime on a pacemaker, 
       : n === 4 ? [['The ones swimming free are killed', g1], ['The ones in the slime survive', rd], ['108/60, the fever settles', g1], ['Antibiotics alone with the hardware in: it returns', am]]
       : [['Generator and both wires out', g1], ['A temporary wire from the right side of the neck', g1], ['70 a minute, 112/64', g1], ['A new device later, on the other side', wt]];
     G.readout(620, 262, 356, G.clean ? rows.slice(0, 3) : rows, 15); }});
+S.push({id: 'coldheart', sim: 'heart', lv: 'Cell', title: 'A heart in the cold, and the J wave', zin: 'myo-ap', zout: 'conduct',
+  kw: /hypotherm|osborn|J wave|cold.{0,20}(heart|exposure)|rewarm/i,
+  src: [['Accidental hypothermia: the stages, the slow heart and rewarming (NEJM 2012)', P('23150960')],
+    ['Cellular basis for the electrocardiographic J wave (Circulation 1996)', P('8548912')],
+    ['Cooling the outer layer deepens the notch (dog hearts, 2004)', P('15333091')],
+    ['Fatal accidental hypothermia and alcohol (1984)', P('6497949')],
+    ['Out-of-hospital treatment of accidental hypothermia, 2019 update', P('31740369')]],
+  steps: [{t: 'A cold night on a bench', d: '<b>What you see:</b> a man lying still in wet clothes in freezing rain. Heat leaves him four ways at once: into the cold air, into the wet bench, by the wind carrying warm air off his skin, and by water taking heat out of wet cloth far faster than dry cloth would.<br><b>Why he does not get up:</b> his blood alcohol is <b>210 mg/dL</b>. Alcohol keeps the small vessels of the skin open, so more warm blood runs where the heat is lost, and it keeps him asleep while it happens. That is why this is an illness of alcohol and homelessness more often than of mountains.<br><b>Where it starts:</b> <b>98.6 °F</b> falling through <b>95 °F</b>, which is where the word hypothermia begins.'},
+    {t: 'Shivering, and then none', d: '<b>What you see:</b> his muscles shivering. Shivering is the body making heat the only quick way it can, by working the muscles without moving the joints, and it can make several times the heat of a body at rest.<br><b>What it costs:</b> sugar. His glucose is <b>54 mg/dL</b>: hours of shivering on an empty stomach, with alcohol blocking the liver from making more.<br><b>Where it stops:</b> below about <b>86 °F</b> the shivering stops altogether. The muscles are too cold to work and the part of the brain that orders it has slowed down. After that he makes almost no heat of his own, and he can only get colder. A person found cold and <b>not</b> shivering is colder than one who is.'},
+    {t: 'One heart cell in the cold', d: '<b>What you see:</b> the wall of a single heart cell, with the gates that let sodium, calcium and potassium through. Every one of them opens and shuts more slowly in the cold, because they are proteins that bend to work, and bending is slower when it is cold.<br><b>What follows:</b> the sinus node fires more slowly, and every step of the wiring takes longer. His pulse has come down <b>90, then 60, then 38</b>. On the strip the <b>PR is 0.24 s</b>, the QRS is wide and the <b>QT is long</b>.<br><b>Leave it alone:</b> this slow beat is the right beat for that temperature. It is not a block to be paced or a rhythm to be pushed with atropine; it comes back as he warms.'},
+    {t: 'Where the J wave comes from', d: '<b>What you see:</b> the wall of the left ventricle, cut open, with the <b>outer layer</b> and the <b>inner layer</b> drawn separately, and the electrical beat of each one beside it.<br><b>The difference:</b> the outer layer has more of a particular potassium gate that snaps open the instant the cell fires, so its beat has a deep <b>notch</b> just after the spike. The inner layer has fewer of them and almost no notch. The cold makes that notch deeper.<br><b>What the EKG draws:</b> the EKG does not draw either one. It draws the <b>difference between them</b>, and for the moment of that notch the difference is a hump right after the QRS: the <b>J wave</b>, also called the <b>Osborn wave</b>. It is tallest in V3 to V6 and the inferior leads, and it grows as the temperature falls.'},
+    {t: 'Why he is moved gently', d: '<b>What you see:</b> cells that have recovered beside cells that are still asleep. At this temperature they no longer recover together, and the difference between neighbors is wide.<br><b>Why that matters:</b> a wave arriving in a patchy muscle can be stopped in one direction and let through in another, and a wave like that can turn and <b>run in circles</b>, which is ventricular fibrillation. At this temperature it is very hard to stop: the drugs work poorly and a shock often will not hold until the core is warmer.<br><b>What sets it off:</b> a jolt. Rough lifting, a hard bump, sitting him up quickly. That is the reason his wet clothes were cut away rather than pulled off and he is kept flat and still.<br><b>Being fair about the risk:</b> it has <b>not</b> happened to him. This is why he is handled the way he is.'},
+    {t: 'Warming him back', d: '<b>What you see:</b> a warm-air blanket over his chest and belly, and warmed fluid running in. Both put heat into the middle of him rather than the surface, which is the point.<br><b>How fast:</b> about <b>2 °F an hour</b>. As he warms, the small vessels of the skin, which alcohol had already relaxed, open further. The space inside his vessels grows, so warmed fluid goes in to fill it.<br><b>What comes back, in order:</b> the shivering can return, the pulse climbs, the intervals shorten and the J wave shrinks and disappears. At <b>96 °F</b> it is gone, he is at <b>76 a minute and 110/66</b>, and his glucose has been corrected.'}],
+  draw(G) { const c = G.ctx, T = G.TAU, D = this.D = this.D || {step: -1, at: 0};
+    if (D.step !== G.step) { D.step = G.step; D.at = G.t; } const since = G.t - D.at, n = G.step,
+      cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lp = (a, b, u) => a + (b - a) * u, beats = [], el = G.t - D.at,
+      sh = (a, b) => G.narrow ? b : a, CLD = '#9fd0ff', WRM = '#ffb03a';
+    G.bg(n === 5 ? '#1a1410' : '#0e141c', '#05060a');
+    const temp = n === 0 ? lp(98.6, 95, cl((since - .6) / 4)) : n === 1 ? lp(95, 86, cl((since - .6) / 4)) : n === 5 ? lp(83.1, 96, cl((since - .8) / 4.4)) : 83.1;
+    const tcol = () => { const X = 566, Y = t => 524 - (t - 80) / 26 * 424;   // the thermometer at the edge
+      c.fillStyle = 'rgba(8,14,20,.9)'; c.fillRect(X, Y(106), 30, 424); c.strokeStyle = 'rgba(159,179,194,.5)'; c.lineWidth = 1.4; c.strokeRect(X, Y(106), 30, 424);
+      const g2 = c.createLinearGradient(0, Y(106), 0, Y(80)); g2.addColorStop(0, '#ff8a6a'); g2.addColorStop(.5, '#ffd76a'); g2.addColorStop(1, CLD);
+      c.fillStyle = g2; c.fillRect(X + 6, Y(106), 18, 424);
+      for (const [t, lab] of [[98.6, '98.6'], [95, '95'], [86, '86']]) { c.strokeStyle = 'rgba(232,238,244,.5)'; c.lineWidth = 1.4;
+        c.beginPath(); c.moveTo(X - 8, Y(t)); c.lineTo(X + 30, Y(t)); c.stroke(); G.text(X - 12, Y(t) + 5, lab, {fs: 12, col: '#9fb3c2', al: 'right', raw: 1}); }
+      c.fillStyle = '#e8eef4'; c.beginPath(); c.moveTo(X - 2, Y(temp)); c.lineTo(X - 20, Y(temp) - 11); c.lineTo(X - 20, Y(temp) + 11); c.closePath(); c.fill();
+      G.text(X - 24, Y(temp) + 6, temp.toFixed(1) + ' °F', {fs: 15, col: '#e8eef4', al: 'right', raw: 1}); G.taken(X - 120, Y(106) - 8, 160, 440); };
+
+    if (n === 0) {   // ---- the bench in the freezing rain
+      c.fillStyle = '#161d26'; c.fillRect(0, 516, 610, 84);
+      for (let i = 0; i < 8; i++) { c.fillStyle = 'rgba(130,180,210,.10)';
+        c.beginPath(); c.ellipse((i * 97 + 40) % 600, 536 + (i % 3) * 20, 52, 10, 0, 0, T); c.fill(); }
+      for (let i = 0; i < 130; i++) { const u = (G.t * 1.15 + hash(i)) % 1, x = hash(i + 3) * 650 - 24;
+        c.strokeStyle = G.rgba(CLD, .3); c.lineWidth = 1.4; c.beginPath(); c.moveTo(x, u * 640 - 56); c.lineTo(x - 12, u * 640 - 12); c.stroke(); }
+      for (let i = 0; i < 16; i++) { const u = (G.t * 1.7 + hash(i * 7)) % 1; if (u > .45) continue;
+        c.strokeStyle = G.rgba(CLD, (.45 - u) * 1.3); c.lineWidth = 1.3;
+        c.beginPath(); c.arc(hash(i * 5) * 590 + 10, 524 + hash(i * 9) * 56, 3 + u * 34, Math.PI * 1.1, Math.PI * 1.9); c.stroke(); }
+      c.fillStyle = '#6b5440'; for (const y of [452, 478]) { c.beginPath(); c.roundRect(44, y, 440, 17, 4); c.fill();
+        c.strokeStyle = 'rgba(30,20,12,.5)'; c.lineWidth = 1.2; for (let i = 0; i < 9; i++) { c.beginPath(); c.moveTo(60 + i * 48, y + 3); c.lineTo(96 + i * 48, y + 14); c.stroke(); } }
+      c.fillStyle = '#3c3026'; c.fillRect(96, 486, 15, 72); c.fillRect(418, 486, 15, 72);
+      c.fillStyle = '#5c6f8e'; c.beginPath(); c.roundRect(156, 386, 214, 68, 28); c.fill();   // coat
+      c.strokeStyle = 'rgba(20,28,40,.45)'; c.lineWidth = 2.5;
+      for (let i = 0; i < 4; i++) { c.beginPath(); c.moveTo(196 + i * 44, 388); c.lineTo(188 + i * 44, 452); c.stroke(); }
+      c.strokeStyle = '#4a5c78'; c.lineWidth = 19; c.lineCap = 'round';   // an arm across the chest
+      c.beginPath(); c.moveTo(196, 404); c.lineTo(248, 432); c.lineTo(300, 426); c.stroke();
+      c.fillStyle = '#c89a82'; c.beginPath(); c.arc(308, 426, 11, 0, T); c.fill();
+      c.strokeStyle = '#46566f'; c.lineWidth = 27;   // legs, over the coat
+      c.beginPath(); c.moveTo(344, 418); c.lineTo(470, 414); c.stroke();
+      c.beginPath(); c.moveTo(344, 444); c.lineTo(466, 448); c.stroke();
+      c.fillStyle = '#20262f'; c.beginPath(); c.roundRect(466, 400, 36, 22, 8); c.fill(); c.beginPath(); c.roundRect(462, 438, 36, 22, 8); c.fill();
+      c.fillStyle = '#5a6b86'; c.beginPath(); c.moveTo(156, 390); c.lineTo(198, 384); c.lineTo(186, 422); c.closePath(); c.fill();
+      c.fillStyle = '#c89a82'; c.beginPath(); c.arc(138, 410, 33, 0, T); c.fill();
+      c.fillStyle = '#2b2420'; c.beginPath(); c.arc(138, 404, 33, Math.PI * .98, Math.PI * 2.04); c.fill();
+      c.fillStyle = '#8c6a56'; c.beginPath(); c.ellipse(126, 424, 5, 7, 0, 0, T); c.fill();
+      c.strokeStyle = 'rgba(180,220,245,.45)'; c.lineWidth = 4; c.beginPath(); c.moveTo(176, 390); c.lineTo(348, 388); c.stroke();
+      for (let i = 0; i < 5; i++) { const x = 182 + i * 44; c.strokeStyle = G.rgba(WRM, .4); c.lineWidth = 3;
+        c.beginPath(); for (let q = 0; q < 20; q++) c.lineTo(x + Math.sin(q * .55 + G.t * 2.2 + i) * 10, 382 - q * 6); c.stroke(); }
+      for (let i = 0; i < 7; i++) { const u = (G.t * .5 + i / 7) % 1; G.dot(196 + i * 36 + Math.sin(u * 5 + i) * 9, 380 - u * 150, 6, WRM, 7, (1 - u) * .75); }
+      for (let i = 0; i < 4; i++) { const u = (G.t * .7 + i / 4) % 1; c.strokeStyle = G.rgba('#cfe4f4', .3); c.lineWidth = 3;
+        c.beginPath(); c.moveTo(u * 660 - 70, 120 + i * 40); c.lineTo(u * 660 + 54, 116 + i * 40); c.stroke(); }
+      tcol();
+      G.label(292, 370, sh('Heat goes into the air, the wet bench and the wind', 'Heat leaves him four ways'), 270, 118, {fs: 14, col: WRM});
+      G.label(262, 524, sh('Alcohol keeps the skin vessels open, and keeps him asleep', 'Alcohol: 210 mg/dL'), 240, 576, {fs: 14, col: '#9be08a'});
+      G.label2(140, 410, 'Wet clothes carry the heat away fastest of all', 120, 178, {fs: 13, col: CLD});
+    } else if (n === 1) {   // ---- shivering, and the point where it stops
+      const shiv = temp > 86.4 ? 1 : temp > 85.4 ? (temp - 85.4) : 0, amp = shiv * 6;
+      c.fillStyle = 'rgba(236,224,198,.07)'; c.beginPath(); c.roundRect(26, 92, 502, 380, 56); c.fill();
+      c.strokeStyle = 'rgba(236,224,198,.45)'; c.lineWidth = 5; c.stroke();
+      for (let f = 0; f < 4; f++) { const y0 = 126 + f * 90, w = Math.sin(G.t * 24 + f * 1.7) * amp;
+        c.save(); c.translate(w, 0);
+        c.fillStyle = 'rgba(128,74,84,.3)'; c.beginPath(); c.roundRect(50, y0 - 14, 442, 76, 24); c.fill();
+        for (let i = 0; i < 3; i++) { const y = y0 + i * 24;
+          c.strokeStyle = G.mix('#9c4a54', '#e08078', .2 + shiv * .5); c.lineWidth = 20; c.lineCap = 'round';
+          c.beginPath(); c.moveTo(68, y); c.lineTo(474, y); c.stroke();
+          c.strokeStyle = 'rgba(38,12,16,.3)'; c.lineWidth = 2;
+          for (let s = 0; s < 35; s++) { const x = 74 + s * 11.5; c.beginPath(); c.moveTo(x, y - 9); c.lineTo(x, y + 9); c.stroke(); }
+          c.fillStyle = '#3c1a22'; c.beginPath(); c.ellipse(110 + ((i * 137 + f * 71) % 320), y - 7, 9, 4, 0, 0, T); c.fill(); }
+        c.restore();
+        if (f < 3) { const yy = y0 + 74; G.duct([[60, yy], [180, yy + 5], [320, yy - 4], [486, yy + 2]], 7, {wall: '#b4565e', lum: '#6a1018', wt: 1.5});
+          for (let i = 0; i < 3; i++) { const u = (G.t * .25 + i / 3 + f * .3) % 1; G.rbc(lp(64, 482, u), yy + Math.sin(u * 7 + f) * 4, 7, i + f * 3, '#8e1a22', .85); } } }
+      if (shiv > .1) for (let i = 0; i < 9; i++) { const u = (G.t * .6 + i / 9) % 1; G.dot(70 + i * 48, 92 - u * 74, 6, WRM, 6, (1 - u) * shiv); }
+      { const gl = lp(92, 54, cl((since - .6) / 4)), x = 54, y = 516, w = 330;
+        c.fillStyle = 'rgba(8,14,20,.85)'; c.fillRect(x, y, w, 22); c.fillStyle = gl < 70 ? '#ff7a6a' : '#5fe08a';
+        c.fillRect(x, y, w * cl((gl - 30) / 90), 22); c.strokeStyle = 'rgba(255,255,255,.4)'; c.lineWidth = 1.2; c.strokeRect(x, y, w, 22);
+        G.text(x, y - 9, 'SUGAR IN THE BLOOD', {fs: 12, col: '#9fb3c2', al: 'left', raw: 1});
+        G.text(x + w + 10, y + 18, Math.round(gl) + ' mg/dL', {fs: 16, col: gl < 70 ? '#ff7a6a' : '#5fe08a', al: 'left', raw: 1}); G.taken(x - 6, y - 24, w + 170, 54); }
+      tcol();
+      G.label(276, 198, shiv > .15 ? sh('Shivering: the muscles work without moving him', 'Shivering makes heat') : sh('Below 86 °F the shivering stops', 'No shivering below 86 °F'), 256, 58, {fs: 15, col: shiv > .15 ? WRM : CLD});
+      if (shiv < .15) G.label(276, 378, sh('From here he makes almost no heat of his own', 'He makes no heat now'), 256, 584, {fs: 14, col: CLD});
+    } else if (n === 2) {   // ---- one heart cell, with gates that move slowly
+      c.fillStyle = '#3a2430'; c.beginPath(); c.roundRect(26, 132, 508, 250, 44); c.fill();
+      c.strokeStyle = '#e8c0a8'; c.lineWidth = 9; c.stroke();
+      c.strokeStyle = 'rgba(58,28,38,.9)'; c.lineWidth = 3; c.beginPath(); c.roundRect(31, 137, 498, 240, 40); c.stroke();
+      for (let b = 0; b < 3; b++) { const y = 172 + b * 68;
+        c.fillStyle = '#8e4450'; c.beginPath(); c.roundRect(58, y, 390, 38, 13); c.fill();
+        for (let s = 0; s < 27; s++) { const x = 64 + s * 14.2; c.fillStyle = s % 2 ? 'rgba(28,8,12,.45)' : 'rgba(255,198,188,.16)'; c.fillRect(x, y + 3, 6, 32); } }
+      for (let i = 0; i < 6; i++) { const x = 92 + (i % 3) * 140, y = 214 + Math.floor(i / 3) * 68;
+        c.fillStyle = '#c88a50'; c.beginPath(); c.ellipse(x, y, 20, 11, 0, 0, T); c.fill();
+        c.strokeStyle = '#7a4a20'; c.lineWidth = 1.6; for (let k = 0; k < 4; k++) { c.beginPath(); c.moveTo(x - 12 + k * 8, y - 8); c.lineTo(x - 8 + k * 8, y + 8); c.stroke(); } }
+      c.fillStyle = '#6a3a52'; c.beginPath(); c.ellipse(486, 256, 32, 48, 0, 0, T); c.fill();
+      c.strokeStyle = '#c890b0'; c.lineWidth = 3; c.stroke(); c.fillStyle = '#44203a'; c.beginPath(); c.arc(486, 248, 12, 0, T); c.fill();
+      c.strokeStyle = 'rgba(166,212,250,.34)'; c.lineWidth = 2.4;   // the calcium store, wrapped round the bands
+      for (let b = 0; b < 3; b++) { const y = 172 + b * 68; c.beginPath();
+        for (let s = 0; s <= 26; s++) c.lineTo(62 + s * 15, y + 19 + Math.sin(s * .9 + b) * 23); c.stroke(); }
+      const gate = (x, lab, col, per, ion) => { const u = ((G.t - D.at) / per) % 1, open = u < .34;
+        c.fillStyle = 'rgba(58,36,48,.95)'; c.fillRect(x - 12, 132, 24, 26);
+        c.save(); c.translate(x, 132); c.fillStyle = '#e8dcc4'; c.fillRect(-26, -13, 52, 36);
+        c.fillStyle = col; c.fillRect(-20, -7, 40, 24);
+        c.fillStyle = '#9b8a74'; const g = open ? 16 : 2.5; c.fillRect(-20, -7, 20 - g / 2, 24); c.fillRect(g / 2, -7, 20 - g / 2, 24); c.restore();
+        if (open) for (let i = 0; i < 3; i++) { const q = cl(u / .34 - i * .22); if (q <= 0) continue; G.ion(x, lp(152, 236, q), ion, col, 11); }
+        G.text(x, 104, lab, {fs: 13, col, raw: 1}); };
+      gate(118, 'Sodium', '#8fd0ff', 3.4, 'Na'); gate(276, 'Calcium', '#ffd76a', 4.6, 'Ca'); gate(430, 'Potassium', '#c89cff', 5.6, 'K');
+      G.screen(26, 402, 508, 150, u => { const q = (u * 1.4 + G.t * .1) % 1;
+        return q < .02 ? q / .02 : q < .72 ? .88 - q * .12 : q < .92 ? (.92 - q) / .2 * .8 : 0; }, 'One beat of this cell: long, and slow to end');
+      tcol();
+      G.label(276, 132, sh('Every gate opens and shuts more slowly in the cold', 'Every gate is slow in the cold'), 276, 60, {fs: 15, col: CLD});
+      G.label2(276, 210, 'The bands that shorten the cell', 180, 328, {fs: 13, col: '#ffd0c4'});
+      G.label2(182, 229, 'The calcium store', 130, 368, {fs: 13, col: '#bcd8f4'});
+    } else if (n === 3) {   // ---- where the J wave comes from
+      c.fillStyle = '#dcc488'; c.beginPath(); c.roundRect(38, 84, 154, 16, 5); c.fill();
+      const wg = c.createLinearGradient(0, 100, 0, 516); wg.addColorStop(0, '#d2707a'); wg.addColorStop(.48, '#b4505a'); wg.addColorStop(.52, '#9c3c48'); wg.addColorStop(1, '#8a3040');
+      c.fillStyle = wg; c.fillRect(38, 100, 154, 416);
+      c.save(); c.beginPath(); c.rect(38, 100, 154, 416); c.clip(); c.lineWidth = 5;
+      for (let i = 0; i < 24; i++) { c.strokeStyle = 'rgba(248,190,178,.16)'; c.beginPath();
+        c.moveTo(30, 96 + i * 18); c.lineTo(200, 96 + i * 18 + (i * 18 < 206 ? 12 : -12)); c.stroke(); } c.restore();
+      c.fillStyle = '#9c3c48'; for (let i = 0; i < 7; i++) { c.beginPath(); c.arc(50 + i * 24, 516, 13, Math.PI, 0); c.fill(); }
+      c.fillStyle = '#44060e'; c.fillRect(38, 516, 154, 62);
+      for (let i = 0; i < 5; i++) { const u = (G.t * .2 + i / 5) % 1; G.rbc(46 + u * 140, 532 + (i % 3) * 16, 9, i, '#8e1a22', .85); }
+      c.strokeStyle = '#e8eef4'; c.lineWidth = 2; c.setLineDash([6, 5]); c.beginPath(); c.moveTo(38, 306); c.lineTo(192, 306); c.stroke(); c.setLineDash([]);
+      G.text(115, 74, 'THE WALL, CUT', {fs: 12, col: '#9fb3c2', raw: 1});
+      G.text(115, 200, 'Outer', {fs: 16, col: '#ffe0d4', raw: 1}); G.text(115, 420, 'Inner', {fs: 16, col: '#ffe0d4', raw: 1});
+      G.text(115, 556, 'Blood', {fs: 13, col: '#ff9a8a', raw: 1});
+      const ap = (notch) => u => { const q = (u * 1.25 + G.t * .12) % 1;
+        if (q < .02) return q / .02; if (q < .07) return 1 - notch * (q - .02) / .05;
+        if (q < .12) return 1 - notch + notch * (q - .07) / .05 * .7; if (q < .62) return .92 - notch * .2 - q * .14;
+        if (q < .8) return (.8 - q) / .18 * .74; return 0; };
+      G.screen(214, 96, 380, 130, ap(.72), 'The outer layer: a deep notch');
+      G.screen(214, 240, 380, 130, ap(.06), 'The inner layer: almost none');
+      G.screen(214, 388, 380, 150, u => { const A = ap(.72)(u), B = ap(.06)(u); return (B - A) * 1.5 + .06; }, 'The difference, which is what the EKG draws', '#ffd76a');
+      G.label(404, 472, sh('That hump is the J wave, right behind the QRS', 'This hump is the J wave'), 380, 574, {fs: 15, col: '#ffd76a'});
+      G.label2(115, 160, 'The outer layer has more of the fast potassium gate', 330, 54, {fs: 13, col: '#ffd0c4'});
+    } else if (n === 4) {   // ---- ready cells beside sleeping cells, and the circle a wave can make
+      const CX = 300, CY = 312, R = 122, hd = (G.t * 1.3) % T;
+      for (let r = 0; r < 7; r++) for (let q = 0; q < 5; q++) { const i = r * 5 + q, x = 64 + q * 106 + (r % 2) * 26, y = 126 + r * 62,
+          far = Math.hypot(x - CX, y - CY), rd = far > R - 42 && far < R + 42 ? true : hash(i * 3 + 1) > .42;
+        c.save(); c.translate(x, y); c.rotate(Math.sin(i * 2.3) * .05);
+        c.fillStyle = rd ? '#e08a92' : '#56262f'; c.beginPath(); c.roundRect(-44, -20, 88, 40, 13); c.fill();
+        for (let s = 0; s < 8; s++) { c.fillStyle = rd ? 'rgba(92,20,30,.3)' : 'rgba(18,6,10,.45)'; c.fillRect(-38 + s * 10, -15, 4, 30); }
+        c.strokeStyle = rd ? '#ffd0c4' : '#38141e'; c.lineWidth = 3; c.lineCap = 'butt';
+        c.beginPath(); c.moveTo(44, -20); c.lineTo(37, -8); c.lineTo(45, 3); c.lineTo(39, 20); c.stroke();
+        if (rd) { c.strokeStyle = G.rgba('#ffd76a', .25 + .28 * Math.sin(G.t * 2.6 + i)); c.lineWidth = 2.5;
+          c.beginPath(); c.roundRect(-46, -22, 92, 44, 14); c.stroke(); }
+        else { c.strokeStyle = 'rgba(160,180,200,.5)'; c.lineWidth = 2.6; c.beginPath();
+          c.moveTo(-10, -10); c.lineTo(10, 10); c.moveTo(10, -10); c.lineTo(-10, 10); c.stroke(); }
+        c.restore(); }
+      c.strokeStyle = 'rgba(255,215,106,.3)'; c.lineWidth = 3; c.setLineDash([9, 8]); c.beginPath(); c.arc(CX, CY, R, 0, T); c.stroke(); c.setLineDash([]);
+      c.lineCap = 'round';
+      for (let k = 0; k < 16; k++) { c.strokeStyle = G.rgba('#ffd76a', .1 + .8 * (k / 15)); c.lineWidth = 5 + 9 * (k / 15);
+        c.beginPath(); c.arc(CX, CY, R, hd + 1.9 * k / 16, hd + 1.9 * (k + 1.2) / 16); c.stroke(); }
+      G.glow(CX + Math.cos(hd + 1.9) * R, CY + Math.sin(hd + 1.9) * R, 50, '#ffd76a', .55);
+      G.arrow(CX + Math.cos(hd + 1.75) * R, CY + Math.sin(hd + 1.75) * R, CX + Math.cos(hd + 2.1) * R, CY + Math.sin(hd + 2.1) * R, '#ffd76a', 4);
+      G.text(300, 76, sh('Cells ready to fire beside cells still asleep', 'Ready beside asleep'), {fs: 17, col: WRM, w: 520});
+      G.text(300, 560, sh('A jolt can let a wave turn and run in circles. It has not happened to him.', 'A jolt can start a circling wave. Not in him.'), {fs: 15, col: '#ff9a8a', w: 540});
+    } else {   // ---- warming him from the middle
+      c.fillStyle = '#2a3340'; c.beginPath(); c.roundRect(34, 336, 504, 36, 9); c.fill();
+      c.fillStyle = '#1d252f'; c.fillRect(74, 372, 14, 44); c.fillRect(472, 372, 14, 44);
+      c.strokeStyle = '#49586c'; c.lineWidth = 5; c.beginPath(); c.moveTo(56, 330); c.lineTo(56, 300); c.lineTo(150, 300); c.stroke();
+      c.strokeStyle = '#46566f'; c.lineWidth = 26; c.lineCap = 'round';
+      c.beginPath(); c.moveTo(392, 300); c.lineTo(512, 298); c.stroke();
+      c.fillStyle = '#5c6f8e'; c.beginPath(); c.roundRect(142, 272, 258, 60, 26); c.fill();
+      c.strokeStyle = '#4a5c78'; c.lineWidth = 19; c.beginPath(); c.moveTo(210, 322); c.lineTo(320, 342); c.lineTo(392, 348); c.stroke();
+      c.fillStyle = '#c89a82'; c.beginPath(); c.arc(408, 350, 12, 0, T); c.fill();
+      c.beginPath(); c.arc(102, 296, 33, 0, T); c.fill();
+      c.fillStyle = '#2b2420'; c.beginPath(); c.arc(102, 290, 33, Math.PI * .98, Math.PI * 2.04); c.fill();
+      c.fillStyle = '#8c6a56'; c.beginPath(); c.ellipse(90, 310, 5, 7, 0, 0, T); c.fill();
+      { c.save(); c.fillStyle = 'rgba(255,176,58,.2)'; c.strokeStyle = WRM; c.lineWidth = 3;
+        c.beginPath(); c.roundRect(146, 228, 252, 94, 18); c.fill(); c.stroke();
+        for (let i = 0; i < 6; i++) { c.strokeStyle = G.rgba(WRM, .4); c.lineWidth = 2; c.beginPath();
+          c.moveTo(154 + i * 47, 230); c.lineTo(154 + i * 47, 320); c.stroke(); } c.restore();
+        for (let i = 0; i < 9; i++) { const u = (G.t * .7 + i / 9) % 1; G.dot(160 + i * 28, lp(248, 312, u), 6, WRM, 6, 1 - u * .6); } }
+      { c.fillStyle = '#2a333f'; c.beginPath(); c.roundRect(26, 72, 100, 76, 12); c.fill();
+        c.strokeStyle = '#5b6b80'; c.lineWidth = 2; c.stroke(); G.glow(76, 110, 56, WRM, .18);
+        c.fillStyle = '#14191f'; c.beginPath(); c.roundRect(36, 82, 80, 42, 7); c.fill();
+        for (let k = 0; k < 5; k++) { const gy = 88 + k * 8;   // the heating coil behind the grille
+          c.strokeStyle = G.rgba('#ff8a4a', .55 + .35 * Math.sin(G.t * 2 + k)); c.lineWidth = 3;
+          c.beginPath(); c.moveTo(42, gy); c.lineTo(110, gy); c.stroke(); }
+        c.strokeStyle = 'rgba(20,26,32,.9)'; c.lineWidth = 3;
+        for (let k = 0; k < 9; k++) { c.beginPath(); c.moveTo(40 + k * 9, 82); c.lineTo(40 + k * 9, 124); c.stroke(); }
+        c.fillStyle = '#3a4554'; c.beginPath(); c.roundRect(36, 130, 48, 12, 4); c.fill();
+        for (let i = 0; i < 3; i++) { const u = (G.t * .9 + i / 3) % 1; G.dot(lp(120, 150, u), lp(120, 136, u), 5, WRM, 5, (1 - u) * .8); }
+        const HS = [[126, 126], [168, 160], [188, 206], [176, 248]]; G.duct(HS, 16, {wall: '#8e9aa8', lum: '#56606c', wt: 2});
+        c.strokeStyle = 'rgba(30,38,48,.5)'; c.lineWidth = 2;
+        for (let i = 1; i < 8; i++) { const Pp = G.along(HS, i / 8); c.beginPath(); c.arc(Pp[0], Pp[1], 8.5, 0, T); c.stroke(); }
+        G.text(92, 62, 'Warm air', {fs: 13, col: WRM, raw: 1}); }
+      { const BG = [[458, 136], [470, 200], [462, 262], [440, 314], [424, 344]];
+        c.fillStyle = 'rgba(255,184,160,.85)'; c.beginPath(); c.roundRect(434, 62, 46, 72, 9); c.fill();
+        c.strokeStyle = '#e8dcc4'; c.lineWidth = 2; c.stroke();
+        G.duct(BG, 7, {wall: '#dfe6ec', lum: '#8c939b', wt: 1.6});
+        for (let i = 0; i < 4; i++) { const u = (G.t * .4 + i / 4) % 1, Pp = G.along(BG, u); G.dot(Pp[0], Pp[1], 5, '#ffb8a0', 5, .9); }
+        G.text(457, 52, 'Warmed fluid', {fs: 13, col: '#ffb8a0', raw: 1}); }
+      { const w = lp(8, 22, cl((since - 1) / 4));
+        c.fillStyle = 'rgba(8,14,20,.85)'; c.beginPath(); c.roundRect(34, 428, 306, 112, 14); c.fill();
+        c.strokeStyle = 'rgba(159,179,194,.4)'; c.lineWidth = 1.4; c.stroke(); G.taken(28, 422, 318, 124);
+        G.text(187, 452, 'THE SKIN VESSELS, OPENING', {fs: 12, col: '#9fb3c2', w: 280});
+        for (const [yy, k] of [[486, 0], [518, 1]]) { G.duct([[52, yy], [148, yy + (k ? 7 : -5)], [244, yy], [322, yy + 3]], w, {wall: '#c06a70', lum: '#7a1a24', wt: 2});
+          for (let i = 0; i < 4; i++) { const u = (G.t * .3 + i / 4 + k * .2) % 1; G.rbc(lp(56, 318, u), yy + Math.sin(u * 6) * 4, 8, i + k * 3, '#8e1a22', .8); } } }
+      tcol();
+      G.label(272, 228, sh('Warm air over the chest and belly: about 2 °F an hour', 'Warm air: about 2 °F an hour'), 300, 166, {fs: 15, col: WRM});
+      G.label2(102, 296, 'Flat, still, and warmed from the middle', 126, 396, {fs: 13, col: '#cfdbe4'});
+    }
+    // ---------------------------------------------------------------- the strip
+    { const t0 = D.at, hr = n === 0 ? 90 : n === 1 ? 60 : n === 5 ? 76 : 38, per = 60 / hr, cold = n >= 2 && n <= 4;
+      for (let k = 0; k < 10; k++) { const tt = t0 + (Math.floor(el / per) - k) * per; if (tt <= 0) continue;
+        if (cold) { beats.push({t: tt, only: 1}); beats.push({t: tt + .24, j: 1, wide: 1}); } else beats.push({t: tt, p: 1}); }
+      G.ecg(620, 44, 356, 180, beats, n === 0 ? 'EKG: 90 a minute, he still shivers' : n === 1 ? 'EKG: 60 a minute, the shivering has stopped' :
+        n === 2 ? 'EKG: 38 a minute, PR 0.24 s, long QT' : n === 3 ? 'EKG: the J wave behind every QRS, V4' :
+        n === 4 ? 'EKG: 38 a minute, and easily upset' : 'EKG: 76 a minute, the J wave is gone'); }
+    const rows = n === 0 ? [['Found on a bench in freezing rain', wt], ['Wet clothes, wind, no shelter', am], ['Alcohol 210 mg/dL: he does not get up', am], ['98.6 down through 95 °F', wt]]
+      : n === 1 ? [['Shivering makes heat and burns sugar', wt], ['Glucose 54 mg/dL', rd], ['Below 86 °F the shivering stops', rd], ['After that he only gets colder', am]]
+      : n === 2 ? [['Core 83.1 °F, 38 a minute, 84/50', rd], ['PR 0.24 s, wide QRS, long QT', am], ['Every gate moves more slowly', wt], ['The slow beat is right for the temperature', wt]]
+      : n === 3 ? [['A J wave behind every QRS', am], ['Tallest in V3 to V6 and below', wt], ['The outer layer notches, the inner does not', wt], ['It grows as the temperature falls', am]]
+      : n === 4 ? [['Ready cells beside sleeping cells', am], ['A jolt can start a wave that circles', rd], ['Hard to stop until he is warmer', rd], ['It has not happened to him', wt]]
+      : [['Warm air over chest and belly', g1], ['About 2 °F an hour', g1], ['96 °F: the J wave is gone', g1], ['76 a minute, 110/66', g1]];
+    G.readout(620, 262, 356, G.clean ? rows.slice(0, 3) : rows, 15); }});
+
 })();

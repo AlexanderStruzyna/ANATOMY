@@ -342,7 +342,7 @@ export const SCEN = [
  mgmt:['Three sets of blood cultures before antibiotics, then empiric IV antibiotics (vancomycin plus coverage per local guidance)', 'Echo (TEE if needed); surgery for heart failure, uncontrolled infection or large mobile vegetations'],
  watch:['Left-sided vegetations embolize to the brain, kidneys and spleen']},
 
-{id:'hypothermia', g:'Electrolytes, drugs and pacing', title:'Severe hypothermia (Osborn waves)', rhythm:'sbrady', hr:38, vit:V({rr:7, hr:38, sbp:84, dbp:50, spo2:90, ci:1.8}), lead:'V4', mods:{jwave:true, longQT:true, pr:0.24}, view:'front',
+{id:'hypothermia', g:'Electrolytes, drugs and pacing', title:'Severe hypothermia (Osborn waves)', rhythm:'sbrady', hr:38, vit:V({rr:9, hr:38, sbp:84, dbp:50, spo2:90, ci:1.8}), lead:'V4', mods:{jwave:true, longQT:true, pr:0.24}, view:'front',
  sum:'Core temperature under 86 °F (30 °C) slows conduction: bradycardia, J (Osborn) waves, long intervals, and a heart prone to VF when handled.',
  find:['J waves at the end of the QRS, bradycardia, prolonged PR, QRS and QT', 'AF and VF risk rises as temperature falls'],
  mgmt:['Gentle handling, active rewarming (warm fluids, forced air, ECMO for arrest)', 'In arrest: CPR; defibrillation may fail below 86 °F (30 °C); "not dead until warm and dead"'], watch:['Rewarming shock and hyperkalemia'],
