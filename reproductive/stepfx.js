@@ -11,7 +11,7 @@
 //   {a:'spread',from:id, to:[ids], col}                 spread from one place to others (infection, cancer, blood)
 // Findings (overlays) also ease in and out between stages instead of jumping. Everything here is drawn on top of the
 // model (no depth test) so it is never hidden inside a cut organ, and it is cleared at every stage change.
-import * as C from './core.js?v=995';
+import * as C from './core.js?v=1112';
 const {S, THREE} = C;
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
@@ -26,11 +26,11 @@ function grp() {
   if (!G) { G = new THREE.Group(); G.name = 'stepfx'; G.renderOrder = 20; C.get().scene.add(G); }
   return G;
 }
-const bmat = (col, op = 0.95) => new THREE.MeshBasicMaterial({color:new THREE.Color(col), transparent:true, opacity:op, depthTest:false, depthWrite:false});
-function put(m, ro = 20) { m.renderOrder = ro; m.traverse(x => { x.renderOrder = ro; x.frustumCulled = false; }); grp().add(m); return m; }
+export const bmat = (col, op = 0.95) => new THREE.MeshBasicMaterial({color:new THREE.Color(col), transparent:true, opacity:op, depthTest:false, depthWrite:false});
+export function put(m, ro = 20) { m.renderOrder = ro; m.traverse(x => { x.renderOrder = ro; x.frustumCulled = false; }); grp().add(m); return m; }
 
 // ---------- where things are ----------
-function objFor(id) {
+export function objFor(id) {
   const pg = C.pregGroup();
   if (pg && pg.g.visible) { const o = {gravid:pg.wall, placenta:pg.plac, fetus:pg.fet, ucord:pg.cord, clot:pg.clot.visible ? pg.clot : null, cervix_lab:pg.ring}[id]; if (o) return o; }
   if (id === 'gravid' || id === 'cervix_lab') return S.byId[id === 'gravid' ? 'uterus' : 'cervix']?.mesh;
@@ -44,7 +44,7 @@ export function where(a) {
   const o = objFor(a); if (!o) return null;
   o.updateMatrixWorld(true); box.setFromObject(o); if (box.isEmpty()) return null; return box.getCenter(V());
 }
-function sizeOf(a) { const o = typeof a === 'string' ? objFor(a) : null; if (!o) return 2; box.setFromObject(o); const s = box.getSize(V()); return Math.max(0.6, Math.min(8, (s.x + s.y + s.z) / 3)); }
+export function sizeOf(a) { const o = typeof a === 'string' ? objFor(a) : null; if (!o) return 2; box.setFromObject(o); const s = box.getSize(V()); return Math.max(0.6, Math.min(8, (s.x + s.y + s.z) / 3)); }
 // entry points for instruments
 function entry(kind, to) {
   if (Array.isArray(kind) || kind?.isVector3) return where(kind);
@@ -61,8 +61,16 @@ function entry(kind, to) {
 }
 function linePts(k) { const L = S.lineK[k]; if (!L || !L.pts) return null; const r = C.get().root; return L.pts.map(p => r.localToWorld(V(...p))); }
 
+/** The named arteries that feed a part, the two that end nearest to it. */
+const ART = {F:['uta', 'ova', 'vga', 'ipa', 'pera', 'lta', 'itp', 'ra', 'umba'], M:['tsa', 'dpca', 'dpa', 'ivesa', 'ipa', 'pera', 'ra', 'lta']};
+export function feeders(id) {
+  const side = k => [k + '_L', k + '_R'].filter(x => S.lineK[x]); if (['gravid', 'placenta', 'fetus', 'ucord', 'clot', 'cervix_lab', 'uterus', 'endometrium', 'cervix'].includes(id)) return side('uta').concat(id === 'uterus' || id === 'gravid' ? side('ova') : []);
+  const T = where(id); if (!T) return []; const l = ART[S.sex === 'M' ? 'M' : 'F'].flatMap(side).map(k => [k, Math.min(...linePts(k).map(p => p.distanceTo(T)))]).sort((a, b) => a[1] - b[1]); return l.filter(([, d], i) => i < 2 && d < 9).map(x => x[0]);
+}
+export function drop(o) { grp().remove(o); }
+
 // ---------- captions pinned to the model ----------
-function lab(txt, col) {
+export function lab(txt, col) {
   if (!labHost) { labHost = document.createElement('div'); labHost.id = 'fxlab'; document.getElementById('stage')?.appendChild(labHost); }
   const el = document.createElement('div'); el.className = 'fxl'; el.style.borderColor = col || '#ffd166'; el.textContent = txt; labHost.appendChild(el); return el;
 }
@@ -71,10 +79,10 @@ let taken = [], takenT = -1, frameNo = 0;
 function obstacles() {
   if (takenT === frameNo) return taken; takenT = frameNo; taken = [];
   const hr = labHost.getBoundingClientRect();
-  for (const e of document.querySelectorAll('#look.on, #tlbar.on')) { if (e.style.display === 'none' || !e.offsetParent) continue; const r = e.getBoundingClientRect(); if (r.width && getComputedStyle(e).visibility !== 'hidden') taken.push([r.left - hr.left, r.top - hr.top, r.width, r.height]); }
+  for (const e of document.querySelectorAll('#look.on, #tlbar.on, #actcap.on')) { if (e.style.display === 'none' || !e.offsetParent) continue; const r = e.getBoundingClientRect(); if (r.width && getComputedStyle(e).visibility !== 'hidden') taken.push([r.left - hr.left, r.top - hr.top, r.width, r.height]); }
   return taken;
 }
-function placeLab(l, p, dy = 0) {
+export function placeLab(l, p, dy = 0) {
   const s = C.project(p); if (!s) { l.el.style.display = 'none'; return; }
   l.el.style.display = 'block'; const w = l.el.offsetWidth, h = l.el.offsetHeight;
   const W = labHost.clientWidth, H = labHost.clientHeight;
@@ -107,14 +115,14 @@ function toolMesh(kind, len) {
 }
 
 // ---------- act builders: each returns {tick(t, u), done()} ----------
-const B = {};
+export const B = {};
 B.glow = f => {
   const shells = [], col = new THREE.Color(f.col || COL.blood);
   for (const id of [].concat(f.on || [])) { const o = objFor(id); if (!o) continue;
-    o.traverse(x => { if (!x.isMesh || !x.geometry || x.userData.fxShell) return;
-      const m = new THREE.Mesh(x.geometry, new THREE.MeshBasicMaterial({color:col, transparent:true, opacity:0.0, depthWrite:false, blending:THREE.AdditiveBlending, polygonOffset:true, polygonOffsetFactor:-2, polygonOffsetUnits:-2}));
+    o.traverse(x => { if (!x.isMesh || !x.geometry || x.userData.fxShell || x.userData.isOut) return;
+      const m = new THREE.Mesh(x.geometry, new THREE.MeshBasicMaterial({color:col, transparent:true, opacity:0.0, depthWrite:false, polygonOffset:true, polygonOffsetFactor:-2, polygonOffsetUnits:-2}));
       m.userData.fxShell = 1; m.renderOrder = 6; x.add(m); shells.push(m); }); }
-  return {tick:t => { const a = (f.a ?? 0.32) * (0.55 + 0.45 * Math.sin(t * 3.2)); for (const m of shells) { m.material.opacity = a; m.visible = !!m.parent?.visible; } },
+  return {tick:(t, u = 1) => { const a = 0.65 * u * (f.v ?? 0.32) * (0.55 + 0.45 * Math.sin(t * 3.2)); for (const m of shells) { m.material.opacity = a; m.visible = !!m.parent?.visible; } },
     done:() => shells.forEach(m => { m.parent?.remove(m); m.material.dispose(); })};
 };
 B.flow = f => {
@@ -122,12 +130,12 @@ B.flow = f => {
   pts = (pts || []).filter(Boolean); if (pts.length < 2) return null;
   if (f.rev) pts.reverse();
   const curve = new THREE.CatmullRomCurve3(pts), len = curve.getLength(), n = f.n || Math.min(40, Math.max(10, Math.round(len * 1.4)));
-  const g = geo.bead ||= new THREE.SphereGeometry(1, 10, 8), m = bmat(f.col || COL.blood), mh = bmat(f.col || COL.blood, 0.35); mh.blending = THREE.AdditiveBlending;
-  const R = f.r || 0.2, beads = [];
-  for (let i = 0; i < n; i++) { const b = new THREE.Mesh(g, m), h = new THREE.Mesh(g, mh); b.scale.setScalar(R); h.scale.setScalar(2.2); b.add(h); b.userData.ph = i / n + Math.random() * 0.3 / n; beads.push(put(b)); }
-  const sp = (f.sp || 1) * 4 / Math.max(4, len);
-  return {tick:(t, u) => { for (const b of beads) { const k = (b.userData.ph + t * sp) % 1; curve.getPointAt(k, b.position); const fade = Math.min(1, k * 8, (1 - k) * 8) * u; b.scale.setScalar(R * (0.3 + 0.7 * fade)); } },
-    done:() => beads.forEach(b => grp().remove(b))};
+  // all drops of a stream are drawn in one go (a phone does not manage hundreds of single parts), and never look larger than a drop, also close by
+  const g = geo.bead ||= new THREE.SphereGeometry(1, 10, 8), a = new THREE.InstancedMesh(g, bmat(f.col || COL.blood), n), h = new THREE.InstancedMesh(g, bmat(f.col || COL.blood, 0.3), n); h.material.blending = THREE.AdditiveBlending; a.frustumCulled = h.frustumCulled = false; if (f.under) { a.material.depthTest = true; h.material.opacity = 0.1; } put(a); put(h);   // under: only seen where nothing lies in front
+  const ph = Array.from({length:n}, (_, i) => i / n + Math.random() * 0.3 / n), sp = (f.sp || 1) * 4 / Math.max(4, len), p = V(), M = new THREE.Matrix4();
+  return {tick:(t, u) => { const {camera, controls} = C.get(), R = Math.min(f.r || 0.2, camera.position.distanceTo(controls.target) * 0.0034);
+      for (let i = 0; i < n; i++) { const k = (ph[i] + t * sp) % 1, fade = Math.min(1, k * 8, (1 - k) * 8) * u, s = R * (0.3 + 0.7 * fade) * Math.min(1, u * 3) || 0.0001; curve.getPointAt(k, p); a.setMatrixAt(i, M.makeScale(s, s, s).setPosition(p)); h.setMatrixAt(i, M.makeScale(s * 1.9, s * 1.9, s * 1.9).setPosition(p)); } a.instanceMatrix.needsUpdate = h.instanceMatrix.needsUpdate = true; },
+    done:() => { for (const m of [a, h]) { grp().remove(m); m.material.dispose(); m.dispose(); } }};
 };
 B.arrow = f => {
   const P = where(f.at); if (!P) return null; const col = f.col || '#ffd166';
@@ -157,16 +165,15 @@ B.ring = f => {
 B.drug = f => {
   const T = where(f.to); if (!T) return null; const col = f.col || COL.drug, parts = [];
   // through the arteries: the uterine and ovarian arteries for the female pelvis, the testicular / penile / prostatic ones in men
-  const female = S.sex === 'F', route = female ? ['uta_L', 'uta_R', 'ova_L', 'ova_R'] : /FMA72|FMA182|rete|apptes|tvag|scrotum|cord/.test(f.to || '') ? ['tsa_L', 'tsa_R'] : /FMA196|FMA182|glans|penis/.test(f.to || '') ? ['dpca_L', 'dpca_R'] : ['ivesa_L', 'ivesa_R'];
-  const near = route.map(k => [k, linePts(k)]).filter(([, p]) => p).sort((a, b) => a[1][a[1].length - 1].distanceTo(T) - b[1][b[1].length - 1].distanceTo(T)).slice(0, 2);
+  const near = feeders(f.to).map(k => [k]);
   for (const [k] of near) { const fl = B.flow({line:k, col, n:12, r:0.17, sp:1.3}); if (fl) parts.push(fl); }
   // soaking in: specks drift inward and fade inside the target
-  const g = geo.bead ||= new THREE.SphereGeometry(1, 10, 8), m = bmat(col, 0.9), R = sizeOf(f.to) * 0.9 + 1, sp = [];
-  for (let i = 0; i < 26; i++) { const b = put(new THREE.Mesh(g, m.clone())); const d = V(Math.random() - 0.5, Math.random() - 0.5, Math.random() - 0.5).normalize(); b.userData = {d, ph:Math.random()}; sp.push(b); }
+  const R = sizeOf(f.to) * 0.9 + 1, n = 30, w = new THREE.InstancedMesh(geo.bead ||= new THREE.SphereGeometry(1, 10, 8), bmat(col, 0.85), n), M = new THREE.Matrix4(), p = V(); w.frustumCulled = false; put(w);
+  const sp = Array.from({length:n}, () => ({d:V(Math.random() - 0.5, Math.random() - 0.5, Math.random() - 0.5).normalize(), ph:Math.random()}));
   const l = f.txt ? {el:lab(f.txt, col)} : null;
-  return {tick:(t, u) => { for (const p of parts) p.tick(t, u); for (const b of sp) { const k = (b.userData.ph + t * 0.35) % 1; b.position.copy(T).addScaledVector(b.userData.d, R * (1 - k)); b.scale.setScalar(0.16 * u); b.material.opacity = 0.9 * Math.min(1, k * 4) * (1 - k * 0.6) * u; }
+  return {tick:(t, u) => { for (const q of parts) q.tick(t, u); sp.forEach((b, i) => { const k = (b.ph + t * 0.35) % 1, z = 0.17 * u * Math.min(1, k * 4, (1 - k) * 3) || 0.0001; p.copy(T).addScaledVector(b.d, R * (1 - k)); w.setMatrixAt(i, M.makeScale(z, z, z).setPosition(p)); }); w.instanceMatrix.needsUpdate = true;
       if (l) placeLab(l, T, 26); },
-    done:() => { parts.forEach(p => p.done()); sp.forEach(b => grp().remove(b)); l?.el.remove(); }};
+    done:() => { parts.forEach(q => q.done()); grp().remove(w); w.material.dispose(); w.dispose(); l?.el.remove(); }};
 };
 B.spread = f => {
   const from = where(f.from); if (!from) return null; const fl = [];
@@ -218,17 +225,35 @@ export function easeOverlays(fromK, toK) {
 }
 
 // ---------- run a stage ----------
+// The next scene takes over softly: an act that both scenes have simply goes on, a moved part travels from where it stands to where the next act
+// wants it (blends), and blood, germs and colors of the last scene fade away (leaving) instead of vanishing.
+const FADES = new Set(['gush', 'spiral', 'flow', 'bugs', 'wbc', 'cloud', 'feed', 'hue', 'glow']);
+let leaving = [], blends = [], bt0 = 0, heldNow = null;
+/** An act tells which parts it moves (acts3d.js: hold). */
+export function track(list) { heldNow?.push(...list); }
+const pose = o => ({p:o.position.clone(), q:o.quaternion.clone(), s:o.scale.clone()}), setPose = (o, x) => { o.position.copy(x.p); o.quaternion.copy(x.q); o.scale.copy(x.s); };
 export function play(fx) {
-  clear(); t0 = performance.now();
+  const now = performance.now();
   // one caption at a time keeps the view readable: the first act that has words keeps them
   let said = false; fx = (fx || []).map(f => { if (!f.txt) return f; if (said) { const g = {...f}; delete g.txt; return g; } said = true; return f; });
-  for (const f of fx || []) { try { const a = B[f.a]?.(f); if (a) acts.push(a); } catch (e) { console.warn('stepfx', f, e); } }
+  const keys = fx.map(f => JSON.stringify(f)), keep = acts.filter(x => keys.includes(x.key)), end = acts.filter(x => !keep.includes(x)), from = new Map();
+  for (const x of end) for (const o of x.held) if (o.visible) from.set(o, pose(o));
+  for (const b of blends) { if (!from.has(b.o)) from.set(b.o, pose(b.o)); if (!b.touched) setPose(b.o, b.base); }
+  for (const x of end) { if (FADES.has(x.f.a) && !x.f.txt) { x.out = now; leaving.push(x); } else try { x.a.done(); } catch (e) {} }
+  acts = []; const fresh = new Set();
+  fx.forEach((f, i) => { const old = keep.find(x => x.key === keys[i]); if (old) { if (!acts.includes(old)) acts.push(old); return; }
+    try { heldNow = []; const a = B[f.a]?.(f); if (a) { acts.push({a, f, key:keys[i], t0:now, held:heldNow}); for (const o of heldNow) { fresh.add(o); if (!from.has(o) && o.visible) from.set(o, pose(o)); } } } catch (e) { console.warn('stepfx', f, e); } heldNow = null; });
+  blends = [...from].map(([o, x]) => ({o, from:x, base:pose(o), touched:fresh.has(o)})); bt0 = now; t0 = now;
 }
-window.__stepfx = {where};
-export function clear() { for (const a of acts) try { a.done(); } catch (e) {} acts = []; if (labHost) labHost.innerHTML = ''; }
+/** The findings stand at their full size at once: an act is going to move them itself. */
+export function settle() { for (const g of grown) g.o.scale.copy(g.s1); grown = []; }
+window.__stepfx = {where, B};
+export function clear() { for (const b of blends) if (!b.touched) setPose(b.o, b.base); blends = []; for (const x of leaving.concat(acts)) try { x.a.done(); } catch (e) {} acts = []; leaving = []; if (labHost) labHost.innerHTML = ''; }
 export function active() { return acts.length > 0; }
 C.on('frame', () => {
-  frameNo++; const t = (performance.now() - t0) / 1000, u = ease(t / 0.8);
-  for (const a of acts) try { a.tick(t, u); } catch (e) {}
+  frameNo++; const now = performance.now(), t = (now - t0) / 1000;
+  for (const x of acts) { const s = (now - x.t0) / 1000; try { x.a.tick(s, ease(s / 0.8)); } catch (e) {} }
+  if (leaving.length) leaving = leaving.filter(x => { const k = 1 - (now - x.out) / 450; if (k > 0) { try { x.a.tick((now - x.t0) / 1000, k); } catch (e) {} return true; } try { x.a.done(); } catch (e) {} return false; });
+  if (blends.length) { const k = ease((now - bt0) / 800); for (const b of blends) { if (!b.touched) setPose(b.o, b.base); if (k < 1) { b.o.position.lerpVectors(b.from.p, b.o.position, k); b.o.quaternion.slerpQuaternions(b.from.q, b.o.quaternion, k); b.o.scale.lerpVectors(b.from.s, b.o.scale, k); } } if (k >= 1) blends = []; }
   if (grown.length) { const k = ease(t / 1.6); for (const g of grown) g.o.scale.lerpVectors(g.s0, g.s1, k); if (k >= 1) grown = []; }
 });

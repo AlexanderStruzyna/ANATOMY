@@ -7,6 +7,9 @@ window.GuideEye = (() => {
   // degrees round the spot, degrees up, distance: each one clearly different from the one before
   const SHOTS = [[0, 0, 1], [28, 6, .82], [-26, 9, .96], [10, -9, .64], [-14, 18, 1.2], [38, 2, .98], [-38, -3, .8], [4, 25, .74], [22, -8, 1.14], [-20, -5, .58]];
 
+  // for a body that lies cut open toward the viewer (reproductive): never so far round that the cut is seen from its edge, never so close that hands and tools leave the picture
+  const SOFT = [[0, 0, 1], [16, 5, .92], [-16, 7, 1.04], [8, -6, .86], [-10, 12, 1.1], [20, 2, 1]];
+
   /** The camera of a simulator as {t: the spot, r: distance, th: round, ph: down from the top}, or null when it stages every step itself (brain, surgery) or has no body (blood). */
   function camera(w, sim) {
     const X = w.__X3D, G = sim === 'senses' ? w.__sen?.S : sim === 'whole' ? w.__simAd?.stage : null, cam = G ? G.cam : X?.camera, ctl = G ? G.ctl : X?.controls;
@@ -50,15 +53,16 @@ window.GuideEye = (() => {
     }
     return {
       stop() { run++; key = null; last = null; },
-      async page(k, fresh) {
-        if (k === key && !fresh) return; key = k; const me = ++run; await wait(fresh ? 420 : 60);
+      async page(k, fresh, still) {
+        if (k === key && !fresh) return; key = k; const me = ++run;
+        if (still && fresh) { await frame(); await frame(); await frame(); } else await wait(fresh ? 420 : 60);
         for (let go = 0; go < 3 && me === run; go++) {
-          const v = await rest(me, 4500); if (!v) return;
+          const v = still && fresh ? E.get() : await rest(me, 4500); if (!v || me !== run) return;   // still: the camera is at its place at once, behind the last picture (case.js: swap)
           let b = last && alike(v, last.v) ? last.b : seen.find(x => alike(x.v, v)), n; if (b && last && b !== last.b && alike(v, last.v)) b = last.b;
           if (!b) { seen.push(b = { v, n: 0 }); }
           if (took[k]?.b === b) n = took[k].n; else { n = b.n++; took[k] = { b, n }; }
-          const [a, up, far] = SHOTS[n % SHOTS.length], to = { t: b.v.t, r: b.v.r * far, th: b.v.th + a * RAD, ph: Math.max(.3, Math.min(2.4, b.v.ph - up * RAD)) };
-          if (n && !(await travel(me, to, 2300))) continue;   // the simulator moved on by itself: look again where it stops
+          const [a, up, far] = still ? SOFT[n % SOFT.length] : SHOTS[n % SHOTS.length], to = { t: b.v.t, r: b.v.r * far, th: b.v.th + a * RAD, ph: Math.max(.3, Math.min(2.4, b.v.ph - up * RAD)) };
+          if (n && still && fresh) E.set(to); else if (n && !(await travel(me, to, 2300))) continue;   // the simulator moved on by itself: look again where it stops
           last = { v: n ? E.get() : v, b }; if (n) sway(me); return;
         }
       },
