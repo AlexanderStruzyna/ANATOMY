@@ -2060,3 +2060,17 @@ colchharm20 | Side effects of colchicine, 35 trials (Arthritis Res Ther 2020) | 
 colchstat22 | Statin and colchicine together (2022) | https://pubmed.ncbi.nlm.nih.gov/35175631/
 injuryview25 | Mini-review of the inflammation after an injury of the heart (2025) | https://pubmed.ncbi.nlm.nih.gov/39974595/
 innerfire26 | Sethi, the alarm inside the injured sac, a review (Front Immunol 2026) | https://pubmed.ncbi.nlm.nih.gov/42978947/
+cocained00 | Chest pain after cocaine, 250 people (Acad Emerg Med 2000) | https://pubmed.ncbi.nlm.nih.gov/10958126/
+cocspasm89 | Cocaine and the width of the heart arteries (N Engl J Med 1989) | https://pubmed.ncbi.nlm.nih.gov/2573838/
+cocplate93 | Cocaine activates human platelets (Circulation 1993) | https://pubmed.ncbi.nlm.nih.gov/7689042/
+cocclot91 | Heart attack after cocaine with normal arteries (Ann Intern Med 1991) | https://pubmed.ncbi.nlm.nih.gov/1929028/
+cocethyl93 | Cocaine and alcohol together (Psychopharmacology 1993) | https://pubmed.ncbi.nlm.nih.gov/7870932/
+cocsmoke94 | Cocaine, a cigarette, or both (N Engl J Med 1994) | https://pubmed.ncbi.nlm.nih.gov/8289850/
+cochour99 | The first hour after cocaine (Circulation 1999) | https://pubmed.ncbi.nlm.nih.gov/10351966/
+coctear14 | Cocaine and the torn aorta, IRAD register (Am J Med 2014) | https://pubmed.ncbi.nlm.nih.gov/24835037/
+toxupdate23 | AHA update on poisoning (Circulation 2023) | https://pubmed.ncbi.nlm.nih.gov/37721023/
+lorapain03 | Lorazepam with nitroglycerin, 27 people (Am J Emerg Med 2003) | https://pubmed.ncbi.nlm.nih.gov/12563578/
+cocbeta18 | Beta blockers after cocaine, five studies (Emerg Med J 2018) | https://pubmed.ncbi.nlm.nih.gov/29921621/
+stimguide24 | ASAM/AAAP guideline on stimulant use (J Addict Med 2024) | https://pubmed.ncbi.nlm.nih.gov/38669101/
+cocwatch03 | Watching for 9 to 12 hours after cocaine (N Engl J Med 2003) | https://pubmed.ncbi.nlm.nih.gov/12571258/
+cocdeath25 | Deaths with stimulants in the US, 1999 to 2023 (2025) | https://pubmed.ncbi.nlm.nih.gov/40509756/
