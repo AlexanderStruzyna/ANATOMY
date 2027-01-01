@@ -248,6 +248,9 @@ see: This large protein sits in the wall of a heart cell. When the signal arrive
 = cav-1~circle | Verapamil inside the calcium gate | You look into the gate. The labels name the places that hold verapamil.
 see: You look from above into the channel for calcium. The labels name the places that touch <b>verapamil</b>. It hangs in the middle of the channel, and less calcium gets through. The slow strip needs this calcium to pass the signal on. The fast wires use sodium, so they go on as before.
 
+= b1ar-0~hill | Epinephrine's receptor on the hill | A relative of epinephrine lies in the receptor of a heart cell. On the hill thousands of these seats are taken.
+see: This protein, the <b>beta-1 receptor</b>, sits in the wall of the heart cells. When your patient climbs, nerves and adrenal glands send norepinephrine and epinephrine, and they settle in this pocket. Each time the cell hears the same order: beat faster, squeeze harder. Both cost oxygen. In the picture a medicine that is closely related to epinephrine lies in the pocket. A beta blocker such as metoprolol fits into the same place and gives no order, which is why his pulse stays lower on the same hill.
+
 = b1ar-1~wake | Isoproterenol in the seat of epinephrine | You look into the receptor. The labeled places hold isoproterenol.
 see: You look through the wall of a heart cell into the <b>beta-1 receptor</b>. The labels name the places that hold isoproterenol, a relative of epinephrine. While it sits there, the cell gets the order: faster and stronger. The team uses it for some minutes to wake the spot that it is looking for. A few minutes after the drip has stopped, the effect is gone.
 
