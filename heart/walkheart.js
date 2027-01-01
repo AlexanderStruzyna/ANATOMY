@@ -149,7 +149,7 @@
     G.flow(Math.round(14 * (1 - blockF)) + (blockF < .95 ? 1 : 0), 4, u => [640 + u * 320, y + Math.sin(u * 30) * 30], .2 * (1 - blockF * .8), (x, yy, i) => G.rbc(x, yy, 13, i));
     if (k === 'demand') { G.bar(860, 120, 34, 140, .9, '#ff7a6a', 'Demand'); G.bar(800, 120, 34, 140, .4, '#5fd0ff', 'Supply'); }
     // muscle downstream turning pale
-    c.fillStyle = G.mix('#a03030', '#e0d0c0', blockF * .8); c.fillRect(720, 440, 240, 120); G.text(840, 500, art + ' territory muscle', {fs: 14, col: '#20101a', w: 700});
+    c.fillStyle = G.mix('#a03030', '#e0d0c0', blockF * .8); c.fillRect(706, 440, 254, 120); G.text(833, 486, art, {fs: 14, col: '#20101a', w: 700}); G.text(833, 510, 'territory muscle', {fs: 13, col: '#20101a', w: 700});
     const L = {rupture: 'Fibrous cap ruptures → platelets stick and activate → fibrin thrombus blocks the artery', stent: 'Stent thrombosis: platelets clot on the bare struts when antiplatelets stop', spasm: 'Coronary vasospasm: the artery wall itself squeezes shut', scad: 'Spontaneous dissection: blood splits the wall and the flap/hematoma closes the lumen', stenosis: 'Fixed narrowing: enough flow at rest, not enough with exercise', demand: 'Supply–demand mismatch (type 2 MI): no new clot, but low O₂ delivery or high demand', kawasaki: 'Vasculitis weakens the wall: coronary aneurysms that can clot'};
     if (G.lab) lbl(G, 500, y - r + 40, k === 'rupture' || k === 'stent' ? 'Lipid-rich plaque' : 'Lesion', 300, 120, G.k(.5, 1.5));
     G.title(p.title || art + ': ' + (L[k] || L.rupture));
