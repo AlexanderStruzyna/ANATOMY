@@ -860,7 +860,7 @@ dynlvoto:{who:'74-year-old woman, 5\'1", 128 lb (58 kg), retired seamstress, Vie
  hx:'High blood pressure for 25 years. No known heart disease. Amlodipine, hydrochlorothiazide.',
  ex:'Body surface 1.58 m². HR 132, BP 72/44, SpO2 92% on 4 L, RR 28, 102.4 °F. A harsh systolic murmur along the left border that was not there this morning. Flat neck veins. Tender gallbladder. Warm trunk, cool hands.',
  labs:'White count 22,000, lactate 4.1 rising to 6.8 mmol/L, bilirubin 4.2 mg/dL, creatinine 1.7 mg/dL, troponin I 180 ng/L.',
- img:'Echo: tiny, hyperdynamic left ventricle, 1.6 cm septum, leaflet touching the septum in systole, 84 mmHg outflow gradient, moderate mitral leak. Ultrasound: stones and a swollen gallbladder with a wide bile duct.'},
+ img:'Echo: tiny, hyperdynamic left ventricle, 1.6 cm septum, leaflet touching the septum in systole, 84 mmHg outflow gradient, moderate mitral leak. Ultrasound: stones in a swollen gallbladder, and a wide bile duct with a stone stuck at its lower end.'},
 cardiorenal:{who:'71-year-old woman, 5\'4", 212 lb (96 kg), retired school principal, Native American (Navajo)',
  story:'Admitted for swelling. After 3 days of furosemide 40 mg twice a day her weight is the same and the creatinine is up. The plan on the board says "dry, hold diuretic". She sleeps sitting in a chair.',
  hx:'Heart failure with an ejection fraction of 30%, AF, type 2 diabetes, chronic kidney disease stage 3a. Metoprolol succinate, apixaban, dapagliflozin, sacubitril-valsartan.',
