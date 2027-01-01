@@ -27,13 +27,13 @@ export const SCEN2 = [
  tx:[{label:'Transfuse red cells and stop the bleeding', set:{rhythm:'nsr', hr:88, st:null, vit:{rr:16, hr:88, sbp:118, dbp:70, cvp:7, ci:2.9, co:5.7, svr:1110, svo2:68}, vis:{inf:{lad:0.05, lcx:0.05}, kin:{lad:0.95, lcx:0.95}}}, note:'Three units of red cells: hemoglobin about 10 g/dL, 88 a minute, 118/70, output 5.7 L/min and an index of 2.9. The ischemia settles without a stent.'}]},
 
 {id:'hfpef', g:'Pericardium, valves and muscle', title:'Breathless on the stairs: heart failure with preserved ejection fraction', rhythm:'af', hr:104,
- vit:V({hr:104, sbp:162, dbp:88, spo2:94, cvp:12, pas:44, pad:22, paop:22, ci:2.6, svo2:62, rr:22}), lead:'V5',
+ vit:V({hr:104, sbp:162, dbp:88, spo2:94, cvp:12, pas:44, pad:22, paop:22, ci:2.6, co:5.3, svo2:62, rr:22}), lead:'V5',
  mods:{lvh:true}, vis:{qa:1, sept:0.5, dil:[0.08, 0, 0.18, 0]}, view:'4ch',
  sum:'A 79-year-old woman with obesity, hypertension and diabetes is breathless on exertion and has swollen ankles. The LV is thick and stiff with a normal EF; the left atrium is large; she is now in AF.',
  find:['EF 50% or more, LV hypertrophy, enlarged left atrium, raised E/e\' on echo, raised BNP', 'Exercise breathlessness; AF and hypertension often tip it into decompensation', 'Stiff ventricle: filling depends on time and on the atrial kick'],
  mgmt:['Diuretic for congestion; control BP and the heart rate in AF', 'SGLT2 inhibitor (empagliflozin or dapagliflozin) reduces heart failure hospitalization (EMPEROR-Preserved, DELIVER)', 'Weight loss; semaglutide improved symptoms in obesity-related HFpEF (STEP-HFpEF); finerenone helped in FINEARTS-HF'],
  watch:['Too much diuresis drops preload sharply in a stiff ventricle', 'Look for infiltrative causes (amyloid) when the wall is thick and the voltage is low'],
- tx:[{label:'Rate control and diuresis', set:{hr:78, vit:{pad:17, pas:34, rr:16, hr:78, sbp:136, dbp:78, spo2:97, cvp:8, paop:15, ci:2.8}}, note:'Slower rate gives the stiff ventricle time to fill; congestion settles.'}]},
+ tx:[{label:'Rate control and diuresis', set:{hr:78, vit:{pad:17, pas:34, rr:16, hr:78, sbp:136, dbp:78, spo2:97, cvp:8, paop:15, ci:2.8, co:5.75, svr:1240}}, note:'Slower rate gives the stiff ventricle time to fill; congestion settles.'}]},
 
 {id:'uremicperi', g:'Pericardium, valves and muscle', title:'Kidney failure with a pericardial rub: uremic pericarditis', rhythm:'nsr', hr:96,
  vit:V({rr:22, hr:96, sbp:142, dbp:84, cvp:12, svo2:66}), lead:'II', mods:{peakedT:1.7}, vis:{eff:0.5}, view:'front', layers:{peri:true},
