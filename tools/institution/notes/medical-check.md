@@ -244,3 +244,30 @@ No clinician has reviewed these pages. Points without a source that was read:
 - Ablation or pacemaker: the trials had 68, 37 and 100 people, and most of them were 62 to 64 years old. That the pacemaker fits him better is the judgment of the text.
 - Lithium, diltiazem and verapamil as causes, and a stool test or a blood count with apixaban, are not sourced or not mentioned.
 - Device settings: the reading of fibrillation while the device ignores the atria (mode switch) is not sourced. The 60 a minute is from DANPACE II.
+
+## heart:tavrchb (retired nun, 84, complete block the day after TAVR), PR 673, 2027-01-01
+No clinician has reviewed these pages. Points without a source that was read:
+- All usual ranges. Cardiac index, SvO2 and CVP come from the simulator. The oxygen sums use 1.34 mL per gram of hemoglobin and leave out the oxygen dissolved in the plasma.
+- The depth of her frame is not in her record ("deep"). The sums with a thin place of 5 mm and a frame at 3 or 6 mm are an example, and the page says so. "About 3 mm is a common goal" follows the figure text of PMC12789789.
+- That the tissue around the frame swells overnight and that a thick wall becomes thinner over months.
+- The advice to keep a way for a wire open for at least 24 hours with an old right bundle branch block: read in a comment that reports the 2020 ACC pathway (PMC11633038) and in the ACC key points through a web search, not in the pathway itself.
+- The pacemaker advice for an old right bundle branch block after a passing block: the ACC key points speak of a block during the procedure. The pages apply it to the first days as well.
+- The first ten minutes: the order of steps, the small dose against pain, atropine only while preparing.
+- The choice of the pacemaker: what the capsule can and cannot do, that her share of paced beats will be near 100%. Her record does not say which kind she receives.
+- Kidney function of about 41 mL/min/1.73 m² is calculated with CKD-EPI 2021 (creatinine 1.3, woman, 84).
+- The answers before she goes home (arm up to the shoulder, kneeling, two visits to the dentist a year, when to call 911), and the next ultrasound in about a month.
+- "In about half of the people the wiring comes back" stands on 112 people of whom 45 of 100 depended on the device at 30 days and 47 of 100 at one year. Another group (67 people) had 22 of 100 at one year. Both are on the pages.
+- The look-alike clues, except the blocked coronary artery.
+
+## heart:lyme (park ranger, 26, Lyme disease of the heart), PR 673, 2027-01-01
+- Usual ranges and the cardiac index (simulator) have no source of their own.
+- The tick as big as a poppy seed, the painless bite, and that most people never saw the tick: general knowledge.
+- Why the block changes within an hour (swelling, vagus nerve, heart rate) is an explanation, not a measurement.
+- The forehead test that separates a stroke from a weak nerve of the face, the care of the eye (drops, ointment, tape): general knowledge.
+- The table that compares the reaction after the first dose (Jarisch-Herxheimer) with an allergy: general knowledge, only the frequency has a source.
+- The first minutes with a shut gate follow the 2025 life support guideline. Ten years for each battery is a round number.
+- The borders of the walking test are the opinion of experts (Yeung and Baranchuk), not a proven rule.
+- Half an hour upright after doxycycline, no hiking alone at first, a photo of the tick, a month of looking at the spot: common advice.
+- Tiredness for months after Lyme disease: the text does not promise a cause or a treatment.
+- The pages of CDC and IDSA could be read only through a web search, not directly.
+- The look-alike clues are general knowledge.

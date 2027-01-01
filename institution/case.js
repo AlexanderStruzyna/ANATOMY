@@ -13,7 +13,7 @@
   const own = Object.hasOwn(window.SCHOOL_CASES, LESSON) ? window.SCHOOL_CASES[LESSON] : null, book = !own && window.CASE_LESSONS, page0 = book && Object.hasOwn(book, ASKED.get('guide') || '') ? book[ASKED.get('guide')] : null;
   const SKILL = own?.skill ? own : page0 ? { ...page0, skill: true, written: true, on: ASKED.get('guide'), name: 'Guided lesson' } : null;   // a skill lesson: written pages on one case of a simulator (skills.js), or a case with pages of its own (lessons/<simulator>/<case>.json)
   const GUIDE = /^([a-z-]+):([\w.-]+)$/.exec(SKILL ? SKILL.on : ASKED.get('guide') || '');
-  if (GUIDE) await Promise.all(['scenes.js?v=1081', 'know.js?v=1075', 'live.js?v=1031', 'eye.js?v=18', 'drive.js?v=806', 'guide.js?v=812', ...(SKILL ? ['hands.js?v=906', 'bench.js?v=17'] : [])].map(src => new Promise((onload, onerror) => document.head.append(Object.assign(document.createElement('script'), {src, onload, onerror}))))).catch(() => {});
+  if (GUIDE) await Promise.all(['scenes.js?v=1081', 'know.js?v=1083', 'live.js?v=1031', 'eye.js?v=18', 'drive.js?v=806', 'guide.js?v=812', ...(SKILL ? ['hands.js?v=906', 'bench.js?v=17'] : [])].map(src => new Promise((onload, onerror) => document.head.append(Object.assign(document.createElement('script'), {src, onload, onerror}))))).catch(() => {});
   const guided = GUIDE && window.GuideCase && window.GUIDE_SCENES && Object.hasOwn(window.GuideDrive?.HOW || {}, GUIDE[1]);
   let G = null, D = null;   // the simulator behind a guided lesson, and the pages of a skill lesson
   if (guided) {
@@ -240,9 +240,11 @@
 
   // ---------- the steps of a guided lesson ----------
   // the simulators' own words, with their bold and line breaks but none of their buttons or styles
+  const PHOTO = /^\.\.\/[\w-]+\/img\/[\w.-]+$/;   // only the simulators' own photos
   function rich(html, tag = 'div', props = {}) {
-    const d = new DOMParser().parseFromString(String(html ?? ''), 'text/html'); d.querySelectorAll('script,style,button,select,input,iframe,svg,canvas,img').forEach(x => x.remove());
-    for (const x of d.body.querySelectorAll('*')) for (const a of [...x.attributes]) if (!(x.tagName === 'A' && a.name === 'href' && /^https:/.test(a.value) || x.tagName === 'I' && a.name === 'data-at')) x.removeAttribute(a.name);
+    const d = new DOMParser().parseFromString(String(html ?? ''), 'text/html'); d.querySelectorAll('script,style,button,select,input,iframe,svg,canvas,img').forEach(x => { if (!(x.parentNode.tagName === 'FIGURE' && PHOTO.test(x.getAttribute('src') || ''))) x.remove(); });
+    for (const x of d.body.querySelectorAll('*')) for (const a of [...x.attributes]) if (!(x.tagName === 'A' && a.name === 'href' && /^https:/.test(a.value) || x.tagName === 'I' && a.name === 'data-at' || x.tagName === 'IMG' && /^(src|alt)$/.test(a.name))) x.removeAttribute(a.name);
+    for (const f of d.body.querySelectorAll('figure')) f.className = 'photo';   // a real photo with its credit (photo: line of a lesson)
     for (const a of d.body.querySelectorAll('a')) { a.target = '_blank'; a.rel = 'noopener'; }   // a source opens beside the lesson, not in its place
     return el(tag, props, ...d.body.childNodes);
   }
