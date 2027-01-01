@@ -1961,3 +1961,61 @@ babyfuel03 | Calories that babies with heart defects burn (2003) | https://pubme
 brainchd24 | Learning and development with a heart defect, AHA statement (2024) | https://pubmed.ncbi.nlm.nih.gov/38385268/
 oxytest18 | Oxygen test of newborns, 21 studies (2018) | https://pubmed.ncbi.nlm.nih.gov/29494750/
 alcaadult26 | 279 adults with this artery in 60 years (2026) | https://pubmed.ncbi.nlm.nih.gov/41201705/
+kawaaha24 | Kawasaki disease, American Heart Association update (2024) | https://pubmed.ncbi.nlm.nih.gov/39534969/
+kawaaha17 | Kawasaki disease, American Heart Association statement (2017) | https://pubmed.ncbi.nlm.nih.gov/28356445/
+kawaacr21 | Kawasaki disease, American College of Rheumatology guideline (2021) | https://pubmed.ncbi.nlm.nih.gov/35257501/
+kawatrial26 | Prednisolone for 103 children in Europe, KD-CAAP trial (2026) | https://pubmed.ncbi.nlm.nih.gov/42518942/
+kidcare21 | Infliximab or a second infusion, KIDCARE trial (2021) | https://pubmed.ncbi.nlm.nih.gov/34715057/
+kawaraise12 | Prednisolone for children at high risk in Japan, RAISE trial (2012) | https://pubmed.ncbi.nlm.nih.gov/22405251/
+kawasingle91 | One large infusion or four small ones, 549 children (1991) | https://pubmed.ncbi.nlm.nih.gov/1709446/
+kawafirst86 | Immune globulin with aspirin or aspirin alone (1986) | https://pubmed.ncbi.nlm.nih.gov/2426590/
+kawascore19 | Risk score for widened heart arteries in North America (2019) | https://pubmed.ncbi.nlm.nih.gov/31130036/
+kawabase17 | First ultrasound predicts later widening, 261 children (2017) | https://pubmed.ncbi.nlm.nih.gov/28566299/
+kawahawaii10 | Kawasaki disease by family origin in Hawaii (2010) | https://pubmed.ncbi.nlm.nih.gov/20845285/
+kawarate20 | Hospital stays for Kawasaki disease in the United States (2020) | https://pubmed.ncbi.nlm.nih.gov/33264213/
+kawaevent18 | Coronary events in 1,006 patients by size of the aneurysm (2018) | https://pubmed.ncbi.nlm.nih.gov/29507955/
+kawaregist20 | International registry, ten years after the aneurysm (2020) | https://pubmed.ncbi.nlm.nih.gov/32750313/
+kawaback16 | 500 American children with aneurysms, which ones went back (2016) | https://pubmed.ncbi.nlm.nih.gov/27633390/
+kawalong96 | 594 children followed for 10 to 21 years (1996) | https://pubmed.ncbi.nlm.nih.gov/8822996/
+kawawall12 | What happens in the wall of the artery, 41 examined hearts (2012) | https://pubmed.ncbi.nlm.nih.gov/22723916/
+kawalate22 | Late diagnosis and aneurysms in 556 children (2022) | https://pubmed.ncbi.nlm.nih.gov/35789141/
+kawasport23 | Sport after Kawasaki disease, survey of heart doctors (2023) | https://pubmed.ncbi.nlm.nih.gov/35953605/
+kawaapix23 | Apixaban for children with heart disease (2023) | https://pubmed.ncbi.nlm.nih.gov/38057072/
+kawaspirin24 | Low or high dose of aspirin, 68,495 children (2024) | https://pubmed.ncbi.nlm.nih.gov/39051299/
+kawaadd19 | More than one medicine at the start, 121 children (2019) | https://pubmed.ncbi.nlm.nih.gov/31048414/
+kawainfarct25 | 41 children with a heart attack after Kawasaki disease (2025) | https://pubmed.ncbi.nlm.nih.gov/39844490/
+kawaadult15 | Young adults with chest pain and old aneurysms (2015) | https://pubmed.ncbi.nlm.nih.gov/25555655/
+kawazscore20 | Two ways to work out a Z-score for heart arteries (2020) | https://pubmed.ncbi.nlm.nih.gov/33394108/
+kawamonth22 | Ultrasound after one month in 386 children (2022) | https://pubmed.ncbi.nlm.nih.gov/34798077/
+vaccinegap26 | CDC, time between antibody products and vaccines (2026) | https://www.cdc.gov/vaccines/hcp/imz-best-practices/timing-spacing-immunobiologics.html
+gammasd25 | US label of an immune globulin for the vein (2025) | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=bf8df9fd-bfdd-47c2-84d2-d91e50947bf6
+miscdef22 | How MIS-C after COVID-19 is defined in the United States (2022) | https://pubmed.ncbi.nlm.nih.gov/36508521/
+kawazsys22 | When is a heart artery too wide? Guidelines and Z-scores (2022) | https://pubmed.ncbi.nlm.nih.gov/34922423/
+veinaging18 | How a vein changes on the heart, review (2018) | https://pubmed.ncbi.nlm.nih.gov/29417051/
+mammary25 | Why the mammary artery stays clean, review (2025) | https://pubmed.ncbi.nlm.nih.gov/40943067/
+veinfail14 | 4,343 vein grafts after one year, PREVENT IV (2014) | https://pubmed.ncbi.nlm.nih.gov/25261549/
+artfifteen26 | One or two mammary arteries, 15 years (JAMA Cardiology 2026) | https://pubmed.ncbi.nlm.nih.gov/42684718/
+graftspasm16 | Cramp of bypass grafts, review (2016) | https://pubmed.ncbi.nlm.nih.gov/26588865/
+bleedhour17 | Bleeding in the first hours after heart surgery (2017) | https://pubmed.ncbi.nlm.nih.gov/27650660/
+trics17 | TRICS III, when to give blood in heart surgery (N Engl J Med 2017) | https://pubmed.ncbi.nlm.nih.gov/29130845/
+clotpress93 | Clots in the heart sac after surgery (1993) | https://pubmed.ncbi.nlm.nih.gov/8449199/
+teeicu01 | Ultrasound through the esophagus in unstable patients (2001) | https://pubmed.ncbi.nlm.nih.gov/11546719/
+vasoplegia21 | Wide vessels after heart surgery, review (2021) | https://pubmed.ncbi.nlm.nih.gov/34251716/
+vancs17 | VANCS, vasopressin or norepinephrine after heart surgery (2017) | https://pubmed.ncbi.nlm.nih.gov/27841822/
+stsarrest17 | Arrest after heart surgery, Society of Thoracic Surgeons (2017) | https://pubmed.ncbi.nlm.nih.gov/28122680/
+arrestrate19 | Arrest after heart surgery, review (2019) | https://pubmed.ncbi.nlm.nih.gov/30710033/
+warmair00 | Warm air after a bypass, 149 patients (2000) | https://pubmed.ncbi.nlm.nih.gov/10648308/
+fastsix25 | Early removal of the breathing tube, expert consensus (2024) | https://pubmed.ncbi.nlm.nih.gov/39545652/
+fastcard16 | Cochrane review of early extubation, 28 trials (2016) | https://pubmed.ncbi.nlm.nih.gov/27616189/
+aspcabg02 | Early aspirin after a bypass, 5,022 people (N Engl J Med 2002) | https://pubmed.ncbi.nlm.nih.gov/12397188/
+ticagraft26 | Ticagrelor or aspirin for bypass grafts, review of trials (2026) | https://pubmed.ncbi.nlm.nih.gov/41718996/
+glucocabg15 | GLUCO-CABG, two goals for the glucose (Diabetes Care 2015) | https://pubmed.ncbi.nlm.nih.gov/26180108/
+graftfail06 | Early angiogram after a bypass, 5,427 patients (2006) | https://pubmed.ncbi.nlm.nih.gov/16723243/
+wirepull23 | Removal of pacing wires, 18,453 patients (2023) | https://pubmed.ncbi.nlm.nih.gov/38033447/
+drainlong19 | How long the drains stay after heart surgery (2019) | https://pubmed.ncbi.nlm.nih.gov/30835565/
+sternloose26 | Loose or strict rules after a cut breastbone, 12 studies (2026) | https://pubmed.ncbi.nlm.nih.gov/41615834/
+sternart22 | Trouble with the breastbone, 3,102 patients (2023) | https://pubmed.ncbi.nlm.nih.gov/35063171/
+cbtcabg09 | Treating depression after a bypass (2009) | https://pubmed.ncbi.nlm.nih.gov/19349308/
+freedom19 | FREEDOM, long follow-up: bypass or stents in diabetes (2019) | https://pubmed.ncbi.nlm.nih.gov/30428398/
+backwork21 | Back to work after heart surgery, 45 studies (2022) | https://pubmed.ncbi.nlm.nih.gov/34057755/
+drivecabg07 | Driving after heart surgery, 74 patients (2007) | https://pubmed.ncbi.nlm.nih.gov/17461360/

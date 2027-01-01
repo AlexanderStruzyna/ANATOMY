@@ -4041,6 +4041,328 @@ how: "Ten weeks old, 4.9 kg, left heart artery from the lung artery, proven by u
 how: Drinking is the exercise test of a baby. Pale, wet and screaming at the bottle means heart until the opposite is shown ; Colic comes in the evening in a baby who grows, and it ends around the tenth week ; A deep Q wave in aVL with a T wave that points down belongs to an old man or to this artery ; A weak heart in a baby is not "a virus" before both heart arteries were seen at the aorta ; He was well at birth because the pressure in the lung artery was high, and he became ill when it fell ; Oxygen, fast breathing and adenosine make the steal worse ; The muscle sleeps, and it wakes up when the artery is moved. So a low EF is a reason to hurry and never a reason to give up ; The repaired artery is checked for life
 You can practice his case in <a href="/heart/?case=alcapa" target="_blank" rel="noopener">the heart simulator</a>. Compare him with <a href="case.html?guide=heart:aaoca" target="_blank" rel="noopener">the runner whose left artery starts at the wrong place of the aorta</a>: there the artery has enough pressure but a door that closes, and here the door is open but the pressure is missing.
 
+=== heart:kawasaki | 45
+
+# Six days of fever
+@patient
+
+## Five signs that never come together | g1@senses:conj=Pink eye, not his;g1@senses:strep=Strep, not his
+Most fevers of a child are gone after three days. This one has lasted six, and acetaminophen hardly touches it. Then other things appeared, and each of them looked like a small problem of its own: red eyes, cracked lips, a rash, thick hands, a lump in the neck. Nobody saw all of them at once, because one comes while another is fading.
+Look at the two pictures, because they show what he does not have. The first is the eye of a person with pink eye: it is red like his, but yellow crusts hang on the lashes. The second is a throat with strep, and white pus covers the tonsils. His eyes are clean, and his throat is red without pus.
+This is why <b>Kawasaki disease</b> is missed. There is no blood test for it. You have to collect the signs like stamps, and the signs of last week count too.
+table: Sign | In him | Not to be mixed up with
+row: Both eyes | Red, and nothing sticks | Pink eye, which is wet and glues the lashes
+row: Mouth | Cracked red lips, a tongue like a strawberry | Blisters or white spots on the cheek
+row: Skin | A rash on the trunk | A rash that itches or has blisters
+row: Hands and feet | Swollen and red | Eczema
+row: Neck | One lump of 2 cm | Many small ones on both sides
+Fever for five days or more and four of these five signs make the diagnosis [kawaaha17]. He has all five.
+tip: Ask the parents for the photos on their phone. A picture from Tuesday can show the eyes that are white again today.
+
+## Why this child? | g0=His heart, cut open
+Nobody knows what starts this disease. Most researchers believe that a common germ, which does no harm to other children, sets off an immune reaction in a child who was born with certain genes. It does not spread from child to child, so his day care does not have to close.
+Genes matter a lot, and you can see it in Hawaii, where families from many countries breathe the same air.
+table: Children under five in Hawaii | New cases a year for 100,000 children
+row: With a Japanese family | 210
+row: With a Native Hawaiian family | 87
+row: With a Chinese family | 83
+row: With a White family | 14
+The numbers come from 528 hospital stays [kawahawaii10]. His family comes from Japan. In these numbers a child like him fell ill fifteen times as often as a White child of the same age.
+num: 19 to 20 of 100,000 | children under five come to an American hospital with it each year | A family doctor may see one in ten years. This is why it has to be known and not met by chance | kawarate20
+err: To think of it only in children with Asian roots | It happens in every family, and in the others it is found later because nobody expects it | The question is the fever and not the last name: "Five days or more? Then show me eyes, lips, hands, skin and neck"
+
+## What his numbers say | g3p=His numbers and strip
+He is 3 years old, 3 ft 2 in (96 cm) tall and weighs 32 pounds (14.5 kg). You will need this weight for every dose today.
+table: Measured | In him | Usual at three years
+row: Heart rate (HR) | 150 a minute | 98 to 120, and up to 130 when he is upset
+row: Breaths | 30 a minute | 20 to 30
+row: Blood pressure | 96/56 mmHg | About the same
+row: Oxygen saturation | 98% | 95% or more
+sum: Mean arterial pressure (MAP) | (96 + 2 × 56) ÷ 3 = 69 mmHg | Enough for all organs
+sum: Blood in one minute | 3.6 × 0.62 = 2.2 liters | His cardiac index times his body surface in square meters
+sum: Blood with one beat | 2,230 ÷ 150 = 15 mL | One tablespoon
+The blood pressure is fine, and this is an important good sign. About 3 to 5 of 100 children with this disease come in shock [kawarate20], and they belong in intensive care at once. His heart beats faster than the fever alone would explain, and together with the extra heart sound this tells you that the muscle itself is inflamed.
+
+## What you find | g3=His heart, see-through
+He does not want to be touched, he does not want to play, and he does not want his mother to leave. This misery is so typical that experienced people think of Kawasaki disease from the door. Start with what he lets you do.
+find: His eyes | Both are red, but a narrow white ring stays around the colored part | The small vessels are inflamed, and no germ sits in the eye. So there is no pus
+find: His hands | Thick and red, and he keeps them still | Fluid leaks from inflamed vessels into the skin
+find: His fingertips | Under the edge of the nails the skin lifts like thin paper | Usually this comes only in the second or third week. Do not wait for it, because then the best time for the treatment is over
+find: The lump in his neck | 2 cm, on one side, firm and a little tender | It counts from 1.5 cm on. It is the sign that is missing most often
+find: An extra heart sound | Three beats instead of two, like a gallop | The inflamed muscle is stiff and a little weak
+find: The place of his BCG shot | He has none, because this vaccine against tuberculosis is not used for children in the United States | In children from countries with this vaccine the old scar can turn red again. This is a strong hint
+
+## The blood tells the day | blood/neut/3=The marrow opens its store
+No single value proves the disease. But together they show a fire that no simple virus makes.
+table: Blood test | In him | Usual
+row: C-reactive protein (CRP) | 14 mg/dL | Below 1
+row: Sedimentation rate (ESR) | 86 mm in an hour | Below 10 to 20
+row: White cells | 18,000 | 5,000 to 15,000
+row: Platelets | 640,000 | 150,000 to 450,000
+row: Albumin | 2.8 g/dL | 3.5 to 5
+row: Liver value (ALT) | 82 U/L | Below 30 to 40
+CRP is made by the liver within hours when messengers of inflammation arrive. Albumin falls for the opposite reason: it leaks out of the sick vessels, and water follows it into his hands and feet. The platelets rise late, mostly in the second week, because the bone marrow needs days to answer. His are high already.
+His urine holds white cells, and no germ grows from it. The urethra is inflamed as well. A hurried reader says "bladder infection", starts an antibiotic and loses three days.
+err: To follow the urine and treat a bladder infection | White cells without germs are a sign of his disease and not of a second one | Wait for the culture, and look at the lips and the hands again
+
+## Four millimeters that change everything | g1=The bulge in his artery
+The ultrasound has to be done today, and it must not delay the treatment. Near the heart the examiner sees the left front artery, the <b>LAD</b> (left anterior descending artery). It measures 4.2 mm. Is this much? In an adult it would be normal, and in him it is not.
+Because children grow, a width alone means nothing. It is compared with healthy children of the same body size, and the distance is counted in steps. This number is called the <b>Z-score</b>. Zero is the middle, and 2 steps are still possible in a healthy child.
+sum: His Z-score | (4.2 − 2.4) ÷ 0.4 = 4.5 | About 2.4 mm is usual for his size, and 0.4 mm is one step
+table: Z-score | Name
+row: Below 2 | Normal
+row: 2 to below 2.5 | Only widened
+row: 2.5 to below 5 | Small aneurysm. He is here
+row: 5 to below 10, and below 8 mm | Medium aneurysm
+row: 10 or more, or 8 mm or more | Giant aneurysm
+An <b>aneurysm</b> is a place where the wall of an artery has given way and bulges outward. The names come from the American statement of 2017 [kawaaha17].
+num: 16 and 2 of 100 | children had a bulge after one to two months when an artery was wide on the first day, and when none was | So the first ultrasound already says a lot. Wide meant a Z-score of 2 or more | kawabase17
+tip: Different hospitals use different tables [kawazsys22]. In one study the change from one table to another moved many children into another class [kawazscore20]. So compare his next ultrasound with the same table.
+
+? A 2-year-old girl has had a fever for six days. Her eyes are red without pus, her lips are cracked, and she has a rash. Her hands and her neck are normal. CRP is 9 mg/dL. Her doctor says: "Only three signs, so it is not Kawasaki disease." What is the best answer? | Three of five | g1@heart:normal=A healthy heart, to compare
++ "Three signs can be enough. She needs an ultrasound of her heart" || When one or two signs are missing but the fever lasts and the inflammation is high, the disease can still be there. This is called the incomplete form, and its arteries are in no less danger.
+- "Let us wait for the fourth sign and see her again on Monday" || The signs may never come, and the days count. A wait over the weekend can cost the best time for treatment.
+- "An antibiotic for ten days covers all likely causes of this" || No antibiotic works against this disease, and a fever that goes on is then explained with resistant germs.
+- "Her CRP is high, so it must be a germ and nothing else" || CRP shows how strong an inflammation is. It does not tell you who started it.
+
+? Two boys have a left front artery of 3.2 mm. One is 9 months old and weighs 20 pounds. The other is 15 years old and weighs 130 pounds. Who is in danger? | The same width | g3@heart:normal=A healthy heart, to compare
++ The baby, because his artery is far too wide for his size || For a body of 20 pounds a width of about 2 mm is usual, so 3.2 mm is a bulge. For a boy of 130 pounds it is a normal artery.
+- The older boy, because his heart works much harder || The work of the heart is not what matters here. His artery has the width that his body needs.
+- Both of them, because 3 mm is the limit for every child || A fixed limit ignores that arteries grow with the body. This is why the Z-score was invented.
+- Neither of them, because an artery is ill only from 8 mm on || Eight millimeters is the border of a giant bulge. Long before that, the wall is damaged.
+
+# The soft wall
+## His artery before the fever | heart/balloonwall/0=Before the fever
+Look into a piece of his left front artery as it was two weeks ago. It is 2.4 mm wide, like the lead of a thick pencil. The inside is smooth as glass, and the blood runs through it without touching anything for long.
+This wall has four parts, and each has its own job. The <b>lining</b> is one cell thin and keeps the blood from clotting. Right behind it lies an <b>elastic sheet</b>, which stretches with each beat and springs back. Then comes a ring of <b>muscle</b>, which can make the artery a little wider or narrower, and around everything lies an <b>outer coat</b> of tough fibers that holds it together. With a pressure of 96 mmHg, 150 times a minute, this wall is tested more than 200,000 times a day.
+sum: How often does the wall stretch in a day? | 150 × 60 × 24 = 216,000 times | A healthy wall does this for 80 years
+
+## The first days: guests in the wall | heart/balloonwall/1=The first days
+In the first week the blood is full of alarm messengers, and the lining of the middle-sized arteries puts out hooks. White cells called <b>neutrophils</b> catch on these hooks, squeeze between the lining cells and crawl into the wall. They are built to kill germs, but there is no germ here. So they empty their weapons onto the wall itself: enzymes that dissolve protein.
+Forty-one hearts and arteries of children with this disease were examined under the microscope. They showed three things that follow each other [kawawall12]. First, within two weeks, the neutrophils destroy the wall from the inside, and it bulges. From the second week on, other white cells stay around the artery, sometimes for months or years, and keep the wall restless. Weeks to years later, new cells grow on the inside, and the artery becomes narrow.
+why: The first step is short and has the largest effect. It begins and ends in about two weeks. So a treatment has to come early, because after that there is nothing left to save at this place.
+
+## Day six: the sheet tears | heart/balloonwall/2=The wall gives way
+Now the enzymes reach the elastic sheets, and one after the other gives way. What held the wall together like a rubber band is cut. The pressure inside has not changed, but the wall has become soft, and so each beat pushes it a little further out.
+And there is a trap. The wider a tube is, the more force pulls on its wall at the same pressure. So a bulge makes itself larger, like a balloon that is hard to start and then easy to blow up.
+sum: How much wider is the opening? | (4.2 ÷ 2.4)² = 3.1 | The cut surface is three times as large
+sum: How much harder is the pull on the wall? | 4.2 ÷ 2.4 = 1.75 | And the wall that has to hold it is weaker than before
+In him the bulge has reached 4.2 mm. It does not hurt. He has no pain in the chest, and his EKG shows nothing of it. Only the ultrasound sees it.
+
+## Many platelets, slow blood | heart/balloonwall/4=Slow blood
+Two things now meet at the same place, and this is the real danger of the next weeks.
+The first is the <b>width</b>. The same blood that hurried through a narrow tube now spreads out in a wide one, like a river that runs into a lake. It slows down to a third of its speed and turns in circles near the wall.
+The second is the <b>platelets</b>. He has 640,000 of them in each microliter, and their number may still rise. They find a wall without its smooth lining, they have time, and they stick. If a clot grows there, the muscle behind it dies, and then a child of three years has a heart attack.
+sum: His platelets compared with the upper limit | 640,000 ÷ 450,000 = 1.4 | In the second and third week they can reach one million
+watch: The fever has nothing to do with this danger. It is greatest when the child looks well again, in the weeks after the fever.
+
+>> What happens in his artery, step by step | From the first fever to the clot | g2@heart:normal=A healthy heart, to compare
+
+## Why the heart arteries of all places? | g1p=The sick piece of artery
+His whole body is ill. The same inflammation sits in the vessels of his eyes, his lips, his hands, his liver and his joints, and there it nearly always heals without a trace. The heart arteries are the ones that keep the damage.
+Nobody can explain this completely. But three things come together there. They have the right size, because the disease likes arteries of middle width. They never rest, since each beat bends and stretches them. And they have no neighbor to help: when a small artery in the hand closes, another one takes over, while a piece of heart muscle hangs on one single artery.
+num: 25 of 100 | children without treatment get a bulge in a heart artery | With treatment in time it is a few of 100. Kawasaki disease is the most common heart disease that American children are not born with | kawaaha24
+His heart muscle is inflamed too. This happens early and often, and it is the reason for his fast pulse, the extra heart sound, a small leak of the mitral valve and a thin layer of fluid around the heart. This part heals within weeks.
+
+? A father asks: "The fever started it, and the fever is gone today without any treatment. Is the danger over?" His son has been ill for eight days and has an artery with a Z-score of 3. What is right? | The fever is gone | g4@heart:normal=A healthy heart, to compare
++ "No. The wall is still inflamed, and clots come in the weeks after the fever" || The fever shows the fire in the body, but the damage in the wall goes on for a while, and the platelets are still rising. He still needs treatment.
+- "Yes. When the fever ends by itself, the vessels have healed as well on their own" || Without treatment the fever often ends by itself after one to two weeks. The bulge remains.
+- "Yes, but he should rest in bed for a month, until the artery has become narrow again" || Rest does not change the wall. What protects him is treatment and a next ultrasound.
+- "No. He needs strong antibiotics now, because the germs have moved into his heart" || No germs grow in the wall. His own white cells did the damage.
+
+? A student says: "I do not understand it. A wide artery lets more blood through. Why should a wide artery cause a heart attack?" | Wide and dangerous | g3@heart:normal=A healthy heart, to compare
++ In the wide place blood turns slowly on a sick wall, and there it clots || The muscle does not receive more blood, because the artery behind the bulge is as narrow as before. Slow blood, many platelets and a wall without lining make a clot.
+- The wide place presses on the muscle next to it and cuts off its supply of blood || A bulge of a few millimeters does not press on the heart. The danger lies inside the vessel.
+- The wide place takes so much blood that nothing is left for the rest of the body || It holds only a few drops. Brain and kidneys do not notice it.
+- The wide place will burst on most days in which the child runs or plays outside || Bursting is very rare and mostly concerns giant bulges that grow quickly. Clots are the usual danger.
+
+# Which fever is it
+## The child who shows only half | g2=His four chambers
+Your patient is a clear case. Many others are not. When the fever lasts and only two or three signs are there, this is called <b>incomplete Kawasaki disease</b>. The name sounds harmless, as if the disease were only half as strong. The opposite is true: the arteries are in the same danger, and the treatment often comes later.
+In babies below six months it is hardest. A baby with fever and a bad mood for a week, and nothing else, can have it, and at this age bulges are most common.
+how: Fever for five days or more and only two or three signs: measure CRP and the sedimentation rate ; Is CRP 3 mg/dL or more? Then order the ultrasound, and look at the other blood tests ; Is an artery wide, or do three or more blood tests fit? Treat him as if all signs were there ; A baby below six months with fever for seven days or more and no reason: blood tests and an ultrasound, even with no sign at all
+These steps come from the American statement of 2017 [kawaaha17], and the specialists for joints and vessels recommend the same: treat the incomplete form at once [kawaacr21].
+num: 28 of 100 | children in a study from Singapore had the incomplete form | The odds of a late diagnosis were more than three times as high for them | kawalate22
+
+## The clock runs to day ten | x:leads/kawasaki-II-V5=His twelve leads
+The treatment works best when it starts within ten days of the first fever, and this is day six. Count from the first hot evening and not from the day when he came to you. Parents know this day well if you ask with a calendar: "Did he go to day care on Monday?"
+No test can tell you the day. His EKG in the picture is only fast, and his blood tests would look much the same on day four or day nine. Only the calendar helps.
+Why ten days? Because after that the first wave in the wall is over. What it has destroyed cannot be protected anymore. But the rule is not a wall. A child who comes on day twelve and still has a fever, a high CRP or a wide artery is treated as well.
+num: 27 and 8 of 100 | children had a bulge in a heart artery after a late and after an early diagnosis | The odds were about four times as high. Most of the late ones had been seen by a doctor before, who thought of something else | kawalate22
+sum: How much time is left for him? | 10 − 6 = 4 days | The infusion itself needs half a day. So the goal is tonight and not the end of the week
+err: To wait until the fever has gone "because he already looks better" | The signs fade by themselves, and the wall goes on tearing | Treat by the calendar and the ultrasound, not by his mood
+
+@alike Six days of fever and a rash | g5@heart:normal=A healthy heart, to compare
+dx: Scarlet fever | A sore throat with pus, skin like sandpaper, and white eyes. The strep test is positive | The fever falls within one or two days of penicillin or amoxicillin
+dx: ! Measles | Cough, runny nose, wet red eyes, and white spots inside the cheeks. No vaccine | The rash starts behind the ears and runs down. It spreads very easily, so isolate at once
+dx: Adenovirus | Sticky eyes and a throat with white spots, often other ill children in the family | The swab from the nose finds it. But it can also be there by chance
+dx: ! MIS-C after COVID-19 | An older child with belly pain, diarrhea and low blood pressure, some weeks after an infection | The heart pumps weakly, and platelets are often low and not high
+dx: ! Toxic shock syndrome | Low blood pressure from the first day, a skin red like a sunburn, confusion | A wound, a tampon or a strep infection makes the poison. It needs antibiotics and fluid now
+dx: ! A reaction to a medicine | Blisters, sores on lips and eyes, a new medicine in the last weeks | Stop the medicine. Large areas of skin can come off
+dx: Joint inflammation with fever | The fever climbs once a day and falls below normal, and a pale pink rash comes and goes with it | The joints hurt for weeks. No artery becomes wide
+settle: Ask for three things: pus, cough and contact. No pus in the eyes, hardly any cough and nobody else ill, together with lips, hands and a long fever, speak for Kawasaki disease. And the American definition of MIS-C says it clearly: when it is Kawasaki disease, it is not MIS-C [miscdef22].
+trap: A positive test for a cold virus does not rule it out. Children carry such viruses often, and many a child with Kawasaki disease has one in the nose.
+
+? A 5-month-old girl has had a fever for eight days. Blood, urine and spinal fluid show no germ. Her skin, eyes and lips are normal. CRP is 11 mg/dL, and platelets are 720,000. What should happen today? | A baby without signs | g1@heart:normal=A healthy heart, to compare
++ An ultrasound of her heart arteries || Below six months the disease often shows nothing but fever, and the arteries are in the greatest danger. CRP and platelets fit as well.
+- A third antibiotic that works against rare germs || Three cultures are clean. Another medicine would hide the question and cost more days.
+- A bone marrow test because of the many platelets || Platelets rise with any strong inflammation. An inflamed artery is far more likely than a disease of the marrow.
+- Nothing, because babies can have a fever for two weeks || Simple viruses do not do that. Eight days of fever in a baby always need an answer.
+
+? A 10-year-old boy has had a fever for four days, belly pain and diarrhea. His eyes are red, and he has a rash. His pressure is 78/40, his platelets are 95,000, and he had COVID-19 five weeks ago. Which thought fits best? | Red eyes and low pressure | g4@heart:normal=A healthy heart, to compare
++ MIS-C. He belongs in intensive care, and his heart is checked now || His age, the belly, the low pressure, the low platelets and the infection weeks ago fit together. Kawasaki disease is mostly seen below five, with high platelets and a normal pressure.
+- Kawasaki disease. He needs aspirin and can go to a normal room || Eyes and rash look alike. But the low pressure, the age and the low platelets point elsewhere, and a normal room is not safe for him.
+- A stomach virus. He needs to drink and can go home with his mother || A stomach virus can lower the pressure by loss of water. It does not explain the eyes, the rash and the low platelets.
+- Scarlet fever. Penicillin will bring the fever down by tomorrow || This would need a sore throat and sandpaper skin. And it does not make the pressure fall to 78/40.
+
+# The long drip
+## Antibodies from a thousand strangers | heart/balloonwall/3=The antibodies arrive
+The medicine that protects his arteries is called <b>intravenous immune globulin (IVIG)</b>. It is made from the blood of thousands of healthy donors and holds nothing but antibodies, the small Y-shaped proteins with which the body marks germs. Here they do a different job. In this huge number they sit on the white cells, close their switches and send the message: "Enough."
+Nobody knows each step of it. But the effect was shown in a trial that changed the treatment in the whole world.
+num: 18 and 4 of 100 | children had a changed heart artery after seven weeks, with aspirin alone and with antibodies and aspirin | 168 children took part. In those days the dose was given in four parts on four days | kawafirst86
+num: 2 grams for each kg | in one single infusion over 10 to 12 hours | 549 children were compared. After one large dose, about half as many had a changed artery after two weeks as after four small ones, and the fever fell faster | kawasingle91
+sum: His dose | 2 × 14.5 = 29 grams | In a 10% solution, 1 gram is 10 mL. So he receives 290 mL
+sum: How fast does it run? | 290 ÷ 12 = 24 mL an hour | The first half hour runs slower, to see whether he tolerates it
+
+## What you watch while it runs | blood/haemolysis/1=Red cells break (example)
+Half a day is long for a boy of three. But the slow speed protects him. 290 mL is as much as a quarter of all his blood, and the thick protein also pulls water from the tissue into the vessels. His inflamed heart has to pump it all.
+table: What can happen | When | What you do
+row: Chills, headache, fever, back pain | In the first hour, or when the speed goes up | Slow down or pause. It usually passes, and then you go on slower
+row: Hives, wheezing, a falling pressure | In the first minutes | Stop. This is an allergy, and epinephrine goes into the thigh
+row: Fast breath, a liver that grows | After some hours | Too much fluid for his heart. Slow down and call the heart team
+row: Bad headache, a stiff neck | In the next two days | The antibodies can irritate the lining of the brain. It heals by itself
+row: Pale skin, dark urine, yellow eyes | In the next ten days | Red cells break down. Check the blood count
+Why should red cells break? Some donors had antibodies against blood group A or B, and these are in the bottle too. So children with blood group A, B or AB are at risk, and those with group O are not. The US label asks to watch for it [gammasd25].
+how: Blood pressure, pulse and temperature before the start, after 15 and 30 minutes, and then each hour ; Write down the time of the start and the end. You will need the end later ; Listen to his lungs when a third and two thirds are in ; Keep one vein for the infusion alone ; A story, a film and his mother on the bed are part of the treatment
+
+## Aspirin, although he is a child | g4p=Aspirin and the platelets
+Everybody learns that children do not receive aspirin. The reason is <b>Reye syndrome</b>, a rare and dangerous swelling of brain and liver after flu or chickenpox with aspirin. This rule is right, and Kawasaki disease is one of its few exceptions, because here a clot is the larger danger.
+Aspirin has two jobs, and they need different doses. In the first days a middle dose helps against fever and swelling. Later a tiny dose is enough to keep the platelets from sticking.
+table: Aspirin | Dose | For him
+row: While he has a fever | 30 to 50 mg for each kg and day, in four parts | 435 to 725 mg a day, about 110 to 180 mg each time
+row: After two days without fever | 3 to 5 mg for each kg, once a day | 44 to 73 mg, in practice half or a whole tablet of 81 mg, as the heart doctor decides
+num: 68,495 | children with a high, a low or no first dose of aspirin were compared in a review | The number of bulges was about the same. So nobody needs the very high doses of former times | kawaspirin24
+err: To stop the aspirin on the day when the fever ends | The fever is gone, but the many platelets come only now | Change to the small dose, and go on until the heart doctor ends it
+warn: Ibuprofen takes the place where aspirin wants to sit on the platelet. Against pain he receives acetaminophen.
+
+## Is one medicine enough for him? | g4=His left front artery
+Most children need only the infusion. But some have arteries that go on widening in spite of it, and it would be good to know them on the first day. For American children there is a simple count [kawascore19].
+table: Question | Points | He has
+row: Z-score of 2 or more in one of the two large arteries | 2 | 2, with a Z-score of 4.5
+row: Younger than six months | 1 | 0
+row: Asian family | 1 | 1
+row: CRP of 13 mg/dL or more | 1 | 1, with 14
+sum: His points | 2 + 0 + 1 + 1 = 4 | From 3 points on the risk is high. In the study the odds of an aneurysm were 16 times as high as with 0 or 1 point
+The American update of 2024 says that children with a Z-score of 2.5 or more, or younger than six months, may receive a second medicine on the first day [kawaaha24]. This is usually a steroid, or infliximab, which catches one of the messengers of inflammation.
+num: 23 and 3 of 100 | children with a high risk in Japan had changed arteries without and with a steroid | This trial chose only severe cases | kawaraise12
+num: 23 and 24 of 100 | was the result in Europe, where all children could take part | There the steroid saved second infusions, but it did not save arteries. So it is a medicine for the children at high risk and not for all | kawatrial26
+For him the team should discuss it today, because he has a bulge already. In a study with such children the bulge grew less when a steroid or infliximab was added [kawaadd19].
+
+## And if the fever comes back? | g6p=His numbers over time
+After the infusion his fever should be gone within a day or two. In 10 to 20 of 100 children it stays or returns, and this means that the fire in the wall goes on [kawaaha17].
+Now you need the time that you wrote down. A fever in the first 36 hours after the end of the infusion may still be a reaction to it. From then on it counts. Then he has the resistant form and needs another medicine the same day.
+num: 77 and 51 of 100 | children lost their fever within a day after infliximab and after a second infusion of antibodies | 103 American children took part. Those with infliximab went home a day earlier, and fewer of them lost red cells | kidcare21
+table: Measured | Before | After the infusion
+row: Heart rate (HR) | 150 a minute | 110 a minute
+row: Breaths | 30 a minute | 24 a minute
+row: Blood pressure | 96/56 mmHg | 98/58 mmHg
+row: Cardiac index | 3.6 | 3.4
+sum: Blood with one beat | 3.4 × 0.62 = 2.1 liters a minute, and 2,110 ÷ 110 = 19 mL | Before, it was 15 mL. The heart beats less often and moves more each time
+He answers well, and the fever goes within a day or two. But nothing of this tells you how wide his artery is. That needs the next ultrasound.
+
+? His infusion ended on Tuesday at 6 in the morning. On Wednesday at 10 in the evening his temperature is 101.8 °F. His mother says: "It is surely only the infusion." What do you think? | 40 hours later | g3=His heart, see-through
++ The limit of 36 hours is over, so this fever counts. Call the team now || Forty hours have passed since the end. Now the fever means that the inflammation goes on, and he needs another medicine soon.
+- She is right, because reactions to the infusion can last up to a week || Fever from the infusion comes within hours and is gone after a day and a half. Later it has another meaning.
+- He needs more acetaminophen, and his temperature is taken again at noon || This hides the one sign that tells you whether the treatment worked. The cause has to be found.
+- He has caught a germ in the hospital, and an antibiotic should start today || This is possible and may be checked. But on day eight of this disease, the most likely cause is the disease itself.
+
+? A 20-month-old boy with blood group A received two infusions of antibodies for Kawasaki disease. Five days later he is pale and tired, his eyes are yellow, and his urine is like tea. What happened? | Pale after the infusion | g1@heart:normal=A healthy heart, to compare
++ Donor antibodies have broken down a part of his red cells || Antibodies against group A were in the bottles, and two doses hold many of them. The blood count is checked today, and some children need a transfusion.
+- The disease has reached his liver, and now he needs a third dose || The liver is often a little inflamed, but this does not make him pale. A third dose would make the problem larger.
+- He has lost blood through his stomach, because aspirin hurts it || Then his stool would be black, and his urine would be clear. Tea-colored urine holds the remains of red cells.
+- Aspirin has damaged his kidneys, and they no longer clean his blood || Sick kidneys do not make yellow eyes. The color comes from broken red cells.
+
+# Years later
+## The plan on the refrigerator | x:mol/gp2b3a-2=How platelets hook together
+After two days without fever he may go home. To his parents this feels like the end. For his artery it is the beginning, because the weeks with the most platelets are still to come. Write the plan on one page, in large letters.
+The picture shows the hook with which platelets tie themselves together. Here a hospital medicine covers it. The small dose of aspirin works one step earlier, so that most hooks never open.
+table: When | What happens | Why
+row: Each day | The small dose of aspirin, with food | It keeps the platelets from sticking
+row: The first 2 days at home | Temperature in the morning and in the evening | A new fever means a new treatment
+row: After 1 week | Ultrasound of the heart arteries | Is the bulge still growing?
+row: After 2 and 6 weeks | Ultrasound again, and the platelets | The widest point is often reached within the first weeks
+row: After 1 year | Ultrasound, and perhaps a CT with dye | Has it gone back?
+In a child without any bulge, aspirin ends after about six weeks, and the heart doctor says goodbye after a year at the latest. For him it goes on, as long as the artery is wide.
+num: 3 of 386 | children with normal arteries at the start had a bulge one month later | After this month no child needed another treatment. So you can give parents of such a child good news early | kawamonth22
+tip: Peeling hands and feet in the second and third week look frightening, and they are harmless. Tell the parents before it happens. Cream is enough.
+
+## Two vaccines have to wait | blood/lymphoma/0=Where vaccines teach
+He now carries the antibodies of thousands of people, and among them are many against measles and chickenpox. For some months they protect him. But they also catch the weak living viruses of a vaccine before his own body has seen them, and then the vaccine teaches it nothing.
+table: Vaccine | What to do | Reason
+row: Measles, mumps and rubella (MMR) | Wait 11 months after the infusion | Borrowed antibodies would catch it [vaccinegap26]
+row: Chickenpox | Wait 11 months | The same, and aspirin has to be stopped for six weeks after it
+row: Flu shot | Give it every fall, also to parents and brothers and sisters | Flu and aspirin together can cause Reye syndrome
+row: All other vaccines | As planned | They hold no living germs
+He is three, so his next dose of MMR and chickenpox vaccine is due between four and six years. Put the date into the record today, because nobody will think of the infusion next year.
+err: To give the vaccine after three months, because "the calendar says so" | The child counts as protected and is not | Write on the vaccine card: "Immune globulin 2 g per kg. MMR and chickenpox not before 11 months"
+watch: Chickenpox or flu at home while he takes aspirin: his parents call on the same day. The doctor decides which medicine takes over until the danger has passed.
+
+## Healed, but not new | heart/balloonwall/5=Healed, but not new
+Small bulges have a friendly future. In the first large study, half of all bulges had gone after one to two years [kawalong96], and today it is more. The word for this is <b>regression</b>, and it sounds as if the wall had gone back to its first state. It has not.
+Look at the picture. The elastic sheet is still torn. What made the opening narrow again is a new layer of cells that has grown on the inside. So the artery looks normal on ultrasound, and its wall is thicker and stiffer than before.
+num: 99, 92 and 57 of 100 | small, medium and large bulges had a normal width again after ten years | More than 1,600 children in an international registry. He belongs to the first group | kawaregist20
+num: 75 of 100 | American children with a bulge lost it over the years | The higher the Z-score on the first day, the smaller the chance | kawaback16
+So he needs something that is easy to forget: a heart doctor who sees him every few years although nothing is wrong, and a life that is kind to arteries. No smoking, enough movement, and a look at blood pressure and cholesterol as he grows up.
+
+## Another child: the giant | heart/balloonwall/6=Another child
+Here you see the artery of another child. It is 9 mm wide, nearly four times as wide as it should be. Blood stands in it almost still, and a clot has grown on the wall. At the exit, where the wide part becomes narrow, new tissue closes the way from year to year.
+Such a giant does not go back to normal in many children, and it changes the whole treatment.
+num: 48 of 100 | boys and men with a giant bulge had a clot, a closed artery, an operation or a heart attack within ten years | It was 25 of 100 girls and women. With a small bulge it was nobody | kawaevent18
+table: Size of the bulge | Against clots
+row: Small | Aspirin alone
+row: Medium | Aspirin, often with a second medicine against platelets
+row: Giant | Aspirin and a blood thinner: a heparin under the skin, warfarin, or apixaban
+Warfarin is hard for a small child, because it needs blood tests all the time and changes with each meal. In a trial with 192 children with heart disease, 27 of them with Kawasaki disease, bleeding was rare with apixaban, and nobody had a clot [kawaapix23].
+
+## A heart attack that looks like a stomach ache | heart/wavefront/2=Muscle without blood
+A child with a clot in a heart artery rarely says: "My chest hurts." Small children vomit, turn pale and sweat, hold their belly, or simply become very quiet. Who does not know their history thinks of a stomach virus.
+num: 41 | children with a heart attack after this disease were described by a hospital in Shanghai | Half of the attacks came within about 13 months. 18 children had pain or pressure in the chest, 10 fell down without a pulse or breath, and 9 had felt nothing | kawainfarct25
+Only 15 of these 41 children had received the antibodies in time, and the closed arteries were giant bulges with a clot. So this is not his future. But his parents should know the picture, and every emergency room should hear one sentence before all others: "He had Kawasaki disease, and he had a bulge in a heart artery."
+how: Pale, sweating, vomiting or a faint: call 911, do not drive ; Say the sentence about his disease at once ; In the hospital: twelve leads within ten minutes, troponin, ultrasound ; Call the heart center for children at the same time, because a clot in a giant bulge is treated differently from one in an adult
+
+## Soccer, school and the first adult doctor | g5=His heart from below
+May he run? Yes. Children without a bulge may do everything after some weeks. With a small bulge the heart doctor decides with each ultrasound, and when it has gone, most of them allow all sports.
+num: 75 and 32 of 100 | heart doctors allowed all sports after a small bulge that had gone, and with one that was still there | Only 28 doctors were asked. It shows that there is no fixed rule, and that parents should ask | kawasport23
+While he takes aspirin, hard knocks to the head are the larger worry, because he bleeds more easily. A helmet on the bicycle is enough for that.
+The most dangerous moment comes much later. At 18 he leaves the children's clinic, feels healthy, and nobody remembers a fever fifteen years ago.
+num: 7 of 100 | adults up to 40 years who came for an angiogram with signs of a sick heart had bulges that fit an old Kawasaki disease | 580 angiograms in Egypt. The disease had been missed, or nobody had told them about it | kawaadult15
+So give him a letter that travels with him: the year, the widest measurement with its Z-score, the medicine, and the date of the last picture.
+
+? A 4-year-old girl had Kawasaki disease five weeks ago and takes a small dose of aspirin. Today her brother has the flu, with a positive test. What do you tell her father on the phone? | Flu in the house | g2@heart:normal=A healthy heart, to compare
++ "Come today. We have to talk about the aspirin and protect her from the flu" || Flu and aspirin together can cause Reye syndrome. The doctor decides whether another medicine takes over, and whether she needs one against the flu.
+- "Stop the aspirin for good. After five weeks nothing can happen to her anymore" || Without a look at her last ultrasound nobody can say this. If an artery is wide, she needs protection against clots.
+- "Double the aspirin, so that she does not get a fever, and call us next week" || This raises the danger. Aspirin must not be used against the fever of a child with the flu.
+- "Go on as before, because this small dose has never harmed any child with the flu" || The risk is small with a small dose, but it is not zero, and it can be avoided easily.
+
+? A 24-year-old man has had a pressure in his chest for an hour. He does not smoke and has normal cholesterol. He says: "I had some fever disease as a small child, and my skin peeled off." His EKG shows raised lines in V2 to V4. What do you think of first? | A young man | g4@heart:normal=A healthy heart, to compare
++ A clot in an old bulge of a heart artery. He goes to the cath lab now || A long fever with peeling skin in childhood fits Kawasaki disease. An old bulge can close 20 years later, and raised lines mean that muscle is dying right now.
+- A pulled muscle, because a man of this age cannot have a heart attack || Age makes it rare and not impossible. The raised lines show that the heart is in trouble.
+- An inflamed heart sac, and he should come back when the pain is worse || Then most leads would show raised lines, not just three that lie side by side. Sending him home could kill him.
+- A panic attack, because he has none of the usual risks for his arteries || Panic does not raise the lines of an EKG. And his childhood holds a risk that he does not know.
+
+# Remember
+## His case in one minute | g0=His heart, cut open
+A boy of three had a fever for six days, and acetaminophen did nothing. One after the other came red eyes without pus, cracked lips, a strawberry tongue, a rash, thick hands and a lump in the neck. Each of them had a simple explanation. Together they had only one.
+CRP was 14, platelets were 640,000, and an extra heart sound showed that his heart was part of it. The ultrasound measured 4.2 mm in the left front artery, a Z-score of 4.5. White cells had torn the elastic sheet in its wall, and it had begun to bulge.
+On the same day he received 29 grams of antibodies and a middle dose of aspirin, and the team spoke about a steroid. His pulse fell from 150 to 110. Now the small dose of aspirin, three ultrasounds and a letter for his later doctors take care of the rest.
+
+## What you hand over | g4=His left front artery
+how: "Three years old, 32 pounds (14.5 kg), Kawasaki disease, day six of the fever, all five signs" ; "Left front artery 4.2 mm, Z-score 4.5. Small leak of the mitral valve, a little fluid around the heart" ; "Immune globulin 29 grams, 24 mL an hour, started today. Write down the minute when it ends" ; "Pulse 150, blood pressure 96/56, mean arterial pressure (MAP) 69 mmHg, 30 breaths a minute. Call for fast breathing, a growing liver, hives or a falling pressure" ; "Aspirin by mouth in four parts a day. No ibuprofen" ; "His count is 4 points, a high risk. The heart team decides today whether he receives a steroid or infliximab" ; "Fever later than 36 hours after the end of the infusion: call, at any hour" ; "He is miserable and wants nobody near him. That is the disease. His mother stays"
+
+## What to take with you | g3=His heart, see-through
+how: Five days of fever in a child: look for eyes, lips, hands, skin and neck, and count the signs of last week too ; Two or three signs are enough to search, and a baby below six months may show none at all ; Red eyes without pus and white cells in the urine without germs belong to the same disease ; An artery is judged by the Z-score, because 4 mm are normal for an adult and a bulge for him ; 2 grams of antibodies for each kg, within ten days of the first fever ; Fever 36 hours after the infusion means: one more medicine ; The clot comes when the child looks well again ; A bulge that has gone leaves a stiff artery, and it needs a doctor for life
+You can practice his case in <a href="/heart/?case=kawasaki" target="_blank" rel="noopener">the heart simulator</a>. Compare him with <a href="case.html?guide=heart:scad" target="_blank" rel="noopener">the woman whose artery wall split</a>: two sick walls without any plaque, and two very different treatments.
+
 === heart:stentthromb | 45
 # Day 21
 @patient
@@ -4396,6 +4718,347 @@ how: "58-year-old man, stent in the left anterior descending artery (LAD) closed
 A stent is finished for the team on the day when it is placed. For the patient it is finished when living cells have covered the last wire, and until then two tablets do the work of this skin.
 So think of three things whenever you meet somebody with a stent. Ask which tablet is missing, and ask it kindly. If one of them causes trouble, change it and never simply end it. And do not let anybody go home who cannot tell you in his own words what he will do on the first evening with a nosebleed.
 Most people who stop their tablet are not careless. They have a reason, and they are waiting for somebody who asks.
+
+=== heart:cabg | 45
+
+# Two hours after
+@patient
+
+## What happened while he slept | g4=Three new roads;x:dev/swires=The closed chest
+This morning the surgeon cut his breastbone lengthwise and opened it like a book. Behind the left half of it runs an artery that nobody needs very much. It is called the <b>left internal mammary artery (LIMA)</b>, and it supplies the chest wall. The surgeon loosened it, left its beginning where it was, and kept the lower end for later. At the same time an assistant took a long piece of vein out of his left thigh.
+Then a heart-lung machine took over, and a cold solution full of potassium stopped his heart. On the resting heart three new roads were sewn. The end of the mammary artery went to the left front artery, the <b>LAD</b> (left anterior descending artery), behind its narrow place. Two pieces of vein lead from the aorta to the right heart artery and to a side branch on the left. This operation is called <b>coronary artery bypass grafting (CABG)</b>.
+The old narrow places are still there. Nobody removed them. The blood simply takes another way around.
+why: A vein from the leg can be given away, because other veins take over its work. And it is long, so that one leg holds enough for two or three roads.
+
+## Every line has a job | g6=Drains, wires and lines
+At first you see only tubes. Follow each one from his body to its end, always in the same order, and it becomes simple. What you cannot explain, you ask about before you touch it.
+table: What leaves his body | What it is for | The first thing to look at
+row: Tube in his mouth | The ventilator breathes for him | How deep it is at the teeth, and that both sides of the chest rise
+row: Two thick drains below the breastbone | Blood must not stay behind the bone | How much, which color, and that nothing is kinked
+row: Thin wires through the skin below them | They end on the outside of his heart and lead to a pacemaker box | The number on the box, and dry, covered ends
+row: Thin line in his wrist | It measures the blood pressure with each beat | That the sensor stands at the height of his heart
+row: Long catheter in his neck | It lies in the lung artery and measures pressures and flow | That the balloon at its tip is empty
+row: Tube from his bladder | Urine shows whether the kidneys receive enough blood | How much since the last hour
+tip: Do this round with your hand on each tube. It takes two minutes, and it finds the closed clamp before the alarm does.
+
+## What his numbers say | g6p=His numbers and strip
+He is 5 ft 7 in (170 cm) tall and weighs 168 pounds (76 kg), which gives a body surface of 1.89 square meters.
+table: Measured | In him | What the team wants tonight
+row: Heart rate (HR) | 90, set by the pacemaker | 80 to 90
+row: Blood pressure | 112/64 mmHg | Not high, because the seams are fresh
+row: Central venous pressure (CVP) | 9 mmHg | 6 to 12
+row: Pulmonary artery occlusion pressure (PAOP) | 11 mmHg | 10 to 15
+row: Cardiac index | 2.6 liters a minute and square meter | More than 2.2
+row: Oxygen left in the mixed venous blood | 66% | More than 60%
+row: Temperature | 97.2 °F (36.2 °C) | 98.6 °F
+sum: Mean arterial pressure (MAP) | (112 + 2 × 64) ÷ 3 = 80 mmHg | Between 65 and 90 the organs have enough and the seams are safe
+sum: Blood in one minute | 2.6 × 1.89 = 4.9 liters | All of his blood once around
+sum: Blood with one beat | 4,910 ÷ 90 = 55 mL | At rest a healthy man of his size moves 70 to 80
+His heart was stopped for the sewing, and it is still a little stunned. It moves less with each beat, and it cannot hurry on its own yet. This is why the box sets the pace at 90: more beats make up for smaller ones.
+
+## What you find | g3=His heart from above
+No alarm rings, and he lies still. Everything that he cannot tell you has to be seen, felt or measured.
+find: His hands and feet | Still cool. Press on a nail and count until it is pink again. More than three seconds is slow | His vessels are tight because he is cold. With warmth this gets better. If it stays, his heart moves too little
+find: The cloth over his breastbone | Dry | Blood that soaks through comes from the skin or the bone and is rarely the dangerous one. The dangerous one runs behind it
+find: The drains | 80 mL in the last hour, thin and pink | It is washed-out blood with water. Thick, dark and warm blood would be a fresh bleeding
+find: His left thigh | A closed wound | The vein came from here. A hard and growing swelling would be blood
+find: His pupils | They should be small and equal, and both should react to light | The strong pain medicine makes them small. Different sizes would be an alarm, because a clot or a bubble can reach the brain during the operation
+find: His monitor | A sharp line stands before each P wave, and the heart does the rest itself | The box pushes only the atria. The way from there to the ventricles works
+
+## The drains tell a story | g3p=When it bleeds too much
+During the operation his blood was made unable to clot, or it would have turned solid in the machine. Afterwards this was undone, but the machine has also used up platelets, and his are at 128,000. So a little bleeding is normal tonight. The question is how much, and which way it goes. In the picture the box holds 520 mL, and this would be far too much for his first hours.
+num: 300, 200 and 100 mL | in the first, second and third hour: who lost more than this was compared with patients with dry drains | Even with a good blood pressure, 37 of 100 had a serious problem afterwards, and only 13 of 100 of the others | bleedhour17
+sum: How much has he lost since he came? | 80 × 2 = 160 mL | Far below these limits
+sum: How much would be too much? | 200 mL or more in each of two hours | Call the surgeon then, and call before the third hour is full
+His hemoglobin is 9.8 g/dL, when 13 or more would be usual for a man. This looks low, but he needs no blood today.
+num: 11.4 and 12.5 of 100 | patients died or had a stroke, a heart attack or a dialysis when blood was given below 7.5 g/dL, and when it was given below 9.5 | Almost 5,000 people after heart operations with a raised risk took part. Less blood did no harm | trics17
+err: To be glad because the drain has suddenly become dry | After 80 mL an hour, zero does not mean that the bleeding has ended. A clot may sit in the tube, and the blood stays behind the bone | Feel along the tube for a clot, and look at his blood pressure and his central venous pressure (CVP) in the same minute
+
+? A 70-year-old woman had a bypass operation three hours ago. Her drains brought 110, 120 and then 5 mL an hour. Now her pressure falls from 118/66 to 88/60, and her central venous pressure (CVP) climbs from 8 to 17. What do you think of first? | The dry drain | g1@heart:normal=A healthy heart, to compare
++ The drain is blocked, and blood now presses on her heart || The bleeding did not end, it only lost its way out. A falling blood pressure together with a rising pressure in front of the heart is the sign that the heart cannot fill.
+- The bleeding has ended, and now she needs a blood pressure medicine || Then the pressure in front of her heart would not double. Something keeps the blood from entering.
+- She has lost too much blood, and two units of red cells will help her || A heart without enough blood has a low pressure in front of it. Hers is high.
+- This is the usual fall of the pressure when a patient becomes warm || Warm vessels widen, and then the pressure in front of the heart falls as well. Hers went the other way.
+
+? A visitor asks: "Now that the operation is over, are the narrow places in my father's heart arteries gone?" What do you answer? | Old and new roads | g3@heart:normal=A healthy heart, to compare
++ "No. They are still there, and the blood now flows around them" || A bypass is a detour. The sick place stays, and the same disease can go on in the old arteries and in the new roads. So the tablets and the way of life matter as much as before.
+- "Yes. The surgeon cut them out and sewed the healthy ends together" || Nobody cuts pieces out of a heart artery. The new road is sewn on behind the narrow place.
+- "Yes. They were opened with a balloon at the end of the operation" || A balloon belongs to the heart laboratory and to a stent. In this operation the surgeon leaves the narrow place alone.
+- "No. They will now become wider by themselves, month after month" || Nothing pulls them open. Often they even close completely, because less blood flows through them now.
+
+# Vein as artery
+## Yesterday it lay in his leg | heart/borrowedvein/0=In his leg
+Look at the vein in its old place. Its wall is thin and soft, and the blood in it is dark and slow. The pressure is about 10 mmHg when he lies down. Its only hard work was to bring blood back up when he stood, and for this it has small valves that let blood pass in one direction.
+The inside is covered with the same smooth lining as an artery, and nothing sticks to it. But one part is missing. An artery has two firm elastic sheets in its wall, which catch each beat and spring back. A vein has only loose fibers there [veinaging18]. Nobody ever asked it to stand a pulse.
+why: The valves are the reason why the surgeon turns the vein around before sewing it on. Otherwise the first valve would stop the blood on its way to the heart.
+
+## The first beat at high pressure | heart/borrowedvein/1=The first beat
+Then the clamp on the aorta opens. Within one second the pressure inside the vein jumps, and from now on it goes up and down 90 times a minute, day and night.
+sum: How much more pressure is this? | 80 ÷ 10 = 8 | His mean arterial pressure (MAP) against the pressure in a leg vein at rest. Eight times as much
+The thin wall is stretched wide. Some cells of the lining lose their hold and float away. Others have already suffered on the table, because the vein lay without blood for a while and was filled with pressure to look for leaks. Under the lost cells lies bare tissue, and for the blood this looks exactly like a wound.
+This cannot be avoided. But it can be made smaller: with gentle hands, with little pressure during the test, and with a blood pressure that is not too high in the first night.
+
+## Platelets stick to the bare places | heart/borrowedvein/2=The first hours
+The blood does what it always does at a wound. Platelets catch on the bare tissue, open up and call others. In a cut finger this saves you. In a vein that leads to the heart muscle, it can close the whole road within hours.
+Whether this happens depends on three things: the wall, the blood and the speed. His wall is hurt. His blood is ready to clot after an operation. And the speed depends on where the vein ends, because behind it lies a small artery that takes only as much blood as it can use. The smaller it is, the slower the blood moves.
+num: 10 of 100 | vein roads close in the first month, mostly by a clot | This is the time in which aspirin has the most to win | veinaging18
+num: 88 and 55 of 100 | veins were open after ten years when they led to an artery wider than 2 mm, and to a smaller one | So the place where a road ends matters as much as the road itself | graftten04
+
+## For a year, cells grow inward | heart/borrowedvein/5=One year
+Within some weeks a new lining covers most of the bare places. That is the good news. But the wall has understood the message of the high pressure, and it starts to build. Muscle cells divide and wander to the inside, where they lay down fibers. At first this is useful, because a thicker wall can carry the pressure.
+Sometimes it does not stop. The new layer grows, and the opening becomes narrow from year to year. In an artery the elastic sheets would hold these cells back. In the vein almost nothing stands in their way.
+num: 25 of 100 | veins had failed when patients were examined 12 to 18 months after the operation | 4,343 veins were looked at. The risk was higher after long operations and when the heart artery behind it was poor | veinfail14
+why: An inspection after one year would find this, but most people feel nothing, because the other roads share the work. So nobody does it without a reason.
+
+## Ten years later: soft plaque | heart/borrowedvein/6=Ten years
+Now the old disease comes back at a new place. LDL cholesterol enters the thick wall, white cells eat it and die, and a soft yellow core grows. In his own heart arteries this took decades. In a vein it can take ten years or less, and the cap above the core is thin.
+Look at the second vessel in the picture. It is the mammary artery, and it is clean. This was not luck.
+num: 85 and 61 of 100 | mammary arteries and veins were open ten years after the operation in American veterans | The road to his most important artery is the one that lasts | graftten04
+So why does not everybody receive only arteries? There are not enough of them, they take longer to prepare, and taking both mammary arteries slows the healing of the breastbone, above all in diabetes. In a trial with more than 3,000 people, two mammary arteries instead of one did not save lives in 15 years [artfifteen26].
+
+>> Put the life of his vein in the right order | From the leg to the heart | g2@heart:normal=A healthy heart, to compare
+
+## Why the artery stays clean | g1p=The roads on his heart
+The mammary artery was born for this pressure. It has a firm elastic sheet, and its lining makes more nitric oxide than others do. This small gas keeps the vessel wide, and it tells platelets and white cells to move on [mammary25]. It also was not cut out. It still hangs on its stem, with its own small vessels and nerves in the coat around it.
+But it has one weakness, and you need to know it tonight. It has a strong ring of muscle, and this ring can cramp. Then the best of his three roads closes for minutes or hours, although nothing is wrong with its wall. In the chapter about the first night you will watch it happen.
+num: 4 to 5 of 1,000 | patients had a proven cramp of a road or of a heart artery around the operation | It is rare, but the authors believe that many are never recognized | graftspasm16
+warn: A cramp of the mammary artery hits the front wall of the left ventricle, and this is the largest piece of muscle that one road can supply.
+
+? A 58-year-old man had a bypass ten years ago. Now he has pressure in his chest again. An angiogram shows one clean road and one that is nearly closed by soft plaque. Which one is most likely the clean one? | Ten years later | g5@heart:normal=A healthy heart, to compare
++ The artery from behind his breastbone || Its wall was made for high pressure, and it makes more of the gas that keeps platelets away. After ten years it is open far more often.
+- The vein from his leg, because it is wider than the artery || It is wider, but this does not protect it. Slow blood and a stretched wall are its problem.
+- Both look the same, because they carry the same blood || The blood is the same, and the walls are not. This is what makes the difference.
+- The old heart artery itself, because it was relieved || Relief does not clean an artery. Behind the new road, the old narrow place often closes completely.
+
+? A student says: "In the leg this vein was healthy for 60 years. Why does it become ill within ten years on the heart?" What is the best answer? | Sixty and ten | g3@heart:normal=A healthy heart, to compare
++ "Here it carries the pressure of an artery, and its wall was not built for it" || In the leg the pressure was about 10 mmHg, on the heart it is about 80, and it pulses. The wall is hurt, grows thick and collects fat.
+- "The heart moves all the time and rubs the vein against the breastbone until it tears" || The vein lies on the front of the heart and moves with it. Rubbing is not what closes it.
+- "The body sees it as foreign tissue, and the immune system destroys it" || It is his own vein. Rejection happens with organs of other people.
+- "It receives too little oxygen there, because the blood in it is dark" || It is the other way round. On the heart it carries red blood from the aorta for the first time.
+
+# Low pressure
+## Ask three numbers, not one | c:ijswan/3=The catheter in the lung
+Suppose that the alarm rings at midnight and his blood pressure is 82/48. Many people now reach for a medicine that raises it. Wait one minute, because the same pressure can have five different causes, and what saves him in one case harms him in the next.
+His catheter in the lung artery makes this easier than anywhere else in the hospital. Read the numbers together. The central venous pressure (CVP) shows how full it is in front of his right heart, the pulmonary artery occlusion pressure (PAOP) shows the same for the left heart, and the cardiac index shows how much leaves it.
+table: What went wrong | CVP | PAOP | Cardiac index
+row: Nothing, he is stable | 9 | 11 | 2.6
+row: He bleeds | Falls to 2 to 4 | Falls to 4 to 6 | Falls
+row: Blood presses on the heart | Rises above 15 | Rises, and both come close together | Falls
+row: The muscle is weak or a road is closed | The same or higher | Rises above 18 | Falls
+row: The vessels are wide open | The same or lower | The same or lower | Normal or high
+You see the pattern. Two causes empty the heart, two fill it, and only the wide vessels leave the flow high. For this last case there is a fourth number, and you can work it out at the bed.
+sum: His resistance tonight | (80 − 9) ÷ 4.9 × 80 = 1,160 | Mean arterial pressure (MAP) minus central venous pressure (CVP), divided by the liters per minute. Usual: 800 to 1,200. Below 800 the vessels are too wide
+err: To give fluid to every low pressure | It helps when he bleeds or when the vessels are wide. A weak or squeezed heart only becomes fuller | Look at the two filling pressures first. High means: no fluid until somebody has looked with ultrasound
+
+## A clot behind the bone | g7=The place behind the breastbone
+After this operation the sac around his heart is not closed again, and so many people think that blood can no longer press on the heart. It can. Blood that does not run off turns solid, and a clot the size of a plum beside the right atrium is enough. There the wall is as thin as paper and the pressure is low.
+This kind hides well. The textbook signs are often missing, because the clot presses only on one place. On an ultrasound through the chest wall, the drains, the wires and the air are in the way. The best look is from behind, through the esophagus.
+num: 15 patients | with too little blood flow soon after a heart operation had a clot in front of the right ventricle or beside it | The left ventricle was small and squeezed well, so the muscle was not the problem. Seven were opened again at once, with good results | clotpress93
+num: 58 of 100 | patients with an unstable circulation after a heart operation received another treatment after an ultrasound through the esophagus | In more than half, the first idea of the team had been wrong or incomplete | teeicu01
+how: The pressure falls, the two filling pressures rise, and the drains are dry: call the surgeon while you look ; Check the tubes for kinks and clots from the skin to the box ; Give a little fluid and keep the pulse fast, because a squeezed heart lives from many small beats ; Do not put him deeper to sleep and do not raise the pressure of the ventilator ; Make the operating room ready. If there is no time, the chest is opened here at the bed
+
+## Wide vessels after the machine | vascular/sepsis-endo/2=Wide vessels (example)
+His blood ran for some time over plastic, pumps and filters. The body answers with a storm of messengers, as if it had met an army of germs, and sometimes the vessels lose their tone. Then the skin is warm, the heart pumps a lot, and still the pressure is low. This is called <b>vasoplegia</b>, and it happens in 9 to 44 of 100 patients, depending on who counts and how [vasoplegia21].
+Here a medicine that narrows the vessels is right, and it is the only one of the five causes in which it treats the problem itself.
+num: 32 and 49 of 100 | patients died or had a severe problem within a month, with vasopressin and with norepinephrine | 300 patients with wide vessels after a heart operation. With vasopressin fewer of them had atrial fibrillation as well | vancs17
+In the United States most teams still start with norepinephrine and add vasopressin early. What counts is that the flow was measured before, because in a cold and weak heart the same medicine makes a bad night worse.
+watch: He takes an ACE inhibitor or a similar tablet against high blood pressure at home? These medicines make wide vessels after the operation more likely. It is one of the first questions to his wife or to his chart.
+
+## If his heart stops | x:ekg/vf-ask=An arrest (example)
+It happens to 1 to 5 of 100 patients after a heart operation [arrestrate19], and it is unlike every other arrest in the hospital. The cause is nearly always near: a clot, a bleeding, a closed road or a dangerous rhythm. And the chest can be opened again in minutes. So the American heart surgeons have written rules of their own [stsarrest17].
+table: What you see | First | Then
+row: Ventricular fibrillation | Three shocks, one right after the other, before anybody presses on the chest | Open the chest again
+row: No beat at all, or a very slow one | Turn on his pacemaker box with the highest output | Open the chest again
+row: A rhythm but no pulse | Look for a reason that can be removed in seconds | Open the chest again
+The chest should be open within five minutes. And the usual full dose of epinephrine is left out, because if the heart starts again in the next moment, the pressure shoots up, and the fresh seams tear.
+why: Pressing on the chest pushes the cut bone and the new roads against the heart. One minute without it is allowed here, if the shock or the box can bring the heartbeat back faster. If they cannot, you press like everywhere else.
+tip: Know before midnight where the cart with the saw and the wire cutter stands. Nobody finds it while the alarm rings.
+
+@alike The pressure falls in the first night | g5@heart:normal=A healthy heart, to compare
+dx: ! Bleeding | Full drains or a growing belly or thigh, both filling pressures low, a fast pulse | It needs blood and clotting help, and above 200 mL an hour for two hours it needs the surgeon
+dx: ! Blood that presses on the heart | The drains fall silent, the filling pressures rise and come close together | The chest must be opened. Fluid only wins minutes
+dx: ! A closed or cramped road | New high ST lines in neighboring leads, and the pressure in front of the left heart rises | Twelve leads at once. A cramp needs medicines, a clot needs the heart laboratory
+dx: A stunned muscle | No new lines in the EKG, cool skin, the wall squeezes weakly everywhere | It wakes up within a day or two, and until then a medicine or a pump helps
+dx: Wide vessels | Warm skin, a high flow, resistance below 800 | Norepinephrine and vasopressin narrow them
+dx: ! Air around a lung | The ventilator alarm for high pressure rings, and one side does not rise | A chest drain or a needle. An X-ray takes too long
+dx: The pacemaker loses its grip | Sharp lines without a beat behind them | Raise the output and check every plug
+settle: Three looks take one minute: the drains, the twelve leads and the two filling pressures. Then ask for the ultrasound.
+trap: A low pressure after warming up is often called normal. It is, when it comes slowly and ends with a little fluid. It is not, when the flow falls with it.
+
+? A 66-year-old man had a bypass five hours ago. His pressure is 84/40, his skin is warm and pink, and his cardiac index is 3.6. His central venous pressure (CVP) is 6, and his drains bring 40 mL an hour. What helps him most? | Warm and low | g4@heart:normal=A healthy heart, to compare
++ A medicine that narrows his vessels, such as norepinephrine || His heart moves plenty of blood, and nothing bleeds. The vessels are too wide, so they have to be narrowed.
+- Opening his chest again, because a clot presses on his heart || A squeezed heart cannot pump 3.6 liters for each square meter. And the pressure in front of it would be high.
+- Dobutamine, because his heart muscle needs to squeeze harder || It already moves more than usual. Dobutamine opens vessels as well and would lower the pressure further.
+- Two units of red cells, because he must have lost much blood || With 40 mL an hour and a high flow, a loss of blood does not explain this pressure.
+
+? A 72-year-old woman had a bypass operation this afternoon. Suddenly the monitor shows ventricular fibrillation, and she has no pulse. The defibrillator stands next to her bed. What comes first? | No pulse, chest just closed | g1@heart:normal=A healthy heart, to compare
++ Three shocks in a row, before anyone presses on her chest || The machine is ready, and a shock can bring the beat back within seconds. Pressing on a freshly closed chest can tear seams, so it waits this one minute.
+- Thirty compressions, and then the first look at her rhythm || This is right on the street and in every other ward. Here the rhythm is known, and the chest has just been closed.
+- One milligram of epinephrine, and then a shock two minutes later || If the heart starts after this dose, the pressure shoots up and the new seams can burst. The surgeons' rules advise against it.
+- A quick transport to the operating room, because only there she is safe || The minutes on the way are lost. Her chest can be opened where she lies.
+
+# The first night
+## Warm, then awake | x:dev/epi=His pacing wires
+The heart-lung machine cooled him, and he arrived with 97.2 °F. This sounds close to normal. But the number was measured deep inside, and his arms and legs are colder. As they warm up, they take heat from the middle, and his vessels open. So expect it: within the next hours his pressure will fall a little, and he will need fluid although he does not bleed.
+Cold has three effects that you do not want. It slows the clotting, so he bleeds longer. It makes the vessels tight, so his stunned heart pushes against a wall. And when the anesthesia fades, he shivers. Then his muscles burn oxygen like on a hard run, and his heart cannot deliver it yet.
+how: Cover him with a blanket that blows warm air, also over the legs ; Measure the temperature in the same place each hour, because mouth, bladder and blood differ ; If he shivers: warm the skin, treat the pain, and ask for a small dose of a medicine against it ; Stop the warm air at 98.6 °F. A fever in the first night is not good for his brain ; Have fluid ready before he becomes warm, not after
+num: 149 patients | after a bypass were warmed with blown air or with a mattress full of warm water | With the air their skin was warmer, and fewer of them needed a strong medicine to open tight vessels | warmair00
+
+## Out with the breathing tube | lungs/vent-wake/3=A breathing trial (example)
+Formerly people slept until the next morning after such an operation. Today the goal is to let them breathe alone within six hours, if nothing speaks against it [fastsix25]. The tube is not harmless: it hurts, it needs sedation, and the pressure of the machine makes it harder for blood to return to his heart.
+Many people fear this step, and so it is late for no reason. The studies speak clearly.
+num: 4 to 9 hours | earlier did patients breathe alone when the team had a plan with a fixed goal for it | 28 trials with more than 4,000 people. They did not die more often, and the tube did not have to go back more often | fastcard16
+table: Before the tube comes out | In him now | Ready?
+row: Awake, squeezes a hand, lifts his head | Still asleep | Not yet
+row: Temperature above 96.8 °F (36 °C) | 97.2 °F | Yes
+row: Less than 100 to 150 mL an hour from the drains | 80 mL | Yes
+row: The circulation is steady with little help | 112/64 mmHg, cardiac index 2.6 | Yes
+row: Enough oxygen with 40 to 50% in the air | 96% | Yes
+So only one line is missing. Stop the sleeping medicine, treat his pain before he feels it, and tell him where he is as soon as his eyes open: "The operation is over, it went well. You cannot speak, because the tube is still in. Squeeze my hand."
+tip: His wife may hold his hand at this moment. A known voice makes him calmer than any medicine.
+
+## Aspirin before midnight | heart/borrowedvein/3=With aspirin
+He came at the end of the operation, and he still bleeds a little. And yet he receives aspirin tonight, through the thin tube in his nose. This sounds wrong, so you should know the reason.
+Remember the bare places in his two veins. Platelets catch on them in the first hours, and aspirin keeps those platelets from calling others. Whoever waits until all is dry has missed the time in which it helps the most.
+num: Within 6 hours | after the operation aspirin should start, 100 to 325 mg a day, and it continues for life | It is a strong recommendation of the American guideline, to keep the veins open | revasc21
+num: 1.3 and 4.0 of 100 | patients died in the hospital, with aspirin in the first 48 hours and without it | 5,022 people in 17 countries. Strokes and heart attacks were about half as common, and bleeding was not more common. They were not drawn by lot, so a part of the difference may have other reasons | aspcabg02
+Would a second medicine against platelets be even better? It keeps more veins open [ticagraft26]. But people did not live longer or have fewer heart attacks with it, and so for him the surgeon decides with a look at his veins.
+err: To skip the dose because 80 mL an hour come from his drains | This amount is no reason. Above 200 mL an hour it would be one | Ask the surgeon for a number: "From how many milliliters on shall we wait?"
+
+## His sugar tonight | endocrine/beta-cell/0=Where insulin is made
+He has had type 2 diabetes for 12 years, and tonight his glucose is 168 mg/dL with insulin in a vein. Why so much effort for a number that he sometimes had at home?
+An operation is an alarm for the whole body. Adrenaline and cortisol call for sugar, and the insulin works badly. In sugar-rich blood white cells are slow, and his breastbone is an open gate for germs for some days. So the goal is a clear line.
+num: Below 180 mg/dL | with insulin in a vein, without letting it fall too low | The American guideline recommends this after every bypass, because it prevents infections of the breastbone | revasc21
+num: 49 and 48 of 100 | people with diabetes had complications, with a goal of 100 to 140 and with 141 to 180 | 302 people after a bypass took part. In those with diabetes, tighter was not better | glucocabg15
+sum: How far is he from the line? | 180 − 168 = 12 mg/dL | Close. So measure each hour, and do not wait for the second high value
+err: To stop the insulin because he does not eat | He makes sugar himself tonight, more than a meal would bring | Lower the rate with the values, and let sugar run beside it when he falls below 100
+
+## A cramp in his best road | heart/borrowedvein/4=The cramp;g7p=His numbers
+It is the second hour of the night. He has been stable, and now his pulse is 108, the box has nothing to do anymore, and his pressure falls. The monitor shows that the line behind the sharp wave has risen.
+table: Measured | Before | Now
+row: Heart rate (HR) | 90 a minute | 108 a minute
+row: Blood pressure | 112/64 mmHg | 92/56 mmHg
+row: Pulmonary artery occlusion pressure (PAOP) | 11 mmHg | 16 mmHg
+row: Cardiac index | 2.6 | 2.0
+row: Oxygen left in the mixed venous blood | 66% | 58%
+sum: Blood with one beat | 2.0 × 1.89 = 3.8 liters, and 3,780 ÷ 108 = 35 mL | An hour ago it was 55 mL
+The twelve leads show high lines in V2 to V4. This is the front wall, the land of the mammary artery. It can be a cramp, a clot or a kink, and nobody can tell them apart from the outside. So do two things at once: treat the cramp, and call the heart laboratory.
+how: Twelve leads, and compare them with those from his arrival ; Call the surgeon and the heart laboratory now, not after the first dose ; Nitroglycerin in a vein, in small steps, because 92/56 does not leave much room. A calcium channel blocker such as nicardipine is the second choice ; If the pressure falls below a mean arterial pressure (MAP) of 65, a little norepinephrine goes with it ; Are the lines still high after some minutes? Then he needs pictures of his roads
+num: 118 of 5,427 | patients needed an angiogram in the first hours after a bypass, because the EKG or the blood showed dying muscle | In 67 of them a road really was closed or narrow. In the others it was something else | graftfail06
+
+## The box at the foot of the bed | x:ekg/junc-heart=Slow rhythm;g9p=The box helps
+So far the box has pushed only his atria, and the rest went by itself. In the next days his own heart should take over, and so the box is paused now and then to see what is underneath. Suppose that his sinus node is still asleep at this moment. Then a slow rhythm comes from the knot between atria and ventricles, and in the strip no P wave stands before the sharp lines. The atria do nothing, or they squeeze at the wrong time.
+For a healthy heart this would be a small loss. His is stiff after the operation, and it needs the last push of the atria to become full. This push can be a quarter of each beat.
+table: What the box does | Letters on the box | When it is right
+row: It pushes the atria only | AAI | The way to the ventricles is open, as in him now
+row: It pushes the ventricles only | VVI | An emergency. The push of the atria is lost
+row: It pushes the atria, waits a moment, and pushes the ventricles | DDD | The way is blocked or slow, and he needs every milliliter
+Nobody knows yet whether the way to his ventricles will stay open, and so the box is set to DDD at 90 a minute. His pressure comes to 114/64 mmHg and his cardiac index to 2.7, which is a little more than before.
+num: 17 of 1,000 | patients had a problem when the wires were pulled out some days later, and 1 of 1,000 had blood around the heart | 18,453 people. So they are pulled in the morning, when enough people are there, and he stays in bed for an hour afterwards | wirepull23
+err: To leave the output of the box where it was on the first evening | The tissue around the wires swells, and every day it needs a stronger push | Test it each day, and set it to twice the smallest working value
+
+? A 59-year-old man had a bypass four hours ago. His drains bring 60 mL an hour. The aspirin is due, and a colleague says: "Not while he still bleeds." What is right? | The evening tablet | g2@heart:normal=A healthy heart, to compare
++ Give it now, because the veins are in the greatest danger tonight || Platelets settle on the bare places in the first hours. The guideline wants aspirin within six hours, and 60 mL is a usual amount.
+- Wait until the drains have been dry for a whole day, then give it || By then a vein may be closed. The drains of most patients never become completely dry on the first day.
+- Give clopidogrel instead, because it causes less bleeding than aspirin || It does not bleed less, and aspirin is the medicine with the best proof in the first hours.
+- Give nothing, because the new roads are his own tissue and cannot clot || It is his own vein, but its lining is hurt. This is exactly where clots begin.
+
+? A 64-year-old woman has high lines in V2 to V4 three hours after a bypass. Her pressure is 100/60. Nitroglycerin runs, and after ten minutes nothing has changed. What now? | Nothing has changed | g1@heart:normal=A healthy heart, to compare
++ An angiogram at once, because the road may be closed by a clot || A cramp usually opens under the medicine. If it does not, only pictures show what is wrong, and every minute costs muscle.
+- Double the medicine every hour until the morning and look again then || In these hours the front wall could die. A medicine cannot open a clot or a kink.
+- Nothing more, because high lines are normal after every heart operation || An irritated sac can lift the lines in most leads. Three neighbors in the front are something else.
+- Take the blood test for troponin and decide when it comes back || Troponin is high after every bypass. It costs time and answers nothing.
+
+? He has been awake for ten minutes, and the tube is still in. He breathes 34 times a minute, his pulse is 118, and his eyes are wide. His drains are quiet and his EKG is unchanged. What do you do first? | Wide eyes | g3=His heart from above
++ You ask him about pain, and you tell him what has happened || Pain and fear are the most common reasons, and both can be treated in minutes. He can answer with a nod.
+- You give him the sleeping medicine again and try it tomorrow || This would cost him a whole night with the tube. First look for the reason.
+- You take the tube out at once, because it obviously disturbs him || With 34 breaths a minute he could tire within an hour. First he has to calm down.
+- You tie his hands, so that he cannot reach the tube || This makes fear larger. A hand that is held does the same work better.
+
+# Days and years
+## Every day something leaves | g9=His heart on day three
+The first night is over, and from now on the best sign is that things disappear. Each tube that goes makes him freer and takes away one door for germs.
+table: Day | What goes | What comes
+row: 1 | The catheter in his neck, the line in his wrist, the tube in his bladder | He sits in a chair and drinks. The first steps beside the bed
+row: 2 | The drains, when they bring little and nothing red | A walk to the door. Tablets instead of pumps
+row: 3 to 4 | The pacemaker wires, when his own rhythm is steady | The stairs, with somebody beside him
+row: 5 to 7 | The hospital | A letter, his tablets and a date for the heart program
+num: 8.8 and 3.6 of 100 | patients had blood around the heart after days, when the drains came out on the first day and when they stayed until the second or longer | 484 people after heart operations. A day more with an annoying tube can be worth it | drainlong19
+watch: Around day five to ten a feeling of weakness, a fast pulse and a low pressure can still be blood or water around the heart. It comes slowly then, and it is easily taken for tiredness.
+
+## An irregular pulse on day two | g8p=His rhythm breaks up
+On the second day his pulse jumps to 128 and becomes irregular. His pressure is 98/60 mmHg, and his cardiac index is 2.2. This is <b>atrial fibrillation (AF)</b>, and it is the most common trouble after this operation. His atria are swollen and irritated, and at this speed his stiff ventricle has too little time to fill.
+It frightens him more than you, and you can tell him that it mostly passes within weeks. His heart rate is slowed first. A shock is needed only when his pressure falls further or when he becomes confused.
+num: 32 and 17 of 100 | patients had it without and with a small window at the back of the heart sac | The window lets blood run off to the left lung. 420 people were drawn by lot, and nobody was harmed by it | palacs21
+You find each step, with the doses and the question of a blood thinner, in <a href="case.html?guide=heart:postopaf" target="_blank" rel="noopener">the lesson of the woman who had it on her first walk</a>.
+tip: A beta blocker that is started again on the first morning makes it less likely [revasc21]. Look whether his is on the list.
+
+## A cut bone and a cut leg | musculoskeletal/fx-heal/0=A fresh break (example)
+His breastbone is held by steel wires, and it heals like any broken bone, in six to eight weeks or a little more. During this time a strong pull to both sides is bad for it. What is not bad, is movement.
+For many years people were told to lift nothing heavier than a bag of milk and never to use their arms. Nobody had tested this. Today many hospitals teach a simpler rule: <b>keep your arms in the tube</b>. Imagine a narrow barrel around your chest. Elbows close to the ribs, you may push, pull and lift what you can lift without pain. Elbows far away, you stay light.
+num: 12 studies with 2,853 people | compared strict and loose rules for the arms | With loose rules the wound did not open more often, pain was the same, and people were fitter | sternloose26
+num: 3.7 of 100 | patients had a serious problem with the breastbone in a trial with 3,102 people | The odds were almost three times as high with diabetes. This is why his sugar and his skin are looked at every day | sternart22
+how: Cough with a pillow pressed to the chest ; Roll to the side, let the legs fall, then sit up ; Report a click in the bone, new pain, fever or fluid at once, also after weeks ; The leg: put it up when he sits, and look at the wound each day, because it becomes infected as often as the chest
+
+## Not himself for a few days | lungs/vent-wake/1=Awake and calm, the goal
+In the second night he may see ants on the wall or think that he is at his office. This is called <b>delirium</b>. It comes and goes within a day, and it is not the beginning of dementia. But it lengthens his stay, and it can be made less likely.
+Diabetes, a long time on the ventilator and a depression before the operation raise the risk [posdelir21]. He has the first, and the second is in your hands.
+how: Glasses and hearing aids back on his head, as soon as he opens his eyes ; A clock, daylight, and quiet and darkness at night ; People he knows, and the same faces in the team ; Move him every day, and take away tubes ; Ask for a check when he is suddenly confused AND weak on one side, because this is a stroke and not delirium
+Later, at home, many people feel low. They cry easily, sleep badly and are afraid of each pulse beat. For a week or two this is normal. When it stays, it is an illness of its own, and it can be treated.
+num: 73 and 35 of 100 | people with a depression after a bypass were well again after nine months, with and without talks that train new ways of thinking | 123 people were drawn by lot | cbtcabg09
+
+## Why it was worth the cut | g10=His new roads from behind
+In the worst hour he will ask: "Why did I not take the stents?" He deserves a real answer, and it lies in his diabetes. His arteries are narrow in many places, and new ones come every year. A stent treats one place. A road that ends far down covers all places in front of it, also those which do not exist yet.
+num: 24.3 and 18.3 of 100 | people with diabetes and several narrow arteries died during the years after stents and after a bypass | 1,900 people, some followed for up to 13 years | freedom19
+So the operation gives him time, and the tablets decide how much. They protect the old arteries and the new veins alike.
+table: What he takes | What it does for his roads | Until when
+row: Aspirin | Keeps platelets from the walls | For life
+row: A strong statin, and more if it is not enough | Less cholesterol for the thick vein walls. The goal for his LDL cholesterol is below 55 mg/dL [dysl26] | For life
+row: A beta blocker | Fewer attacks of an irregular pulse | Weeks to months, then it is discussed
+row: Medicines for diabetes and blood pressure | Gentle pressure and less sugar in the wall | For life
+In families from India heart disease often starts earlier than in others. So ask him about his children and his brothers. They should have their cholesterol, blood pressure and glucose measured now and not at 60.
+
+## Back to the desk | g1@heart:normal=A healthy heart, to compare
+He works at a computer, and he wants to know when he can start again. Be honest, and do not frighten him.
+num: 30 weeks | was the average time until people were back at work after a heart operation, and 34 of 100 never went back | 45 studies. A low mood before the operation was one of the strongest reasons, not the heart | backwork21
+For a desk job, six to twelve weeks are realistic, at first with half days. The best bridge is the exercise program for the heart. The guideline wants it prescribed before he leaves the hospital [revasc21], and the first date should be on paper.
+table: He asks | You answer
+row: When may I drive? | Mostly after four to six weeks, when he can brake hard and turn his chest without pain
+row: May I fly? | After about two weeks for a short flight, if he can climb a flight of stairs without stopping
+row: And lie with my wife? | When two flights of stairs are easy. The weight of the body should not rest on the arms at first
+row: My grandchild weighs 20 pounds | Sit down and let it climb onto your lap
+num: 15 of 100 | patients did not wear a seat belt after the operation because it hurt | A small towel under the belt solves it. He must wear it | drivecabg07
+
+? A 67-year-old man comes to the emergency room nine days after his bypass. He is tired and short of breath, his pulse is 112, and his pressure is 94/76. His drains came out on the first day. What must be ruled out today? | Day nine | g4@heart:normal=A healthy heart, to compare
++ Blood or fluid around the heart, with an ultrasound || It can collect slowly after the drains are gone. A fast pulse and a small distance between the two pressures fit.
+- Nothing, because everybody is tired in the second week || Tired, yes. But a pulse of 112 with 94/76 does not belong to normal healing.
+- A cold, because he was among many people at home || A cold does not press the two blood pressure values together.
+- Too much exercise, so he should stay in bed for a week || Rest would not help him, and it would cost the time in which the fluid can be drained.
+
+? A woman tells you on the telephone: "Since his operation six weeks ago my husband cries every day, he does not sleep, and he no longer goes to the exercise program." What do you say? | He no longer goes | g5@heart:normal=A healthy heart, to compare
++ "This can be a depression, and it can be treated. Let us find a date this week" || After six weeks it is no longer the usual low mood. Talks that train new ways of thinking helped most people in a trial, and medicines can help as well.
+- "This is normal. After heart operations it lasts a year and then ends by itself" || The first two weeks are normal. Waiting a year would harm his heart, because he no longer moves and may forget his tablets.
+- "He should stay away from the program until he feels better again" || Movement is one of the best helpers against a low mood. He needs support to go there.
+- "The heart is too weak. He needs an ultrasound, and then his mood will follow" || A look at the heart does no harm, but it does not explain or treat his tears.
+
+? A 55-year-old woman with diabetes has narrow places in all three heart arteries. She asks: "Three stents on one morning or a cut through my chest, which is better for me?" What do the studies say? | Three stents or a cut | g3@heart:normal=A healthy heart, to compare
++ With diabetes and three sick arteries, people live longer after a bypass || In the long study fewer of them died after the operation. A road that ends far down also covers the narrow places that come later.
+- Stents, because newer ones are as good as an operation for everybody || For one or two places this is often true. With diabetes and many places it was not.
+- Both end the same way, so she can simply take the one that frightens her less || Her wish counts, but she should know that the two ways did not end alike.
+- Neither, because tablets alone do the same with diabetes || Tablets are needed in any case. With narrow places in all three arteries they are often not enough.
+
+# Remember
+## His case in one minute | g0=His heart, cut open
+A man of 61 with diabetes had three narrow heart arteries. This morning a surgeon laid three new roads around them: one artery from behind his breastbone, and two veins from his leg. The artery was made for high pressure, and it lasts. The veins were not, so their lining is hurt, and platelets settle on it in the first night.
+Two hours later his pressure was 112/64 mmHg, his cardiac index 2.6, and his drains brought 80 mL an hour. He had to become warm, wake up, breathe alone and receive his aspirin before midnight.
+Then his best road cramped. The lines in V2 to V4 rose, and the flow fell to 2.0. Nitroglycerin opened it again. On day two his pulse was irregular for a while, and on day six he walked up the stairs. What his roads look like in ten years depends on his tablets, his sugar and his own feet.
+
+## What you hand over | g2=His ventricles, cut across
+how: "61 years old, 168 pounds (76 kg), three roads this morning: mammary artery to the left front artery, veins to the right artery and to a side branch. Type 2 diabetes" ; "Box on AAI at 90, his own pulse underneath is slower. Blood pressure 112/64, mean arterial pressure (MAP) 80 mmHg, goal 65 to 90" ; "Central venous pressure (CVP) 9, pulmonary artery occlusion pressure (PAOP) 11, cardiac index 2.6" ; "Drains 80 mL in the last hour, thin. Call at 200 mL, call at zero" ; "97.2 °F, warm air is on. Glucose 168, insulin in a vein, next value in an hour" ; "Aspirin is due before midnight" ; "Twelve leads from his arrival hang at the bed. New high lines: call the surgeon and the heart laboratory" ; "His wife is in the waiting room. She has seen him once, and she knows why he is cold"
+
+## What to take with you | g8=His heart, with wires and roads
+how: A bypass is a detour. The old narrow places stay, and the disease can go on ; The mammary artery lasts, because its wall was made for this pressure. A vein has to learn it and is hurt on the first day ; Aspirin within six hours protects the veins, even when the drains still bring a little ; Silent drains, a falling pressure and rising filling pressures mean: blood presses on the heart ; Low pressure has five causes. Read the two filling pressures, the flow and the resistance before you treat ; New high lines after a bypass are a closed or cramped road, until pictures show something else ; If his heart stops: three shocks or the box first, then open the chest, and no full dose of epinephrine ; Diabetes and many narrow places: the bypass gives more years than stents
+You can practice his case in <a href="/heart/?case=cabg" target="_blank" rel="noopener">the heart simulator</a>. If you want to know how a team decides between a stent and this operation, go on with <a href="case.html?guide=heart:lmain" target="_blank" rel="noopener">the bus driver with the narrow left main artery</a>.
 
 === heart:mrpap | 45
 # Pink foam

@@ -825,3 +825,30 @@ No clinician has reviewed these pages. Points without a source that was read:
 - The body surface of 0.28 and 0.47 square meters was worked out from 4.9 kg and 57 cm, and 10.1 kg and 77 cm.
 - Values for the days after the operation and for one year later come from the simulator.
 
+
+## heart:kawasaki (3-year-old boy, day six of the fever), PR 741, 2027-01-01
+- His size (3 ft 2 in, 96 cm, 32 pounds, 14.5 kg, body surface 0.62 square meters) is ours. All doses are worked out from it.
+- The Z-score sum uses 2.4 mm as the usual width and 0.4 mm as one step. This fits the formula of the Boston group for the left front artery (0.31471 x BSA^0.36783 minus 0.02449 cm, one step 0.02974 + 0.01649 x BSA cm), which we saw only in a search extract. It gives 4.5 for 4.2 mm, like the simulator's data.
+- Peeling fingertips and 640,000 platelets on day six are early. The page says that both usually come in the second or third week.
+- The steps for the incomplete form, the limit of 36 hours after the infusion and the 10 to 20 of 100 with a returning fever come from the American statement of 2017, read through its abstract and search extracts.
+- The dates of the ultrasounds (1, 2 and 6 weeks, 1 year) are a common schedule. The heart doctor sets the real one.
+- Aspirin 30 to 50 mg per kg and day, then 3 to 5 mg per kg and day. Some hospitals in the United States still start with 80 to 100.
+- The points for the risk (Z-score 2, below six months 1, Asian family 1, CRP 13 or more 1) come from the abstract of the North American score of 2019.
+- The simulator gives only immune globulin and aspirin. The lesson says that the team should discuss a steroid or infliximab today.
+- Table of reactions to the infusion, the warning about ibuprofen, the helmet, and the rule to stop aspirin for six weeks after a chickenpox vaccine have no source on the page.
+- Blood thinners for a giant bulge: named as a choice of the heart center, no doses.
+
+## heart:cabg (61-year-old man, two hours after a bypass), PR 743, 2027-01-01
+- His size (5 ft 7 in, 170 cm, 168 pounds, 76 kg, body surface 1.89 square meters) is ours. Flow, blood per beat and resistance are worked out from it.
+- Goals on the numbers page (central venous pressure 6 to 12, occlusion pressure 10 to 15, mixed venous oxygen above 60%, mean arterial pressure 65 to 90) are common practice. Only the last one comes from the case data.
+- The table of five causes of a low pressure uses typical values (bleeding: 2 to 4 and 4 to 6; squeezed heart: above 15; weak muscle: above 18). They are ours and have no source on the page.
+- Limits for a call to the surgeon: 200 mL an hour for two hours (case data). The study of 2017 used more than 300, 200 and 100 mL in the first three hours.
+- Blood at a hemoglobin below 7.5 g/dL: TRICS III. His hypothetical low pressure would change this.
+- Arrest: three shocks in a row, pacemaker box first in a stopped heart, chest open within five minutes, no full dose of epinephrine. From the 2017 document of the Society of Thoracic Surgeons and a review of 2019, both read as abstracts.
+- Removal of the breathing tube: the table of conditions is common practice. "Within six hours" comes from a consensus of 2024.
+- Glucose below 180 mg/dL and aspirin within 6 hours: 2021 revascularization guideline (slide set).
+- Nitroglycerin first, nicardipine second for a cramp: case data. No doses are given on purpose.
+- Setting the output of the pacemaker box to twice the smallest working value, and one hour in bed after the wires are pulled: common practice, no source.
+- Driving after four to six weeks, flying after about two weeks, the two flights of stairs, work after six to twelve weeks: common advice, no source on the page.
+- The rule to keep the arms in the tube: reviews of small studies. Some hospitals still teach the strict rules.
+- LDL cholesterol goal below 55 mg/dL: 2026 dyslipidemia guideline, as in the other lessons.
