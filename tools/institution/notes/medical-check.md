@@ -837,3 +837,18 @@ No clinician has reviewed these pages. Points without a source that was read:
 - The simulator gives only immune globulin and aspirin. The lesson says that the team should discuss a steroid or infliximab today.
 - Table of reactions to the infusion, the warning about ibuprofen, the helmet, and the rule to stop aspirin for six weeks after a chickenpox vaccine have no source on the page.
 - Blood thinners for a giant bulge: named as a choice of the heart center, no doses.
+
+## heart:cabg (61-year-old man, two hours after a bypass), PR 743, 2027-01-01
+- His size (5 ft 7 in, 170 cm, 168 pounds, 76 kg, body surface 1.89 square meters) is ours. Flow, blood per beat and resistance are worked out from it.
+- Goals on the numbers page (central venous pressure 6 to 12, occlusion pressure 10 to 15, mixed venous oxygen above 60%, mean arterial pressure 65 to 90) are common practice. Only the last one comes from the case data.
+- The table of five causes of a low pressure uses typical values (bleeding: 2 to 4 and 4 to 6; squeezed heart: above 15; weak muscle: above 18). They are ours and have no source on the page.
+- Limits for a call to the surgeon: 200 mL an hour for two hours (case data). The study of 2017 used more than 300, 200 and 100 mL in the first three hours.
+- Blood at a hemoglobin below 7.5 g/dL: TRICS III. His hypothetical low pressure would change this.
+- Arrest: three shocks in a row, pacemaker box first in a stopped heart, chest open within five minutes, no full dose of epinephrine. From the 2017 document of the Society of Thoracic Surgeons and a review of 2019, both read as abstracts.
+- Removal of the breathing tube: the table of conditions is common practice. "Within six hours" comes from a consensus of 2024.
+- Glucose below 180 mg/dL and aspirin within 6 hours: 2021 revascularization guideline (slide set).
+- Nitroglycerin first, nicardipine second for a cramp: case data. No doses are given on purpose.
+- Setting the output of the pacemaker box to twice the smallest working value, and one hour in bed after the wires are pulled: common practice, no source.
+- Driving after four to six weeks, flying after about two weeks, the two flights of stairs, work after six to twelve weeks: common advice, no source on the page.
+- The rule to keep the arms in the tube: reviews of small studies. Some hospitals still teach the strict rules.
+- LDL cholesterol goal below 55 mg/dL: 2026 dyslipidemia guideline, as in the other lessons.
