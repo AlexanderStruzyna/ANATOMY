@@ -967,3 +967,18 @@ No clinician has reviewed these pages. Points without a source that was read:
 - His uncle is counted as a possible warning sign for an ICD, because it is not proven that he had this illness. The near faint is not counted, because the narrow way explains it.
 - The family comes from Kenya; the share of harmless T waves in athletes from East Africa (1.5 of 100) is from one study.
 - Mavacamten is now approved from 30 kg of body weight, aficamten for adults only. The lesson does not choose between them and metoprolol. Would you start with metoprolol in him?
+
+## heart:lvnc (34-year-old woman, high school librarian, wide weak heart with many ridges and a small stroke), PR 764, 2027-01-01
+- Main message of the lesson: the ridges are a sign, the weak muscle is the illness (expert panel 2023, Circulation 2026). The older teaching (arrest of growth, clots in the pockets) is named as outdated. Please check the wording.
+- Height, weight, body surface (1.75 m²), ridge 15.5 mm and solid wall 5 mm are ours; the ratio of 3.1, the ejection fraction of 32% and the scar come from the story. The full volume (137 mL) follows from them.
+- NIH Stroke Scale of zero after the attack is implied ("speech normal, no weakness"), ABCD2 of 2 points is our count.
+- Blood thinner: warfarin first (AHA/ASA 2021, class 2a, expert opinion, read through a web search), start within two days by analogy with ELAN, which studied atrial fibrillation. Whether warfarin needs an injection until the INR is in range is not discussed. Duration "after three months it is looked at again": ours.
+- Newer tablets: only the NAVIGATE ESUS subgroup is cited.
+- Order of the four heart medicines at 108/68 mmHg and "first dose of sacubitril with valsartan in the evening, sitting on the bed": ours.
+- "Antibiotics raise the INR, test within days": from the US label in general, no single antibiotic named.
+- Improvement to an ejection fraction of 44% and a pulse of 70 comes from the simulator, not from a study.
+- Defibrillator at 45% or below with a high-risk gene: AHA/ACC/HFSA 2022, class 2a.
+- Contraception table: CDC 2024, row "stroke", read through a web search.
+- "Exchange the medicines before a pregnancy, ultrasound about three months later": AHA/ACC/HFSA 2022, table on pregnancy.
+- Gene test and insurance: National Human Genome Research Institute, read through a web search.
+- Driving: no numbers, rules differ between states.
