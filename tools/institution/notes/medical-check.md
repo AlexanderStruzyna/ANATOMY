@@ -878,3 +878,17 @@ No clinician has reviewed these pages. Points without a source that was read:
 - Limits in the handover (pulse above 110, systolic pressure below 100) are ours.
 - In the story there is no oxygen treatment and no swelling of the legs. The lesson tells students to look at the calf and at the place of the catheter, without giving a result.
 
+
+## heart:cocaine (32-year-old man, music producer, chest pain after cocaine), PR 750, 2027-01-01
+- Height, weight and body surface (5 ft 9 in, 154 lb, 1.84 m²) are ours.
+- His 12 leads were corrected: the ST line rises about 1.5 mm in V2 to V4, as in his record (before it was 5 mm and more).
+- Aspirin 324 mg comes only after both arms have been compared. Is this the right order in practice?
+- Lorazepam 1 mg into a vein, again after five minutes (from a trial with 27 people). With 120 mg/dL of alcohol the lesson asks for small steps and close watching.
+- Beta blockers: the lesson says "not alone, and something else first", and shows that five studies found no clear difference. Labetalol or carvedilol only if a beta blocker is needed.
+- The lesson does not give doses for phentolamine, calcium channel blockers, sodium bicarbonate and lidocaine.
+- Cooling: limits of 101 and 102 °F are ours, ice water above 104 °F (40 °C) is from the 2023 AHA update.
+- Troponin every 3 hours, creatine kinase every 6 to 8 hours, ultrasound the next morning, catheter before he goes home: a usual plan, no source.
+- Tablets for home depend on the artery (calcium channel blocker and nitroglycerin after a cramp, aspirin and statin with a plaque). No source in the lesson.
+- "Urine is positive for two to three days" has no source of its own (longer in people who use it every day).
+- Naloxone, test strips and never being alone: from the ASAM/AAAP guideline of 2024. Please check that the tone is right for students.
+
