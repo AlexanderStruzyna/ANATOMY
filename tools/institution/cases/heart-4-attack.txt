@@ -1,0 +1,482 @@
+=== heart:antstemi | 32
+# Fifty minutes
+@patient
+
+## Two clocks are running | g1p=The clot
+The first clock started at the truck, when the pain began. It counts the minutes in which a part of his heart receives no blood, and it already shows 50. The second clock starts when the ambulance crew reaches him, because this is his first contact with medical care, and it may run for 90 minutes at most. By then the closed artery has to be open again [acs25].
+Nobody can turn back the first clock. The second one is in your hands, and it matters a great deal. In 114,871 Americans with this kind of heart attack, hospitals compared those who reached the goal with those who did not.
+table: They came by ambulance | The artery was open | Died in the hospital
+row: Within the goal | After 90 minutes or less | 3.3 of 100
+row: Too late | After more than 90 minutes | 12.1 of 100
+A part of this difference comes from the people themselves, because the sickest ones often need more time. After this was taken into account, the odds of dying were still less than half as high when the goal was reached [ischtime22].
+
+## What his heart still delivers | g7p=His numbers
+He weighs 245 pounds (111 kg), and a large body needs more blood each minute than a small one. So his output is first measured for each square meter of body surface, and only then can you tell whether it is enough for him.
+sum: Output for each square meter | cardiac index 2.1 L/min/m² | Usual: 2.5 to 4
+sum: Output for his whole body | 2.1 × 2.35 m² = 4.9 liters a minute | It looks normal on paper, but for a man of his size 5.9 would be the least
+sum: Blood with each beat | 4,900 mL ÷ 104 beats = 47 mL | Usual: 60 to 100. His pulse is fast because each beat carries so little
+sum: Mean arterial pressure (MAP) | (98 + 2 × 64) ÷ 3 = 75 mmHg | Usual: 70 to 105
+sum: Pressure that fills his heart arteries | 64 − 22 = 42 mmHg | Usual: about 70
+The last line needs a word. The heart muscle receives its own blood while it rests between two beats, so the lower pressure, 64 mmHg, pushes the blood in. The pressure inside the left ventricle, here about 22 mmHg, pushes against it. What remains is little, and it is a reason why a weak heart can become weaker by itself.
+
+## The first ten minutes | g0=His heart, 3D
+how: An EKG with 12 leads within ten minutes, before anything else. The crew sends it ahead, and the hospital calls the team while he is still on the road ; Pads for a shock on his chest now, and not when he needs them. About one in nine people with this kind of heart attack had ventricular fibrillation before the artery was open, and with a front wall attack the odds were twice as high [vfstemi15] ; 325 mg of aspirin, and he has to chew it ; A line in his left arm, because the right wrist will be needed later ; Blood for troponin, potassium, glucose, creatinine and blood count. Nobody waits for the results ; Ask for a pain that tears and goes to the back, for an earlier stroke, for bleeding, and for tablets for erections. Each answer changes one of the next steps
+warn: He may look better for a few minutes, and the line on the EKG may sink. Keep going. A clot can open and close again.
+
+? A 61-year-old woman calls a friend. For 20 minutes she has had a heavy pressure in her chest, and she is sweating. Her husband has the car key in his hand and says: "The hospital is close, I am faster than any ambulance." What is the best advice? | The car key | g2=Her kind of heart
++ Call 911, because treatment begins at her front door || The crew takes the EKG at home, wakes the team and can give a shock on the way. In the American study people who walked in had their artery open 195 minutes after the pain began, and those who came by ambulance after 148 [ischtime22].
+- Drive, because every minute counts || The minutes do count. But the clock stops when the artery opens and not when she walks through the door. And if her heart begins to quiver on the road, he cannot help her.
+- Take an aspirin, lie down, and call the family doctor if it is still there in an hour || Aspirin is a good thought. The hour is not, because muscle dies during it.
+- Wait for the next wave of pain, since one pain alone proves nothing || It does not have to prove anything. Pressure in the chest with sweating for 20 minutes is enough to call.
+
+# The silent wall
+## A crack, and a door that shuts | heart/wavefront/0=The door shuts
+For years fat had collected in the wall of his left anterior descending artery (LAD), the vessel that runs down the front of the heart. He never felt it, because the blood still had room to pass. Smoking, high blood pressure, a high LDL cholesterol and a blood sugar that nobody had measured kept this spot inflamed, and the cap of tissue over the fat became thin.
+Today the cap tore. To the blood it looks like a wound, and blood treats every wound in the same way: platelets stick to it, call for others, and threads of fibrin tie them together. On your finger this saves you. In an artery that is hardly wider than a thin drinking straw it shuts the door, and in him it shut close to the beginning of the LAD, before its first large branches.
+Behind this door lie the front wall of the left ventricle, the front part of the wall between the ventricles, and the tip.
+
+## The wall stops within a minute | heart/wavefront/1=The wall stops
+A heart muscle cell has almost no stores. Without oxygen it stops shortening after a few beats, long before it dies. You could say that it saves its last energy to stay alive.
+So the whole front wall stands still, which is called akinesia, while the other walls go on working. His ejection fraction (EF), the share of blood that the left ventricle throws out with each beat, falls to about 35%. Usual is 55 to 70%.
+This is the most hopeful picture of the whole lesson, if you read it correctly. A wall that does not move is not a wall that is dead. An ultrasound cannot tell the two apart today, and this is why nobody should say at his bedside that "the front wall is gone".
+
+## Death walks from the inside to the outside | heart/wavefront/2=From inside to outside
+In 1977 researchers closed a heart artery in dogs, opened it again after different times, and looked at what was left. The cells did not die all at once. The innermost layer died first, and from there death moved outward like a wave.
+table: The artery stayed closed for | Of the muscle in danger had died
+row: 40 minutes | 38 of 100 parts
+row: 3 hours | 57 of 100 parts
+row: 6 hours | 71 of 100 parts
+row: 24 hours | 85 of 100 parts
+These numbers come from dogs [wave77]. In people it is often slower, because small side paths bring a little blood, and in some it is faster. But the direction is the same. The innermost layer lies at the very end of the line, and with each beat it is squeezed hardest.
+Look at the first two rows. Most of the loss happens early, and so an hour that you save at the beginning is worth more than an hour that you save later. Your patient stands at minute 50.
+
+## Why the line on the EKG rises | heart/wavefront/3=Why the line rises
+Cells without oxygen leak. Potassium flows out of them, their electrical charge becomes weaker, and now a border runs through his heart, with healthy muscle on one side and injured muscle on the other. Where two parts with different charge touch each other, a current flows, and it also flows in the moment when the heart should be electrically silent.
+The EKG draws this as a raised ST segment, the piece between the sharp wave and the round one. If the injury goes through the whole thickness of the wall, the leads that look at this wall show the line above its usual level. This is why the picture on paper is so valuable: it tells you that a door is closed right now, and in which wall.
+
+## Why his lungs crackle | heart/mi-organ/2=Water in the lungs (example)
+The right ventricle works as always and sends blood into the lungs. The left one cannot pass on as much as it receives, so the blood waits in front of it. The pressure there, measured with a catheter as the pulmonary artery occlusion pressure (PAOP), is 22 mmHg, and usual is 6 to 12. From about 18 mmHg on, water begins to leave the fine vessels of the lung. You hear it as crackles at the bottom of both lungs, and the oxygen saturation is 94%.
+This sign is used to sort people on the first day. The four steps are named after the physician Thomas Killip.
+table: Killip class | What you find | Died in the hospital
+row: I | Clear lungs | 1 of 100
+row: II, your patient | Crackles in the lower half, or an extra heart sound | 3 of 100
+row: III | Crackles up to the upper half, short of breath at rest | Not given in the summary of the study
+row: IV | Shock: cold, confused, low pressure | About 70 of 100
+The numbers come from 288 people in one hospital in Lithuania between 2018 and 2021 [killipnew26]. So your patient stands on a good step today, and your work is to keep him there.
+
+>> Put the way from the crack to the crackles in the right order | From the crack to the crackles | g3=His heart, 3D
+
+? A student sees the ultrasound of your patient and says: "The front wall does not move at all. So this muscle is dead, and we can take our time." What do you answer? | A wall that stands still | g4=His heart, 3D
++ Still is not dead, and this is why we hurry || Muscle without oxygen stops working within a minute, and it dies over hours. At minute 50 a large part of this wall can be saved, and each delay makes the part smaller.
+- Right, because living muscle always moves || Living muscle moves when it has oxygen. Without it, it stands still first and dies later. Between the two lies the time in which treatment works.
+- The ultrasound is wrong, the wall must move a little || It is right, and it fits his low pressure. The mistake is not in the picture but in what the student reads from it.
+- We can take our time, but only until the troponin is back || Troponin tells you that cells have already broken. It comes too late to be the signal to start.
+
+# Read the leads
+## How high is too high? | x:leads/antstemi-V1-V2-V3-V4-st=His front leads
+Each lead looks at the heart from its own place. V1 and V2 look at the wall between the ventricles, V3 and V4 at the front. In all four of them his ST segment stands above the line: by about 2 mm in V1, 4 mm in V2, and 5 mm in V3 and V4.
+How much is too much? That depends on the place, on the sex and on the age, because young men have a slightly raised line in these leads although they are healthy. The newest definition of a heart attack, from August 2026, gives these limits for two neighboring leads [fifthmi26].
+table: Lead | Who | New ST elevation counts from
+row: V2 and V3 | Men from 40 years on, like him | 2 mm
+row: V2 and V3 | Men under 40 | 2.5 mm
+row: V2 and V3 | Women | 1.5 mm
+row: All other leads | Everybody | 1 mm
+how: Find the flat piece of the line just before the sharp wave. This is your zero ; Find the J point, the corner where the sharp wave ends ; Count the small squares from your zero up to this corner. One small square is 1 mm ; Now look at the neighbor lead. One lead alone is not enough
+With four neighboring leads he is far beyond the limit, and the name of his illness is an ST-elevation myocardial infarction (STEMI) of the front wall.
+
+## Where exactly is the door? | x:leads/antstemi-I-aVL-III-aVF-st=High and low
+Open the other leads. I and aVL look at the heart from the upper left, and here the line is raised by about 1.5 mm. III and aVF look from below, and here it is pushed down, by about 1.5 mm in III.
+Both belong together. The upper left part of the wall is supplied by the first branch that leaves the left anterior descending artery (LAD). If this part is injured as well, the clot must sit before this branch, high up in the vessel. And a lead that looks at the injury from the opposite side draws it upside down, like a mirror.
+why: This mirror is worth a lot. In a heart attack one wall is injured and the opposite side shows the reverse. In an inflammation of the sac around the heart nearly all leads are raised together, and there is no mirror.
+The place tells you how much is at stake. A clot far down in the same artery would only hit the tip. His clot stands at the entrance, and the whole front wall lies behind it.
+
+## What you find when you examine him | g4=His heart, 3D
+Nobody examines him in peace while the team is on its way. But you need only two minutes, and each of these findings answers a question.
+find: Cool hands, and a strong pulse at both wrists | Skin cool, both radial pulses strong, 98/64 mmHg | The cool skin shows that his body already saves blood. The strong pulse on both sides speaks against a torn aorta, and it tells you that a catheter can go in at the wrist
+find: A soft extra sound before the first heart sound (S4) | Heard at the tip | The atrium pushes blood into a ventricle that has become stiff. Muscle without oxygen cannot relax either
+find: No murmur | The heart sounds are clean | Remember this. If you hear a new murmur in the next days, a valve muscle or the wall between the ventricles has torn
+find: Fine crackles | At the bottom of both lungs | Killip class II. No extra fluid by reflex, although his pressure is low
+find: High-sensitivity troponin T | 412 ng/L. Usual: below 22 in men | Cells have already broken. After only 50 minutes this is a lot, and it fits to a large injury. It confirms what the EKG has said, and it did not have to be awaited
+find: Glucose and A1c | 186 mg/dL, and A1c 6.8% | Stress raises the glucose, but it cannot raise the A1c, which shows the last three months. From 6.5% on it is diabetes. Nobody had told him
+find: LDL cholesterol | 168 mg/dL | The raw material of the spot that tore. After this attack the goal is below 70, and better below 55 [acs25]
+find: Ultrasound | Front wall, septum and tip stand still, ejection fraction (EF) about 35% | The injured area is exactly the one behind the left anterior descending artery (LAD), and the other walls work well
+
+@alike Crushing pain and a raised ST segment | g1=His heart, 3D
+dx: A torn wall of the aorta | A pain that tears, reaches its peak at once and moves to the back. The pulse is weaker in one arm | Blood enters the wall of the big artery. If the tear closes a heart artery, the EKG looks like a heart attack, and a medicine against clots can kill
+dx: Inflammation of the sac around the heart | A sharp pain that is worse when lying down and better when leaning forward. Nearly all leads are raised | The surface of the whole heart is irritated, so there is no mirror and no single wall
+dx: A clot in the lung | Sudden shortness of breath, clear lungs and a low oxygen saturation | The right ventricle is overloaded. The raised line, if there is one, stands in V1 and aVR
+dx: Stress cardiomyopathy (takotsubo) | It often follows a great fright or grief, mostly in women after menopause. The tip balloons although all arteries are open | Stress hormones stun the muscle. Before the angiogram nobody can tell it apart safely
+dx: A harmless raised line of the young | A healthy person under 40 without pain. The old EKG looks the same | The electrical recovery begins early. The line has the shape of a smile, and it does not change from hour to hour
+settle: His pain is crushing and not tearing, both wrists are equally strong, the raised leads belong to one artery, and the opposite leads show the mirror. This is enough to call the team. Certainty comes from the angiogram, which shows the left anterior descending artery (LAD) completely closed near its beginning.
+
+? A 52-year-old man has had pressure in his chest for 40 minutes. The EKG shows an ST segment raised by 3 mm in V2, V3 and V4. The first troponin is normal. What is the best next step? | A normal troponin | x:leads/normal-V2-V3-V4=A healthy EKG, to compare
++ Call the team for the catheter now || The EKG shows an artery that is closed at this moment. Troponin needs time to leak out of dying cells, so after 40 minutes a normal value is no surprise. It is even good news, because little has been lost so far.
+- Repeat the troponin in three hours, then decide || This is right for a person whose EKG shows no raised line. Here the three hours would be paid with muscle.
+- Look for another reason, because the heart is healthy || The blood test is normal. The heart is not, and the three leads say it clearly.
+- Repeat the EKG in an hour || An EKG is repeated when the first one is unclear. This one is clear.
+
+? A 29-year-old man has had a cold for a week. Now his chest hurts with each deep breath, and it is better when he sits and leans forward. His ST segment is raised by about 1 mm in I, II, III, aVF and V2 to V6, and no lead is pushed down except aVR. What fits best? | Nearly all leads | g5=His kind of heart
++ An inflammation of the sac around his heart || No single artery supplies all of these walls. The pain that changes with breath and position and the missing mirror fit to an irritated surface.
+- A closed artery at the front || Then II, III and aVF would look at it from the other side and would be pushed down.
+- Three closed arteries at the same time || This is next to impossible, and he would be in shock and not complaining about his breath.
+- A healthy heart with a harmless raised line || The line alone would fit to his age. The pain that depends on his position does not.
+
+# Open the artery
+## Chew it, do not swallow it | x:mol/cox2-3~aspirin=Where aspirin works
+Aspirin stops platelets from calling for help. In the large ISIS-2 trial one month of aspirin meant 26 fewer deaths for each 1,000 people with a heart attack, and ten years later this advantage was still there [isisten98]. Hardly any other tablet gives so much for so little.
+But a tablet that is swallowed whole first has to fall apart in the stomach, and his stomach works slowly today. Twelve volunteers tried it both ways. When they chewed it, half of the effect was there after 5 minutes, and when they swallowed it, after 12 [chewasp99].
+num: 325 mg, chewed | the first dose of aspirin | 162 to 325 mg are in use. It must not be a coated tablet that dissolves only in the bowel, unless he chews it well | acs25
+num: 81 mg a day | the dose from tomorrow on | More protects no better and makes the stomach bleed more often | acs25
+He had taken no aspirin at home. Ask for it anyway, and ask for an allergy.
+
+## Three questions before prasugrel | x:mol/p2y12-2=The second door
+Aspirin closes one door through which platelets are called. A second tablet closes another one, called P2Y12. Three tablets can do this, and the guideline of 2025 prefers prasugrel or ticagrelor to clopidogrel [acs25]. In a trial with 4,018 people, 6.9 of 100 had died or had a new heart attack or a stroke within a year with prasugrel, and 9.3 of 100 with ticagrelor [isarfive19].
+Before you hand prasugrel to him, ask three questions, because each of them stands for bleeding [prasulab25].
+table: The question | Why it matters | Your patient
+row: A stroke or a brief stroke (TIA), ever? | Prasugrel is forbidden. The risk of bleeding in the brain is too high | No
+row: 75 years or older? | Usually not. Fatal bleeding and bleeding in the brain were more frequent | 58
+row: Less than 132 pounds (60 kg)? | The same dose is stronger in a small body. 5 mg a day instead of 10 | 245 pounds (111 kg)
+All three answers allow it. He takes 60 mg once, and then 10 mg a day.
+
+## In through the wrist | c:art/1=In at the wrist
+The heart is reached through an artery. For decades this was the artery in the groin. Today the first choice is the thin one at the wrist, and for him this has a second reason: at a weight of 245 pounds (111 kg) the artery in the groin lies deep, and a bleeding there can stay hidden for hours.
+table: 21,600 people, 7 trials | Through the wrist | Through the groin
+row: Died within a month | 1.6 of 100 | 2.1 of 100
+row: Large bleeding | 1.5 of 100 | 2.7 of 100
+The thin tube goes up the arm, down the aorta and into the mouth of the left heart artery [wristgroin22]. Heparin runs in, so that no new clot forms on the wires. Then dye shows what the EKG has already said: the left anterior descending artery (LAD) ends near its beginning as if it had been cut off.
+
+## The door opens | heart/wavefront/4=The artery opens
+A soft wire as thin as a thread slides through the clot. Over the wire a small balloon is pushed into the narrow place, and when it unfolds, it presses a tube of metal mesh, the stent, into the wall. The mesh stays there for good and holds the torn cap down. This treatment is called percutaneous coronary intervention (PCI).
+table: What you measure | Before | Afterwards
+row: Pulse | 104 a minute | 88 a minute
+row: Blood pressure, with the mean arterial pressure (MAP) | 98/64, MAP 75 mmHg | 112/70, MAP 84 mmHg
+row: Pulmonary artery occlusion pressure (PAOP), the pressure in front of the left heart | 22 mmHg | 16 mmHg
+row: Cardiac index | 2.1 L/min/m² | 2.5 L/min/m²
+row: Blood with each beat | 47 mL | 5,900 ÷ 88 = 67 mL
+Blood flows again. The pain fades, and within an hour the raised line should sink by at least half. If it stays up although the artery is open, the smallest vessels behind it are blocked by crumbs and swelling. In scans of 1,688 people such a zone was found in 57 of 100, and mostly it was small [tinyplug17].
+
+## Four things he does not need | g5=His heart, 3D
+err: Oxygen, because "his heart needs it" | His saturation is 94%. In 6,629 people with at least 90%, oxygen changed nothing: 5.0 of 100 had died after a year with it, and 5.1 without it [oxymi17] | Give it below 90%, and watch the number
+err: Nitroglycerin, because it still hurts | It opens the veins, less blood returns, and his 98 mmHg fall further. Most likely 98 is already far below his usual pressure, because he had stopped his tablets | The best treatment of this pain is the open artery. Nitroglycerin waits until his pressure allows it, and until a tablet for erections has worn off for one to two days
+err: Morphine by habit | Morphine makes the stomach stand still. In 70 people with a heart attack the blood then took up a third less ticagrelor, and its peak came after 4 hours and not after 2 [morphtica16] | A small dose if the pain is unbearable, and tell the team, because they can choose another way to hold the platelets
+err: A beta blocker through the line, because his pulse is 104 | The fast pulse replaces the strength that the beat does not have. Among 45,852 people it led to 11 more cases of shock for each 1,000, above all on the first two days [commit05] | A small tablet later, when his lungs are clear and his pressure is steady
+See what the four have in common. Each of them treats a number or a complaint, and the artery stays closed.
+
+## If the nearest catheter is two hours away | blood/lysis/3=A clot is cut up
+He called from a rest stop. Suppose that it had been far from any city, and the drive to a hospital with a catheter team would have taken more than 120 minutes. Then a medicine has to open the door, because waiting would cost more than the medicine risks [acs25].
+Tenecteplase dissolves the threads of fibrin that hold the clot together. It is given once, within five seconds, and the dose depends on the weight [tnklab25].
+table: Weight | Tenecteplase, one dose
+row: Below 132 pounds (60 kg) | 30 mg
+row: 132 to 153 pounds (60 to 69 kg) | 35 mg
+row: 154 to 175 pounds (70 to 79 kg) | 40 mg
+row: 176 to 197 pounds (80 to 89 kg) | 45 mg
+row: From 198 pounds (90 kg) on, like him | 50 mg, and never more
+how: Ask first: bleeding now? An earlier bleeding in the brain? A stroke within three months? An operation on the brain or spine within two months? A very high blood pressure that does not come down? Each yes forbids it ; Give the dose, aspirin and the medicines against clots ; Send him on to a hospital with a catheter at once, and do not wait to see if it works ; Watch the EKG and his speech on the way. The line should sink by half within 60 to 90 minutes. A new headache or a word that he cannot find can be a bleeding in the brain
+
+? A 68-year-old woman with the same kind of heart attack weighs 126 pounds (57 kg). Three years ago she had a small stroke, and she recovered completely. The team asks you which second tablet she should receive. What do you answer? | The second tablet | g6=Her kind of heart
++ Ticagrelor, and not prasugrel || The old stroke forbids prasugrel for good, even if nothing of it is left. Ticagrelor works as fast and has no such rule for an old stroke without bleeding.
+- Prasugrel, because it did better in the trial || That is true for the whole group. She carries two of the three warnings, the stroke and the low weight.
+- Prasugrel, but only 5 mg a day || The smaller dose answers the question of weight. It does not answer the question of the stroke.
+- Aspirin alone, because she could bleed || She will have a new stent in her artery. With aspirin alone it can close within days.
+
+? Your patient is on the way to the catheter. He groans and holds his chest. His blood pressure is 96/62 mmHg and his oxygen saturation is 95%. A colleague already has the nitroglycerin spray in his hand. What is the best answer? | The spray | g7=His heart, 3D
++ Leave it, his pressure is too low, and keep moving || His 96 mmHg hold up the flow in the arteries that are still open. What takes his pain away is waiting two doors down the hall.
+- Give it, because pain makes his heart work harder || Pain does drive the heart. But the spray would lower the pressure that his healthy walls live on, and it does not open a clot.
+- Give it together with a liter of fluid to hold the pressure || The fluid would run into lungs that already crackle.
+- Give oxygen instead || At 95% he has enough. More oxygen in the blood does not pass through a closed artery.
+
+# Back on the road
+## The first nights | g6p=Hours to days
+The artery is open, and most people expect that now it can only get better. Mostly this is true. But the injured wall passes through phases, and each one has its own danger. He stays on a monitor, and you know what you are looking for.
+table: When | What can happen | What you notice
+row: The first hours | Broad, calm beats, mostly harmless, <a href="case.html?guide=heart:aivr" target="_blank" rel="noopener">like a guest that leaves by itself</a> | 60 to 110 a minute, and he feels well
+row: The first two days | Ventricular fibrillation | He loses consciousness. The pads are close by
+row: The first two days | Water in the lungs, or shock | Cool hands, little urine, a higher pulse
+row: Day 1 to 7 | A tear in the wall between the ventricles, in a valve muscle or in the outer wall | A new murmur, or sudden collapse
+row: Day 2 to 14 | A clot on the wall that stands still | You notice nothing. The ultrasound looks for it
+So listen to his heart each morning, even if the monitor looks perfect. Yesterday there was no murmur, and this is the sentence that makes a new one valuable.
+
+## Stunned, not dead | heart/wavefront/5=Stunned, not dead
+The blood is back, and the wall still does not move. This frightens everybody who sees the first ultrasound after a stent. But a cell that was without oxygen and did not die needs days to clean up before it can pull again. It is stunned.
+How long does it take? In a study of women with a front wall attack, about half of the walls that would recover had begun to move after 72 hours, and a good part followed only after the seventh day [stunstami25].
+table: What the ejection fraction (EF) may tell you | Worth
+row: On day 1, about 35% | Little. It counts the dead and the stunned together
+row: After 6 to 12 weeks | Much. Now the stunned cells work again, and what is missing is scar
+The second number decides about his future. People whose ventricle did not recover had a sudden cardiac arrest nearly six times as often as the others [efagain18]. Only then, and not on day 2, does somebody ask whether he needs an implantable cardioverter-defibrillator (ICD): the guideline wants at least 40 days after the attack and 90 days after the stent [va17].
+
+## Five tablets, and a reason for each | vascular/athero/3=A cap over a soft core
+He had stopped two tablets a year ago because he felt fine. Now he goes home with more of them. If nobody tells him what each one is for, he will stop these as well.
+table: The tablet | What it does for him | What you watch
+row: Aspirin 81 mg, for good | Keeps platelets off the stent | Stomach, dark stools
+row: Prasugrel 10 mg, for 12 months | Closes the second door to the platelets while the stent heals in | Bleeding. Nobody may stop it without asking the heart doctor, not even the dentist
+row: Atorvastatin 80 mg | Makes the cap over the fat in his other arteries thicker | LDL cholesterol after 4 to 8 weeks, muscle pain
+row: Carvedilol, begun with a small dose | Protects a ventricle with a low EF. In a trial with an EF of 40% or less 23% fewer people died [carvemi04] | Pulse, pressure, and his blood sugar
+row: Lisinopril, later perhaps eplerenone | Keep the scar from stretching. Eplerenone saved lives within 30 days when the EF was low and the lungs had been wet [eplemi05] | Potassium and creatinine after one week
+His diabetes needs a plan too, and it is chosen so that it helps the heart at the same time. Put the list on one page, with the reason beside each name, in his words and not in yours.
+
+## Will one tablet be enough for his cholesterol? | x:mol/hmgcr-3=A statin at work
+You can work out before he leaves whether a statin alone will take him to the goal. In a study with people after a heart attack LDL cholesterol fell by 42 of 100 parts within 12 weeks with atorvastatin 80 mg, and by 61 with ezetimibe added from the first day [statinezet26].
+sum: With atorvastatin alone | 168 × 0.58 = 97 mg/dL | The goal is below 70. He misses it
+sum: With atorvastatin and ezetimibe | 168 × 0.39 = 66 mg/dL | Below 70. Under 55 is better still [acs25]
+Averages do not tell you what he himself will do. But they tell you that one tablet alone is unlikely to be enough, and that the blood test after some weeks is not a formality. If 66 is not reached, a third medicine exists that is injected under the skin.
+
+## "I felt fine" | vascular/plaque-rupture/0=A cap that is too thin
+He told you why he stopped his tablets, and his reason makes sense. High blood pressure does not hurt, and cholesterol does not either. So do not scold him. Begin with his own sentence.
+how: Say it with him: "You felt fine, and your artery was becoming narrow at the same time. Feeling is a bad gauge for this." ; Ask what got in the way: the price, the side effects, the weeks on the road, or the thought that he was cured ; Choose times that fit to a driver, for example everything in the morning with his first coffee, and a box for seven days in the cab ; Talk about smoking today, in this bed. People with heart disease who quit had 36% fewer deaths than those who went on [quit03]. Varenicline helps: after a heart attack 40 of 100 were not smoking a year later, and 29 of 100 with a dummy tablet [varenmi18] ; 35 years with a pack a day are 35 pack-years. Between 50 and 80 years a scan of the lungs once a year is advised from 20 pack-years on [lungscan21] ; Call him after one week, before the first box is empty
+
+## When may he drive his truck again? | g9p=With and without
+This is his first question, and for him it means his income. A man who loses consciousness in a car puts a few people in danger. In a truck of 80,000 pounds he puts many in danger, and so the rules are stricter than for his own car.
+num: 4 to 6 weeks after the attack | an exercise test, and later one at least every two years | The medical examiner wants to see that his heart can bear work without pain and without dangerous beats | truckmi24
+num: EF of 40% or more | what examiners usually ask for | Today he has 35%. So the ultrasound after some weeks decides about his job as well, and not only about an ICD | truckmi24
+Cardiac rehabilitation is the bridge. He trains several times a week with a monitor, and he learns how much he can trust his heart. People who took part had to return to the hospital less often, by about a third, although they did not live longer [rehabcare26]. Write him a letter for his employer on the day he goes home, so that he does not start too early because of money.
+
+? On day 2 the ultrasound of your patient shows an ejection fraction of 35%. A colleague says: "At 35% he needs a defibrillator. Let us do it before he goes home." What do you answer? | 35% on day two | g8=His heart, 3D
++ Measure again in some weeks, then decide || On day 2 you count stunned cells as if they were dead. And when defibrillators were implanted in the first weeks after an attack, no fewer people died [dinamit04].
+- Yes, because the limit is 35% || The limit is right, but it belongs to another day. It counts from 40 days after the attack and 90 days after a stent.
+- No, because with an open artery he will never need one || Nobody can promise this. If a large scar remains, he will need one.
+- Repeat the ultrasound tomorrow || The stunned wall needs days to weeks. Tomorrow you would see nearly the same picture.
+
+? Twelve weeks later your patient takes atorvastatin 80 mg every day. His LDL cholesterol is 95 mg/dL, and he says: "It was 168. That is a great success." What is the best next step? | A great success? | g9=His heart, 3D
++ Praise him, and add ezetimibe || He did his part, and the tablet did what can be expected from it. The goal after a heart attack is below 70, so a second one has to help.
+- Praise him, and leave it || The fall is real. But his arteries do not count the fall, they count what is left.
+- Ask him to be honest about his tablets || A fall from 168 to 95 is just what this dose does. He has taken them.
+- Double the dose of atorvastatin || 80 mg is already the highest dose.
+
+# Remember
+## His case in one minute | g3p=His case
+While a driver of 58 unloads his truck, a cap in the wall of his left anterior descending artery (LAD) tears, and a clot shuts the vessel near its beginning. Within a minute the front wall stands still, and from then on it dies from the inside to the outside. The EKG shows the closed door as a raised line in V1 to V4, up to 5 mm high, with a mirror in the lower leads. His lungs crackle, but his hands are only cool and not cold. He chews aspirin, takes 60 mg of prasugrel because three questions allow it, and is opened through the wrist. His wall still stands still on the next day, and this is no reason to lose hope.
+The first number that counts is 90 minutes. The second one is the ejection fraction (EF) after some weeks.
+
+## What you hand over | x:leads/antstemi~after-V1-V2-V3-V4=After the stent
+how: "58 years old, front wall heart attack, LAD closed near the beginning, opened with one stent through the right wrist." ; "Pain began at minute zero, first contact, artery open": say the three times, because everybody after you will ask for them ; "Aspirin and prasugrel have been given. No oxygen needed, no nitroglycerin." ; "EF about 35%, no murmur this morning, crackles at the bottom of both lungs." ; "New diabetes, A1c 6.8%. He does not know what it means yet." ; "He stopped his tablets a year ago because he felt fine. Please talk about this every day."
+Say "no murmur" aloud. It is the cheapest early warning for the week that follows.
+
+## What to take with you | g6=His heart, 3D
+This case belongs to a family, and each member has its own trap. When the line is raised in the lower leads, the right ventricle may be involved, and a tablet that helps here can do harm there. When a front wall attack has been over for weeks and the line is still raised, read <a href="case.html?guide=heart:lvaneur" target="_blank" rel="noopener">the case of the bulging scar</a>. When the heart suddenly quivers, you need <a href="case.html?guide=heart:vf" target="_blank" rel="noopener">the case of ventricular fibrillation</a>.
+why: A closed artery is a problem of plumbing with a clock. Nearly everything that helps him makes the clock stop sooner, and nearly everything that harms him keeps somebody busy while it runs.
+
+? A 49-year-old woman has had pressure in her chest and nausea for 30 minutes. Her EKG shows an ST segment raised by 2 mm in V2 and V3, and the lower leads are slightly pushed down. A colleague says: "Two millimeters is normal in these leads." What do you answer? | Two millimeters | g10=Her kind of heart
++ In a woman 1.5 mm is enough, so this is a heart attack || The limit in V2 and V3 depends on sex and age. She is above hers in two neighboring leads, she has the mirror, and she has pain that fits.
+- Right, the limit is 2.5 mm || This is the limit for a man under 40. In her it would hide a closed artery.
+- Right, and nausea points to the stomach || Nausea is frequent when a heart artery closes. With this EKG the stomach can wait.
+- The leads were placed too high, so repeat it in an hour || A wrong place can change the line. Then you repeat it at once, and not in an hour.
+
+=== heart:infstemi | 31
+# At five o'clock
+@patient
+
+## Why nobody thought of her heart | g0=Her heart, 3D
+She felt pressure in her upper belly, she vomited, and she nearly fainted on the way to the bathroom. Her husband thought of something she had eaten, and so did she. Then he drove her 40 minutes along dark roads instead of calling 911.
+This happens every day, and it is nobody's fault. Most people know only one picture of a heart attack: a man who grips his chest. Among more than a million Americans with a heart attack, 42 of 100 women had no chest pain at all, and 31 of 100 men [painlessmi12]. In a Chinese registry with 1.1 million people women reached help after 170 minutes, and men after 124. Nearly the whole difference arose before somebody picked up the phone [womdelay26].
+Diabetes makes the picture even fainter. Over 15 years high glucose has damaged thin nerves, and some of these nerves carry pain from the heart. So for her the rule is: a new pressure anywhere between the jaw and the navel, together with sweating or vomiting, needs an EKG within ten minutes.
+
+## Two numbers that contradict each other | g8p=Her numbers
+In most large heart attacks blood waits in front of the left ventricle, and the lungs crackle. In her the lungs are clear, and yet the veins of her neck are full up to the ear. Put numbers on it, and you see where the blood waits.
+sum: In front of the right heart, central venous pressure (CVP) | 16 mmHg | Usual: 2 to 8. Far too high
+sum: In front of the left heart, pulmonary artery occlusion pressure (PAOP) | 8 mmHg | Usual: 6 to 12. Nothing waits here
+sum: Right divided by left | 16 ÷ 8 = 2.0 | Usual: about 0.5. The right side is the one that fails
+sum: How strongly the right ventricle still pumps (PAPi) | (22 − 10) ÷ 16 = 0.75 | In people with the same closed artery and a failing right ventricle it was 1.1 on average, and in people without narrow arteries 4.3 [papiinf12]
+sum: Blood in a minute | 1.7 × 1.84 m² = 3.1 liters | Usual: 4 to 8
+sum: Blood with each beat | 3,100 mL ÷ 48 beats = 65 mL | Usual: 60 to 100
+Look at the last line once more. Each single beat is nearly normal. There are only 48 of them. So she has two problems at once, a right ventricle that does not pass the blood on and a pulse that is too slow.
+
+## The first ten minutes, with two additions | g1=Her heart, 3D
+how: An EKG at once. When the lower leads are raised, take a second one and move the electrode of V4 to the same place on the right side of her chest. This lead is called V4R ; Stick the large pads on her chest. They can shock, and they can also pace if her pulse falls further ; Two lines, and a bag with 500 mL of normal saline beside her, not yet running ; 325 mg of aspirin to chew. If she vomits it, the team has to know ; Call the team for the catheter, and say "lower wall, right ventricle involved, 84/52" ; Ask about glipizide and measure her glucose. She has not eaten, and she has vomited ; Put a note on her bed: "No nitroglycerin, no water pill, no morphine without asking"
+warn: Full neck veins look like too much water. In her they are a traffic jam, and the road behind it is nearly empty.
+
+? A 59-year-old woman with diabetes sits in the emergency room. For an hour she has had pressure in her upper belly, she is sweating, and she has vomited once. "It must have been the fish," she says. What comes first? | It must have been the fish | g2=Her kind of heart
++ An EKG within ten minutes || The fish may be the reason. But the EKG takes three minutes, costs nearly nothing, and is the only test that finds the other reason while there is still time.
+- An ultrasound of her gallbladder || A good second test, after the one that cannot wait.
+- A medicine against nausea and a look after one hour || If her heart is the reason, this hour is paid with muscle, and she will feel better and leave.
+- A troponin, and an EKG if it is high || The other way around. In the first hours troponin can still be normal, and the EKG already shows the closed artery.
+
+# No way through
+## One door, three rooms behind it | heart/rightheart/0=The door, and its rooms
+The right coronary artery runs in the groove between the right atrium and the right ventricle, around the edge of the heart and down to its bottom. On its way it gives off branches, and the order of these branches decides everything in her case.
+First come the branches to the outer wall of the right ventricle. Then, far below, come the branches to the bottom wall of the left ventricle and a thin one to the AV node. If the clot sits far down, only the bottom wall is in trouble. In her it sits near the beginning, before the first branches, so all three rooms lose their blood at the same time. In about half of all heart attacks of the bottom wall the right ventricle is involved [rvischemia98].
+
+## The right ventricle stretches | heart/rightheart/1=Wide and weak
+The right ventricle has a thin wall, because it only has to push the blood through the lungs, and this needs a quarter of the pressure that the left one works with. A thin wall without oxygen gives way. It hardly pulls any more, and it grows wider with each beat like a bag that is filled and not emptied.
+On ultrasound you can measure it at one point: how far does the edge of the ventricle move toward the tip? In her it is 11 mm, and usual is 17 or more. This measure is called TAPSE. In front of the stretched ventricle the blood piles up, and the pressure in the large veins climbs to 16 mmHg.
+
+## Nothing reaches the left side | heart/rightheart/2=Nothing gets through
+Now comes the strange part. Her left ventricle is strong. Only its bottom wall stands still, and the other walls could carry her easily. But it can only pump what arrives, and the blood has to come through the lungs. Behind the right ventricle the road is nearly empty.
+And it becomes worse. Both ventricles share one wall and lie in one tight sac. When the right one swells, the sac gives no room, so the shared wall is pushed to the left and takes space away from the left ventricle. It is small because it receives little, and it receives little because it is small.
+This is why her lungs are clear, and it is why her blood pressure is 84/52 mmHg.
+
+## And too slow as well | heart/rightheart/3=Too slow as well
+At 84 mmHg a healthy heart would run at 120. Hers beats 48 times a minute, and there are two reasons for it.
+The first is a reflex. The bottom wall is full of nerve endings that belong to the vagus nerve, and when they are irritated, they give the order "slower, and open the vessels". This is also why she vomited. The second is the artery itself, because the AV node and often the sinus node live on blood from the same vessel.
+A healthy ventricle would make up for a slow pulse with larger beats. A right ventricle that is stretched and stiff cannot do this. Its output depends on the number of beats nearly alone.
+
+## Her kidneys are squeezed from both sides | g7p=What her organs receive
+Yesterday her creatinine was 1.2 mg/dL, as far as anybody knows. Now it is 1.5, and her lactate is 3.1 mmol/L. Both tell you that her organs receive too little. But the reason is not only the low pressure.
+Blood flows through a kidney because the pressure at the entrance is higher than at the exit.
+sum: Mean arterial pressure (MAP), the entrance | (84 + 2 × 52) ÷ 3 = 63 mmHg | Usual: 70 to 105
+sum: Central venous pressure (CVP), the exit | 16 mmHg | Usual: 2 to 8
+sum: What is left to push blood through | 63 − 16 = 47 mmHg | Usual: about 80
+So each mmHg at the exit costs her kidneys as much as one that is missing at the entrance. Remember this when somebody wants to give a third bag of fluid.
+
+>> Put the way from the clot to the low pressure in the right order | From the clot to 84/52 | g3=Her heart, 3D
+
+? A student listens to her lungs and says: "They are clear. So her heart is working well, and the low pressure comes from the vomiting." What is the better explanation? | Clear lungs at 84/52 | g4=Her heart, 3D
++ Her lungs are clear because too little blood reaches them || The jam is in front of the right ventricle and not behind it. The neck veins show it: after vomiting they would be flat, and hers are full up to the ear.
+- Right, clear lungs prove that her heart is strong enough || They prove that the left ventricle has no jam in front of it. About the right one they say nothing.
+- She has lost water, so she needs several liters || She has lost some. But somebody who is dry has empty neck veins.
+- The lungs fill later, so wait for the X-ray || In this kind of heart attack they often stay clear to the end. Waiting costs muscle.
+
+# Look right
+## Put one electrode on the other side | x:leads/infstemi-rv-st=Lead V4R
+The usual 12 leads look at the left ventricle from the front and from the left. The right ventricle lies in front of it, and still no lead looks straight at it. So you have to ask for it. Take the electrode of V4 and put it on the same spot on the right side, in the space between the fifth and the sixth rib, in line with the middle of the collarbone. Write "V4R" on the paper, because nobody can see it later.
+In her the ST segment in V4R stands 1.5 mm above the line, and here half a millimeter is already enough. But how much can you rely on this one lead? Researchers compared it with the angiogram in 129 people with a heart attack of the bottom wall [vfourr24].
+table: The sign | It found the right ventricle in | What it is good for
+row: V4R raised | 73 of 100 | The best single look
+row: Lead III higher than lead II | 80 of 100 | You see it at once on the usual EKG
+row: V1 raised as well | Few, but 89 of 100 without it were sorted correctly | If it is there, believe it
+Not one of these signs found everybody. So a normal V4R does not clear the right ventricle when her neck veins are full and her pressure is low.
+tip: Take V4R in the first minutes. The line can sink again within hours, although the ventricle is still weak.
+
+## Why lead III is higher than lead II | x:leads/infstemi-II-III-aVF-st=Her lower leads
+Look at the three lower leads, II, III and aVF. All three are raised. Lead II looks from the left foot, lead III from the right side of the body. An injury that reaches over to the right is closer to lead III, and so it draws the higher line there.
+At the other end stand I and aVL. They look from the upper left, so they see the same injury from behind and draw it upside down.
+how: Find the J point in lead II and in lead III, and compare the two heights ; Is III higher? Then think of the right coronary artery, and take V4R ; Look at V1. Is it raised too, although it usually sinks in a heart attack of the bottom wall? In her it is, by about 1 mm, and this is the right ventricle again ; Count the pulse and look for P waves without a QRS. The AV node lives on the same artery
+
+## What you find when you examine her | g2=Her heart, 3D
+Her body tells the same story as the numbers, and you need only your eyes, your hand and a stethoscope.
+find: Full neck veins, up to the ear | Head of the bed at 45 degrees | The jam in front of the right ventricle. In somebody who is dry they would be flat
+find: The veins swell when she breathes in (Kussmaul sign) | Clearly visible | Breathing in pulls blood toward the chest. A right ventricle that cannot stretch further does not take it, so it backs up into the neck
+find: Clear lungs | On both sides, down to the bottom | Nothing waits in front of the left ventricle
+find: Feet warm at first, now cooling | Pale and wet skin | At first the reflex held her vessels open. Now her body begins to save blood for the brain
+find: Troponin I | 9.8 ng/mL. Usual: below 0.04 | This is a lot, and it means that the pain began earlier than she thinks, perhaps in her sleep
+find: Lactate and creatinine | 3.1 mmol/L and 1.5 mg/dL | Her organs already receive too little
+find: Glucose | 244 mg/dL | Stress raises it. Do not chase it now, but do not forget her glipizide either: in the next hours it can fall
+find: Ultrasound | Bottom wall stands still, right ventricle wide and weak, TAPSE 11 mm | The picture that joins everything. And no fluid in the sac around the heart
+
+@alike Full neck veins and a low blood pressure | g3=Her heart, 3D
+dx: Blood or fluid in the sac around the heart | Muffled heart sounds, and the pressure falls each time the patient breathes in. Ultrasound shows a dark rim | The heart is squeezed from outside and cannot fill. Fluid in a vein helps for minutes, a needle helps for good
+dx: A large clot in the lung | Sudden shortness of breath, a fast pulse and a low oxygen saturation | The right ventricle is strong but pushes against a closed road
+dx: ! Air under pressure in the chest | One side does not breathe and sounds hollow, and the windpipe may be pushed away | The lung is pressed flat and the large veins are bent. This needs a needle now and no picture
+dx: A weak left ventricle with water in the lungs | Crackles on both sides, the patient wants to sit up | The jam begins on the left and reaches back to the neck. Here a water pill helps
+dx: A stiff shell around the heart after an old inflammation | Months of swollen legs and belly, a slow course | The heart cannot widen. It never comes on within an hour
+settle: Her lungs are clear and breathe on both sides, her oxygen saturation is 96%, the ultrasound shows no fluid around the heart, and the EKG shows a closed artery in the lower leads and in V4R. No other illness on this list does all of this.
+
+? A 44-year-old man was pulled out of a car. His pressure is 78/50 mmHg, his pulse is 130, and the veins of his neck are full. On the left side of his chest you hear no breath at all, and it sounds like a drum when you tap it. What is the best next step? | Full neck veins after a crash | g5=The heart, to compare
++ Let the air out of the left side at once || One silent side that sounds like a drum, full neck veins and a low pressure are air under pressure. He can die before an X-ray is ready.
+- An EKG with V4R || In your patient this was the right thought, because both lungs were breathing. Here the chest itself gives the answer.
+- A bag of fluid and an ultrasound of the heart || Fluid does not reach a heart whose veins are bent. The ultrasound comes after the needle.
+- A chest X-ray, to be sure || It would be certain and late. This is one of the few illnesses that are treated before the picture.
+
+# Fill, then open
+## One glass, not a bucket | heart/rightheart/4=One glass, not a flood
+A right ventricle that hardly pulls needs a good filling to pass anything on at all. She has vomited twice, and most likely she has drunk nothing since last evening. So a first portion is right: 500 mL of normal saline within 10 to 15 minutes, with your eyes on her neck, her lungs and her pressure.
+table: What you measure | Before | After 500 mL
+row: Blood pressure and mean arterial pressure (MAP) | 84/52, MAP 63 mmHg | 96/58, MAP 71 mmHg
+row: Central venous pressure (CVP) | 16 mmHg | 18 mmHg
+row: Cardiac index | 1.7 L/min/m² | 2.0 L/min/m²
+It helped, and now the temptation is great to give the same again. But look at a study that measured exactly this, in 10 people whose right ventricle had failed in a heart attack. With fluid the pressure in the right atrium rose from 11 to 15 mmHg, and the cardiac index only from 1.9 to 2.1, which can be chance [rvfluid85].
+So the first glass fills a gap. Each further one stretches the thin wall, pushes the shared wall to the left and narrows the room of the healthy ventricle. Her CVP is 18 mmHg already. This is the moment to stop.
+
+## When fluid is not enough | x:mol/actomyosin-2~dobutamine=A stronger pull
+What helps a tired right ventricle is strength and not more load. In the same study nine people received dobutamine, which makes the muscle pull harder. The cardiac index rose from 2.0 to 2.7, and the right ventricle threw out 42 of 100 parts of its blood instead of 30 [rvfluid85].
+num: 2.5 mcg for each kg and minute, for her about 190 mcg a minute | the usual start of dobutamine | It works within minutes and is gone within minutes. Most people need 2.5 to 15 | dobulab25
+num: 5 to 15 beats a minute more | what it does to the pulse | In her this is welcome. In a healthy artery of the left side too much of it would cost oxygen | dobulab25
+warn: It can wake up extra beats from the ventricles, so the pads stay on. And it opens vessels in the muscles. If the pressure falls, norepinephrine is added.
+You may not need it at all. If the team is ready, no infusion is worth a delay of the open artery.
+
+## Is nitroglycerin really forbidden? | g10p=What fluid does in her
+Everybody has learned this rule, and it is worth knowing how strong it is. It began in 1989 with a small study. Of 28 people with a heart attack of the right ventricle, 20 lost their blood pressure after a nitrate [nitrorv89]. That makes sense, because nitroglycerin opens the veins, less blood returns, and this ventricle lives on what returns.
+Later and larger studies found much less. In an ambulance service 821 people received the spray. The systolic pressure fell below 90 mmHg in 8 of 100 with a heart attack of the bottom wall, and in 9 of 100 with one elsewhere [nitroinf16]. A review of five studies counted about 3 additional bad reactions for each 100 doses, and nobody died of it, but it calls its own certainty very low [nitrorv23].
+What does this mean for her? The guideline still says no when the right ventricle is involved [acs25]. And in her the question does not even come up: at 84 mmHg nobody gives a medicine that lowers the pressure. But if a colleague has given a spray to somebody with a good pressure before V4R was known, do not panic. Lay the patient flat, raise the legs, and give a portion of fluid.
+
+## Her pulse needs help too | x:ekg/sbrady-meas=Example of a slow pulse
+At 48 beats a minute you can gain more by a faster pulse than by any bag.
+sum: With 48 beats | 48 × 65 mL = 3.1 liters a minute | What she has now
+sum: With 70 beats of the same size | 70 × 65 mL = 4.6 liters a minute | Half as much again, without one drop of fluid
+Atropine cuts the order of the vagus nerve to slow down. In 56 people with a heart attack and a slow pulse it brought the low pressure back to normal in 15 of 17 [atropmi75].
+num: 1 mg into the vein | atropine, repeated every 3 to 5 minutes, 3 mg at most | It works best in the first hours, while the reflex is the reason. Seven of the 56 had bad effects, such as a racing heart or ventricular fibrillation, mostly after large doses | atropmi75
+If it does not help, she can be paced through the pads, or with a wire through a vein. And think of the atria: their squeeze fills a stiff ventricle. A wire that paces only the ventricle loses this help.
+
+## Open the artery, and its branch | heart/rightheart/5=Both are open
+Everything up to here only buys time. The treatment is the same as in any closed artery, a wire, a balloon and a stent, within 90 minutes. But in her the cardiologist looks at one more thing: does blood also flow into the branches of the right ventricle?
+table: 53 people with a heart attack of the right ventricle | The branch was open again | It stayed closed
+row: How many | 41 | 12
+row: Low pressure that stayed | 12 of 100 | 83 of 100
+row: Died in the hospital | 2 of 100 | 58 of 100
+You rarely see such a difference in medicine [rvbranch98]. In her both are open. Her pulse climbs to 72, her pressure to 110/68 mmHg, her central venous pressure (CVP) falls to 10 mmHg, and her cardiac index reaches 2.6.
+
+## Five well-meant mistakes | g4=Her heart, 3D
+err: A water pill, because her neck veins are full | The jam is in front of a ventricle that needs every drop. Furosemide takes away what it lives on, and the pressure breaks down | No water pill as long as the lungs are clear and the pressure is low
+err: Three liters of fluid, because "the right ventricle needs volume" | After the first portion the index hardly rises, and the pressure at the exit of her kidneys does | 500 mL, measure, and then strength instead of load
+err: A breathing tube too early | The ventilator pushes air in, and this presses on the veins and on the right ventricle. Her pressure can break down within a minute | Only if she cannot breathe or protect her airway. Then with norepinephrine running and a low pressure of the machine
+err: "Only the bottom wall, this is a small one" | With the right ventricle involved the odds of dying were about three times as high [rvinvolve01] | The same 90 minutes as for the front wall
+err: Forgetting her glipizide | She has vomited, she eats nothing, and the tablet goes on lowering her glucose for up to a day, longer with weak kidneys | Glucose every hour at first, and the tablet is paused
+
+? After 500 mL of fluid your patient has 88/54 mmHg, and her central venous pressure has gone from 16 to 21 mmHg. Her lungs are still clear. A colleague hangs up the third bag: "The right ventricle needs volume." What do you answer? | The third bag | g6=Her heart, 3D
++ It is full, now it needs strength and an open artery || The pressure in front of it has risen by 5, and hardly anything has arrived behind it. More fluid would only stretch it. Dobutamine, a faster pulse and the catheter help.
+- Right, as long as her lungs are clear she can take more || Her lungs stay clear because nothing arrives there. They are the wrong gauge for this ventricle.
+- Stop the fluid and give furosemide || Her ventricle is stretched and still lives on its filling. With less of it the pressure would fall further.
+- Give the same bag more slowly || The speed is not the problem. The ventricle does not turn the load into flow.
+
+? A 70-year-old man has a heart attack of the bottom wall. His lungs crackle on both sides, his neck veins are flat, his pressure is 142/84 mmHg, and his V4R is normal. May he receive nitroglycerin for his pain? | Another bottom wall | g7=His kind of heart
++ Yes, and it helps his lungs as well || The rule protects the right ventricle, and his is healthy. His jam is in front of the left one. With 142 mmHg there is room, and less blood coming back unloads his lungs. Ask about tablets for erections first.
+- No, never in a heart attack of the bottom wall || This is how the rule is often told, and it is too broad. It is about the right ventricle and about low pressure.
+- Only after a liter of fluid || Fluid would make his lungs wetter.
+- Only when his pressure is above 160 || There is no such limit. He needs a systolic pressure that can stand a fall.
+
+# It recovers
+## Why the right ventricle comes back | g12p=Hour by hour
+Three days later somebody repeats the ultrasound, and the picture is hardly to be recognized. In people whose branch was open again, the wall of the right ventricle had improved from 3.0 to 1.4 points within three days, and 1 point is a normal wall [rvbranch98].
+The left ventricle almost never does this. Why can the right one? It is thin, so it needs less oxygen. It works with low pressure, so its arteries carry blood during the beat as well and not only in the pause. And small side paths from the left side often help. Some physicians therefore say that one should not speak of a dead right ventricle at all, but of one that sleeps [rvischemia98].
+For you this has a practical meaning. The first two days are the dangerous ones. Whoever brings her through them gives her back nearly everything.
+
+## If the beats do not come through | g5p=Beats that get stuck
+The AV node lives on the same artery. So in the first two days it can happen that single beats get stuck, or that none of them comes through any more. This is called a complete AV block, and it sounds like a pacemaker for life.
+It rarely is. Among 3,954 people with this kind of heart attack 146 had such a block, mostly with the bottom wall. When the artery was opened with a balloon, the block was gone after 5 hours on average, and of all who survived only one needed a pacemaker for good [blockback20].
+how: Look at her pressure and her face first. 45 beats with a clear head can wait ; Atropine, if she is gray or confused ; The pads can pace at once, and a wire through a vein is the next step ; Write down when it began. Each hour makes it more likely that it goes by itself ; Only if it is still there after several days does somebody talk about a permanent pacemaker [brady18]
+
+## Her kidneys after the dye | renal/atn/0=A healthy tube, to compare
+Her creatinine was 1.2 mg/dL before this day and 1.5 in the emergency room. Then came dye for the angiogram. This is a second blow to kidneys that were already thirsty.
+num: 22 of 100 against 31 of 100 | had a damaged kidney after the stent, with more fluid and with little fluid | 469 people with this kind of heart attack. The amount was guided by the pressure in the left ventricle. With a stretched right ventricle it has to be guided by hers | hydrastemi22
+num: No case of lactic acidosis | among 147 people who had taken metformin before an emergency stent | So nobody waits with the stent because of metformin. Her lactate of 3.1 mmol/L comes from too little flow | metstemi16
+num: 48 hours | the pause of metformin after the dye, when the kidneys are weak | It starts again when the creatinine is back. The label asks for this pause at a filtration between 30 and 60 | metflab26
+So creatinine and potassium are measured each morning for three days. And no ibuprofen for the sore back after the night in this bed.
+
+## Her tablets, one after the other | g5=Her heart, 3D
+In a front wall attack one thinks at once of medicines that lower the pressure and protect the ventricle. In her the order is another one, because her pressure of 110/68 mmHg is new and not yet steady.
+table: Tablet | When | Why then
+row: Aspirin and a second medicine against platelets | At once, both | The stent needs them from the first hour
+row: A strong statin | On the first evening | It does not touch the pressure
+row: A beta blocker | Only when the pulse stays above 60 without a block | It slows the node that has just recovered
+row: Lisinopril or a similar tablet | After a day or two with a pressure above 100 and a steady creatinine | It protects her heart and her kidneys, but it lowers the pressure in the filter
+row: Something new for her diabetes | At discharge | Glipizide lowers glucose and does nothing for the heart. Others protect heart and kidneys too
+Her own list was metformin, glipizide and levothyroxine. The thyroid tablet simply goes on, in the same dose.
+
+## What she tells her daughters | g6=Her heart, 3D
+She says: "I have calved cows all my life, and I did not know this pain." So give her words that she can pass on.
+how: "It was not in the left arm. It was here, in the upper belly, and I was sick and wet with sweat." ; "I waited, because I did not want to wake anybody. Next time I call 911 within five minutes, even if it turns out to be nothing." ; "We do not drive. My heart stood nearly still on the road, and my husband could only have watched." ; "I have diabetes, so my pain may be small. I do not wait until it is strong." ; "I know my two tablets against clots, and nobody stops them without asking my heart doctor."
+On a farm 40 minutes from the hospital this last piece belongs to the plan as well: her address is written large beside the phone, with the name of the road and the color of the barn, because the ambulance has to find it in the dark.
+
+? A 64-year-old man had a stent for a heart attack of the bottom wall six hours ago. Since then no P wave comes through, his ventricles beat 46 times a minute, his pressure is 118/70 mmHg, and he is reading the newspaper. What is the best plan? | Forty-six beats and a newspaper | x:ekg/chb-hide=Example of his rhythm
++ Watch him, pads ready, and give the node time || After an opened artery such a block is usually gone within hours to a few days. He has a good pressure and a clear head, so nothing has to be done by force.
+- A permanent pacemaker tomorrow morning || He would carry it for a lifetime because of one bad day.
+- Atropine every five minutes until the block is gone || Atropine is for low pressure and for a gray face. He has neither, and large doses can wake up dangerous beats.
+- Open the artery again || It is open. The node is swollen and tired, and this takes its time.
+
+# Remember
+## Her case in one minute | g11p=With and without
+At five in the morning the right coronary artery of a farmer of 67 closes near its beginning. The bottom wall, the right ventricle and the AV node lose their blood together. The right ventricle stretches and passes nothing on, so her neck veins are full, her lungs are clear and her pressure is 84/52 mmHg. A lead on the right side of her chest proves it. She receives one portion of fluid and not three, a faster pulse, no nitroglycerin and no water pill, and then an open artery with an open branch. Three days later her right ventricle pulls again.
+Three signs belong together, and you will not forget them: low pressure, full neck, clear lungs.
+
+## What you hand over | x:leads/infstemi~after-II-III-aVF=After the stent
+how: "67 years old, bottom wall, right ventricle involved, V4R was up by 1.5 mm." ; "RCA stented near its beginning, and the branch to the right ventricle is open." ; "She had 500 mL of fluid in all. Central venous pressure (CVP) now 10 mmHg. Please do not fill her blindly." ; "No nitroglycerin and no water pill for the first two days without asking." ; "Pulse 72. If beats get stuck, look at her first. Pads are beside the bed." ; "Creatinine 1.5 before the dye. Metformin and glipizide are paused, glucose every two hours."
+Read the line about the fluid aloud. In the next night somebody will see a low pressure and reach for a bag.
+
+## What to take with you | g8=Her heart, 3D
+A heart attack of the front wall is a story about strength. This one is a story about filling. If you want to see the other side, go to <a href="case.html?guide=heart:antstemi" target="_blank" rel="noopener">the truck driver whose front wall stopped</a>: crackling lungs, empty neck veins, and a medicine list that is nearly the opposite. When beats get stuck one after the other, <a href="case.html?guide=heart:wenck" target="_blank" rel="noopener">the case of the lengthening pause</a> shows what the AV node does.
+why: The same illness, a closed artery, can need opposite treatments. Which one is right, you read from the neck veins and the lungs, and not from the name of the illness.
+
+? An 81-year-old woman has weakness and nausea since last night. Her pressure is 88/50 mmHg and her pulse is 52. Her neck veins are full and her lungs are clear. The usual EKG shows a raised line of 1 mm in III and aVF. What do you do next? | Weakness since last night | x:leads/normal-II-III-aVF=A healthy EKG, to compare
++ Move one electrode to the right, and call the team || Low pressure, full neck and clear lungs already point to the right ventricle. V4R takes one minute, and the closed artery cannot wait for more.
+- Treat a stomach infection with fluid, and repeat the EKG tomorrow || Two neighboring leads are raised, and her neck veins are full. An infection with vomiting would empty them.
+- Furosemide, because her neck veins are full || The blood waits in front of a weak right ventricle that needs it. The pressure would fall further.
+- At 81 years a catheter is too dangerous || Age alone is no reason. Older people lose the most by waiting, and they gain the most by an open artery.

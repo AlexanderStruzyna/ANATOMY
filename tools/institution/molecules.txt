@@ -875,3 +875,9 @@ but: mccune
 see: Near the end of pregnancy the muscle of the womb fills up with this <b>receptor</b>. In the picture oxytocin arrives from above and lies down in it. The part on the inside (orange and green) starts the signal, calcium rises, and the muscle squeezes. After the birth this closes the open vessels where the placenta was. If too much is given for too long, the cells pull these receptors in, and the womb stops answering. Then a medicine that works in another way is needed.
 on: oxytocin | uterotonics?
 not: stop oxytocin | second-line
+
+= cn-1~free | The switch is free | Calcineurin (the switch) with nothing in its groove: the T cell can be told to multiply.
+see: This is <b>calcineurin</b>, a protein inside his T cells. Think of it as a switch. When a T cell has met a foreign cell, calcium turns the switch on, and the order "multiply" goes to the nucleus. Tacrolimus normally lies in front of it, so the order is not passed on. With a level of 3.1 many switches are free, and nobody notices anything for days.
+
+= actomyosin-2~dobutamine | A stronger pull | Dobutamine lets more calcium into the cell, so more heads hold on and pull.
+see: You are inside a fiber of her right ventricle. The pink strand above is the track, the heads below want to pull it toward them. In a wall without enough oxygen only a few of them take hold, and the squeeze is weak. <b>Dobutamine</b> sits down on the receptors outside the cell, and then more calcium (white) arrives here. It binds to <b>troponin</b>, the cable over the track moves aside, and more heads can pull. This costs oxygen, so the artery still has to be opened.
