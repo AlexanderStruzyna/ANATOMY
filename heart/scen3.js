@@ -107,7 +107,7 @@ export const SCEN3 = [
  tx:[{label:'IV phentolamine (alpha blocker), then cautious beta-blocker', set:{st:null, hr:96, vit:{hr:96, sbp:142, dbp:86, paop:14, ci:2.8, svr:1300, svo2:66, spo2:96, rr:18}, vis:{kin:{lad:0.85, lcx:0.85, rca:0.85}}}, note:'Afterload falls, the LV empties and the edema clears; the cardiomyopathy usually recovers within weeks.'}]},
 
 {id:'lvthrombus', g:'Acute coronary syndromes', title:'Stroke 10 days after a large anterior MI: LV thrombus', rhythm:'nsr', hr:88, lead:'V2',
- vit:V({rr:16, hr:88, sbp:128, dbp:76, spo2:96, cvp:7, paop:16, ci:2.3, svo2:62}), mods:{invTV:true, qant:true}, vis:{inf:{lad:0.7}, kin:{lad:0.2}, dil:[0, 0, 0.05, 0.2]}, view:'4ch',
+ vit:V({rr:16, hr:88, sbp:128, dbp:76, spo2:96, cvp:7, paop:16, ci:2.3, co:4.7, svo2:62}), mods:{invTV:true, qant:true}, vis:{inf:{lad:0.7}, kin:{lad:0.2}, dil:[0, 0, 0.05, 0.2]}, view:'4ch',
  sum:'A 69-year-old had a late-presenting anterior STEMI 10 days ago. Now sudden right arm weakness and slurred speech. Echo: a non-moving LV apex with a 1.8 cm thrombus.',
  find:['A large anterior MI leaves a non-contracting (akinetic) apex where blood stagnates: Virchow triad (stasis, damaged endothelium, post-MI hypercoagulability)', 'Up to 1 in 10 large anterior MIs, highest risk in the first 2 weeks', 'Contrast echo or cardiac MRI finds thrombi that plain echo misses'],
  mgmt:['Stroke pathway first: imaging, thrombectomy if a large vessel is blocked', 'Anticoagulate (warfarin or a DOAC) for 3 to 6 months, then repeat imaging; timing after a stroke depends on its size', 'Balance with dual antiplatelet therapy after the stent: triple therapy for the shortest time possible'],
