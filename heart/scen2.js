@@ -94,7 +94,7 @@ export const SCEN2 = [
 {id:'brady-drugs', g:'Electrolytes, drugs and pacing', title:'Dizzy and slow in an older adult: BRASH syndrome', rhythm:'junc', hr:38,
  vit:V({hr:38, sbp:82, dbp:48, cvp:8, ci:1.7, svo2:54}), lead:'II', mods:{peakedT:1.7}, vis:{}, view:'front',
  sum:'An 80-year-old on metoprolol and an ACE inhibitor has been vomiting and is dizzy. Potassium 6.3, creatinine has doubled, heart rate 38. None of the problems is extreme alone, but together they spiral.',
- find:['Bradycardia, Renal failure, AV nodal blockade, Shock, Hyperkalemia (BRASH)', 'Junctional or slow escape rhythm', 'Kidney injury raises both potassium and drug levels, which slows the heart further'],
+ find:['Bradycardia, Renal failure, AV nodal blockade, Shock, Hyperkalemia (BRASH)', 'Junctional or slow escape rhythm', 'Kidney injury raises potassium, and that brake is added to the metoprolol he is still taking'],
  mgmt:['Calcium IV, then treat potassium (insulin and dextrose, albuterol)', 'Fluids if dry; atropine; epinephrine infusion supports rate and drives potassium into cells', 'Hold the beta-blocker and ACE inhibitor; pacing rarely needed once the cycle is broken'],
  watch:['Treating only one part (for example, pacing) misses the cause'],
  tx:[{label:'Calcium, insulin-dextrose, fluids and epinephrine', set:{rhythm:'nsr', hr:72, mods:{}, vit:{hr:72, sbp:116, dbp:68, ci:2.6, svo2:66}}, note:'Breaking the cycle restores the rate and kidney perfusion.'}]},
