@@ -1547,3 +1547,20 @@ carvemi04 | Carvedilol after a heart attack with a weak ventricle (Am J Cardiol 
 eplemi05 | Eplerenone in the first 30 days (J Am Coll Cardiol 2005) | https://pubmed.ncbi.nlm.nih.gov/16053953/
 truckmi24 | Medical examiner's handbook for drivers (FMCSA 2024) | https://www.fmcsa.dot.gov/sites/fmcsa.dot.gov/files/2024-01/Medical%20Examiner%27s%20Handbook%202024%20Edition_0.pdf
 lungscan21 | Yearly lung scan for people who smoke (US Preventive Services Task Force 2021) | https://pubmed.ncbi.nlm.nih.gov/33687470/
+rvinvolve01 | When the right ventricle is part of it, six studies (J Am Coll Cardiol 2001) | https://pubmed.ncbi.nlm.nih.gov/11153770/
+rvpci07 | Heart attack of the right ventricle in the time of the stent (Am Heart J 2007) | https://pubmed.ncbi.nlm.nih.gov/17239681/
+vfourr24 | Which lead shows the right ventricle, 129 people (Oman Med J 2024) | https://pubmed.ncbi.nlm.nih.gov/39866824/
+nitroinf16 | Nitroglycerin in the ambulance, 821 people (Prehosp Emerg Care 2016) | https://pubmed.ncbi.nlm.nih.gov/26024432/
+nitrorv23 | Nitrates when the right ventricle is involved, five studies (Emerg Med J 2023) | https://pubmed.ncbi.nlm.nih.gov/36180168/
+blockback20 | How long a complete block lasts after a heart attack (J Electrocardiol 2020) | https://pubmed.ncbi.nlm.nih.gov/33197717/
+womdelay26 | How long women and men wait, 1.1 million people (J Am Heart Assoc 2026) | https://pubmed.ncbi.nlm.nih.gov/41744109/
+rhfaha18 | Right-sided heart failure, statement of the AHA (Circulation 2018) | https://pubmed.ncbi.nlm.nih.gov/29650544/
+rvfluid85 | Fluid or dobutamine for the right ventricle, 13 people (Circulation 1985) | https://pubmed.ncbi.nlm.nih.gov/4064277/
+rvbranch98 | The branch of the right ventricle open or closed, 53 people (N Engl J Med 1998) | https://pubmed.ncbi.nlm.nih.gov/9521980/
+nitrorv89 | Falling pressure after nitroglycerin, bottom wall (Am J Cardiol 1989) | https://pubmed.ncbi.nlm.nih.gov/2502902/
+metstemi16 | Metformin before an emergency stent, 372 people (Int J Cardiol 2016) | https://pubmed.ncbi.nlm.nih.gov/27376570/
+hydrastemi22 | More or less fluid for the kidneys with a stent, 560 people (Heart 2022) | https://pubmed.ncbi.nlm.nih.gov/34509996/
+painlessmi12 | Heart attacks without chest pain, 1.1 million people (JAMA 2012) | https://pubmed.ncbi.nlm.nih.gov/22357832/
+papiinf12 | A pressure index for the right ventricle (Catheter Cardiovasc Interv 2012) | https://pubmed.ncbi.nlm.nih.gov/21954053/
+rvischemia98 | Why the right ventricle resists (J Am Coll Cardiol 1998) | https://pubmed.ncbi.nlm.nih.gov/9449958/
+dobulab25 | Dobutamine injection, US label | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=89becb0c-da60-4f43-0a98-29ff7a9eca58
