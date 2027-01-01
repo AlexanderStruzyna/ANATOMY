@@ -306,6 +306,15 @@ like: comfort | palliative | expected death => At the end of life the same effec
 like: buprenorphine => Buprenorphine lies in the same place but pulls the brake only halfway. The craving and the withdrawal stop, and even a high dose hardly stops the breathing. It holds on so tightly that other opioids find no room. So it is started only when withdrawal has begun, or it pushes the other opioid out and sets off withdrawal at once.
 like: knee-chest | tetralogy | hypercyanotic => In a blue spell of this heart defect, morphine calms the fast, deep breathing that keeps the spell going.
 
+= nak-2~run | The pump after a fast run | The pump takes up sodium (yellow) from inside the cell. After a fast run it has a lot to do.
+see: This is the sodium-potassium pump in the wall of a cell of the sinus node. With every beat sodium flows into the cell, and this pump carries it out again. It takes three sodium out and brings only two potassium in, so with each turn the inside of the cell becomes a little more negative. During a fast run much sodium has come in, and the pump works harder than usual. When the run stops, the cell has to climb up from a deeper point before it can fire. This is one reason for the pause.
+
+= b1ar-4~node | A cell of the sinus node with metoprolol in the seat | Less of the messenger cAMP (yellow), less calcium (white). The cell takes longer to its next beat.
+see: This is a heart cell with a beta blocker in the seats of its beta-1 receptors. Less of the messenger <b>cAMP</b> is made, and less calcium enters. In a cell of the sinus node this means that the voltage creeps up more slowly, and the next beat comes later. In a healthy node this only makes the pulse calmer. In a node full of scar it can make a pause much longer.
+
+= fxa-2~clot | How a clot begins | Factor Xa cuts prothrombin (orange) and releases thrombin (red). Apixaban takes its place.
+see: This protein swims in the blood and is called <b>factor Xa</b>. It is a pair of scissors. It cuts prothrombin and sets thrombin free, and thrombin spins the threads of a clot. Where blood stands nearly still, as in a quivering atrium, this can begin without any wound. Apixaban lies down in the gap of the scissors, so they cut nothing. It wears off within about a day, and this is why no tablet should be missed.
+
 = nak-1~storm | The pump that keeps the cell calm | Sodium (yellow) leaves the heart cell. The pump needs potassium from outside for its next turn.
 see: This protein sits in the wall of a heart cell and works without a break. It carries <b>sodium</b> out of the cell and <b>potassium</b> in. For each turn it needs potassium from the outside. When there is too little of it in his blood, the pump slows down. Sodium stays in the cell, calcium follows, and the cell can fire on its own.
 

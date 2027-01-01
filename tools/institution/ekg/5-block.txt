@@ -59,7 +59,7 @@ find: g5p;g5
 - It opens the coronary artery again || Atropine does not act on a clot or on the vessel wall.
 - It wakes a backup spot in the ventricles || Atropine hardly acts on the cells of the ventricles.
 # patient
-? His pressure is 124/76, and he feels well. The plan for this morning says metoprolol 25 mg. What do you do? | The next dose | g7
+? His blood pressure is 112/68 mmHg, and he feels well. The plan for this morning says metoprolol 25 mg. What do you do? | The next dose | g7
 + Hold it, tell the doctor, and keep him on the monitor || Right. A beta blocker slows the AV node even more. It can be started when the block has passed.
 - Give it, because it protects the heart after a heart attack || It does, but on this strip it can turn one lost beat into many.
 - Give it together with atropine || Two drugs that pull in opposite directions do not help him.
