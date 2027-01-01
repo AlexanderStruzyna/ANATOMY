@@ -2154,4 +2154,162 @@ S.push({id: 'throughwall', sim: 'heart', lv: 'Tissue', title: 'A pacing wire tha
       : n === 4 ? [['50 mL out and the pressure comes back', g1], ['110/68 after the drain', g1], ['The wire is still plugging the hole', am], ['Never pull it at the bedside', rd]]
       : [['Moved to the septum: 70 a minute, 124/70', g1], ['The hole closes by itself in most people', wt], ['The drain comes out when nothing more drains', wt], ['A chest X-ray in two views after every device', wt]];
     G.readout(620, 262, 356, G.clean ? rows.slice(0, 3) : rows, 15); }});
+S.push({id: 'devslime', sim: 'heart', lv: 'Cell', title: 'Slime on a pacemaker, and where it goes', zin: 'myo-ap', zout: 'conduct',
+  kw: /device.{0,16}infect|pocket infect|biofilm|lead.{0,16}vegetat|extraction.{0,16}lead|pacemaker.{0,20}endocarditis/i,
+  src: [['Biofilm grows on an implanted pacing device, shown in an animal model, 2010', P('20963727')],
+    ['Why bacteria in a biofilm survive an antibiotic that kills the swimming ones, 2021', P('32013708')],
+    ['Device endocarditis over 31 years: vegetations on the leads and what follows, 2013', P('23165147')],
+    ['Taking the whole system out through the vein, and what is put back, 2023', P('38023760')]],
+  steps: [{t: 'Seven weeks ago, at the battery change', d: '<b>What you see:</b> the pocket under the skin below his left collarbone, opened along the old scar, and the new generator going in. The two wires are eleven years old and stay where they are.<br><b>The few that fall in:</b> a handful of round bacteria in grape-like clusters from his own skin, <b>Staphylococcus aureus</b>, land on the metal. A handful is enough, because of where they land.<br><b>Why there is no defense there:</b> after eleven years the pocket is lined with a shell of scar. Scar has <b>almost no blood vessels</b>, and white cells and antibiotics arrive in the blood. Inside that shell there is very little of either, and the metal itself has no defenses at all.'},
+    {t: 'They build a roof', d: '<b>What you see:</b> the surface of the generator, very close. The bacteria stick to it, divide, and wrap themselves in a layer of slime they make themselves. That layer is a <b>biofilm</b>.<br><b>What the slime does:</b> a white cell that arrives cannot get a grip on it and stops at the surface. Antibiotic molecules soak into it slowly and are used up at the top.<br><b>And underneath:</b> the bacteria inside divide slowly, and slow bacteria are hard to kill, because most antibiotics work on cells that are busy building themselves. This is why the skin over the pocket has been red for two weeks through a course of cephalexin, and why his fevers started anyway.'},
+    {t: 'Down the wires', d: '<b>What you see:</b> the slime creeping along the two wires, out of the pocket, into the vein and down into the right heart. Where the wire crosses the <b>tricuspid valve</b> it is knocked about with every beat, and that is where things settle.<br><b>What settles:</b> fibrin and platelets from the blood land on the rough surface and build up with the bacteria into a clump. On his echo it measures <b>9 mm</b> and swings with every beat.<br><b>What that makes it:</b> an infection on the inside of the heart, which is <b>endocarditis</b>, not just an infected pocket. His pulse is 84 and there is a soft murmur at the lower left edge of the breastbone, where a leaking tricuspid valve is heard.'},
+    {t: 'Crumbs to the lungs', d: '<b>What you see:</b> pieces breaking off the clump. Everything in the right heart goes to the lungs, so they fly through the pulmonary artery and stop where the vessels become too narrow, at the edges of both lungs.<br><b>What they leave:</b> small round spots, several of them, on both sides. They are not ordinary pneumonia: each one is a lump of bacteria that arrived by blood, and one of his has already been eaten hollow in the middle (a <b>cavity</b>).<br><b>Where he is:</b> temperature <b>101.8 °F</b>, pressure <b>104/56</b>, white cells 16,200, and a new cough. His four bottles of blood culture all grew the same Staphylococcus.'},
+    {t: 'The antibiotic goes in', d: '<b>What you see:</b> vancomycin in the blood. The bacteria swimming free burst, and the blood cultures turn negative.<br><b>What it does not reach:</b> the ones under the slime on the wires and on the metal. The drug reaches the top of the layer, is used up there, and the slow cells underneath survive it.<br><b>What that means for him:</b> the fever settles and the pressure comes up to <b>108/60</b>, and the infection is not cured. Treating a device infection with antibiotics alone and leaving the hardware in is the way this comes back.'},
+    {t: 'All of it comes out', d: '<b>What you see:</b> the generator lifted out and both wires drawn out through the vein. After eleven years a wire is held by scar along the vein wall, so a <b>sheath</b> is passed over it that cuts that scar as it goes. It is done with a surgeon ready, because the vein or the heart can tear.<br><b>Meanwhile:</b> he is in complete heart block and needs a beat, so a temporary wire goes in from the <b>right side of the neck</b>, far away from the infected side, and paces at <b>70 a minute</b>. His pressure is <b>112/64</b>.<br><b>Afterwards:</b> a new permanent device goes on the other side, and not until the blood cultures have been clear for some days.'}],
+  draw(G) { const c = G.ctx, T = G.TAU, D = this.D = this.D || {step: -1, at: 0};
+    if (D.step !== G.step) { D.step = G.step; D.at = G.t; } const since = G.t - D.at, n = G.step,
+      cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lp = (a, b, u) => a + (b - a) * u, beats = [], el = G.t - D.at,
+      sh = (a, b) => G.narrow ? b : a, GOLD = '#f0c24a', SLM = 'rgba(150,198,170,.3)';
+    G.bg(n === 1 ? '#10161a' : '#1a1016', '#05060a');
+    const coccus = (x, y, r, a = 1) => { c.save(); c.globalAlpha *= a; for (let i = 0; i < 4; i++) { const an = i * 1.7;
+      c.fillStyle = GOLD; c.beginPath(); c.arc(x + Math.cos(an) * r * .8, y + Math.sin(an) * r * .8, r, 0, T); c.fill();
+      c.strokeStyle = '#8a6a1a'; c.lineWidth = 1.2; c.stroke(); } c.restore(); };
+
+    if (n === 0) {   // ---- the pocket, opened at the old scar
+      c.fillStyle = '#e8b49a'; c.fillRect(0, 40, 610, 56);   // skin
+      c.fillStyle = '#c98a72'; c.fillRect(0, 88, 610, 10);
+      c.fillStyle = '#e8cf86'; c.fillRect(0, 98, 610, 86);   // fat
+      for (let i = 0; i < 34; i++) { c.fillStyle = 'rgba(214,184,96,.8)'; c.beginPath();
+        c.arc(14 + hash(i) * 590, 106 + hash(i + 4) * 68, 9 + hash(i + 2) * 8, 0, T); c.fill(); }
+      c.fillStyle = '#9e4a54'; c.fillRect(0, 400, 610, 200);   // the chest muscle below
+      for (let i = 0; i < 16; i++) { c.strokeStyle = 'rgba(40,14,18,.4)'; c.lineWidth = 3; c.beginPath();
+        c.moveTo(0, 410 + i * 12); c.lineTo(610, 402 + i * 12); c.stroke(); }
+      c.fillStyle = '#2a1a1e'; c.beginPath(); c.ellipse(300, 292, 256, 112, 0, 0, T); c.fill();   // the pocket
+      c.strokeStyle = '#e8dcc4'; c.lineWidth = 9; c.stroke();
+      const drop = cl((since - .4) / 2.4), bx = 300, by = lp(150, 290, drop);   // the new generator going in
+      c.save(); c.translate(bx, by); c.fillStyle = '#b8bfc6'; c.strokeStyle = '#eef3f7'; c.lineWidth = 2;
+      c.beginPath(); c.roundRect(-118, -52, 236, 104, 20); c.fill(); c.stroke();
+      const g2 = c.createLinearGradient(-118, 0, 118, 0); g2.addColorStop(0, 'rgba(255,255,255,.4)'); g2.addColorStop(.6, 'rgba(255,255,255,0)');
+      c.fillStyle = g2; c.beginPath(); c.roundRect(-118, -52, 236, 104, 20); c.fill();
+      c.fillStyle = '#8b939b'; c.beginPath(); c.roundRect(62, -44, 48, 34, 9); c.fill(); c.stroke(); c.restore();
+      for (let i = 0; i < 5; i++) { const u = cl((since - .6 - i * .5) / 2.2); if (u > 0) coccus(196 + i * 54 + Math.sin(i) * 10, lp(70, by + 44 - (i % 2) * 14, u), 5.5, 1); }
+      for (const vx of [74, 540]) { G.duct([[vx, 98], [vx + 14, 130], [vx - 6, 164], [vx + 10, 184]], 9, {wall: '#c06a70', lum: '#7a1a24', wt: 2});
+        for (let i = 0; i < 2; i++) { const u = (G.t * .22 + i / 2) % 1; G.wbc(vx + Math.sin(u * 6) * 10, 100 + u * 80, 11); } }
+      G.label(300, 404, sh('Eleven years of scar around the pocket: almost no vessels', 'Scar: almost no vessels'), 300, 566, {fs: 14, col: '#e8dcc4'});
+      G.label(250, 96, sh('Bacteria from his own skin land on the metal', 'From his own skin'), 230, 20, {fs: 14, col: GOLD});
+      G.label2(74, 150, 'White cells arrive in the blood, and stop at the shell', 120, 230, {fs: 13, col: '#cfdbe4'});
+    } else if (n === 1) {   // ---- the surface of the metal, very close
+      const mg = c.createLinearGradient(0, 430, 0, 600); mg.addColorStop(0, '#aeb6bd'); mg.addColorStop(1, '#6e767e');
+      c.fillStyle = mg; c.fillRect(0, 430, 610, 170);
+      for (let i = 0; i < 40; i++) { c.strokeStyle = i % 2 ? 'rgba(255,255,255,.14)' : 'rgba(40,50,60,.18)'; c.lineWidth = 2;
+        c.beginPath(); c.moveTo(0, 436 + i * 4); c.lineTo(610, 436 + i * 4); c.stroke(); }
+      G.text(92, 580, 'THE METAL OF THE DEVICE', {fs: 13, col: '#3a4750', raw: 1});
+      const grow = cl(since / 5), nb = 4 + Math.round(grow * 16);
+      for (let i = 0; i < nb; i++) { const x = 78 + (i % 9) * 52, y = 414 - Math.floor(i / 9) * 30; coccus(x, y, 6, cl((grow * 20 - i) / 2)); }
+      if (grow > .1) { c.fillStyle = SLM; c.beginPath(); c.moveTo(60, 430);   // the slime they make, over them
+        for (let x = 60; x <= 550; x += 14) c.lineTo(x, 430 - (80 + Math.sin(x * .02 + 1) * 16) * grow);
+        c.lineTo(550, 430); c.closePath(); c.fill(); c.strokeStyle = G.rgba('#b8d8c0', .75 * grow); c.lineWidth = 4; c.stroke(); }
+      { const u = (G.t * .26) % 1, wy = lp(70, 286, Math.min(1, u * 2.2)); G.wbc(180, wy + (u > .45 ? (u - .45) * 80 : 0), 34);   // a white cell that cannot get in
+        if (u > .35 && u < .8) G.text(180, wy - 52, 'no grip on it', {fs: 14, col: '#cfdbe4', raw: 1}); }
+      for (let i = 0; i < 9; i++) { const u = (G.t * .22 + i / 9) % 1, x = 300 + (i - 4) * 36, yy = lp(40, 430 - 58 * grow, Math.min(1, u * 1.6));
+        G.dot(x + Math.sin(u * 7 + i) * 6, yy, 6, '#7fd0ff', 5, u < .62 ? 1 : .5); }
+      G.label(420, 380, sh('Slime: the roof they build over themselves', 'Slime (biofilm)'), 430, 250, {fs: 14, col: '#b8d8c0'});
+      G.label(300, 120, sh('Antibiotic soaks in slowly and is used up at the top', 'Antibiotic stops at the top'), 330, 56, {fs: 14, col: '#7fd0ff'});
+      G.label2(120, 402, 'Inside, they divide slowly', 90, 340, {fs: 13, col: GOLD});
+    } else if (n === 2) {   // ---- down the wires, to the tricuspid valve
+      const bt = (el % (60 / 84)) / (60 / 84), open = bt < .45 ? Math.sin(bt / .45 * Math.PI) : 0;
+      G.duct([[0, 60], [120, 96], [210, 150], [262, 214]], 46, {wall: '#7a86c8', lum: '#2a2f5e', wt: 4});
+      c.fillStyle = '#6e121c'; G.blobPath(300, 272, 132, 92, 3, .1); c.fill(); c.strokeStyle = '#b4505a'; c.lineWidth = 7; c.stroke();
+      c.fillStyle = '#5e0c16'; G.blobPath(330, 470, 168, 116, 3, .12); c.fill(); c.strokeStyle = '#b4505a'; c.lineWidth = 8; c.stroke();
+      for (let i = 0; i < 10; i++) { const u = (G.t * .1 + i / 10) % 1; G.rbc(lp(120, 340, u) + Math.sin(u * 6 + i) * 20, lp(110, 440, u), 11, i, '#8e1a22', .7); }
+      for (const d of [-1, 1]) { c.strokeStyle = '#f0c8b4'; c.lineWidth = 11; c.lineCap = 'round'; c.beginPath();   // the tricuspid leaflets
+        c.moveTo(300 + d * 26, 350); c.lineTo(300 + d * (34 + open * 70), 350 + 78 - open * 28); c.stroke();
+        c.strokeStyle = '#b4505a'; c.lineWidth = 9; c.beginPath(); c.moveTo(300 + d * 26, 350); c.lineTo(300 + d * 132, 338); c.stroke(); }
+      const LD = [[36, 36], [150, 116], [232, 196], [276, 300], [300, 366], [326, 468]];
+      for (const o of [-9, 9]) { G.duct(LD.map(p => [p[0] + o, p[1]]), 8, {wall: '#cbd2d8', lum: '#6d747c', wt: 2}); }
+      const creep = cl((since - .4) / 3.4);
+      if (creep > .02) { c.save(); c.strokeStyle = SLM; c.lineWidth = 26; c.lineJoin = c.lineCap = 'round'; c.beginPath();
+        for (let u = 0; u <= creep; u += .02) { const Pp = G.along(LD, u); u ? c.lineTo(Pp[0], Pp[1]) : c.moveTo(Pp[0], Pp[1]); } c.stroke(); c.restore(); }
+      if (creep > .75) { const V = G.along(LD, .82), sw = Math.sin(el * 4.4) * 9;   // the clump at the valve
+        c.save(); c.translate(V[0] + sw, V[1]); c.fillStyle = '#d8c0a8'; G.blobPath(0, 0, 40, 30, 4, .22); c.fill();
+        c.strokeStyle = '#a89070'; c.lineWidth = 2; c.stroke();
+        for (let i = 0; i < 9; i++) coccus(-22 + hash(i) * 44, -16 + hash(i + 3) * 32, 3.8, .9);
+        for (let i = 0; i < 6; i++) { c.strokeStyle = 'rgba(232,238,244,.6)'; c.lineWidth = 1.6; c.beginPath();
+          c.moveTo(-26 + i * 9, -22); c.lineTo(-20 + i * 9, 22); c.stroke(); } c.restore();
+        G.label(V[0], V[1], sh('A clump 9 mm across, swinging with every beat', '9 mm, swinging'), 450, 300, {fs: 14, col: '#e8dcc4'}); }
+      G.label(G.along(LD, .4)[0], G.along(LD, .4)[1], sh('Slime creeps along the wires into the heart', 'Slime along the wires'), 180, 560, {fs: 14, col: '#b8d8c0'});
+      G.label2(120, 80, 'The vein under the collarbone', 200, 40, {fs: 13, col: '#9aa6e0'});
+      G.label2(300, 380, 'The tricuspid valve', 460, 400, {fs: 13, col: '#d8b0a0'});
+    } else if (n === 3) {   // ---- crumbs to both lungs
+      for (const d of [-1, 1]) { c.fillStyle = 'rgba(210,150,160,.22)'; G.blobPath(300 + d * 168, 250, 140, 200, 3, .1); c.fill();
+        c.strokeStyle = 'rgba(232,180,188,.5)'; c.lineWidth = 3; c.stroke(); }
+      c.fillStyle = '#5e0c16'; G.blobPath(300, 516, 120, 72, 3, .1); c.fill(); c.strokeStyle = '#b4505a'; c.lineWidth = 6; c.stroke();
+      const PA = [[300, 470], [300, 390], [300, 300]], LT = [[300, 300], [230, 260], [170, 240]], RT = [[300, 300], [370, 260], [430, 240]];
+      for (const P of [PA, LT, RT]) G.duct(P, 26, {wall: '#8a8ad0', lum: '#32366a', wt: 3});
+      for (let i = 0; i < 8; i++) { const u = (G.t * .12 + i / 8) % 1, P = i % 2 ? LT : RT, Pp = u < .5 ? G.along(PA, u * 2) : G.along(P, (u - .5) * 2);
+        G.rbc(Pp[0], Pp[1], 10, i, '#8e1a22', .8); }
+      const fly = (el * .3 + 0) % 1, side = Math.floor((el * .3) % 2) ? 1 : -1;
+      { const Pp = fly < .5 ? G.along(PA, fly * 2) : G.along(side > 0 ? RT : LT, (fly - .5) * 2);
+        c.fillStyle = '#d8c0a8'; G.blobPath(Pp[0], Pp[1], 13, 10, 4, .3); c.fill(); for (let i = 0; i < 3; i++) coccus(Pp[0] - 5 + i * 5, Pp[1], 2.6, .9); }
+      const SP = [[-1, -90, -60], [-1, -40, 90], [-1, 60, 10], [1, 40, -70], [1, 90, 40], [1, -20, 120]];
+      SP.forEach((s, i) => { const x = 300 + s[0] * 168 + s[1], y = 250 + s[2], vis = cl((since - .6 - i * .5) / 1.2);
+        if (vis <= 0) return; c.fillStyle = G.rgba('#e8a090', .85 * vis); c.beginPath(); c.arc(x, y, 17, 0, T); c.fill();
+        c.strokeStyle = G.rgba('#c07060', vis); c.lineWidth = 2; c.stroke();
+        if (i === 4) { c.fillStyle = G.rgba('#1a1016', vis); c.beginPath(); c.arc(x, y, 9, 0, T); c.fill(); } });
+      G.label(300 + 168 + 90, 290, sh('One spot has been eaten hollow', 'One is hollow'), 470, 430, {fs: 14, col: '#e8a090'});
+      G.label(300, 330, sh('Crumbs break off and fly to both lungs', 'Crumbs fly to the lungs'), 300, 566, {fs: 14, col: '#d8c0a8'});
+      G.label2(300, 516, 'The right ventricle', 150, 556, {fs: 13, col: '#c08090'});
+    } else if (n === 4) {   // ---- vancomycin in the blood
+      c.fillStyle = '#3a0c14'; c.fillRect(0, 60, 610, 480);
+      c.strokeStyle = '#b4505a'; c.lineWidth = 8; c.beginPath(); c.moveTo(0, 62); c.lineTo(610, 62); c.moveTo(0, 538); c.lineTo(610, 538); c.stroke();
+      G.duct([[0, 470], [200, 430], [420, 400], [610, 386]], 30, {wall: '#cbd2d8', lum: '#6d747c', wt: 3});
+      for (let i = 0; i < 9; i++) coccus(40 + i * 64, 448 - i * 9 - (i % 2) * 12, 5, 1);
+      c.save(); c.strokeStyle = SLM; c.lineWidth = 56; c.lineJoin = c.lineCap = 'round'; c.beginPath();
+      c.moveTo(0, 470); c.lineTo(200, 430); c.lineTo(420, 400); c.lineTo(610, 386); c.stroke(); c.restore();
+      for (let i = 0; i < 12; i++) { const u = (G.t * .14 + i / 12) % 1; G.rbc(30 + ((i * 97) % 560), 100 + hash(i) * 240 + Math.sin(u * T) * 14, 11, i, '#8e1a22', .6); }
+      for (let i = 0; i < 7; i++) { const ph = (el * .5 + i / 7) % 1, x = 56 + i * 80, y = 140 + hash(i) * 180;
+        if (ph < .5) coccus(x, y, 5.5, 1);
+        else { const b = (ph - .5) * 2; for (let k = 0; k < 6; k++) { const a = k * 1.05;
+          G.dot(x + Math.cos(a) * b * 30, y + Math.sin(a) * b * 30, 3.4, GOLD, 4, 1 - b); } } }
+      for (let i = 0; i < 14; i++) { const u = (G.t * .2 + i / 14) % 1; G.dot(24 + ((i * 131) % 570), lp(70, 390, u), 6, '#7fd0ff', 5, u > .9 ? .3 : .9); }
+      G.label(300, 200, sh('Vancomycin kills the ones swimming free', 'It kills the free ones'), 300, 92, {fs: 14, col: '#7fd0ff'});
+      G.label(330, 420, sh('Under the slime on the wire, they go on', 'Under the slime they go on'), 300, 566, {fs: 14, col: GOLD});
+    } else {   // ---- everything out, and a wire from the neck
+      const out = cl((since - 1.2) / 5);
+      c.fillStyle = '#e8b49a'; c.fillRect(0, 40, 610, 48); c.fillStyle = '#e8cf86'; c.fillRect(0, 88, 610, 54);
+      c.fillStyle = '#2a1a1e'; c.beginPath(); c.ellipse(170, 196, 150, 76, 0, 0, T); c.fill(); c.strokeStyle = '#e8dcc4'; c.lineWidth = 8; c.stroke();
+      const VEIN = [[200, 196], [300, 240], [360, 330], [372, 470]];
+      G.duct(VEIN, 40, {wall: '#7a86c8', lum: '#2a2f5e', wt: 4});
+      c.fillStyle = '#5e0c16'; G.blobPath(330, 520, 150, 74, 3, .1); c.fill(); c.strokeStyle = '#b4505a'; c.lineWidth = 7; c.stroke();
+      { const OLD = [[170, 196], [270, 250], [340, 340], [356, 468]], u = 1 - out * .88;   // the old wires, drawn back
+        for (const o of [-8, 8]) { const P = [];
+          for (let k = 0; k <= 12; k++) { const q = k / 12 * u, Pp = G.along(OLD, q); P.push([Pp[0] + o, Pp[1]]); }
+          if (P.length > 1) G.duct(P, 8, {wall: '#b8bfc6', lum: '#5e656c', wt: 2}); }
+        const SHx = G.along(OLD, cl(out * 1.05)); c.save(); c.translate(SHx[0], SHx[1]); c.rotate(.9);   // the sheath that cuts the scar
+        c.strokeStyle = '#dfe6ec'; c.lineWidth = 4; c.beginPath(); c.roundRect(-26, -22, 52, 48, 8); c.stroke(); c.restore();
+        for (let i = 0; i < 5; i++) { const q = cl(out * 1.05) + .03 + i * .03; if (q > 1) break; const Pp = G.along(OLD, q);
+          c.strokeStyle = G.rgba('#e8dcc4', .7); c.lineWidth = 2; c.beginPath(); c.moveTo(Pp[0] - 22, Pp[1] - 6); c.lineTo(Pp[0] + 22, Pp[1] + 6); c.stroke(); } }
+      { const bx = lp(170, 146, out), by = lp(196, 66, out); c.save(); c.translate(bx, by); c.rotate(-out * .55);   // the generator, lifted out
+        c.fillStyle = '#b8bfc6'; c.strokeStyle = '#eef3f7'; c.lineWidth = 2; c.beginPath(); c.roundRect(-96, -42, 192, 84, 18); c.fill(); c.stroke();
+        c.save(); c.globalAlpha = .5; c.fillStyle = SLM; c.beginPath(); c.roundRect(-96, -42, 192, 84, 18); c.fill(); c.restore(); c.restore(); }
+      { const NEW = [[596, 16], [562, 112], [516, 216], [458, 332], [406, 446], [358, 514]];   // a clean wire from the right side of the neck
+        G.duct(NEW, 26, {wall: '#6a76b0', lum: '#262b52', wt: 3});
+        G.duct(NEW, 8, {wall: '#dfe6ec', lum: '#7d848c', wt: 2});
+        const u = (el % (60 / 70)) / (60 / 70); if (u < .2) G.glow(358, 516, 70, '#ffd76a', .4 * (1 - u * 5)); }
+      G.label(170, 150, sh('The generator and both wires come out', 'The box and wires come out'), 200, 566, {fs: 14, col: '#dfe6ec'});
+      G.label(546, 146, sh('A clean wire from the right side of the neck, 70 a minute', 'A clean wire from the neck'), 420, 250, {fs: 14, col: '#9fe0b0'});
+      G.label2(300, 300, 'A sheath cuts the scar along the vein', 180, 380, {fs: 13, col: '#e8dcc4'});
+    }
+    // ---------------------------------------------------------------- the strip
+    { const t0 = D.at, per = n === 5 ? 60 / 70 : 60 / 84;
+      for (let k = 0; k < 10; k++) { const tt = t0 + (Math.floor(el / per) - k) * per;
+        if (tt > 0) beats.push(n === 5 ? {t: tt, spike: 1, wide: 1} : {t: tt, p: 1, spike: 1, wide: 1}); }
+      G.ecg(620, 44, 356, 180, beats, n === 5 ? 'EKG: the temporary wire, 70 a minute' : n === 3 ? 'EKG: his own P, then a spike, 84 a minute' : 'EKG: P, spike, wide beat, 84 a minute'); }
+    const rows = n === 0 ? [['A new generator seven weeks ago', wt], ['Bacteria from his own skin land on it', am], ['The scar shell has almost no vessels', am], ['The old wires stayed in place', wt]]
+      : n === 1 ? [['Slime (biofilm) over the bacteria', rd], ['White cells and antibiotic stop at its surface', rd], ['Inside they divide slowly and are hard to kill', am], ['Red skin through a course of cephalexin', wt]]
+      : n === 2 ? [['9 mm clump on the wire at the valve', rd], ['It swings with every beat: 84 a minute', wt], ['Fibrin and platelets settle on the slime', wt], ['Now it is endocarditis, not only a pocket', am]]
+      : n === 3 ? [['Spots at the edges of both lungs', rd], ['One has been eaten hollow', rd], ['101.8 °F, 104/56, white cells 16,200', rd], ['Four bottles of four grew the same germ', am]]
+      : n === 4 ? [['The ones swimming free are killed', g1], ['The ones in the slime survive', rd], ['108/60, the fever settles', g1], ['Antibiotics alone with the hardware in: it returns', am]]
+      : [['Generator and both wires out', g1], ['A temporary wire from the right side of the neck', g1], ['70 a minute, 112/64', g1], ['A new device later, on the other side', wt]];
+    G.readout(620, 262, 356, G.clean ? rows.slice(0, 3) : rows, 15); }});
 })();
