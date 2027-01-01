@@ -1003,3 +1003,378 @@ You have followed her from the reception to the ultrasound after four weeks. Thr
 - <b>See her heart move.</b> Open her in <a href="/heart/?case=takotsubo" target="_blank" rel="noopener">the heart simulator</a>, start her treatment and watch the tip wake up.
 - <b>Compare her with a front wall attack.</b> <a href="case.html?guide=heart:antstemi" target="_blank" rel="noopener">His artery was closed</a>, and his 12 leads look almost like hers.
 - <b>Follow the long wave.</b> In <a href="case.html?guide=heart:lqt" target="_blank" rel="noopener">the lesson on an inherited long QT interval</a> you learn to measure it yourself.
+
+=== heart:peripartum | 45
+
+# Just tired?
+@patient
+
+## Two babies and no sleep | g0=Her heart, 3D
+Ask any mother of newborn twins how she feels, and she will say that she is exhausted. So nobody was worried when this woman said it, and she was not worried herself. This is how the illness hides, because its first signs look like an ordinary month after a birth.
+The difference is not how tired she is. It is what makes it better and what makes it worse.
+table: Sign | In many mothers after a birth | In her
+row: Tired | Better after some hours of sleep | Sleep does not help, since she wakes up and needs air
+row: Swollen feet | For the first days, and then less | Three weeks later they are still swollen, and the swelling has climbed up her legs
+row: Short of breath | Less than before the birth, because the belly is gone | More with each week
+row: Lying flat | Comfortable at last | Impossible. She coughs, and she has to sit up
+The last line is the most important one. The Centers for Disease Control and Prevention (CDC) count trouble with breathing while lying flat among the warning signs for which a woman should be seen right away, and this is true for a whole year after a birth [hearher26].
+It is worth being strict about it. When the deaths of mothers in California were studied, one in four of those that had to do with a pregnancy came from the heart, and wrong or late decisions had contributed to them [ppccal15].
+tip: In the emergency room one question finds many of these women: "Have you been pregnant in the last year?" Ask it of every woman of that age who is short of breath, even if she has come without a baby.
+
+## Her numbers | g3p=Her findings
+table: Measured | In her | Usual at rest
+row: Heart rate (HR) | 118 | 60 to 100
+row: Blood pressure | 96/62 mmHg | below 130/80. Before the birth hers was too high
+row: Breaths | 28 a minute | 12 to 20
+row: Oxygen saturation (SpO2) | 89% | 95% or more
+row: Ejection fraction (EF), the share of its blood that the left ventricle throws out | 25% | 55% or more
+row: Pulmonary artery occlusion pressure (PAOP), the pressure in front of her left heart | 26 mmHg | 6 to 12
+row: Central venous pressure (CVP), the pressure in front of her right heart | 12 mmHg | 2 to 8
+sum: Mean arterial pressure (MAP) | (96 + 2 × 62) ÷ 3 = 73 mmHg | Her organs need about 65. She has little to spare
+sum: Blood in one minute | 1.9 liters per square meter × 1.96 = 3.7 liters | Usual: 4 to 8
+sum: Blood with each beat | 3,720 ÷ 118 = 32 mL | Usual: 60 to 100. Her fast pulse makes up for it
+One of these numbers looks harmless and is not. Many healthy young women have a systolic pressure of 96. But she had preeclampsia, which means high blood pressure, only a few weeks ago. When such a pressure is suddenly low, the heart has lost strength, and nothing has healed.
+
+## What you find | g3=Her heart, 3D
+find: How she sits | Upright at the edge of the bed, with both arms propped up | When she lies down, water from her legs flows back to a heart that cannot pass it on, and it ends up in her lungs
+find: Her neck | The veins are full up to the jaw | They are the overflow in front of the right heart
+find: Her heart sounds | A third sound after each beat, and a soft blowing noise at the tip | Blood drops into a chamber that is already full, and with each squeeze a little of it leaks backward
+find: Her lungs | Crackles at the bottom on both sides | The smallest air sacs are wet, and they snap open with each breath
+find: Her legs | Both are swollen up to the knees, and your finger leaves a dent | The same on both sides means water. Only one thick leg would mean that you have to think of a clot
+find: Her scar | It is dry and closing, and she has no fever | An infection of the wound does not explain a pulse of 118
+how: Let her sit for the whole examination, and bring the stethoscope and the ultrasound to her ; Put a tape around both calves at the same height, and write the two numbers down ; Ask how much she still bleeds, because loss of blood also makes a pulse fast ; Ask what she weighed when she left the hospital, and weigh her today
+
+## What her blood tells you | blood/iron/0=Iron on its way
+table: Test | In her | What it says
+row: N-terminal pro-B-type natriuretic peptide (NT-proBNP) | 6,200 pg/mL (usual: below 300 when heart failure is unlikely) | Her heart muscle is being stretched hard
+row: Troponin | Slightly raised | Some muscle cells are strained. A blocked artery would raise it far more
+row: Hemoglobin | 10.1 g/dL (usual: 12 to 16) | This is common after a cesarean. It makes her heart work harder, but it does not take its strength away
+row: Thyroid-stimulating hormone (TSH) | Normal | The thyroid can go wrong after a birth and make the pulse fast. In her it has not
+row: Creatinine | 0.9 mg/dL (usual: 0.6 to 1.1) | Her kidneys still receive enough blood
+Can a healthy birth explain the first line? No. In 773 healthy women a sister of this hormone, which is called BNP, was 16 pg/mL one month after the birth, and in women who were not pregnant it was 12 [bnpbirth17]. So a birth raises it hardly at all, and a high value needs an ultrasound of the heart on the same day.
+
+? A 29-year-old woman had a baby nine days ago. On the phone she says: "For two nights I have been sleeping in the armchair, because I cannot breathe when I lie down. But everybody is tired with a newborn, right?" What do you answer? | The armchair | g1@heart:normal=A healthy heart, to compare
++ "Please do not wait. This is not tiredness, and you need to be seen today" || Not being able to lie flat is a sign of water in the lungs. Somebody has to look at her heart today.
+- "Yes, everybody is. Put one more pillow under your head, and call next week" || The pillow helps her to breathe a little, and it hides the reason for a week.
+- "Let us see each other at the visit six weeks after the birth, as we planned" || If her heart is weak, five more weeks can cost her strength that does not come back.
+- "Drink more, because breastfeeding takes up so much water on a normal day" || With a weak heart more water makes it worse, and nobody knows yet how strong hers is.
+
+? A 36-year-old woman has been coughing at night since the third week after her baby was born. She received cough syrup, and then an inhaler, and neither helped. Her lungs crackle a little at the bottom. Which blood test helps you most now? | Cough at night | g5@heart:normal=A healthy heart, to compare
++ N-terminal pro-B-type natriuretic peptide (NT-proBNP) || It rises when the heart is stretched, and a birth itself changes it very little. If it is high, she needs an ultrasound of her heart today.
+- D-dimer, a piece that is left over when clots dissolve || It is raised after almost every birth, so a high value would tell you nothing new.
+- White blood cells, to look for an infection of her airways || They can be high for weeks after a birth, and a normal number would not explain the crackles.
+- Immunoglobulin E, to find out whether she has an allergy || An allergy does not begin to crackle at the bottom of both lungs.
+
+# A heart after birth
+## One heart works for three | heart/cuthormone/0=A heart that works for more
+In a pregnancy the heart of the mother works for the child as well. At the beginning of the third trimester it moves about 1.5 liters more in each minute than before, which is almost one third more [output16], and with twins the work is greater still.
+The heart prepares for it. Its wall becomes thicker, as a muscle does when you train it, and between the new fibers new capillaries grow. Capillaries are the smallest blood vessels, and they are so narrow that red cells pass through them one behind the other. This detail matters for everything that follows, because a muscle fiber lives only as long as there is a capillary beside it.
+After the birth all of this is taken back within weeks. In almost every woman it goes well.
+
+## What the placenta sends out | heart/cuthormone/1=What the placenta sends
+Toward the end of a pregnancy the placenta sends a substance into the mother's blood that is called <b>sFlt-1</b>. It catches <b>VEGF</b>, which is the messenger that tells capillaries to grow and to stay. So at the end of each pregnancy the vessels of the heart have a hard time for some weeks.
+With twins there is more placenta and more sFlt-1, and with preeclampsia there is more again [sflt12]. She had both.
+num: 22 of 100 | women with this weak heart had preeclampsia | In all pregnancies it is about 5 of 100. So preeclampsia is no harmless episode that ends with the birth | preecppc13
+num: 2.6 times | the odds of this illness after twins or triplets, compared with one child | More than 11 million pregnancies from 11 studies. It is still rare, even after twins | twinsppc25
+In women who fell ill, the amount of sFlt-1 in the blood was unusually high [sflt12]. In mice whose hearts cannot make up for the loss of capillaries, the heart failed after they gave birth, and it recovered when the capillaries were helped to grow.
+
+## A milk hormone is cut in two | heart/cuthormone/2=The milk hormone is cut
+After a birth a gland at the bottom of the brain, the <b>pituitary</b>, sends out <b>prolactin</b>, so that there is milk. The hormone is good and useful, and in its full length it does no harm to the heart.
+But a heart muscle cell under stress releases an enzyme, <b>cathepsin D</b>, which works like a pair of scissors. It cuts prolactin into pieces, and one piece has lost the old task and has a new one: it makes capillaries close [prolac07].
+warn: This was found in mice and in blood samples of women. It explains a lot, but it is not proven that it happened in her in exactly this way. When you tell her about it, say that it is a theory with good reasons.
+
+## The small roads close | heart/cuthormone/3=Fewer small vessels
+Count the capillaries in the picture, and compare them with the first picture of this chapter. Fewer are left, and some fibers now lie far away from the nearest one.
+What does such a fiber do? It does not die at once. It saves energy, and because squeezing costs the most energy, it squeezes less. This is good news hidden in bad news, since a fiber that only saves energy can come back when its supply returns.
+Her large heart arteries are open and healthy all this time. If you looked for a blocked artery, you would find nothing, because the trouble is in vessels that no catheter can show.
+
+## A chamber that gives way | heart/cuthormone/4=A wide, weak chamber
+When the fibers pull weakly, more blood stays behind after each beat. The next load arrives on top of it, and the chamber is stretched. Hers now measures 5.8 cm across when it is full, and in most women it is not more than 5.2 cm.
+sum: Blood in the full chamber | about 165 mL, worked out from its width | Usual in a woman: up to about 110 mL
+sum: What one beat squeezes out | 25% of 165 = 41 mL | The ejection fraction (EF) is 25%
+sum: What arrives in her body | 32 mL | The missing 9 mL leak back through the mitral valve, whose two sails no longer meet
+Because each beat brings so little, her nerves make the heart beat 118 times a minute, and they tighten her vessels. Both keep her pressure up today, and both wear the heart out if it goes on for months.
+
+## The night | heart/cuthormone/5=Lying down at night
+Why did it become so much worse after the babies were born? During pregnancy a large share of her blood supplied the womb. After the birth the womb shrinks, this blood returns to the circulation, and the water that had collected in her tissues follows it. A healthy heart hardly notices, but hers received more work in the very weeks in which it was weakest.
+By day the water sinks into her legs. At night, when she lies down, it runs back to the heart. The pressure in front of the left side, the pulmonary artery occlusion pressure (PAOP), is 26 mmHg, and this presses water into the air sacs. So she coughs at two in the morning, and not at noon.
+
+>> From two placentas to a cough at night | How her heart became weak | g2@heart:normal=A healthy heart, to compare
+
+## Why her, and not her neighbor? | g2=Her heart, 3D
+Most women with twins and preeclampsia keep a strong heart, so something else must come together with it. Nobody can name it with certainty for one single woman, but there are clues.
+num: 15 of 100 | women with this illness carry a change in a gene that the heart muscle needs, most often the gene for titin | In other people it is about 5 of 100. Pregnancy can bring out a weakness that was there all along | ttnppc16
+num: 3 to 4 times | as often in Black women as in white women, in several studies from U.S. states | More preeclampsia and some of these genes may play a part. Later and poorer care plays one as well | ppccare23
+num: 1.8 times | as many deaths from this illness in U.S. counties where life is hard, as in those where it is easier | It counts money, housing, transport and education. None of them is in her genes | ppcplace24
+Look at the last line again. It means that a part of the danger is not in her body but on her way to help, and this is the part that you can change today, by believing her and by looking at her heart at once.
+why: She will ask what she did wrong, even if she does not say it aloud. Tell her before she asks: nothing that she ate, lifted or forgot has caused this.
+
+? A 31-year-old woman is in the hospital with a weak heart two weeks after her son was born. She whispers: "I carried the heavy laundry basket on day three. Did I do this to myself?" What is the best answer? | The laundry basket | g3@heart:normal=A healthy heart, to compare
++ "No. It began in the last weeks of your pregnancy, and no basket can cause it" || The vessels of the heart suffer at the end of a pregnancy, long before the basket. She needs to hear this clearly.
+- "Nobody can know that. But it is important that you do not do it any more" || The second sentence tells her that she may be guilty after all.
+- "Perhaps a little. Women should lie in bed for the first ten days after birth" || Lifting does not weaken a heart in this way, and lying in bed for days makes clots more likely.
+- "Please do not think about such things now, and try to sleep for a few hours" || She will think about it all night, and now she will do it alone.
+
+? A student looks at the pictures and asks: "If the small vessels are closed, why do we not open them with a stent, as in a heart attack?" What is right? | Why no stent? | g4@heart:normal=A healthy heart, to compare
++ They are thousands of capillaries, each thinner than a hair || A stent fits into a large artery, and those are open in this illness. The capillaries can only grow back by themselves while the heart is relieved.
+- A stent is not allowed while a woman is breastfeeding || It is allowed, and a nursing mother with a blocked artery receives one. Here there is no blocked artery.
+- It is done, but only when six months have passed without success || Time does not change the size of these vessels. No tool can enter them.
+- Her blood is too thin after the birth, so a stent would not hold || After a birth blood clots more easily than usual, and not less.
+
+# Which illness?
+## The ultrasound comes to her | g1=Her heart, 3D
+She cannot lie flat, so the ultrasound machine is rolled to her bed, and she stays sitting while it is done. Ten minutes are enough for the five questions that count now.
+table: Question | In her | What it means
+row: How strongly does the left ventricle squeeze? | Ejection fraction (EF) 25% | Less than half of the usual share
+row: How wide is it? | 5.8 cm | Wider than usual, and close to a line that will matter for her future
+row: Is there a clot in the tip? | Not today | The blood there moves slowly, so the question comes back every time
+row: Is the right ventricle wide and the left one small? | No | This speaks against a large clot in the lungs
+row: Are the valves healthy? | The sails of the mitral valve are fine, but they do not meet | The leak comes from the wide chamber and can become smaller again
+how: Raise the head of the bed, and let her lean a little to the left with a pillow behind her back ; Put the probe under her left breast, and tell her before you touch her ; If the picture of the tip is not clear, ask for a contrast agent, so that no clot is overlooked ; Say what you see while you see it. "Your heart is weak, and now we know why you cannot breathe" is better than a silent face
+
+## An EKG that says little | x:leads/peripartum-II-V5=Her 12 leads
+Look at lead II in orange and lead V5 in green. You see a fast and regular rhythm with a P wave before each spike, which is a sinus tachycardia of 118. The T waves are a little flat. There is nothing else.
+So why was it recorded at all? Because it can show three things that would change everything, namely a heart attack, a fast rhythm that has made the heart weak, and a blocked cable between the two sides of the heart. None of them is here.
+warn: An EKG like this can lull you to sleep. Half of her strength is gone, and the paper shows a fast pulse. When a woman is short of breath after a birth, a harmless EKG is no reason to skip the ultrasound.
+tip: A sinus tachycardia is never a diagnosis. It is a question: what does her body need so urgently?
+
+## Three conditions make the name | g4=Her heart, 3D
+No blood test and no picture proves this illness. The name <b>peripartum cardiomyopathy</b> is given when three conditions come together [ppcsem25].
+- <b>The time.</b> The heart becomes weak toward the end of a pregnancy or in the months after it. In a registry of 739 women in 49 countries, 44 of 100 fell ill within the first month after the birth [ppceorp20]. She is in her third week.
+- <b>The strength.</b> The ejection fraction (EF) is below 45%. Hers is 25%.
+- <b>Nothing else explains it.</b> This condition takes the most work, because you have to think of every other reason and rule it out. The next pages do this with you.
+Ask her for older pictures of her heart. If someone did an ultrasound years ago and it was normal, the weakness is new. Ask about her two earlier pregnancies too, and whether she was short of breath after them.
+
+## The clot that you must not miss | vascular/pe-organ/1=A clot in the lung (example)
+A woman three weeks after a cesarean can also have a clot in her lungs, since her blood clots more easily and she has moved little. It can kill within an hour, and it also makes the pulse fast and the oxygen low. The picture shows such a clot in another person.
+table: Look at | A large clot in the lungs | In her
+row: How it began | Often suddenly, within minutes | Slowly, over three weeks
+row: Lungs | Usually clear | Crackles on both sides
+row: Lying flat | Often possible | Impossible
+row: Legs | Often one is thicker | Both are the same
+row: Right ventricle on the ultrasound | Wide, and it presses on the left one | Not wide
+row: Pulmonary artery occlusion pressure (PAOP) | Usual or low, because little blood arrives | 26 mmHg, when 6 to 12 is usual
+Each line points the same way. But keep in mind that one woman can have both, because a weak heart and swollen legs help clots to form. If her oxygen does not rise when the water is gone, think of the clot again, and have a CT scan of her lung arteries done.
+
+@alike Breathless after a birth | g3@heart:normal=A healthy heart, to compare
+dx: ! A clot in the lungs | It begins suddenly, the lungs are clear, one leg may be thicker, and the right ventricle is wide | The vessels to the lungs are blocked, so the trouble lies in front of the left heart
+dx: ! Preeclampsia with water in the lungs | The blood pressure is high, 160/110 mmHg or more, often with a headache. The heart squeezes well | The vessels are tight and leak. It can begin up to six weeks after a birth
+dx: ! A tear in a heart artery | Sudden pain in the chest, a raised line on the EKG, and troponin climbs steeply | Hormones loosen the wall of the artery. One region of the heart stands still, and not all of it
+dx: An infection of the lungs or the womb | Fever, chills, and a cough with yellow mucus, or a painful belly | The cough comes by day as well, and it does not depend on lying down
+dx: A heart disease that nobody knew of | Short of breath already in the middle of the pregnancy, or a close relative with a weak heart | The extra work of the pregnancy brings it to light
+dx: A great lack of blood | Hemoglobin is often below 7 g/dL, and the skin is pale | The heart beats fast and strongly, so its ejection fraction is good
+settle: The ultrasound of the heart. It shows within minutes whether the left side is weak, whether the right side is wide, or whether both work well. For this reason it stands at the beginning, and not at the end, of the list [ppcsem25].
+
+? A 27-year-old woman is short of breath four days after her baby was born. Her blood pressure is 174/112 mmHg, her head hurts, and her lungs crackle. The ultrasound shows a heart that squeezes strongly, with an ejection fraction of 65%. What does she need first? | A strong heart and wet lungs | g1@heart:normal=A healthy heart, to compare
++ Medicine that lowers her pressure, magnesium, and furosemide || This is preeclampsia after the birth. The pressure presses water into her lungs, and magnesium protects her from a seizure.
+- A beta blocker and an ACE inhibitor in small doses for her weak heart || Her heart is not weak. She is in danger now, and small doses would take weeks.
+- Antibiotics for an infection of the lungs, and oxygen through a mask || An infection does not raise the pressure to 174/112, and she has no fever in this story.
+- One liter of fluid, because a young mother dries out while she nurses || Her lungs are already wet, and more fluid would press more water into them.
+
+? A 38-year-old woman had her third child five weeks ago. She climbs one flight of stairs and has to sit down. Her EKG is normal, and her N-terminal pro-B-type natriuretic peptide (NT-proBNP) is 3,900 pg/mL. A student says: "The EKG is fine, so it is not the heart." What do you say? | The EKG is fine | g5@heart:normal=A healthy heart, to compare
++ "Her heart is being stretched. She needs an ultrasound of it today" || An EKG can be normal in a very weak heart. The blood test has asked the question, and the ultrasound answers it.
+- "Then let us repeat the EKG next week and look at whether it has changed" || It may be just as normal next week, while her heart becomes weaker.
+- "That is right, and the blood value comes from the birth five weeks ago" || After a healthy birth this value is hardly raised, and after five weeks not at all.
+- "Then it is her lungs, so we begin with a test of how hard she can blow" || Lungs alone rarely raise this value so far. The test costs a day and leaves the question open.
+
+# Milk and medicine
+## Air first, then water | g4p=Water goes out
+For the next hour it does not matter that she has just had babies. She is short of air, and she is helped as anyone with water in the lungs is helped: she sits upright with her legs down, she receives oxygen until her oxygen saturation is above 90%, and if this does not calm her breathing, a tight mask presses a little air into her lungs.
+num: 40 mg | furosemide into a vein, slowly, over one to two minutes | She has never taken it, so this dose is enough to begin with | furlab26
+num: 5 minutes | until it begins to work, and after half an hour it is at its strongest | So put the commode beside her bed before you give it. If little urine comes within two hours, the dose was too small | furlab26
+err: Nitroglycerin, because it helps so many people with water in the lungs | It opens the vessels and lowers the pressure, and she has only 96 | Keep it for someone whose systolic pressure is well above 110
+err: A beta blocker tonight, because her pulse is 118 | Each beat brings only 32 mL. At 80 beats she would have 2.6 liters in a minute instead of 3.7 | Let the pulse fall by itself when the water goes. The beta blocker follows in a few days
+err: One liter of fluid, because 96/62 looks like too little | The chamber is full to the brim. What you add ends up in her lungs | Raise the head of the bed, and ask whether her hands are warm
+Somebody has to think of the babies in this hour too. Call the person whom she trusts, and ask for a breast pump to be brought to her room, so that her milk does not dry up while you are still deciding.
+
+## Is her milk safe? | x:mol/otr-2~milk=How milk is let out
+For many years women in her situation were told to stop breastfeeding at once. In a survey of 34 of them, 62% had heard this, and none had been encouraged to go on. Yet in the same study those who breastfed recovered just as often [ppcmilk24].
+A medicine is a danger for the baby only if enough of it passes into the milk. This has been measured for many of them.
+table: Medicine | What is known | For a nursing mother
+row: Enalapril or captopril | Very little passes over [milkace25] | First choice. The babies are weighed regularly [hf22]
+row: Metoprolol | The baby receives less than 1% of the mother's dose [milkmeto26] | First choice. Watch for a sleepy baby who drinks badly
+row: Spironolactone | Very little passes over | Possible [milkheart25]
+row: Furosemide | It can make the milk less | Possible. Use the smallest dose that keeps her dry
+row: Heparin and warfarin | They do not reach the baby in amounts that matter | Possible [ppccare23]
+row: Sacubitril-valsartan and dapagliflozin | Too few women have been studied | Wait until she has stopped nursing [matheart26]
+tip: At home she will read in the package leaflet of enalapril that she has to choose between nursing and the tablet [enallab26]. Tell her about it today. The leaflet is written with great caution, while the heart guideline and the milk studies have looked at what really arrives in the baby.
+
+## Three medicines that protect her | g5=Her heart, 3D
+When the water is gone and she is warm, the real treatment begins. These tablets do not drive out water. They free the heart from the hormones that wear it out, so that it can use the coming months to recover.
+num: 2.5 mg | enalapril, the first dose, and later twice a day | Her pressure is measured for the next hours. The goal is 10 to 20 mg twice a day, if she tolerates it | enallab26
+num: 12.5 to 25 mg | metoprolol succinate once a day, only when her lungs are dry | Doubled every two weeks, as long as her pulse and her pressure allow it | metoxl26
+num: 25 mg | spironolactone once a day, if her potassium is 5.0 mEq/L or less | It keeps the heart from growing stiff. Potassium is checked after one week | aldalab26
+With 104/66 mmHg not everything fits in at once, so begin with one medicine and add the next after some days. Small doses of three are better for her than a large dose of one.
+err: Giving her nothing, because she is nursing | Her heart would lose the weeks in which it can recover best, and her babies need a healthy mother more than they need milk without any trace | Choose the medicines that go together with nursing
+err: Giving these tablets to a woman who is still pregnant | Enalapril and spironolactone can injure the unborn child | Before the birth hydralazine and nitrates take their place
+
+## Close the tap? | heart/cuthormone/6=The tap is closed
+If a piece of the milk hormone closes the capillaries, it seems logical to stop the hormone. <b>Bromocriptine</b> does this. The pituitary sends out less prolactin, the scissors have nothing to cut, and the milk stops within days. Does it help?
+num: 52 and 68 of 100 | women recovered fully, with bromocriptine for one week and for eight weeks | 63 women. None of them went without it, so nobody can say how they would have done then | ppcbromo17
+num: 22 and 33 of 100 | women did badly within six months, with bromocriptine and without it | A registry, not a trial. Perhaps the women who received it were better cared for in other ways | ppcbreg25
+num: 18 strokes and 11 heart attacks | among 105 serious side effects in women who took it only to stop their milk | It can tighten vessels, above all after preeclampsia, which she had | stopmilk15
+When all studies are put together, the ejection fraction (EF) rises about 10 points higher with it, but not fewer women die [ppcbmeta25]. The U.S. label warns against its use for stopping milk [bromolab26], and the heart guideline calls its benefit in this illness uncertain [hf22]. A trial named REBIRTH is under way to answer the question [ppcrebirth26]. Until then it is an offer that one can discuss, and not a duty. Whoever takes it also needs a blood thinner, because it makes clots more likely [ppccare23].
+
+## Her decision | g2p=Her heart as a pump
+Two sensible women can decide in two different ways here, and both are right. What counts is that she knows what is known, and what is not.
+table: What she may ask | If she goes on nursing | If she takes bromocriptine
+row: Will my heart recover? | In small studies as often as without nursing | Perhaps a little better. It is not proven
+row: What about my babies? | They have her milk | They need formula from now on
+row: What is the danger for me? | Less sleep, when sleep is scarce | High blood pressure, a clot or a stroke. This is rare
+row: Can I change my mind? | Yes, on any day | Hardly. The milk seldom comes back
+how: Sit down, and ask first: "What do you already know, and what matters most to you?" ; Say both sides with the same calm voice, and say "we do not know" where nobody knows ; Ask her to tell you in her own words what she has understood ; Give her time until tomorrow. Nothing on this page has to be decided tonight
+
+## Blood that must not clot | vascular/dvt-pe/1=How a clot begins
+Three things help a clot to form: blood that stands still, blood that clots easily, and a wall that is hurt. She has the first in the tip of her weak heart and the second from the pregnancy.
+num: 6 of 100 | women with this illness had a clot within one year, and 2 to 3 of 100 had a stroke | More than 500 women in 51 countries | ppcyear24
+num: below 30% | the ejection fraction (EF) at which the guideline says that a blood thinner may be reasonable | It is a cautious "may". Nobody has tested it in a trial | hf22
+sum: How long | from today, week 3, until week 6 to 8 after the birth | Three to five weeks more, and longer if a clot is found or if she takes bromocriptine
+How much heparin is right? No study has compared a small dose with a full one [ppccare23]. Her cesarean was three weeks ago, so the heart team and the obstetric team decide this together, after asking how much she still bleeds.
+watch: A new headache, a droopy face, a weak arm, or a cold and painful foot means that a clot may have left the heart. Call the stroke team or the vessel team at once.
+
+## If she becomes cold | c:impella/4=A small pump in the heart
+Suppose that her hands become cold during the night, she grows restless, and her lactate climbs to 4 mmol/L. Then her heart no longer supplies her body, and this is called <b>cardiogenic shock</b>.
+<b>Norepinephrine</b> keeps her pressure above the limit that her organs need. With <b>dobutamine</b> you should hesitate, because one study of women with this illness and a very weak heart suggests that it may harm them [ppccare23]. So a pump from outside the body is considered earlier than in others, either a small one in the left ventricle or a machine that also gives oxygen.
+This is worth the effort, because her heart has a good chance of recovering. The pump only has to win time.
+how: Call the nearest center with heart pumps early, when she becomes cold, and not when her kidneys have stopped ; Tell them in the first sentence: "33 years old, three weeks after twins, ejection fraction 25%" ; Let her see her babies before she is taken away, even if it is only for one minute
+<a href="case.html?guide=heart:cshock" target="_blank" rel="noopener">Another lesson shows the pumps step by step</a>.
+
+## After three days | heart/cuthormone/7=The third day
+table: Measured | When she came | On the third day
+row: Heart rate (HR) | 118 | 96
+row: Blood pressure | 96/62 mmHg | 104/66 mmHg
+row: Breaths | 28 a minute | 18 a minute
+row: Oxygen saturation (SpO2) | 89% | 95%
+row: Central venous pressure (CVP) | 12 mmHg | 8 mmHg
+row: Pulmonary artery occlusion pressure (PAOP) | 26 mmHg | 18 mmHg
+row: Blood in one minute | 3.7 liters | 4.5 liters
+sum: Blood with each beat | 4,500 ÷ 96 = 47 mL | It was 32. The squeeze is hardly stronger, but it meets less resistance, and less blood leaks back
+She slept flat for the first time last night. But look at her heart in the picture: the chamber is as wide as before. The water has gone within three days, while the muscle needs months. This is the moment in which many people believe that they are healthy, so say it clearly: "You feel better, and your heart is still weak."
+
+? A 30-year-old woman is 33 weeks pregnant and short of breath. Her ejection fraction is 32%. The baby is well, and she is to stay pregnant for a while. Which medicine has to wait until after the birth? | Still pregnant | g3@heart:normal=A healthy heart, to compare
++ Enalapril, which lowers angiotensin || It can damage the kidneys of the unborn child. After the birth it is one of the first choices, even for a nursing mother.
+- Metoprolol, which slows her pulse || It is used during pregnancy. The growth of the child is watched while she takes it.
+- Furosemide, which drives out water || It is needed when her lungs are wet, and it may be given with care before the birth.
+- Hydralazine, which opens the arteries || Before the birth it is one of the two medicines that take the place of the forbidden ones.
+
+? A 32-year-old nursing mother with a weak heart went home with enalapril and metoprolol. A week later she calls: "I read the leaflet. It says not while nursing, so I threw the tablets away." What do you answer? | The leaflet | g4@heart:normal=A healthy heart, to compare
++ "I am glad that you called. Both go together with nursing. Please start again today" || Very little of either passes into milk, and the heart guideline names both for nursing mothers. Her heart needs them now.
+- "That was careful of you. Stay without them until your baby is one year old" || In this year her heart could recover, and without the tablets it may lose this chance.
+- "Then please stop nursing from today on, and start the tablets again tomorrow" || She does not have to choose. Nobody has shown a harm from these two in the milk.
+- "Take only half of each tablet, so that only half of it can reach your baby" || The full dose already passes over in tiny amounts, and half a dose protects her heart less.
+
+? A 35-year-old woman takes bromocriptine and tablets for her weak heart. On the fourth day she has the worst headache of her life, and her left hand feels numb. What do you do? | The worst headache | g5@heart:normal=A healthy heart, to compare
++ Stop bromocriptine and call the stroke team now || This medicine can tighten or block a vessel in the brain. Every minute counts, and no further tablet may follow.
+- Give her acetaminophen, and ask her again in the evening || A headache with a numb hand is an emergency, and by the evening brain tissue can be lost.
+- Explain that headaches are common when the milk is stopped || Some are. But none of them makes a hand numb.
+- Halve the dose of bromocriptine, and measure her blood pressure daily || The danger is here today, and half of the dose can still do harm.
+
+# The next year
+## Home with two babies | g2=Her heart, 3D
+On paper the plan is simple, with three tablets, a scale and a visit. But she goes home to two children who are hungry every three hours, and no study has tested whether anyone can do all of this alone. So plan the day with her, and not only the doses.
+how: <b>Nights:</b> Who takes one of the feeds, so that she sleeps five hours in a row? If she pumps in the evening, someone else can feed them at two in the morning ; <b>Scale:</b> Each morning after the bathroom and before breakfast. More than 3 pounds in a day or 5 pounds in a week means a phone call ; <b>Tablets:</b> At the same time as something that happens every day, for example with her first cup of coffee ; <b>Babies:</b> The pediatrician knows both medicines and weighs the twins ; <b>Visit:</b> Within one to two weeks, and with the babies. Ask who drives ; <b>Emergency:</b> Short of breath at rest, a faint, chest pain, a racing heart, or a droopy face means 911
+Teach her one sentence, and let her say it aloud once: "I had twins seven weeks ago, and my heart is weak." A young woman who looks healthy is easily sent home again, and this sentence makes that harder.
+
+## Will her heart recover? | heart/cuthormone/8=One year later, two ways
+This is the question that matters most to her. An honest answer has numbers in it and leaves the door open.
+num: 72 of 100 | women in North America had an ejection fraction (EF) of 50% or more after one year | 100 women. Most of the gain came in the first six months | ppcipac15
+num: 91 of 100 | recovered when they began with 30% or more and with a chamber narrower than 6.0 cm | Nobody recovered within the year who began below 30% and was also wider than 6.0 cm | ppcipac15
+num: 70 and 54 of 100 | recovered when the illness was found within the first month, and when it was found later | She was found in her third week. So the early ultrasound was a part of her treatment | ppcearly20
+Where does she stand? Her 25% speaks against her, and her 5.8 cm and the early discovery speak for her, so she lies between the two groups. In two large studies Black women recovered less often, above all those who had no preeclampsia and came late [ppcrace24]. This is a reason to see her more often, and not a reason to expect less.
+tip: Say it like this: "More hearts recover than do not. It can take a year, and yours may be among them. I cannot promise it, but we will do everything that helps."
+
+## How long do the tablets stay? | g5p=The months in numbers
+Suppose that after six months her ejection fraction (EF) is 55%. She feels well and would like to throw all the boxes away. You understand her, and yet it is too early.
+num: 1 in 4 | women whose heart had recovered had a weak heart again later | 159 women, most of them Black. Half of them were followed for more than nine years | ppcpel26
+num: 12 months | of a fully normal heart should pass before anyone thinks of less | Then one medicine after the other is lowered slowly, with an ultrasound every three to six months | ppccare23
+err: All tablets stop at once when the report says "normal" | A healed heart can slip back without being noticed, because at first it does not hurt | One after the other, and an ultrasound after each step
+err: No more visits once the tablets are gone | The heart can become weak again even years later | One visit to the heart clinic in each year, for life
+And if her heart stays weak? When the EF is still 35% or less after several months of full treatment, a small device that protects her from a dangerous rhythm is discussed. It is not put in during the first weeks, because most women no longer need it half a year later [ppccare23].
+
+## More than tired | brain-sim/glymph/0=The brain at night
+Nearly one in three women who had this illness showed signs of a depression when they were asked, and those who were depressed missed more of their visits [ppcdep17]. She is at home with two babies, she has been very ill at the age of 33, and she hardly sleeps. So do not wait until she mentions it.
+- <b>Ask two questions at each visit:</b> "In the last two weeks, have you often felt down or without hope?" and "Have you had little joy in things?"
+- <b>If she says yes to one of them,</b> she needs a longer talk on the same day, and not a leaflet.
+- <b>Give her a number that answers at night as well:</b> The National Maternal Mental Health Hotline is free, and she can call or text 1-833-852-6262 at any hour [momhelp26].
+- <b>Ask about her partner and her family too.</b> They were afraid as well, and nobody asks them.
+Some of her complaints can come from both sides. Tiredness and poor sleep belong to a weak heart and to a depression, so look at the scale and at her mood before you decide.
+
+## No pregnancy by surprise | reproductive/contra/3=Copper, no hormones
+She can become pregnant again before her first period returns, and nursing does not protect her reliably. A new pregnancy would meet a weak heart, and two of her tablets could injure the child. So this talk belongs to the hospital stay, and not to a visit at some later time.
+table: Method | With her weak heart in the first six months | Why
+row: Copper intrauterine device (IUD) | Suitable | It has no hormones and lasts for years
+row: Hormone IUD | Suitable | It makes the periods lighter, which helps her low hemoglobin
+row: Implant in the arm | Suitable | No estrogen, and nothing to remember
+row: Pill without estrogen | Suitable | She has to take it at the same hour each day, and that is hard with twins
+row: Shot every three months | Less suitable | It may make clots more likely
+row: Pill, patch or ring with estrogen | Not for her | Estrogen holds back water and makes clots more likely
+This is how the Centers for Disease Control and Prevention (CDC) sort the methods for women with this illness [usmec24]. Six months later the estrogen pill is still a bad choice for her.
+tip: Begin with an open question: "Would you like to have another child one day?" If you begin with a list of methods, she hears that you have already decided for her.
+
+## Another child, one day? | reproductive/fert/3=A new beginning
+Suppose that she asks this two years from now. It is her decision, and your task is to make sure that she knows the danger before she makes it.
+num: 1.7 and 10.9 of 100 | women died in or after the next pregnancy, when the heart had recovered before and when it had not | 266 women. The difference is large, so the ultrasound before the pregnancy is worth more than any guess | ppcagain26
+num: Both groups | had relapses, and not clearly fewer after a recovery | A normal ejection fraction makes her next pregnancy safer, but it does not make it safe | ppcagain26
+num: 3 months | without the tablets that injure a child, and then another ultrasound | It shows whether her heart is strong by itself, or whether the tablets hold it up | ppccare23
+If her heart has not recovered, the honest advice is not to become pregnant. If it has, she needs a team of heart and birth specialists from the first week on, and an ultrasound of her heart in each part of the pregnancy.
+
+## Her sisters and her daughters | x:mol/actomyosin-0~titin=Threads in a muscle fiber
+Titin is a very long protein that works like a spring in each muscle fiber. If the plan for it has a mistake, the heart can work well for decades and give way when it has to do much more. Most women with this illness have no such change, and still it is worth looking for, because it concerns more people than her.
+how: Ask about three generations: "Did anyone have a weak heart, a transplant, or die suddenly when they were young?" ; If yes, or if her heart stays weak, offer her a genetic test together with someone who explains it ; If a change is found, her close relatives are invited for a talk and a test [hf22] ; A sister who carries the change should know it before she becomes pregnant, because then her heart can be watched from the beginning
+A result without a change does not mean that nothing runs in her family. It means only that nothing was found.
+
+## Her plan on one page | g3=Her heart, 3D
+table: What | Goal | Who looks at it
+row: Enalapril, metoprolol and spironolactone | The highest dose that she tolerates | Heart clinic, every two weeks at first
+row: Potassium and creatinine | Potassium 4.0 to 5.0 mEq/L | One week after each new dose
+row: Ultrasound of the heart | Each time stronger, and no clot | After 6 weeks, 3, 6 and 12 months
+row: Blood thinner | Until week 6 to 8 after the birth | Heart and obstetric team together
+row: Blood pressure | Below 130/80, for life, because preeclampsia can leave high pressure behind | She at home, and her doctor
+row: Contraception | Decided before she goes home | Obstetric team
+row: Mood and sleep | Two questions at each visit | Everyone who sees her
+row: The twins | They gain weight and are awake between meals | Pediatrician
+
+? A 34-year-old woman had a weak heart after her daughter was born. Seven months later her ejection fraction is 56%. She says: "I am healed. I stopped everything on Sunday." What do you answer? | I stopped on Sunday | g1@heart:normal=A healthy heart, to compare
++ "That is wonderful news. Please start again, and let us plan together when to stop" || A healed heart can become weak again. Experts wait until it has been normal for at least a year, and then they go slowly.
+- "Good. Then you do not need the heart clinic any more, and I wish you all the best" || Even years later one in four of these hearts becomes weak again, and nobody would notice.
+- "Then take the tablets only on those days on which you feel tired or short of breath" || They do not work from one day to the next. They protect only if she takes them each day.
+- "You will have to take every one of these tablets for life, whatever the pictures show" || Nobody knows this. Some women can stop, if it is done slowly and someone watches.
+
+? A 28-year-old woman has a weak heart, seven weeks after her first child was born. Her ejection fraction is 30%. She asks for "the pill that I took before". What do you suggest? | The pill from before | g2@heart:normal=A healthy heart, to compare
++ An intrauterine device or an implant, whichever she prefers || They work without estrogen, and she does not have to think of them each day.
+- The same pill, as long as she has never had a clot in her legs || Estrogen makes clots more likely, and her weak heart already does the same.
+- None for now, because she is nursing and cannot become pregnant || Nursing does not protect her reliably, and a pregnancy now would be very dangerous.
+- A patch, because its hormones go through the skin and not the bowel || The patch contains estrogen as well. The way through the skin does not change its effect on clots.
+
+# Remember
+## Tell it in one minute | g4=Her heart, 3D
+It is the third day, and another team takes over. They have never seen her, and the first thing they will notice is a tired young mother who feels better.
+how: <b>Who:</b> "33-year-old social worker, three weeks after twins by cesarean, with preeclampsia before the birth" ; <b>What:</b> "A new weak heart, ejection fraction 25%, chamber 5.8 cm, no clot so far" ; <b>How she came:</b> "118, 96/62, 89%, and she could not lie flat" ; <b>Done:</b> "Oxygen and furosemide. The clot in the lungs, a heart attack and the thyroid have been ruled out" ; <b>Now:</b> "96, 104/66, 95% without trouble when she lies flat. Her heart is as weak as before" ; <b>Milk:</b> "She is nursing, so enalapril and metoprolol, and no dapagliflozin. Bromocriptine has been discussed with her" ; <b>Open:</b> "How long the blood thinner goes on, contraception, and who helps her at night"
+The word <b>milk</b> has a line of its own, because otherwise someone will stop her tablets or her nursing during the night shift, with the best intention.
+
+## Seven things to keep | g1=Her heart, 3D
+<b>1.</b> Being tired after a birth is normal. Not being able to lie flat is not.
+<b>2.</b> Ask every woman who is short of breath whether she was pregnant in the last year.
+<b>3.</b> A harmless EKG does not clear the heart. NT-proBNP asks the question, and the ultrasound answers it.
+<b>4.</b> Three conditions make the name: the time, an ejection fraction below 45%, and no other cause.
+<b>5.</b> Nursing and treatment go together. Choose the medicines, and do not take the choice away from her.
+<b>6.</b> The water goes in three days, and the muscle needs up to a year.
+<b>7.</b> The next pregnancy should never come by surprise, and never without an ultrasound.
+
+? A 35-year-old woman had a baby four months ago. For a week she has needed three pillows at night. In the emergency room someone says: "Four months is far too long ago. That cannot have anything to do with the birth." What is right? | Four months later | g3@heart:normal=A healthy heart, to compare
++ It can. This weak heart may begin months after a birth, so she needs an ultrasound now || Most women fall ill in the first month, but not all do. Warning signs count for a whole year after a birth.
+- It cannot, since the hormones of pregnancy have left the body after a few days || The damage to the small vessels can outlast the hormones, and the heart gives way later.
+- It can, but only if she also had twins, or a high blood pressure before the birth || Both raise the risk. But most of the women with this illness had neither of them.
+- It can, but then it heals by itself, so she may wait for her visit in two weeks || Three pillows mean water in the lungs. In two weeks her heart can be much weaker.
+
+? You give a new colleague one piece of advice for the night shift on a ward with mothers and newborns. Which one finds most of the weak hearts? | One piece of advice | g5@heart:normal=A healthy heart, to compare
++ Look at how each mother sleeps, and ask why if she is sitting up || Trouble with lying flat is the early sign that a healthy mother does not have. It costs nothing to look.
+- Record an EKG of every mother before she goes home with her baby || In this illness it is often almost normal, so it would calm people who should be worried.
+- Listen for a loud heart murmur in each mother on the first evening || A soft murmur is common after a birth, and a weak heart can be almost silent.
+- Measure each mother's temperature every four hours during the night || This finds infections. A weak heart does not cause a fever.
+
+## Where to go from here | g0=Her heart, 3D
+You have seen how a heart can lose its strength in the happiest weeks of a life, and how one question about pillows can bring help a month earlier.
+<a href="/heart/?case=peripartum" target="_blank" rel="noopener">Open her in the heart simulator</a>, listen to the third sound, and watch the water leave.
+<a href="case.html?guide=heart:scad" target="_blank" rel="noopener">Read about a tear in a heart artery</a>, which also strikes young women after a birth.
+<a href="case.html?guide=heart:hfref" target="_blank" rel="noopener">Read about a man whose weak heart stayed weak</a>, and about the four medicines that protect it.
