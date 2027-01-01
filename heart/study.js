@@ -9,6 +9,12 @@ export const STUDY = {
     {when:'With age', text:'The LV stiffens and relies more on the atrial kick; the conduction system fibroses (rising risk of AF and heart block); the aortic valve may calcify.'}],
     use:['Nothing: a healthy heart needs no drugs'], avoid:[]},
 
+  lvaneur:{course:[
+    {when:'The first 2 days', text:'The LAD was closed and was not opened in time. The wall it feeds died from the inside to the outside: the front wall and the tip of the left ventricle stopped squeezing.'},
+    {when:'Weeks to months', text:'White cells clear the dead muscle away and scar takes its place. The scar is thin and cannot squeeze, so the pressure of every beat stretches it further, until it bulges out.', set:{rhythm:'nsr', hr:76, vit:{hr:76, sbp:108, dbp:66, ci:2.4, co:4.3, svo2:64}}},
+    {when:'In the bulge', text:'Blood hardly moves in the pocket. Blood that stands still on a damaged wall clots, layer on layer. His clot is 2 cm wide. A piece that breaks off can travel to the brain and cause a stroke.', set:{rhythm:'nsr', hr:76, vit:{hr:76, sbp:108, dbp:66, ci:2.4, co:4.3, svo2:64}}}],
+    use:['Synchronized cardioversion for VT with a low blood pressure', 'An anticoagulant while there is a clot in the bulge'], avoid:['Flecainide and its relatives: after a heart attack more people died with flecainide than with placebo (CAST trial)', 'Verapamil or diltiazem for a wide, fast rhythm: in a weak heart the pressure can collapse']},
+
   antstemi:{course:[
     {when:'0 to 20 min', text:'Plaque rupture in the proximal LAD and a thrombus blocks flow. Ischemia starts at the subendocardium: hyperacute T waves, then ST elevation in V1 to V4.', set:{st:'lad', vis:{inf:{lad:0.3}, kin:{lad:0.5}}}},
     {when:'20 min to 6 h', text:'Necrosis spreads from the inner wall outward like a wavefront. "Time is muscle": door-to-balloon under 90 minutes, or fibrinolysis within 30 minutes if PCI is over 120 minutes away.', set:{st:'lad', vis:{inf:{lad:1}, kin:{lad:0.12}}}},

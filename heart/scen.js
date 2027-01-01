@@ -627,12 +627,13 @@ export const SCEN = [
  tx:[{label:'Immediate defibrillation', set:{rhythm:'stach', hr:118, vis:{qv:false}, mods:{}, vit:{hr:118, sbp:102, dbp:62, spo2:95, ci:2.6, co:4.7, svo2:62, rr:16}}, note:'Early shock restores sinus rhythm.'}]},
 
 {id:'lvaneur', g:'Acute coronary syndromes', title:'LV aneurysm after anterior MI with VT', rhythm:'vt', hr:164,
- vit:V({hr:164, sbp:92, dbp:60, spo2:95, paop:20, ci:2.0, svo2:58}), st:'lad', lead:'V2', vis:{inf:{lad:1}, kin:{lad:-0.2}, dil:[0, 0, 0.05, 0.25]}, view:'4ch', show:{cond:true},
+ vit:V({hr:164, sbp:92, dbp:60, spo2:95, paop:20, ci:2.0, svo2:58}), st:'lad', lead:'V2', mods:{oldant:true}, vis:{inf:{lad:1}, kin:{lad:-0.2}, dil:[0, 0, 0.05, 0.25]}, view:'4ch', show:{cond:true},
  sum:'Months after a late-presenting anterior MI, the thinned scarred apex bulges outward in systole (dyskinesis). Scar around the aneurysm sustains re-entrant VT, and clot forms in the akinetic apex.',
- find:['Persistent ST elevation in V1 to V4 weeks after the MI (with deep Q waves)', 'Dyskinetic apex with possible mural thrombus on echo', 'Monomorphic VT from the scar border'],
+ find:['Monomorphic VT at 164 a minute from the border of the scar', 'Dyskinetic apex on echo: it moves out while the rest squeezes in, with a flat, layered 2 cm clot', 'In his own rhythm: ST elevation in V1 to V4 that has stayed for months, with deep QS waves and small T waves'],
  mgmt:['Unstable VT: synchronized cardioversion; stable: amiodarone', 'ICD for secondary prevention; catheter ablation of the circuit for recurrent VT', 'Anticoagulate if LV thrombus is seen; guideline-directed heart failure therapy'],
  watch:['Persistent ST elevation can be mistaken for a new STEMI: compare with old ECGs, look at the Q waves'],
- tx:[{label:'Synchronized cardioversion, then ICD', set:{rhythm:'nsr', hr:76, dev:['icd'], vit:{hr:76, sbp:108, dbp:66, ci:2.4, svo2:64}}, note:'Sinus rhythm restored; the ICD guards against the next VT.'}]},
+ tx:[{label:'Synchronized cardioversion, 100 J', set:{rhythm:'nsr', hr:76, vit:{hr:76, sbp:108, dbp:66, ci:2.4, co:4.3, svo2:64}}, note:'The shock is timed to the QRS. It stops the loop around the scar, and the sinus node leads again at 76 a minute. Pressure rises from 92/60 to 108/66. The scar is still there, so the VT can come back.'},
+  {label:'Implantable defibrillator (ICD)', set:{rhythm:'nsr', hr:76, dev:['icd'], vit:{hr:76, sbp:108, dbp:66, ci:2.4, co:4.3, svo2:64}}, note:'A lead lies with its tip in the right ventricle and watches every beat. When VT starts again, the device first tries a short burst of faster pacing, which often breaks the loop without pain. If that fails, it gives a shock.'}]},
 
 {id:'arvc', g:'Arrhythmias', title:'Arrhythmogenic right ventricular cardiomyopathy (ARVC)', rhythm:'vt', hr:182,
  vit:V({hr:182, sbp:96, dbp:62, spo2:97, ci:2.1}), lead:'V1', mods:{invTV:true, rvlow:true}, vis:{dil:[0.1, 0.35, 0, 0]}, view:'4ch', show:{cond:true},
