@@ -79,7 +79,12 @@
       // catheter from the vein below
       const P = curve([[170, 640], [210, 540], [330, 490], [lerp(330, T[0] - 40, mv), lerp(460, T[1] + 60, mv)], [lerp(340, T[0] - 4, mv), lerp(430, T[1] + 8, mv)]]); line(c, P, '#0c2a3a', 17); line(c, P, '#3f9ad0', 12); line(c, P.slice(-4), '#e8eef2', 13); if (burn > .02 && burn < .98) spark(G, T[0], T[1], 20 + 5 * Math.sin(G.t * 20), .9);
       lbl(G, N[0], N[1], 'AV node: normal way down', 170, 95, G.k(.3, 1.2)); lbl(G, W[2][0], W[2][1], cut ? 'Extra pathway: silent' : 'Extra pathway', 560, 215, G.k(.3, 1.2)); lbl(G, P[P.length - 6][0], P[P.length - 6][1], 'Heated catheter tip', 520, 550, G.k(1.6, 2.6));
-      box(c, 650, 84, 332, 220); G.text(816, 108, cut ? 'ECG: delta wave gone' : 'ECG: slurred start (delta wave)', {fs: 15, w: 700, col: cut ? OK : YEL}); const pr = cut ? .17 : .09; G.wave(666, 240, 300, 100, u => { const q = u * 1.6 % .8; return .12 * g1(q, .12, .025) + (cut ? 0 : .3 * g1(q, .12 + pr, .03)) + 1.0 * g1(q, .15 + pr, .014) - .2 * g1(q, .19 + pr, .012) + .2 * g1(q, .43 + pr * .5, .04); }, '#5fe08a', 3);
+      box(c, 650, 84, 332, 220);
+      // this patient's own rhythm, before the ablation and after it: a bundle branch block that the pathway was hiding shows up here
+      const eng = H.own && p.id ? H.own(G, p.id, cut ? (p.ti ?? 0) : -1) : null, mods = cut && window.__simBuild?.get(p.id)?.tx?.[p.ti ?? 0]?.set?.mods || {}, bbb = mods.rbbb ? 'right' : mods.lbbb ? 'left' : '';
+      G.text(816, 108, cut ? (bbb ? 'ECG: delta wave gone, ' + bbb + ' bundle branch block now shows' : 'ECG: delta wave gone') : 'ECG: slurred start (delta wave)', {fs: 15, w: 700, col: cut ? OK : YEL});
+      if (eng) H.liveStrip(G, 666, 140, 300, 120, eng, 'Lead ' + (window.__simBuild?.get(p.id)?.lead || 'V1'), {lead: window.__simBuild?.get(p.id)?.lead || 'V1', pps: 90});
+      else { const pr = cut ? .17 : .09; G.wave(666, 240, 300, 100, u => { const q = u * 1.6 % .8; return .12 * g1(q, .12, .025) + (cut ? 0 : .3 * g1(q, .12 + pr, .03)) + 1.0 * g1(q, .15 + pr, .014) - .2 * g1(q, .19 + pr, .012) + .2 * g1(q, .43 + pr * .5, .04); }, '#5fe08a', 3); }
       G.readout(650, 320, 332, [['Often more than one pathway here: map again', PALE], ['It comes back in about 1 in 4', YEL]], 14); G.title(p.title);
     };
     return A;
