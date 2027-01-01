@@ -121,7 +121,7 @@ window.CASE_LESSONS={"heart:holiday":{"v":"18i0zdc","mins":18},
 "heart:icdshocks":{"v":"1jjokmf","mins":38},
 "heart:aivr":{"v":"13ctds3","mins":36},
 "heart:commotio":{"v":"1swgxqb","mins":36},
-"heart:tachycm":{"v":"1hhu2le","mins":38},
+"heart:tachycm":{"v":"186qj7o","mins":38},
 "heart:jet":{"v":"1jx1jef","mins":38},
 "heart:pmt":{"v":"36x89e","mins":34},
 "heart:lvaneur":{"v":"tt1kd1","mins":38}};

@@ -5106,7 +5106,7 @@ row: A month ago, in a drugstore | 138 | About 60 to 100 while sitting
 row: Last week, same machine | 138 | A few beats more or less
 row: Today, awake in a bed | 138 | Slower than in the drugstore
 row: Today, asleep | 138 | Clearly slower, often under 70
-The machine did its job. It showed a number. It could not say that the number was impossible for a man who sits still. Nobody asked why it was the same twice.
+The machine did its job and showed a number. What it could not say is that this number was impossible for a man who sits still, and nobody asked why it was the same twice.
 sum: His heartbeats in one day | 138 × 60 × 24 = 198,720 | Each hour has 60 minutes, and each day has 24 hours
 sum: A heart at 70 beats a minute | 70 × 60 × 24 = 100,800 | About half as many
 sum: His heart in one month | 30 × 198,720 = about 6 million beats | A resting heart would need two months for this
@@ -5115,14 +5115,14 @@ tip: Write down two pulses on two days. If a resting pulse is over 100 and does 
 ## Boots that no longer close | vascular/starling/1=Water leaves the vessel
 He came because of his boots, and not because of his heart. The boots are the end of a chain.
 - <b>The heart moves too little blood.</b> The blood that it cannot take waits in front of it, in the veins.
-- <b>The pressure in the veins rises.</b> His central venous pressure (CVP) is 13 mmHg. Usual: 2 to 8.
-- <b>Water is pressed out of the smallest vessels.</b> It collects where it is lowest. In a man who sits behind a wheel all day, that is the feet and the legs.
+- <b>The pressure in the veins rises.</b> His central venous pressure (CVP) is 13 mmHg, when 2 to 8 is usual.
+- <b>Water is pressed out of the smallest vessels.</b> It collects where the body is lowest, and in a man who sits behind a wheel all day, that is the feet and the legs.
 - <b>At night it wanders.</b> When he lies flat, the water flows back from the legs into the blood and then into the lungs. So he sleeps sitting up.
 Ask him one more thing: does he get short of breath when he bends down to tie his boots? This has a name of its own, <b>bendopnea</b>. Of 102 people with a weak heart, 29 had it, and it came on after about 8 seconds [bendop14]. Bending squeezes the belly and pushes even more blood toward a heart that is already too full.
 warn: Swollen legs on both sides are not a problem of the legs. Look for the reason in the heart, the liver and the kidneys. If only one leg is swollen, think of a clot in a vein.
 
 ## What the numbers say about the pump | g2=His heart;heart/hf-neuro/3=Wet lungs
-A thin catheter in the artery of the lungs gives a second set of numbers. These come from the simulator. Read them from the lungs to the body. The wet lungs in the second picture belong to another patient.
+A thin catheter in the artery of the lungs gives a second set of numbers, which come from the simulator. Read them from the lungs to the body. The wet lungs in the second picture belong to another patient.
 table: Number | In him | What it tells
 row: Pulmonary artery occlusion pressure (PAOP) | 24 mmHg. Usual: 6 to 12 | Blood is backed up behind the left ventricle. Water seeps into the lungs. These are the crackles
 row: Breaths | 24 a minute. Usual: 12 to 20 | Wet lungs are stiff. Many small breaths are easier than a few deep ones
@@ -5135,9 +5135,9 @@ why: A doctor who looks only at 138 thinks: a fast heart pumps a lot. The opposi
 
 ? A friend of his says: "Your heart is weak, so it has to beat faster. That is normal." Which finding speaks most clearly against this? | Always 138 | g6=A heart from the front
 + The pulse is 138 when he is asleep, too || A heart that only answers a need slows down when the need falls. Sleep lowers the need, and his pulse did not move by a single beat.
-- The blood pressure is only 98/70 mmHg || A low pressure would fit the friend's idea quite well. It shows that the heart is weak, but it does not show what drives the pulse.
-- The legs are swollen up to the knees || The swelling shows that blood is waiting in the veins. This happens in every weak heart, whatever made it weak.
-- The oxygen saturation is 94% || This fits the water in his lungs. It says nothing about where the rhythm comes from.
+- The blood pressure is only 98/70 mmHg || A low pressure would fit the friend's idea quite well, because it shows that the heart is weak. But it does not show what drives the pulse.
+- The legs are swollen up to the knees || The swelling shows that blood is waiting in the veins, and this happens in every weak heart, whatever made it weak.
+- The oxygen saturation is 94% || This fits the water in his lungs, but it says nothing about where the rhythm comes from.
 
 # A worn-out heart
 ## A wave begins to circle in the right atrium | g1=The circle;g1p=Two to one
@@ -5147,19 +5147,19 @@ sum: From the atria to the pulse | 276 ÷ 2 = 138 | This is the number on the ma
 How such a circle starts and why the gate stops every second lap is told in the case <a href="case.html?guide=heart:aflutter" target="_blank" rel="noopener">atrial flutter in a man of 63</a>. His flutter was found after two days. The flutter in this case ran for at least a month. What a month does to a heart is the subject here.
 
 ## The ventricles lose their pause | g3=A ventricle without a pause
-A ventricle works in two halves. In the first it squeezes. In the second it rests, fills, and is fed itself.
+A ventricle works in two halves. In the first it squeezes, and in the second it rests, fills, and is fed itself.
 When the pulse goes up, the squeeze gets only a little shorter. Nearly all of the missing time is taken from the pause. Two things suffer.
-- <b>The filling.</b> Less blood has flowed in when the next squeeze begins. A small filling makes a small beat.
+- <b>The filling.</b> Less blood has flowed in when the next squeeze begins, and a small filling makes a small beat.
 - <b>The meal of the muscle.</b> While the muscle squeezes, it presses its own small vessels shut. Its blood comes mostly in the pause. So the muscle has more work and less time to eat.
 sum: The time for one beat at 70 a minute | 60 ÷ 70 = 0.86 seconds | Squeeze and pause together
 sum: The time for one beat at 138 a minute | 60 ÷ 138 = 0.43 seconds | Half of it is gone, mostly from the pause
-For a run to the bus this is no problem. The bus comes, and the heart rests. In him the bus never comes.
+For a run to the bus this is no problem, because the bus comes and the heart rests. In him the bus never comes.
 
 ## The cells run low on fuel | g3p=Empty power plants
 Muscle cells burn a small molecule called <b>ATP</b> (adenosine triphosphate). It is made in the power plants of the cell, the mitochondria. A second store, creatine, holds a small reserve for the next second.
 In a study dogs got a pacemaker that made the heart race for weeks. The hearts used more oxygen than before, and still their store of ATP shrank from week to week. The reserve went first: creatine was lost seven times faster [dogatp99].
 In people a tiny piece of the heart muscle can be looked at under the microscope. In 19 patients whose heart had been worn out by a fast rhythm, the mitochondria lay in disorder, and scavenger cells had moved in. There were fewer scars than in other kinds of weak heart [tcmbiop17].
-why: The last point is the good news in this story. A tired cell can recover. A scar cannot.
+why: The last point is the good news in this story, because a tired cell can recover, while a scar cannot.
 
 ## The cells grow long and let go | g4=The wall, cut open
 Each heart muscle cell is glued to a net of fine fibers. The net turns the pull of single cells into one squeeze.
@@ -5168,27 +5168,27 @@ In pigs a pacemaker drove the heart at 240 beats a minute for three weeks. Then 
 - Fewer than a third of the cells still held on to one of the glues of the net, called laminin.
 - The ventricle was 50 mm wide and no longer 35 mm.
 - With each beat it became 14% shorter. In healthy pigs it was 31%.
-So the wall is not dead. It is stretched thin, and its cells have lost their grip. An ultrasound shows the result in him: his left ventricle pushes out 25% of its blood with each beat. This share is the <b>ejection fraction (EF)</b>. Usual: 55 to 70%.
-warn: The pigs' hearts raced much faster than his and failed within weeks. In people it usually takes months to years [aicrev15]. The first number in the drugstore is a month old. His flutter is probably older.
+So the wall is not dead. It is stretched thin, and its cells have lost their grip. In him an ultrasound shows the result: with each beat his left ventricle pushes out only 25% of its blood. This share is called the <b>ejection fraction (EF)</b>, and 55 to 70% is usual.
+warn: The pigs' hearts raced much faster than his and failed within weeks, while in people it usually takes months to years [aicrev15]. The first number in the drugstore is a month old, so his flutter is probably older than that.
 
 ## The body saves salt and water | renal/raas/2=Kidney and hormones
 The kidneys get less blood. They cannot know that a rhythm is the reason. For millions of years low flow has meant bleeding or thirst, and so they do what helps against both: they hold on to salt, and water follows the salt.
 A chain of hormones carries the order. It begins with renin from the kidney and ends with aldosterone. Nerves add norepinephrine, which tightens the vessels.
-For a man who bleeds, this saves his life. In him it does harm. His heart cannot move the blood it already has, and each day a little more is added. This is the water in his boots and in his lungs.
+For a man who bleeds, this saves his life, but in him it does harm. His heart cannot move the blood it already has, and each day a little more is added. This is the water in his boots and in his lungs.
 In animals that are paced fast, this chain is switched on as well, and the filling pressures of both ventricles are up by the second week [aicrev15]. The numbers under the picture are not his.
 
 >> Put the way from the first beat to the boots in the right order | A worn-out heart | g2=A heart, cut open
 
 # Proof and doubt
 ## Reading his body and his tests | x:leads/tachycm-II-III-aVF=His EKG;g5=Right atrium
-find: The pulse, counted awake and asleep | 138 both times | A number that never moves is made by a circle, and not by a sinus node. This single finding turned the case around.
+find: The pulse, counted awake and asleep | 138 both times | A number that never moves is made by a circle and not by a sinus node, and this single finding turned the case around.
 find: The veins of his neck | Full, with a fast flicker | Full veins show a high central venous pressure (CVP). The flicker is the atrium, which twitches twice as fast as the pulse.
 find: The sounds of his heart | A third heart sound (S3) | It comes when blood falls into a ventricle that is already full and slack. In 133 people admitted with a failing heart, 70 of 100 had it, and those who had it came back to the hospital more often [hfsign14].
-find: The lungs and the legs | Crackles at the bases, swelling to the knees | Water has left the vessels on both sides of the circulation. Each rise in weight in the next days is water, too.
-find: EKG with 12 leads | Regular, 138. After adenosine: saw teeth at 276 in leads II, III and aVF | Adenosine closed the AV node for a few seconds. The beats stopped, the waves in the atria went on, and everybody could see them.
-find: Ultrasound of the heart | EF 25%, no clot seen | The squeeze is less than half of normal. The valves are not the reason.
-find: CT scan of the heart arteries | No narrowing | A blocked artery is a common cause of a weak heart. It has to be ruled out before anybody blames a rhythm.
-find: N-terminal pro-B-type natriuretic peptide (NT-proBNP) | 4,900 pg/mL | A stretched ventricle releases it. Under the age of 50 a value above 450 speaks for a failing heart [icon06]. His is ten times higher.
+find: The lungs and the legs | Crackles at the bases, swelling to the knees | Water has left the vessels on both sides of the circulation, so each rise in weight in the next days is water, too.
+find: EKG with 12 leads | Regular, 138. After adenosine: saw teeth at 276 in leads II, III and aVF | Adenosine closed the AV node for a few seconds. The beats stopped while the waves in the atria went on, and so everybody could see them.
+find: Ultrasound of the heart | EF 25%, no clot seen | The squeeze is less than half of normal, and the valves are not the reason.
+find: CT scan of the heart arteries | No narrowing | A blocked artery is a common cause of a weak heart, so it has to be ruled out before anybody blames a rhythm.
+find: N-terminal pro-B-type natriuretic peptide (NT-proBNP) | 4,900 pg/mL | A stretched ventricle releases it. Under the age of 50 a value above 450 speaks for a failing heart [icon06], and his is ten times higher.
 
 ## Why four blood tests came back normal | endocrine/thyroid/1=TSH at the thyroid
 Nobody should call this a "rhythm heart" before the other causes have been looked for. Each of these tests asks one question. The picture shows the first of them in a healthy person.
@@ -5206,30 +5206,30 @@ A weak heart can cause flutter, and flutter can cause a weak heart. On the first
 - <b>Nothing else was found.</b> His arteries are open, his valves are fine, and his blood tests are quiet.
 - <b>The rhythm never paused.</b> A heart that gets a rest at night is hardly ever worn out in this way. A fast rhythm that is there day and night, and that is hardly felt, is the dangerous kind [aicrev15].
 num: 28 of 111 | people with lasting flutter had a weak heart before the flutter was burned away | After the treatment 16 of these 28 got clearly better, and 12 of the 16 became normal. So flutter was the cause in many of them, but not in all | tcmflut09
-The proof comes last. The rhythm is ended, and then everybody waits. If the heart recovers, the rhythm was the cause. If it does not, the search begins again.
-why: This is why he must not hear "you have a weak heart for life" on the first day. And he must not hear "it will all be fine". Both would be a guess.
+The proof comes last. The rhythm is ended, and then everybody waits. If the heart recovers, the rhythm was the cause, and if it does not, the search begins again.
+why: This is why on the first day he must hear neither "you have a weak heart for life" nor "it will all be fine", because both would be a guess.
 
 @alike A weak, wide heart and a fast pulse. What could it be? | g9=A heart, cut open
 dx: ! Heart worn out by a rhythm that never stops | The same fast number day and night. Saw teeth or odd P waves on the EKG. No other cause found | The muscle never gets its pause. It can recover when the rhythm ends
 dx: ! Blocked heart arteries | Chest pressure with effort, diabetes, smoking. One wall moves less than the others | Muscle without blood is weak or dead. The arteries have to be shown before the rhythm is blamed
-dx: ! Inflamed heart muscle (myocarditis) | Often a cold or a stomach bug in the weeks before. Troponin is high and climbing | Defense cells attack the muscle. It can fail within days
+dx: ! Inflamed heart muscle (myocarditis) | Often a cold or a stomach bug in the weeks before. Troponin is high and climbing | Defense cells attack the muscle, and it can fail within days
 dx: A weak heart that runs in the family | A parent or a brother with the same illness. The ventricle is very large, and it stays weak when the rhythm is normal | A changed gene builds a weak muscle
-dx: A heart weakened by alcohol | Many drinks a day over years | Alcohol is a poison for the muscle. Stopping is the treatment
+dx: A heart weakened by alcohol | Many drinks a day over years | Alcohol is a poison for the muscle, and stopping is the treatment
 dx: A sinus node that answers a weak heart | One P wave before every beat. The pulse is slower in sleep and faster on the way to the bathroom | The fast pulse is the answer, and not the cause
 settle: He has one number for every hour, saw teeth at 276, open arteries, and nothing in his history that would explain a weak heart.
 trap: Writing "sinus tachycardia from heart failure" on the chart. It sounds logical, it fits the wet lungs, and it leaves the cause running.
 
 ? A 52-year-old woman has an EF of 30% and wet lungs. Her pulse is 118 on the way to the bathroom, 104 in a chair and 86 asleep. There is one P wave before every beat. What is the best plan? | Proof and doubt | g9=A heart, cut open
 + Treat the failing heart and look for its cause || Her sinus node follows her needs. The pulse is the answer of the body to a weak heart, and it will fall when she gets better.
-- Shock her back into a normal rhythm || A shock can only break a circle or end chaos. Her pulse changes with sleep and effort, and nothing circles in her heart.
-- Burn away the spot that makes the rhythm || There is no wrong spot. The P waves come from the natural pacemaker, and she needs it.
+- Shock her back into a normal rhythm || A shock can only break a circle or end chaos. Her pulse changes with sleep and effort, which shows that nothing circles in her heart.
+- Burn away the spot that makes the rhythm || There is no wrong spot, because the P waves come from the natural pacemaker, and she needs it.
 - Give a strong medicine that brings the pulse to 60 today || Her heart moves little blood with each beat and lives on the number of beats. Taking them away quickly can throw her into shock.
 
 # Stop the race
 ## The first hours: less water | renal/nephron-drugs/2=Where furosemide works
 With a cardiac index of 1.9 he is not far from shock. But his systolic pressure is above 90 mmHg, and it holds. So there is time to take some of the water away while the next steps are prepared.
 how: Raise the head of the bed and let his legs hang ; Give furosemide into a vein. The label names 20 to 40 mg as a first dose for swelling [furlab26] ; Count the urine and weigh him every morning ; Check potassium, magnesium and creatinine every day
-Has the dose worked? The answer lies in the urine. Two hours after the dose a small sample shows how much sodium leaves with it.
+Whether the dose has worked, you learn from the urine: two hours after the dose a small sample shows how much sodium leaves with it.
 num: Under 70 mmol/L of sodium | in a urine sample after the dose means: too weak, give more | In a trial with 310 people, treatment by this number removed more salt within a day, 409 and not 345 mmol. It did not change how many came back to the hospital or died within half a year | pushahf23
 why: Water is only the result. As long as his heart runs at 138, the kidneys keep saving salt, and the water comes back. Drying him for a week and leaving the rhythm alone would be the wrong order.
 
@@ -5243,22 +5243,22 @@ row: A beta blocker in a high dose | Takes away the drive of norepinephrine, on 
 row: Digoxin | Slows the gate a little, does not weaken the muscle | Weak, slow, and hard to dose
 row: Amiodarone into a vein | Slows the gate and may end the rhythm | An option when everything else fails. It can end the flutter before a clot has been ruled out [af23]
 num: 10% against 28% | was the fall of the pulse after 12 hours of a very short acting beta blocker, in flutter and in atrial fibrillation | All of these people had a weak left ventricle. Of the 12 with flutter or a similar rhythm, 83% needed something else in the end, such as a shock | landflut19
-num: 33% against 15% | got worse heart failure after diltiazem and after metoprolol in an emergency department | 125 people with a weak heart and fast atrial fibrillation. The study only looked back at their charts | diltef22
+num: 33% against 15% | got worse heart failure after diltiazem and after metoprolol in an emergency department | 125 people with a weak heart and fast atrial fibrillation. The study only looked back at their charts, so it can show a pattern but not prove a cause | diltef22
 Not every study agrees. In 48 people with a weak heart diltiazem did no more harm than metoprolol [diltmet19]. The guideline still says no.
 
 ## Is there a clot? | heart/af/5=A clot in the pouch
-A slack heart and an atrium that only twitches: blood stands still in both. Clots like that. The picture shows the clot of another patient.
+In a slack heart and in an atrium that only twitches, blood stands still, and blood that stands still clots. The picture shows the clot of another patient.
 In a registry 3,109 people with flutter or atrial fibrillation had an ultrasound from inside the esophagus (transesophageal echocardiography, TEE) before a shock or an ablation [hfclot22].
 table: The heart | A clot in the left atrium
 row: No heart failure | 4.4%
 row: Heart failure with a stiff but strong ventricle | 7.4%
 row: Heart failure with an EF of 40% or less | 20.3%
-So one in five people like him has a clot, although most of them already took a blood thinner. His TEE is clean. Only now may he be shocked.
+So one in five people like him has a clot, although most of them already took a blood thinner. His TEE is clean, and only now may he be shocked.
 Apixaban 5 mg twice a day is the usual dose [eliqlab26]. It starts before the shock and goes on for at least four weeks after it, because the stunned atrium is slack for a while [af23]. After that his risk is counted again. A weak heart counts as one point, so he may need it longer.
 err: Skipping the TEE because the ordinary ultrasound showed no clot | Through the ribs the small pouch of the left atrium is hard to see. A clot there would fly to the brain when the atrium squeezes again | A look from inside the esophagus, or three weeks of a blood thinner without a missed dose [af23]
 
 ## One shock, 200 joules | g7p=One shock, 200 joules
-He is asleep for a few minutes. The machine waits for the R wave and shocks. The circle breaks, and the sinus node takes the lead at 88 beats a minute.
+He is asleep for a few minutes. The machine waits for the R wave and then shocks. The circle breaks, and the sinus node takes the lead at 88 beats a minute.
 table: Number | At 138 in flutter | At 88 in sinus rhythm
 row: Blood pressure | 98/70 mmHg | 106/68 mmHg
 row: PAOP | 24 mmHg | 18 mmHg
@@ -5284,14 +5284,14 @@ In the simulator his numbers after this step are: pulse 74 (the sketch shows an 
 - Yes, if heparin is given a few minutes before the shock || Heparin keeps a clot from growing. It does not dissolve a clot that is already there within minutes.
 
 ? A 58-year-old man has an EF of 30%, wet lungs and flutter. His pulse is 140. The TEE shows no clot, and he takes apixaban. A colleague wants to give diltiazem first, "to calm things down". What is the best answer? | Stop the race | x:ekg/flutter-hide=An EKG strip
-+ No diltiazem. Go straight to the shock || Diltiazem weakens a ventricle that is already weak. The clot has been ruled out, so nothing stands in the way of ending the rhythm.
++ No diltiazem. Go straight to the shock || Diltiazem weakens a ventricle that is already weak. Because the clot has been ruled out, nothing stands in the way of ending the rhythm.
 - Half the dose, with a close look at the pressure || Even a small dose takes force away from a weak muscle. And in flutter the pulse often does not move until the dose is high.
 - Verapamil is the better choice here || It belongs to the same family and weakens the muscle just as much.
 - Diltiazem now, the shock in three weeks || Three weeks of waiting are for people without a look at the atrium. He would spend them with a racing, failing heart.
 
 ? A 61-year-old woman was shocked out of flutter one hour ago. Her EKG is normal now, but the ultrasound still shows an EF of 30%. Her sister asks: "So it did not work?" What is the best answer? | Stop the race | g7=A heart, cut open
-+ The rhythm is normal, but the muscle needs weeks || The shock has ended the cause. Cells that have grown long and empty need time to rebuild.
-- She needs a second, stronger shock today || The rhythm is already normal. A second shock has nothing to break.
++ The rhythm is normal, but the muscle needs weeks || The shock has ended the cause, but cells that have grown long and empty need time to rebuild.
+- She needs a second, stronger shock today || The rhythm is already normal, so a second shock has nothing to break.
 - The rhythm was not the cause of her weak heart || It is too early to say this. The answer comes after weeks and months, and a look after one hour cannot give it.
 - The ultrasound must be wrong and has to be repeated || An EF that is still low one hour later is what one would expect. Nothing points to a mistake.
 
@@ -5310,19 +5310,19 @@ This recovery is the proof of the diagnosis. The rhythm was the cause.
 
 ## Not everybody gets everything back | g4p=The chamber shrinks back
 It could have ended differently, and he should have heard this on the first day.
-num: 50 of 93 | had a normal EF after 12 weeks | The other 43 were better, but not normal. More of them were men. No test on the first day could tell who would belong to which group | tcmheal25
+num: 50 of 93 | had a normal EF after 12 weeks | The other 43, more of them men, were better but not normal. No test on the first day could tell who would belong to which group | tcmheal25
 num: Up to 9 months | the ventricle went on shrinking back in people with flutter | Of 29 people who began with an EF of 30% or less, seven were still at 35% or less after two months | tcmsev24
 num: 32 of 54 | people who kept a normal rhythm turned out to have had this illness | In them the EF rose from 28% to 43% in four to five months. An EF under 25% at the start spoke against a full recovery | aicvest26
 So one ultrasound after a few days says little. The one after three months counts.
 
 ## No device in the chest yet | g8=His two ventricles
-An EF of 35% or less is the line at which many people with a weak heart are offered an implantable cardioverter defibrillator (ICD). He is far below it. Still nobody plans one on the first day. Three groups show why.
+An EF of 35% or less is the line at which many people with a weak heart are offered an implantable cardioverter defibrillator (ICD). Although he is far below it, nobody plans one on the first day, and three groups of patients show why.
 table: Who was counted | What was found
 row: 19 people with flutter and an EF so low that they were candidates for a device [tcmflut09] | After the ablation 9 of them no longer were
 row: 32 people with a heart worn out by a rhythm, who wore a defibrillator vest for the waiting time [aicvest26] | In the end one of them needed a device. The vests did not have to shock
 row: 1,116 people with a weak heart but open arteries, half of them with a device [danish25] | After 13 years 53 of 100 had died in both groups. The device did prevent some sudden deaths, mostly in people up to 70
 So he waits for three months, with a normal rhythm and good medicines, and then the ultrasound decides. A vest can be discussed for this time.
-watch: Sudden death has happened in this illness, even after the EF was normal again. In one group it was 3 of 24 people [tcmrelapse04]. Fainting is never "just tiredness" in him. It means an EKG on the same day.
+watch: Sudden death has happened in this illness, even after the EF was normal again. In one group it was 3 of 24 people [tcmrelapse04]. So in him fainting is never "just tiredness", but means an EKG on the same day.
 
 ## Four medicines, step by step | x:mol/nep-3=Sacubitril at work
 While the muscle rebuilds, four medicines quiet the hormones that pull at it. Each begins with a small dose, because his systolic pressure is only a little over 100 mmHg.
@@ -5331,7 +5331,7 @@ row: Sacubitril with valsartan | 24/26 mg twice a day. This is half of the usual
 row: Carvedilol | 3.125 mg twice a day, and only when the water is gone [coreglab26] | Pulse, blood pressure, weight
 row: Spironolactone | 25 mg once a day, if his potassium is 5.0 mEq/L or less and his kidneys work well [aldalab26] | Potassium within one week
 row: Dapagliflozin | 10 mg once a day [farxlab26] | Sugar in the urine is normal with it. Watch for a yeast infection
-num: 15% against 23% | died or came back to the hospital within half a year: fast steps up to the full dose in two weeks, against the usual slow way | 1,078 people after a stay for heart failure. The fast group was seen four times in two months. They had more side effects, but not more severe ones | stronghf22
+num: 15% against 23% | died or came back to the hospital within half a year: fast steps up to the full dose in two weeks, against the usual slow way | 1,078 people after a stay for heart failure. The fast group was seen four times in two months and had more side effects, but not more severe ones | stronghf22
 err: Starting carvedilol while he is still full of water | His wet heart lives on norepinephrine at that moment, and the medicine takes it away | First the water, then 3.125 mg [coreglab26]
 err: Sacubitril within 36 hours of a medicine like lisinopril | Together they can make the tongue and the throat swell | Leave 36 hours between them [entrlab26]
 
@@ -5354,25 +5354,25 @@ why: So the goal of the next years is simple. Nobody may overlook a fast pulse i
 ## The nights in the cab | heart/af/1=Early beats in the atria
 He snores loudly, and he has never been tested. This matters now for three reasons: his heart, his rhythm and his work.
 num: 48 of 100 | people with a weak heart had moderate or severe breathing pauses in sleep | Measured in 698 people with an EF of 40% or less | schlaf22
-num: 171 of 243 | professional drivers had sleep apnea in a home test | In 68 of them it was moderate or severe. The usual questionnaires were poor at finding them. So he needs a test and not a list of questions | truckosa22
+num: 171 of 243 | professional drivers had sleep apnea in a home test | In 68 of them it was moderate or severe. Because the usual questionnaires were poor at finding them, he needs a test and not a list of questions | truckosa22
 num: 5 times | the rate of serious crashes in truck drivers with untreated sleep apnea | Those who used their mask every night had no more crashes than other drivers | truckcrash16
 When the throat falls shut, the oxygen drops and the body wakes in alarm, again and again. The pressure in the chest pulls at the thin walls of the atria. In a stretched wall early beats can begin, as in the picture.
 Whether a mask at night also keeps the rhythm normal is not certain [af23]. For staying awake at the wheel the case is clear.
 tip: The test can be done at home, or in the cab: a clip on the finger, a belt around the chest and a small tube under the nose.
 
 ## Count it yourself | x:ekg/flutter-pulse=Flutter and its pulse
-He did not feel 138. He cannot rely on his feelings, so he counts. Every morning before coffee, 60 seconds at the wrist, and once more after a flight of stairs.
+Because he did not feel 138, he cannot rely on his feelings, and so he counts: every morning before coffee, 60 seconds at the wrist, and once more after a flight of stairs.
 table: What he finds | What he does
 row: 60 to 90 in the morning, faster on the stairs, slower again after a few minutes | All is well. Write it down
 row: Over 100 at rest, twice in one hour | EKG on the same day
 row: The same fast number at rest and after the stairs | EKG on the same day. This was the sign that everybody missed
 row: Fainting, or no air at rest | 911
-And the watch on his wrist? It was built to notice an irregular pulse. His flutter was as regular as a clock. Look at the strip in the picture, an example of flutter, and at the pulse below it.
+The watch on his wrist was built to notice an irregular pulse, but his flutter was as regular as a clock. Look at the strip in the picture, an example of flutter, and at the pulse below it.
 num: 12 of 100 | strips from a watch on the wrist on which doctors recognized flutter | When the watch was held so that it saw the heart from below, more than 80 of 100 were recognized by most of the doctors | watchflut25
 In one man with flutter the watch even wrote "sinus rhythm" [watchmiss26]. A quiet watch is not an EKG.
 
 ## When may he drive the truck again? | vascular/vein-valve/0=The calf muscle pumps
-He lives from driving. A medical examiner decides. The federal guidance for this examination asks questions like these [fmcsacv26], and his cardiologist gives the facts.
+He lives from driving, and a medical examiner decides whether he may go back to it. The federal guidance for this examination asks questions like these [fmcsacv26], and his cardiologist gives the facts.
 table: Question of the examiner | In him, after three months
 row: Has at least one month passed since the ablation, and did it work? | Yes
 row: Has a rhythm specialist cleared him? | To be done
@@ -5383,12 +5383,12 @@ On the road he needs a plan, too.
 - <b>A scale in the cab.</b> 2 to 3 pounds more in one day, or 5 pounds in a week, are water [ahahf26]. He calls his team.
 - <b>The water tablet.</b> He takes it when a stop is near and does not leave it out because of the toilet.
 - <b>A stop every two hours.</b> Five minutes of walking pump the blood out of the legs.
-- <b>Salt.</b> Food at truck stops is full of it. A trial of a very strict diet, under 1,500 mg of sodium a day, did not keep more people out of the hospital [sodium22]. So he does not have to starve. He leaves out the soup, the chips and the second helping of fries.
+- <b>Salt.</b> Food at truck stops is full of it. A trial of a very strict diet, under 1,500 mg of sodium a day, did not keep more people out of the hospital [sodium22], so he does not have to starve. It is enough if he leaves out the soup, the chips and the second helping of fries.
 
 ? A 49-year-old man got rid of his flutter two weeks ago. His EF has gone from 25% to 34%. His wife asks for a defibrillator in his chest this week. What is the best answer? | Does it heal? | g8=A heart, cut open
-+ Not now: wait for the ultrasound after three months || His muscle is still rebuilding, and the number is rising. The decision belongs to the time when it has stopped moving.
++ Not now: wait for the ultrasound after three months || His muscle is still rebuilding, and the number is rising. The decision belongs to the time when it has stopped moving, because only then does it show what will stay.
 - Yes, because every EF under 35% needs a device at once || The line of 35% is meant for hearts that stay weak in spite of good treatment. His treatment has only begun.
-- No, a worn-out heart never needs a device || Some of these hearts stay weak. In the study with the vest one person of 32 needed a device in the end.
+- No, a worn-out heart never needs a device || Some of these hearts stay weak, and in the study with the vest one person of 32 needed a device in the end.
 - No, because a device cannot help a man of 49 || In the large study the device prevented sudden deaths mostly in people up to 70. His age does not speak against it.
 
 ? Three months later his EF is 55%. He feels well and says: "I am cured. I will stop all the tablets today." What is the best answer? | Does it heal? | g4=A heart, cut open
@@ -5400,13 +5400,13 @@ On the road he needs a plan, too.
 ? Eight months later he measures his pulse in a drugstore: 131. A week later it is 131 again. He feels well, and his watch reports nothing. What should he do? | Does it heal? | g6=A heart from the front
 + Get an EKG today || The same fast number twice is his warning sign. In people whose rhythm came back the heart failed again within months.
 - Wait for the yearly check, because he feels well || He felt well enough the first time, too, until his boots did not close. The rhythm makes no noise.
-- Trust the watch, which would have warned him || It looks for an irregular pulse. A regular one at 131 can pass without a message.
+- Trust the watch, which would have warned him || It looks for an irregular pulse, so a regular one at 131 can pass without a message.
 - Drink less coffee and measure again in a month || Coffee makes a pulse a little faster for a few hours. It does not produce the same number a week apart.
 
 # Remember
 ## His case in one minute | g9=His heart, cut open
 This is how you could tell it to the team that takes over.
-- <b>Who:</b> a 45-year-old long-haul truck driver, 5 feet 10 inches, 231 pounds. No medicines, no alcohol for ten years. He snores loudly and was never tested.
+- <b>Who:</b> a 45-year-old long-haul truck driver, 5 feet 10 inches and 231 pounds. He takes no medicines and has had no alcohol for ten years. He snores loudly but was never tested for sleep apnea.
 - <b>What happened:</b> swollen legs and sleeping upright. A pulse of 138 a month ago, last week and today, awake and asleep.
 - <b>What was found:</b> atrial flutter at 276 with every second wave passing. EF 25%, open arteries, no clot. NT-proBNP 4,900 pg/mL.
 - <b>What was done:</b> furosemide, a blood thinner, a look from inside the esophagus, one shock with 200 joules, and an ablation of the line between valve and vein.

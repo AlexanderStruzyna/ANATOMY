@@ -21,7 +21,7 @@ export const MORE = [
 {id:'pe-spine', view:'hilum', grp:'Pulmonary embolism', t:'PE 4 days after a spinal fusion', sum:'62-year-old woman (lab technician), day 4 after an L3-L5 fusion, still mostly in bed. Sudden breathlessness and a fast heart rate.',
   exam:['RR 26, SpO2 89% on room air, HR 118, BP 118/74', 'Left calf swollen', 'Troponin raised, CT shows RV larger than LV (intermediate-high risk)'],
   cxr:'Near normal; CTPA shows clots in both main pulmonary arteries.', labs:'Troponin T 48 ng/L, NT-proBNP 2100.',
-  pat:{sex:'F', ht:163, alveolarDead:0.25, shunt:0.24, drive:1.5, HR0:115, pain:0.4}, start:{}, vs:{clots:[{at:'R', k:0.9}, {at:'L', k:0.7}], pah:0.55, posture:'semi'},
+  pat:{wt:103, sex:'F', ht:163, alveolarDead:0.25, shunt:0.24, drive:1.5, HR0:115, pain:0.4}, start:{}, vs:{clots:[{at:'R', k:0.9}, {at:'L', k:0.7}], pah:0.55, posture:'semi'},
   dx:{pe:true, massive:false}, img:'pe',
   key:['nc', 'heparin'], harm:{tpa:'Fresh spinal surgery is a major contraindication to systemic lysis (epidural hematoma, cord compression). If she deteriorates: catheter-directed therapy or surgical embolectomy.', doac:'Unfractionated heparin first: it can be stopped and reversed quickly if the wound bleeds.'},
   pearls:['Spine surgery patients have VTE risk from immobility, prone positioning and surgery; mechanical prophylaxis first, then LMWH once the surgeon judges it safe.', 'Raised troponin plus RV strain with a normal BP: intermediate-high risk (AHA/ACC 2026 category C3). Anticoagulate, involve the PE response team and monitor closely for 48 to 72 h; rescue reperfusion if shock develops.', 'Recent neurosurgery or spinal surgery: think catheter-directed or surgical options before systemic thrombolysis.']},
