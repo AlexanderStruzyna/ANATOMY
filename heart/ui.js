@@ -4,7 +4,7 @@ import * as __C from './core.js?v=1041'; window.__simC = __C;   // shared bodyct
 import {Engine, Monitor, Live12, RHYTHMS, LEADS, ST_SETS, draw12, PACED, EXTRA as EKX} from './rhythm.js?v=1050';
 import './ekgrhythms.js?v=1052';   // adds the extra rhythms (bigeminy, bidirectional VT, pre-excited AF and others) that cases use
 import {RX, DX} from './explain.js?v=1041';
-import {SCEN, GROUPS} from './scen.js?v=1063';
+import {SCEN, GROUPS} from './scen.js?v=1073';
 import {PT} from './patients.js?v=1052';
 window.__heartPT = PT;   // patient stories, also read by walkheart.js
 // words the shared case search (casefind.js) also matches: summary, story, findings, diagnosis
