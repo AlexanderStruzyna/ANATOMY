@@ -1358,7 +1358,7 @@ function read12() {
     out.push(`<b>QRS:</b> ${wide ? 'wide (120 ms or more): ' + why : 'narrow (under 120 ms): normal conduction through the His-Purkinje system'}.`);
     if (!wide && b.p != null) out.push(`<b>PR:</b> about ${Math.round((b.pr || 0.16) * 1000)} ms${b.pr > 0.2 ? ' (prolonged: first-degree block)' : m.delta ? ' (short, with a delta wave)' : ''}.`);
     const rr = 60 / Math.max(eng.hr, 30), qt = Math.min(0.48, 0.4 * Math.sqrt(rr)) * (m.longQT ? 1.35 : 1) * (m.dig ? 0.85 : 1) + 0.04, qtc = qt / Math.sqrt(rr);
-    if (!b.wide) out.push(`<b>QT:</b> about ${Math.round(qt * 1000)} ms, QTc about ${Math.round(qtc * 1000)} ms${qtc > 0.5 ? ' (long: torsades risk, check K, Mg and QT-prolonging drugs)' : qtc > 0.46 ? ' (borderline long)' : ''}.`);
+    if (!b.wide) out.push(`<b>QT:</b> about ${Math.round(qt * 1000)} ms, QTc about ${Math.round(qtc * 1000)} ms${qtc > 0.5 ? ' (long: torsades risk, check K, Mg and QT-prolonging drugs)' : qtc > 0.46 ? ' (borderline long)' : ''}.${m.uWave ? ` With the U wave behind the T it measures about ${Math.round((qt - 0.04) * 1300 + 80)} ms (the QU interval), which is easily taken for a long QT.` : ''}`);
   }
   if (eng.st?.v) {
     const sv = eng.st.v.map(x => x * eng.st.m), up = [], dn = [];
@@ -1371,7 +1371,7 @@ function read12() {
   if (m.invTV) extra.push('deep T inversion in V1 to V4 (Wellens pattern: critical proximal LAD stenosis)'); if (m.invT) extra.push('widespread T wave inversion'); if (m.lowVolt) extra.push('low voltage'); if (m.alternans) extra.push('electrical alternans: QRS height alternates beat to beat (large effusion)');
   if (m.brugada) extra.push('type 1 Brugada pattern: coved ST elevation of 2 mm or more falling into an inverted T in V1 and V2'); if (m.wellA) extra.push('biphasic T waves in V2 and V3 (Wellens type A: critical proximal LAD stenosis)');
   if (m.dewinter) extra.push('upsloping ST depression at the J point in V1 to V6 with tall symmetric T waves (de Winter: a STEMI equivalent, proximal LAD occlusion)'); if (m.delta) extra.push('short PR with a slurred upstroke (delta wave): pre-excitation (WPW)');
-  if (m.jwave) extra.push('Osborn (J) waves: hypothermia'); if (m.dig) extra.push('scooped ST depression ("reverse tick"): digoxin effect'); if (m.uWave) extra.push('U waves (low potassium)');
+  if (m.jwave) extra.push('Osborn (J) waves: hypothermia'); if (m.dig) extra.push('scooped ST depression ("reverse tick"): digoxin effect'); if (m.uWave) extra.push('flat T waves, ST segments that sag about 1 mm, and U waves taller than the T in V2 and V3 (low potassium)');
   if (extra.length) out.push('<b>Other findings:</b> ' + extra.join('; ') + '.');
   return out;
 }
