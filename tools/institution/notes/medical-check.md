@@ -524,3 +524,45 @@ No clinician has reviewed these pages. Points without a source that was read:
 - Scar "begins to hold from the second week on": textbook.
 - Defibrillator decision after three months: guideline 2017 as in the other heart attack cases.
 - The look-alike table is general knowledge.
+
+
+## heart:nstemi (retired postal worker and choir leader, 72, heart attack without a raised line), PR 709, 2027-01-01
+- Height 157 cm and weight 70 kg were chosen (the story had none). BMI 28, body surface 1.75 m².
+- "The same woman on a quiet day 70 x 125": an estimate. Said on the page.
+- The squeeze of 0.3 seconds at every pulse is a round number. In truth it becomes a little shorter when the pulse is fast, so the gain of 7 seconds a minute is a rough sum.
+- The work of the heart as pulse times pressure comes from 27 men during exercise (1978).
+- Usual troponin I for a woman "less than about 16 ng/L": depends on the machine of the laboratory.
+- Names "primary" and "secondary": fifth definition (August 2026), read in abstracts and search results, not in the full text.
+- Heparin 60 units for each kg (4,000 at most), then 12 units for each kg and hour (1,000 at most): usual doses, not read in the full text of the guideline. Please check.
+- Metoprolol 25 mg as a first dose is careful. The label names 50 mg every six hours after an injection, and 25 mg for those who do not tolerate it.
+- "Within 24 hours" for a high risk: guideline 2025, as read in search results.
+- GRACE: the odds of single signs come from the abstract. The score itself was not calculated on the page.
+- The stent in the circumflex artery and the values after it are ours. The story only said "angiography within 24 hours".
+- Dye limit of three times the filtration: an American register. Those who needed much dye were often sicker.
+- "No drip before the dye": one study with 660 people, most of them with dye into a vein or a planned test. In an emergency the evidence is thinner. Please check.
+- Long insulin in the night before the picture: left to her team.
+- Beta blocker after the attack: the lesson keeps it for now because of her blood pressure, and asks for a review after some months. Please check.
+- Low-dose rivaroxaban only after the year with two platelet medicines: our reasoning from the design of the study.
+- Blood at 7.4 g/dL with pain: usual practice, and the large study leans the same way.
+- Leg muscle dies "after about six hours": usual rule, no source on the page.
+- Singing after one or two weeks: our suggestion.
+- The look-alike table is general knowledge.
+
+
+## heart:rupture (retired church organist, 81, torn outer wall on day four), PR 709, 2027-01-01
+- Height 160 cm and weight 58 kg were chosen (the story had none). Body surface 1.61 m², BMI 23. The outputs (2.1 and 3.5 liters a minute) are calculated with it.
+- Pulsus paradoxus of 20 mmHg (70 falls to 50) was chosen. The story only said that the pulse almost disappears.
+- "100 to 200 mL within minutes, a liter or more over weeks", two tablespoons of fluid in a healthy sac: textbook values, no source on the page.
+- Drain 20 mL at a time and stop at a systolic pressure of about 90 mmHg: usual practice. The source is a report on one patient. Please check.
+- Protamine: 1 mg for 100 units from the US label. Counting the last hour in full and the hour before by half is a usual rule at the bedside. 700 units an hour is an example (12 units for each kg).
+- Donor platelets after aspirin and clopidogrel: test tube study. Whether they help in this emergency has not been studied.
+- "Ask the surgeon before protamine": judgment.
+- 250 to 500 mL of fluid: the study has people with slow effusions, not with a torn wall. In 31 of 100 the output fell.
+- Breathing tube only in the operating room with the surgeon ready: usual advice, the source is a review.
+- Systolic pressure 100 to 120 mmHg and a call above 130 after the repair, aspirin on the day the surgeon names, an ultrasound every day in the first week: our suggestion, built on the medical treatment in Barcelona (120 mmHg at most). Please check.
+- "For the next two weeks a high pressure is the enemy": general knowledge about the healing of the wall.
+- The operated people in the studies are 69 years old on average. For somebody of 81 there are no good numbers.
+- 47 of 81 died within two hours: people from before 1997, 72 of them already without a pulse.
+- The handover names example times and amounts.
+- The look-alike table is general knowledge.
+- The raised line of 2 to 3 mm on day four was chosen for the picture (the story only says "persistent").
