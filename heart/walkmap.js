@@ -17,7 +17,7 @@
     tamponade: [['pcurve8', {k: 'slow'}], ['sept8', {k: 'tamp'}], organs(.25, {lac: 8})],
     pe: [['embol8', {k: 'dvt'}], ['embol8', {k: 'lungs'}], ['sept8', {k: 'pe'}]],
     hfref: [re('dilate', {ef: [60, 18]}), ['back8', {}], lung(28)],
-    hcm: [fib('disarray'), ['lvot7', {mode: 'open'}], lad('vtvf')],
+    hcm: [fib('disarray'), ['lvot7', {mode: 'open', grad: 110, bp: [88, 58], gnote: 'while he bears down'}], lad('vtvf')],
     as: [valve('calc'), out(['First symptom', '2 years', '5 years'], ['After symptoms start, half are gone in 2 to 5 years', 'A new valve changes that'], {y: 'Survival (sketch)', good: [.95, .75], bad: [.95, .12], gn: 'With a new valve', bn: 'Without a new valve'}), re('thick')],
     ms: [valve('fuse'), lung(23), ['laa8', {k: 'clot'}]],
     ar: [re('volume'), lung(25)],

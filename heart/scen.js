@@ -123,13 +123,13 @@ export const SCEN = [
  tx:[{label:'Diuresis and afterload reduction', set:{rhythm:'nsr', hr:88, vit:{rr:18, hr:88, sbp:104, dbp:66, spo2:95, cvp:8, pas:36, pad:18, paop:16, ci:2.3, co:4.35, svo2:62}, vis:{dil:[0.03,0.05,0.1,0.22]}}, note:'Congestion improves; the ventricle stays large.'}]},
 
 {id:'hcm', g:'Pericardium, valves and muscle', title:'Hypertrophic cardiomyopathy with LVOT obstruction', rhythm:'stach', hr:112,
- vit:V({rr:20, hr:112, sbp:88, dbp:58, spo2:96, cvp:8, paop:18, ci:2.0, svo2:58}), lead:'V5', mods:{lvh:true, invT:true, sepq:true},
+ vit:V({rr:20, hr:112, sbp:88, dbp:58, spo2:96, cvp:8, paop:18, ci:2.0, co:4.3, svo2:58}), lead:'V5', mods:{lvh:true, invT:true, sepq:true},
  vis:{sept:0.55}, view:'lax',
  sum:'A thick septum narrows the LV outflow tract. Fast heart rates and low volume make the obstruction worse.',
  find:['Systolic murmur louder with Valsalva or standing, softer with squatting or leg raise', 'LVH voltage with deep T wave inversion', 'Hypotension made worse by inotropes, vasodilators or dehydration'],
  mgmt:['Fluids, phenylephrine (pure vasoconstrictor), beta-blocker to slow the rate', 'Avoid inotropes, nitrates, diuretics', 'Long term: beta-blocker, mavacamten, septal reduction'],
  watch:['Sudden cardiac death in young athletes; atrial fibrillation is poorly tolerated'],
- tx:[{label:'Fluids, phenylephrine and esmolol', set:{rhythm:'nsr', hr:72, vit:{rr:14, hr:72, sbp:112, dbp:70, ci:2.6}}, note:'Slower rate and fuller ventricle relieve the outflow gradient.'}]},
+ tx:[{label:'Fluids, phenylephrine and esmolol', set:{rhythm:'nsr', hr:72, vit:{rr:14, hr:72, sbp:112, dbp:70, cvp:8, ci:2.6, co:5.6}}, note:'Slower rate and fuller ventricle relieve the outflow gradient.'}]},
 
 {id:'as', g:'Pericardium, valves and muscle', title:'Severe aortic stenosis', rhythm:'nsr', hr:78,
  vit:V({hr:78, sbp:104, dbp:84, cvp:8, paop:16, ci:2.2, svo2:62}), lead:'V5', mods:{lvh:true, tardus:true},
