@@ -614,7 +614,7 @@ export const SCEN = [
  vit:V({hr:52, sbp:112, dbp:68, ci:2.4}), lead:'II', mods:{prs:[0.32, 0.38, 0.42]}, vis:{}, view:'front', show:{cond:true},
  sum:'A 26-year-old who hikes in the north-eastern US has palpitations and light-headedness a month after a rash. Borrelia inflames the AV node; the block changes from first degree to Wenckebach to complete within hours.',
  find:['PR over 300 ms is a warning of progression to complete block', 'Block level changes over hours to days', 'Erythema migrans history; positive Lyme serology'],
- mgmt:['IV ceftriaxone while the PR is over 300 ms or there is higher-grade block; then oral doxycycline', 'Temporary pacing if needed; a permanent pacemaker is usually NOT needed (block resolves in 1 to 2 weeks)', 'SILENT HEART risk score helps decide on Lyme testing in young patients with unexplained heart block'],
+ mgmt:['IV ceftriaxone while the PR is over 300 ms or there is higher-grade block; then oral doxycycline', 'Temporary pacing if needed; a permanent pacemaker is usually NOT needed (block resolves in 1 to 2 weeks)', 'The SILC score (Suspicious Index in Lyme Carditis, mnemonic COSTAR: constitutional symptoms, outdoor activity, sex male, tick bite, age under 50, rash) helps decide on Lyme testing in unexplained heart block'],
  watch:['Unexplained heart block under 50: also think cardiac sarcoidosis (MRI, PET) and giant cell myocarditis'],
  tx:[{label:'IV ceftriaxone', set:{rhythm:'nsr', hr:72, vit:{hr:72, sbp:118, dbp:70, ci:2.8}}, note:'Conduction recovers over about a week of antibiotics.'}]},
 
