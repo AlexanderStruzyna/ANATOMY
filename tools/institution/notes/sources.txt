@@ -1930,3 +1930,34 @@ sportback23 | Sports and exercise tests after the operation, 45 patients (2023) 
 effusion22 | Fluid around the heart after operations for birth defects, Japan (2022) | https://pubmed.ncbi.nlm.nih.gov/36003447/
 doorcenter26 | 58 children with such an artery in one center (2026) | https://pubmed.ncbi.nlm.nih.gov/42958329/
 sporthist15 | Questions, examination and EKG in 47,137 athletes, meta-analysis (2015) | https://pubmed.ncbi.nlm.nih.gov/25701104/
+colicage17 | Crying and colic by age, 28 diary studies with 8,690 babies (2017) | https://pubmed.ncbi.nlm.nih.gov/28385295/
+crybaby16 | Babies who cry a lot, review (2016) | https://pubmed.ncbi.nlm.nih.gov/27399016/
+acidbaby15 | Acid blockers against crying, review of trials (2015) | https://pubmed.ncbi.nlm.nih.gov/25556017/
+acidtrial09 | Lansoprazole against placebo in 162 babies (2009) | https://pubmed.ncbi.nlm.nih.gov/19054529/
+babybnp20 | NT-proBNP from birth to 18 years (2020) | https://pubmed.ncbi.nlm.nih.gov/32305952/
+aqscore01 | 23 children with this artery and 23 with a weak heart muscle (2001) | https://pubmed.ncbi.nlm.nih.gov/11123118/
+qabsent13 | EKG of babies with this artery (2013) | https://pubmed.ncbi.nlm.nih.gov/23242106/
+notmyo16 | Nine children with this artery taken for a virus disease (2016) | https://pubmed.ncbi.nlm.nih.gov/26414630/
+missecho26 | Missed on ultrasound: 18 children with this artery (2026) | https://pubmed.ncbi.nlm.nih.gov/42548010/
+wrongname10 | First wrong names in 16 babies with this artery (2010) | https://pubmed.ncbi.nlm.nih.gov/21034602/
+alcareview23 | Left heart artery from the lung artery, Mayo Clinic review (2023) | https://pubmed.ncbi.nlm.nih.gov/38003878/
+alcahalf26 | Recovery in 23 patients over 16 years (2026) | https://pubmed.ncbi.nlm.nih.gov/41548901/
+alcayear97 | Recovery of the left ventricle and need for a pump (1997) | https://pubmed.ncbi.nlm.nih.gov/9247531/
+alcavol94 | Size and strength of the heart before and after surgery (1994) | https://pubmed.ncbi.nlm.nih.gov/7988595/
+alcamr18 | What becomes of the leaking valve, 34 babies (2018) | https://pubmed.ncbi.nlm.nih.gov/29528421/
+alcaus19 | 703 repairs in the United States (2019) | https://pubmed.ncbi.nlm.nih.gov/31152733/
+alcaecmo26 | 163 children with this artery on a heart-lung machine (2026) | https://pubmed.ncbi.nlm.nih.gov/40679596/
+alcamulti25 | 258 repairs in 21 centers (2025) | https://pubmed.ncbi.nlm.nih.gov/38570367/
+alcanine26 | Nine years after the repair, 69 operated patients (2026) | https://pubmed.ncbi.nlm.nih.gov/42573765/
+alcamri11 | Heart MRI years after the repair (2011) | https://pubmed.ncbi.nlm.nih.gov/21575211/
+oxygenlung13 | Pure oxygen in 18 patients with a shunt (2013) | https://pubmed.ncbi.nlm.nih.gov/23534392/
+oxykids84 | Oxygen and lung vessels in 21 children (1984) | https://pubmed.ncbi.nlm.nih.gov/6515594/
+lungfall86 | Pressure in the lung artery in the first month of life (1986) | https://pubmed.ncbi.nlm.nih.gov/3523450/
+milribaby98 | Milrinone in infants after heart surgery (1998) | https://pubmed.ncbi.nlm.nih.gov/9459233/
+milrikids99 | First dose of milrinone in children after surgery (1999) | https://pubmed.ncbi.nlm.nih.gov/10201672/
+milrilab26 | US label of milrinone (2026) | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=813e8ca2-de54-4a7c-a2d2-8bd44396c341
+nirselab26 | US label of nirsevimab (2026) | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2f08fa60-f674-432d-801b-1f9514bd9b39
+babyfuel03 | Calories that babies with heart defects burn (2003) | https://pubmed.ncbi.nlm.nih.gov/12948067/
+brainchd24 | Learning and development with a heart defect, AHA statement (2024) | https://pubmed.ncbi.nlm.nih.gov/38385268/
+oxytest18 | Oxygen test of newborns, 21 studies (2018) | https://pubmed.ncbi.nlm.nih.gov/29494750/
+alcaadult26 | 279 adults with this artery in 60 years (2026) | https://pubmed.ncbi.nlm.nih.gov/41201705/
