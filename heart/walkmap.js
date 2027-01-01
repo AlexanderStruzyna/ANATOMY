@@ -36,7 +36,7 @@
     postopaf: [lad('af'), ['laa8', {k: 'stasis'}]],
     dissection: [['diss8', {k: 'A'}], organs(.5, {lac: 6}), ['diss8', {k: 'rupture', list: ['Untreated, 1 in 4 die in 48 hours', 'The outer layer is all that is left']}]],
     mrpap: [heal('pap', .2, .35), lung(35)],
-    vsr: [heal('sept', .28, .42), loop('l2r', 1, 2.6, {hole: 'New hole in the septum', small: 1})],
+    vsr: [heal('sept', .28, .42), loop('l2r', 1, 1.6, {hole: 'New hole in the septum', small: 1, bodyTo: .68, wet: .6, say: 'About 2.4 times as much goes round her lungs as reaches her body'})],
     takotsubo: [cell('over'), e('normal', 'tacoT'), out(['Day 1', '2 weeks', '4 weeks'], ['Most hearts are back to normal in 1 to 4 weeks', 'It comes back in 5 to 10 in 100'], {good: [.25, .92], bad: null, gn: 'Usual recovery', gh: 'Recovering'})],
     lvad: [organs(.92, {warm: 1}), ['embol8', {k: 'brain'}]],
     ecmo: [['pumpc8', {k: 'ecmo'}], lung(30), ['pumpc8', {k: 'wean'}]],
