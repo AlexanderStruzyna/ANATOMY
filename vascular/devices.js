@@ -20,7 +20,7 @@ export const DEV = {
     care:'Keep the hip straight; remove as soon as another line is available (ideally within 48–72 h).'},
   picc:{n:'PICC line (right basilic)', g:'Central venous access', items:[{route:[['bas_R', 0.38, 1], ['axv_R', 0, 1], ['scv_R', 0, 1], ['bcv_R', 0, 1], ['svc', 0, 0.95]], entry:['bas_R', 0.36, [0, 0, 0.5]], r:0.06, tip:1}],
     ins:'Ultrasound-guided into the basilic (or brachial) vein above the elbow; the basilic vein is preferred because it is large and away from the artery and median nerve.',
-    tip:'Lower SVC or cavoatrial junction, confirmed by ECG tip tracking or CXR.',
+    tip:'Lower SVC or cavoatrial junction, confirmed by EKG tip tracking or CXR.',
     cx:'Upper-extremity DVT (the most common), occlusion, CLABSI, malposition into the IJ. Avoid PICCs in CKD stage 3b and above: they ruin the veins needed for a dialysis fistula.',
     care:'Measure arm circumference and external catheter length; no BP cuffs or venipuncture on that arm; flush with pulsatile push–pause.'},
   dial:{n:'Dialysis catheter (right IJ)', g:'Central venous access', items:[{route:[['iju_R', 0.843, 1], ['ij_R', 0, 1], ['bcv_R', 0, 1], ['svc', 0, 1]], entry:['iju_R', 0.825, [-0.6, 1.2, 2.2]], extra:[RA], r:0.12, tip:1, mat:'devB'}],

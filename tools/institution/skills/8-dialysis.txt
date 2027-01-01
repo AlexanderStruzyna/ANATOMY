@@ -184,7 +184,7 @@ Bulge with thin shiny skin and a scab => It can burst: surgeon today
 > Put the next steps in order | Clot | g6
 Feel and listen, ultrasound if you are not sure
 + Your hand gives the answer within seconds.
-Potassium and ECG: when was the last session?
+Potassium and EKG: when was the last session?
 + The next session will be late, and potassium goes on rising.
 - It is urgent, but you do not know yet whether there is a problem at all.
 Call the access team
@@ -240,8 +240,8 @@ row: 3. Get it out | Dialysis. A water tablet or binder only if the kidneys or t
 warn: Steps 1 and 2 do not remove a single milligram of potassium. They buy time.
 @walk 4 5 6 7
 ! Keep this heart beating until the machine runs | kalemia | Hands on: potassium 7.8
-<p>She missed two sessions. The QRS is wide. All drugs are on the list, the wrong ones too. Watch the potassium and the ECG after each choice.</p>
-? The ECG looks normal again three minutes after calcium. Potassium is 7.8. What does that mean? | Potassium | g7
+<p>She missed two sessions. The QRS is wide. All drugs are on the list, the wrong ones too. Watch the potassium and the EKG after each choice.</p>
+? The EKG looks normal again three minutes after calcium. Potassium is 7.8. What does that mean? | Potassium | g7
 + The heart is protected for half an hour, nothing more || Right. Use the time: insulin, albuterol, dialysis.
 - The potassium has fallen || Calcium does not move it. Measure it and you will see.
 - The first value was wrong || The wide QRS proved it.
@@ -251,7 +251,7 @@ warn: Steps 1 and 2 do not remove a single milligram of potassium. They buy time
 ## Five letters: A E I O U | g11b;g11
 table: Letter | Now, if treatment does not help
 row: A, acid | pH under 7.1 to 7.2
-row: E, electrolytes | Potassium above 6.5, or ECG changes that come back
+row: E, electrolytes | Potassium above 6.5, or EKG changes that come back
 row: I, intoxication | Methanol, ethylene glycol, lithium, aspirin, metformin
 row: O, overload | Fluid in the lungs without urine
 row: U, uremia | Fluid around the heart, confusion, bleeding
@@ -281,7 +281,7 @@ src: Hemodialysis adequacy, KDOQI 2015 | https://pubmed.ncbi.nlm.nih.gov/2649841
 # Trouble at the machine
 ## The pressure falls | renal/dialysis/2;g3p
 The pump takes water out of the blood faster than it can come back from the tissue. A stiff heart, a meal during the session and pressure pills before it make it worse.
-how: Stop taking off water ; Legs up, head down ; 100 to 250 mL of saline ; Oxygen, blood sugar, ECG ; Then go on slower, with fluid cooled to 95.9 to 96.8 °F (35.5 to 36 °C)
+how: Stop taking off water ; Legs up, head down ; 100 to 250 mL of saline ; Oxygen, blood sugar, EKG ; Then go on slower, with fluid cooled to 95.9 to 96.8 °F (35.5 to 36 °C)
 watch: Chest pain, fever, a dry cough, bleeding, or a fall within the first minutes: this is more than lost water.
 src: Low blood pressure during dialysis, 2020 | https://pubmed.ncbi.nlm.nih.gov/33391741/
 ~ Match the scene to its cause | Trouble | g12
@@ -324,7 +324,7 @@ src: Dialysis disequilibrium syndrome, 2019 | https://pubmed.ncbi.nlm.nih.gov/31
 + Water moved into the brain, because urea was taken out too quickly || Right. Preventable: short, slow, small filter.
 - Low blood sugar || Check it, but this story has a better reason.
 - Bleeding in the head from heparin || Must be ruled out with a CT, but it is less common.
-- Potassium too low || It would show in the ECG, not as a seizure.
+- Potassium too low || It would show in the EKG, not as a seizure.
 ## A needle slips out | k:avf/2
 At 400 mL a minute a person loses a liter of blood in under 3 minutes. The alarm for the blue side can stay silent, because the narrow needle itself keeps the pressure up.
 tip: Tape in a cross over each needle, loop fixed to the arm, arm never under the blanket.

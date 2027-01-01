@@ -62,7 +62,7 @@
 - !Thyroid storm | Suppressed TSH, goiter, fever and atrial fibrillation.
 - !Sepsis or meningitis | Fever with a source or neck stiffness.
 - Alcohol or sedative withdrawal | Last drink or dose 6 to 96 hours ago.
-- Aortic dissection or acute coronary syndrome | Cocaine chest pain with pulse or blood pressure differences, or ischemic ECG changes.
+- Aortic dissection or acute coronary syndrome | Cocaine chest pain with pulse or blood pressure differences, or ischemic EKG changes.
 = Agitation with sweating, mydriasis, hypertension, tachycardia and hyperthermia after a stimulant, with intracranial bleeding and infection excluded.
 * Benzodiazepines are the treatment; a beta-blocker alone leaves alpha stimulation unopposed.
 
@@ -161,4 +161,4 @@
 - Maternal opioid | A flat apneic baby with a good heart rate: ventilate, do not give naloxone.
 - Severe prematurity and surfactant deficiency | Grunting, retractions, diffuse ground glass; surfactant and CPAP.
 = A heart rate that climbs within 30 seconds of effective positive pressure ventilation confirms the lungs were the problem; if it does not, work through the list above.
-* Heart rate is the single most important sign, and an ECG reads it more reliably than palpation.
+* Heart rate is the single most important sign, and an EKG reads it more reliably than palpation.

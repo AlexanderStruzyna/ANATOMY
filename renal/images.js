@@ -52,7 +52,7 @@ export const IMG = {
  },
  "ecg_hyperk": {
   "src": "img/ecg_hyperk.jpg",
-  "cap": "ECG: tall peaked T waves in hyperkalemia (arrows)",
+  "cap": "EKG: tall peaked T waves in hyperkalemia (arrows)",
   "credit": "Gaba S et al., Cureus 2020, CC BY",
   "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7500713"
  },
@@ -154,7 +154,7 @@ export const IMG = {
  },
  "ecg_hypok": {
   "src": "img/ecg_hypok.jpg",
-  "cap": "ECG in severe hypokalemia: ST depression (blue), inverted T waves (green) and prominent U waves (red)",
+  "cap": "EKG in severe hypokalemia: ST depression (blue), inverted T waves (green) and prominent U waves (red)",
   "credit": "Kallistrou E et al., Cureus 2021, CC BY 3.0",
   "page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7817551/"
  },
@@ -178,18 +178,18 @@ export const IMG = {
  },
  "hypercal": {
   "src": "img/hypercal.jpg",
-  "cap": "ECG: short QT interval (green, QTc 296 ms) in hypercalcemia",
+  "cap": "EKG: short QT interval (green, QTc 296 ms) in hypercalcemia",
   "credit": "Lizardo KC et al., Cureus 2026, CC BY 4.0",
   "page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12949651/"
  },
  "hrs": {"src": "img/hrs.jpg", "cap": "CT abdomen: cirrhosis with large-volume ascites, the setting of hepatorenal syndrome", "credit": "Sun GR et al., Case reports in medicine 2015, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4468343"},
  "haematuria": {"src": "img/haematuria.jpg", "cap": "Surgery for clot retention: a distended bladder opened to evacuate clot", "credit": "Mukendi AM et al., Clinical case reports 2023, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10160424"},
- "hypok_ecg": {"src": "img/hypok_ecg.jpg", "cap": "ECG in hypokalemia: ST depression, flat T waves, prominent U waves and a long QT(U)", "credit": "Thu Kyaw M et al., Cureus 2022, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8989702"},
+ "hypok_ecg": {"src": "img/hypok_ecg.jpg", "cap": "EKG in hypokalemia: ST depression, flat T waves, prominent U waves and a long QT(U)", "credit": "Thu Kyaw M et al., Cureus 2022, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8989702"},
  "brain_oedema": {"src": "img/brain_oedema.jpg", "cap": "CT then MRI: diffuse cerebral edema from acute water intoxication and hyponatremia (day 1) resolving by days 4 and 9", "credit": "Takenouchi H et al., Frontiers in endocrinology 2022, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8960374"},
  "hyperna": {"src": "img/hyperna.jpg", "cap": "CT venogram: clot in the superior sagittal sinus (arrow). Severe hypernatremia with dehydration can cause this; in this patient the clot had another cause", "credit": "Bekal S et al., Cureus 2023, CC BY 3.0", "page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10400017/"},
  "di": {"src": "img/di.jpg", "cap": "MRI in central diabetes insipidus: thickened pituitary stalk and loss of the posterior pituitary bright spot (circled)", "credit": "Partenope C et al., Frontiers in endocrinology 2023, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC10151784"},
- "hypocal_ecg": {"src": "img/hypocal_ecg.jpg", "cap": "ECG in hypocalcemia: long QT (QTc 482 ms)", "credit": "Qassim MJ et al., Cureus 2026, CC BY 4.0", "page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13133585/"},
- "peakedT": {"src": "img/peakedT.jpg", "cap": "ECG in hyperkalemia: tall, peaked T waves (arrows)", "credit": "Gaba S et al., Cureus 2020, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7500713"},
+ "hypocal_ecg": {"src": "img/hypocal_ecg.jpg", "cap": "EKG in hypocalcemia: long QT (QTc 482 ms)", "credit": "Qassim MJ et al., Cureus 2026, CC BY 4.0", "page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13133585/"},
+ "peakedT": {"src": "img/peakedT.jpg", "cap": "EKG in hyperkalemia: tall, peaked T waves (arrows)", "credit": "Gaba S et al., Cureus 2020, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7500713"},
  "metalk": {"src": "img/metalk.jpg", "cap": "Gastric outlet obstruction from pyloric stenosis on CT, contrast study and endoscopy: the cause of vomiting-induced metabolic alkalosis", "credit": "Hattori A et al., JGH open : an open access journal of gastroenterology and hepatology 2020, CC BY", "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC7857292"},
  "siadh": {"src": "img/siadh.jpg", "cap": "CT chest: small cell lung cancer at the right hilum (arrow). This tumor is the classic cause of SIADH", "credit": "Malik J et al., Cureus 2025, CC BY 4.0", "page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12277093/"},
  "bph": {"src": "img/bph.jpg", "cap": "MRI: giant prostate median lobe bulging up into the bladder", "credit": "Duijn M et al., Urology Case Reports 2022, CC BY 4.0", "page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9272338/"},

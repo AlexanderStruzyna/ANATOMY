@@ -533,12 +533,12 @@ function drawMonitor(dt) {
   const bx = S.t * S.hr / 60, wide = W > 560, nw = wide ? Math.min(250, W * 0.36) : Math.min(150, W * 0.4), tw = W - nw - 6;
   // waveform samples
   // waveform samples: one per pixel, each at its own phase, so the trace stays smooth even when frames are slow
-  const ECG = p => S.arrest ? (Math.random() - 0.5) * 0.15 : p < 0.02 ? -0.1 * p / 0.02 : p < 0.04 ? -0.1 + 1.1 * (p - 0.02) / 0.02 : p < 0.06 ? 1 - 1.25 * (p - 0.04) / 0.02 : p < 0.08 ? -0.25 + 0.25 * (p - 0.06) / 0.02 : p > 0.25 && p < 0.35 ? 0.22 * Math.sin((p - 0.25) / 0.1 * Math.PI) : !S.af && p > 0.85 && p < 0.92 ? 0.08 * Math.sin((p - 0.85) / 0.07 * Math.PI) : 0;
+  const EKG = p => S.arrest ? (Math.random() - 0.5) * 0.15 : p < 0.02 ? -0.1 * p / 0.02 : p < 0.04 ? -0.1 + 1.1 * (p - 0.02) / 0.02 : p < 0.06 ? 1 - 1.25 * (p - 0.04) / 0.02 : p < 0.08 ? -0.25 + 0.25 * (p - 0.06) / 0.02 : p > 0.25 && p < 0.35 ? 0.22 * Math.sin((p - 0.25) / 0.1 * Math.PI) : !S.af && p > 0.85 && p < 0.92 ? 0.08 * Math.sin((p - 0.85) / 0.07 * Math.PI) : 0;
   const FIB = x => S.af && !S.arrest ? 0.03 * Math.sin(x * 29) + 0.025 * Math.sin(x * 41 + 1) : 0;   // atrial fibrillation: no P waves, an uneven baseline
   const ART = p => { if (S.arrest) return 10; const up = Math.exp(-(((p - 0.13) / 0.07) ** 2)), notch = 0.3 * Math.exp(-(((p - 0.36) / 0.06) ** 2)), decay = p > 0.13 ? 0.35 * Math.exp(-(p - 0.13) * 3) : 0; return v.dbp + (v.sbp - v.dbp) * Math.min(1, Math.max(up, decay + notch * 0.9)); };
   const PL = p => S.arrest ? 0 : Math.exp(-(((p - 0.2) / 0.1) ** 2)) + 0.25 * Math.exp(-(((p - 0.45) / 0.08) ** 2));
   const step = Math.max(1, Math.min(400, Math.round(90 * dt))), per = (S.hr || 72) / 60 / 90;
-  for (let i = step - 1; i >= 0; i--) { const p = C.beatPh(bx - i * per); trace.ecg.push(ECG(p) + FIB(bx - i * per)); trace.art.push(ART(p)); trace.pleth.push(PL(p)); }
+  for (let i = step - 1; i >= 0; i--) { const p = C.beatPh(bx - i * per); trace.ecg.push(EKG(p) + FIB(bx - i * per)); trace.art.push(ART(p)); trace.pleth.push(PL(p)); }
   const maxN = Math.floor(tw); for (const k in trace) if (trace[k].length > maxN) trace[k].splice(0, trace[k].length - maxN);
   g.fillStyle = '#05080a'; g.fillRect(0, 0, W, H);
   const rows = 3, rh = H / rows;

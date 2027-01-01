@@ -15,7 +15,7 @@
 ## raaa | Ruptured abdominal aortic aneurysm
 @ vascular: raaa
 - Renal colic | Normal BP, hematuria, stone on CT.
-- !Myocardial infarction | ECG changes; hypotension from pump failure.
+- !Myocardial infarction | EKG changes; hypotension from pump failure.
 - Perforated viscus | Free air under the diaphragm.
 - Acute mesenteric ischemia | Pain out of proportion, lactate.
 = Triad of abdominal or back pain, pulsatile mass and hypotension, with bedside ultrasound showing an aneurysm; unstable patients go straight to the operating room with permissive hypotension (SBP about 70 to 90).

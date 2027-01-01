@@ -89,7 +89,7 @@ export function pictures(id, st, S, sc, host) {
     const wins = id === 'fast' ? [['Right upper abdomen: liver and right kidney', {axis: 'z', at: 6.5, cx: -10.5, cy: 107, half: 11, rot: 1}], ['Left upper abdomen: spleen and left kidney', {axis: 'z', at: 6.5, cx: 10.5, cy: 109, half: 11, rot: -1}], ['Pelvis: just above the bladder', {axis: 'y', at: 85, cx: 0, cz: 8, half: 10}], ['Heart and the sac around it', {axis: 'y', at: 123, cx: 2, cz: 11, half: 10}]] : [['Heart, cut across', {axis: 'y', at: 123, cx: 2, cz: 11, half: 10}], ['Heart, cut front to back', {axis: 'z', at: 12, cx: 2, cy: 123, half: 10}]];
     for (const [name, w] of wins) { const cv = us(S, w), wet = cv.fluid > .012; figs.push(fig(cv, name + '. ' + (wet ? 'Black stripe of free fluid: this window is positive.' : ''), 'Ultrasound')); }
   }
-  else if (id === 'ecg') figs.push(fig(ecgStrip(st.o), 'Lead II on top, chest lead V2 below. Small squares are 0.04 seconds.', 'ECG'));
+  else if (id === 'ecg') figs.push(fig(ecgStrip(st.o), 'Lead II on top, chest lead V2 below. Small squares are 0.04 seconds.', 'EKG'));
   host.replaceChildren(...figs);
   // the real scans load on first use: draw again once they are here
   const need = []; if (/^ct/.test(id) && headProbs(s).length < 2 && (/^cthead/.test(id) || headProbs(s).length) && !headReady() && RS() && RS().loadHead) need.push(RS().loadHead()); if (/^(cxr|pxr|xr|ctpan|cta)$/.test(id) && !bodyReady() && RS() && RS().trunk) need.push(RS().load());

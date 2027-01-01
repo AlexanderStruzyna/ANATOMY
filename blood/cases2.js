@@ -47,7 +47,7 @@
     dx: 'Post-arrest mixed acidosis. The metabolic part is a perfusion problem and the respiratory part is a ventilation problem, and both are treated by fixing those, not by buffering.',
     why: 'Bicarbonate generates carbon dioxide, which crosses into cells faster than bicarbonate does and can worsen intracellular acidosis in a patient who cannot increase their minute ventilation. The potassium here is largely a shift and will fall with perfusion; treating it hard risks rebound hypokalemia and arrhythmia.',
     tx: ['ventpost', 'shockrx', 'o2', 'monitorq6'], bad: ['bicarb', 'kayexalate0', 'moreo2'], smear: 'normo',
-    next: [['Now', 'Ventilate to a normal carbon dioxide, not a low one: hyperventilation drops cerebral blood flow.'], ['1 h', 'Titrate oxygen down to a saturation of 90 to 98. Hyperoxia after arrest is associated with worse outcomes.'], ['6 h', 'Lactate and potassium fall together as perfusion returns. Repeat rather than treat the first number.'], ['24 h', 'Troponin and ECG decide whether this was ischemic; the acid-base picture should have resolved.']]});
+    next: [['Now', 'Ventilate to a normal carbon dioxide, not a low one: hyperventilation drops cerebral blood flow.'], ['1 h', 'Titrate oxygen down to a saturation of 90 to 98. Hyperoxia after arrest is associated with worse outcomes.'], ['6 h', 'Lactate and potassium fall together as perfusion returns. Repeat rather than treat the first number.'], ['24 h', 'Troponin and EKG decide whether this was ischemic; the acid-base picture should have resolved.']]});
 
   add('Acute care', {id: 'copd_acute', n: 'Chronic retainer, or acute on chronic?', sex: 'F', age: 72,
     story: 'A 72-year-old woman with COPD is drowsy. The gas shows a carbon dioxide of 78. The nurse asks whether this is her baseline.',
@@ -75,9 +75,9 @@
     ctx: {sex: 'M'},
     find: ['A rise of 276 ng/L in 3 hours: a dynamic change, not a level', 'The comparison patient has a stable, mildly raised level: supply-demand or chronic injury, not infarction'],
     dx: 'Type 1 myocardial infarction in the first patient; a chronically raised troponin in the second.',
-    why: 'High-sensitivity troponin is detectable in most healthy people, so the diagnosis rests on the delta, interpreted with the story and the ECG. Kidney disease, heart failure, sepsis, pulmonary embolism, arrhythmia and myocarditis all raise it without a plaque rupture.',
+    why: 'High-sensitivity troponin is detectable in most healthy people, so the diagnosis rests on the delta, interpreted with the story and the EKG. Kidney disease, heart failure, sepsis, pulmonary embolism, arrhythmia and myocarditis all raise it without a plaque rupture.',
     tx: ['echo', 'monitorq6', 'anticoag'], bad: ['waitlab'], smear: 'normo',
-    next: [['0 h', 'ECG first, always. A single troponin never rules in or out on its own.'], ['3 h', 'Repeat troponin: the change is the test.'], ['Same day', 'Angiography for type 1 infarction; for type 2 injury, treat what is driving demand.'], ['Discharge', 'A troponin that never changes still needs an explanation, and often an echocardiogram.']]});
+    next: [['0 h', 'EKG first, always. A single troponin never rules in or out on its own.'], ['3 h', 'Repeat troponin: the change is the test.'], ['Same day', 'Angiography for type 1 infarction; for type 2 injury, treat what is driving demand.'], ['Discharge', 'A troponin that never changes still needs an explanation, and often an echocardiogram.']]});
 
   add('Acute care', {id: 'pe_submassive', n: 'Breathless with a normal chest film', sex: 'F', age: 48,
     story: 'A 48-year-old woman, three weeks after a knee replacement, is suddenly breathless. Heart rate 118, blood pressure 108/64, saturations 90% on air, chest film clear.',
@@ -210,7 +210,7 @@
     dx: 'Infective endocarditis.',
     why: 'Three sets of blood cultures from separate sites before antibiotics is the single most important step, because a culture-negative endocarditis is far harder to treat. Fever with a new murmur and an inflammatory anemia should not be treated with a blind course of oral antibiotics.',
     tx: ['cultures', 'ieabx', 'echo', 'organs'], bad: ['abxonly', 'steroid'], smear: 'normo',
-    next: [['Now', 'Three sets of cultures, then empirical antibiotics covering staphylococci.'], ['Day 1', 'Transthoracic echo first; transesophageal if negative and suspicion remains.'], ['Week 1', 'Watch for emboli, heart block on daily ECG, and heart failure: all are surgical triggers.'], ['Week 6', 'Long intravenous courses, and treatment of the reason it happened.']]});
+    next: [['Now', 'Three sets of cultures, then empirical antibiotics covering staphylococci.'], ['Day 1', 'Transthoracic echo first; transesophageal if negative and suspicion remains.'], ['Week 1', 'Watch for emboli, heart block on daily EKG, and heart failure: all are surgical triggers.'], ['Week 6', 'Long intravenous courses, and treatment of the reason it happened.']]});
 
   // =================== Pregnancy ===================
   add('Pregnancy', {id: 'hellp', n: '34 weeks pregnant with epigastric pain', sex: 'F', age: 29,
@@ -306,14 +306,14 @@
     next: [['Now', 'Stop the hypotonic fluid. If she is confused or having a seizure, 100 mL of 3% saline.'], ['4 h', 'Paired serum and urine osmolality with urine sodium before anything else is given.'], ['24 h', 'Correct by no more than 10 to 12 mEq/L in 24 hours, or 8 if high risk. Treat the pain and nausea: that is what switches the ADH off.'], ['Day 3', 'Review the fluid prescription chart: it is usually the cause.']]});
 
   add('Surgery and trauma', {id: 'tourniquet_k', n: 'Potassium 7.1 in a well patient on the ward', sex: 'M', age: 48,
-    story: 'A routine sample from a 48-year-old two days after a hernia repair comes back with a potassium of 7.1. He feels fine, the ECG is normal, and the phlebotomist mentions it was a difficult draw.',
+    story: 'A routine sample from a 48-year-old two days after a hernia repair comes back with a potassium of 7.1. He feels fine, the EKG is normal, and the phlebotomist mentions it was a difficult draw.',
     L: {k: 7.1, na: 140, cl: 103, hco3: 25, cr: 0.9, bun: 14, ldh: 620, ast: 70, alt: 24, glu: 94, plt: 240, hgb: 14.0},
     ctx: {sex: 'M'},
-    find: ['Potassium 7.1 with a completely normal ECG and no symptoms', 'LDH and AST raised with a normal ALT: all three leak from red cells', 'The laboratory has flagged the sample as hemolyzed'],
+    find: ['Potassium 7.1 with a completely normal EKG and no symptoms', 'LDH and AST raised with a normal ALT: all three leak from red cells', 'The laboratory has flagged the sample as hemolyzed'],
     dx: 'Pseudohyperkalemia from a hemolyzed sample. The potassium belongs to the tube.',
     why: 'A fine needle, a long tourniquet or fist clenching bursts red cells and releases potassium, LDH and AST. The clue is the pattern, the laboratory flag and the mismatch with the patient. Treating it exposes someone to insulin, calcium and a potassium that was never high.',
     tx: ['drawless', 'waitlab'], bad: ['cagluc0', 'insulin', 'kayexalate0', 'dialysis'], smear: 'normo',
-    next: [['Now', 'Look at the patient and the ECG, not just the number.'], ['20 min', 'Repeat it properly: free-flowing vein, short tourniquet, straight to the laboratory.'], ['1 h', 'Repeat comes back 4.3. Nothing further needed.'], ['Always', 'If the repeat is also high, believe it and treat: assuming artifact twice is how real hyperkalemia gets missed.']]});
+    next: [['Now', 'Look at the patient and the EKG, not just the number.'], ['20 min', 'Repeat it properly: free-flowing vein, short tourniquet, straight to the laboratory.'], ['1 h', 'Repeat comes back 4.3. Nothing further needed.'], ['Always', 'If the repeat is also high, believe it and treat: assuming artifact twice is how real hyperkalemia gets missed.']]});
 
   // =================== Hormones ===================
   add('Hormones', {id: 'thyroid_storm', n: 'Fever, atrial fibrillation and agitation', sex: 'F', age: 41,

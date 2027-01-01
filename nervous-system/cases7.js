@@ -7,7 +7,7 @@
 export const TX7 = {
   suppB:'Support is the treatment: head up, airway, oxygen, capnography. Intubate only if the airway is not protected',
   flumaz:'Flumazenil 0.2 mg IV slowly, only for sedation given in hospital to someone who does not take benzodiazepines',
-  coIng:'Look for what else was taken: opioid, alcohol, tricyclic antidepressant, acetaminophen level and ECG',
+  coIng:'Look for what else was taken: opioid, alcohol, tricyclic antidepressant, acetaminophen level and EKG',
   obsB:'Watch on a monitor until fully awake and walking, usually 12 to 36 hours; turn, warm and protect from aspiration',
   wakeSafe:'When awake: suicide risk assessment, a locked or limited supply, and a slow taper (never a sudden stop)',
   pumpChk:'Have the pump interrogated: alarm, reservoir volume, battery, then X-rays of the catheter from pump to spine',
@@ -39,7 +39,7 @@ export const MORE7 = [
       'Care is supportive: position, airway, oxygen, capnography and time. Most people wake within 12 to 36 hours. Older adults and long-acting drugs (diazepam, clonazepam) take longer.',
       'Flumazenil is rarely right. In someone who takes benzodiazepines every day, or who also took a tricyclic antidepressant or another drug that causes seizures, it can set off seizures that are then very hard to stop. It also wears off in about an hour. Its best use is reversing procedural sedation.',
       'Urine screens miss many of them: lorazepam, clonazepam and alprazolam may read negative, and a positive screen does not prove the drug caused the coma.',
-      'What else could it be? Opioids (pinpoint pupils, breathing under 10), alcohol, other sedatives (gabapentin, baclofen, GHB, zolpidem), low glucose, head injury, a seizure that has just ended, carbon dioxide narcosis, liver failure. Check glucose, acetaminophen and an ECG in every overdose.'],
+      'What else could it be? Opioids (pinpoint pupils, breathing under 10), alcohol, other sedatives (gabapentin, baclofen, GHB, zolpidem), low glucose, head injury, a seizure that has just ended, carbon dioxide narcosis, liver failure. Check glucose, acetaminophen and an EKG in every overdose.'],
     tx:{steps:['suppB', 'coIng', 'obsB'], ok:['toxScreen', 'wakeSafe', 'naloxone'], harm:['flumaz']},
     q:[{q:'Why is flumazenil avoided in a daily benzodiazepine user who took an overdose?', a:['It causes liver failure', 'It can trigger seizures that benzodiazepines will not stop', 'It lasts too long', 'It causes pinpoint pupils'], c:1, why:'It blocks the very receptor that the rescue drugs need, in a brain that has adapted to them. Seizures and arrhythmias follow, above all if a tricyclic was also taken.', w:['It does not harm the liver.', '', 'It is the other way round: it wears off too soon.', 'It has no effect on the pupils.']},
       {q:'A sleepy overdose patient has a respiratory rate of 5 and 1 mm pupils. What does that suggest?', a:['A pure benzodiazepine overdose', 'Baclofen withdrawal', 'Serotonin syndrome', 'An opioid was taken as well'], c:3, why:'Benzodiazepines alone leave the pupils normal and rarely stop breathing. Give oxygen, support breathing and titrate naloxone.', w:['The breathing is rarely this slow, and the pupils are normal.', 'It causes spasms, not deep sleep.', 'The pupils are wide, and the patient is restless.', '']}]}),

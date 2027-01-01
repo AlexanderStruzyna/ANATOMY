@@ -4,7 +4,7 @@
 import * as C from './core.js?v=995';
 import {TX, TX_CATS} from './tx.js?v=995';
 import {CASES, GROUPS, caseById} from './cases.js?v=1036';
-import {P, step, ECG} from './phys.js?v=1032';
+import {P, step, EKG} from './phys.js?v=1032';
 import {setNephState} from './nephron.js?v=995';
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'}[c]));
@@ -28,7 +28,7 @@ export function initTreat(UI) {
   function render(preset) {
     stop();
     const cs = CASES.filter(c => c.tx);
-    host.innerHTML = `<details class="tkset" open><summary></summary><h2>🎯 Treat</h2><p class="small">Pick a patient and a level, then choose treatments in a sensible order while the labs, ECG, urine and kidney respond. Easy lights up the next step; Medium and Extreme have a 💡 Hint.</p>
+    host.innerHTML = `<details class="tkset" open><summary></summary><h2>🎯 Treat</h2><p class="small">Pick a patient and a level, then choose treatments in a sensible order while the labs, EKG, urine and kidney respond. Easy lights up the next step; Medium and Extreme have a 💡 Hint.</p>
       <input type="search" id="tcs" placeholder="Search patients" aria-label="Search patients">
       <select id="tcase" aria-label="Patient">${GROUPS.map(g => `<optgroup label="${esc(g)}">${cs.filter(c => c.g === g).map(c => `<option value="${c.id}">${esc(c.n)}</option>`).join('')}</optgroup>`).join('')}</select>
       <div class="seg" id="tlvl">${Object.entries(LV).map(([k, v]) => `<button class="btn" data-l="${k}" aria-pressed="${k === 'medium'}">${v.n}</button>`).join('')}</div>
@@ -98,7 +98,7 @@ export function initTreat(UI) {
     if (!G || G.over) return;
     if (!noDecay) {
       let d = G.L.decay; if (G.ev) d += 0.8;
-      const st = ECG.state(); if (st === 'sine' || st === 'wide') d += 2.5; if (P.map < 55) d += 1.5; if (P.ph < 7.0) d += 1; if (P.na < 115 || P.na > 165) d += 0.6; if (P.spo2 < 85) d += 1.2; if (P.glu < 55) d += 1.5;
+      const st = EKG.state(); if (st === 'sine' || st === 'wide') d += 2.5; if (P.map < 55) d += 1.5; if (P.ph < 7.0) d += 1; if (P.na < 115 || P.na > 165) d += 0.6; if (P.spo2 < 85) d += 1.2; if (P.glu < 55) d += 1.5;
       G.stab = clamp(G.stab - d, 0, 100);
     }
     const s = $('#tstab'); if (s) { s.style.width = G.stab + '%'; s.style.background = G.stab > 60 ? 'var(--ok)' : G.stab > 30 ? 'var(--warn)' : 'var(--bad)'; }

@@ -1,4 +1,4 @@
-// Rhythm engine: schedules beats for each rhythm, synthesises ECG leads, arterial, CVP, PA and pleth waveforms,
+// Rhythm engine: schedules beats for each rhythm, synthesises EKG leads, arterial, CVP, PA and pleth waveforms,
 // and tells the 3D heart when the atria and ventricles contract. Waveforms are teaching approximations.
 
 export const RHYTHMS = {
@@ -24,7 +24,7 @@ export const PACED = {vpace:{v:1}, vpacefail:{v:1}, apace:{a:1}, ddd:{a:1, v:1},
 // waveform, atrial movement and pulse of a basic rhythm through `base`. They stay out of RHYTHMS so its lists do not change.
 export const EXTRA = {};
 export const LEADS = ['I','II','III','aVR','aVL','aVF','V1','V2','V3','V4','V5','V6'];
-// ---- vector ECG. The heart's electrical activity at each instant is one 3D vector (body axes: x = patient's left,
+// ---- vector EKG. The heart's electrical activity at each instant is one 3D vector (body axes: x = patient's left,
 // y = up, z = anterior). Limb leads come from Einthoven's triangle (III = II - I, aVR = -(I + II)/2 ...), so the frontal
 // axis is always consistent; chest leads look from their electrode position in the horizontal plane and read larger
 // because they sit close to the heart. Loops follow the normal activation sequence: septum (left to right), apex, LV free wall, base.
@@ -223,7 +223,7 @@ export class Engine {
     push({p:hasP ? q - pr : null, q:drop ? null : q, pr, wide, biv, aspike:aspike ? q - pr - 0.015 : null, stroke:drop ? 0 : stroke * (biv ? 1.05 : 1), pace, alt:this.mods.alternans ? (this.cycle++ % 2 ? 0.55 : 1) : 1, spike:pace && drop ? q : null});
     this.nextBeat += next; this.nextP = this.nextBeat;
   }
-  // ---- mechanical state for the 3D heart. Uses the same beat list as the ECG and the heart vector, so every
+  // ---- mechanical state for the 3D heart. Uses the same beat list as the EKG and the heart vector, so every
   // contraction follows its own electrical event: atria about 70 ms after the P wave, ventricles about 30 ms after QRS onset.
   // ventricular squeeze (0..1) and semilunar opening at time t. seg: one wall (see delays), which follows each beat with that beat's own delay.
   // The squeeze starts and ends softly, as in a real heart: a sudden start looked like a jerk, a quarter of the whole movement in one picture
@@ -272,7 +272,7 @@ export class Engine {
     const main = this.vAt(t), Vt = [0, 1, 2, 3].map(j => this.vAt(t, j).V);
     return {A, V:main.V, open:main.open, Vt, qa:af ? 1 : r === 'vf' ? 0.5 : 0, qv:r === 'vf' ? 1 : r === 'tdp' || r === 'pmvt' ? 0.45 : 0};
   }
-  // ---- ECG
+  // ---- EKG
   ecg(t, lead) { const v0 = this.ecg0(t, lead); if (this.shockAt == null) return v0; const x = t - this.shockAt; if (x < -0.01 || x > 2.5) return v0; return (x < 0.04 && x > 0 ? 3.5 * Math.sin(x / 0.04 * Math.PI) : 0) + (x > 0 ? v0 * Math.min(1, x / 1.6) + 0.9 * Math.exp(-x / 0.35) : v0); }
   // every lead is the projection of one heart vector (see dip) onto that lead's axis, plus pacing artefacts
   ecg0(t, lead) {
@@ -461,7 +461,7 @@ export class Monitor {
     new ResizeObserver(() => this.resize()).observe(canvas); this.resize();
   }
   setTraces(list) { this.list = list; this.resize(); }
-  // display mode: 'full' (all four waves), 'ecg' (ECG wave only, all numbers in a small column), 'num' (a slim strip of numbers, no waves)
+  // display mode: 'full' (all four waves), 'ecg' (EKG wave only, all numbers in a small column), 'num' (a slim strip of numbers, no waves)
   setMode(m) { this.mode = m; this.setTraces(m === 'full' ? ['ecg', 'art', 'cvp', 'pleth'] : m === 'ecg' ? ['ecg'] : []); }
   val(k) {
     const e = this.e; let val = '', sub = '';

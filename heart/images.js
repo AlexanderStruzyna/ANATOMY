@@ -16,7 +16,7 @@ export const IMG = {
 },
 "antstemi": {
 "src": "img/antstemi.jpg",
-"cap": "12-lead ECG: anterior ST elevation",
+"cap": "12-lead EKG: anterior ST elevation",
 "credit": "Displaced, Public domain",
 "page": "https://commons.wikimedia.org/wiki/File:12_Lead_EKG_ST_Elevation_tracing_only.jpg",
 "title": "12 Lead EKG ST Elevation tracing only.jpg"
@@ -212,7 +212,7 @@ export const IMG = {
 },
 "digoxin": {
 "src": "img/digoxin.jpg",
-"cap": "ECG of a patient taking digoxin: scooped ST segments",
+"cap": "EKG of a patient taking digoxin: scooped ST segments",
 "credit": "Michael Rosengarten BEng, MD.McGill, CC BY-SA 3.0",
 "page": "https://commons.wikimedia.org/wiki/File:E0007812_(CardioNetworks_ECGpedia).jpg",
 "title": "E0007812 (CardioNetworks ECGpedia).jpg"
@@ -251,7 +251,7 @@ export const IMG = {
 },
 "svt": {
 "src": "img/svt-avnrt.jpg",
-"cap": "ECG: AV nodal re-entrant tachycardia at 181/min, regular and narrow, with small retrograde P waves just after the QRS",
+"cap": "EKG: AV nodal re-entrant tachycardia at 181/min, regular and narrow, with small retrograde P waves just after the QRS",
 "credit": "Ewingdo, CC BY-SA 4.0",
 "page": "https://commons.wikimedia.org/wiki/File:ECG_AVNRT_181_bpm.jpg"
 },
@@ -317,7 +317,7 @@ export const IMG = {
 },
 "mat": {
 "src": "img/mat.jpg",
-"cap": "ECG: multifocal atrial tachycardia, at least three P-wave shapes with an irregular fast rhythm",
+"cap": "EKG: multifocal atrial tachycardia, at least three P-wave shapes with an irregular fast rhythm",
 "credit": "Mawri S et al., Case Reports in Cardiology 2017, CC BY 4.0",
 "page": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5474543/"
 },
@@ -341,7 +341,7 @@ export const IMG = {
 },
 "hypok": {
 "src": "img/hypok.jpg",
-"cap": "ECG in hypokalemia: ST depression, flat T waves, prominent U waves and a long QT(U)",
+"cap": "EKG in hypokalemia: ST depression, flat T waves, prominent U waves and a long QT(U)",
 "credit": "Thu Kyaw M et al., Cureus 2022, CC BY",
 "page": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8989702"
 },
@@ -661,7 +661,7 @@ export const IMG = {
 },
 "hyperkarrest": {
 "src": "img/hyperkarrest.jpg",
-"cap": "How the ECG changes as potassium rises: peaked T, wide QRS, lost P waves, then a sine wave before arrest",
+"cap": "How the EKG changes as potassium rises: peaked T, wide QRS, lost P waves, then a sine wave before arrest",
 "credit": "Mikael Häggström, Public domain",
 "page": "https://commons.wikimedia.org/wiki/File:ECG_in_hyperkalemia.png",
 "title": "ECG in hyperkalemia.png"
@@ -675,7 +675,7 @@ export const IMG = {
 },
 "dressler": {
 "src": "img/dressler.jpg",
-"cap": "Pericarditis ECG: widespread concave ST elevation with PR depression, the picture of Dressler syndrome",
+"cap": "Pericarditis EKG: widespread concave ST elevation with PR depression, the picture of Dressler syndrome",
 "credit": "James Heilman, MD, CC BY-SA 3.0",
 "page": "https://commons.wikimedia.org/wiki/File:PericarditisECG.JPG",
 "title": "PericarditisECG.JPG"

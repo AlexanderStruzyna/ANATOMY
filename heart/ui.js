@@ -102,7 +102,7 @@ const RINFO = {
   pac:['An early narrow beat with a differently shaped P wave; the pause after it is not fully compensatory.', 'Usually none: cut caffeine, alcohol and stimulants; treat triggers (heart failure, COPD, low K or Mg).'],
   mat:['Irregular narrow tachycardia over 100 with at least three different P wave shapes and varying PR intervals.', 'Treat the lung disease and hypoxia, correct K and Mg; rate control with diltiazem or metoprolol if needed. Cardioversion does not work.'],
   aivr:['Regular wide QRS at 50 to 110, slightly faster than the sinus rate, often with fusion beats.', 'Usually none: a benign reperfusion rhythm. Do not give amiodarone or lidocaine; it may be the only rhythm keeping the heart going.'],
-  pmvt:['Wide, chaotic complexes that change shape beat to beat, with a normal QT on the baseline ECG.', 'Pulseless: defibrillate and CPR. Treat ischemia (cath lab), amiodarone, beta blockade for storm; magnesium alone is not enough.'],
+  pmvt:['Wide, chaotic complexes that change shape beat to beat, with a normal QT on the baseline EKG.', 'Pulseless: defibrillate and CPR. Treat ischemia (cath lab), amiodarone, beta blockade for storm; magnesium alone is not enough.'],
   sss:['Bursts of fast AF or flutter that stop with a long sinus pause, then slow sinus beats (tachy-brady syndrome).', 'Permanent pacemaker, then rate-control drugs are safe; anticoagulate for the AF.'],
   avb21:['Every second P wave is not conducted, so the rate halves. You cannot tell if it is Mobitz I or II from one strip.', 'Narrow QRS: often nodal (try atropine). Wide QRS: likely infranodal, so pace.'],
 };
@@ -268,9 +268,9 @@ function buildTools() {
   const fl = el('button', {class:'btn', id:'bflow', 'aria-pressed':'false', title:'Show blood cells moving through the chambers and valves: blue is deoxygenated, red is oxygenated', on:{click:() => setFlow(!FLOW.isOn())}}, 'Blood flow');
   const rs = el('button', {class:'btn', id:'brestore', title:'Back to a healthy heart: clears the case, cuts, devices and highlights', on:{click:() => restore()}}, 'Restore normal heart');
   const dm = el('button', {class:'btn', id:'bdev', title:'Quick menu for pacemakers, lines, drains and pumps', on:{click:() => { const m = $('#devmenu') || buildDevMenu(); m.classList.toggle('on'); const d = new Set([...(lastState?.dev || []), ...devShown]); if (paOn) d.add('pa'); m.querySelectorAll('[data-dev]').forEach(b => b.setAttribute('aria-pressed', d.has(b.dataset.dev))); }}}, 'Devices ▾');
-  const l12 = el('button', {class:'btn', id:'b12h', 'aria-pressed':'false', title:'Show where each of the 12 ECG leads looks at the heart, with the live electrical vector', on:{click:() => show12OnHeart(!L3.isOn())}}, '12-lead on heart');
+  const l12 = el('button', {class:'btn', id:'b12h', 'aria-pressed':'false', title:'Show where each of the 12 EKG leads looks at the heart, with the live electrical vector', on:{click:() => show12OnHeart(!L3.isOn())}}, '12-lead on heart');
   const pic = el('button', {class:'btn', id:'bpic', 'aria-pressed':'false', title:'Tidbits for everything switched on, and what happens when they are combined', on:{click:() => { const p = $('#picture'); p?.classList.contains('on') ? (p.classList.remove('on'), pic.setAttribute('aria-pressed', 'false')) : openPicture(); }}}, '🧠 Clinical picture');
-  const side = el('button', {class:'btn', 'data-l12':'1', 'aria-pressed':'false', title:'Show a live 12-lead ECG beside the heart for the case you choose', on:{click:() => setLive12(!live12On)}}, '12-lead side by side');
+  const side = el('button', {class:'btn', 'data-l12':'1', 'aria-pressed':'false', title:'Show a live 12-lead EKG beside the heart for the case you choose', on:{click:() => setLive12(!live12On)}}, '12-lead side by side');
   const dfb = el('button', {class:'btn', id:'bdefib', title:'Defibrillator and external pacer', on:{click:() => dfOpen()}}, '⚡ Defib / pacer');
   const lsn = el('button', {class:'btn', id:'blisten', title:'Listen to the heart: S1, S2, gallops, murmurs and rubs at the five listening areas', on:{click:() => LS.open ? listenClose() : listenOpen()}}, '🩺 Listen');
   const full12 = el('button', {class:'btn', title:'A full-size 12-lead with a step-by-step reading', on:{click:() => open12()}}, 'Full 12-lead and reading');
@@ -280,9 +280,9 @@ function buildTools() {
   const hlb = el('button', {class:'btn', id:'bhl', 'aria-pressed':window.__hlOff ? 'false' : 'true', title:'Turn the colored highlights on tapped parts, devices and defects on or off', on:{click:() => setHL(!!window.__hlOff)}}, '');
   const setHL = on => { window.__hlOff = !on; try { localStorage.setItem('hl:off', on ? '0' : '1'); } catch (e) {} hlb.setAttribute('aria-pressed', on ? 'true' : 'false'); hlb.textContent = on ? '✨ Highlights: on' : '◌ Highlights: off'; if (!on) window.__selglow?.clear(); };
   let hl0 = true; try { hl0 = localStorage.getItem('hl:off') !== '1'; } catch (e) {} setHL(hl0);
-  // one short row: the things used all the time stay visible; views, ECG tools and extras live in small menus
+  // one short row: the things used all the time stay visible; views, EKG tools and extras live in small menus
   const vm = popMenu('📷 View', 'pmview', [el('div', {class:'pmh'}, 'Look from outside'), $('#views'), el('div', {class:'pmh'}, 'Cut it open'), $('#cuts')], true);
-  const em = popMenu('〰 ECG', 'pmecg', [side, l12, full12], true);
+  const em = popMenu('〰 EKG', 'pmecg', [side, l12, full12], true);
   const mm = popMenu('☰ More', 'pmmore', [el('div', {class:'pmh'}, 'Tools'), dfb, lsn, dm, pic, el('div', {class:'pmh'}, 'Display'), hlb, tc, fw, ...(hp ? [hp] : []), el('div', {class:'pmh'}, 'Reset'), rs], true);
   box.append(vm, play, sp, see, lab, fl, em, mm);
   window.__ui = {play, sp, lab};
@@ -415,7 +415,7 @@ function loadCase(id, first) {
   const pt = sc.cbpt || PT[sc.id];
   if (pt) { const row = (k, v) => v ? el('p', {}, el('b', {}, k + ': '), v) : null;
     const box = el('details', {class:'ptbox', open:''}, el('summary', {}, el('span', {}, '🧑 The patient: '), el('b', {}, pt.who)),
-      ...[row('What happened', pt.story), row('History and medicines', pt.hx), row('Exam', pt.ex), row('Labs', pt.labs), row('ECG and imaging', pt.img)].filter(Boolean));
+      ...[row('What happened', pt.story), row('History and medicines', pt.hx), row('Exam', pt.ex), row('Labs', pt.labs), row('EKG and imaging', pt.img)].filter(Boolean));
     b.append(box); }
   if (CH[sc.id]) b.append(el('button', {class:'btn sm jumptx', style:'margin:0 0 8px;padding:.3em .75em;font-size:.85em', title:'Skip the reading and go straight to treating this patient', on:{click:() => { document.querySelector('.tab[data-p=chal]')?.click(); chStart(sc.id, curLvl()); $('#p-chal')?.scrollTo?.(0, 0); }}}, '🎯 Jump to treat'));
   const im = sc.cbuilt ? null : IMG[sc.id];
@@ -528,7 +528,7 @@ function hdTable(st) {
   t.innerHTML = ''; rows.forEach(r => t.append(el('tr', {}, el('td', {}, r[0]), el('td', {class:r[3]}, String(r[1])), el('td', {}, r[2]))));
 }
 
-// ---------------------------------------------------------------- ECG pattern atlas
+// ---------------------------------------------------------------- EKG pattern atlas
 const ECGPAT = [
   {k:'lbbb', name:'Left bundle branch block', m:{lbbb:true}, what:'QRS 120 ms or more. The septum is activated right to left, so V1 shows a deep QS and I, aVL, V5 and V6 show broad, notched R waves with no septal q. ST and T point opposite to the QRS (appropriate discordance).', look:['Broad notched R in V5 and V6', 'Deep QS in V1', 'ST and T opposite the QRS'], tip:'New LBBB alone is no longer treated as a STEMI: use the (Smith-modified) Sgarbossa criteria. LBBB plus heart failure is a reason for CRT.'},
   {k:'rbbb', name:'Right bundle branch block', m:{rbbb:true}, what:'QRS 120 ms or more. The right ventricle depolarizes late, giving an rSR′ ("M" or "rabbit ears") in V1 and V2 and a wide slurred S in I, aVL, V5 and V6. T waves are inverted in V1 to V3.', look:['rSR′ in V1', 'Wide slurred S in I and V6'], tip:'Often a normal variant. New RBBB with chest pain or hypoxia: think anterior MI or massive PE.'},
@@ -550,7 +550,7 @@ const ECGPAT = [
   {k:'hypok', name:'Hypokalemia', m:{uWave:true}, what:'Low potassium: flattened T waves, ST depression and a U wave after the T (best in V2 and V3). The QT looks long because T and U merge (really a long QU).', look:['U wave after each T', 'Flat T waves'], tip:'Replace potassium and magnesium (low Mg makes K hard to correct). Risk of PVCs, VT and torsades, especially with digoxin.'},
   {k:'dig', name:'Digoxin effect', m:{dig:true}, what:'Scooped ("reverse tick" or Salvador Dali moustache) ST depression, flattened T waves and a short QT. This is the drug effect and does not mean toxicity.', look:['Sagging, scooped ST depression', 'Short QT'], tip:'Toxicity shows as arrhythmias: PVCs, atrial tachycardia with block, bidirectional VT, AV block. Check potassium and renal function.'},
   {k:'osborn', name:'Hypothermia (Osborn waves)', r:'sbrady', hr:44, m:{jwave:true, longQT:true}, what:'J (Osborn) waves: a positive hump at the end of the QRS, best in the lateral and inferior leads, growing as the temperature falls. Plus bradycardia, long PR, QRS and QT, shivering artifact.', look:['Hump at the J point', 'Slow rate, long intervals'], tip:'Handle gently: VF risk rises below 82.4 °F (28 °C). Rewarm actively.'},
-  {k:'s1q3t3', name:'Right heart strain (PE pattern)', r:'stach', hr:112, m:{s1q3t3:true}, what:'Acute RV pressure load: sinus tachycardia (the commonest finding), S wave in I, Q wave and inverted T in III, T inversion in V1 to V4, and sometimes new RBBB or right axis deviation.', look:['S in lead I', 'Q and inverted T in III', 'T inversion V1 to V4'], tip:'S1Q3T3 is specific but insensitive. A normal ECG does not exclude PE.'},
+  {k:'s1q3t3', name:'Right heart strain (PE pattern)', r:'stach', hr:112, m:{s1q3t3:true}, what:'Acute RV pressure load: sinus tachycardia (the commonest finding), S wave in I, Q wave and inverted T in III, T inversion in V1 to V4, and sometimes new RBBB or right axis deviation.', look:['S in lead I', 'Q and inverted T in III', 'T inversion V1 to V4'], tip:'S1Q3T3 is specific but insensitive. A normal EKG does not exclude PE.'},
   {k:'altern', name:'Low voltage and electrical alternans', r:'stach', hr:112, m:{lowVolt:true, alternans:true}, what:'A large pericardial effusion damps the voltage (QRS under 5 mm in limb leads) and the heart swings in the fluid, so QRS height alternates beat to beat.', look:['Small complexes', 'Alternating tall and short QRS'], tip:'Alternans plus tachycardia plus low voltage: think tamponade. Get an echo; pericardiocentesis if unstable.'},
 ];
 // ---------------------------------------------------------------- rhythms
@@ -574,7 +574,7 @@ function buildRhythms() {
   p.append(cond, info);
   buildShock(p);
   p.append(el('details', {class:'gbox', open:''}, el('summary', {}, 'Rhythms', el('span', {class:'gn'}, String(Object.keys(RHYTHMS).length))), list));
-  // ECG pattern atlas: each one runs on the monitor, the live 12-lead and the 3D heart
+  // EKG pattern atlas: each one runs on the monitor, the live 12-lead and the 3D heart
   const plist = el('div', {class:'rl'});
   for (const pt of ECGPAT) plist.append(el('button', {class:'btn', 'data-pat':pt.k, on:{click:() => {
     eng.set({rhythm:pt.r || 'nsr', hr:pt.hr || 72, st:pt.st ? ST_SETS[pt.st] : {}, mods:Object.assign({}, pt.m || {})});
@@ -583,7 +583,7 @@ function buildRhythms() {
     info.innerHTML = `<b>${pt.name}</b><br>${pt.what}<br><span class="small">${pt.tip}</span>`;
     patName = pt.name; live12R = 0; setLive12(true); explain({title:pt.name, what:pt.what, look:pt.look, tip:pt.tip, sugg:null});
   }}}, pt.name));
-  p.append(el('details', {class:'gbox'}, el('summary', {}, 'ECG patterns', el('span', {class:'gn'}, String(ECGPAT.length))), el('p', {class:'small'}, 'Each pattern runs on the live 12-lead box over the heart. Tap a lead label on the heart to see which wall it looks at.'), plist));
+  p.append(el('details', {class:'gbox'}, el('summary', {}, 'EKG patterns', el('span', {class:'gn'}, String(ECGPAT.length))), el('p', {class:'small'}, 'Each pattern runs on the live 12-lead box over the heart. Tap a lead label on the heart to see which wall it looks at.'), plist));
 }
 
 // ---------------------------------------------------------------- explore
@@ -657,7 +657,7 @@ let shockCount = 0;
 function buildShock(p) {
   const box = el('details', {id:'shockbox', class:'gbox'});
   box.append(el('summary', {}, '⚡ Shock: cardioversion and defibrillation'),
-    el('p', {class:'small'}, 'Pick a rhythm below (or load a case), choose the energy and whether to synchronize, then shock. White triangles on the ECG mark the R waves the machine will sync to.'));
+    el('p', {class:'small'}, 'Pick a rhythm below (or load a case), choose the energy and whether to synchronize, then shock. White triangles on the EKG mark the R waves the machine will sync to.'));
   const en = el('select', {id:'shockJ', 'aria-label':'Energy', class:'btn'}, ...[50, 75, 100, 120, 150, 200, 300, 360].map(j => el('option', {value:j, ...(j === 200 ? {selected:''} : {})}, j + ' J')));
   en.value = 120;
   const sync = el('button', {class:'btn', id:'bsync', 'aria-pressed':'false', on:{click:() => { mon.sync = !mon.sync; sync.setAttribute('aria-pressed', mon.sync); sync.textContent = mon.sync ? 'Sync ON' : 'Sync off'; }}}, 'Sync off');
@@ -704,12 +704,12 @@ function shock(J) {
   setTimeout(() => {
     if (noSync) {
       const pT = Math.min(0.97, PSUCC.vf(effJ(J)) + 0.03 * (n - 1));
-      if (!odds) { if (J >= 120 || (wave && J >= 200)) { setRhythm('stach', 112, {sbp:92, dbp:58, spo2:93, ci:2.2}); say('<b>Shock delivered (' + J + ' J' + wave + ').</b> Teaching mode: the shock worked. An organized rhythm with a pulse returned (ROSC). Start post-arrest care: airway, oxygen to 90 to 98%, MAP 65 or more, 12-lead ECG, temperature control.'); }
+      if (!odds) { if (J >= 120 || (wave && J >= 200)) { setRhythm('stach', 112, {sbp:92, dbp:58, spo2:93, ci:2.2}); say('<b>Shock delivered (' + J + ' J' + wave + ').</b> Teaching mode: the shock worked. An organized rhythm with a pulse returned (ROSC). Start post-arrest care: airway, oxygen to 90 to 98%, MAP 65 or more, 12-lead EKG, temperature control.'); }
         else say('<b>Shock delivered (' + J + ' J), no change.</b> Too little energy: biphasic defibrillation uses the maker\'s dose (120 to 200 J) or the maximum; monophasic 360 J. Resume CPR.'); return; }
       if (roll > pT) { say('<b>Shock ' + n + ' delivered (' + J + ' J' + wave + '): still VF.</b> About ' + Math.round(pT * 100) + '% of shocks at this energy end VF. Resume CPR straight away for 2 minutes (do not stop to check), then reassess. Epinephrine 1 mg after the 2nd shock, then every 3 to 5 minutes; amiodarone 300 mg after the 3rd shock. Consider escalating the energy or changing pad position (anterior-posterior).'); return; }
       // VF ended: what rhythm follows?
       const pRosc = Math.min(0.6, 0.3 + 0.08 * (n - 1)), out = Math.random();
-      if (out < pRosc) { setRhythm('stach', 112, {sbp:92, dbp:58, spo2:93, ci:2.2}); say('<b>Shock ' + n + ' delivered (' + J + ' J' + wave + '): VF ended.</b> After 2 minutes of CPR the rhythm check shows an organized rhythm and a pulse: ROSC. Post-arrest care: airway, oxygen 90 to 98%, MAP 65 or more, 12-lead ECG (cath lab if STEMI), temperature control. Watch for re-fibrillation.'); }
+      if (out < pRosc) { setRhythm('stach', 112, {sbp:92, dbp:58, spo2:93, ci:2.2}); say('<b>Shock ' + n + ' delivered (' + J + ' J' + wave + '): VF ended.</b> After 2 minutes of CPR the rhythm check shows an organized rhythm and a pulse: ROSC. Post-arrest care: airway, oxygen 90 to 98%, MAP 65 or more, 12-lead EKG (cath lab if STEMI), temperature control. Watch for re-fibrillation.'); }
       else if (out < pRosc + (1 - pRosc) * 0.55) { setRhythm('pea', 46, {sbp:0, dbp:0, spo2:60, ci:0.2}); say('<b>Shock ' + n + ' delivered: VF ended, but no pulse (PEA).</b> This is common straight after a shock: the stunned heart has electrical activity but does not pump yet. Continue CPR, epinephrine, look for Hs and Ts. Do not shock PEA.'); }
       else { setRhythm('asys', 0, {sbp:0, dbp:0, spo2:60, ci:0}); say('<b>Shock ' + n + ' delivered: VF ended in asystole.</b> Continue CPR and give epinephrine; check leads and gain. A flat line after a shock often becomes an organized rhythm with good CPR.'); }
       return;
@@ -1048,9 +1048,9 @@ function buildBig() {
 // live 12-lead beside the heart: redraws a few times a second so it follows the case, rhythm, treatments and drugs
 let live12On = false, live12T = 0, live12R = 0, patName = null, live12 = null;
 function buildLive12() {
-  const p = el('div', {id:'live12', role:'dialog', 'aria-label':'Live 12-lead ECG'},
+  const p = el('div', {id:'live12', role:'dialog', 'aria-label':'Live 12-lead EKG'},
     el('div', {class:'lh'}, el('span', {class:'grip', 'aria-hidden':'true'}, '⠿'), el('b', {id:'l12t'}, 'Live 12-lead'),
-      el('button', {class:'btn sm', title:'Full reading of this ECG', on:{click:open12}}, 'Reading'),
+      el('button', {class:'btn sm', title:'Full reading of this EKG', on:{click:open12}}, 'Reading'),
       el('button', {class:'lx', id:'l12min', title:'Minimize', 'aria-label':'Minimize the 12-lead', on:{click:() => l12Min()}}, '–'),
       el('button', {class:'lx', id:'l12big', title:'Enlarge', 'aria-label':'Enlarge the 12-lead', on:{click:() => l12Big()}}, '⤢'),
       el('button', {class:'lx', 'aria-label':'Close the 12-lead', on:{click:() => setLive12(false)}}, '×')),
@@ -1210,7 +1210,7 @@ function buildAbout() {
   <h3>Credits</h3>
   <p class="credit">BodyParts3D, &copy; The Database Center for Life Science, licensed under <a href="https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en" target="_blank" rel="noopener">CC BY-SA 2.1 Japan</a>. Meshes were decimated, re-centred and packed for the web.<br>
   3D engine: <a href="https://threejs.org" target="_blank" rel="noopener">three.js</a> (MIT).</p>
-  <h3>Tips</h3><ul><li><b>Restore normal heart</b> takes you back to a healthy heart at any time.</li><li>Turn on <b>Blood flow</b> in slow motion to watch the valves open in turn.</li><li>Cut buttons give solid slices; slide the depth bar to scroll through the heart.</li><li>Slow motion shows the atria contracting before the ventricles.</li><li>Open the 12-lead from the monitor to see the full ECG for the current case.</li></ul>`;
+  <h3>Tips</h3><ul><li><b>Restore normal heart</b> takes you back to a healthy heart at any time.</li><li>Turn on <b>Blood flow</b> in slow motion to watch the valves open in turn.</li><li>Cut buttons give solid slices; slide the depth bar to scroll through the heart.</li><li>Slow motion shows the atria contracting before the ventricles.</li><li>Open the 12-lead from the monitor to see the full EKG for the current case.</li></ul>`;
 }
 
 // ---------------------------------------------------------------- picking
@@ -1317,10 +1317,10 @@ function goPart(name) {
 function frontFacing(h) { const n = h.face.normal.clone().transformDirection(h.object.matrixWorld); return n.dot(get().camera.position.clone().sub(h.point)) > 0; }
 
 function open12() {
-  m12Win(); $('#m12cap').textContent = '12-lead ECG, 25 mm/s, 10 mm/mV: ' + (window.__ekg?.on ? window.__ekg.title : cur ? cur.title : RHYTHMS[eng.rhythm].name);
+  m12Win(); $('#m12cap').textContent = '12-lead EKG, 25 mm/s, 10 mm/mV: ' + (window.__ekg?.on ? window.__ekg.title : cur ? cur.title : RHYTHMS[eng.rhythm].name);
   let r = $('#m12read'); if (!r) { r = el('div', {id:'m12read'}); $('#m12 .box').append(r); }
   r.innerHTML = ''; const rd = read12();
-  r.append(el('div', {class:'r12h'}, el('b', {}, 'Reading this ECG'), el('span', {}, el('button', {class:'btn', on:{click:() => { $('#m12').classList.remove('on'); setLive12(true); }}}, '↔ Keep it open over the heart'), ' ', el('button', {class:'btn', on:{click:() => { $('#m12').classList.remove('on'); show12OnHeart(true); }}}, '🫀 Show these leads on the heart'))),
+  r.append(el('div', {class:'r12h'}, el('b', {}, 'Reading this EKG'), el('span', {}, el('button', {class:'btn', on:{click:() => { $('#m12').classList.remove('on'); setLive12(true); }}}, '↔ Keep it open over the heart'), ' ', el('button', {class:'btn', on:{click:() => { $('#m12').classList.remove('on'); show12OnHeart(true); }}}, '🫀 Show these leads on the heart'))),
     el('ul', {}, rd.map(x => el('li', {html:x}))));
   requestAnimationFrame(() => draw12($('#c12'), eng));
 }
@@ -1413,7 +1413,7 @@ function show12OnHeart(on) {
   L3.setOn(on); const b = $('#b12h'); if (b) b.setAttribute('aria-pressed', on);
   if (!on) return;
   if (S.see) toggleSee(false); goView('front'); setView('front', false, defaultDist() * 1.3);
-  explain({title:'12-lead ECG on the heart', what:'Each colored arrow is the direction one lead looks from. The six limb leads lie in the frontal plane (I, II, III, aVR, aVL, aVF) and the six chest leads in the horizontal plane (V1 to V6). The arrow in the middle is the heart\'s electrical vector: one recorded beat replayed slowly (you can change the speed or pause in the box at the top of the heart view). A lead records an upward deflection when the arrow points toward it and a downward one when it points away. The arrow is yellow for the P wave, blue for the QRS, red for the ST segment and pink for the T wave, and its tip draws a loop for each.',
+  explain({title:'12-lead EKG on the heart', what:'Each colored arrow is the direction one lead looks from. The six limb leads lie in the frontal plane (I, II, III, aVR, aVL, aVF) and the six chest leads in the horizontal plane (V1 to V6). The arrow in the middle is the heart\'s electrical vector: one recorded beat replayed slowly (you can change the speed or pause in the box at the top of the heart view). A lead records an upward deflection when the arrow points toward it and a downward one when it points away. The arrow is yellow for the P wave, blue for the QRS, red for the ST segment and pink for the T wave, and its tip draws a loop for each.',
     look:['Inferior (II, III, aVF) orange · septal (V1, V2) blue · anterior (V3, V4) purple · lateral (I, aVL, V5, V6) green · aVR gray', 'Watch the blue QRS arrow swing toward II and V5: that is why the QRS is tallest there', 'A lead\'s ball grows when the arrow points at it, and the small trace shows the same moment on that lead', 'Labels turn red where the ST is raised and blue where it is depressed (try an anterior or inferior STEMI case)', 'Tap a lead below to see what it looks at'],
     sugg:null, leads:true});
 }

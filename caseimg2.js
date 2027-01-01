@@ -1,6 +1,6 @@
 // caseimg2.js: more computed pictures for the case builder, added to window.CASEIMG (see caseimg.js):
 //   cxr(c, o)        front chest X-ray: pneumothorax by percent, effusion by volume, consolidation by zone, edema, tubes and lines
-//   ecg(ctx, W, H, o) 12-lead ECG with a rhythm strip, made from the rhythm, the rate and the ST / T / QRS changes of the build
+//   ecg(ctx, W, H, o) 12-lead EKG with a rhythm strip, made from the rhythm, the rate and the ST / T / QRS changes of the build
 //   echo(c, o)       ultrasound of the heart, four chambers from the apex: size, pumping (end-systole dashed), fluid, clot
 // Drawings worked out from the numbers of the build, not real studies.
 (() => {
@@ -83,7 +83,7 @@
     return A;
   }
 
-  // ---------- 12-lead ECG ----------
+  // ---------- 12-lead EKG ----------
   // o: {rate, rhythm: 'sinus' | 'af' | 'flutter' | 'svt' | 'vt' | 'tdp' | 'pmvt' | 'sine' | 'vf' | 'chb' | 'mob2' | 'junc' | 'paced' | 'asys', st: {lead: mV} (+ up), tinv: [leads], q: [leads],
   //     spk: pacing spikes a minute that the heart does not follow, under: the same, but a spike captures when the muscle has recovered, gap: one long pause (s), naR: sodium channel block, rvh, rad: right axis,
   //     peaked 0..1, wide 1..2.6, pr (s), prdep, lowv 0..1, alt, lvh, bbb: 'l' | 'r', qt (s at 60/min), u, osborn, delta, s1q3t3, pvc}

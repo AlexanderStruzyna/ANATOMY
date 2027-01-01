@@ -16,7 +16,7 @@ export const LABINFO = {
     hi:['Kidney failure (AKI, CKD with low GFR)','Drugs: ACE inhibitors, ARBs, spironolactone, amiloride, trimethoprim, NSAIDs, heparin, calcineurin inhibitors','Shift out of cells: acidosis, insulin lack (DKA), β-blockers, digoxin toxicity, succinylcholine','Cell breakdown: rhabdomyolysis, tumor lysis, hemolysis, burns, crush','Adrenal insufficiency, type 4 RTA','Pseudo: hemolyzed sample, fist clenching, high platelets/WBC'],
     lo:['Diuretics (loop, thiazide), osmotic diuresis','Vomiting/NG suction (renal loss via alkalosis and aldosterone), diarrhea, laxatives','Shift into cells: insulin, β2 agonists, alkalosis, refeeding','Hyperaldosteronism, Cushing, Bartter/Gitelman, type 1 and 2 RTA','Low magnesium (keeps ROMK open, K will not correct until Mg replaced)','Amphotericin B'],
     sx:'High: peaked T, short QT, wide QRS, sine wave, VF/asystole; weakness, paralysis. Low: flat T, U waves, ST depression, arrhythmias (worse on digoxin), weakness, ileus, cramps.',
-    tip:'High K with ECG change: calcium first (stabilizes membrane, does not lower K), then insulin + glucose and albuterol (shift), then remove (binders, loop diuretic, dialysis).'},
+    tip:'High K with EKG change: calcium first (stabilizes membrane, does not lower K), then insulin + glucose and albuterol (shift), then remove (binders, loop diuretic, dialysis).'},
   cl:{n:'Chloride (Cl⁻)', u:'mEq/L', r:'98–107',
     what:'Main extracellular anion. Follows Na, and moves opposite to bicarbonate to keep electroneutrality, so it is key to reading acid-base.',
     inn:'Absorbed in the small bowel alongside Na, and exchanged for HCO₃ in the ileum and colon. Large source in hospital: 0.9% saline (154 mEq/L, much higher than plasma).',

@@ -14,7 +14,7 @@ const CELL_OF = {n_pct:'pct', n_pst:'pct', n_tdl:'tdl', n_tal_thin:'atl', n_tal:
 const STOP_OF = {n_art:'art', n_aff:'aff', n_jg:'aff', n_glom:'glom', n_bc:'glom', n_pct:'pct', n_pst:'pst', n_tdl:'tdl_o', n_tal_thin:'tal_thin', n_tal:'tal_m', n_md:'md', n_mes:'md', n_dct:'dct', n_cnt:'cnt', n_cd:'ccd'};
 import {openCell, CELLS} from './cell.js?v=995';
 import {buildPins, KP} from './kpins.js?v=995';
-import {P, reset, step, drawMonitor, ECG, NORMAL, derive} from './phys.js?v=1032';
+import {P, reset, step, drawMonitor, EKG, NORMAL, derive} from './phys.js?v=1032';
 import {CASES, GROUPS, caseById} from './cases.js?v=1036';
 import {INFO, infoKey, cellSVG} from './info.js?v=1036';
 import {IMG, imgFig} from './images.js?v=995';
@@ -407,8 +407,8 @@ function labStrip() {
     const rng = k === 'uo' ? '≥30' : k === 'gfr' ? '>60' : k === 'lac' ? '<2' : `${lo}–${hi}`;
     return `<button type="button" class="${cls}${cr}" data-lab="${k}" title="${n}: normal ${rng}. Tap for what it means"><span>${n}</span><b>${v.toFixed(d)}${arr ? `<em>${arr}</em>` : ''}</b><small>${rng}</small></button>`;
   }).join('');
-  const al = $('#alarm'); const st = ECG.state();
-  const msg = st === 'sine' || st === 'wide' ? 'HYPERKALEMIA: ' + ECG.label[st] : P.k < 2.8 ? 'Low K ' + P.k.toFixed(1) : P.map < 60 ? 'MAP ' + Math.round(P.map) : P.uo < 20 && UI.caseId ? 'Oliguria' : P.ph < 7.15 ? 'pH ' + P.ph.toFixed(2) : P.na < 120 ? 'Na ' + P.na.toFixed(0) : '';
+  const al = $('#alarm'); const st = EKG.state();
+  const msg = st === 'sine' || st === 'wide' ? 'HYPERKALEMIA: ' + EKG.label[st] : P.k < 2.8 ? 'Low K ' + P.k.toFixed(1) : P.map < 60 ? 'MAP ' + Math.round(P.map) : P.uo < 20 && UI.caseId ? 'Oliguria' : P.ph < 7.15 ? 'pH ' + P.ph.toFixed(2) : P.na < 120 ? 'Na ' + P.na.toFixed(0) : '';
   al.textContent = msg; al.className = msg ? 'on ' + (/HYPERK|MAP|pH/.test(msg) ? 'hi' : 'med') : '';
 }
 // ---------------- lab cards and vitals toggle ----------------
@@ -518,7 +518,7 @@ export function interpret(ph, pc, h, na, cl, alb) {
 function buildAbout() {
   $('#p-about').innerHTML = `<h2>About</h2><p>An interactive study model of the kidneys and urinary tract for critical care, NP and general medicine learners. Not for clinical decisions: doses and numbers are typical teaching values; follow local protocols.</p>
   <h3>How it works</h3><ul><li>Five levels plus cells: whole body (BodyParts3D anatomy), the kidney cut open in the coronal plane, one renal lobe (cortex, medullary rays, two nephron types, vessels, papilla), one nephron enlarged with its blood supply and the medullary gradient (with a 19-stop travel guide), and live cell close-ups with transporters, drugs and hormones; plus the bladder outlet and prostate.</li>
-  <li>A physiology engine runs in simulated time: creatinine and urea follow production and clearance; potassium follows intake, cell shifts and excretion; bicarbonate, unmeasured anions, chloride and the gap follow acid loads; sodium follows exchangeable Na+K and total body water; the ECG follows K and Ca.</li>
+  <li>A physiology engine runs in simulated time: creatinine and urea follow production and clearance; potassium follows intake, cell shifts and excretion; bicarbonate, unmeasured anions, chloride and the gap follow acid loads; sodium follows exchangeable Na+K and total body water; the EKG follows K and Ca.</li>
   <li>Treatments change the physiology; Treat scores your order and choices.</li></ul>
   <h3>Credits</h3><p class="credit">Anatomy meshes: BodyParts3D, © The Database Center for Life Science, CC BY-SA 2.1 Japan (Mitsuhashi N et al., Nucleic Acids Res 2009;37:D782-5), decimated and packed for the web. The kidney, bladder and nephron close-ups are modeled from standard anatomy. Clinical images: open-access figures found through NLM Open-i under Creative Commons licenses; each shows its authors, journal and license.</p>`;
 }

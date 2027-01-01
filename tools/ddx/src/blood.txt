@@ -241,11 +241,11 @@
 
 ## troponin | Troponin interpretation
 @ blood: ami_trop
-- Type 1 MI | Rise and fall with ischemic symptoms and ECG change.
+- Type 1 MI | Rise and fall with ischemic symptoms and EKG change.
 - Type 2 MI | Troponin rise during anemia, tachycardia, sepsis or hypotension without plaque rupture.
 - Chronic myocardial injury | Stable high level in CKD or heart failure.
 - Myocarditis, PE, sepsis | Myocardial injury without ischemia: viral illness, RV strain or septic cardiomyopathy.
-= A rising or falling pattern with symptoms or ECG change separates MI from chronic injury.
+= A rising or falling pattern with symptoms or EKG change separates MI from chronic injury.
 
 ## infection-lab | Infection found on blood tests
 @ blood: malaria ebv hivsero dress asplenia hlh

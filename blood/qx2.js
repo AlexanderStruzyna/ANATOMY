@@ -2,10 +2,10 @@
 (function () {
   const Q = window.EXAMX_Q; if (!Q) return;
   Q.push(
-['Reading labs', 'A well patient has a potassium of 7.1, an LDH of 620 and an AST of 70 with a normal ALT, a normal ECG and a sample the laboratory flagged as hemolyzed. What is the next step?',
+['Reading labs', 'A well patient has a potassium of 7.1, an LDH of 620 and an AST of 70 with a normal ALT, a normal EKG and a sample the laboratory flagged as hemolyzed. What is the next step?',
  ['Repeat the sample from a free-flowing vein', 'Give calcium gluconate immediately', 'Start insulin with dextrose and albuterol', 'Arrange urgent dialysis today'],
- 'Potassium, LDH and AST all leak from burst red cells, so that pattern with a hemolysis flag and a normal ECG is the tube, not the patient. Repeat it properly: treating an artifact causes real hypokalemia and hypoglycemia.',
- ['Calcium is for a real hyperkalemia with ECG change', 'Insulin for an artifact risks hypoglycemia', 'Dialysis for a number that was never real']],
+ 'Potassium, LDH and AST all leak from burst red cells, so that pattern with a hemolysis flag and a normal EKG is the tube, not the patient. Repeat it properly: treating an artifact causes real hypokalemia and hypoglycemia.',
+ ['Calcium is for a real hyperkalemia with EKG change', 'Insulin for an artifact risks hypoglycemia', 'Dialysis for a number that was never real']],
 ['Reading labs', 'A pre-operative platelet count is 11 in a patient with no bruising and no bleeding. The film shows platelet clumps. What is going on?',
  ['EDTA clumping: repeat in a citrate tube', 'Immune thrombocytopenia: give IVIG', 'Early TTP: arrange plasma exchange', 'Marrow failure: arrange a marrow biopsy'],
  'Antibodies in a small minority of people clump platelets in EDTA, and the analyzer counts a clump as one platelet. A film shows the clumps and a citrate tube gives the true count. Full answer: EDTA-dependent pseudothrombocytopenia: repeat in a citrate tube.',
@@ -37,7 +37,7 @@
 ['Electrolytes', 'Which statement about calcium gluconate in hyperkalemia is correct?',
  ['It works in minutes without lowering potassium', 'It shifts potassium into cells for about 4 hours', 'It removes potassium through the gut wall', 'It is unnecessary once insulin has been given'],
  'Calcium stabilizes the myocyte by restoring the gap between resting and threshold voltage. It buys 30 to 60 minutes while shifting and removal are arranged. Full answer: It raises the threshold potential and works in 1 to 3 minutes without changing the potassium.',
- ['That is insulin and albuterol', 'That is a binder', 'Calcium acts far faster than insulin and is the first step with ECG change']],
+ ['That is insulin and albuterol', 'That is a binder', 'Calcium acts far faster than insulin and is the first step with EKG change']],
 ['Red cells', 'Hemoglobin 19.4, hematocrit 58, white cells 13.2, platelets 540, ferritin 12, normal oxygen saturation. What is the first treatment target?',
  ['Venesect to a hematocrit under 45%', 'Iron replacement for the low ferritin', 'Transfuse for the high white count', 'Start anticoagulation'],
  'In polycythemia vera the hematocrit drives thrombosis, and a target under 45% reduces it fourfold. The low ferritin is the marrow consuming iron: replacing it feeds red cell production.',

@@ -44,7 +44,7 @@
   }
 
   // image questions: "What does this image show?" with captions of the simulator's other images as distractors,
-  // preferring images of the same kind (CT with CT, ECG with ECG) so the picture itself has to be read
+  // preferring images of the same kind (CT with CT, EKG with EKG) so the picture itself has to be read
   const MODS = [['ecg', /\b(ecg|12-lead|monitor|rhythm strip|torsades|fibrillation|mobitz|heart block|st elevation|st depression)\b/i], ['ct', /\bct\b|computed tomograph/i],
     ['mri', /\bmri\b|\bdwi\b|flair|t2\b|t1\b/i], ['xray', /x-ray|radiograph|\bcxr\b/i], ['us', /ultrasound|echo|doppler|sonograph/i], ['endo', /endoscop|colonoscop|bronchoscop|laparoscop|cystoscop|at surgery|operative|intraoperative/i],
     ['path', /biopsy|histolog|stain|microscop|sediment|smear|cells?\b.*\(|\bh&e\b|immunofluor|autopsy|specimen/i], ['angio', /angiogra|venogra|arteriogra|dsa\b/i], ['photo', /photo|clinical image|skin|rash|appearance/i]];

@@ -54,7 +54,7 @@
 - Eclampsia | Hypertension, seizure without collapse and DIC.
 - Hemorrhagic shock | Visible blood loss first.
 - Local anesthetic toxicity | Epidural or block, seizures and arrhythmias; lipid emulsion.
-- Peripartum cardiomyopathy or MI | Gradual or ECG findings.
+- Peripartum cardiomyopathy or MI | Gradual or EKG findings.
 = Sudden hypoxia, cardiovascular collapse and DIC during labor or within 30 minutes of delivery, a clinical diagnosis after excluding the others.
 
 ## chorio | Intra-amniotic infection

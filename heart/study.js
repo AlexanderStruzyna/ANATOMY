@@ -159,7 +159,7 @@ export const STUDY = {
     avoid:['Exercise or pharmacological stress testing', 'Discharging because the troponin is normal']},
 
   brugada:{course:[
-    {when:'Baseline', text:'The pattern may be hidden or only saddle-shaped on a routine ECG.', set:{mods:{}}},
+    {when:'Baseline', text:'The pattern may be hidden or only saddle-shaped on a routine EKG.', set:{mods:{}}},
     {when:'Fever or drug trigger', text:'Sodium current falls further and the coved type 1 pattern appears in V1 and V2.', set:{mods:{brugada:true}}},
     {when:'At rest or asleep', text:'Phase 2 re-entry in the RV outflow tract triggers polymorphic VT and VF.', set:{rhythm:'pmvt', hr:230}}],
     use:['Antipyretics for any fever', 'ICD after arrest or arrhythmic syncope', 'Isoproterenol infusion or quinidine for VF storm'],
@@ -185,7 +185,7 @@ export const STUDY = {
 
   pericarditis:{course:[
     {when:'Days', text:'Viral or idiopathic inflammation: sharp pleuritic chest pain better sitting forward, friction rub, widespread concave ST elevation with PR depression.'},
-    {when:'Stage 2 to 4 ECG (days to weeks)', text:'ST returns to baseline, T waves flatten then invert, then normalize.'},
+    {when:'Stage 2 to 4 EKG (days to weeks)', text:'ST returns to baseline, T waves flatten then invert, then normalize.'},
     {when:'Complications', text:'Effusion and tamponade, recurrence in up to 30% (less with colchicine), constrictive pericarditis rarely.'}],
     use:['NSAID (ibuprofen or high-dose aspirin) with a PPI, tapered over weeks', 'Colchicine for 3 months (halves recurrence)', 'Aspirin rather than other NSAIDs after a recent MI'],
     avoid:['Anticoagulants unless essential (hemorrhagic effusion)', 'Steroids as first-line (more recurrence) unless NSAIDs are contraindicated', 'Strenuous exercise until symptoms and markers settle (athletes: about 3 months)']},
@@ -241,9 +241,9 @@ export const STUDY = {
   hyperk:{course:[
     {when:'K 5.5 to 6.5', text:'Peaked, narrow T waves.', set:{mods:{peakedT:true}}},
     {when:'K 6.5 to 8', text:'P waves flatten and disappear, PR prolongs, QRS widens.', set:{mods:{peakedT:true, wideQRS:true}}},
-    {when:'K over 8', text:'QRS merges with the T wave into a sine wave, then VF or asystole. ECG changes can be absent even at high levels.', set:{rhythm:'sine', hr:76, mods:{sine:true}, vit:{sbp:70, dbp:40}}}],
-    use:['Calcium (chloride or gluconate) first to stabilize the membrane if the ECG is changed', 'Shift K into cells: insulin 10 units with glucose, albuterol nebulizer', 'Remove K: loop diuretic, potassium binders, dialysis', 'Sodium bicarbonate if acidotic'],
-    avoid:['Potassium-containing fluids and drugs that raise K (ACE inhibitors, spironolactone, NSAIDs, succinylcholine)', 'Insulin without glucose (hypoglycemia)', 'Relying on the ECG to rule out danger']},
+    {when:'K over 8', text:'QRS merges with the T wave into a sine wave, then VF or asystole. EKG changes can be absent even at high levels.', set:{rhythm:'sine', hr:76, mods:{sine:true}, vit:{sbp:70, dbp:40}}}],
+    use:['Calcium (chloride or gluconate) first to stabilize the membrane if the EKG is changed', 'Shift K into cells: insulin 10 units with glucose, albuterol nebulizer', 'Remove K: loop diuretic, potassium binders, dialysis', 'Sodium bicarbonate if acidotic'],
+    avoid:['Potassium-containing fluids and drugs that raise K (ACE inhibitors, spironolactone, NSAIDs, succinylcholine)', 'Insulin without glucose (hypoglycemia)', 'Relying on the EKG to rule out danger']},
 
   tdp:{course:[
     {when:'Before', text:'QT prolongs (drugs such as haloperidol, ondansetron, macrolides, quinolones, methadone; low K or Mg; bradycardia; congenital). A QTc over 500 ms is high risk.'},
@@ -286,7 +286,7 @@ export const STUDY = {
 
   takotsubo:{course:[
     {when:'Hours after a stressor', text:'An emotional or physical shock (bereavement, sepsis, surgery) floods the heart with catecholamines. The apex stops moving while the base contracts hard: apical ballooning, like a Japanese octopus pot.'},
-    {when:'Days', text:'ECG may mimic STEMI, troponin rises modestly, coronaries are open. Risks: LVOT obstruction, LV thrombus, QT prolongation and torsades, cardiogenic shock.'},
+    {when:'Days', text:'EKG may mimic STEMI, troponin rises modestly, coronaries are open. Risks: LVOT obstruction, LV thrombus, QT prolongation and torsades, cardiogenic shock.'},
     {when:'Weeks', text:'LV function usually recovers within 1 to 4 weeks; recurrence in about 5 to 10%.'}],
     use:['Supportive care; beta-blocker once stable', 'If LVOT obstruction with shock: fluids, phenylephrine, beta-blocker (esmolol)', 'Anticoagulate if there is LV thrombus', 'Mechanical support for shock without obstruction'],
     avoid:['Catecholamine inotropes (dobutamine, epinephrine): they can worsen obstruction and the underlying cause', 'QT-prolonging drugs']},

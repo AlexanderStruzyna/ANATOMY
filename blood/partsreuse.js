@@ -13,5 +13,5 @@ window.PARTS_IMG2 = {
 "blood-erythroid-line": ["img/hyperseg.jpg", "Ed Uthman, CC BY 2.0", "https://commons.wikimedia.org/wiki/File:Hypersegmented_neutrophil.jpg", "Megaloblastic change: oval macrocytes and a six-lobed neutrophil"],
 "bone-marrow-erythroid-line": ["img/hyperseg.jpg", "Ed Uthman, CC BY 2.0", "https://commons.wikimedia.org/wiki/File:Hypersegmented_neutrophil.jpg", "Megaloblastic change from B12 or folate deficiency"],
 "spleen-red-pulp": ["img/poikilo.jpg", "Ed Uthman, S Bhimji and Mikael H\u00e4ggstr\u00f6m, M.D., CC BY 4.0", "https://commons.wikimedia.org/wiki/File:Poikilocytes_-_Red_blood_cell_types.jpg", "Shapes the spleen creates or removes: spherocytes, target cells, teardrops, fragments"],
-"laboratory-haemolysed-sample": ["img/hyperk.jpg", "Dr. Michael-Joseph F. Agbayani and Dr. Eddieson Gonzales, CC BY 4.0", "https://commons.wikimedia.org/wiki/File:Hyperkalemia_ECG.jpg", "A real high potassium looks like this on the ECG: tall peaked T waves. A hemolyzed sample does not"],
+"laboratory-haemolysed-sample": ["img/hyperk.jpg", "Dr. Michael-Joseph F. Agbayani and Dr. Eddieson Gonzales, CC BY 4.0", "https://commons.wikimedia.org/wiki/File:Hyperkalemia_ECG.jpg", "A real high potassium looks like this on the EKG: tall peaked T waves. A hemolyzed sample does not"],
 };

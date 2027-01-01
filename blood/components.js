@@ -68,7 +68,7 @@ window.ORGAN_PARTS = {
       ['EDTA tube (purple)', 'Binds calcium to stop clotting; used for the complete blood count.', 'Preserves cell shape for counting.', 'Can make platelets clump against the tube, giving a falsely low count: repeat in citrate before acting.', 'edta tube'],
       ['Citrate tube (blue)', 'Reversibly binds calcium; used for clotting tests, filled to the line.', 'Calcium is added back in the analyzer to time the clot.', 'An underfilled tube has too much citrate and falsely prolongs the PT and aPTT. A sample from a heparinized line has a very long aPTT.', 'citrate tube'],
       ['Serum tube', 'Blood allowed to clot; chemistry is run on the serum.', 'Clotting consumes platelets and fibrinogen.', 'Potassium leaks from platelets as they clot, so a very high platelet count gives pseudohyperkalemia: use a plasma or blood gas potassium.', 'serum tube'],
-      ['Hemolyzed sample', 'Red cells broken during the draw.', 'Releases potassium, LDH, AST and phosphate into the serum.', 'The commonest cause of a surprising high potassium in a well patient with a normal ECG: redraw before you treat.', 'hemolyzed blood'],
+      ['Hemolyzed sample', 'Red cells broken during the draw.', 'Releases potassium, LDH, AST and phosphate into the serum.', 'The commonest cause of a surprising high potassium in a well patient with a normal EKG: redraw before you treat.', 'hemolyzed blood'],
       ['Blood gas syringe', 'Heparinized, kept cool, run within minutes.', 'Measures pH, PaCO2, PaO2 directly and calculates bicarbonate.', 'Air bubbles raise the PaO2 and lower the PaCO2; delay lets cells keep metabolizing, which raises lactate and potassium.', 'blood gas syringe'],
     ]],
     ['Measurements', [

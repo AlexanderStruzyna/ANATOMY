@@ -19,7 +19,7 @@
 
   function build(b) {
     cPV = H.canvas('min(52vh,330px)'); cWg = H.canvas('min(46vh,300px)');
-    cPV.c.setAttribute('aria-label', 'Pressure-volume loop of the left ventricle'); cWg.c.setAttribute('aria-label', 'Wiggers diagram: pressures, volume and ECG over time');
+    cPV.c.setAttribute('aria-label', 'Pressure-volume loop of the left ventricle'); cWg.c.setAttribute('aria-label', 'Wiggers diagram: pressures, volume and EKG over time');
     const nb = el('button', {class:'hb', 'aria-pressed':'true', on:{click:() => { showNorm = !showNorm; nb.setAttribute('aria-pressed', showNorm); }}}, 'Normal loop for comparison');
     b.append(el('div', {class:'hsm'}, 'The dot runs round the loop in time with the 3D heart. Colors: ', el('b', {style:'color:#ffb34d'}, 'isovolumic contraction'), ', ', el('b', {style:'color:#ff5a5a'}, 'ejection'), ', ', el('b', {style:'color:#c07cff'}, 'isovolumic relaxation'), ', ', el('b', {style:'color:#4fb6ff'}, 'filling'), '.'),
       el('div', {class:'twocol'}, el('div', {}, cPV.c), el('div', {}, cWg.c)),
@@ -140,7 +140,7 @@
       if (x - lastX < 22) continue; lastX = x; ctx.fillStyle = /S1|S2/.test(txt) ? '#fff' : '#9fb4bd'; ctx.fillText(txt, x, 2); }
     ctx.textAlign = 'left'; ctx.font = '600 10.5px system-ui,sans-serif';
     ctx.fillStyle = '#ff4d4d'; ctx.fillText('Aorta', x0 + 4, yP + 2); ctx.fillStyle = '#5fe08a'; ctx.fillText('LV', x0 + 44, yP + 2); ctx.fillStyle = '#ffd23c'; ctx.fillText('LA', x0 + 66, yP + 2);
-    ctx.fillStyle = '#38d6ff'; ctx.fillText('LV volume', x0 + 4, yV); ctx.fillStyle = '#4cff7a'; ctx.fillText('ECG II', x0 + 4, yE);
+    ctx.fillStyle = '#38d6ff'; ctx.fillText('LV volume', x0 + 4, yV); ctx.fillStyle = '#4cff7a'; ctx.fillText('EKG II', x0 + 4, yE);
   }
   function cells(m, mw) {
     const f = (v, d = 0) => isFinite(v) ? (+v).toFixed(d) : '–';

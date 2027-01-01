@@ -89,7 +89,7 @@ export const MEDS = [
     hr:0, con:0.05, svr:0, pre:0.04, use:'Tricyclic, cocaine and other sodium channel blocker poisoning with QRS over 100 ms; severe metabolic acidosis with hyperkalemia.', watch:'Hypernatremia, hypokalemia, alkalosis, fluid load; not for routine use in cardiac arrest.'},
   // ---- other
   {id:'calcium', g:'Other ICU drugs', name:'Calcium chloride', dose:'1 g IV (10 mL of 10%) via a central line; calcium gluconate 3 g peripherally', rec:'Stabilizes the cardiac membrane; supports contractility',
-    hr:0, con:0.12, svr:0.08, pre:0, rx:{hyperk:'stabilise'}, use:'Hyperkalemia with ECG changes, calcium channel blocker overdose, hypocalcemia after massive transfusion.', watch:'Tissue necrosis if it extravasates (chloride), worsens digoxin toxicity (debated).'},
+    hr:0, con:0.12, svr:0.08, pre:0, rx:{hyperk:'stabilise'}, use:'Hyperkalemia with EKG changes, calcium channel blocker overdose, hypocalcemia after massive transfusion.', watch:'Tissue necrosis if it extravasates (chloride), worsens digoxin toxicity (debated).'},
   {id:'propofol', g:'Other ICU drugs', name:'Propofol', dose:'5 to 50 mcg/kg/min', rec:'GABA-A sedative; venodilation and myocardial depression',
     hr:-0.05, con:-0.12, svr:-0.25, pre:-0.15, use:'Sedation in ventilated patients.', watch:'Hypotension (especially in hypovolemia), propofol infusion syndrome (acidosis, rising triglycerides and CK, arrhythmia), lipid calories.'},
   {id:'morphine', g:'Other ICU drugs', name:'Morphine', dose:'2 to 4 mg IV', rec:'Opioid; histamine release causes venodilation',

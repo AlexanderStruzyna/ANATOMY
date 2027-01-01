@@ -1,5 +1,5 @@
 // UI for the endocrine simulator: views, layers, tap-anything info boxes (movable, resizable), hormone streams,
-// feedback-loop diagrams, cases, the Treat game, review questions and the bedside monitor (ECG shaped by K and Ca).
+// feedback-loop diagrams, cases, the Treat game, review questions and the bedside monitor (EKG shaped by K and Ca).
 import {names} from '../names.js?v=2';
 import * as C from './core.js?v=1036';
 window.__simC = C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
@@ -722,17 +722,17 @@ const mon = $('#mon'); const trace = []; let ph = 0, afT = 0, nextBeat = 0;
   const g = mon.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0);
   const v = UI.vit || {hr:76, sbp:122, dbp:76, t:36.9, rr:14, spo2:98, gcs:15, glu:97, na:139, k:4.2, ca:9.4, ph:7.4, hco3:24, ket:0.1, uop:60, rh:'sinus'};
   const wide = W > 560, nw = wide ? Math.min(300, W * 0.42) : Math.min(170, W * 0.46), tw = W - nw - 6;
-  // ECG morphology from potassium and calcium: high K peaks T and widens QRS, low K flattens T with U waves; low Ca lengthens QT
+  // EKG morphology from potassium and calcium: high K peaks T and widens QRS, low K flattens T with U waves; low Ca lengthens QT
   const K = v.k ?? 4.2, Ca = (v.ca ?? 9.4) / 4, tA = clamp(0.25 + (K - 4.2) * 0.22, 0.03, 0.95), uA = clamp((3.4 - K) * 0.14, 0, 0.22), qrsW = 1 + clamp((K - 6) * 0.35, 0, 1.2), pA = K > 7 ? 0.02 : 0.1;
   const qt = clamp(0.36 + (2.3 - Ca) * 0.22, 0.24, 0.6), lowV = v.hr < 55 && v.t < 35.5 ? 0.6 : 1;
-  const ECG = p => { const q = 0.05 * qrsW; let y = 0;
+  const EKG = p => { const q = 0.05 * qrsW; let y = 0;
     if (v.rh !== 'af') y += pA * Math.exp(-(((p - 0.07) / 0.025) ** 2)); else y += 0.04 * Math.sin(p * 90 + afT * 7);
     if (p > 0.14 && p < 0.14 + q) { const r = (p - 0.14) / q; y += r < 0.25 ? -0.15 * r * 4 : r < 0.5 ? -0.15 + 1.25 * (r - 0.25) * 4 : r < 0.75 ? 1.1 - 1.4 * (r - 0.5) * 4 : -0.3 + 0.3 * (r - 0.75) * 4; }
     const tc = 0.14 + qt; y += tA * Math.exp(-(((p - tc) / (K > 5.5 ? 0.035 : 0.055)) ** 2)) + uA * Math.exp(-(((p - tc - 0.13) / 0.04) ** 2));
     return y * lowV; };
   const hr = Math.max(20, v.hr || 76); afT += dt;
   const n = Math.max(1, Math.round(110 * dt));
-  for (let i = 0; i < n; i++) { ph += hr / 60 / 110 * (v.rh === 'af' ? 0.75 + 0.5 * Math.abs(Math.sin(afT * 3.1 + ph)) : 1); if (ph >= 1) ph -= 1; trace.push(ECG(ph)); }
+  for (let i = 0; i < n; i++) { ph += hr / 60 / 110 * (v.rh === 'af' ? 0.75 + 0.5 * Math.abs(Math.sin(afT * 3.1 + ph)) : 1); if (ph >= 1) ph -= 1; trace.push(EKG(ph)); }
   const maxN = Math.floor(tw / 1.3); if (trace.length > maxN) trace.splice(0, trace.length - maxN);
   g.fillStyle = '#05080a'; g.fillRect(0, 0, W, H);
   g.strokeStyle = '#3cff7a'; g.lineWidth = 1.5; g.beginPath();

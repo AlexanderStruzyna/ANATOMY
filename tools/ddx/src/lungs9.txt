@@ -120,8 +120,8 @@
 - !Tension pneumothorax | One silent side, low blood pressure, trachea pushed across.
 - !Tracheal or bronchial tear | After an injury or a procedure; large or growing air leak.
 - Simple pneumothorax | Lung edge visible on the film; can coexist.
-- Pericarditis | Pain eased by leaning forward, a rub (not a crunch), ECG changes.
-- Heart attack or aortic dissection | Older, risk factors, ECG or troponin changes, unequal pulses.
+- Pericarditis | Pain eased by leaning forward, a rub (not a crunch), EKG changes.
+- Heart attack or aortic dissection | Older, risk factors, EKG or troponin changes, unequal pulses.
 - Gas-forming neck infection | Fever, redness, toxic; after dental infection.
 = A young person with asthma, a coughing fit, no vomiting, a crunch with the heartbeat, air outlining the heart on the film and no fluid on CT.
 

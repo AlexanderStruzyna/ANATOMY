@@ -3,10 +3,10 @@
 ## heart antstemi
 ### 👩 | 67-year-old woman with diabetes
 > Same LAD occlusion, but the patient is a 67-year-old woman with diabetes who has nausea, tiredness and jaw ache rather than crushing chest pain.
-- test | Get a 12-lead ECG within 10 minutes of arrival for any of these symptoms; women, older adults and people with diabetes often present without classic chest pain.
+- test | Get a 12-lead EKG within 10 minutes of arrival for any of these symptoms; women, older adults and people with diabetes often present without classic chest pain.
 - tx | Same treatment: primary PCI with a door-to-balloon goal of 90 minutes, aspirin, a P2Y12 inhibitor and heparin.
 - watch | Atypical presentations lead to delays, and delay is the main reason outcomes are worse.
-* The artery does not know the patient's sex. Treat the ECG, not the story.
+* The artery does not know the patient's sex. Treat the EKG, not the story.
 
 ### 🫘 | 85 years old with kidney disease (eGFR 25)
 > Same anterior STEMI in an 85-year-old with chronic kidney disease, eGFR 25.
@@ -70,7 +70,7 @@
 ## heart hyperk
 ### 💊 | On digoxin
 > Same potassium 7.0 with wide QRS, but the patient takes digoxin.
-- tx | IV calcium is still given for ECG changes; newer evidence shows the old warning about calcium with digoxin rarely applies. Give it more slowly.
+- tx | IV calcium is still given for EKG changes; newer evidence shows the old warning about calcium with digoxin rarely applies. Give it more slowly.
 - test | Check the digoxin level: high potassium can be a sign of digoxin toxicity itself.
 - tx | If digoxin toxicity is the cause, give digoxin-specific antibody fragments (DigiFab).
 * In digoxin overdose, potassium is a marker of how sick the patient is, and the antidote treats both.
@@ -93,7 +93,7 @@
 > Same pericardial rub and chest pain 3 days after an anterior MI.
 - tx | Use high-dose aspirin rather than another NSAID.
 - avoid | Avoid NSAIDs other than aspirin and steroids early after MI: they may impair scar healing and raise rupture risk.
-- ddx | Rule out recurrent ischemia and free wall rupture with a new ECG, troponin trend and echo.
+- ddx | Rule out recurrent ischemia and free wall rupture with a new EKG, troponin trend and echo.
 * Early post-MI pericarditis is a sign of a large transmural infarct.
 
 ### 🤰 | Pregnant, 24 weeks

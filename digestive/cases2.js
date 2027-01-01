@@ -151,7 +151,7 @@ export const MORE = [
     fx:[{from:0.1, to:0.18, type:1, amt:1.6}, {from:0.11, to:0.17, type:3, amt:0.4}], les:[{t:'twist', at:'sto_c', off:[0, 0, 2.2], r:2.2, n:[0.3, 1, 0.4], key:'Twisted stomach'}],
     view:'sto', hl:['Body of stomach', 'Fundus'],
     find:['Organoaxial (along the long axis, most common, with paraesophageal hernias) or mesenteroaxial', 'Borchardt triad: pain, unproductive retching, unable to pass an NG tube', 'Strangulation and necrosis risk'],
-    dx:['CT: stomach up in the chest, twisted, with a transition point', 'ECG and troponin to exclude MI'],
+    dx:['CT: stomach up in the chest, twisted, with a transition point', 'EKG and troponin to exclude MI'],
     mgmt:['Resuscitate; gentle NG decompression or endoscopic reduction if stable', 'Surgery: reduce, repair the hiatus, gastropexy or fundoplication; resect necrosis'],
     pearl:'An upside-down stomach in the chest with acute pain is a surgical emergency.',
     tx:{steps:[['abc'], ['fluids'], ['ctap'], ['lap', 'repair']], harm:{metoclo:'A prokinetic does not untwist the stomach.', feednow:'Never feed an obstructed stomach.'}}},

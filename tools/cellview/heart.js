@@ -5,7 +5,7 @@ S.push({id: 'myo-ap', sim: 'heart', lv: 'Cell', title: 'Heart muscle cell: actio
   kw: /myocyte|action potential|contraction|calcium|digoxin|inotrop|diltiazem|verapamil|beta.?block|metoprolol|amiodarone|hyperkal|qt/i,
   steps: [
     {t: 'Resting cell', d: 'A ventricular myocyte rests at about <b>−90 mV</b>. The Na⁺/K⁺ pump keeps sodium outside and potassium inside, and potassium leaking out through K⁺ channels holds the inside negative.'},
-    {t: 'Phase 0: sodium rushes in', d: 'The impulse from the neighbouring cell opens fast <b>Na⁺ channels</b>. Sodium floods in and the voltage jumps to about +20 mV in a millisecond. This upstroke is the QRS on the ECG.'},
+    {t: 'Phase 0: sodium rushes in', d: 'The impulse from the neighbouring cell opens fast <b>Na⁺ channels</b>. Sodium floods in and the voltage jumps to about +20 mV in a millisecond. This upstroke is the QRS on the EKG.'},
     {t: 'Phase 2: calcium plateau', d: '<b>L-type Ca²⁺ channels</b> open and calcium trickles in while K⁺ leaks out, so the voltage holds level (the plateau, the ST segment). The small calcium entry triggers the <b>sarcoplasmic reticulum</b> to release a much larger burst of calcium (calcium-induced calcium release).'},
     {t: 'Calcium makes the sarcomere shorten', d: 'Calcium binds <b>troponin C</b>, tropomyosin moves aside, and myosin heads grab actin and pull (cross-bridge cycling, which uses ATP). The Z-lines draw together and the cell shortens: this is systole.'},
     {t: 'Phase 3: repolarisation and relaxation', d: 'K⁺ channels open wide and potassium leaves, bringing the cell back to −90 mV (the T wave). <b>SERCA</b> pumps calcium back into the SR and the Na⁺/Ca²⁺ exchanger moves it out, so the muscle relaxes: diastole. Relaxation also needs ATP.'}],

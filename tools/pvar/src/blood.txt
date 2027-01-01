@@ -74,10 +74,10 @@
 
 ## blood hyperk
 ### 🧪 | Hemolyzed sample
-> Same potassium 7.2, but the lab notes the sample is hemolyzed and the ECG is normal.
+> Same potassium 7.2, but the lab notes the sample is hemolyzed and the EKG is normal.
 - ddx | Pseudohyperkalemia from hemolysis, a tight tourniquet, fist clenching, or very high white cells or platelets.
 - test | Repeat with a careful draw (or a blood gas sample) before treating.
-* Check the ECG and repeat a surprising potassium before treating it.
+* Check the EKG and repeat a surprising potassium before treating it.
 
 ### 🔥 | Major burn on day 1
 > Same high potassium in a patient with a 40% burn.

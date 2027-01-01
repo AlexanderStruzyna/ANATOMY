@@ -17,7 +17,7 @@ export function initDial(UI) {
   const host = $('#p-dial');
   host.innerHTML = `<h2>Dialysis</h2>
   <details class="grp" open><summary>When to start: AEIOU</summary><ul>
-    <li><b>A</b>cidosis: severe metabolic acidosis (pH under 7.15-7.2) not responding to treatment</li><li><b>E</b>lectrolytes: refractory hyperkalemia (usually over 6.5, or ECG changes despite treatment)</li>
+    <li><b>A</b>cidosis: severe metabolic acidosis (pH under 7.15-7.2) not responding to treatment</li><li><b>E</b>lectrolytes: refractory hyperkalemia (usually over 6.5, or EKG changes despite treatment)</li>
     <li><b>I</b>ntoxications: methanol, ethylene glycol, lithium, salicylate, metformin, valproate, theophylline (small, water-soluble, low protein binding)</li><li><b>O</b>verload: fluid overload with oxygen failure not responding to diuretics</li>
     <li><b>U</b>remia: pericarditis, encephalopathy, bleeding from uremic platelets (usually BUN over 100, but symptoms matter more)</li></ul>
     <p class="small">Starting earlier without these (STARRT-AKI, AKIKI) did not improve survival.</p></details>

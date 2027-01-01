@@ -5,7 +5,7 @@
 window.SUGGESTED = {
   heart: [
     ['The healthy heart', 'Name the chambers, valves and coronary arteries, follow the blood through the heart, and explain one heartbeat from the electrical signal to the squeeze.', 'sim @heart q10'],
-    ['Heart attack', 'Match the ECG to the blocked artery, tell a STEMI from an NSTEMI, and choose the first treatments.', '@chestpain infstemi latstemi nstemi atypmi cshock'],
+    ['Heart attack', 'Match the EKG to the blocked artery, tell a STEMI from an NSTEMI, and choose the first treatments.', '@chestpain infstemi latstemi nstemi atypmi cshock'],
     ['Heart failure', 'Recognize fluid backing up into the lungs and legs, and explain what each treatment does to the heart.', '@pillows hfref hfpef flash cardiorenal takotsubo'],
     ['Fast and slow rhythms', 'Name the common abnormal rhythms and decide which need medicine, a shock or a pacemaker.', 'afrvr aflutter svt vtpulse mob2 chb'],
     ['Cardiac arrest', 'Tell shockable from non-shockable rhythms, treat the cause, and plan care after the pulse returns.', 'vf pea asystole tdp hyperkarrest rosc'],
@@ -26,7 +26,7 @@ window.SUGGESTED = {
   renal: [
     ['The healthy kidneys', 'Follow the blood from the renal artery to the nephron, and explain how urine is made and concentrated.', 'sim @kidneys q10'],
     ['Acute kidney injury', 'Sort kidney injury into before, in or after the kidney, and treat the cause.', '@dry atn contrast ain rhabdo hrs'],
-    ['Potassium', 'Recognize dangerous potassium on the ECG, protect the heart first, then move and remove the potassium.', '@weak hyperk esrdk spiroK hypok pseudok'],
+    ['Potassium', 'Recognize dangerous potassium on the EKG, protect the heart first, then move and remove the potassium.', '@weak hyperk esrdk spiroK hypok pseudok'],
     ['Sodium and water', 'Work out why sodium is low or high, and correct it at a safe speed.', 'siadh hypoNaSeiz odsrisk thiazna hyperna cdi'],
     ['Acid and base', 'Read an acid-base problem in steps and name the cause from the anion gap.', 'dka lactic toxalc rta1 nagma metalk'],
     ['Stones, infection and blockage', 'Tell which blocked or infected kidney is an emergency and what has to happen first.', '@blocked colic infstone pyelo cystitis cauti'],

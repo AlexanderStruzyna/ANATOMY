@@ -392,7 +392,7 @@
 ## pseudok | Pseudohyperkalemia
 @ renal: pseudok
 @ blood: tourniquet_k
-- True hyperkalemia | ECG changes, kidney failure.
+- True hyperkalemia | EKG changes, kidney failure.
 - Thrombocytosis or leukocytosis | Very high counts release potassium.
 - Contamination from an EDTA tube or drip arm | Very low calcium with high potassium, or sample taken above an infusion.
 = Repeat sample without tourniquet or hemolysis shows normal potassium.

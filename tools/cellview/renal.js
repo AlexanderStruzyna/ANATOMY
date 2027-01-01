@@ -24,7 +24,7 @@ S.push({id: 'hyperk', sim: 'renal', lv: 'Cell', title: 'High potassium at the he
     ctx.strokeStyle = '#ff6060'; ctx.setLineDash([6, 5]); ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(60, vy(thr)); ctx.lineTo(340, vy(thr)); ctx.stroke(); ctx.setLineDash([]);
     ctx.strokeStyle = '#7fd6e8'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(60, vy(rest)); ctx.lineTo(340, vy(rest)); ctx.stroke();
     G.text(200, vy(thr) - 10, 'Threshold ' + Math.round(thr) + ' mV', {fs: 12, col: '#ff9090'}); G.text(200, vy(rest) + 14, 'Resting ' + Math.round(rest) + ' mV', {fs: 12, col: '#9fe8ff'});
-    // ECG
+    // EKG
     ctx.fillStyle = 'rgba(5,10,14,.85)'; ctx.fillRect(420, 440, 560, 150);
     const sev = kOut + jam * (1 - tx) * .6;
     G.wave(440, 530, 520, 60, u => { const p = (u * 2) % 1; const w = 1 + sev * 1.5; const P = Math.exp(-(((p - .12) / .03) ** 2)) * .15 * (1 - sev * .7); const Q = Math.exp(-(((p - .3) / (.012 * w)) ** 2)) * (1 - sev * .3); const T = Math.exp(-(((p - .55) / (.06 - sev * .02)) ** 2)) * (.25 + sev * .6); return P + Q + T; }, '#5fe08a', 2.5);

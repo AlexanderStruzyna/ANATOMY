@@ -485,11 +485,11 @@ function drawMonitor() {
   const now = performance.now(), dt = Math.min(0.1, (now - lastT) / 1000); lastT = now;
   const v = UI.vitNow || UI.vit, arrest = v.hr === 0;
   phase += dt * (v.hr || 0) / 60; const nw = Math.min(W > 560 ? 240 : 150, W * 0.38), tw = W - nw - 6;
-  const ECG = p => arrest ? (Math.random() - 0.5) * 0.12 : p < 0.02 ? -0.1 : p < 0.04 ? 1 : p < 0.06 ? -0.25 : p > 0.25 && p < 0.35 ? 0.22 * Math.sin((p - 0.25) / 0.1 * Math.PI) : p > 0.84 && p < 0.92 ? 0.1 * Math.sin((p - 0.84) / 0.08 * Math.PI) : 0;
+  const EKG = p => arrest ? (Math.random() - 0.5) * 0.12 : p < 0.02 ? -0.1 : p < 0.04 ? 1 : p < 0.06 ? -0.25 : p > 0.25 && p < 0.35 ? 0.22 * Math.sin((p - 0.25) / 0.1 * Math.PI) : p > 0.84 && p < 0.92 ? 0.1 * Math.sin((p - 0.84) / 0.08 * Math.PI) : 0;
   const PL = p => arrest ? 0 : Math.exp(-(((p - 0.2) / 0.1) ** 2)) + 0.25 * Math.exp(-(((p - 0.45) / 0.08) ** 2));
   const ctg = !!UI.fhr && UI.fhr !== 'none' && S.preg && !S.preg.pp;
   const n = Math.max(1, Math.round(dt * 90));
-  for (let i = n - 1; i >= 0; i--) { const p = ((phase - i * (v.hr || 60) / 60 / 90) % 1 + 1) % 1; tr.ecg.push(ECG(p)); tr.pl.push(PL(p)); }
+  for (let i = n - 1; i >= 0; i--) { const p = ((phase - i * (v.hr || 60) / 60 / 90) % 1 + 1) % 1; tr.ecg.push(EKG(p)); tr.pl.push(PL(p)); }
   if (ctg) { fph += dt * 8; const s = fhrAt(fph, UI.fhr); tr.fhr.push(s.f); tr.toco.push(s.toco); }
   const maxN = Math.floor(tw); for (const k in tr) if (tr[k].length > maxN) tr[k].splice(0, tr[k].length - maxN);
   g.fillStyle = '#05080a'; g.fillRect(0, 0, W, H);

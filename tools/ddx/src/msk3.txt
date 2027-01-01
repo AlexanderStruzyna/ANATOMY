@@ -91,12 +91,12 @@
 
 ## chest-wall | Sternum and chest wall pain
 @ musculoskeletal: sternal costochondritis
-- !Blunt cardiac injury | ECG and troponin after sternal fracture.
-- !Acute coronary syndrome | Exertional pressure, ECG changes.
+- !Blunt cardiac injury | EKG and troponin after sternal fracture.
+- !Acute coronary syndrome | Exertional pressure, EKG changes.
 - Costochondritis | Reproducible tenderness at costal cartilages.
 - Rib fracture | Point tenderness.
 - Pericarditis | Positional pain, rub.
-= Exam, ECG and troponin before calling it chest wall pain.
+= Exam, EKG and troponin before calling it chest wall pain.
 
 ## face | Facial fractures and jaw dislocation
 @ musculoskeletal: mandible tmj zygoma orbital-floor lefort nasal

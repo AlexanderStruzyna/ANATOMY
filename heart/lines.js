@@ -17,7 +17,7 @@
     spont:['Catheter migrated (spontaneous wedge)', 'A wedge trace with the balloon DOWN means the catheter has drifted forward into a small branch. Risk of pulmonary infarction or PA rupture: pull it back until a PA trace returns, and get a chest X-ray.'],
     whip:['Catheter whip (fling)', 'Large spikes with every beat from the catheter tip being thrown around in a big, hyperdynamic heart, or a loop in the RV. Read the mean, or reposition the catheter.'],
     damped:['Damped PA trace', 'Rounded, small trace: a clot at the tip, air in the line, a kink, or the tip against a wall. Flush, check the bag at 300 mmHg, check all connections, aspirate before flushing if a clot is suspected.'],
-    vwave:['Giant v waves', 'Big v waves on the wedge (often over 10 mmHg above the mean) from acute mitral regurgitation or a stiff, overfilled left atrium. The v wave can make the wedge look like a PA trace: time it against the ECG (the PA peak comes before the T wave, the v wave after it).'],
+    vwave:['Giant v waves', 'Big v waves on the wedge (often over 10 mmHg above the mean) from acute mitral regurgitation or a stiff, overfilled left atrium. The v wave can make the wedge look like a PA trace: time it against the EKG (the PA peak comes before the T wave, the v wave after it).'],
     rvback:['Slipped back into the RV', 'A square trace with diastolic pressure near zero: the "PA" port has fallen back into the right ventricle. It can trigger ventricular ectopy or VT. Advance it with the balloon inflated, or pull it out to the RA.'],
   };
   const g = (x, m, s) => Math.exp(-((x - m) ** 2) / (2 * s * s));

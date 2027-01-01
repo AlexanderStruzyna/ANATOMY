@@ -11,9 +11,9 @@ export const SCEN2 = [
 {id:'atypmi', g:'Acute coronary syndromes', title:'Tired and nauseated: inferior STEMI in a woman with diabetes', rhythm:'sbrady', hr:54,
  vit:V({hr:54, sbp:108, dbp:66, spo2:96, cvp:9, paop:14, ci:2.3, co:4.1, svo2:62, rr:18}), st:'rca', lead:'III',
  vis:{inf:{rca:0.8}, kin:{rca:0.3}, clot:['rca']}, view:'below',
- sum:'A 71-year-old woman with diabetes has felt tired, sweaty and nauseated since the morning, with "indigestion". No classic chest pain. The ECG shows an inferior STEMI.',
+ sum:'A 71-year-old woman with diabetes has felt tired, sweaty and nauseated since the morning, with "indigestion". No classic chest pain. The EKG shows an inferior STEMI.',
  find:['Tiredness, nausea, breathlessness or an ache in the back can replace chest pain in women, older adults and people with diabetes', 'ST elevation II, III, aVF; reciprocal ST depression in aVL', 'Slow heart rate from vagal activation and AV node ischemia'],
- mgmt:['Get an ECG within 10 minutes for anyone with these symptoms and risk factors', 'Primary PCI; aspirin, P2Y12 inhibitor, heparin', 'Right-sided leads (V4R) to look for RV involvement before giving nitrates'],
+ mgmt:['Get an EKG within 10 minutes for anyone with these symptoms and risk factors', 'Primary PCI; aspirin, P2Y12 inhibitor, heparin', 'Right-sided leads (V4R) to look for RV involvement before giving nitrates'],
  watch:['Delayed presentation means more complications: heart block, papillary muscle rupture, free wall rupture', 'Women are less likely to be offered timely reperfusion: do not let missing pain delay the EKG'],
  tx:[{label:'Primary PCI with stent', set:{rhythm:'nsr', hr:72, st:null, vit:{hr:72, sbp:118, dbp:70, ci:2.7, co:4.9, svr:1260, svo2:68}, vis:{inf:{rca:0.35}, kin:{rca:0.65}, clot:[], stent:['rca']}}, note:'Flow restored: 72 a minute, 118/70, output 4.9 L/min and an index of 2.7. The rate comes back as the AV node is fed again and the vagal reflex settles.'}]},
 
@@ -53,7 +53,7 @@ export const SCEN2 = [
 
 {id:'holiday', g:'Arrhythmias', title:'Palpitations the morning after a party: "holiday heart" AF', rhythm:'af', hr:138,
  vit:V({hr:138, sbp:122, dbp:74, spo2:97, ci:2.9, svo2:68, rr:18}), lead:'II', vis:{qa:1}, view:'left',
- sum:'A healthy 32-year-old has palpitations and light-headedness the morning after a weekend of heavy drinking. ECG: AF at 138. Echo is normal.',
+ sum:'A healthy 32-year-old has palpitations and light-headedness the morning after a weekend of heavy drinking. EKG: AF at 138. Echo is normal.',
  find:['New AF in a young person after binge drinking (alcohol is directly toxic to atrial cells and increases vagal and adrenergic swings)', 'Look for other triggers: dehydration, low potassium and magnesium, stimulants, thyroid, sleep apnea'],
  mgmt:['Fluids, correct potassium and magnesium, rate control if needed', 'Most convert to sinus within 24 to 48 hours; low CHA₂DS₂-VASc: no long-term anticoagulation', 'Advise cutting alcohol: abstinence reduced AF recurrence in regular drinkers (Voskoboinik, NEJM 2020)'],
  watch:['Check TSH, electrolytes and echocardiogram in any new AF'],
@@ -64,7 +64,7 @@ export const SCEN2 = [
  sum:'A 15-year-old has fainted twice: once when her alarm clock went off and once after a fright. Her cousin died suddenly while swimming. The QTc is 520 ms with notched T waves.',
  find:['QTc over 480 ms at rest (or over 460 with a typical story), notched or broad T waves', 'Triggers by type: LQT1 exercise and swimming, LQT2 sudden noise or emotion, LQT3 sleep', 'Faints are self-terminating torsades; one may not stop (sudden death)'],
  mgmt:['Non-selective beta-blocker (nadolol or propranolol) for LQT1 and LQT2', 'ICD after cardiac arrest or recurrent syncope despite beta-blockers', 'Avoid QT-prolonging drugs; keep potassium and magnesium normal; screen first-degree relatives and genetic testing'],
- watch:['"Seizures" triggered by noise or exercise can be torsades: always get an ECG after an unexplained faint or seizure'],
+ watch:['"Seizures" triggered by noise or exercise can be torsades: always get an EKG after an unexplained faint or seizure'],
  tx:[{label:'Nadolol', set:{hr:56, vit:{hr:56, sbp:108, dbp:66}}, note:'The QT stays long, but beta-blockade blunts the adrenergic triggers and greatly lowers the risk of torsades.'}]},
 
 {id:'sarcoid', g:'Arrhythmias', title:'Heart block then VT in a 45-year-old: cardiac sarcoidosis', rhythm:'vt', hr:176,

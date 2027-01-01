@@ -9,7 +9,7 @@ export const TX = {
   abg:{n:'Blood gas (ABG or VBG) with lactate', cat:'Assess', why:'pH, PaCO2 and bicarbonate classify the acid-base disorder; check Winter\'s formula for respiratory compensation.'},
   ua:{n:'Urinalysis and urine microscopy', cat:'Assess', why:'Muddy brown casts = ATN; RBC casts and dysmorphic RBCs = glomerulonephritis; WBC casts = pyelonephritis or AIN; heme-positive dipstick without RBCs = myoglobin or hemoglobin.'},
   ulytes:{n:'Urine Na, creatinine, urea and osmolality (FENa)', cat:'Assess', why:'FENa under 1% suggests prerenal (or contrast, HRS, early GN); over 2% suggests ATN. On diuretics use FEUrea (under 35% prerenal).'},
-  ecg:{n:'12-lead ECG', cat:'Assess', why:'Peaked T, flattened P, wide QRS and sine wave in hyperkalemia; U waves in hypokalemia; long QT with low Ca or Mg; short QT with high Ca.'},
+  ecg:{n:'12-lead EKG', cat:'Assess', why:'Peaked T, flattened P, wide QRS and sine wave in hyperkalemia; U waves in hypokalemia; long QT with low Ca or Mg; short QT with high Ca.'},
   bscan:{n:'Bladder scan (post-void residual)', cat:'Assess', why:'A residual over about 300 mL (over 150-200 in many protocols) means retention: catheterize. First test in any new oliguria.'},
   us:{n:'Renal ultrasound', cat:'Assess', why:'Hydronephrosis = obstruction; small echogenic kidneys = chronic disease; large kidneys with cysts = ADPKD; Doppler for renal vein thrombosis and transplant flow.'},
   ctkub:{n:'Non-contrast CT KUB', cat:'Assess', why:'Most sensitive test for stones (size, site, density), hydronephrosis and perinephric stranding. No contrast needed.'},
@@ -22,7 +22,7 @@ export const TX = {
   osmgap:{n:'Serum osmolality and osmolal gap', cat:'Assess', why:'Measured minus calculated (2Na + glucose/18 + BUN/2.8) over 10-20 suggests a toxic alcohol (methanol, ethylene glycol).'},
   smear:{n:'Blood smear, platelets, LDH, haptoglobin', cat:'Assess', why:'Schistocytes, low platelets, high LDH and low haptoglobin = thrombotic microangiopathy (HUS, TTP, malignant hypertension, scleroderma crisis).'},
   // ---------------- hyperkalaemia ----------------
-  calcium:{n:'IV calcium gluconate 3 g (or chloride 1 g central)', cat:'Hyperkalemia', why:'Stabilizes the cardiac membrane within minutes and lasts 30-60 minutes. It does not lower K: repeat if ECG changes persist. Give first when the ECG shows hyperkalemia.', fx:P => { P.membrane = 50; P.ca += 0.6; }},
+  calcium:{n:'IV calcium gluconate 3 g (or chloride 1 g central)', cat:'Hyperkalemia', why:'Stabilizes the cardiac membrane within minutes and lasts 30-60 minutes. It does not lower K: repeat if EKG changes persist. Give first when the EKG shows hyperkalemia.', fx:P => { P.membrane = 50; P.ca += 0.6; }},
   insdex:{n:'Insulin 10 units IV + dextrose 25-50 g', cat:'Hyperkalemia', why:'Shifts K into cells: about 0.6-1.0 mEq/L fall over 30-60 minutes, lasts 4-6 hours. Check glucose hourly (hypoglycemia is common, especially in kidney failure).', fx:P => shift(P, -0.85, 300)},
   albuterol:{n:'Nebulized albuterol 10-20 mg', cat:'Hyperkalemia', why:'Beta-2 agonist shifts K into cells by about 0.5-1.0 mEq/L; adds to insulin. Tachycardia is the main side effect.', fx:P => shift(P, -0.6, 150)},
   bicarbK:{n:'Sodium bicarbonate (if acidotic)', cat:'Hyperkalemia', why:'Helps shift K only when there is metabolic acidosis; little effect otherwise. Also treats the acidosis itself.', fx:P => { P.hco3 += 2; P.nae += 100; P.tbw += 0.1; if (P.hco3 < 20) shift(P, -0.3, 200); }},
@@ -40,7 +40,7 @@ export const TX = {
   isobicarb:{n:'Isotonic sodium bicarbonate infusion (150 mEq/L)', cat:'Fluids', why:'For non-gap acidosis with low bicarbonate, and to alkalinize urine (e.g. some drug toxicities). Watch ionized calcium and volume.', fx:P => { P.tbw += 1; P.nae += 150; P.hco3 += 3; }},
   // ---------------- electrolytes ----------------
   kiv:{n:'Potassium chloride IV 10-20 mEq/h (central for higher rates)', cat:'Electrolytes', why:'Each 10 mEq raises serum K by about 0.1 mEq/L (more when kidneys fail). Replace magnesium too or K will not stay up.', fx:P => { P.kb += 0.45; }},
-  kpo:{n:'Oral potassium chloride 40 mEq', cat:'Electrolytes', why:'Preferred when the gut works and K is over 2.5 without ECG changes.', fx:P => { P.kb += 0.35; }},
+  kpo:{n:'Oral potassium chloride 40 mEq', cat:'Electrolytes', why:'Preferred when the gut works and K is over 2.5 without EKG changes.', fx:P => { P.kb += 0.35; }},
   mg:{n:'IV magnesium sulfate 2 g', cat:'Electrolytes', why:'Low Mg causes refractory hypokalemia and hypocalcemia and torsades. In torsades: 2 g IV push.', fx:P => { P.mg += 0.6; if (P.kLeak) P.kLeak = 0; }},
   phosiv:{n:'IV phosphate replacement', cat:'Electrolytes', why:'For phosphate under 1.0 mg/dL or symptoms (weakness, respiratory failure, hemolysis), e.g. refeeding or DKA recovery.', fx:P => { P.phos += 1.0; }},
   phosbind:{n:'Phosphate binder with meals (sevelamer, calcium acetate)', cat:'Electrolytes', why:'CKD-MBD: limits gut phosphate absorption. Dialysis removes phosphate; diet matters most.', fx:P => { P.phosLoad -= 0.03; }},

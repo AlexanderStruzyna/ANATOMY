@@ -88,7 +88,7 @@ function drawBed(c, w, h, d) {
   const lane = (i, src, lo, hi, col, name) => { const arr = src.slice(-len), y0 = i * rh + 4 * d + th, hh = rh - 8 * d - th; c.strokeStyle = col; c.lineWidth = 2.2 * d; c.lineJoin = 'round'; c.beginPath();
     arr.forEach((v, k) => { const x = 4 * d + tw * at(base + k) / N, y = y0 + hh - (Math.max(lo, Math.min(hi, v)) - lo) / (hi - lo) * hh; k && at(base + k) ? c.lineTo(x, y) : c.moveTo(x, y); }); c.stroke();
     c.fillStyle = col; c.font = `600 ${10.5 * d * z}px system-ui`; c.textBaseline = 'top'; c.fillText(name, 6 * d, y0 - th); };
-  lane(0, ECG.buf, -0.45, 1.15, '#41e07a', 'Heartbeat (ECG)'); lane(1, ECG.pl, -0.05, 1.1, '#3fd5f0', 'Pulse at the finger'); lane(2, ECG.br, 0, Math.max(600, Math.ceil(Math.max(...ECG.br, 0) / 200) * 200), '#ffd84a', 'Breathing');
+  lane(0, ECG.buf, -0.45, 1.15, '#41e07a', 'Heartbeat (EKG)'); lane(1, ECG.pl, -0.05, 1.1, '#3fd5f0', 'Pulse at the finger'); lane(2, ECG.br, 0, Math.max(600, Math.ceil(Math.max(...ECG.br, 0) / 200) * 200), '#ffd84a', 'Breathing');
   c.fillStyle = '#b9d3dd'; c.font = `${11.5 * d * z}px system-ui`; c.textBaseline = 'middle'; c.fillText(GIVEN[Sx.dev] || '', 6 * d, ch + lg / 2, tw); if (!nh) return;
   c.fillStyle = '#0a1820'; c.fillRect(0, h - nh, w, nh);
   const f = v => isNaN(v) ? '--' : Math.round(v) + '', ok = '#8ff0b0', bad = '#ff8a7a', none = Sx.arrest && !Sx.cpr;

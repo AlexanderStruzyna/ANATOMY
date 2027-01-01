@@ -1,4 +1,4 @@
-// Heart sounds and murmurs. Web Audio synthesis driven by the same beats as the ECG and the 3D heart,
+// Heart sounds and murmurs. Web Audio synthesis driven by the same beats as the EKG and the 3D heart,
 // so S1 follows the QRS and S2 comes as the aortic valve shuts at the end of the T wave.
 // Every case has a sound profile; the five listening areas weight each sound the way they do on a real chest.
 // Teaching model: shapes, timing and the effect of breathing and manoeuvres are right; the timbre is synthetic.
@@ -84,7 +84,7 @@ export const PROF = {
   pea:P({none:true, txt:'Silence, even though the monitor shows an organized rhythm. That is PEA: start CPR and look for the Hs and Ts.'}),
   chb:P({s4:0.3, txt:'Slow, regular beats with an S1 that varies from beat to beat: when a P wave happens to fall just before the QRS the valves are wide open and S1 is loud ("bruit de canon").'}),
   pacefail:P({txt:'Pauses with no sounds where the pacemaker spike fails to capture: no QRS, no contraction, no S1 or S2.'}),
-  hyperk:P({s1:0.9, txt:'Slow, often soft sounds. The danger is on the ECG, not at the stethoscope.'}),
+  hyperk:P({s1:0.9, txt:'Slow, often soft sounds. The danger is on the EKG, not at the stethoscope.'}),
   tdp:P({none:true, txt:'Almost nothing: torsades usually gives no effective output. Defibrillate if pulseless; give magnesium.'}),
   postopbleed:P({muff:0.55, s1:1.1, txt:'Fast and increasingly muffled sounds as blood collects around the heart. Falling drain output with rising CVP and falling BP means the drains are clotted: tamponade.'}),
   postopaf:P({rub:0.5, txt:'Irregular rhythm plus a soft pericardial rub: normal after the pericardium was opened at surgery.'}),
@@ -118,8 +118,8 @@ export const PROF = {
   hypok:P({txt:'Normal sounds interrupted by early ectopic beats with soft S1 and S2.'}),
   rupture:P({muff:0.7, txt:'Sudden muffled sounds as blood fills the pericardium, then electromechanical dissociation (PEA).'}),
   tca:P({s1:1.1, txt:'Fast sounds; the problem is the wide QRS and the sodium channel block.'}),
-  wellens:P({txt:'Usually a normal examination: the patient is pain-free and the LV is working. That is why Wellens is so easy to miss. The diagnosis is on the ECG.'}),
-  dewinter:P({s1:0.75, s4:0.7, txt:'S4 gallop and a soft S1 from the ischemic anterior wall, exactly as in an anterior STEMI, even though the ECG shows no classic ST elevation.'}),
+  wellens:P({txt:'Usually a normal examination: the patient is pain-free and the LV is working. That is why Wellens is so easy to miss. The diagnosis is on the EKG.'}),
+  dewinter:P({s1:0.75, s4:0.7, txt:'S4 gallop and a soft S1 from the ischemic anterior wall, exactly as in an anterior STEMI, even though the EKG shows no classic ST elevation.'}),
   aivr:P({s4:0.3, txt:'Regular sounds with an S1 that varies: sinus P waves drift in and out of step with the ventricular focus, so the mitral valve is sometimes wide open when the ventricle contracts (loud S1).'}),
   mat:P({muff:0.45, p2:1.3, txt:'Irregular, fast and distant sounds: the hyperinflated lungs muffle the heart. Listen at the subxiphoid area in COPD. P2 may be loud from pulmonary hypertension.'}),
   sss:P({txt:'Listen to the pattern: a fast irregular run (AF), then silence for several seconds (the sinus pause), then slow regular beats.'}),
