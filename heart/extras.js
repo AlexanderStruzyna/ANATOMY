@@ -152,6 +152,19 @@ export function build() {
     const far = pick({lad:'FMA3862nsn', lcx:'FMA3895', rca:'FMA3802'}[k], p, 0.4, 1.2); if (far) sm.quaternion.setFromUnitVectors(V(0, 1, 0), far.clone().sub(p).normalize());
     s.add(sm); X.stent[k] = s; tag(s, 'Coronary stent');
   }
+  // blood between the layers of the wall (spontaneous coronary artery dissection): a long smooth swelling down the
+  // middle and lower LAD, not a round clot. Built from points along the LAD itself, so it follows the real vessel.
+  X.wallblood = {};
+  { const pts = []; for (let d = 1.8; d < 7.2; d += 0.55) { const q = pick('FMA3862nsn', lm, d, d + 0.55); if (q) pts.push(q); }
+    if (pts.length >= 4) { const g = group('Blood in the wall lad'), seg = 80, rad = 12;
+      const curve = new THREE.CatmullRomCurve3(pts, false, 'centripetal');
+      const geo = new THREE.TubeGeometry(curve, seg, 0.09, rad, false), pa = geo.attributes.position;
+      for (let i = 0; i < pa.count; i++) { const u = Math.min(1, Math.floor(i / (rad + 1)) / seg), c0 = curve.getPointAt(u);
+        const off = V(pa.getX(i), pa.getY(i), pa.getZ(i)).sub(c0).multiplyScalar(1 + 2.4 * Math.sin(Math.PI * u) ** 1.4);   // fattest in the middle, tapering at both ends
+        const w = c0.clone().add(off); pa.setXYZ(i, w.x, w.y, w.z); }
+      geo.computeVertexNormals();
+      g.add(new THREE.Mesh(geo, clotMat)); X.wallblood.lad = g;
+      tag(g, 'Blood in the wall of the mid and lower LAD'); } }
   // saddle pulmonary embolus at the bifurcation and into both pulmonary arteries
   const peG = group('Pulmonary embolus');
   { const t = tube([V(2.6, 4.5, -2.6), V(1.2, 4.3, -0.8), V(0.2, 4.0, 0.3), V(-1.2, 4.2, -0.2), V(-2.7, 4.1, -1.3), V(-3.7, 3.6, -2.2)], 0.42, clotMat, 60);
@@ -211,6 +224,7 @@ export function showDev(list) {
 export function flashClot(g) { if (g?.userData?.ring) g.userData.t0 = performance.now(); }
 export function showVis(vis) {
   for (const [k, g] of Object.entries(X.clot || {})) g.visible = !!vis.clot?.includes(k) && S.layer.dev;
+  for (const [k, g] of Object.entries(X.wallblood || {})) g.visible = !!vis.wall?.includes(k) && S.layer.dev;
   for (const [k, g] of Object.entries(X.stent || {})) g.visible = !!vis.stent?.includes(k) && S.layer.dev;
   if (X.peSide) for (const k in X.peSide) X.peSide[k].visible = vis.peSide === k && S.layer.dev;
   if (X.pe) { X.pe.visible = (vis.pe || 0) > 0 && S.layer.dev; X.pe.children[0].scale.setScalar(Math.max(0.25, vis.pe || 0)); }

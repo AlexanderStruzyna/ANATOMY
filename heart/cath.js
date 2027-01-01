@@ -46,7 +46,7 @@
   function lesions() {
     const S = H.sim(), id = S.cur?.id || '', vis = S.st?.vis || {}, L = {};
     for (const a of vis.clot || []) if (SITE[a]) L[a] = {type:'occ', sev:1};
-    const M = {wellens:{lad:{type:'sten', sev:0.92}}, dewinter:{lad:{type:'occ', sev:1}}, nstemi:{lcx:{type:'sten', sev:0.85}}, scad:{lad:{type:'scad', sev:0.8}},
+    const M = {wellens:{lad:{type:'sten', sev:0.92}}, dewinter:{lad:{type:'occ', sev:1}}, nstemi:{lcx:{type:'sten', sev:0.85}}, scad:{lad:{type:'scad', sev:0.99, at:0.42}},   // a long smooth taper, 79% narrower, starting in the middle of the LAD
       cocaine:{lad:{type:'spasm', sev:0.85}, rca:{type:'spasm', sev:0.7}}, vsr:{lad:{type:'occ', sev:1, old:true}}, lvaneur:{lad:{type:'occ', sev:1, old:true}}, rupture:{lad:{type:'occ', sev:1}},
       mrpap:{rca:{type:'occ', sev:1}}, pmvt:{lad:{type:'sten', sev:0.95}}, wenck:{rca:{type:'sten', sev:0.9}}, rosc:{lad:{type:'occ', sev:1}}, sgarb:{lad:{type:'occ', sev:1}}, aivr:{}};
     Object.assign(L, M[id] || {});
@@ -120,7 +120,7 @@
     for (const v of list) {
       const les1 = les.L[v.art]; const site = les1 && SITE[v.art];
       // where the lesion is in this vessel's path, as a distance from the ostium
-      let dl = null; if (site) { const sv = list.by[site[0]]; dl = sv.d0 + site[1] * sv.L; }
+      let dl = null; if (site) { const sv = list.by[site[0]]; dl = sv.d0 + (les1.at ?? site[1]) * sv.L; }   // a lesion can name its own place along the vessel
       const step = 0.004; let prev = null, labOk = false;
       for (let s = 0; s <= v.L; s += step) {
         const d = v.d0 + s, q = X(at(v, s)); let w = (v.w[0] + (v.w[1] - v.w[0]) * s / v.L) * k;

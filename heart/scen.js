@@ -598,12 +598,12 @@ export const SCEN = [
  tx:[{label:'Primary PCI of the LAD', set:{st:null, hr:84, vit:{rr:16, hr:84, sbp:118, dbp:72, spo2:97, paop:15, ci:2.6, co:5.3, svr:1200, svo2:67}, vis:{inf:{lad:0.4}, kin:{lad:0.6}, clot:[], stent:['lad']}}, note:'The LAD is open, 5.3 L/min and an index of 2.6; the wide QRS stays, because the cable is still out.'}]},
 
 {id:'scad', g:'Acute coronary syndromes', title:'Spontaneous coronary artery dissection (young woman)', rhythm:'stach', hr:102,
- vit:V({hr:102, sbp:110, dbp:70, spo2:97, paop:14, ci:2.6, svo2:66, rr:18}), st:'lad', lead:'V3', vis:{inf:{lad:0.6}, kin:{lad:0.45}, clot:['lad']}, view:'front',
+ vit:V({hr:102, sbp:110, dbp:70, spo2:97, paop:14, ci:2.6, co:4.5, svo2:66, rr:18}), st:'scadwall', lead:'V3', vis:{inf:{lad:0.6}, kin:{lad:0.45}, wall:['lad']}, view:'front',
  sum:'A 39-year-old woman, 4 weeks after giving birth, has sudden chest pain. A bleed in the wall of the LAD (intramural hematoma) narrows the lumen. No atherosclerosis.',
  find:['ST elevation or depression in the LAD territory; troponin rise', 'Angiogram: long smooth narrowing of the mid to distal LAD (type 2) rather than a plaque', 'Often associated with fibromuscular dysplasia (check renal, carotid and iliac arteries)'],
  mgmt:['Conservative care for stable patients: most dissections heal within weeks', 'Stenting is avoided where possible (it can extend the dissection); reserved for ongoing ischemia or shock', 'Beta-blocker, aspirin; avoid routine thrombolysis'],
  watch:['Risk factors: pregnancy and postpartum, fibromuscular dysplasia, extreme exertion or emotional stress, connective tissue disease', 'Recurrence in about 10 to 30%: avoid future pregnancy discussion, screen for FMD'],
- tx:[{label:'Conservative care (beta-blocker, aspirin)', set:{hr:78, st:null, vit:{rr:14, hr:78, sbp:112, dbp:70, ci:2.8, svo2:70}, vis:{inf:{lad:0.3}, kin:{lad:0.75}, clot:[]}}, note:'Over weeks the intramural hematoma resorbs and flow recovers without a stent.'}]},
+ tx:[{label:'Conservative care (beta-blocker, aspirin)', set:{hr:78, st:null, vit:{rr:14, hr:78, sbp:112, dbp:70, ci:2.8, co:4.9, svr:1270, svo2:70}, vis:{inf:{lad:0.3}, kin:{lad:0.75}, wall:[]}}, note:'The beta-blocker takes the pull off the torn wall: 102 to 78 a minute, 112/70, output 4.9 L/min and an index of 2.8. Over weeks the blood in the wall is taken away and the channel opens again, without a stent.'}]},
 
 {id:'tavrchb', g:'Cardiac surgery and devices', title:'Complete heart block after TAVR', rhythm:'chb', hr:36,
  vit:V({hr:36, sbp:84, dbp:48, cvp:10, ci:1.7, svo2:55}), lead:'II', mods:{prate:88}, vis:{}, view:'front', show:{cond:true}, dev:['tavr'],

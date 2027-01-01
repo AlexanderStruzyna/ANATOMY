@@ -1890,15 +1890,15 @@ warn: A normal first troponin does not clear a young woman with this pain, becau
 - You send her to the maternity clinic, because she has just given birth || They would have to send her back. The heart comes first, and the clinic can be called at the same time.
 
 # Blood in the wall
-## A tiny vessel bleeds into the wall | vascular/athero/0=A healthy wall
+## A tiny vessel bleeds into the wall | heart/splitwall/0=Three coats
 The wall of a heart artery has three coats: a thin lining that touches the blood, a layer of muscle in the middle, and a firm outer coat. In your patient there is no fat in this wall and no plaque. And yet blood has found its way between the coats.
 How it gets there has been argued about for years, and both answers seem to be true. In some people the lining tears, and blood is pressed in from the channel. In others the lining is whole, and one of the tiny vessels that supply the wall itself has burst inside it [scadaha18].
 
-## The blood splits the coats apart | g1p=Blood in the wall
+## The blood splits the coats apart | heart/splitwall/1=Blood in the wall
 Blood in a wall cannot flow away. With every beat a little more is pushed in, and it does what water does behind wallpaper: it lifts one layer off the other and creeps along between them. So the damage is long. It follows the artery for several centimeters, while a plaque sits in one place.
 This is called a dissection, which means "cut apart". It happened by itself, without an injury and without a catheter, and so the whole name is spontaneous coronary artery dissection (SCAD).
 
-## The channel is pressed flat | g5p=Her angiogram
+## The channel is pressed flat | heart/splitwall/2=The channel is flat
 The outer coat is firm and hardly gives way. The soft inner coats do, and they bulge inward, into the channel where the blood should flow. From the middle of the front artery (LAD) down to the tip of the heart, the channel is now only a thin line.
 Nothing is blocked by a clot here. The artery is squeezed from within its own wall, like a garden hose on which somebody is standing. In a study of 156 people with this illness about 79% of the width was lost in the middle case [scadheal19].
 
@@ -1908,7 +1908,7 @@ From here on everything is as in any other heart attack. What is different is th
 
 >> Put the way from the wall to the heart attack in order | From the wall to the muscle | g6=Her heart, 3D
 
-## A plaque or a split wall? | vascular/plaque-rupture/1=A cracked plaque (example)
+## A plaque or a split wall? | g5p=Her angiogram
 You cannot hear the difference, and the EKG does not show it. So she is taken to the catheter room like everybody with a raised line. Only there, when the dye runs through her arteries, does the picture tell you what it is.
 table: What you look at | Cracked plaque | Split wall
 row: The patient | Mostly over 60, with years of smoking, high cholesterol or diabetes | Nine of ten are women, about 50 years old [scadcan19]
@@ -1974,7 +1974,7 @@ trap: She is a physician assistant in an emergency room, so she will offer you a
 - "It is a routine for everybody after a heart attack" || After a cracked plaque nobody takes these pictures. They belong to her own illness.
 
 # Hands off
-## Why a stent can make it worse | c:sheath/2=The way of a catheter
+## Why a stent can make it worse | heart/splitwall/3=What a stent would do
 In almost every heart attack the rule is to open the artery as fast as possible. In hers the same reflex can do harm, and it is worth understanding why.
 First the wire has to find the right way. There are two channels now, the true one and the space in the wall, and the wire may slip into the false one. Then the stent opens and presses on the blood in the wall. Blood cannot be pressed together, so it runs upward and downward like toothpaste in a tube, and the split becomes longer.
 num: 53 of 100 | attempts to open such an artery failed at one large hospital | At another one it was 36 of 100 | scadaha18
@@ -2009,13 +2009,13 @@ num: 1 of 6 | people treated without a stent became clearly worse in the first t
 This is why she stays for three to five days on a monitor, longer than many people with a stent.
 how: Ask her at every visit whether the pain has come back, and take an EKG each time she says yes, also at night ; Keep her systolic pressure below 130 mmHg, because pressure is what drives blood into the wall ; Prevent pushing and straining, with something for her bowels and something against the nausea ; Bring the baby to her, or bring her a pump, because full and aching breasts are a strain too ; Before she goes home, walk with her along the corridor and up the stairs, and look at the monitor
 
-## The wall heals by itself | g3=Her four chambers
+## The wall heals by itself | heart/splitwall/4=The wall heals
 Blood in a wall is not lost for good. The body clears it away as it clears a bruise under the skin. The coats lie down on each other again, and the channel opens.
 num: 95 of 100 | split arteries had healed when somebody looked again after 30 days or more | 160 arteries without any stent | scadheal19
 num: 79% to 26% | the narrow part went from this to this in the middle case | The second look came after about five months | scadheal19
 That is what a stent can never do: give her back an artery without metal in it. It is also the best sentence you can say to her in the first night.
 
-## The brake on the pull | g6p=The beta blocker
+## The brake on the pull | heart/splitwall/5=A softer pull
 With every beat the blood pushes against the wall, and at the beginning of the beat the push is hardest. A beta blocker makes the heart beat more slowly and start each beat more softly, so the torn place is pulled less often and less hard.
 table: What you measure | In the night | With the tablet
 row: Pulse | 102 | 78 a minute

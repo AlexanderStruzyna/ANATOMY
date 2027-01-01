@@ -158,6 +158,6 @@ window.CASE_LESSONS={"heart:holiday":{"v":"1m0fgz4","mins":18},
 "heart:wellens":{"v":"1bw5gkb","mins":19},
 "heart:dewinter":{"v":"1a0jzzl","mins":21},
 "heart:sgarb":{"v":"sqxwzq","mins":21},
-"heart:scad":{"v":"1tbwrpd","mins":21},
+"heart:scad":{"v":"180w8nv","mins":21},
 "heart:vsr":{"v":"yr9vrp","mins":21},
 "heart:rupture":{"v":"1s3homh","mins":20}};
