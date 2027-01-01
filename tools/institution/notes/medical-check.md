@@ -56,7 +56,7 @@ no source was found or read, and places where the simulator and the text could d
   The step picture with his four chambers counts with an average body (3.4 liters a minute) and is left out, because 1.9 L/min for each square meter would be more in a man of his size.
 - Pictures of lungs, kidney hormones, a thyroid, a clot, early beats and a calf vein belong to other people. The pages say so where numbers or findings could be mistaken for his.
 
-## heart:jet
+## heart:jet (pull request 619)
 
 - No cited source for: the usual ranges of a baby (cardiac index 3 to 5, lactate under 2, color back within two seconds), "a small, stiff ventricle cannot push out more with each beat",
   the liver as a sponge, how to record from the atrial wire, the warning about bare wires, the clues of the look-alikes, calcium through a large vein and never together with bicarbonate or phosphate,
@@ -74,3 +74,18 @@ no source was found or read, and places where the simulator and the text could d
 - The picture of amiodarone at the leaking gates follows a study of the sinus node of rabbits (PubMed 17875953, read by the animations thread).
 - That the ECMO tubes of a baby go in at the neck or at the heart has no cited source.
 - Wires, breastbone, central line, ECMO and the example strips belong to other, mostly grown-up patients. The pages say so where it matters.
+
+## heart:pmt
+
+- No cited source for: the usual ranges in the table, "a heart that leads itself is never perfectly even", the four jobs of the box as a table, the magnet rate of 85 to 100 with a full battery (simulator)
+  and the lower rate with an old one, how to lay the magnet, a signal in the T wave as a small risk, Valsalva for 10 to 15 seconds, the clues of the look-alikes, how the specialist measures the way up,
+  the table of sparks and what helps (the list of sparks itself comes from the review of 2015), the advice for home (no driving, 911, calling the clinic) and the other ear for the phone.
+- "32 of 100 with a partial block" stands in the introduction of a case report from 2021, "0.24 seconds on average" in the introduction of the study of 2026. I did not read the original studies.
+- His way up of 0.21 seconds is how the simulator draws his strip. The wait of 0.16 seconds and the new PVARP of 0.28 seconds are examples (the pages say so).
+- The woman with the slow loop, the man with the car crash, the man on the stairs and the man with the weak heart are single case reports.
+- "The loop was probably the reason for the crash" is the opinion of the authors of the report.
+- The bench test with five makers: 4 of 5 boxes ended a loop with a way up of 0.45 seconds and 1 of 5 with 0.55 seconds, some only after their settings had been changed.
+- Adenosine for this loop rests on one woman with a transplanted heart, who may be more sensitive to it. Adenosine for this use is outside the US label of an emergency medicine for SVT.
+- The advice of six inches between a phone and the device was read through a web search only.
+- That his program against loops was switched off before is my reading of the simulator's treatment ("turn on PMT detection").
+- Pressures, cardiac index and SvO2 after the magnet and after the new settings come from the simulator.

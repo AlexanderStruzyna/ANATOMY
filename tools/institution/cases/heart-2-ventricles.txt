@@ -5719,3 +5719,284 @@ This is how you could tell it to the team that comes next.
 - Amiodarone needs time. Too fast, and the pressure falls.
 - Pacing the atria a little faster than the spot puts both parts of the heart in step again.
 - It ends within days. The visits for her repaired heart go on for life.
+
+=== heart:pmt | 34
+# Exactly 130
+@patient
+
+## The same number every time | g6=His heart at 130
+Think of your own pulse. While you sit and read, it may be 72, then 76, then 70. A heart that leads itself is never perfectly even. It listens to each breath, to a thought, to a step.
+His cuff shows 130. A few minutes later it shows 130 again, and then 130 once more. No sinus node works like this. And there is a second clue. In the settings of his pacemaker stands a number that he has never heard of: <b>upper rate limit 130</b>. Above this rate the device never drives his heart.
+A pulse that sits exactly on the limit of a machine points to the machine.
+sum: Time from beat to beat | 60 seconds ÷ 130 = 0.46 seconds | It stays the same from beat to beat, within a hair
+sum: What his pulse would be without the loop | The simulator sets the device to 70 | So his heart now beats nearly twice as often as it should
+tip: When somebody with a pacemaker comes with a fast pulse, ask for the device card first. It names the maker, the mode and the upper limit.
+
+## What sits under his collarbone | x:dev/ppm=The box;x:ekg/ddd-lad=Four jobs
+Five years ago the signals between his atria and his ventricles began to fail from time to time. This is called atrioventricular (AV) block. Since then a small box under his collarbone has filled the gaps. Two wires lead from it through a vein into his heart. One ends in the right atrium, the other in the right ventricle.
+The first picture shows the box and its wires. The second one shows a pacemaker of this kind at work in another patient: a signal above, a wait, a signal below. The box has four jobs, and it does them in the same order with every beat.
+table: Job | What the box does | Why
+row: 1. Listen above | The upper wire waits for a P wave | If his own sinus node works, it should lead
+row: 2. Help above | No P wave in time? Then it gives the atrium a signal | The atria should never stand still
+row: 3. Wait | It lets a short time pass, like the AV node | The atria need this time to fill the ventricles
+row: 4. Help below | No beat of the ventricles in time? Then it gives them a signal | This is the gap that the box was made for
+The short name of this way of working is <b>DDD</b>. It means: both chambers are paced, both are listened to, and the box can answer in both ways. Following each P wave with a beat below is called <b>tracking</b>. It is a great help on every other day. Today it is the trap.
+num: 11 of 20 | people of 75 and older with AV block liked this way of pacing best | In this trial nobody knew which setting was on. With DDD they had fewer complaints than with pacing of the ventricle alone | ddd95
+
+## What the numbers say | g2p=The four chambers
+He is not breathless, but he "cannot stand the thumping". Is he in danger? Look at the numbers of his heart.
+table: Number | In him now | What it tells
+row: Mean arterial pressure (MAP) | 80 mmHg | Enough for the brain and the kidneys
+row: Central venous pressure (CVP) | 10 mmHg. Usual: 2 to 6 | Blood waits in front of the right heart
+row: Pulmonary artery occlusion pressure (PAOP) | 15 mmHg. Usual: 6 to 12 | And also in front of the left heart
+row: Cardiac index (CI) | 2.4 L/min for each square meter. Usual: 2.5 to 4 | A little less than he needs
+row: Mixed venous oxygen saturation (SvO2) | 63%. Usual: 65 to 75% | His body takes a little more oxygen out of each round
+sum: His mean arterial pressure | 68 + (104 − 68) ÷ 3 = 80 mmHg | The diastolic pressure counts double, because it lasts longer
+sum: The blood that one beat moves | 2.4 L ÷ 130 = 18 mL for each square meter | Remember the 18. Without the loop it will be 41
+So he has time, and you can look calmly. Another person may not have it. A 78-year-old man with a weak left ventricle fell from a normal pressure to a mean of under 50 mmHg as soon as the same kind of loop started, at about 135 beats a minute. The loop was probably the reason why he had lost control of his car [pmtcrash26].
+why: The rhythm is nearly the same in both. The difference is the muscle behind it. A strong ventricle can make up for short pauses, a weak one cannot.
+
+## The veins of his neck beat along | g2=Two pairs of doors
+Look at his neck while he sits. With every single beat a wave jumps up in the vein.
+In a normal beat the atria squeeze first, and the valves to the ventricles are open. In him it is the other way round. The ventricles squeeze first and shut these valves. A moment later the atria squeeze against the closed doors. The blood has only one way left, back up into the veins.
+These are cannon waves. If they come with <b>every</b> beat, the atria and the ventricles are tied together in the wrong order. If they come only now and then, both work without a link.
+This is also what he means with the thumping. It hits his neck and his throat 130 times a minute.
+The lost help from the atria costs blood, too. The ventricles get no last push before they squeeze.
+
+? Two women have a pulse of about 130. The first shows 124, then 133, then 128. The second has a two-chamber pacemaker and shows 130, 130 and 130 again. What does this difference tell you? | Exactly 130 | g5=A heart, cut across
++ The second pulse sits on a fixed limit, so ask about the device || A sinus node changes its rate all the time. A number that never moves fits a setting, and the device card shows whether it is the upper limit.
+- The second woman is healthier, because her pulse is steadier || A healthy pulse is a little uneven. A steady number at this height is a clue, and not a good sign.
+- The first woman has atrial fibrillation || A sinus rhythm, too, changes by some beats from one reading to the next. This alone proves no rhythm.
+- The cuff of the second woman must be broken || A broken cuff would hardly show the same number three times. First feel the pulse and look at an EKG.
+
+# An endless loop
+## One beat too early | g3p=One early beat
+The memory of his pacemaker knows when it began: at 10:42. One extra beat came out of the muscle of a ventricle, too early and from the wrong place. This is a <b>premature ventricular contraction (PVC)</b>. Most people of his age have some of them each day and never notice.
+He was reaching for a jar at that moment, and it is easy to blame the arm. The record names the early beat and nothing else.
+What is special about this beat? A normal beat starts at the top. When it arrives below, the atria have just worked and are still asleep. Nothing can go back up. The early beat starts at the bottom, and nobody has worked above for a while. The atria are awake. In the picture you see it on three rows. The first line climbs from the ventricles up to the atria. All others run down.
+
+## The beat climbs up the wrong way | g1=The way back up
+His AV node is ill. From top to bottom it lets some beats fall. So how can a beat climb up through it?
+Because a road can be closed in one direction and open in the other. In some people the two directions run through different fibers, and only one of them is ill.
+num: 5 of 42 | people with a complete AV block still had a way back up | Tested in a pacemaker clinic. Older and larger studies found about 14 of 100 | pmtback19
+num: 32 of 100 | people had a way back when the block was only partial | His block comes and goes. So this number is closer to him | pmtweak21
+num: 0.24 seconds | is what a wave needs on average for the way up | Between 0.11 and 0.38 seconds in different people | pmtfive26
+In him the way is open. The wave of the early beat climbs up, reaches the atria and makes them squeeze, from bottom to top.
+watch: This way back is not always the same. Under a medicine that acts like epinephrine 134 of 319 people suddenly had a way back, although a quiet test had found none [pmtdrug06].
+
+## The box sees a P wave | g1p=What the wire reports
+Now the box comes in. The tip of its upper wire sits in the atrium and notices: something has squeezed here. It cannot see where the wave came from. For the box a P wave is a P wave.
+So it does what it was made for. It thinks that the sinus node has given an order, waits for a short moment, and paces the ventricle. That is a real, strong beat. And because the way back is still open, this beat climbs up as well.
+You see: nobody has made a mistake. The heart does what hearts do, and the box follows its rules. Only together they make a circle.
+
+## Round and round | g4p=Lap by lap
+Follow one lap with your finger, in the text and in the picture. The box paces the ventricle. The wave climbs through the AV node. The atria squeeze. The upper wire reports a P wave. The box waits. The box paces the ventricle.
+One half of the circle is living tissue, the other half is wire and battery. This is why the rhythm is called <b>pacemaker-mediated tachycardia (PMT)</b>, or <b>endless loop tachycardia</b>.
+sum: One lap | 60 ÷ 130 = 0.46 seconds | From one beat of the ventricles to the next
+sum: The way up | 0.21 seconds | This is the gap between his QRS and the P wave behind it, as the simulator draws it. It is close to the average from studies
+sum: The wait of the box | 0.46 − 0.21 = 0.25 seconds | Then the next beat of the ventricles is due
+The loop has no reason to stop. It needs no illness, no fever and no weak muscle. It only needs a way up, and a box that believes every P wave.
+
+## The brake holds it at 130 | g6p=Exactly on the limit
+Without a limit the loop would run even faster. But the makers have built in a brake. The box may follow P waves only up to a certain rate. In him it is 130. The picture measures it: 0.46 or 0.47 seconds, beat after beat. If a P wave comes too early for that, the box makes it wait. So the lap gets stretched until it fits the limit, and the pulse sits exactly on it.
+sum: The wait as it was set, for example | 0.16 seconds | A usual number. His own is not in his story
+sum: A lap without the brake | 0.21 + 0.16 = 0.37 seconds, so 60 ÷ 0.37 = 162 beats a minute | This is how fast it would run
+sum: What the brake adds | 0.25 − 0.16 = 0.09 seconds in each lap | Then the pulse is 130, and not a beat more
+In one man with a complete AV block the way back was so good that the loop followed every limit that the doctors tried, from 120 up to 170 beats a minute [pmthigh07].
+And if the way up is very slow? Then the lap takes longer than the limit asks for, and the loop runs <b>below</b> it. You will meet such a woman on a later page.
+
+>> Put the first second of his loop in the right order | An endless loop | g7=A heart, cut open
+
+# Loop or not?
+## What the team finds | g4=From behind;g7=Cut open
+find: The rate | 130, perfectly regular, the same in each reading | It sits exactly on the upper limit of his device. This is the first hint, and a home cuff was enough for it.
+find: The QRS complexes | Wide, and a thin sharp line stands before each one | The line is the signal of the pacemaker. The beat starts at the tip of the lower wire and spreads through the muscle, so it is wide.
+find: The P waves | Small and upside down, right behind each QRS in leads II, III and aVF | The wave runs from the bottom of the atria to the top. It has come up from below.
+find: The veins of the neck | A wave with every beat | The atria squeeze against closed valves.
+find: The pocket under the collarbone | Flat, not red, not warm, not painful | No sign of an infection. If a wire had come loose or were infected, you would look for it here and on an X-ray.
+find: Blood tests | Potassium 4.4 mEq/L, troponin I 11 ng/L, hemoglobin 13.9 g/dL | No salt problem that brings extra beats, no fresh damage of the muscle, no loss of blood.
+find: The memory of the device | The loop began at 10:42 with one early beat of a ventricle | The box writes down what it sees. This is the best witness in the room.
+
+## Reading the strip | x:leads/pmt-II-III-aVF=His 12 leads
+Take lead II in the picture, one of the orange boxes, and go step by step.
+how: Look for the thin sharp line before each QRS. If it is there, the box makes the beats ; Measure from one line to the next. In him it is 0.46 seconds, a little more than two large boxes ; Compare several of these gaps. If all are the same, note it down ; Look right behind the QRS, at the beginning of the T wave. Is there a small notch that points down? ; Now look in front of the line. A normal P wave would stand there, upright. It is missing
+You are looking for two things: thin sharp lines, and a P wave in the wrong place. The P wave is easy to overlook, because it often hides in the T wave. An old strip from a quiet day helps: whatever is new today is the P wave.
+tip: Some modern devices give such weak signals that the line can hardly be seen. Turn on the marking of pacemaker signals on the monitor.
+warn: A wide, fast rhythm without these lines is not his pacemaker. Then think of ventricular tachycardia first.
+
+@alike A pacemaker, and a fast wide rhythm. Who leads? | x:leads/pmt-V1-V6=His EKG
+dx: The loop (pacemaker-mediated tachycardia) | A fixed rate, on the upper limit or below it. An upside-down P wave behind each QRS | One half of the circle is the wire
+dx: ! A sinus node that has a reason to hurry | An upright P wave in front of each signal. The rate goes up and down by some beats. Fever, bleeding, pain | The box follows honestly
+dx: ! Atrial flutter or atrial fibrillation, passed on by the box | Many small waves between the beats. They run on when a magnet slows the box | The box takes the waves for orders
+dx: ! Ventricular tachycardia | No sharp line in front of the QRS. The QRS looks different from the paced beats | The muscle of the ventricle leads
+dx: Noise from a broken wire or a tense muscle | The rate jumps around. It changes when the arm moves or the pocket is pressed | The upper wire hears something that is no beat
+settle: The sharp lines are there, the rate never moves, and each QRS drags an upside-down P wave behind it. The memory shows the early beat at the start.
+trap: Treating the number 130 as a sinus rhythm because "he is nervous". First ask whether the number can move at all.
+
+## The same loop, but slower | x:ekg/vpace-heart=Another paced heart
+A 62-year-old woman came to a hospital with a pressure of 82/58 mmHg. The picture shows a paced heart like hers. She was sleepy, she had water in her lungs, and later a fever of 101.5 °F. The team treated her for a blood infection, with antibiotics and norepinephrine. Her pulse stood at 110 to 112. Everybody thought: this is her sinus node, she is so sick.
+Her pacemaker had an upper limit of 130. So nobody thought of a loop [pmtsep26].
+sum: Her way up | 0.36 seconds | Much slower than the average
+sum: The wait of her box | 0.19 seconds | This was its normal setting
+sum: Her lap | 0.36 + 0.19 = 0.55 seconds, so 60 ÷ 0.55 = 109 beats a minute | Slower than the limit, and just as endless
+One thing did not fit. In a blood infection the pulse moves: with fluid, with sleep, with each change of the drip. Hers did not move for hours. After the settings of the box were changed, the pressure rose at once, and the norepinephrine could be stopped within 12 hours. No germ was ever found.
+Her own box had not sounded the alarm. Its alarm counts only when the way up takes less than 0.35 seconds. Hers took 0.36.
+
+## Even the memory can be wrong | x:ekg/ddd-heart=A box that follows
+Many boxes have a program that looks for such loops, ends them and writes "PMT" into the memory. Can you believe this word?
+num: 784 | notes with the word "PMT", in 118 people with a device of one maker, were read again by experts | In people with a permanent AV block 66 of 100 notes were wrong. Most of the time it was a healthy sinus node that was fast for a while | pmtrec16
+Why does this happen? When somebody climbs stairs, the P waves come at the upper limit as well, and the box follows. For the program both look alike. The picture shows such an honest box in another patient, here at rest: it follows its orders, and nothing circles.
+So do not read only the word. Look at the first beats of the record. A loop has a beginning: an early beat, a missed beat, a pause. A sinus node on the stairs has none, it climbs.
+num: 20 of 4,520 | checks in one clinic showed a long, true loop | So it is rare. In two of these people, with a weak ventricle, it made the heart failure worse | pmtseries24
+
+? An 81-year-old woman with a two-chamber pacemaker has a pulse of 118 and a temperature of 102.6 °F. There is an upright P wave in front of each signal. After fluid her pulse falls to 112 and later to 104. What is this? | Loop or not? | g2=A heart, cut open
++ Her own sinus node is fast, and the box follows it || The P waves come from above, and the rate moves with the treatment. The box only passes the order on, so the fever and its cause need the attention.
+- An endless loop, because she has a pacemaker || In a loop the P wave stands behind the beat and points down, and the rate stays the same whatever you do.
+- Ventricular tachycardia, because the beats are wide || A paced beat is always wide. In front of each one stands a P wave and a signal.
+- A broken wire || Noise from a wire makes the beats jump around. Here the rate falls slowly while she gets better.
+
+? A 70-year-old man in intensive care has a pacemaker with an upper limit of 130. For six hours his pulse has been exactly 108, although he got fluid, sleep medicine and norepinephrine in changing doses. What is the best next step? | Loop or not? | g3=A heart with two wires
++ Have the pacemaker checked now || A rate that nothing can move is suspicious, also below the limit. A slow way up makes a slow loop, and only the settings of the box can end it for good.
+- Nothing, because a loop always runs at the upper limit || It does so only when the lap is short enough. With a slow way up it runs below the limit.
+- More fluid until the pulse falls || Six hours of treatment have not moved it by one beat. More of the same will not tell you why.
+- A beta blocker, to slow his sinus node || Nobody has shown that his sinus node leads. The medicine would lower his pressure further.
+
+# The magnet
+## What a magnet does to the box | g7p=A magnet on the box
+Inside the pacemaker sits a small sensor for magnets. When a strong magnet lies on the skin above it, the box changes its way of working. It stops listening to the heart, above and below. It only paces, at a fixed rate, whatever the heart does.
+Now go back to the circle. It lives from one thing: the upper wire reports each P wave. A box that no longer listens gets no reports. The next backward P wave comes, and nobody answers. The circle is broken within one beat.
+table: Number | In the loop | With the magnet
+row: Pulse | 130 | 85
+row: Blood pressure | 104/68 mmHg | 122/72 mmHg
+row: Central venous pressure (CVP) | 10 mmHg | 7 mmHg
+row: Cardiac index | 2.4 | 2.8
+row: Mixed venous oxygen saturation (SvO2) | 63% | 70%
+sum: The blood that one beat moves | 2.8 L ÷ 85 = 33 mL for each square meter | It was 18 in the loop. The order of atria and ventricles is right again, and the pause is longer
+Where does the 85 come from? Each maker has chosen a rate of its own. With a full battery it lies between 85 and 100. With an old battery it is lower, so the magnet tells you something about the battery as well.
+
+## How to do it | g4=The box, seen from behind
+Each emergency room has such a magnet. It looks like a thick ring or a small bar. You need no order from a specialist to fetch it, but tell the team before you use it.
+how: Record an EKG with 12 leads first. Later nobody can see the loop again ; Print a strip while you go on. It has to show the moment when the loop breaks ; Explain it to him: "Your heart will slow down in a moment. It does not hurt" ; Feel for the edges of the box under his collarbone ; Lay the magnet flat on top of it ; Look at the strip: signals at a fixed rate, no loop ; Tape the magnet on if you need it for longer
+num: 1.5 minutes | is how long the pacemakers of one maker did not answer to a magnet after somebody had read them out | Tested in 2025 on 8 pacemakers and 15 defibrillators on a bench. If nothing happens, the magnet is not broken. Wait and try again | magtime25
+warn: While the magnet lies there, the box also ignores his own beats. A signal can then fall into a T wave. This rarely does harm, but the pads of a defibrillator should be within reach.
+
+## And when you take it away? | x:ekg/flutv-hide=Small waves in between
+The loop is over, and the box listens again. In most people it stays quiet until the next early beat. But taking the magnet away can itself start a new loop, because for a moment the atria and the ventricles are out of step [pmtmakers15].
+So the magnet is a first aid, and no repair. Until the settings have been changed, he stays on a monitor.
+The magnet also helps to find out who leads. While it lies there, the strip shows what the atria do by themselves. In the picture you see small waves between the beats, in another patient with atrial flutter and without a pacemaker.
+table: Under the magnet you see | Then | After you take it away
+row: Quiet, normal P waves | It was probably a loop | Often quiet, until the next early beat
+row: Many small, fast waves | Atrial flutter or fibrillation, and the box followed it | Fast again at once
+row: P waves at 115 or 120 | A sinus node with a reason to hurry | Fast again at once
+These are hints. In the woman with the slow loop the fast rhythm came back at once, too, because her loop restarted each time [pmtsep26]. The proof is in the memory of the box.
+
+## No magnet at hand | g8=The AV node, the way up
+The circle has a second weak point: the way up through the AV node. If this way is closed for one single lap, the loop is over.
+- <b>Pressing like on the toilet (Valsalva maneuver).</b> It wakes up the vagus nerve, and this nerve slows the AV node. It costs nothing, and he can do it while you look for the magnet.
+- <b>Adenosine.</b> It closes the AV node for a few seconds. In a 30-year-old woman with a transplanted heart 6 mg ended such a loop at 126 beats a minute within 20 seconds [pmtaden94].
+Adenosine needs a warning first: for some seconds he will feel tightness, heat and fear. His box protects him from a long pause, because it paces as soon as nothing comes.
+err: A shock for this rhythm | It hurts, it can damage the box and the wires, and the next early beat starts the loop again | A magnet, and then new settings. A shock is only for a person without a pulse or in deep shock, if the magnet does not help
+err: Amiodarone or a beta blocker as the first step | They work slowly, and they can lengthen the way up. In one man this kept his loop alive [pmtweak21] | Break the loop at the box first
+
+? A 66-year-old man has a defibrillator (ICD) that also paces his heart. He is in an endless loop at 125 beats a minute. Somebody lays a magnet on the device. What will happen? | The magnet | g5=A heart, cut across
++ The loop goes on, and his shocks are off || In a defibrillator the magnet only turns off the search for dangerous rhythms. The pacing does not change, so he needs a programmer and a monitor.
+- The loop ends at once, as in every other device || This is true for a pacemaker. In a defibrillator the magnet does something else.
+- The device gives him a shock within seconds || The magnet does the opposite. While it lies there, no shock will come.
+- The battery is empty within minutes || A magnet hardly uses the battery. It only changes what the device listens to.
+
+? A 73-year-old woman has a pacemaker and a pulse of 130. Under the magnet it falls to 85, and the strip shows many small teeth between the signals, about 280 a minute. When the magnet is taken away, the pulse is 130 again at once. What leads her heart? | The magnet | g9=A heart, cut open
++ Atrial flutter, passed on by the box || The teeth are flutter waves, and they run on under the magnet. The box only follows them as far as its limit allows. She needs a treatment for the flutter.
+- An endless loop through the AV node || In a loop the atria are driven from below. Under the magnet they would be quiet, and no teeth would run on.
+- A healthy sinus node that is only a little fast || A sinus node does not send 280 waves a minute, not even in a child.
+- A broken magnet || It did its work: the pulse fell to 85. It has shown you what hides behind the beats.
+
+# New settings
+## A moment of deafness | x:ekg/ddd-meas=In the right order again
+A programmer is a small computer with a flat head. The specialist lays the head on the box and can read and change every setting, without a cut and without pain.
+The most important setting for him has a long name: <b>postventricular atrial refractory period (PVARP)</b>. In plain words: after each beat of the ventricles the upper wire is deaf for a moment. Whatever happens in the atrium during this time, the box does not answer.
+You see the idea. If the deaf time is longer than the way up, the backward P wave arrives while nobody listens. The loop cannot begin.
+how: The specialist paces the ventricle a little faster than his own rhythm ; The upper wire shows whether a wave comes up, and after what time ; In him it is 0.21 seconds ; The deaf time is set longer than that, with a margin, for example to 0.28 seconds
+And the woman with the slow loop? Her way up took 0.36 seconds, and her deaf time was 0.225 seconds. The wave arrived long after the wire had begun to listen again. With 0.375 seconds the loop ended at once [pmtsep26].
+The picture shows the right order in another patient at about 70: a signal above, a wait of 0.17 seconds, a signal below. In the simulator he is at 70 beats a minute after this step, with 126/74 mmHg and a cardiac index of 2.9.
+sum: The blood that one beat moves now | 2.9 L ÷ 70 = 41 mL for each square meter | It was 18 in the loop, and 33 with the magnet
+
+## The price: a lower ceiling | x:ekg/avb21-still=Every second beat is lost
+Why not make the deaf time very long, to be safe? Because the box then also misses good P waves.
+In one round there are two times in which the upper wire does not listen: while the box waits, and while it is deaf after the beat. If P waves come faster than these two times together, the box hears only every second one. The picture shows what this looks like in a patient whose AV node does the same.
+sum: He, with the example numbers | 0.16 + 0.28 = 0.44 seconds, so 60 ÷ 0.44 = 136 | This lies above his limit of 130. He loses nothing
+sum: The woman, after the change | 0.18 + 0.375 = 0.555 seconds, so 60 ÷ 0.555 = 108 | Above 108 beats a minute she would lose every second beat. She moves little because of her lungs, so this was accepted
+sum: What it feels like | From 108 the pulse falls to 54 within a moment | On a stair this is like a wall
+A 59-year-old man knew exactly this feeling. When his heart reached 140, single beats were lost, and then every second one. His pulse fell to about 75, and his legs stopped. New settings took the wall away [pmtwall25].
+A 78-year-old man plays tennis and trains taekwondo every day. A deaf time above 0.35 seconds would have held him at 110 beats. For him the team chose another way of working, in which the box no longer follows P waves at all [pmtcrash26].
+So there is no best number for everybody. Ask what he does. A retired barber who likes to walk needs more room than somebody who stays in bed.
+
+## The box watches itself | g4p=What the program looks for
+Almost every modern box has a second lock. It counts the fast beats. If they go on and the way up always takes the same time, the box makes itself deaf for one long moment. The loop breaks.
+In him this program was not switched on. That is the second change today.
+How good is it? On a bench the boxes of five makers met two very slow ways up. Some had to be set for it first.
+table: The way up took | Boxes that ended the loop
+row: 0.45 seconds | 4 of 5
+row: 0.55 seconds | 1 of 5
+So the second lock is good for the usual way up of about a quarter of a second, and weak for the rare slow ones [pmtfive26].
+And it has a price as well. It can take a healthy, fast sinus node for a loop, and then it drops a beat on the stairs [pmtrec16].
+
+## Look for the spark | x:ekg/pvc-lad=Early beats
+A loop needs fuel, and it needs a spark. The settings take away the fuel. The spark was his early beat, like the ones in the picture of another patient. Other sparks are known, too [pmtmakers15].
+table: Spark | What to look for | What helps
+row: An early beat of a ventricle | How many there are in a day | In him: count them, look at potassium and magnesium, ask about coffee and sleep
+row: The upper wire gives a signal, and the atrium does not answer | The strength that the wire needs | More strength. If the wire has moved, a new place
+row: The upper wire does not hear a P wave | The size of the signal | Make it listen better
+row: A long wait after the P wave | Programs that save battery by waiting longer | Switch them off when loops come again
+row: Noise from a muscle or a machine | The memory, while he presses his palms together | Make the wire listen a little less
+A medicine is not needed when the box has been set well. But many people take one for another reason, and then it helps to know what it does to the way up.
+num: 76 of 100 | people had no way up any more, or only a slower one, with a beta blocker, amiodarone or a similar medicine | Tested in 1,332 people. Digoxin, verapamil and diltiazem did not do this. In 39 of 100 the way opened again under a medicine that acts like epinephrine | pmtdrug06
+
+## Phones, magnets and a workshop | g3=Two wires below one box
+He asks: "If a magnet can stop my pacemaker, what about my phone?" A good question. A magnet at home could do the same as the one in the emergency room. It would not stop the box, but it would make it work at a fixed rate until the magnet is gone.
+num: 5 mm | is how near a phone had to come to change the box in half of the tests. For tablets and laptops it was 6.5 mm | Magnets for the kitchen or toys had to touch it. Tested in Japan on 13 devices | pmtkit25
+num: 6 inches | is the distance that the US Food and Drug Administration advises between an implant and a phone or a watch | It also says: do not carry the phone in the pocket over the box | fdamag21
+So he may use everything as before. The phone goes into the other pocket, and he holds it to the other ear. The clippers and scissors of his old shop were never a danger.
+tip: Show him the magnet that ended his loop, and let him hold it. Then he knows how big and strong such a magnet is, and what a thin one on the refrigerator can not do.
+
+## When it comes back | g5p=If it runs for weeks
+He goes home on the same day, with new settings. What should he do if the thumping starts again?
+- <b>Sit down and measure.</b> A pulse of exactly 130, again and again, is the old loop. Any other number means something else.
+- <b>Press like on the toilet for 10 to 15 seconds.</b> If it works, the thumping ends in one beat.
+- <b>Call the pacemaker clinic</b> when it goes on, and tell them the time. The box has written it down.
+- <b>Call 911</b> with chest pain, when he gets short of breath, or when he feels that he will faint.
+- <b>No driving</b> until it has stopped.
+Do not wait for weeks. A 60-year-old man came with a loop at 130 and a heart that pushed out only 25 to 30% of its blood with each beat. A week after the loop was gone he had no complaints any more, and his heart became as strong as before [pmtweak21].
+Most boxes can send their memory from home to the clinic at night. In a study with 6,553 people the link had been lost in 14 of 100 [remote25]. So ask once a year whether his is still working.
+
+? A 71-year-old man had such a loop. Since then his deaf time is 0.40 seconds, although his way up takes only 0.20 seconds. On the stairs his strength leaves him from one moment to the next. The memory shows P waves at 116, and only every second one gets an answer. What is the best next step? | New settings | g8=A heart with two wires
++ Shorten the deaf time a little || Then the box hears the fast P waves again. There is room, because his way up is much shorter. Many boxes can also do it by themselves while he moves.
+- Make the deaf time longer || Then the box would miss P waves at an even lower pulse, and the wall would come sooner.
+- Tell him not to climb stairs any more || The box should fit his life. This can be solved with two taps on the programmer.
+- Give him a beta blocker || His sinus node does the right thing on the stairs. It is the box that does not follow.
+
+? He looks at his chest and asks: "So the thing is broken?" What do you answer? | New settings | g9=A heart, cut open
++ "No. It followed its rules, and now it has better ones" || The box answered to a P wave, as it was built to do. The new settings teach it which P waves it should not believe.
+- "Yes, and you will need a new one before long" || The battery, the wires and the box are in order. The settings were the problem.
+- "No, it was only your nerves that played a trick on you" || The memory shows a loop that began with one early beat. He did not imagine it, and he did not cause it.
+- "Better switch it off, then nothing can happen" || His AV node still drops beats from time to time. Without the box he could faint.
+
+# Remember
+## His case in one minute | g1=Remember the loop
+This is how you could tell it to the pacemaker clinic.
+- <b>Who:</b> a 76-year-old man, retired barber, two-chamber pacemaker for five years because of an AV block that comes and goes. High blood pressure.
+- <b>What happened:</b> since 10:42 a pulse of exactly 130, which is his upper rate limit. A pounding heart, no shortness of breath.
+- <b>What we saw:</b> 104/68 mmHg, paced wide beats, an upside-down P wave behind each one, a wave in the neck veins with every beat.
+- <b>What it is:</b> pacemaker-mediated tachycardia, started by one premature ventricular contraction (PVC).
+- <b>What helped:</b> a magnet. Pulse 85, then 122/72 mmHg.
+- <b>What was changed:</b> a longer PVARP, and the program that finds loops is on. Now 70 a minute and 126/74 mmHg.
+- <b>Still open:</b> how many early beats he has in a day, and whether the new setting is long enough for him and short enough for the stairs.
+
+## What to take with you | g1p=The loop has two halves
+- A pulse that sits exactly on a number is a machine's pulse. Ask for the upper rate limit.
+- The loop has two halves: the way up through the AV node, and the wire. Break one, and it is over.
+- A P wave behind each beat and upside down: the wave has come from below.
+- A magnet makes a pacemaker deaf. In a defibrillator it only switches off the shocks.
+- A slow way up makes a slow loop. A rate that never moves is suspicious, also at 110.
+- The word "PMT" in the memory can be wrong. Look at how it began.
+- The deaf time must be longer than his way up, and short enough for his stairs.
+- The box was not broken. It believed a P wave that it should not have believed.

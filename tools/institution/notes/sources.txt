@@ -987,3 +987,20 @@ wireout07 | Jowett, when to pull pacing wires, 140 children (Cardiol Young 2007)
 parents26 | Sjoberg, ten parents at the monitor (Front Pediatr 2026) | https://pubmed.ncbi.nlm.nih.gov/42344123/
 tofkor26 | Park, 2,798 people after repair of tetralogy in Korea (Eur Heart J Qual Care 2026) | https://pubmed.ncbi.nlm.nih.gov/43094326/
 toflife26 | Warlop, rhythm problems after repair of tetralogy, 640 people (Pediatr Cardiol 2026) | https://pubmed.ncbi.nlm.nih.gov/41746324/
+ddd95 | Hargreaves, which pacing people over 75 prefer, 20 people (Br Heart J 1995) | https://pubmed.ncbi.nlm.nih.gov/7488454/
+pmtcrash26 | Grogg, a pacemaker loop and a car crash (Case Rep Cardiol 2026) | https://pubmed.ncbi.nlm.nih.gov/42205228/
+pmtback19 | Dhir, the way back in 42 people with complete block (J Innov Card Rhythm Manag 2019) | https://pubmed.ncbi.nlm.nih.gov/32477725/
+pmtweak21 | Khese, a weak heart from an endless loop (Indian Pacing Electrophysiol J 2021) | https://pubmed.ncbi.nlm.nih.gov/34348190/
+pmtfive26 | Tsunomori, five pacemakers and a slow way up (J Arrhythm 2026) | https://pubmed.ncbi.nlm.nih.gov/42040641/
+pmthigh07 | Duray, a loop that followed every limit (Europace 2007) | https://pubmed.ncbi.nlm.nih.gov/17526508/
+pmtsep26 | Abrol, a slow loop that looked like a blood infection (JACC Case Rep 2026) | https://pubmed.ncbi.nlm.nih.gov/42828523/
+pmtrec16 | Strik, 784 records with the word PMT (J Electrocardiol 2016) | https://pubmed.ncbi.nlm.nih.gov/27199031/
+pmtseries24 | Bera, 20 long loops in 4,520 checks (Pacing Clin Electrophysiol 2024) | https://pubmed.ncbi.nlm.nih.gov/38971998/
+magtime25 | Kreimer, when a magnet works and when not yet (Diagnostics 2025) | https://pubmed.ncbi.nlm.nih.gov/41374436/
+pmtmakers15 | Monteil, loops and the programs of the makers (Pacing Clin Electrophysiol 2015) | https://pubmed.ncbi.nlm.nih.gov/26403498/
+pmtaden94 | Conti, adenosine ends a loop (Clin Cardiol 1994) | https://pubmed.ncbi.nlm.nih.gov/8149683/
+pmtwall25 | Gupta, "hitting a brick wall" (Oxf Med Case Reports 2025) | https://pubmed.ncbi.nlm.nih.gov/41458279/
+pmtdrug06 | O'Mara, medicines and the way back, 1,332 people (J Interv Card Electrophysiol 2006) | https://pubmed.ncbi.nlm.nih.gov/16680550/
+pmtkit25 | Kamitani, phones, tablets and kitchen magnets near a device (J Arrhythm 2025) | https://pubmed.ncbi.nlm.nih.gov/40599725/
+fdamag21 | US Food and Drug Administration, magnets in phones and watches | https://www.fda.gov/radiation-emitting-products/cell-phones/magnets-cell-phones-and-smart-watches-may-affect-pacemakers-and-other-implanted-medical-devices
+remote25 | Bertini, 6,553 people with a link to the clinic (Heart Rhythm O2 2025) | https://pubmed.ncbi.nlm.nih.gov/40201678/
