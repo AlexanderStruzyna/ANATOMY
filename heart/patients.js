@@ -320,7 +320,7 @@ rupture:{who:'81-year-old woman, retired church organist, day 4 after an anterio
  hx:'Hypertension, first MI, lives with her daughter. On aspirin, clopidogrel and heparin. Older age, female sex, first MI and late presentation all raise rupture risk.',
  ex:'5 ft 3 in (160 cm), 128 lb (58 kg), BMI 23, body surface 1.61 m². HR 118, BP 70/52, pulsus paradoxus of about 20 mmHg (systolic 70 to 50 with each breath in), raised JVP, quiet heart sounds, gray and agitated. Sudden onset after straining.',
  labs:'Hemoglobin 10.8 g/dL (dropping), lactate 5.4 mmol/L, troponin T 3,800 ng/L.',
- img:'EKG: persistent anterior ST elevation with Q waves, then sinus rhythm slowing to PEA. Echo: pericardial effusion with clot (hemopericardium), RV diastolic collapse, thinned akinetic anterior wall. Pericardiocentesis buys time only: emergency surgery.'},
+ img:'EKG: persistent anterior ST elevation, 2 to 3 mm on day four, with Q waves, then sinus rhythm slowing to PEA. Echo: pericardial effusion with clot (hemopericardium), RV diastolic collapse, thinned akinetic anterior wall. Pericardiocentesis buys time only: emergency surgery.'},
 tca:{who:'28-year-old man, graduate student, intentional overdose',
  story:'Found by his roommate drowsy and confused with an empty bottle of his amitriptyline (prescribed for chronic pain). Had a seizure in the ambulance.',
  hx:'Chronic pain after a car crash, depression. Amitriptyline 75 mg at night (about 30 tablets missing, 2.25 g). Takes no other medicines.',

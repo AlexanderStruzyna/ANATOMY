@@ -57,6 +57,7 @@ const W_RVP = nrm([0.35, 0.75, -0.6]), W_BIV = nrm([-0.6, 0.35, 0.6]), W_VT = nr
 // ST vectors: injury current points toward the injured wall, so leads facing it show elevation and opposite leads depression
 export const ST_SETS = {
   lad:{v:nrm([0.35, 0.42, 0.92]), m:0.35, name:'anterior (proximal LAD)'},
+  ladday4:{v:nrm([0.35, 0.42, 0.92]), m:0.1, name:'anterior, four days old: only a few millimeters are left'},   // a front wall that died days ago still lifts the line a little, nothing like the first day
   rca:{v:nrm([-0.28, -0.95, 0.15]), m:0.3, name:'inferior (RCA)'},
   lcx:{v:nrm([0.85, 0.05, -0.55]), m:0.26, name:'lateral and posterior (circumflex)'},
   lbmi:{v:nrm([0.97, 0.12, 0.1]), m:0.46, name:'anterior and lateral, on top of a left bundle branch block'},   // strong enough to lift the ST segment in leads where the block pulls it down (I, aVL, V5, V6)

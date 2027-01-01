@@ -1,11 +1,11 @@
 import {THREE, S, U, LAYERS, VIEWS, init, tick, setView, flyTo, setCut, moveCut, applyVis, pickAt, get, setAorticOpen, mitralShape, stopFly, aimLight, warm, defaultDist, project, setShift, skipNextRender} from './core.js?v=1041';
 import * as LES from './lesion3d.js?v=1041';
 import * as __C from './core.js?v=1041'; window.__simC = __C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
-import {Engine, Monitor, Live12, RHYTHMS, LEADS, ST_SETS, draw12, PACED, EXTRA as EKX} from './rhythm.js?v=1050';
-import './ekgrhythms.js?v=1052';   // adds the extra rhythms (bigeminy, bidirectional VT, pre-excited AF and others) that cases use
+import {Engine, Monitor, Live12, RHYTHMS, LEADS, ST_SETS, draw12, PACED, EXTRA as EKX} from './rhythm.js?v=1158';
+import './ekgrhythms.js?v=1158';   // adds the extra rhythms (bigeminy, bidirectional VT, pre-excited AF and others) that cases use
 import {RX, DX} from './explain.js?v=1041';
-import {SCEN, GROUPS} from './scen.js?v=1154';
-import {PT} from './patients.js?v=1156';
+import {SCEN, GROUPS} from './scen.js?v=1158';
+import {PT} from './patients.js?v=1158';
 window.__heartPT = PT;   // patient stories, also read by walkheart.js
 // words the shared case search (casefind.js) also matches: summary, story, findings, diagnosis
 const _cfT = v => typeof v === 'string' ? v : Array.isArray(v) ? v.map(_cfT).join(' ') : v && typeof v === 'object' ? Object.values(v).map(_cfT).join(' ') : '';
@@ -18,9 +18,9 @@ import * as FLOW from './flow.js?v=1041';
 import {MEDS, MED_GROUPS, applyMeds, rhythmEffect} from './meds.js?v=1138';
 import {IMG} from './images.js?v=1041';
 import {STUDY} from './study.js?v=1135';
-import * as L3 from './leads3d.js?v=1050';
+import * as L3 from './leads3d.js?v=1158';
 import {PEARL, together} from './pearls.js?v=1041';
-import {LEADDIR, leadOf} from './rhythm.js?v=1050';
+import {LEADDIR, leadOf} from './rhythm.js?v=1158';
 import {CH, PROC, LEVELS, actName, actInfo} from './challenge.js?v=1138';
 import * as CL from './clot.js?v=1041';
 import * as HS from './sounds.js?v=1041';

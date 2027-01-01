@@ -56,7 +56,7 @@
     myocarditis: [['immune8', {k: 'tcell'}], out(['Week 1', '1 month', '1 year'], ['Many recover fully if supported through the crisis', 'Some are left with a wide, weak heart'], {good: [.15, .85], bad: [.15, .3], gn: 'Recovers', bn: 'Dilated cardiomyopathy', gh: 'Recovered', bh: 'Stays weak'})],
     wenck: [lad('wenck')],
     hypok: [e('normal', 'lowK', K(4.2, 3.2)), e('lowK', 'uK', K(3.2, 2.4))],
-    rupture: [heal('tear', .25, .36), ['pcurve8', {k: 'fast'}]],
+    rupture: [heal('tear', .22, .29), ['pcurve8', {k: 'fast'}]],
     tca: [level([[0, .03], [.2, .5], [.45, .95], [1, .75]], [[0, 'Pills'], [.5, '3 h'], [1, '6 h']], {zone: .6, hr: 128, weak: .6, say: 'Fast, weak beats'}), e('normal', 'tcaw')],
     wellens: [['plaque8', {from: .5, to: .86, fixed: .6}], e('biph', 'deepT'), ['pump8', {note: 'If it closes: the front wall stops'}]],
     sss: [fib('scar', {l1: 'Scar replaces sinus node cells'}), lad('sss')],
