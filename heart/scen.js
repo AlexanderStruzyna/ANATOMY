@@ -3,7 +3,7 @@ import {SCEN3} from './scen3.js?v=1226';
 import {SCEN4} from './scen4.js?v=1224';
 import {SCEN5} from './scen5.js?v=1224';
 import {SCEN6} from './scen6.js?v=1224';
-import {SCEN7} from './scen7.js?v=1260';
+import {SCEN7} from './scen7.js?v=1263';
 import {deepen} from './scen-deep.js?v=1224';
 // ICU cardiac scenarios. Each sets the rhythm, vital signs and haemodynamics, what happens to the 3D heart,
 // and the key findings, management and pitfalls. Study aid only: check your local protocols and current guidelines.
@@ -423,13 +423,14 @@ export const SCEN = [
  tx:[{label:'BiPAP and high-dose nitroglycerin', set:{rhythm:'nsr', hr:92, vit:{hr:92, sbp:152, dbp:84, spo2:95, cvp:8, pas:38, pad:18, paop:17, ci:2.7, rr:20}, vis:{dil:[0, 0, 0.04, 0]}}, note:'Afterload and preload fall, the LV empties and the lungs dry in minutes.'}]},
 
 {id:'myocarditis', g:'Pericardium, valves and muscle', title:'Fulminant myocarditis', rhythm:'stach', hr:128,
- vit:V({hr:128, sbp:80, dbp:56, spo2:92, cvp:14, pas:40, pad:24, paop:24, ci:1.6, svo2:46, rr:28}), lead:'V4', st:'myoc', mods:{lowVolt:true}, vis:{kin:{lad:0.25, lcx:0.25, rca:0.3}, inf:{lad:0.35, lcx:0.35, rca:0.35}, dil:[0.02, 0.05, 0.04, 0.08]},
+ vit:V({hr:128, sbp:80, dbp:56, spo2:92, cvp:14, pas:40, pad:24, paop:24, ci:1.6, co:3.2, svo2:46, rr:28}), lead:'V4', st:'myoc', mods:{lowVolt:true}, vis:{kin:{lad:0.25, lcx:0.25, rca:0.3}, inf:{lad:0.35, lcx:0.35, rca:0.35}, dil:[0.02, 0.05, 0.04, 0.08]},
  view:'4ch',
  sum:'A young adult a week after a viral illness. Inflammation of the heart muscle (lymphocytes, edema, myocyte necrosis) makes the whole LV weak. The coronary arteries are normal.',
  find:['Chest pain, breathlessness, cardiogenic shock; troponin raised', 'EKG: sinus tachycardia, diffuse ST and T changes, low voltage, blocks or VT', 'Echo: globally weak, often non-dilated, thickened (edematous) walls; MRI shows late gadolinium enhancement'],
  mgmt:['Inotropes (dobutamine or milrinone) and norepinephrine for shock', 'Early mechanical support (Impella, VA-ECMO) at a transplant center if it worsens: many recover fully', 'Endomyocardial biopsy for giant cell or eosinophilic myocarditis (steroids and immunosuppression)', 'Treat arrhythmias; avoid NSAIDs and exercise for 3 to 6 months'],
  watch:['Can progress from talking to arrest in hours', 'Immune checkpoint inhibitor myocarditis: high-dose steroids'],
- tx:[{label:'Inotropes and Impella', set:{mods:{lowVolt:true, invT:true}, st:null, rhythm:'stach', hr:104, dev:['impella'], vit:{spo2:95, pad:18, pas:30, rr:18, hr:104, sbp:96, dbp:62, cvp:10, paop:16, ci:2.4, svo2:62}}, note:'Flow is supported while the inflamed muscle recovers.'}]},
+ tx:[{label:'Inotropes and Impella', set:{mods:{lowVolt:true, invT:true}, st:null, rhythm:'stach', hr:104, dev:['impella'], vit:{spo2:95, pad:18, pas:30, rr:18, hr:104, sbp:96, dbp:62, cvp:10, paop:16, ci:2.4, co:4.8, svo2:62}}, note:'The pump sits across the aortic valve and empties the ventricle for him, so the chamber pressure falls and the inflamed muscle rests. Nothing here treats the virus: the plan is to carry the circulation for a week or two while his own immune system finishes and the muscle repairs itself.'},
+     {label:'Ten days later: pump out', set:{mods:{}, st:null, rhythm:'nsr', hr:76, dev:[], vis:{kin:{lad:0.85, lcx:0.85, rca:0.85}, inf:{lad:0.1, lcx:0.1, rca:0.1}, dil:[0.02, 0.04, 0.03, 0.05]}, vit:{hr:76, sbp:112, dbp:68, cvp:5, pas:24, pad:10, paop:10, ci:3.0, co:5.9, svo2:70, spo2:98, rr:14}}, note:'The muscle recovers when the blood flow is held up long enough. The swelling drains, the walls move again, and the pump comes out. No competitive sport for 3 to 6 months, because the healing muscle is where an abnormal rhythm can start.'}]},
 
 {id:'wenck', g:'Electrolytes, drugs and pacing', title:'Wenckebach (Mobitz I) in inferior MI', rhythm:'mob1', hr:77, vit:V({hr:58, sbp:112, dbp:68, ci:2.6}), lead:'II', st:'rca', vis:{inf:{rca:0.3}, kin:{rca:0.6}, stent:['rca']}, view:'inferior', show:{cond:true}, see:true,
  sum:'His right coronary artery was stented 12 hours ago for an inferior infarct. That artery also feeds the AV node in most people, and the node is still stunned: ischemia and high vagal tone slow conduction, so the PR lengthens beat by beat until one P wave is not conducted, then the cycle restarts.',
