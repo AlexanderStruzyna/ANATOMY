@@ -8515,11 +8515,17 @@ S.push({id: 'onetrunk', sim: 'heart', lv: 'Organ', title: 'One trunk for the lef
       if (o.graft) { dots([[-150, -120], [-80, -66], [-10, 30], [24, 96]], 4); dots([[-112, -108], [-20, -108], [72, -70], [110, -30]], 4, '#9fb0d8'); }
       return {cx, cy, s, ao: PT(-118, -70), trunk: PT(-60, -6), fork: PT(-16, 8), lad: PT(30, 120), cx2: PT(110, -32),
         graft: PT(-70, -56), vein: PT(40, -92)}; };
+    // a label on a dark pill, so that no line of the drawing runs through it
+    const tagt = (px, py, t, col, al, fs) => { const f = fs || 12,
+      bw = t.length * f * (G.clean ? .76 : .56) + 14, bh = f * (G.clean ? 1.5 : 1.25) + 8,
+      bx = al === 'right' ? px - bw + 7 : px - 7;
+      c.fillStyle = 'rgba(6,12,18,.9)'; c.beginPath(); c.roundRect(bx, py - bh + 6, bw, bh, 6); c.fill();
+      G.text(px, py, t, {al: al, fs: f, col: col, raw: 1}); };
     // a cut through the wall of the ventricle: outer layer on top, inner layer against the cavity
     const wall = (x, y, w, h, pale, ttl) => {
       c.save(); c.beginPath(); c.roundRect(x, y, w, h, 12); c.clip();
       c.fillStyle = '#120a0c'; c.fillRect(x, y, w, h);
-      const top = y + 24, bot = y + h - 30, mh = bot - top;                            // the wall itself
+      const top = y + (G.clean ? 50 : 24), bot = y + h - (G.clean ? 34 : 30), mh = bot - top;   // the wall itself
       c.fillStyle = MUS; c.fillRect(x, top, w, mh);
       const g = c.createLinearGradient(0, top, 0, bot);
       g.addColorStop(0, G.rgba(MUS, 0)); g.addColorStop(.52, G.rgba(IN1, .3));
@@ -8540,26 +8546,28 @@ S.push({id: 'onetrunk', sim: 'heart', lv: 'Organ', title: 'One trunk for the lef
       c.restore();
       c.strokeStyle = G.rgba('#9fb3c2', .5); c.lineWidth = 1.5; c.beginPath(); c.roundRect(x, y, w, h, 12); c.stroke();
       G.taken(x, y, w, h);
-      G.text(x + 10, y + 17, ttl, {al: 'left', fs: 12, col: '#cfdbe4', raw: 1});
+      tagt(x + 10, y + (G.clean ? 26 : 17), ttl, '#cfdbe4', 'left', 12);
       if (!G.clean) G.text(x + w - 8, top + 22, 'outer third', {al: 'right', fs: 11, col: '#e0b0aa', raw: 1});
-      G.text(x + w - 8, bot - 8, 'inner third', {al: 'right', fs: 12, col: pale ? PALEI : '#e0b0aa', raw: 1});
+      tagt(x + w - 8, bot - (G.clean ? 14 : 8), 'inner third', pale ? PALEI : '#e0b0aa', 'right', 12);
       if (!G.clean) G.text(x + 10, y + h - 9, 'the cavity', {al: 'left', fs: 11, col: '#9fb3c2', raw: 1}); };
     // what drives blood past the narrowing
-    const gauge = (x, y, w, rows, ttl) => { const h = 58 + rows.length * 54;
+    const gauge = (x, y, w, rows, ttl, cttl) => { const rh = G.clean ? 76 : 54, h = (G.clean ? 62 : 58) + rows.length * rh;
       c.fillStyle = 'rgba(8,16,22,.92)'; c.beginPath(); c.roundRect(x, y, w, h, 10); c.fill(); G.taken(x, y, w, h);
       c.strokeStyle = G.rgba('#8fd8ff', .5); c.lineWidth = 1.5; c.stroke();
-      G.text(x + 12, y + 22, ttl, {al: 'left', fs: 12, col: '#8fd8ff', raw: 1});
-      rows.forEach(([name, dbp, lv, col], i) => { const yy = y + 44 + i * 54, bw = w - 24, gap = dbp - lv;
+      G.text(x + 12, y + (G.clean ? 26 : 22), G.clean ? (cttl || ttl) : ttl, {al: 'left', fs: 12, col: '#8fd8ff', raw: 1});
+      rows.forEach(([name, dbp, lv, col], i) => { const yy = y + (G.clean ? 50 : 44) + i * rh, bw = w - 24, gap = dbp - lv;
         c.fillStyle = 'rgba(255,255,255,.07)'; c.fillRect(x + 12, yy, bw, 20);
         c.fillStyle = G.rgba(col, .85); c.fillRect(x + 12, yy, bw * dbp / 90, 20);
         c.fillStyle = '#10181f'; c.fillRect(x + 12, yy, bw * lv / 90, 20);
         c.strokeStyle = col; c.lineWidth = 2; c.strokeRect(x + 12, yy, bw * lv / 90, 20);
-        G.text(x + 12, yy + 38, name + ': ' + dbp + ' - ' + lv + ' = ' + gap + ' mmHg',
+        if (G.clean) { G.text(x + 12, yy + 40, name, {al: 'left', fs: 13, col: col, raw: 1});
+          G.text(x + 12, yy + 66, dbp + ' - ' + lv + ' = ' + gap + ' mmHg', {al: 'left', fs: 13, col: col, raw: 1}); }
+        else G.text(x + 12, yy + 38, name + ': ' + dbp + ' - ' + lv + ' = ' + gap + ' mmHg',
           {al: 'left', fs: 13, col: col, raw: 1}); }); };
     const TX = sh(196, 192), TY = sh(196, 190);
 
     if (n === 0) {
-      const H = tree(TX, TY, sh(1.12, 1.16), {flow: 1});
+      const H = tree(sh(196, 286), sh(196, 250), sh(1.12, 1.5), {flow: 1});
       LB(H.trunk[0], H.trunk[1], sh('The left main: one trunk, about 5 mm wide', 'The left main, about 5 mm'),
         sh(30, 30), sh(74, 70), {col: '#ffd9a0', fs: 14});
       LB(H.lad[0], H.lad[1], sh('Down the front: the LAD', 'Down the front: the LAD'), sh(30, 30), sh(520, 520), {col: wt, fs: 14});
@@ -8571,10 +8579,10 @@ S.push({id: 'onetrunk', sim: 'heart', lv: 'Organ', title: 'One trunk for the lef
     }
     else if (n === 1) {
       const walking = (since % 7) > 3.4;
-      const H = tree(TX, sh(170, 164), sh(1.02, 1.06), {flow: walking ? 2 : 1, plq: 1});
-      wall(sh(40, 36), sh(378, 372), sh(286, 292), sh(166, 166), walking ? cl((since % 7 - 3.4) / 1.4) : 0,
-        walking ? sh('WALKING: the inner third goes short', 'WALKING: inner third short')
-          : sh('SITTING STILL: just enough gets through', 'STILL: just enough'));
+      const H = tree(sh(196, 186), sh(170, 218), sh(1.02, 1.22), {flow: walking ? 2 : 1, plq: 1});
+      wall(sh(40, 372), sh(378, 206), sh(286, 228), sh(166, 196), walking ? cl((since % 7 - 3.4) / 1.4) : 0,
+        walking ? sh('WALKING: the inner third goes short', 'WALKING')
+          : sh('SITTING STILL: just enough gets through', 'SITTING STILL'));
       LB(H.trunk[0] + 30, H.trunk[1], sh('A plaque at the far end: 90% narrower', '90% narrower'),
         sh(30, 30), sh(74, 70), {col: PLQ, fs: 14});
       if (!G.clean) panel(sh(336, 330), sh(196, 190), sh(264, 270), [['At rest the small vessels open wide', g1],
@@ -8582,9 +8590,9 @@ S.push({id: 'onetrunk', sim: 'heart', lv: 'Organ', title: 'One trunk for the lef
         ['A month of stopping on the way', '#9fb3c2']], 'ON THE WAY TO THE MAILBOX', am);
     }
     else if (n === 2) {
-      const H = tree(sh(166, 162), sh(160, 154), sh(.92, .96), {flow: 2, plq: 1});
-      gauge(sh(312, 306), sh(300, 294), sh(286, 292), [['His heart now', 62, 23, rd], ['A healthy heart', 75, 8, g1]],
-        'WHAT PUSHES BLOOD PAST THE NARROWING');
+      const H = tree(sh(166, 186), sh(160, 210), sh(.92, 1.22), {flow: 2, plq: 1});
+      gauge(sh(312, 372), sh(300, 206), sh(286, 228), [['His heart now', 62, 23, rd], ['A healthy heart', 75, 8, g1]],
+        'WHAT PUSHES BLOOD PAST THE NARROWING', 'WHAT PUSHES IT PAST');
       if (!G.clean) panel(sh(312, 306), sh(74, 70), sh(286, 292), [['Diastolic pressure in the aorta', wt],
         ['minus the pressure inside the ventricle', wt], ['Nitroglycerin took the top number down', rd]],
         'THE DRIVING PRESSURE', '#8fd8ff');
@@ -8592,9 +8600,9 @@ S.push({id: 'onetrunk', sim: 'heart', lv: 'Organ', title: 'One trunk for the lef
         sh(30, 30), sh(520, 520), {col: rd, fs: 14});
     }
     else if (n === 3) {
-      const H = tree(sh(160, 156), sh(150, 144), sh(.86, .9), {flow: 2, plq: 1});
-      wall(sh(36, 32), sh(346, 340), sh(268, 274), sh(150, 150), .85, sh('The inner third, all the way round', 'Inner third, all the way round'));
-      const sx = sh(318, 312), sy = sh(70, 66), sw = sh(280, 286), sr = 78;          // the spiral
+      const H = tree(sh(160, 186), sh(150, 206), sh(.86, 1.22), {flow: 2, plq: 1});
+      wall(sh(36, 372), sh(346, 318), sh(268, 228), sh(150, 186), .85, sh('The inner third, all the way round', 'INNER THIRD'));
+      const sx = sh(318, 372), sy = sh(70, 56), sw = sh(280, 228), sr = 78;          // the spiral
       c.fillStyle = 'rgba(8,16,22,.92)'; c.beginPath(); c.roundRect(sx, sy, sw, 210, 10); c.fill(); G.taken(sx, sy, sw, 210);
       c.strokeStyle = G.rgba(rd, .5); c.lineWidth = 1.5; c.stroke();
       G.text(sx + 12, sy + 22, 'THE SPIRAL', {al: 'left', fs: 12, col: rd, raw: 1});
@@ -8609,8 +8617,9 @@ S.push({id: 'onetrunk', sim: 'heart', lv: 'Organ', title: 'One trunk for the lef
             c.moveTo(mx, py + 18); c.lineTo(mx, py + 32); c.stroke();
             c.fillStyle = rd; c.beginPath(); c.moveTo(mx, py + 36); c.lineTo(mx - 6, py + 27); c.lineTo(mx + 6, py + 27); c.closePath(); c.fill(); } });
         c.strokeStyle = G.rgba(rd, .7); c.lineWidth = 2; c.beginPath();
-        c.moveTo(mx + 96, sy + 162); c.lineTo(mx + 120, sy + 162); c.lineTo(mx + 120, sy + 58); c.lineTo(mx + 98, sy + 58); c.stroke();
-        c.fillStyle = rd; c.beginPath(); c.moveTo(mx + 92, sy + 58); c.lineTo(mx + 101, sy + 52); c.lineTo(mx + 101, sy + 64); c.closePath(); c.fill(); }
+        const ax2 = sx + sw - 30, ax3 = sx + sw - 12;
+        c.moveTo(ax2, sy + 162); c.lineTo(ax3, sy + 162); c.lineTo(ax3, sy + 58); c.lineTo(ax2, sy + 58); c.stroke();
+        c.fillStyle = rd; c.beginPath(); c.moveTo(ax2 - 6, sy + 58); c.lineTo(ax2 + 3, sy + 52); c.lineTo(ax2 + 3, sy + 64); c.closePath(); c.fill(); }
       else { c.strokeStyle = G.rgba(rd, .8); c.lineWidth = 2.4;
         for (let i = 0; i < 3; i++) { const a0 = i / 3 * T - 1.57 + .42, a1 = a0 + T / 3 - .84;
           c.beginPath(); c.arc(mx, my, sr, a0, a1); c.stroke();
@@ -8625,10 +8634,10 @@ S.push({id: 'onetrunk', sim: 'heart', lv: 'Organ', title: 'One trunk for the lef
         ['Not one wall: a whole ventricle', wt]], 'WHAT THE EKG SAYS', rd);
     }
     else if (n === 4) {
-      const H = tree(sh(166, 162), sh(170, 164), sh(1.0, 1.04), {flow: 1, plq: 1, stent: 1, probe: 1});
-      gauge(sh(312, 306), sh(316, 310), sh(286, 292), [['After the stent', 72, 15, g1]],
-        'WHAT PUSHES BLOOD PAST IT NOW');
-      { const ux = sh(138, 134), uy = sh(408, 402), ur = sh(74, 76);                 // what the probe sees inside
+      const H = tree(sh(166, 186), sh(170, 212), sh(1.0, 1.22), {flow: 1, plq: 1, stent: 1, probe: 1});
+      gauge(sh(312, 372), sh(316, 196), sh(286, 228), [['After the stent', 72, 15, g1]],
+        'WHAT PUSHES BLOOD PAST IT NOW', 'WHAT PUSHES IT NOW');
+      { const ux = sh(138, 486), uy = sh(408, 438), ur = sh(74, 70);                 // what the probe sees inside
         c.fillStyle = '#0a1016'; c.beginPath(); c.arc(ux, uy, ur, 0, T); c.fill();
         c.strokeStyle = G.rgba('#8fd8ff', .6); c.lineWidth = 2; c.stroke();
         c.strokeStyle = G.rgba('#8fd8ff', .14); c.lineWidth = 1;
@@ -8640,7 +8649,8 @@ S.push({id: 'onetrunk', sim: 'heart', lv: 'Organ', title: 'One trunk for the lef
         c.fillStyle = STN; for (let i = 0; i < 12; i++) { const a = i / 12 * T + G.t * .2;
           c.beginPath(); c.arc(ux + Math.cos(a) * ur * .56, uy + Math.sin(a) * ur * .56, 4, 0, T); c.fill(); }
         G.taken(ux - ur, uy - ur, ur * 2, ur * 2);
-        G.text(ux, uy + ur + 18, 'what the probe sees: open to the wall', {fs: 12, col: '#8fd8ff', raw: 1}); }
+        G.text(ux, uy + ur + 18, sh('what the probe sees: open to the wall', 'open to the wall'),
+          {fs: 12, col: '#8fd8ff', raw: 1}); }
       if (!G.clean) panel(sh(312, 306), sh(120, 116), sh(286, 292), [['The stent is out to the full width', g1],
         ['The circumflex stays open beside it', g1], ['Checked from inside with ultrasound', wt],
         ['Output 5.6 L/min, index 2.7', g1]], 'A STENT IN THE TRUNK', '#8fd8ff');
@@ -8648,7 +8658,7 @@ S.push({id: 'onetrunk', sim: 'heart', lv: 'Organ', title: 'One trunk for the lef
         sh(30, 30), sh(74, 70), {col: '#8fd8ff', fs: 14});
     }
     else {
-      const H = tree(sh(196, 192), sh(210, 204), sh(1.04, 1.08), {flow: 2, plq: 1, graft: 1});
+      const H = tree(sh(196, 280), sh(210, 250), sh(1.04, 1.4), {flow: 2, plq: 1, graft: 1});
       LB(H.graft[0], H.graft[1], sh('Artery from behind the breastbone, onto the LAD', 'Mammary artery to the LAD'),
         sh(30, 30), sh(74, 70), {col: '#ffb9b0', fs: 14});
       LB(H.vein[0], H.vein[1], sh('A piece of leg vein, onto the circumflex', 'Leg vein to the circumflex'),
@@ -8692,6 +8702,7 @@ S.push({id: 'nightcramp', sim: 'heart', lv: 'Cell', title: 'The cramp at four in
     {t: 'Inside one muscle cell of the wall', d: '<b>What you see:</b> one of the muscle cells of that ring. <b>Calcium</b> comes in through its gate, binds, and the threads inside slide over each other and shorten the cell. Letting go needs a second thing: an enzyme that strips the signal off again. In spasm a switch called <b>Rho-kinase</b> holds that enzyme off, so the cell stays short long after the calcium should have let it relax.<br><b>What to do:</b> this is the difference between a squeeze and a cramp, and it is why blocking the calcium gate at night prevents attacks while treating the plaque does nothing for them.'},
     {t: 'Who pulled the trigger', d: '<b>What you see:</b> two things sitting on this same cell. <b>Nicotine</b> from her twelve cigarettes a day, which takes nitric oxide away from the lining and leaves the ring twitchy, and <b>sumatriptan</b>, which she took twice this week for migraine and which grips the <b>5-HT1B</b> receptor on the muscle of the artery itself.<br><b>What to do:</b> stopping smoking is the single strongest step she can take. A triptan is not forbidden forever, but with proven coronary spasm it is the wrong drug, and that conversation belongs with the person who treats her migraines.'},
     {t: 'A tablet under the tongue', d: '<b>What you see:</b> nitroglycerin under her tongue turns into <b>nitric oxide</b> in the wall of the artery: the same message the lining should be sending. The ring lets go, the channel opens, and the ST line comes back to flat in <b>2 to 5 minutes</b>. Pulse <b>76</b>, pressure <b>114/70</b>, output 4.9 L/min.<br><b>What to do:</b> record an EKG while the pain is there and another when it is gone. That pair of strips is the diagnosis, and it is the thing most often missed.'},
+    {t: 'Proof: the test in the cath lab', d: '<b>What you see:</b> her right coronary artery on the X-ray screen, filled with dye: wide and smooth, with one flat <b>plaque of 20%</b> where the spasm keeps happening. <b>Acetylcholine</b> is injected into the artery, and that same spot closes to <b>95%</b>: her own pain comes back and the <b>ST line lifts in II, III and aVF</b>, exactly as it does at four in the morning. <b>Nitroglycerin</b> into the artery, and the channel is wide again within seconds.<br><b>What to do:</b> this is the test that proves spasm rather than a fixed narrowing, and the reason to do it is that the treatment is completely different. A normal-looking angiogram alone does not rule spasm in or out: the artery has to be provoked while you watch it, with a strip running and nitroglycerin in the room.'},
     {t: 'At bedtime', d: '<b>What you see:</b> a <b>calcium channel blocker</b> sitting in the gate. Less calcium gets in, so the ring cannot clamp however hard Rho-kinase pulls, and the same night passes without a cramp. Pulse <b>66</b>, pressure <b>118/70</b>, output 4.7 L/min.<br><b>What to do:</b> take it at bedtime, because her attacks come between midnight and early morning. Never stop it suddenly: the spasm comes back worse. Non-selective beta-blockers leave the clamping signal unopposed and can make attacks worse.'},
   ],
   draw(G) { const c = G.ctx, T = G.TAU, D = this.D = this.D || {step: -1, at: 0};
@@ -8732,7 +8743,9 @@ S.push({id: 'nightcramp', sim: 'heart', lv: 'Cell', title: 'The cramp at four in
         c.fillStyle = rd; for (let i = 0; i < 5; i++) { const ax = x0 + W * (.2 + i * .15);
           for (const sg of [-1, 1]) { c.beginPath(); c.moveTo(ax, cy + sg * (lum + 6));
             c.lineTo(ax - 9, cy + sg * (lum + 24)); c.lineTo(ax + 9, cy + sg * (lum + 24)); c.closePath(); c.fill(); } }
-        G.text((x0 + x1) / 2, cy + 5, 'shut', {fs: 13, col: '#ffd9d4', raw: 1}); }
+        { const px2 = (x0 + x1) / 2, yy2 = cy + 46, pw = G.clean ? 78 : 58, ph2 = G.clean ? 32 : 25;
+          c.fillStyle = 'rgba(6,12,18,.92)'; c.beginPath(); c.roundRect(px2 - pw / 2, yy2 - ph2 + 6, pw, ph2, 7); c.fill();
+          G.text(px2, yy2, 'shut', {fs: 13, col: '#ffd9d4', raw: 1}); G.taken(px2 - pw / 2 - 4, yy2 - 26, pw + 8, 42); } }
       if (o.plq) { c.fillStyle = PLQ; c.beginPath();                                      // the small plaque
         c.ellipse(px, cy + lum - 3, 54, lp(11, 5, tight), 0, 0, T); c.fill();
         c.strokeStyle = '#a8966c'; c.lineWidth = 1.5; c.stroke(); }
@@ -8786,7 +8799,9 @@ S.push({id: 'nightcramp', sim: 'heart', lv: 'Cell', title: 'The cramp at four in
         const u = cl((since - .6) / 1.4);
         c.fillStyle = '#ff8fd0'; c.beginPath(); c.arc(px, lp(py - 80 * s, py - 12 * s, u), 8 * s, 0, T); c.fill(); }
       return {cx, cy, w, h, gate}; };
-    const hrs = [82, 64, 64, 64, 76, 66], hr = hrs[n];
+    const hrs = [82, 64, 64, 64, 76, 66, 70], hr = hrs[n];
+    const cyc6 = since % 12.5, ph6 = cyc6 < 3.8 ? 0 : cyc6 < 8.4 ? 1 : 2,               // the test: dye, acetylcholine, nitroglycerin
+      tight6 = ph6 === 1 ? cl((cyc6 - 3.8) / .9) : ph6 === 2 ? 1 - cl((cyc6 - 8.4) / 1.1) : 0;
 
     if (n === 0) {
       const A = artery(sh(34, 30), sh(580, 584), sh(196, 190), {plq: 1, no: 1, flow: 1});
@@ -8801,7 +8816,7 @@ S.push({id: 'nightcramp', sim: 'heart', lv: 'Cell', title: 'The cramp at four in
     else if (n === 1) {
       const t2 = cl((since - .6) / 2.2);
       const A = artery(sh(34, 30), sh(580, 584), sh(172, 166), {plq: 1, flow: 1, tight: t2});
-      LB(A.px, A.cy, sh('The ring tightens here until nothing gets past', 'Tightens until it is shut'),
+      LB(A.px, A.cy - A.lum - 42, sh('The ring tightens here until nothing gets past', 'Tightens until it is shut'),
         sh(30, 30), sh(74, 70), {col: rd, fs: 14});
       { const hx = sh(150, 144), hy = sh(412, 406), s = sh(1.0, 1.04),                    // her heart, bottom wall
           sil = () => { c.beginPath(); c.moveTo(hx - 84 * s, hy - 44 * s);
@@ -8844,9 +8859,11 @@ S.push({id: 'nightcramp', sim: 'heart', lv: 'Cell', title: 'The cramp at four in
         for (let i = 0; i < 5; i++) { const u = (G.t * .4 + i / 5) % 1;
           c.fillStyle = G.rgba('#9fb3c2', .5 * (1 - u)); c.beginPath();
           c.arc(sx - 16 - u * 44, sy + 12 - u * 38 + Math.sin(u * 9) * 7, 6 + u * 8, 0, T); c.fill(); }
-        G.text(sx + 76, sy + 52, 'Nicotine: less nitric oxide', {fs: 14, col: am, raw: 1}); }
+        G.text(sx + (G.clean ? 56 : 76), sy + 52, sh('Nicotine: less nitric oxide', 'Nicotine'),
+          {fs: 14, col: am, raw: 1});
+        G.taken(sx - 30, sy - 16, G.clean ? 200 : 230, 86); }
       LB(C.cx + C.w * .2, C.cy - C.h, sh('Sumatriptan grips the 5-HT1B receptor on this muscle', 'Sumatriptan on 5-HT1B'),
-        sh(330, 300), sh(560, 560), {col: '#ffb9e0', fs: 14});
+        sh(330, 434), sh(560, 548), {col: '#ffb9e0', fs: 14});
       if (!G.clean) panel(sh(336, 330), sh(392, 386), sh(264, 270), [['Twelve cigarettes a day', am],
         ['Two triptans this week', '#ffb9e0'], ['Stopping smoking is the strongest step', g1],
         ['The triptan is the wrong drug here', rd]], 'WHO PULLED THE TRIGGER', am);
@@ -8862,7 +8879,7 @@ S.push({id: 'nightcramp', sim: 'heart', lv: 'Cell', title: 'The cramp at four in
         ['ST line flat again in 2 to 5 minutes', g1], ['Pulse 76, BP 114/70, output 4.9 L/min', g1],
         ['A strip during the pain and one after: that is the diagnosis', am]], 'A TABLET UNDER THE TONGUE', g1);
     }
-    else {
+    else if (n === 5) {
       const A = artery(sh(34, 30), sh(580, 584), sh(172, 166), {plq: 1, flow: 1, no: 1});
       const C = cell(sh(164, 158), sh(414, 408), sh(1.0, 1.04), {block: 1});
       LB(C.gate[0], C.gate[1] - 10, sh('Diltiazem sits in the calcium gate', 'Diltiazem in the gate'),
@@ -8882,13 +8899,81 @@ S.push({id: 'nightcramp', sim: 'heart', lv: 'Cell', title: 'The cramp at four in
         ['The ring cannot clamp', g1], ['Pulse 66, BP 118/70, output 4.7 L/min', g1],
         ['Never stop it suddenly: rebound spasm', rd]], 'AT BEDTIME', g1);
     }
+    else {
+      const SX = sh(20, 16), SY = sh(48, 44), SW = sh(472, 580), SH = sh(412, 468);       // the X-ray screen
+      c.save(); c.beginPath(); c.roundRect(SX, SY, SW, SH, 10); c.clip();
+      c.fillStyle = '#0a0c0d'; c.fillRect(SX, SY, SW, SH);
+      const vg = c.createRadialGradient(SX + SW * .45, SY + SH * .5, SH * .2, SX + SW * .45, SY + SH * .5, SH * .95);
+      vg.addColorStop(0, 'rgba(120,130,135,.10)'); vg.addColorStop(1, 'rgba(0,0,0,.6)');
+      c.fillStyle = vg; c.fillRect(SX, SY, SW, SH);
+      c.fillStyle = 'rgba(150,160,166,.055)'; c.fillRect(SX + SW * .74, SY, SW * .2, SH);   // the spine, far side
+      c.strokeStyle = 'rgba(150,160,166,.05)'; c.lineWidth = 9;                             // a few ribs
+      for (let i = 0; i < 5; i++) { c.beginPath();
+        c.moveTo(SX - 10, SY + SH * (.12 + i * .2)); c.quadraticCurveTo(SX + SW * .5, SY + SH * (.02 + i * .2), SX + SW + 10, SY + SH * (.2 + i * .2)); c.stroke(); }
+      const FR = (u, v) => [SX + SW * u, SY + SH * v],
+        crp = (q, u) => { const N = q.length, f = u * (N - 1), i = Math.max(0, Math.min(N - 2, Math.floor(f))), t2 = f - i,
+            gg = j => q[Math.max(0, Math.min(N - 1, j))], p0 = gg(i - 1), p1 = gg(i), p2 = gg(i + 1), p3 = gg(i + 2),
+            hm = (a, b, cc2, d) => .5 * (2 * b + (-a + cc2) * t2 + (2 * a - 5 * b + 4 * cc2 - d) * t2 * t2 + (-a + 3 * b - 3 * cc2 + d) * t2 * t2 * t2);
+          return [hm(p0[0], p1[0], p2[0], p3[0]), hm(p0[1], p1[1], p2[1], p3[1])]; },
+        ribbon = (q, wf, col) => { const L = [], R2 = [];
+          for (let i = 0; i <= 80; i++) { const u = i / 80, pp = crp(q, u), pa = crp(q, Math.min(1, u + .004)), pb = crp(q, Math.max(0, u - .004)),
+              dx = pa[0] - pb[0], dy = pa[1] - pb[1], m = Math.hypot(dx, dy) || 1, w2 = wf(u) / 2;
+            L.push([pp[0] - dy / m * w2, pp[1] + dx / m * w2]); R2.push([pp[0] + dy / m * w2, pp[1] - dx / m * w2]); }
+          c.beginPath(); c.moveTo(L[0][0], L[0][1]); for (const pp of L) c.lineTo(pp[0], pp[1]);
+          for (let i = R2.length - 1; i >= 0; i--) c.lineTo(R2[i][0], R2[i][1]);
+          c.closePath(); c.fillStyle = col; c.fill(); },
+        dip = (u, at, wd) => Math.max(0, 1 - Math.abs(u - at) / wd);
+      const RCA = [[.40, .05], [.27, .19], [.22, .40], [.27, .61], [.40, .76], [.57, .82], [.72, .80]].map(q => FR(q[0], q[1])),
+        PDA = [[.67, .81], [.73, .90], [.77, .99]].map(q => FR(q[0], q[1])),
+        MARG = [[.51, .815], [.59, .92], [.62, .99]].map(q => FR(q[0], q[1])),
+        DYE = '#eef3f6', LES = .44;
+      if (tight6 > .15) { c.save(); c.globalAlpha = .22;                                  // where the channel was a second ago
+        ribbon(RCA, u => lp(15, 6, u) * (1 - .26 * dip(u, LES, .07)), DYE); c.restore(); }
+      c.save(); c.shadowColor = 'rgba(255,255,255,.35)'; c.shadowBlur = 6;
+      ribbon(RCA, u => lp(15, 6, u) * (1 - .26 * dip(u, LES, .07)) * (1 - .95 * tight6 * dip(u, LES, .055)), DYE);
+      ribbon(PDA, u => lp(6, 2.5, u), DYE); ribbon(MARG, u => lp(5.5, 2.5, u), DYE); c.restore();
+      { const q = RCA, p = crp(q, .02);                                                    // the catheter at the mouth
+        c.strokeStyle = '#9fb3c2'; c.lineWidth = 7; c.beginPath();
+        c.moveTo(SX + SW * .70, SY - 6); c.bezierCurveTo(SX + SW * .64, SY + SH * .12, SX + SW * .52, SY + SH * .02, p[0], p[1]); c.stroke();
+        c.strokeStyle = '#1b2228'; c.lineWidth = 2.6; c.beginPath();
+        c.moveTo(SX + SW * .70, SY - 6); c.bezierCurveTo(SX + SW * .64, SY + SH * .12, SX + SW * .52, SY + SH * .02, p[0], p[1]); c.stroke(); }
+      if (ph6 > 0) { const col6 = ph6 === 1 ? '#c9a6ff' : NO, t0 = ph6 === 1 ? 3.8 : 8.4;   // the drug going in
+        for (let i = 0; i < 5; i++) { const u = cl((cyc6 - t0 + .5 - i * .18) / 1.5), pp = crp(RCA, u * .3);
+          if (u > 0 && u < 1) { c.fillStyle = G.rgba(col6, .95); c.beginPath(); c.arc(pp[0], pp[1], 5.5, 0, T); c.fill(); } } }
+      const LP6 = crp(RCA, LES);
+      { const pl = LP6, cc6 = tight6 > .5 ? rd : ph6 === 2 ? g1 : am;                      // the caliper on the spot
+        c.strokeStyle = cc6; c.lineWidth = 2;
+        for (const sg of [-1, 1]) { c.beginPath();
+          c.moveTo(pl[0] - 46, pl[1] + sg * 30); c.lineTo(pl[0] - 16, pl[1] + sg * 30); c.lineTo(pl[0] - 16, pl[1] + sg * 13); c.stroke(); }
+        if (tight6 > .45) { c.fillStyle = rd;                                              // the wall pressing in
+          for (const sg of [-1, 1]) { c.beginPath(); c.moveTo(pl[0] + 4, pl[1] + sg * 7);
+            c.lineTo(pl[0] - 7, pl[1] + sg * 26); c.lineTo(pl[0] + 15, pl[1] + sg * 26); c.closePath(); c.fill(); } }
+        G.text(pl[0] + 34, pl[1] + 6, ['20%', '95%', 'open'][ph6], {fs: 14, col: cc6, raw: 1}); }
+      c.restore();
+      c.strokeStyle = G.rgba('#9fb3c2', .55); c.lineWidth = 1.5; c.beginPath(); c.roundRect(SX, SY, SW, SH, 10); c.stroke();
+      G.taken(SX, SY, SW, 30); G.taken(SX, SY + SH - 30, SW, 30);
+      G.text(SX + 12, SY + 20, sh('THE CATH LAB SCREEN, LAO 30', 'CATH LAB, LAO 30'),
+        {al: 'left', fs: 12, col: '#9fb3c2', raw: 1});
+      G.text(SX + SW - 12, SY + 20, ['DYE IN: HER OWN ARTERY', 'ACETYLCHOLINE IN', 'NITROGLYCERIN IN'][ph6],
+        {al: 'right', fs: 12, col: [wt, '#c9a6ff', NO][ph6], raw: 1});
+      { const t3 = ['A flat plaque, 20%: the channel is wide', 'The same spot, 95% closed', 'Wide again, seconds later'][ph6];
+        LB(LP6[0], LP6[1], sh(t3, ['Plaque 20%', '95% closed', 'Open again'][ph6]), sh(306, 300), sh(344, 350),
+          {col: ph6 === 1 ? rd : ph6 === 2 ? g1 : am, fs: 14}); }
+      if (ph6 === 1) { const py = SY + SH - (G.clean ? 52 : 44);
+        G.text(SX + 16, py, sh('Her own pain is back, and the ST line with it', 'Her own pain is back'),
+          {al: 'left', fs: 13, col: rd, raw: 1}); }
+      if (!G.clean) panel(sh(20, 16), sh(472, 520), sh(472, 580), [['A normal angiogram does not settle it: the artery has to be provoked', wt],
+        ['Acetylcholine closes the spot that cramps, and nothing else', rd],
+        ['Nitroglycerin into the artery opens it within seconds', g1]], 'WHY THIS TEST IS THE PROOF', '#8fd8ff');
+    }
     { const per = 60 / hr, beats = [];
       for (let k = 0; k < 18; k++) { const tt = D.at + (Math.floor((G.t - D.at) / per) - k) * per;
-        if (tt > 0) beats.push({t: tt, p: 1, st: n === 0 || n >= 4 ? 0 : n === 1 ? .167 * cl((G.t - D.at - .6) / 2.2) : .167}); }
+        if (tt > 0) beats.push({t: tt, p: 1, st: n === 6 ? .167 * tight6 : n === 0 || n >= 4 ? 0 : n === 1 ? .167 * cl((G.t - D.at - .6) / 2.2) : .167}); }
       G.ecg(620, 44, 356, 180, beats, G.narrow ? 'EKG II, ' + hr + '/min'
         : ['EKG (II): by day, nothing to see', 'EKG (II): 3 mm up as the artery shuts',
           'EKG (II): still up while the cell stays short', 'EKG (II): during the attack',
-          'EKG (II): flat again, 2 to 5 minutes', 'EKG (II): the whole night, flat'][n]); }
+          'EKG (II): flat again, 2 to 5 minutes', 'EKG (II): the whole night, flat',
+          'EKG (II): up with the acetylcholine, flat again after'][n]); }
     { const rows = [[['One small plaque: 20% of the channel', am], ['The lining keeps the ring loose', g1],
         ['Pulse 76 to 90 carrying flour', g1], ['Exercise does not bring it on', '#9fb3c2']],
       [['The artery is shut where the plaque sits', rd], ['ST up 3 mm in II, III and aVF', rd],
@@ -8900,7 +8985,9 @@ S.push({id: 'nightcramp', sim: 'heart', lv: 'Cell', title: 'The cramp at four in
       [['Nitroglycerin becomes nitric oxide', g1], ['Flat again in 2 to 5 minutes', g1],
         ['Pulse 76, BP 114/70', g1], ['Output 4.9 L/min, resistance 1,280', '#9fb3c2']],
       [['Diltiazem sits in the calcium gate', DRG], ['The night passes without a cramp', g1],
-        ['Pulse 66, BP 118/70', g1], ['Output 4.7 L/min, resistance 1,360', '#9fb3c2']]][n];
+        ['Pulse 66, BP 118/70', g1], ['Output 4.7 L/min, resistance 1,360', '#9fb3c2']],
+      [['Plaque 20%', am], ['With acetylcholine 95% closed', rd],
+        ['After nitroglycerin open again', g1], ['Her own pain and ST up in II, III and aVF', rd]]][n];
       G.readout(620, 262, 356, G.clean ? rows.slice(0, 3) : rows, 15); }
   }
 });
