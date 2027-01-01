@@ -114,7 +114,7 @@ export const STUDY = {
 
   hfref:{course:[
     {when:'Months to years', text:'An injured LV dilates and its EF falls. Neurohormones (RAAS, sympathetic) retain salt and water and constrict vessels, which helps at first but drives further remodeling.'},
-    {when:'Days before admission', text:'Weight gain, orthopnea, edema: filling pressures rise.'},
+    {when:'Days before admission', text:'Weight gain, orthopnea, edema: filling pressures rise.', set:{vit:{cvp:13, paop:20, spo2:93, hr:98}}},
     {when:'Acute decompensation', text:'Wedge over 18 to 25 causes pulmonary edema. Profiles: warm and wet (most), cold and wet (low output), cold and dry.', set:{vit:{paop:28, spo2:88, rr:28}}}],
     use:['IV loop diuretic for congestion (dose 1 to 2.5 times the home oral dose)', 'Nitroglycerin for pulmonary edema with high BP (lowers preload and afterload)', 'CPAP or BiPAP for respiratory distress', 'Inotrope (dobutamine, milrinone) only for low output with hypoperfusion', 'Long term: ARNI or ACE inhibitor, evidence-based beta-blocker, MRA, SGLT2 inhibitor ("four pillars")'],
     avoid:['Starting or up-titrating beta-blockers during cold and wet decompensation (continue the home dose if possible)', 'Non-dihydropyridine calcium channel blockers (diltiazem, verapamil)', 'NSAIDs, thiazolidinediones', 'Too much IV fluid']},
