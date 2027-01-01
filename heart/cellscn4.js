@@ -10569,4 +10569,269 @@ S.push({id: 'rubbingsac', sim: 'heart', lv: 'Organ', title: 'The rubbing sac: th
   }
 });
 
+
+// ---------------------------------------------------------------- cocaine: the nerve ending on the artery, and the storm it sets off
+S.push({id: 'nervestorm', sim: 'heart', lv: 'Cell', title: 'The nerve ending that cannot switch off',
+  zin: 'myo-ap', zout: 'organ',
+  kw: /cocaine|vasospasm|norepinephrine|reuptake|sympathetic|phentolamine|unopposed alpha/i,
+  src: [['Measured in the cath lab: a line of cocaine narrows the coronary arteries, and blocking alpha receptors reverses it (NEJM 1989)', P('2573838')],
+    ['What to give in the first hours of cocaine chest pain, and what to avoid (AHA statement 2008)', P('18347214')],
+    ['Diazepam, nitroglycerin or both: chest pain eased in all three groups of a small trial (Acad Emerg Med 2000)', P('10958127')],
+  ],
+  steps: [{t: 'An evening without it', d: '<b>What you see:</b> the wall of his left front artery, very close up. A nerve ending lies on the ring of muscle that sets the artery\u2019s width. It releases a little norepinephrine, the muscle squeezes a little, and a pump on the nerve ending pulls the norepinephrine straight back in.<br><b>Why the pump matters:</b> it is the off switch. Release is not controlled by how much comes out so much as by how fast it is taken back.<br><b>Where he is:</b> pulse 70, pressure 120/78, artery wide, no pain.'},
+    {t: 'Cocaine plugs the pump', d: '<b>What you see:</b> cocaine sits in the pump and blocks it. The nerve keeps releasing, nothing is taken back, and norepinephrine piles up in the gap and stays there.<br><b>Everywhere at once:</b> the same block happens at every sympathetic nerve ending in his body, which is why his heart rate and pressure climb and his temperature rises.<br><b>What this is not:</b> it is not a blockage made of cholesterol. His arteries can be perfectly clean and this still happens.'},
+    {t: 'The ring clamps down', d: '<b>What you see:</b> every receptor on the muscle cell is occupied, calcium floods in, the fibers inside shorten, and the artery closes down to a thread.<br><b>The double hit:</b> the same drug is driving the heart faster and harder, so the muscle is asking for far more blood at the exact moment the artery delivering it is shutting.<br><b>Where he is:</b> pulse <b>132</b>, pressure <b>178/104</b>, temperature <b>100.4 \u00b0F</b>, chest pain and sweating.'},
+    {t: 'Platelets wake up', d: '<b>What you see:</b> where the artery is squeezed hardest, the lining is stressed and the blood is pushed through a slit. Platelets stick there and a small clot starts to build.<br><b>His cigarettes:</b> the smoke makes platelets stickier and the lining less able to relax, so the same dose of cocaine does more harm in a smoker.<br><b>What it means:</b> this is how a 32-year-old with clean arteries has a real heart attack, not just pain.'},
+    {t: 'The front wall', d: '<b>What you see:</b> the muscle fed by that artery. Beating at 132 against a pressure of 178, it needs about three times the blood it needed at rest, and it is receiving less than before.<br><b>What the wall does:</b> it turns pale and stops squeezing properly within minutes, and the ECG lifts: ST up about <b>1.5 mm</b> in V2 to V4, his front wall leads.<br><b>What to do:</b> treat the cause, not just the ECG. The artery is in spasm; the first move is to take the drive off it.'},
+    {t: 'Lorazepam and nitroglycerin', d: '<b>What you see:</b> lorazepam quiets the brain, so fewer signals arrive at the nerve ending and less norepinephrine comes out. Nitroglycerin gives the muscle cell the relaxing signal directly, and the ring lets go.<br><b>What changes:</b> pulse <b>104</b>, pressure <b>142/86</b>, the ST segments flatten, the pain eases. Aspirin goes in for the platelets.<br><b>What not to give:</b> a pure beta-blocker now leaves the alpha receptors on the artery unopposed and can tighten it further. Benzodiazepine, nitrate, and if the spasm holds, phentolamine or a calcium channel blocker.'},
+    {t: 'Suppose it had stayed shut', d: '<b>What you see:</b> the other road, if his ST had stayed up. A catheter goes to the mouth of the artery and nitroglycerin is given straight into it: pure spasm melts away in seconds.<br><b>What is left:</b> if a clot is sitting there, it does not melt, and that is what gets the stent.<br><b>Where he is then:</b> pulse <b>92</b>, pressure <b>130/80</b>. Either way the advice at the end is the same one, and it is the hard part.'},
+  ],
+  draw(G) { const c = G.ctx, T = G.TAU, D = this.D = this.D || {step: -1, at: 0};
+    if (D.step !== G.step) { D.step = G.step; D.at = G.t; D.P = null; }
+    const since = G.t - D.at, n = G.step, sh = (a, b) => G.narrow ? b : a,
+      cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lp = (a, b, u) => a + (b - a) * u,
+      hs = i => { const v = Math.sin(i * 127.1 + 11.7) * 43758.5; return v - Math.floor(v); };
+    G.bg('#120f18', '#050408');
+    const LB = (x, y, t, lx, ly, o = {}) => G.label(x, y, t, lx, ly, G.clean ? Object.assign({}, o, {fs: (o.fs || 15) * 1.32}) : o);
+    const wt = '#e8eef4', g1 = '#5fe08a', rd = '#ff7a6a', am = '#ffd9a0', bl = '#9fd8ff', vi = '#c9a1e8',
+      NRV = '#e3d6b4', MUSC = '#b4646c', NE = '#ffd24a', COC = '#8fe0ff', CA = '#7df0c0', ART = '#c6474f';
+    const panel = (x, y, w, lines, ttl, col) => { const h = 22 + lines.length * 22 + (ttl ? 16 : 0);
+      c.fillStyle = 'rgba(8,12,20,.92)'; c.beginPath(); c.roundRect(x, y, w, h, 10); c.fill(); G.taken(x, y, w, h);
+      c.strokeStyle = G.rgba(col, .5); c.lineWidth = 1.5; c.stroke();
+      if (ttl) G.text(x + 12, y + 22, ttl, {al: 'left', fs: 12, col: col, raw: 1});
+      lines.forEach(([s, cc], i) => G.text(x + 12, y + (ttl ? 48 : 26) + i * 22, s, {al: 'left', fs: 13, col: cc || wt, raw: 1})); };
+    const tagt = (px, py, t, col, al, fs) => { const f = fs || 12,
+      bw = t.length * f * (G.clean ? .76 : .56) + 14, bh = f * (G.clean ? 1.5 : 1.25) + 8,
+      bx = al === 'right' ? px - bw + 7 : al === 'left' ? px - 7 : px - bw / 2;
+      c.fillStyle = 'rgba(6,10,18,.9)'; c.beginPath(); c.roundRect(bx, py - bh + 6, bw, bh, 6); c.fill();
+      G.text(px, py, t, {al: al, fs: f, col: col, raw: 1}); };
+    const arw = (x1, y1, x2, y2, col, w = 3) => { const a = Math.atan2(y2 - y1, x2 - x1), h = 7 + w;
+      c.strokeStyle = col; c.lineWidth = w; c.lineCap = 'round'; c.beginPath(); c.moveTo(x1, y1);
+      c.lineTo(x2 - Math.cos(a) * h * .6, y2 - Math.sin(a) * h * .6); c.stroke();
+      c.fillStyle = col; c.beginPath(); c.moveTo(x2, y2);
+      c.lineTo(x2 - Math.cos(a - .42) * h, y2 - Math.sin(a - .42) * h);
+      c.lineTo(x2 - Math.cos(a + .42) * h, y2 - Math.sin(a + .42) * h); c.closePath(); c.fill(); };
+    const hr = [70, 108, 132, 132, 132, 104, 92][n], per = 60 / hr, cyc = (G.t * hr / 60) % 1,
+      beat = cyc < .34 ? Math.sin(cyc / .34 * Math.PI) : 0;
+
+    // the nerve ending lying on the artery's ring of muscle, seen very close up
+    const synapse = (o) => { const NX0 = sh(26, 18), NX1 = sh(382, 400), NY = sh(150, 140), GY = sh(236, 226), MY = sh(262, 252);
+      c.strokeStyle = NRV; c.lineWidth = 26; c.lineCap = 'round'; c.lineJoin = 'round';     // the nerve fiber with its beads
+      c.beginPath(); c.moveTo(NX0 - 10, NY - 34); c.quadraticCurveTo(NX0 + 90, NY - 44, NX0 + 150, NY - 6);
+      c.lineTo(NX1 - 40, NY + 6); c.stroke();
+      c.strokeStyle = 'rgba(120,100,70,.5)'; c.lineWidth = 9; c.beginPath();
+      c.moveTo(NX0 - 10, NY - 34); c.quadraticCurveTo(NX0 + 90, NY - 44, NX0 + 150, NY - 6); c.lineTo(NX1 - 40, NY + 6); c.stroke();
+      const BD = [[NX0 + 150, NY + 30], [NX0 + 272, NY + 36]];
+      BD.forEach((b, k) => { c.fillStyle = NRV; c.beginPath(); c.ellipse(b[0], b[1], 62, 46, .06, 0, T); c.fill();
+        c.strokeStyle = 'rgba(120,100,70,.55)'; c.lineWidth = 2; c.stroke();
+        for (let i = 0; i < 7; i++) { const a = i / 7 * T + k, r = 16 + 18 * hs(i + k * 3);   // vesicles of norepinephrine inside
+          c.fillStyle = G.rgba(NE, .85); c.beginPath(); c.arc(b[0] + Math.cos(a) * r * .9, b[1] + Math.sin(a) * r * .6, 7, 0, T); c.fill();
+          c.strokeStyle = G.rgba('#fff2c0', .5); c.lineWidth = 1.2; c.stroke(); } });
+      if (o.fire) { const ph = (G.t * 1.6 * o.fire) % 1, fx = lp(NX0 - 10, BD[1][0], ph);    // a signal running down the nerve
+        c.fillStyle = G.rgba('#fff6d0', .85); c.beginPath(); c.ellipse(fx, NY - 26 + ph * 26, 15, 10, 0, 0, T); c.fill(); }
+      { const px = BD[0][0] - 74, py = BD[0][1] + 40;                                       // the pump that takes it back
+        c.fillStyle = o.plug ? '#6b7480' : '#cfe0ea'; c.beginPath(); c.roundRect(px - 17, py - 20, 34, 40, 9); c.fill();
+        c.strokeStyle = 'rgba(20,30,40,.6)'; c.lineWidth = 1.6; c.stroke();
+        c.fillStyle = o.plug ? '#3c444e' : '#2a3742'; c.beginPath(); c.roundRect(px - 7, py - 14, 14, 28, 6); c.fill();
+        if (o.plug) { c.fillStyle = COC; c.beginPath(); c.ellipse(px, py + 2, 11, 9, .4, 0, T); c.fill();
+          c.strokeStyle = '#2b4a56'; c.lineWidth = 1.4; c.stroke();
+          c.strokeStyle = G.rgba(rd, .9); c.lineWidth = 3;
+          c.beginPath(); c.moveTo(px - 26, py - 30); c.lineTo(px + 26, py + 26); c.moveTo(px + 26, py - 30); c.lineTo(px - 26, py + 26); c.stroke(); }
+        else arw(px + 2, py + 42, px + 2, py + 16, G.rgba(NE, .9), 2.6);
+        tagt(px, py - 30, 'pump', o.plug ? '#93a0ac' : bl, 'center', sh(11.5, 11)); }
+      const P = D.P = D.P || [];                                                            // norepinephrine in the gap
+      const want = Math.round(o.ne * 30);
+      while (P.length < want) P.push({x: NX0 + 60 + Math.random() * (NX1 - NX0 - 100), y: GY - 20 + Math.random() * 40, v: Math.random() * T, s: .4 + Math.random()});
+      while (P.length > want) P.pop();
+      P.forEach((q, i) => { q.v += .02; q.x += Math.sin(q.v + i) * .5 * q.s; q.y += Math.cos(q.v * .7 + i) * .35 * q.s;
+        q.x = Math.max(NX0 + 30, Math.min(NX1 - 30, q.x)); q.y = Math.max(GY - 26, Math.min(MY - 10, q.y));
+        c.fillStyle = NE; c.beginPath(); c.arc(q.x, q.y, 6.4, 0, T); c.fill();
+        c.strokeStyle = G.rgba('#8a6a10', .8); c.lineWidth = 1.2; c.stroke(); });
+      c.fillStyle = MUSC; c.beginPath();                                                    // the smooth muscle cell of the ring
+      c.moveTo(NX0, MY + 40); c.quadraticCurveTo(NX0 + 60, MY - (o.tight ? 4 : 10), (NX0 + NX1) / 2, MY - (o.tight ? 2 : 8));
+      c.quadraticCurveTo(NX1 - 60, MY - (o.tight ? 4 : 10), NX1, MY + 40);
+      c.lineTo(NX1, MY + 130); c.quadraticCurveTo((NX0 + NX1) / 2, MY + 100 + (o.tight ? 30 : 0), NX0, MY + 130); c.closePath();
+      c.fill(); c.strokeStyle = 'rgba(255,190,190,.4)'; c.lineWidth = 1.6; c.stroke();
+      c.save(); c.clip();
+      c.strokeStyle = G.rgba('#f0c0c4', .45); c.lineWidth = o.tight ? 5 : 3;                // its fibers, shortening
+      for (let j = 0; j < 5; j++) { const y = MY + 22 + j * 22; c.beginPath();
+        for (let x = NX0; x <= NX1; x += 10) c.lineTo(x, y + Math.sin(x * (o.tight ? .05 : .02) + j) * (o.tight ? 7 : 3)); c.stroke(); }
+      c.fillStyle = '#6d2b36'; c.beginPath(); c.ellipse((NX0 + NX1) / 2 + 60, MY + 86, 34, 22, .1, 0, T); c.fill();
+      if (o.ca) for (let i = 0; i < 22; i++) { const x = NX0 + 30 + ((i * 53 + since * 12) % (NX1 - NX0 - 60)), y = MY + 14 + 100 * hs(i);
+        c.fillStyle = G.rgba(CA, .85 * o.ca); c.beginPath(); c.arc(x, y, 4.6, 0, T); c.fill(); }
+      c.restore();
+      for (let i = 0; i < 7; i++) { const rx = NX0 + 44 + i * (NX1 - NX0 - 88) / 6, ry = MY - 4;   // the receptors it lands on
+        const on = o.ne > .1 && hs(i) < o.ne + .1;
+        c.fillStyle = on ? NE : '#e6b9be'; c.strokeStyle = 'rgba(40,10,20,.5)'; c.lineWidth = 1.4;
+        c.beginPath(); c.arc(rx, ry, 11, Math.PI, 0); c.lineTo(rx + 7, ry + 12); c.lineTo(rx - 7, ry + 12); c.closePath(); c.fill(); c.stroke();
+        if (on) { c.fillStyle = NE; c.beginPath(); c.arc(rx, ry - 3, 6, 0, T); c.fill(); } }
+      if (o.no) for (let i = 0; i < 9; i++) { const u = ((G.t * .5 + i / 9) % 1);            // nitroglycerin's relaxing signal
+        const x = NX0 + 40 + i * (NX1 - NX0 - 80) / 8, y = lp(GY - 40, MY + 70, u);
+        c.fillStyle = G.rgba('#a8ffd8', .9 - .4 * u); c.beginPath(); c.arc(x, y, 5, 0, T); c.fill(); }
+      return {x0: NX0, x1: NX1, gy: GY, my: MY, bd: BD};
+    };
+    // the same artery seen end-on, so its width can be watched
+    const ring = (cx, cy, R, o) => { const tight = o.tight || 0, lum = R * (.54 - .44 * tight);
+      c.fillStyle = '#3a1f24'; c.beginPath(); c.arc(cx, cy, R * 1.18, 0, T); c.fill();
+      c.fillStyle = ART; c.beginPath(); c.arc(cx, cy, R, 0, T); c.fill();
+      c.strokeStyle = 'rgba(255,200,200,.35)'; c.lineWidth = 1.6; c.stroke();
+      c.save(); c.beginPath(); c.arc(cx, cy, R, 0, T); c.clip();                              // muscle cells wound round it
+      c.strokeStyle = G.rgba('#f0b0b6', .45); c.lineWidth = 2;
+      for (let i = 0; i < 16; i++) { const a = i / 16 * T; c.beginPath();
+        c.ellipse(cx, cy, R * .78, R * .78, a, a - .5, a + .5); c.stroke(); }
+      c.restore();
+      c.fillStyle = '#f3e3d2'; c.beginPath(); c.arc(cx, cy, lum + 4, 0, T); c.fill();          // the lining
+      c.fillStyle = '#4a0a12'; c.beginPath(); c.arc(cx, cy, lum, 0, T); c.fill();
+      if (o.clot) { c.fillStyle = '#2a0c14'; c.beginPath();                                    // a clot starting at the tight spot
+        for (let k = 0; k < 11; k++) { const a = k / 11 * T, r = lum * (.4 + .6 * hs(k)) * o.clot;
+          k ? c.lineTo(cx + Math.cos(a) * r, cy + Math.sin(a) * r) : c.moveTo(cx + Math.cos(a) * r, cy + Math.sin(a) * r); }
+        c.closePath(); c.fill();
+        for (let i = 0; i < 7; i++) { const a = i / 7 * T + since * .4, r = lum * .7 * o.clot;
+          c.fillStyle = '#d9c7a8'; c.beginPath(); c.arc(cx + Math.cos(a) * r, cy + Math.sin(a) * r, 4.4, 0, T); c.fill(); } }
+      if (!o.clot || o.clot < .8) for (let i = 0; i < 5; i++) { const a = ((G.t * .6 + i / 5) % 1) * T;   // blood still getting through
+        const r = lum * .55 * (o.clot ? .5 : 1);
+        G.rbc(cx + Math.cos(a) * r, cy + Math.sin(a) * r, Math.max(4, lum * .34), i, '#ff5a60', .95); }
+      if (o.stent) { c.strokeStyle = '#cfd9e2'; c.lineWidth = 2; for (let i = 0; i < 14; i++) { const a = i / 14 * T;
+        c.beginPath(); c.arc(cx, cy, lum + 5, a, a + .3); c.stroke(); } }
+      tagt(cx, cy + R * 1.18 + sh(26, 24), o.cap, o.capcol || wt, 'center', sh(12.5, 12));
+      return {cx, cy, R, lum};
+    };
+    let SY = null, RG = null;
+    if (n === 0) {                                                                    // an evening without it
+      SY = synapse({ne: .16, fire: 1});
+      RG = ring(sh(494, 498), sh(150, 126), sh(86, 74), {tight: 0, cap: 'artery wide'});
+      LB(SY.bd[0][0], SY.bd[0][1] - 30, 'Nerve ending on the artery\u2019s muscle ring', sh(40, 30), sh(108, 104), {col: NRV, fs: 14});
+      arw(SY.x1 - 10, SY.my + 30, RG.cx - RG.R * 1.3, RG.cy + RG.R * .5, G.rgba(wt, .4), 2.4);
+      tagt(sh(430, 424), sh(300, 292), 'the same ring, end-on', wt, 'center', sh(12, 11.5));
+      LB(SY.bd[0][0] - 74, SY.bd[0][1] + 52, 'The pump takes the messenger straight back in', sh(36, 26), sh(470, 486), {col: bl, fs: 14});
+      if (!G.clean) panel(sh(330, 300), sh(440, 444), sh(260, 260), [['Pulse 70, 120/78', g1], ['A little out, all of it back', g1]], 'Off switch working', am);
+    } else if (n === 1) {                                                             // cocaine plugs the pump
+      const gr = cl((since - .5) / 3);
+      SY = synapse({ne: .2 + .65 * gr, fire: 1.4, plug: since > .8});
+      RG = ring(sh(494, 498), sh(150, 126), sh(86, 74), {tight: .18 * gr, cap: 'still open'});
+      for (let i = 0; i < 7; i++) { const u = cl((since - i * .12) / 1.2), x = lp(sh(300, 300), SY.bd[0][0] - 74, u);   // cocaine arriving
+        if (u <= 0 || u >= 1) continue; c.fillStyle = COC; c.beginPath(); c.ellipse(x, lp(sh(470, 480), SY.bd[0][1] + 40, u), 10, 8, .4, 0, T); c.fill(); }
+      LB(SY.bd[0][0] - 74, SY.bd[0][1] + 44, 'Cocaine sits in the pump and blocks it', sh(36, 26), sh(120, 116), {col: COC, fs: 14});
+      LB((SY.x0 + SY.x1) / 2 + 40, SY.gy, 'The messenger piles up in the gap', sh(36, 26), sh(470, 486), {col: NE, fs: 14});
+      if (!G.clean) panel(sh(330, 300), sh(440, 444), sh(262, 262), [['Every nerve ending, everywhere', wt], ['Heart rate and pressure climb', rd]], 'Not just here', am);
+    } else if (n === 2) {                                                             // the ring clamps down
+      const gr = cl((since - .4) / 2.6);
+      SY = synapse({ne: 1, plug: 1, fire: 1.6, ca: gr, tight: gr > .5});
+      RG = ring(sh(494, 498), sh(150, 126), sh(86, 74), {tight: .88 * gr, cap: 'down to a thread', capcol: rd});
+      LB((SY.x0 + SY.x1) / 2, SY.my + 60, 'Calcium floods in and the fibers shorten', sh(36, 26), sh(470, 486), {col: CA, fs: 14});
+      LB(RG.cx, RG.cy, 'The artery closes to a slit', sh(344, 300), sh(120, 116), {col: rd, fs: 14});
+      if (!G.clean) panel(sh(330, 300), sh(440, 444), sh(262, 262), [['Pulse 132, 178/104', rd], ['100.4 \u00b0F, sweating', rd], ['More demand, less supply', rd]], 'The double hit', am);
+    } else if (n === 3) {                                                             // platelets wake up
+      const gr = cl((since - .6) / 3);
+      SY = synapse({ne: 1, plug: 1, fire: 1.6, ca: 1, tight: 1});
+      RG = ring(sh(494, 498), sh(150, 126), sh(86, 74), {tight: .88, clot: gr, cap: 'clot starting', capcol: rd});
+      { const sx = sh(470, 470), sy = sh(430, 440);                                    // his cigarettes
+        c.save(); c.translate(sx, sy); c.rotate(-.22);
+        c.fillStyle = '#f0ece0'; c.beginPath(); c.roundRect(-46, -9, 78, 18, 4); c.fill();
+        c.fillStyle = '#d8a860'; c.beginPath(); c.roundRect(-64, -9, 20, 18, 4); c.fill();
+        c.fillStyle = '#ff8a4a'; c.beginPath(); c.arc(33, 0, 7, 0, T); c.fill(); c.restore();
+        for (let i = 0; i < 8; i++) { const u = ((since * .35 + i / 8) % 1);
+          c.fillStyle = G.rgba('#c9c2b8', .5 * (1 - u)); c.beginPath();
+          c.arc(sx + 40 + Math.sin(u * 5 + i) * 16, sy - 16 - u * 80, 7 + u * 16, 0, T); c.fill(); }
+        tagt(sx - 56, sy + sh(42, 40), 'smoke makes platelets stickier', '#c9c2b8', 'left', sh(12, 11.5)); }
+      LB(RG.cx, RG.cy + RG.R * .5, 'Platelets stick where it is tightest', sh(344, 300), sh(120, 116), {col: rd, fs: 14});
+      LB((SY.x0 + SY.x1) / 2 - 60, SY.my + 40, 'Clean arteries, and still a heart attack', sh(36, 26), sh(470, 486), {col: wt, fs: 14});
+    } else if (n === 4) {                                                             // the front wall
+      const gr = cl((since - .5) / 3);
+      { const cx = sh(176, 206), cy = sh(292, 274), rx = sh(84, 76), ry = sh(132, 120);   // the muscle that artery feeds
+        const PT2 = (a, k) => { const t = Math.sin(a);
+          return [cx + rx * k * Math.cos(a) * (1 - .34 * (t > 0 ? t * t : 0)), cy + ry * k * t]; };
+        c.beginPath(); for (let i = 0; i <= 80; i++) { const p = PT2(i / 80 * T, 1); i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1]); }
+        c.closePath(); c.fillStyle = '#8c2733'; c.fill();
+        c.strokeStyle = 'rgba(255,200,190,.38)'; c.lineWidth = 1.8; c.stroke();
+        c.save(); c.clip();
+        const pg = c.createLinearGradient(cx - rx, 0, cx + rx * .5, 0);
+        pg.addColorStop(0, G.rgba('#cbb6ad', .95 * gr)); pg.addColorStop(.55, G.rgba('#cbb6ad', .75 * gr)); pg.addColorStop(1, G.rgba('#cbb6ad', 0));
+        c.fillStyle = pg; c.fillRect(cx - rx - 10, cy - ry - 10, rx * 2 + 20, ry * 2 + 20);
+        c.strokeStyle = 'rgba(255,186,176,.22)'; c.lineWidth = 1.6;
+        for (let i = 0; i < 11; i++) { c.beginPath(); c.moveTo(cx - rx, cy - ry + i * ry / 5); c.lineTo(cx + rx, cy - ry + 14 + i * ry / 5); c.stroke(); }
+        c.fillStyle = '#4a0a12'; c.beginPath();
+        for (let i = 0; i <= 60; i++) { const p = PT2(i / 60 * T, .52); i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1]); } c.closePath(); c.fill();
+        c.restore();
+        const lad2 = []; for (let k = 0; k <= 14; k++) { const a = -Math.PI / 2 - .25 - k / 14 * (Math.PI - .5), p = PT2(a, 1),
+          dx = p[0] - cx, dy = p[1] - cy, d = Math.hypot(dx, dy) || 1; lad2.push([p[0] + dx / d * 7, p[1] + dy / d * 7]); }
+        c.strokeStyle = '#2a0509'; c.lineWidth = 19; c.lineCap = 'round'; c.lineJoin = 'round';
+        c.beginPath(); lad2.forEach((q, i) => i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1])); c.stroke();
+        c.strokeStyle = '#e8545c'; c.lineWidth = 14; c.beginPath();
+        lad2.forEach((q, i) => i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1])); c.stroke();
+        c.strokeStyle = '#8d3038'; c.lineWidth = 6; c.beginPath();
+        lad2.slice(3).forEach((q, i) => i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1])); c.stroke();
+        c.fillStyle = '#120307'; c.beginPath(); c.ellipse(lad2[3][0], lad2[3][1], 11, 14, .5, 0, T); c.fill();
+        c.strokeStyle = G.rgba(rd, .8); c.lineWidth = 2; c.stroke();
+        for (let i = 0; i < 4; i++) { const u = ((G.t * .3 + i / 4) % 1) * .2, k = u * 14, q = lad2[Math.floor(k)], q2 = lad2[Math.floor(k) + 1], f2 = k - Math.floor(k);
+          G.rbc(lp(q[0], q2[0], f2), lp(q[1], q2[1], f2), 7, i, '#ff5a60', .95); }
+        tagt(lad2[3][0] + (G.narrow ? 18 : -16), lad2[3][1] - 18, 'squeezed shut', rd, G.narrow ? 'left' : 'right', sh(12.5, 12));
+        LB(cx - rx * .55, cy + ry * .1, 'Pale and weak within minutes', sh(36, 26), sh(470, 486), {col: '#cbb6ad', fs: 14}); }
+      { const bx = sh(400, 370), by = sh(130, 120), bw = sh(70, 62), bh = sh(180, 160);   // what it needs against what it gets
+        for (const [i, lab, v, cc] of [[0, 'needs', .3 + .7 * gr, rd], [1, 'gets', .55 - .3 * gr, bl]]) {
+          const x = bx + i * (bw + sh(56, 48));
+          c.fillStyle = 'rgba(10,16,24,.9)'; c.beginPath(); c.roundRect(x, by, bw, bh, 8); c.fill();
+          c.strokeStyle = G.rgba(cc, .6); c.lineWidth = 1.5; c.stroke();
+          c.fillStyle = G.rgba(cc, .8); c.beginPath(); c.roundRect(x + 4, by + bh - 4 - (bh - 8) * v, bw - 8, (bh - 8) * v, 6); c.fill();
+          G.text(x + bw / 2, by + bh + sh(22, 20), lab, {al: 'center', fs: sh(13, 12.5), col: cc, raw: 1}); }
+        G.text(bx + bw + sh(28, 24), by - sh(12, 10), G.clean ? 'about 3x' : 'about three times as much', {al: 'center', fs: sh(13, 12.5), col: am, raw: 1}); }
+      LB(sh(470, 440), sh(310, 300), 'ST up 1.5 mm in V2 to V4', sh(344, 300), sh(120, 120), {col: rd, fs: 14});
+      if (!G.clean) panel(sh(330, 300), sh(440, 448), sh(262, 262), [['Pulse 132 against 178/104', rd], ['The artery is in spasm', am], ['Take the drive off it first', g1]], 'Why not just the ECG', am);
+    } else if (n === 5) {                                                             // lorazepam and nitroglycerin
+      const on = cl((since - 1.4) / 2.6);
+      SY = synapse({ne: 1 - .74 * on, plug: 1, fire: 1.6 - 1.2 * on, ca: 1 - .8 * on, tight: on < .5, no: on > .2});
+      RG = ring(sh(494, 498), sh(150, 126), sh(86, 74), {tight: .88 - .64 * on, cap: on > .5 ? 'opening again' : 'still tight', capcol: on > .5 ? g1 : rd});
+      { const px = sh(424, 404), py = sh(438, 452);                                    // the two medicines
+        c.fillStyle = '#efe6fb'; c.save(); c.translate(px, py); c.rotate(-.3);
+        c.beginPath(); c.roundRect(-24, -11, 48, 22, 11); c.fill();
+        c.save(); c.beginPath(); c.rect(-24, -11, 24, 22); c.clip(); c.fillStyle = vi; c.beginPath(); c.roundRect(-24, -11, 48, 22, 11); c.fill(); c.restore();
+        c.restore(); G.text(px, py + sh(34, 32), 'lorazepam', {al: 'center', fs: sh(12, 11.5), col: vi, raw: 1});
+        c.fillStyle = '#a8ffd8'; c.beginPath(); c.arc(px + sh(104, 96), py, 17, 0, T); c.fill();
+        c.strokeStyle = '#4e8f74'; c.lineWidth = 1.6; c.stroke();
+        G.text(px + sh(104, 96), py + sh(34, 32), 'nitroglycerin', {al: 'center', fs: sh(12, 11.5), col: '#a8ffd8', raw: 1}); }
+      LB(SY.bd[0][0], SY.bd[0][1] - 34, on > .4 ? 'Fewer signals arrive, less comes out' : 'Still firing hard', sh(36, 26), sh(120, 116), {col: vi, fs: 14});
+      LB((SY.x0 + SY.x1) / 2, SY.my + 56, 'Nitroglycerin tells the muscle to let go', sh(36, 26), sh(470, 486), {col: '#a8ffd8', fs: 14});
+      if (!G.clean) panel(sh(330, 300), sh(300, 306), sh(264, 264), [['Pulse 104, 142/86', g1], ['No pure beta-blocker now', rd], ['It leaves the artery unopposed', wt]], 'Where he is', am);
+    } else {                                                                          // suppose it had stayed shut
+      c.fillStyle = '#05070a'; c.beginPath(); c.roundRect(sh(24, 16), sh(70, 64), sh(570, 580), sh(440, 430), 12); c.fill();
+      c.strokeStyle = 'rgba(150,170,190,.3)'; c.lineWidth = 1.6; c.stroke();
+      const cx = sh(300, 300), cy = sh(290, 280), melt = cl((since - 1.6) / 2.2), TRE = [
+        [[cx - 150, cy - 160], [cx - 90, cy - 120], [cx - 40, cy - 60], [cx + 10, cy + 30], [cx + 40, cy + 120]],
+        [[cx - 40, cy - 60], [cx + 40, cy - 40], [cx + 110, cy - 10], [cx + 160, cy + 30]],
+        [[cx + 10, cy + 30], [cx - 60, cy + 70], [cx - 120, cy + 90]]];
+      TRE.forEach((p, k) => { c.strokeStyle = '#e8eef4'; c.lineWidth = k ? 9 : 14; c.lineCap = 'round'; c.lineJoin = 'round';
+        c.beginPath(); p.forEach((q, i) => i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1])); c.stroke(); });
+      { const tx = cx - 40, ty = cy - 60;                                               // the tight spot, and what is left after nitroglycerin
+        c.strokeStyle = '#05070a'; c.lineWidth = 14 - 10 * melt; c.lineCap = 'butt';
+        c.beginPath(); c.moveTo(tx - 16, ty - 14); c.lineTo(tx + 30, ty + 16); c.stroke();
+        c.fillStyle = '#05070a'; c.beginPath(); c.ellipse(tx + 34, ty + 22, 11, 8, .6, 0, T); c.fill();
+        if (melt > .6) { c.strokeStyle = '#cfd9e2'; c.lineWidth = 2;                     // the stent over what is left
+          for (let i = -2; i <= 4; i++) { c.beginPath(); c.moveTo(tx + 14 + i * 9, ty + 2 + i * 6); c.lineTo(tx + 24 + i * 9, ty + 14 + i * 6); c.stroke(); } } }
+      { const kx = sh(120, 110), ky = sh(430, 424);                                     // the catheter at the mouth of the artery
+        c.strokeStyle = '#9fb0c0'; c.lineWidth = 7; c.lineCap = 'round';
+        c.beginPath(); c.moveTo(sh(40, 30), sh(470, 466)); c.quadraticCurveTo(kx + 60, ky - 60, cx - 150, cy - 160); c.stroke();
+        for (let i = 0; i < 5; i++) { const u = ((G.t * .6 + i / 5) % 1);
+          c.fillStyle = G.rgba('#a8ffd8', .9 - .5 * u); c.beginPath();
+          c.arc(lp(cx - 150, cx - 40, u), lp(cy - 160, cy - 60, u), 5, 0, T); c.fill(); }
+        tagt(sh(150, 140), sh(496, 492), 'nitroglycerin into the artery', '#a8ffd8', 'center', sh(12.5, 12)); }
+      LB(cx - 40, cy - 60, melt > .6 ? 'Spasm gone; the clot that is left gets a stent' : 'The tight spot, before the injection', sh(330, 300), sh(120, 120), {col: melt > .6 ? g1 : rd, fs: 14});
+      tagt(sh(520, 520), sh(108, 98), 'Suppose', am, 'center', sh(14, 13));
+      if (!G.clean) panel(sh(352, 318), sh(152, 150), sh(230, 236), [['Pulse 92, 130/80', g1], ['Spasm melts in seconds', g1], ['A clot does not', am]], 'If it had held on', am);
+    }
+    const beats = [];                                                                 // his strip
+    for (let k = 0; k < 26; k++) { const tt = D.at + (Math.floor((G.t - D.at) / per) - k) * per;
+      if (tt > 0) beats.push({t: tt, p: 1, st: [0, .02, .06, .1, .085, .02, .03][n], tw: n === 4 ? 1.1 : 1}); }
+    G.ecg(620, 44, 356, 180, beats, ['An ordinary evening, pulse 70', 'Pulse climbing, 108', 'Pulse 132, pressure 178/104',
+      'Pulse 132, ST starting up', 'ST up 1.5 mm in V2 to V4', 'Pulse 104, ST flattening', 'After the cath lab, pulse 92'][n]);
+    const rows = [[['Pulse 70, 120/78', g1], ['Artery wide', g1], ['A little messenger, all taken back', wt], ['No pain', g1]],
+      [['Pulse 108, pressure rising', am], ['The pump is blocked', rd], ['Messenger piling up', rd], ['Every nerve ending, not just here', wt]],
+      [['Pulse 132', rd], ['Pressure 178/104', rd], ['Temperature 100.4 \u00b0F', rd], ['Artery down to a thread', rd], ['Output 6.3 L/min, SVR 1,560', am]],
+      [['Clot starting at the tight spot', rd], ['Smoke makes it stickier', am], ['Clean arteries, real heart attack', wt], ['Pulse 132, 178/104', rd]],
+      [['Needs about 3 times as much', rd], ['Receives less than before', rd], ['ST up 1.5 mm in V2 to V4', rd], ['Front wall pale and weak', rd]],
+      [['Pulse 104, 142/86', g1], ['ST segments flattening', g1], ['Output 5.5 L/min, SVR 1,430', g1], ['No pure beta-blocker', rd]],
+      [['Pulse 92, 130/80', g1], ['Nitroglycerin into the artery', g1], ['Stent only for what is left', am], ['Same advice at the end', wt]]][n];
+    G.readout(620, 262, 356, G.clean ? rows.slice(0, 3) : rows, 15);
+  }
+});
+
 })();
