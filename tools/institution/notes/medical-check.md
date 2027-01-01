@@ -892,3 +892,14 @@ No clinician has reviewed these pages. Points without a source that was read:
 - "Urine is positive for two to three days" has no source of its own (longer in people who use it every day).
 - Naloxone, test strips and never being alone: from the ASAM/AAAP guideline of 2024. Please check that the tone is right for students.
 
+
+## heart:hfref (58-year-old man, bus mechanic, a weak heart with 14 pounds of water), PR 752, 2027-01-01
+- Height and weight (5 ft 8 in, usually 163 lb, 177 lb today) and the body surface of 1.89 m² are ours.
+- The dose of his furosemide at home is not in the story. The lesson says "suppose that he took 40 mg a day" and shows the way to a dose into a vein of 2.5 times as much, as in the DOSE trial. Would you start this high with a systolic pressure of 96?
+- Urine sodium after two hours with a limit of 70 mmol/L, and doubling of the dose below it, follow the PUSH-AHF trial. Your hospital may use 50 to 70.
+- Order of the tablets: dapagliflozin first, sacubitril-valsartan 24/26 mg when 104/66 has held for a day, spironolactone 25 mg every other day once the potassium is 5.0 or less, carvedilol 3.125 mg last. Is this how you would do it?
+- His filter rate of about 43 is worked out from a creatinine that is still changing.
+- Volume of the ventricle (about 260 mL) is worked out from its width (Teichholz), and the leak of 16 mL per beat is the difference to the flow. An ultrasound would give other numbers.
+- The mask starts with a low pressure because his blood pressure is low. No number is given.
+- Limits for the phone call (3 pounds in a day, 5 in a week) are the usual ones of the American Heart Association and carry no source in the lesson.
+- The lesson does not mention a clot-preventing injection in the hospital or a vaccine against flu and pneumonia.
