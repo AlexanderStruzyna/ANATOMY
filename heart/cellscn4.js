@@ -8680,4 +8680,229 @@ S.push({id: 'onetrunk', sim: 'heart', lv: 'Organ', title: 'One trunk for the lef
   }
 });
 
+S.push({id: 'nightcramp', sim: 'heart', lv: 'Cell', title: 'The cramp at four in the morning: an artery that squeezes itself shut',
+  zin: 'myo-ap', zout: 'organ',
+  kw: /vasospa|prinzmetal|variant angina|spasm|rho.?kinase|triptan|sumatriptan|diltiazem|nitric oxide/i,
+  src: [['The spasm is the muscle of the artery wall over-contracting, with Rho-kinase switching off the signal that lets it go', P('25354517')],
+    ['Sumatriptan contracts human coronary arteries through the 5-HT1B receptor', P('15853772')],
+    ['What the lining, nitric oxide and the muscle cell do in coronary spasm (review)', P('42439622')],
+  ],
+  steps: [{t: 'By day', d: '<b>What you see:</b> her right coronary artery cut open lengthwise. The wall has a ring of muscle around it, a thin lining inside, and one small <b>plaque</b>, about 20% of the channel. The lining keeps letting out <b>nitric oxide</b>, which tells the ring to stay loose, and blood runs through without trouble while she carries flour sacks up two flights at <b>76 to 90</b> a minute.<br><b>What to do:</b> this is why her treadmill test is normal and why the angiogram looks almost clean. Nothing is blocking the artery. The problem is a ring of muscle that can clamp.'},
+    {t: 'Four in the morning', d: '<b>What you see:</b> at the spot where the plaque sits, the ring of muscle tightens until the channel is gone. Nothing gets past, and the whole thickness of the bottom wall of her heart goes pale and stops moving within seconds. The inferior leads lift <b>3 mm</b>. Her pulse is <b>64</b> and her pressure <b>128/78</b>: she is asleep, not exerting herself.<br><b>What to do:</b> ST elevation at rest that clears in minutes is this, not a clot, but you cannot tell them apart in the first minutes. Treat it as an infarct until the line comes down. The artery to the AV node comes off this same vessel, so heart block and VT can come with the attack.'},
+    {t: 'Inside one muscle cell of the wall', d: '<b>What you see:</b> one of the muscle cells of that ring. <b>Calcium</b> comes in through its gate, binds, and the threads inside slide over each other and shorten the cell. Letting go needs a second thing: an enzyme that strips the signal off again. In spasm a switch called <b>Rho-kinase</b> holds that enzyme off, so the cell stays short long after the calcium should have let it relax.<br><b>What to do:</b> this is the difference between a squeeze and a cramp, and it is why blocking the calcium gate at night prevents attacks while treating the plaque does nothing for them.'},
+    {t: 'Who pulled the trigger', d: '<b>What you see:</b> two things sitting on this same cell. <b>Nicotine</b> from her twelve cigarettes a day, which takes nitric oxide away from the lining and leaves the ring twitchy, and <b>sumatriptan</b>, which she took twice this week for migraine and which grips the <b>5-HT1B</b> receptor on the muscle of the artery itself.<br><b>What to do:</b> stopping smoking is the single strongest step she can take. A triptan is not forbidden forever, but with proven coronary spasm it is the wrong drug, and that conversation belongs with the person who treats her migraines.'},
+    {t: 'A tablet under the tongue', d: '<b>What you see:</b> nitroglycerin under her tongue turns into <b>nitric oxide</b> in the wall of the artery: the same message the lining should be sending. The ring lets go, the channel opens, and the ST line comes back to flat in <b>2 to 5 minutes</b>. Pulse <b>76</b>, pressure <b>114/70</b>, output 4.9 L/min.<br><b>What to do:</b> record an EKG while the pain is there and another when it is gone. That pair of strips is the diagnosis, and it is the thing most often missed.'},
+    {t: 'At bedtime', d: '<b>What you see:</b> a <b>calcium channel blocker</b> sitting in the gate. Less calcium gets in, so the ring cannot clamp however hard Rho-kinase pulls, and the same night passes without a cramp. Pulse <b>66</b>, pressure <b>118/70</b>, output 4.7 L/min.<br><b>What to do:</b> take it at bedtime, because her attacks come between midnight and early morning. Never stop it suddenly: the spasm comes back worse. Non-selective beta-blockers leave the clamping signal unopposed and can make attacks worse.'},
+  ],
+  draw(G) { const c = G.ctx, T = G.TAU, D = this.D = this.D || {step: -1, at: 0};
+    if (D.step !== G.step) { D.step = G.step; D.at = G.t; }
+    const since = G.t - D.at, n = G.step, sh = (a, b) => G.narrow ? b : a,
+      cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lp = (a, b, u) => a + (b - a) * u;
+    G.bg('#151b24', '#070b10');
+    const LB = (x, y, t, lx, ly, o = {}) => G.label(x, y, t, lx, ly, G.clean ? Object.assign({}, o, {fs: (o.fs || 15) * 1.32}) : o);
+    const ADV = '#6a4a46', MED = '#b05a62', MEDT = '#8e2a34', LIN = '#ffe9a8', LUM = '#230a0e',
+      PLQ = '#d8c79a', NO = '#7fe3a0', CA = '#8fd8ff', DRG = '#c9a6ff', PALE = '#cbb0a8';
+    const panel = (x, y, w, lines, ttl, col) => { const h = 22 + lines.length * 22 + (ttl ? 16 : 0);
+      c.fillStyle = 'rgba(8,16,22,.92)'; c.beginPath(); c.roundRect(x, y, w, h, 10); c.fill(); G.taken(x, y, w, h);
+      c.strokeStyle = G.rgba(col, .5); c.lineWidth = 1.5; c.stroke();
+      if (ttl) G.text(x + 12, y + 22, ttl, {al: 'left', fs: 12, col: col, raw: 1});
+      lines.forEach(([s, cc], i) => G.text(x + 12, y + (ttl ? 48 : 26) + i * 22, s, {al: 'left', fs: 13, col: cc || wt, raw: 1}));
+      return h; };
+    // her right coronary artery, cut open lengthwise
+    const artery = (x0, x1, cy, o = {}) => {
+      const tight = o.tight || 0, OUT = 92, lum = lp(46, 2.5, tight), med = lp(22, 40, tight),
+        px = (x0 + x1) * .54, W = x1 - x0;
+      const edge = (sg, r) => { c.beginPath(); c.moveTo(x0, cy + sg * r); c.lineTo(x1, cy + sg * r); };
+      c.fillStyle = ADV; c.fillRect(x0, cy - OUT, W, OUT * 2);                          // the outer coat
+      c.strokeStyle = '#4a3330'; c.lineWidth = 2; c.strokeRect(x0, cy - OUT, W, OUT * 2);
+      for (const sg of [-1, 1]) {                                                        // the ring of muscle, cut
+        c.fillStyle = tight > .5 ? MEDT : MED;
+        c.fillRect(x0, cy + sg * (lum + med) - (sg < 0 ? 0 : med), W, med);
+        c.strokeStyle = G.rgba('#ffd6d0', .35); c.lineWidth = 1.4;
+        for (let i = 0; i < 16; i++) { const cx2 = x0 + 16 + i * (W - 26) / 15,          // one muscle cell each
+            yy = cy + sg * (lum + med * .5), rw = lp(18, 11, tight), rh = lp(7, 13, tight);
+          c.beginPath(); c.ellipse(cx2, yy, rw, rh, 0, 0, T); c.stroke();
+          c.fillStyle = G.rgba('#ffd6d0', .25); c.beginPath(); c.arc(cx2, yy, 2.4, 0, T); c.fill();
+          c.fillStyle = tight > .5 ? MEDT : MED; } }
+      c.fillStyle = LUM; c.fillRect(x0, cy - lum, W, lum * 2);                           // the channel
+      for (const sg of [-1, 1]) { c.strokeStyle = LIN; c.lineWidth = 3; edge(sg, lum); c.stroke(); }
+      if (tight > .55) { c.strokeStyle = G.rgba(rd, .75); c.lineWidth = 2; c.setLineDash([7, 6]);
+        for (const sg of [-1, 1]) { edge(sg, 46); c.stroke(); }                           // where the channel used to be
+        c.setLineDash([]);
+        c.fillStyle = rd; for (let i = 0; i < 5; i++) { const ax = x0 + W * (.2 + i * .15);
+          for (const sg of [-1, 1]) { c.beginPath(); c.moveTo(ax, cy + sg * (lum + 6));
+            c.lineTo(ax - 9, cy + sg * (lum + 24)); c.lineTo(ax + 9, cy + sg * (lum + 24)); c.closePath(); c.fill(); } }
+        G.text((x0 + x1) / 2, cy + 5, 'shut', {fs: 13, col: '#ffd9d4', raw: 1}); }
+      if (o.plq) { c.fillStyle = PLQ; c.beginPath();                                      // the small plaque
+        c.ellipse(px, cy + lum - 3, 54, lp(11, 5, tight), 0, 0, T); c.fill();
+        c.strokeStyle = '#a8966c'; c.lineWidth = 1.5; c.stroke(); }
+      if (o.no) { for (let i = 0; i < 12; i++) { const u = (G.t * .5 + i / 12) % 1,       // nitric oxide from the lining
+          xx = x0 + 24 + ((i * 53) % (W - 40)), sg = i % 2 ? 1 : -1;
+        c.fillStyle = G.rgba(NO, .9 * (1 - u)); c.beginPath();
+        c.arc(xx, cy + sg * (lum + 4 + u * 26), 4.5, 0, T); c.fill(); } }
+      if (o.flow && tight < .7) for (let i = 0; i < 9; i++) { const u = ((G.t * .5 + i / 9) % 1);
+        G.rbc(lp(x0 + 8, x1 - 8, u), cy + Math.sin(i * 2.1) * lum * .5, 10, i, '#d2232c', .95); }
+      if (o.drug) { for (let i = 0; i < 5; i++) { const u = cl((since - .4 - i * .25) / 1.6);  // the tablet arrives
+        c.fillStyle = G.rgba(o.drug === 'no' ? NO : DRG, .92); c.beginPath();
+        c.arc(lp(x0 + 40 + i * 92, x0 + 46 + i * 92, u), lp(cy + 120, cy - lum - med * .5, u), 6, 0, T); c.fill(); } }
+      return {px, cy, lum, out: OUT}; };
+    // one muscle cell of that ring
+    const cell = (cx, cy, s, o = {}) => {
+      const tight = o.tight || 0, w = lp(150, 104, tight) * s, h = lp(46, 66, tight) * s;
+      c.fillStyle = '#7a2a33'; c.beginPath(); c.ellipse(cx, cy, w, h, 0, 0, T); c.fill();
+      c.strokeStyle = '#e0918c'; c.lineWidth = 2.5; c.stroke();
+      c.fillStyle = '#4a1219'; c.beginPath(); c.ellipse(cx - w * .08, cy, 22 * s, 13 * s, 0, 0, T); c.fill();
+      c.strokeStyle = G.rgba('#ffd6d0', .65); c.lineWidth = 3;                            // the threads inside
+      for (let i = 0; i < 5; i++) { const yy = cy - h * .56 + i * h * .28;
+        c.beginPath(); c.moveTo(cx - w * .78, yy); c.lineTo(cx + w * .78, yy); c.stroke();
+        c.strokeStyle = G.rgba('#ffd6d0', .3); c.lineWidth = 6;
+        for (let j = 0; j < 5; j++) { const xx = cx - w * .6 + j * w * .3 + (tight ? 8 : 0);
+          c.beginPath(); c.moveTo(xx, yy - 5); c.lineTo(xx + lp(26, 15, tight), yy - 5); c.stroke(); }
+        c.strokeStyle = G.rgba('#ffd6d0', .65); c.lineWidth = 3; }
+      const gate = [cx - w * .52, cy - h];                                                // the calcium gate
+      c.fillStyle = o.block ? DRG : '#2a3a46'; c.beginPath();
+      c.roundRect(gate[0] - 17 * s, gate[1] - 9 * s, 34 * s, 18 * s, 5); c.fill();
+      c.strokeStyle = CA; c.lineWidth = 2.2; c.stroke();
+      if (o.block) { c.fillStyle = DRG; c.beginPath(); c.arc(gate[0], gate[1], 7 * s, 0, T); c.fill();
+        c.strokeStyle = '#efe2ff'; c.lineWidth = 1.5; c.stroke(); }
+      for (let i = 0; i < 7; i++) { const u = (G.t * .55 + i / 7) % 1, open = !o.block;     // calcium coming in
+        c.fillStyle = G.rgba(CA, open ? .95 : .35); c.beginPath();
+        c.arc(gate[0] + (i % 3 - 1) * 9 * s, open ? lp(gate[1] - 60 * s, cy, u) : gate[1] - 60 * s + u * 34 * s, 5 * s, 0, T); c.fill(); }
+      if (o.rho) { const rx = cx + w * .3, ry = cy + h + 62 * s;                            // the switch that blocks 'let go'
+        c.fillStyle = '#3a2a52'; c.beginPath(); c.roundRect(rx - 62 * s, ry - 18 * s, 124 * s, 36 * s, 8); c.fill();
+        c.strokeStyle = '#c9a6ff'; c.lineWidth = 2; c.stroke();
+        G.text(rx, ry + 5 * s, 'Rho-kinase', {fs: 14, col: '#e2d2ff', raw: 1});
+        c.strokeStyle = G.rgba('#c9a6ff', .8); c.lineWidth = 3; c.beginPath();
+        c.moveTo(rx, ry - 20 * s); c.lineTo(rx, cy + h + 6 * s); c.stroke();
+        const mx = rx, my = (ry - 20 * s + cy + h + 6 * s) / 2;
+        c.strokeStyle = rd; c.lineWidth = 4; c.beginPath();
+        c.moveTo(mx - 13 * s, my - 11 * s); c.lineTo(mx + 13 * s, my + 11 * s);
+        c.moveTo(mx + 13 * s, my - 11 * s); c.lineTo(mx - 13 * s, my + 11 * s); c.stroke();
+        G.text(mx + 58 * s, my + 5 * s, 'the let-go signal', {fs: 13, col: rd, raw: 1}); }
+      if (o.recep) { const px = cx + w * .2, py = cy - h;                                    // the receptor the triptan grips
+        c.fillStyle = '#2a3a46'; c.beginPath(); c.roundRect(px - 15 * s, py - 10 * s, 30 * s, 20 * s, 5); c.fill();
+        c.strokeStyle = '#ffb9e0'; c.lineWidth = 2.2; c.stroke();
+        G.text(px, py - 20 * s, '5-HT1B', {fs: 12, col: '#ffb9e0', raw: 1});
+        const u = cl((since - .6) / 1.4);
+        c.fillStyle = '#ff8fd0'; c.beginPath(); c.arc(px, lp(py - 80 * s, py - 12 * s, u), 8 * s, 0, T); c.fill(); }
+      return {cx, cy, w, h, gate}; };
+    const hrs = [82, 64, 64, 64, 76, 66], hr = hrs[n];
+
+    if (n === 0) {
+      const A = artery(sh(34, 30), sh(580, 584), sh(196, 190), {plq: 1, no: 1, flow: 1});
+      LB(A.px, A.cy + 40, sh('A small plaque: about 20% of the channel', 'A plaque, about 20%'),
+        sh(30, 30), sh(74, 70), {col: PLQ, fs: 14});
+      LB(sh(120, 110), A.cy - 72, sh('The lining lets out nitric oxide: stay loose', 'Nitric oxide: stay loose'),
+        sh(330, 300), sh(560, 560), {col: NO, fs: 14});
+      if (!G.clean) panel(sh(36, 32), sh(356, 350), sh(284, 290), [['A ring of muscle around the channel', wt],
+        ['The lining tells it to stay loose', g1], ['Flour sacks up two flights: 76 to 90', g1],
+        ['Her treadmill test is normal', '#9fb3c2']], 'BY DAY', g1);
+    }
+    else if (n === 1) {
+      const t2 = cl((since - .6) / 2.2);
+      const A = artery(sh(34, 30), sh(580, 584), sh(172, 166), {plq: 1, flow: 1, tight: t2});
+      LB(A.px, A.cy, sh('The ring tightens here until nothing gets past', 'Tightens until it is shut'),
+        sh(30, 30), sh(74, 70), {col: rd, fs: 14});
+      { const hx = sh(150, 144), hy = sh(412, 406), s = sh(1.0, 1.04),                    // her heart, bottom wall
+          sil = () => { c.beginPath(); c.moveTo(hx - 84 * s, hy - 44 * s);
+            c.bezierCurveTo(hx - 80 * s, hy - 112 * s, hx + 8 * s, hy - 118 * s, hx + 40 * s, hy - 72 * s);
+            c.bezierCurveTo(hx + 92 * s, hy - 36 * s, hx + 80 * s, hy + 56 * s, hx + 14 * s, hy + 106 * s);
+            c.bezierCurveTo(hx - 44 * s, hy + 76 * s, hx - 98 * s, hy + 26 * s, hx - 84 * s, hy - 44 * s); c.closePath(); };
+        c.fillStyle = '#7d2330'; sil(); c.fill();
+        c.save(); sil(); c.clip();
+        c.fillStyle = G.mix('#7d2330', PALE, .85 * t2); c.beginPath();
+        c.ellipse(hx - 4 * s, hy + 80 * s, 92 * s, 44 * s, 0, 0, T); c.fill();
+        c.fillStyle = '#230a0e'; c.beginPath(); c.ellipse(hx - 8 * s, hy - 8 * s, 38 * s, 54 * s, 0, 0, T); c.fill();
+        c.strokeStyle = 'rgba(255,190,180,.14)'; c.lineWidth = 2;
+        for (let i = 0; i < 8; i++) { const yy = hy - 90 * s + i * 24 * s; c.beginPath();
+          c.moveTo(hx - 96 * s, yy); c.lineTo(hx + 96 * s, yy + 10 * s); c.stroke(); }
+        c.restore();
+        c.strokeStyle = G.rgba('#cfdbe4', .5); c.lineWidth = 1.5; sil(); c.stroke();
+        G.taken(hx - 90 * s, hy - 104 * s, 180 * s, 208 * s);
+        LB(hx, hy + 76 * s, sh('The bottom wall goes pale and stops', 'The bottom wall stops'),
+          sh(330, 300), sh(560, 560), {col: PALE, fs: 14}); }
+      if (!G.clean) panel(sh(312, 306), sh(336, 330), sh(286, 292), [['ST up 3 mm in II, III and aVF', rd],
+        ['Pulse 64, BP 128/78: she is asleep', am], ['It clears in minutes with nitroglycerin', g1],
+        ['Heart block and VT can come with it', rd]], 'FOUR IN THE MORNING', rd);
+    }
+    else if (n === 2) {
+      const C = cell(sh(236, 230), sh(196, 190), sh(1.5, 1.54), {tight: cl((since - .8) / 2), rho: 1});
+      LB(C.gate[0], C.gate[1], sh('Calcium comes in through its gate', 'Calcium comes in'),
+        sh(30, 30), sh(74, 70), {col: CA, fs: 14});
+      LB(C.cx, C.cy, sh('The threads slide over each other: the cell shortens', 'The threads slide: it shortens'),
+        sh(330, 300), sh(560, 560), {col: '#ffd6d0', fs: 14});
+      if (!G.clean) panel(sh(336, 330), sh(392, 386), sh(264, 270), [['Calcium in: the cell shortens', CA],
+        ['Letting go needs an enzyme to strip the signal', wt], ['Rho-kinase holds that enzyme off', '#c9a6ff'],
+        ['A squeeze becomes a cramp', rd]], 'INSIDE ONE MUSCLE CELL', '#8fd8ff');
+    }
+    else if (n === 3) {
+      const C = cell(sh(250, 244), sh(226, 220), sh(1.24, 1.28), {tight: .8, rho: 1, recep: 1});
+      { const sx = sh(58, 54), sy = sh(68, 64);                                            // the cigarette
+        c.fillStyle = '#efe6d8'; c.fillRect(sx, sy, 112, 24);
+        c.fillStyle = '#c98a4a'; c.fillRect(sx + 112, sy, 40, 24);
+        c.fillStyle = '#ff7a4a'; c.beginPath(); c.arc(sx, sy + 12, 11, 0, T); c.fill();
+        for (let i = 0; i < 5; i++) { const u = (G.t * .4 + i / 5) % 1;
+          c.fillStyle = G.rgba('#9fb3c2', .5 * (1 - u)); c.beginPath();
+          c.arc(sx - 16 - u * 44, sy + 12 - u * 38 + Math.sin(u * 9) * 7, 6 + u * 8, 0, T); c.fill(); }
+        G.text(sx + 76, sy + 52, 'Nicotine: less nitric oxide', {fs: 14, col: am, raw: 1}); }
+      LB(C.cx + C.w * .2, C.cy - C.h, sh('Sumatriptan grips the 5-HT1B receptor on this muscle', 'Sumatriptan on 5-HT1B'),
+        sh(330, 300), sh(560, 560), {col: '#ffb9e0', fs: 14});
+      if (!G.clean) panel(sh(336, 330), sh(392, 386), sh(264, 270), [['Twelve cigarettes a day', am],
+        ['Two triptans this week', '#ffb9e0'], ['Stopping smoking is the strongest step', g1],
+        ['The triptan is the wrong drug here', rd]], 'WHO PULLED THE TRIGGER', am);
+    }
+    else if (n === 4) {
+      const t2 = 1 - cl((since - .8) / 2.4);
+      const A = artery(sh(34, 30), sh(580, 584), sh(196, 190), {plq: 1, flow: 1, tight: t2, no: 1, drug: 'no'});
+      LB(A.px, A.cy - 60, sh('Nitroglycerin becomes nitric oxide in the wall', 'It becomes nitric oxide'),
+        sh(30, 30), sh(74, 70), {col: NO, fs: 14});
+      LB(A.px + 120, A.cy + 40, sh('The ring lets go: 2 to 5 minutes', 'The ring lets go'),
+        sh(330, 300), sh(560, 560), {col: g1, fs: 14});
+      if (!G.clean) panel(sh(36, 32), sh(356, 350), sh(284, 290), [['The same message the lining should send', g1],
+        ['ST line flat again in 2 to 5 minutes', g1], ['Pulse 76, BP 114/70, output 4.9 L/min', g1],
+        ['A strip during the pain and one after: that is the diagnosis', am]], 'A TABLET UNDER THE TONGUE', g1);
+    }
+    else {
+      const A = artery(sh(34, 30), sh(580, 584), sh(172, 166), {plq: 1, flow: 1, no: 1});
+      const C = cell(sh(164, 158), sh(414, 408), sh(1.0, 1.04), {block: 1});
+      LB(C.gate[0], C.gate[1] - 10, sh('Diltiazem sits in the calcium gate', 'Diltiazem in the gate'),
+        sh(30, 30), sh(560, 560), {col: DRG, fs: 14});
+      { const kx = sh(396, 390), ky = sh(396, 390), kr = sh(64, 66);                        // the night passes
+        c.strokeStyle = G.rgba('#8fd8ff', .5); c.lineWidth = 2; c.beginPath(); c.arc(kx, ky, kr, 0, T); c.stroke();
+        c.fillStyle = 'rgba(8,16,22,.9)'; c.fill(); G.taken(kx - kr, ky - kr, kr * 2, kr * 2);
+        c.strokeStyle = G.rgba('#8fd8ff', .25); c.lineWidth = 1;
+        for (let i = 0; i < 12; i++) { const a = i / 12 * T; c.beginPath();
+          c.moveTo(kx + Math.cos(a) * kr * .82, ky + Math.sin(a) * kr * .82);
+          c.lineTo(kx + Math.cos(a) * kr * .94, ky + Math.sin(a) * kr * .94); c.stroke(); }
+        const ang = -1.57 + (since % 6) / 6 * T * .5;
+        c.strokeStyle = g1; c.lineWidth = 3.4; c.beginPath(); c.moveTo(kx, ky);
+        c.lineTo(kx + Math.cos(ang) * kr * .6, ky + Math.sin(ang) * kr * .6); c.stroke();
+        G.text(kx, ky + kr + 20, 'midnight to six: no cramp', {fs: 12, col: g1, raw: 1}); }
+      if (!G.clean) panel(sh(312, 306), sh(300, 294), sh(286, 292), [['Less calcium gets in', DRG],
+        ['The ring cannot clamp', g1], ['Pulse 66, BP 118/70, output 4.7 L/min', g1],
+        ['Never stop it suddenly: rebound spasm', rd]], 'AT BEDTIME', g1);
+    }
+    { const per = 60 / hr, beats = [];
+      for (let k = 0; k < 18; k++) { const tt = D.at + (Math.floor((G.t - D.at) / per) - k) * per;
+        if (tt > 0) beats.push({t: tt, p: 1, st: n === 0 || n >= 4 ? 0 : n === 1 ? .167 * cl((G.t - D.at - .6) / 2.2) : .167}); }
+      G.ecg(620, 44, 356, 180, beats, G.narrow ? 'EKG II, ' + hr + '/min'
+        : ['EKG (II): by day, nothing to see', 'EKG (II): 3 mm up as the artery shuts',
+          'EKG (II): still up while the cell stays short', 'EKG (II): during the attack',
+          'EKG (II): flat again, 2 to 5 minutes', 'EKG (II): the whole night, flat'][n]); }
+    { const rows = [[['One small plaque: 20% of the channel', am], ['The lining keeps the ring loose', g1],
+        ['Pulse 76 to 90 carrying flour', g1], ['Exercise does not bring it on', '#9fb3c2']],
+      [['The artery is shut where the plaque sits', rd], ['ST up 3 mm in II, III and aVF', rd],
+        ['Pulse 64, BP 128/78, asleep', am], ['Treat it as an infarct until it clears', '#9fb3c2']],
+      [['Calcium in through its gate', CA], ['The threads slide: the cell shortens', wt],
+        ['Rho-kinase blocks the let-go signal', '#c9a6ff'], ['That is what makes it a cramp', rd]],
+      [['Nicotine takes nitric oxide away', am], ['Sumatriptan grips 5-HT1B on the muscle', '#ffb9e0'],
+        ['Twelve cigarettes a day, two triptans this week', am], ['Stopping smoking is the strongest step', g1]],
+      [['Nitroglycerin becomes nitric oxide', g1], ['Flat again in 2 to 5 minutes', g1],
+        ['Pulse 76, BP 114/70', g1], ['Output 4.9 L/min, resistance 1,280', '#9fb3c2']],
+      [['Diltiazem sits in the calcium gate', DRG], ['The night passes without a cramp', g1],
+        ['Pulse 66, BP 118/70', g1], ['Output 4.7 L/min, resistance 1,360', '#9fb3c2']]][n];
+      G.readout(620, 262, 356, G.clean ? rows.slice(0, 3) : rows, 15); }
+  }
+});
+
 })();

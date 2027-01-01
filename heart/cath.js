@@ -47,7 +47,7 @@
     const S = H.sim(), id = S.cur?.id || '', vis = S.st?.vis || {}, L = {};
     for (const a of vis.clot || []) if (SITE[a]) L[a] = {type:'occ', sev:1};
     const M = {wellens:{lad:{type:'sten', sev:0.92}}, dewinter:{lad:{type:'occ', sev:1}}, nstemi:{lcx:{type:'sten', sev:0.85}}, scad:{lad:{type:'scad', sev:0.99, at:0.42}},   // a long smooth taper, 79% narrower, starting in the middle of the LAD
-      cocaine:{lad:{type:'spasm', sev:0.85}, rca:{type:'spasm', sev:0.7}}, vsr:{lad:{type:'occ', sev:1, old:true}}, lvaneur:{lad:{type:'occ', sev:1, old:true}}, rupture:{lad:{type:'occ', sev:1}},
+      cocaine:{lad:{type:'spasm', sev:0.85}, rca:{type:'spasm', sev:0.7}}, prinz:{rca:{type:'spasm', sev:0.95, at:0.38}},   // smooth arteries with a small plaque, and the spasm sits on that spot: it melts with nitroglycerin vsr:{lad:{type:'occ', sev:1, old:true}}, lvaneur:{lad:{type:'occ', sev:1, old:true}}, rupture:{lad:{type:'occ', sev:1}},
       mrpap:{rca:{type:'occ', sev:1}}, pmvt:{lad:{type:'sten', sev:0.95}}, wenck:{rca:{type:'sten', sev:0.9}}, rosc:{lad:{type:'occ', sev:1}}, sgarb:{lad:{type:'occ', sev:1}}, aivr:{}};
     Object.assign(L, M[id] || {});
     for (const a of vis.stent || []) if (L[a]) delete L[a];
