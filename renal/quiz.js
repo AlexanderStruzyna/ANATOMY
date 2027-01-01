@@ -3,7 +3,7 @@
 // right one away, and the others stay open; the right pick says why it is right (deal.js QPICK). Next is always there, the
 // first pick counts, score by topic, retry the missed ones. Correct answers are spread evenly across A–D.
 import {BANK} from './qbank.js?v=995';
-import {CASES} from './cases.js?v=995';
+import {CASES} from './cases.js?v=1032';
 import {TX} from './tx.js?v=995';
 
 const shuf = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };

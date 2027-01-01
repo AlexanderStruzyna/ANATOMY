@@ -17,6 +17,9 @@ export class Monitor {
   ecg(p, o) {
     const r = o.rh; if (o.arrest) return /fibrillation/.test(r) ? .35 * Math.sin(this.t * 31) * Math.sin(this.t * 7.3) + .2 * Math.sin(this.t * 19.7) : .5 * G(p, .3, .05) - .2 * G(p, .42, .06);
     if (/sine wave/.test(r)) return .7 * Math.sin(p * 6.283);
+    if (/^ventricular tachycardia/.test(r) || (/runs of ventricular/.test(r) && this.nbeat % 12 > 7)) return .95 * G(p, .24, .09) - .55 * G(p, .62, .12);
+    const paced = /^paced/.test(r), chb = /heart block/.test(r);   // wide beats: after a spike, or on their own while the P waves march through
+    if (paced || chb) return (chb ? .1 * G(((this.t % .72) + .72) % .72, .1, .028) + (/spikes/.test(r) && this.t % .86 < .012 ? .9 : 0) : 0) + (paced && p > .2 && p < .212 ? 1 : 0) + (paced ? -1 : 1) * (1 * G(p, .25, .024) - .3 * G(p, .31, .03)) + (paced ? .3 : -.25) * G(p, .55, .06);
     const af = /fibrillation|af\b/.test(r) || r === 'af', wide = /wide/.test(r) || o.k > 6.3 ? 2.2 : 1, peak = /peaked/.test(r) || o.k > 5.9 ? 2.2 : 1, ste = /ST elevation/.test(r) ? .28 : /ST depression/.test(r) ? -.2 : 0, j = /Osborn/.test(r) ? .3 : 0;
     let y = af ? .035 * Math.sin(this.t * 41) + .03 * Math.sin(this.t * 57) : (wide > 1.5 ? .04 : .11) * G(p, .1, .025);
     y += -.12 * G(p, .215, .008 * wide) + 1 * G(p, .24, .011 * wide) - .25 * G(p, .268, .011 * wide) + j * G(p, .3, .018) + ste * (p > .27 && p < .46 ? Math.min(1, (p - .27) * 30) * Math.min(1, (.46 - p) * 12) : 0) + .22 * peak * G(p, .5, .045 / Math.sqrt(peak));

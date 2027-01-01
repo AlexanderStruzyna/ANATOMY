@@ -1,7 +1,7 @@
 // More kidney cases (2026-12-09): device problems (blocked irrigation, forgotten stent, dialysis line infection, fistula
 // steal, CRRT filter clotting, a fallen-out suprapubic catheter), plus gentamicin toxicity, calciphylaxis, diuretic
 // resistance, drug hyperkalaemia, pyelonephritis in pregnancy and cystinuria. Same format as cases.js; appended to CASES.
-import {CASES} from './cases.js?v=995';
+import {CASES} from './cases.js?v=1032';
 const SEPTIC = {temp:38.9, hr:118, sbp:84, dbp:46, rr:24};
 CASES.push(
   {id:'cbiblock', g:'Bladder and prostate', n:'Blocked bladder irrigation after TURP', sum:'Irrigation running, nothing draining, severe suprapubic pain.',
@@ -69,7 +69,7 @@ CASES.push(
     tx:{steps:[['bmp'], ['stopdrug'], ['mg'], ['kiv']], harm:{furo:'Loop diuretics add volume depletion and ototoxicity.', ctcon:'Contrast adds another tubular hit.'}}},
   {id:'calciphyl', g:'CKD, dialysis and transplant', n:'Calciphylaxis on dialysis', sum:'Exquisitely painful violet skin plaques on the thighs that ulcerate.',
     story:'52-year-old woman (mail carrier) on hemodialysis for 4 years, on warfarin for AF, calcium-based binder and calcitriol. Exquisitely painful violaceous net-like plaques on both inner thighs, now black and ulcerating. Phosphate 7.8, calcium 10.2, PTH 1100.',
-    v:{hr:94, sbp:150, dbp:84, temp:37.4}, lab:{cr:7.4, phos:7.8, ca:10.2, alb:3.0, bun:58}, p:{gfrB:6, dx:'normal', cr0:7.4},
+    v:{hr:94, sbp:150, dbp:84, temp:37.4}, lab:{cr:7.4, phos:7.8, ca:10.2, alb:3.0, bun:58}, p:{af:1, gfrB:6, dx:'normal', cr0:7.4},
     vis:{kid:{side:'both', shrink:1, scar:1}}, level:'body', focus:'kidR',
     find:['Calcification of small skin arterioles and thrombosis: painful skin necrosis (calcific uremic arteriolopathy)', 'Risk: high phosphate and calcium-phosphate product, calcium binders, vitamin D, high or very low PTH, warfarin (blocks matrix Gla protein, a calcification inhibitor), obesity, female sex', 'Ulcers infect easily; mortality around 50% at a year'],
     dx:['Clinical, with skin biopsy if unclear (risk of a new ulcer)', 'Calcium, phosphate, PTH; X-ray may show net-like vessel calcification'],

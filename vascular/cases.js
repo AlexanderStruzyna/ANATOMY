@@ -1,7 +1,7 @@
-import {MORE} from './cases2.js?v=995';
+import {MORE} from './cases2.js?v=1032';
 import {MORE4} from './cases4.js?v=995';
-import {MORE5} from './cases5.js?v=995';
-import {MORE6} from './cases6.js?v=995';
+import {MORE5} from './cases5.js?v=1032';
+import {MORE6} from './cases6.js?v=1032';
 import {MORE7} from './cases7.js?v=995';
 // ICU vascular cases. Each case sets the vital signs (v), lesions on named vessels (les), body-wide
 // circulation changes (glob: perf = forward flow, vasodil, constrict, veinFlat, veinFull), skin signs (shock, skin),
@@ -86,7 +86,7 @@ export const CASES = [
     pearl:'Bilateral buttock claudication points above the groin; calf claudication points to the SFA.',
     tx:{steps:[['abi'], ['ctA'], ['antiplt'], ['bypass', 'pta']], harm:{tpa:'Chronic occlusion: lytics do not help and cause bleeding.'}}},
   // ---------------- limb arteries ----------------
-  {id:'ali', g:'Limb arteries', n:'Acute limb ischemia (embolus)', sum:'Sudden cold, white, painful leg in AF.',
+  {id:'ali', rh:'af', g:'Limb arteries', n:'Acute limb ischemia (embolus)', sum:'Sudden cold, white, painful leg in AF.',
     story:'86-year-old woman (retired pharmacist) with atrial fibrillation who stopped her anticoagulant. Sudden severe right calf pain 3 hours ago. Leg cold and white below the knee, numb toes, can still wiggle them. No pedal pulses, no Doppler signal in the foot arteries, femoral pulse present.',
     v:v({hr:112, sbp:150, dbp:86, rr:20, lac:2.2}), g2:{hr:82, sbp:132, dbp:78, lac:1.2},
     les:[{t:'occl', v:'pop_R', u:0.82, len:2, sev:1, coll:0.06}],
@@ -171,7 +171,7 @@ export const CASES = [
     mgmt:['Correct volume, add vasopressin (or steroids) to lower the norepinephrine dose', 'Check cardiac output; inotrope if low', 'Keep limbs warm; topical nitrate in some units'],
     pearl:'The radial arterial line can read falsely low from local vasoconstriction: compare with a femoral line.',
     tx:{steps:[['fluids'], ['weanPress', 'vaso'], ['steroidS'], ['rewarm']], harm:{norepi:'More norepinephrine worsens the digital ischemia.', elevate:'Lowers digital perfusion.'}}},
-  {id:'brach', g:'Limb arteries', n:'Acute arm ischemia (brachial embolus)', sum:'Sudden cold, weak left hand in AF.',
+  {id:'brach', rh:'af', g:'Limb arteries', n:'Acute arm ischemia (brachial embolus)', sum:'Sudden cold, weak left hand in AF.',
     story:'84-year-old woman (retired shop owner) in AF. Her left hand went cold and numb an hour ago; no radial or brachial pulse below the elbow.',
     v:v({hr:118, sbp:142, dbp:84}), g2:{hr:84, sbp:130, dbp:78},
     les:[{t:'occl', v:'brach_L', u:0.88, len:2, sev:1, coll:0.18}],
@@ -202,7 +202,7 @@ export const CASES = [
     mgmt:['Aspirin plus clopidogrel short term, high-intensity statin, BP control', 'Carotid endarterectomy (or stenting) within 2 weeks for 70–99% symptomatic stenosis', 'ABCD2 score estimates early stroke risk'],
     pearl:'The stroke risk is highest in the first days after a TIA: urgent work-up.',
     tx:{steps:[['nihss'], ['ctHead'], ['duplex', 'ctA'], ['antiplt'], ['cea']], harm:{tpa:'Symptoms resolved (TIA): no lytics.'}}},
-  {id:'mca', g:'Brain and neck', n:'Left MCA stroke (large vessel occlusion)', sum:'Sudden right hemiplegia and aphasia.',
+  {id:'mca', rh:'af', g:'Brain and neck', n:'Left MCA stroke (large vessel occlusion)', sum:'Sudden right hemiplegia and aphasia.',
     story:'71-year-old woman (retired musician) with AF found at 08:10 with right face and arm weakness and unable to speak; last known well at 07:20. Eyes deviate to the left. NIHSS 19. Glucose 110 mg/dL.',
     v:v({hr:104, sbp:184, dbp:96, rr:18}), g2:{hr:84, sbp:160, dbp:84},
     les:[{t:'occl', v:'mca_L', u:0.42, len:1.2, sev:1, coll:0.12}],
@@ -273,7 +273,7 @@ export const CASES = [
     pearl:'Always take BP in both arms; use the higher one for decisions.',
     tx:{steps:[['bpboth'], ['duplex', 'ctA'], ['antiplt'], ['pta']], harm:{}}},
   // ---------------- visceral ----------------
-  {id:'ami', g:'Visceral', n:'Acute mesenteric ischemia (SMA embolus)', sum:'Severe abdominal pain, soft belly, AF.',
+  {id:'ami', rh:'af', g:'Visceral', n:'Acute mesenteric ischemia (SMA embolus)', sum:'Severe abdominal pain, soft belly, AF.',
     story:'84-year-old woman (retired accountant) with AF. Sudden severe central abdominal pain 4 hours ago with vomiting and diarrhea. Abdomen soft with minimal tenderness: pain out of proportion to the examination. Lactate 4.8.',
     v:v({hr:124, sbp:104, dbp:62, rr:24, lac:4.8, uop:25, t:37.4}), g2:{hr:92, sbp:118, dbp:70, lac:2, uop:45},
     les:[{t:'occl', v:'sma', u:0.75, len:1.5, sev:1, coll:0.08}],

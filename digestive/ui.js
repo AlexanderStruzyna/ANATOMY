@@ -298,7 +298,7 @@ function drawMon() {
   const v = vitNow, map = Math.round(v.dbp + (v.sbp - v.dbp) / 3), A = UI.arrest;
   const cell = (l, val, bad, col) => `<div class="${bad ? 'bad' : ''}"><span>${l}</span><b style="color:${bad ? '#ff7a6a' : col}">${val}</b></div>`;
   $('#mon').innerHTML = cell('HR', A ? '---' : Math.round(v.hr), v.hr > 120 || v.hr < 50, '#3ef07a') + cell('BP', A ? '--/--' : `${Math.round(v.sbp)}/${Math.round(v.dbp)}`, v.sbp < 90 || v.sbp > 180, '#ff6a5a') + cell('MAP', A ? '--' : map, map < 65, '#ff8a7a') +
-    cell('SpO₂', Math.round(v.spo2) + '%', v.spo2 < 92, '#4fd8ff') + cell('RR', Math.round(v.rr), v.rr > 24 || v.rr < 8, '#f2d35a') + cell('Temp', v.t.toFixed(1), v.t >= 38 || v.t < 35.5, '#e6eef4');
+    cell('SpO₂', Math.round(v.spo2) + '%', v.spo2 < 92, '#4fd8ff') + cell('RR', Math.round(v.rr), v.rr > 24 || v.rr < 8, '#f2d35a') + cell('Temp °F', (v.t * 1.8 + 32).toFixed(1), v.t >= 38 || v.t < 35.5, '#e6eef4');
   const lb = UI.labOverride || UI.case?.lab || {}; $('#labs').innerHTML = Object.entries(lb).map(([k, x]) => `<span class="lab"><b>${esc(k)}</b> ${esc(x)}</span>`).join('');
   const al = $('#alarm'); const msg = A ? 'NO PULSE' : map < 60 ? 'MAP LOW ' + map : v.spo2 < 88 ? 'SpO₂ LOW' : v.hr > 125 ? 'TACHYCARDIA' : '';
   al.className = msg ? 'on ' + (A || map < 60 || v.spo2 < 88 ? 'hi' : 'med') : ''; al.textContent = msg;

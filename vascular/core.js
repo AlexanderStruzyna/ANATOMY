@@ -41,6 +41,9 @@ export const emit = (ev, d) => (S.listeners[ev] || []).forEach(f => f(d));
 const V3 = a => new THREE.Vector3(a[0], a[1], a[2]);
 const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 const mix = (a, b, t) => a + (b - a) * t;
+// The place in the beat (0 to 1) at x average beats. In atrial fibrillation (S.af, from the case) the beats come unevenly.
+const afAt = k => { const s = Math.sin(k * 12.9898) * 43758.5453; return k + (s - Math.floor(s) - 0.5) * 0.42; };
+export const beatPh = x => { if (!S.af) return ((x % 1) + 1) % 1; let k = Math.floor(x) + 1; while (afAt(k) > x) k--; return Math.min(0.999, x - afAt(k)); };
 const mixc = (a, b, t) => [mix(a[0], b[0], t), mix(a[1], b[1], t), mix(a[2], b[2], t)];
 
 let renderer, scene, camera, controls, stage, root, raycaster = new THREE.Raycaster(), clock = new THREE.Clock();
@@ -653,7 +656,7 @@ function spawnAny(p) {
 function respawnArterial(p) { p.ob = null; p.wait = true; }      // back in the heart: it leaves with the next beat (stepParticles)
 const WAVE = new Float32Array(256).map((_, i) => Math.exp(-((((i + 0.5) / 256 - 0.11) / 0.09) ** 2)) * 1.6 + 0.35);      // the pulse: how much faster the blood runs at each part of a beat
 function stepParticles(dt, warm) {
-  const ph = (S.t * S.hr / 60) % 1, wave = 1 / S.pwv, mul = S.flowMul; pm.chart(); if (!S.flowOn && !warm) return pm.draw(PT, false);
+  const ph = beatPh(S.t * S.hr / 60), wave = 1 / S.pwv, mul = S.flowMul; pm.chart(); if (!S.flowOn && !warm) return pm.draw(PT, false);
   // the heart lets cells out as fast as the blood runs at that moment, so that they fill the aorta evenly (at a steady rate they would come in bunches, one for each pause between two beats)
   const asc = S.vk.asc, out = asc.vArr[0] * mul * WAVE[ph * 256 | 0] * dt * S.speed, go = 1 - Math.exp(-out * 0.9);
   for (let n = 0; n < NP; n++) {
@@ -840,7 +843,7 @@ function frame() {
   const dt = Math.min(0.05, clock.getDelta());
   if (!S.paused) S.t += dt * (S.speed || 1) * (S.arrest ? 0 : 1);
   U.uT.value = S.t; U.uHR.value = S.hr; U.uPWV.value = S.pwv; U.uAmp.value = S.amp; U.uPP.value = clamp((S.sbp - S.dbp) / 45, 0.15, 2.2) * (S.arrest ? 0 : 1);
-  const ph = (S.t * S.hr / 60) % 1; S.beatPhase = ph;
+  const ph = beatPh(S.t * S.hr / 60); S.beatPhase = ph;
   U.uBeat.value = S.arrest ? 0 : Math.max(0, Math.sin(Math.min(1, ph / 0.38) * Math.PI));
   U.uMottle.value = S.shock.mottle; U.uPale.value = S.shock.pale; U.uFlush.value = S.shock.flush;
   if (fly) { const k = clamp((performance.now() - fly.t0) / fly.ms, 0, 1), e = k * k * (3 - 2 * k); controls.target.lerpVectors(fly.a, fly.ta, e); camera.position.lerpVectors(fly.b, fly.pb, e); if (k >= 1) fly = null; }

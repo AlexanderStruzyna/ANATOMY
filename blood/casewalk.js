@@ -63,6 +63,11 @@
   const A = REG.anims;
   // The age of the patient, read from the story of the case (first "x-day/week/month/year-old"). Used for the drawn body, the alarm limits and the healthy numbers.
   function ageOf(w) { const t = [w.title, ...(w.steps || []).slice(0, 2).map(s => (s.d || '') + ' ' + (s.li || []).join(' '))].join(' ').replace(/<[^>]*>/g, ' '), U = {day: 1 / 365, week: 1 / 52, month: 1 / 12, year: 1}, m = /(\d+(?:\.\d+)?)[- ](day|week|month|year)s?[- ]old|\bnewborn (?:boy|girl|baby)\b/i.exec(t); return !m ? 40 : m[1] ? +m[1] * U[m[2].toLowerCase()] : 0; }
+  // Does this patient have atrial fibrillation? Read from the title and the first two steps of the case. Then every strip shows uneven beats without P waves.
+  function afOf(w) { const t = [w.title, ...(w.steps || []).slice(0, 2).map(s => (s.d || '') + ' ' + (s.li || []).join(' ') + ' ' + ((s.p || {}).signs || []).join(' '))].join(' ').replace(/<[^>]*>/g, ' ').replace(/(arrhythmia \(new|monitor for|risk of|watch for|look for|no) (AF|atrial fibrillation)\b/gi, ' '); return /\b([Aa]trial fibrillation|AF)\b/.test(t); }
+  const afAt = k => { const s = Math.sin(k * 12.9898) * 43758.5453; return k + (s - Math.floor(s) - .5) * .42; };   // when beat k comes, counted in average beats
+  const afEcg = (G, t, hr, o) => { const rr = 60 / Math.max(20, hr), n = Math.floor(t / rr); let v = .035 * Math.sin(t * 41) + .028 * Math.sin(t * 57 + 1); for (let k = n - 1; k <= n + 1; k++) v += G.pqrst(t - afAt(k) * rr, Object.assign({}, o, {p: 0, qt: Math.min(.26, .3 * Math.sqrt(rr))})); return v; };
+  const afSince = x => { let k = Math.floor(x) + 1; while (afAt(k) > x) k--; return x - afAt(k); };   // how long ago the last beat came, in average beats
   // middle of the healthy range by age: heart rate, systolic pressure, breaths; then the alarm limits of the monitor
   const NORM = y => y < .1 ? {hr: 135, sbp: 72, rr: 42, al: [90, 180, 28, 65, 58, 95]} : y < 1 ? {hr: 128, sbp: 88, rr: 34, al: [90, 175, 22, 55, 68, 110]} : y < 3 ? {hr: 112, sbp: 92, rr: 27, al: [75, 150, 18, 40, 72, 115]} : y < 6 ? {hr: 100, sbp: 96, rr: 23, al: [65, 135, 16, 34, 76, 120]} : y < 12 ? {hr: 88, sbp: 104, rr: 19, al: [60, 120, 12, 30, 82, 130]} : {hr: 84, sbp: 118, rr: 16, al: [50, 120, 8, 26, 90, 180]};
   // what the patient looks like, read from the first lines of the case: woman or man, age (gray hair), and skin and hair tone. Where the case names no background the tone comes from its id, so patients differ and each stays the same.
@@ -74,7 +79,7 @@
   }
   // every walkthrough passes here: the patient's age goes to the pictures, and a child's numbers settle at a child's values, not an adult's
   function made(id) {
-    const w = REG.build && REG.build(id); if (!w || !w.steps) return w; const y = ageOf(w); w.yrs = y; const s0 = w.steps[0], look = lookOf(s0 && s0.d || w.title, id, y); for (const s of w.steps) if (s.p && (s.anim === 'patient' || s.anim === 'tx_assess') && !s.p.look) s.p = Object.assign({}, s.p, {look}); if (y >= 12) return w; const N = NORM(y);
+    const w = REG.build && REG.build(id); if (!w || !w.steps) return w; const y = ageOf(w); w.yrs = y; w.af = afOf(w); const s0 = w.steps[0], look = lookOf(s0 && s0.d || w.title, id, y); for (const s of w.steps) if (s.p && (s.anim === 'patient' || s.anim === 'tx_assess') && !s.p.look) s.p = Object.assign({}, s.p, {look}); if (y >= 12) return w; const N = NORM(y);
     for (const s of w.steps) { if (!s.p) continue; if (s.anim === 'patient' || s.anim === 'tx_assess') s.p = Object.assign({}, s.p, {yrs: y});
       if (s.anim === 'trend') s.p = Object.assign({}, s.p, {series: (s.p.series || []).map(q => q.n === 'HR' && [84, 100, 80].includes(q.b) || q.n === 'HR' && q.b < N.al[0] ? Object.assign({}, q, {b: N.hr, hi: Math.max(q.hi, q.a + 10)}) : q.n === 'SBP' && [118, 100].includes(q.b) ? Object.assign({}, q, {b: N.sbp}) : q.n === 'RR' && q.b < N.al[2] ? Object.assign({}, q, {b: Math.min(N.rr, Math.max(q.a, N.al[2])), hi: Math.max(q.hi, q.a + 6)}) : q)}); }
     return w;
@@ -156,8 +161,8 @@
     const c = G.ctx; c.save(); c.fillStyle = '#05080b'; c.strokeStyle = '#3a4a58'; c.lineWidth = 3; c.beginPath(); c.roundRect ? c.roundRect(x, y, w, h, 10) : c.rect(x, y, w, h); c.fill(); c.stroke();
     const tw = w * .62, row = h / 4, hr = Math.max(1, v.hr ?? 80), rr = v.rr ?? 14;
     const own = !v.flat && !v.vf && REG.strip && cur ? REG.strip(G, hr, cur.id) : null;   // the heart simulator hands over this patient's own rhythm
-    const ecg = own ? own.ecg : u => v.flat ? Math.sin(u * 30) * .02 : v.vf ? Math.sin(u * 47 + G.t * 9) * .35 + Math.sin(u * 23 - G.t * 5) * .25 : G.beats(u * 3 + G.t - .2 * 60 / hr, hr, {st: v.st || 0});
-    const pl = own ? u => own.pleth(u) * .8 * (v.pleth ?? 1) : u => { if (v.flat || v.vf) return 0; const ph = ((u * 3 * hr / 60 + G.t * hr / 60 - .1) % 1 + 1) % 1; return Math.max(0, Math.sin(ph * Math.PI * 1.6)) * (ph < .62 ? 1 : 0) * .8 * (v.pleth ?? 1); };
+    const ecg = own ? own.ecg : u => v.flat ? Math.sin(u * 30) * .02 : v.vf ? Math.sin(u * 47 + G.t * 9) * .35 + Math.sin(u * 23 - G.t * 5) * .25 : cur?.af ? afEcg(G, u * 3 + G.t, hr, {st: v.st || 0}) : G.beats(u * 3 + G.t - .2 * 60 / hr, hr, {st: v.st || 0});
+    const pl = own ? u => own.pleth(u) * .8 * (v.pleth ?? 1) : u => { if (v.flat || v.vf) return 0; const ph = cur?.af ? afSince((u * 3 + G.t) * hr / 60 - .2) : ((u * 3 * hr / 60 + G.t * hr / 60 - .1) % 1 + 1) % 1; return Math.max(0, Math.sin(ph * Math.PI * 1.6)) * (ph < .62 ? 1 : 0) * .8 * (v.pleth ?? 1); };
     const rs = u => Math.sin((u * 3 * rr / 60 + G.t * rr / 60) * TAU) * .5;
     G.wave(x + 12, y + row * .75, tw, row * .5, ecg, '#5fe08a', 2.2);
     G.wave(x + 12, y + row * 1.9, tw, row * .6, pl, '#5fd0ff', 2.2);
@@ -666,5 +671,7 @@ html.cwsplit body{overflow:hidden}`;
   }
   // the case changed underneath us: close the box so it never shows the old patient
   function caseChanged(id) { if (cur && cur.id !== id && pan?.classList.contains('on')) { cur = null; close(); } }
-  window.CaseWalk = {clean: false, steps: id => REG.build ? made(id) : null, lookOf, say, words: () => cur && G ? {title: G.head || cur.steps[step].t, rows: G.rows || []} : null, register, open, close, go, caseChanged, get step() { return step; }, get cur() { return cur; }, anims: REG.anims, bed, monitor, replay, slow: on => speed(!!on, true), get slowed() { return rate < 1; }, SLOW, get lt() { return (clock() - stepT0) / 1000; }, follow: () => follow};
+  // the strip of a test step: this patient's own rate, and atrial fibrillation where the story has it
+  const strip = (G, o) => { const hr = cur?.steps?.[0]?.p?.hr || 75; return cur?.af ? t => afEcg(G, t, hr, o) : t => G.beats(t - .25, hr, o); };
+  window.CaseWalk = {clean: false, strip, steps: id => REG.build ? made(id) : null, lookOf, say, words: () => cur && G ? {title: G.head || cur.steps[step].t, rows: G.rows || []} : null, register, open, close, go, caseChanged, get step() { return step; }, get cur() { return cur; }, anims: REG.anims, bed, monitor, replay, slow: on => speed(!!on, true), get slowed() { return rate < 1; }, SLOW, get lt() { return (clock() - stepT0) / 1000; }, follow: () => follow};
 })();
