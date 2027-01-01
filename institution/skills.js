@@ -145,4 +145,4 @@ window.CASE_LESSONS={"heart:holiday":{"v":"1m0fgz4","mins":18},
 "heart:devinfect":{"v":"1oeqlgu","mins":33},
 "heart:hypothermia":{"v":"165ygvn","mins":33},
 "heart:myxed":{"v":"1grk0xm","mins":34},
-"heart:vasovagal":{"v":"14ep2ud","mins":32}};
+"heart:vasovagal":{"v":"cge7ag","mins":32}};
