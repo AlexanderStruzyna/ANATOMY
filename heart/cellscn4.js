@@ -7535,7 +7535,7 @@ S.push({id: 'stentclot', sim: 'heart', lv: 'Organ', title: 'Three weeks of bare 
   kw: /stent thrombosis|stent clot|ticagrelor|antiplatelet|P2Y12|prasugrel|cangrelor|strut|underexpan|clopidogrel/i,
   src: [['Two weeks after a stent, 26 to 42 of every 100 wires are covered (camera inside the artery, Circ J 2018)', P('29998921')],
     ['One day after the last ticagrelor 58% of the effect is left; by day 5 it is the same as placebo (ONSET/OFFSET, Circulation 2009)', P('19923168')],
-    ['What the camera finds inside a clotted stent: bare wires, and a stent squeezed too small in 44 of 100 (PRESTIGE, Circulation 2017)', P('28720725')],
+    ['What the camera finds inside a clotted stent: bare wires, and a stent opened too little in 66 of 100 at his stage, 44 of 100 over all of them (PRESTIGE, Circulation 2017)', P('28720725')],
     ['By 3 months 95 of every 100 wires are covered (DISCOVERY 1TO3, Circ Cardiovasc Interv 2017)', P('29246909')],
     ['Cangrelor in the vein: platelets are off within 2 minutes, and normal again within an hour (FDA label for Kengreal)', 'https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=88b434fa-8891-4fd5-9d86-7ea64667c08f'],
   ],
@@ -7543,7 +7543,7 @@ S.push({id: 'stentclot', sim: 'heart', lv: 'Organ', title: 'Three weeks of bare 
     {t: 'Day 14: the lining has covered about a third', d: '<b>What you see:</b> lining cells creeping out over the wires from both ends, a layer one cell thick. Two weeks after a stent a camera inside the artery finds <b>26 to 42 of every 100 wires covered</b>, depending on the stent: about a third. The rest is still metal.<br><b>What to do:</b> nothing yet, and that is the point. The drug is not a treatment for a symptom here, it is the only thing standing between bare metal and a clot until the lining finishes the job. Stopping it in the first month is the commonest reason a stent closes.'},
     {t: 'He stops the ticagrelor', d: '<b>What you see:</b> the drug leaving him. One day after the last tablet <b>58%</b> of the platelet blocking is still there. By <b>day 5</b> it is no different from no drug at all: ticagrelor lets go of the receptor, so the effect fades with the drug instead of lasting the life of the platelet.<br><b>What to do:</b> his reasons were real. Nosebleeds and breathlessness are both known effects of ticagrelor, and the breathlessness usually fades. The answer was a phone call and a switch to another drug, never a week with one drug and a cage of bare wires.'},
     {t: 'Day 21: the cage fills with clot', d: '<b>What you see:</b> platelets land on the uncovered wires, release ADP, and every platelet that arrives now has a working P2Y12 switch to answer with. A white platelet plug first, then fibrin threads and trapped red cells, and the channel is gone. Behind it the front wall of his heart goes pale and stops moving.<br><b>What to do:</b> this is a STEMI, <b>3 mm up in V1 to V5</b>, 108 a minute, 96/60. Straight to the laboratory. Up to 1 in 3 die from this, because the blockage is sudden, proximal, and in a wall with no time to grow a collateral.'},
-    {t: 'In the laboratory: why it happened here', d: '<b>What you see:</b> a camera the width of a wire inside his stent. The clot is taken out, and the middle of the cage is narrower than the rest: the stent never opened fully against the wall. A stent squeezed too small is found in <b>44 of every 100</b> patients whose stent clots, and at his stage it is the main reason in about a quarter of them; bare wires are the main reason in most of the rest.<br><b>What to do:</b> a bigger balloon at high pressure presses the wires out to the wall, guided by the picture and not by the eye. <b>Cangrelor</b> runs into the vein and switches the platelets off <b>within 2 minutes</b>, which no tablet can do in a man who is vomiting and shocked.'},
+    {t: 'In the laboratory: why it happened here', d: '<b>What you see:</b> a camera the width of a wire inside his stent. The clot is taken out, and the middle of the cage is narrower than the rest: the stent never opened fully against the wall. Of every 100 patients whose stent clots between day 2 and day 30, as his did, <b>66</b> have a stent opened to less than four fifths of its size; over all stent clots together it is 44 of 100.<br><b>What to do:</b> a bigger balloon at high pressure presses the wires out to the wall, guided by the picture and not by the eye. <b>Cangrelor</b> runs into the vein and switches the platelets off <b>within 2 minutes</b>, which no tablet can do in a man who is vomiting and shocked.'},
     {t: 'Three months on: the wires are lined', d: '<b>What you see:</b> the same segment. <b>95 of every 100 wires</b> are covered by lining cells, the channel is full width, and the blood no longer touches metal anywhere. His tracing is back on the line at 84 a minute, 112/68.<br><b>What to do:</b> one tablet of <b>prasugrel</b> a day beside the aspirin, a drug that neither causes the breathlessness nor needs the twice-a-day timing he struggled with. The rule he was never given: never stop the second antiplatelet without asking the cardiologist, and never let a surgeon stop it either.'},
   ],
   draw(G) { const c = G.ctx, T = G.TAU, D = this.D = this.D || {step: -1, at: 0};
@@ -7705,8 +7705,8 @@ S.push({id: 'stentclot', sim: 'heart', lv: 'Organ', title: 'Three weeks of bare 
       c.restore();
       c.strokeStyle = G.rgba('#9fb3c2', .6); c.lineWidth = 2.5; c.beginPath(); c.arc(zx, zy, zr, 0, T); c.stroke();
       G.text(zx, zy + zr + 20, 'one wire, magnified', {fs: 12, col: '#9fb3c2', raw: 1});
-      const bx = sh(272, 268), by = sh(326, 320), bw = sh(310, 318);                          // how much is covered
-      c.fillStyle = 'rgba(8,16,22,.92)'; c.beginPath(); c.roundRect(bx, by, bw, 116, 10); c.fill(); G.taken(bx, by, bw, 116);
+      const bx = sh(272, 264), by = sh(326, 320), bw = sh(310, 330), bh = sh(116, 140);       // how much is covered
+      c.fillStyle = 'rgba(8,16,22,.92)'; c.beginPath(); c.roundRect(bx, by, bw, bh, 10); c.fill(); G.taken(bx, by, bw, bh);
       c.strokeStyle = G.rgba('#8fd8ff', .5); c.lineWidth = 1.5; c.stroke();
       G.text(bx + 12, by + 22, 'WIRES COVERED, 2 WEEKS', {al: 'left', fs: 12, col: '#8fd8ff', raw: 1});
       [['26 of 100', .26, am], ['42 of 100', .42, g1]].forEach(([s, v, col], i) => {
@@ -7714,7 +7714,7 @@ S.push({id: 'stentclot', sim: 'heart', lv: 'Organ', title: 'Three weeks of bare 
         c.fillStyle = 'rgba(255,255,255,.07)'; c.fillRect(bx + 12, yy, bw - 120, 18);
         c.fillStyle = col; c.fillRect(bx + 12, yy, (bw - 120) * v, 18);
         G.text(bx + bw - 96, yy + 14, s, {al: 'left', fs: 13, col: col, raw: 1}); });
-      G.text(bx + 12, by + 108, 'two stents, the same two weeks', {al: 'left', fs: 12, col: '#9fb3c2', raw: 1});
+      G.text(bx + 12, by + sh(108, 130), 'two stents, the same two weeks', {al: 'left', fs: 12, col: '#9fb3c2', raw: 1});
       LB(t.x + t.w * .22, t.mid - t.half - 14, sh('Lining cells, one layer thick, growing in from both ends', 'Lining creeping in'),
         sh(250, 300), sh(50, 44), {col: CELL, fs: 14});
       LB(zx + zr * .5, zy - 30, sh('Two thirds of the wires are still metal', 'Two thirds still metal'),
@@ -7727,8 +7727,8 @@ S.push({id: 'stentclot', sim: 'heart', lv: 'Organ', title: 'Three weeks of bare 
         const st = cl((since - 1 - i * .12 - (sd < 0 ? .3 : 0)) / 1.4);
         if (st <= 0) continue;
         platelet(t.x + u * t.w, t.mid + sd * (t.half * t.k(u) - 10 * st), 9 * st, 1, 1); }
-      const bx = sh(272, 268), by = sh(300, 296), bw = sh(310, 318);                          // the drug leaving him
-      c.fillStyle = 'rgba(8,16,22,.92)'; c.beginPath(); c.roundRect(bx, by, bw, 152, 10); c.fill(); G.taken(bx, by, bw, 152);
+      const bx = sh(272, 250), by = sh(300, 292), bw = sh(310, 344), bh = sh(152, 178);       // the drug leaving him
+      c.fillStyle = 'rgba(8,16,22,.92)'; c.beginPath(); c.roundRect(bx, by, bw, bh, 10); c.fill(); G.taken(bx, by, bw, bh);
       c.strokeStyle = G.rgba(am, .5); c.lineWidth = 1.5; c.stroke();
       G.text(bx + 12, by + 22, 'HOW MUCH BLOCKING IS LEFT', {al: 'left', fs: 12, col: am, raw: 1});
       [['last tablet', 1, g1], ['one day later', .58, am], ['day 5: none', .02, rd]].forEach(([s, v, col], i) => {
@@ -7736,12 +7736,13 @@ S.push({id: 'stentclot', sim: 'heart', lv: 'Organ', title: 'Three weeks of bare 
         c.fillStyle = 'rgba(255,255,255,.07)'; c.fillRect(bx + 12, yy, bw - 150, 18);
         c.fillStyle = col; c.fillRect(bx + 12, yy, (bw - 150) * v, 18);
         G.text(bx + bw - 128, yy + 14, s, {al: 'left', fs: 12, col: col, raw: 1}); });
-      G.text(bx + 12, by + 144, 'it lets go of the receptor: no drug, no block', {al: 'left', fs: 12, col: '#9fb3c2', raw: 1});
-      swbox(sh(18, 16), sh(316, 312), sh(240, 226), 'P2Y12 working', 'nothing blocking it now', 1);
+      G.text(bx + 12, by + sh(144, 166), sh('it lets go of the receptor: no drug, no block', 'it lets go: no drug, no block'),
+        {al: 'left', fs: 12, col: '#9fb3c2', raw: 1});
+      swbox(sh(18, 16), sh(316, 490), sh(240, 300), 'P2Y12 working', 'nothing blocking it now', 1);
       LB(t.x + t.w * .72, t.mid + t.half + 14, sh('Platelets stick to the bare wires and call others with ADP', 'Platelets stick, and call others'),
         sh(250, 300), sh(560, 556), {col: '#ffc04a', fs: 14});
-      LB(sh(138, 136), sh(370, 366), sh('The switch he was taking is back on', 'The switch is back on'),
-        sh(112, 116), sh(424, 428), {col: rd, fs: 14});
+      LB(sh(138, 166), sh(370, 544), sh('The switch he was taking is back on', 'The switch is back on'),
+        sh(112, 140), sh(424, 428), {col: rd, fs: 14});
     }
     else if (n === 3) {
       const t = tube(SX, SY, SW, SH, {flow: 0, clot: cl(.5 + since * .2), cover: .34});
@@ -7784,7 +7785,7 @@ S.push({id: 'stentclot', sim: 'heart', lv: 'Organ', title: 'Three weeks of bare 
         c.moveTo(bx2 - bw2 * .6, t.mid - bh2 * .48); c.lineTo(bx2 + bw2 * .5, t.mid - bh2 * .48); c.stroke();
         c.strokeStyle = '#cfd9e2'; c.lineWidth = 5; c.beginPath();                            // the shaft it sits on
         c.moveTo(bx2 - bw2 - 10, t.mid); c.lineTo(bx2 + bw2 + 10, t.mid); c.stroke();
-        G.text(bx2, t.mid + bh2 + 20, Math.round(8 + 10 * gw) + ' atmospheres', {fs: 12, col: '#8fd8ff', raw: 1}); }
+        G.text(bx2, SY - 14, Math.round(8 + 10 * gw) + ' atmospheres', {fs: 12, col: '#8fd8ff', raw: 1}); }
       const iy = sh(330, 326), ir = sh(62, 64);                                               // the cage, cut across
       const cut = (cx2, ttl, frac, col, al) => { c.save(); c.globalAlpha = al;
         c.fillStyle = '#1b1012'; c.beginPath(); c.arc(cx2, iy, ir, 0, T); c.fill();
@@ -7806,8 +7807,8 @@ S.push({id: 'stentclot', sim: 'heart', lv: 'Organ', title: 'Three weeks of bare 
       c.beginPath(); c.moveTo(sh(458, 454) - ir - 22, iy - 7); c.lineTo(sh(458, 454) - ir - 14, iy);
       c.lineTo(sh(458, 454) - ir - 22, iy + 7); c.stroke();
       G.text((sh(250, 248) + sh(458, 454)) / 2, iy - ir - 14, 'a bigger balloon', {fs: 12, col: '#8fd8ff', raw: 1});
-      if (!G.clean) panel(sh(18, 16), sh(440, 434), sh(300, 304), [['Squeezed too small: 44 of 100', am],
-        ['Bare wires: the main reason in most', MET], ['A bigger balloon, by the picture', g1],
+      if (!G.clean) panel(sh(18, 16), sh(440, 434), sh(300, 304), [['At his stage: 66 of 100 too small', am],
+        ['Of all clotted stents: 44 of 100', am], ['A bigger balloon, by the picture', g1],
         ['Cangrelor: platelets off in 2 minutes', g1]], 'WHAT THE CAMERA FOUND', '#8fd8ff');
       LB(px, t.mid - t.half - 14, sh('A camera the width of a wire, inside the stent', 'A camera inside the stent'),
         sh(230, 300), sh(50, 44), {col: '#8fd8ff', fs: 14});
@@ -7842,7 +7843,7 @@ S.push({id: 'stentclot', sim: 'heart', lv: 'Organ', title: 'Three weeks of bare 
       [['Day 14: about a third covered', am], ['26 to 42 of every 100 wires', am], ['Two thirds still metal', MET], ['No symptoms at all', '#9fb3c2']],
       [['Last tablet 1 day ago: 58% left', am], ['Day 5: no block at all', rd], ['Nosebleeds and breathlessness were real', '#9fb3c2'], ['The answer was a switch, not a stop', g1]],
       [['Pulse 108, BP 96/60', rd], ['ST up 3 mm, V1 to V5', rd], ['Output 4.4 L/min, index 2.1', am], ['Wedge 20, SvO2 56%', '#9fb3c2']],
-      [['Clot out, stent squeezed too small', am], ['44 of 100 clotted stents are', am], ['Bigger balloon, by the picture', g1], ['Cangrelor: off in 2 minutes', g1]],
+      [['Clot out, stent opened too little', am], ['66 of 100 at his stage, 44 of 100 in all', am], ['Bigger balloon, by the picture', g1], ['Cangrelor: off in 2 minutes', g1]],
       [['95 of 100 wires covered', g1], ['Pulse 84, BP 112/68', g1], ['Output 5.4 L/min, index 2.6', g1], ['One tablet a day, beside aspirin', '#9fb3c2']]][n];
       G.readout(620, 262, 356, G.clean ? rows.slice(0, 3) : rows, 15); }
   }
