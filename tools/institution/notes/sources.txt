@@ -1030,3 +1030,26 @@ cass82 | Faxon, 1,136 people with a bulge of the left ventricle (Am J Cardiol 19
 delay10 | Nguyen, who comes late with a heart attack, 42 studies (Circ Cardiovasc Qual Outcomes 2010) | https://pubmed.ncbi.nlm.nih.gov/20123674/
 xarlab26 | Rivaroxaban tablets, US label (Janssen), 2026 | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=10db92f9-2300-4a80-836b-673e1ae91610
 cast91 | CAST, flecainide or encainide after a heart attack, 1,498 people (N Engl J Med 1991) | https://pubmed.ncbi.nlm.nih.gov/1900101/
+arvcrev25 | Kreimer, ARVC: diagnosis, risk and treatment, a review (2025) | https://pubmed.ncbi.nlm.nih.gov/40202346/
+arvcout15 | Groeneweg, 1,001 people from ARVC families (Circ Cardiovasc Genet 2015) | https://pubmed.ncbi.nlm.nih.gov/25820315/
+rvload11 | La Gerche, the pull on both ventricles during exercise, 53 people (Med Sci Sports Exerc 2011) | https://pubmed.ncbi.nlm.nih.gov/21085033/
+arvcmice11 | Fabritz, load-reducing medicines in mice with a rivet gene fault (J Am Coll Cardiol 2011) | https://pubmed.ncbi.nlm.nih.gov/21292134/
+arvcmap21 | Jiang, circuits in ARVC mapped from inside and outside, 23 people (Heart Rhythm 2021) | https://pubmed.ncbi.nlm.nih.gov/33524624/
+arvcguide25 | Iezzi, guidelines on arrhythmogenic cardiomyopathy compared (Eur Heart J Qual Care 2025) | https://pubmed.ncbi.nlm.nih.gov/40386976/
+arvcecg26 | Maharani, EKG signs of ARVC against harmless spots, 723 people (J Arrhythm 2026) | https://pubmed.ncbi.nlm.nih.gov/42524098/
+arvctf23 | The 2023 European Task Force criteria for ARVC, a review (2024) | https://pubmed.ncbi.nlm.nih.gov/39355594/
+epsilon16 | Platonov, experts disagree about epsilon waves (Heart Rhythm 2016) | https://pubmed.ncbi.nlm.nih.gov/26304715/
+arvctfc20 | Bosman, how well the ARVC points work, 407 people (Europace 2020) | https://pubmed.ncbi.nlm.nih.gov/32294163/
+arvcath18 | Brosnan, EKG of 100 athletes and 100 people with ARVC (JACC Clin Electrophysiol 2018) | https://pubmed.ncbi.nlm.nih.gov/30573127/
+arvcless18 | Wang, less exercise in ARVC, 129 people with an ICD (J Am Heart Assoc 2018) | https://pubmed.ncbi.nlm.nih.gov/29909402/
+arvcicd04 | Wichter, ICD in ARVC, 60 people (Circulation 2004) | https://pubmed.ncbi.nlm.nih.gov/15007002/
+sicdacm26 | The ICD under the skin in arrhythmogenic cardiomyopathy, 123 people (2026) | https://pubmed.ncbi.nlm.nih.gov/43252948/
+arvcmed09 | Marcus, rhythm medicines in ARVC, 95 people (J Am Coll Cardiol 2009) | https://pubmed.ncbi.nlm.nih.gov/19660690/
+arvcflec25 | Flecainide in ARVC, 191 people (JACC Clin Electrophysiol 2025) | https://pubmed.ncbi.nlm.nih.gov/40243965/
+arvcabl19 | Mahida, ablation or medicines in ARVC, 110 people (Heart Rhythm 2019) | https://pubmed.ncbi.nlm.nih.gov/30366162/
+arvcex26 | Exercise in arrhythmogenic cardiomyopathy by gene and kind of sport, a review (2026) | https://pubmed.ncbi.nlm.nih.gov/43175111/
+arvcsport15 | Ruwald, competitive and leisure sport in ARVC, 108 people (Eur Heart J 2015) | https://pubmed.ncbi.nlm.nih.gov/25896080/
+arvcmind12 | James, living with ARVC and an ICD, 86 people (Circ Cardiovasc Genet 2012) | https://pubmed.ncbi.nlm.nih.gov/22238189/
+arvcfam25 | Family checks with a PKP2 change, 295 relatives (Circulation 2025) | https://pubmed.ncbi.nlm.nih.gov/40525281/
+arvcpreg26 | Pregnancy in arrhythmogenic cardiomyopathy (J Cardiovasc Med 2026) | https://pubmed.ncbi.nlm.nih.gov/42065946/
+arvcgene26 | Gasperetti, gene therapy for arrhythmogenic cardiomyopathy, a review (Heart Rhythm 2026) | https://pubmed.ncbi.nlm.nih.gov/41933628/
