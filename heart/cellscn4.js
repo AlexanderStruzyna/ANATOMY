@@ -2776,4 +2776,236 @@ S.push({id: 'myxheart', sim: 'heart', lv: 'Cell', title: 'Myxedema: the hormone 
       : [['Hydrocortisone first, then levothyroxine', g1], ['Blankets, and no hot air', g1], ['64 a minute, 114/72, CI 2.4', g1], ['Breathing 14, and the ring shrinks', g1]];
     G.readout(620, 262, 356, G.clean ? rows.slice(0, 3) : rows, 15); }});
 
+S.push({id: 'simplefaint', sim: 'heart', lv: 'Organ', title: 'A simple faint, from the needle to the floor', zin: 'conduct', zout: 'body',
+  kw: /vasovagal|faint|reflex syncope|syncope/i,
+  src: [['2017 ACC/AHA/HRS guideline on syncope', P('28280232')],
+    ['Sympathetic outflow to muscles during vasovagal syncope (1982)', P('7169498')],
+    ['Muscle sympathetic nerve activity can persist in some faints (2010)', P('20304836')],
+    ['Syncope: a videometric analysis of 56 episodes (the jerks, 1994)', P('8053660')],
+    ['Cerebral blood flow during vasovagal syncope (2000)', P('10648373')]],
+  steps: [{t: 'The alarm', d: '<b>What you see:</b> the needle going into her arm at her first blood draw. The sight of it, the sting and her own fear all reach the brain together, and the body answers the way it answers any alarm: a surge of sympathetic traffic and a squirt of <b>epinephrine</b> from the adrenal glands.<br><b>What that does, at first:</b> her heart speeds up and her blood pressure goes slightly <b>up</b>, not down. This is the part people forget. The faint is not the alarm; it is what the body does a minute or two after the alarm.<br><b>Where she is standing in the story:</b> sitting upright, no breakfast, a little dehydrated, and afraid.'},
+    {t: 'Blood in the legs', d: '<b>What you see:</b> she is sitting with her legs hanging down. Veins are soft-walled, and when blood stands in them they widen and hold more. Several hundred millilitres settle in the veins of her legs and belly and stop coming back to the heart.<br><b>What the heart does with that:</b> it fills only part way. A heart that is only part full still squeezes, and with all that epinephrine it squeezes <b>hard</b>, on a nearly empty chamber. Each beat puts out little.<br><b>Why that matters:</b> a vigorous squeeze on an underfilled ventricle is one of the things that sets off the reflex in the next step.'},
+    {t: 'A silent nerve', d: '<b>What you see:</b> one small artery of the body, with the sympathetic nerve that runs along it. That nerve normally fires in steady bursts, several a minute, and each burst releases norepinephrine that keeps the muscle in the vessel wall slightly tightened. That standing tightness is most of your blood pressure.<br><b>What happens here:</b> the bursts grow rarer and then stop. Without them the muscle lets go, the small arteries open, and the pressure falls even though nothing has been lost from the body.<br><b>Being honest about it:</b> in most recordings from a nerve during a faint the traffic stops. In some people it has been recorded carrying on while the pressure falls anyway, so the silence is the usual story but not the whole of it.'},
+    {t: 'The brake', d: '<b>What you see:</b> the vagus nerve running from the brainstem down to the sinus node, and the node itself. Acetylcholine lands on its receptors, opens a potassium channel and makes the node\'s slow climb to the next beat flatter. A flatter climb takes longer to reach the trigger point, so the beats come further apart.<br><b>Her numbers:</b> <b>38 a minute</b>, blood pressure <b>72/40</b>, cardiac index <b>1.7</b>. The slow heart and the open vessels arrive together, and the pressure has nothing left to stand on.<br><b>What she feels:</b> hot, sick, sweating, and the room going grey at the edges. These warnings are the reflex in progress.'},
+    {t: 'The brain goes dark', d: '<b>What you see:</b> the same seated girl, and a pressure scale beside her. At the level of her heart the mean pressure is about <b>51 mmHg</b>. Her brain sits roughly <b>12 inches higher</b>, and blood has weight: that climb costs about 23 mmHg, so the brain is being fed at about <b>28</b>.<br><b>What follows:</b> below roughly 30 to 40 mmHg the brain cannot keep itself supplied however much it opens its vessels. On an EEG the waves slow, flatten and go out. She goes limp, her eyes stay open, and for a few seconds her arms and legs jerk.<br><b>About those jerks:</b> they are ordinary in a faint. In a study that filmed 56 of them almost every faint had some, which is why a jerk alone does not make it a seizure. No tongue biting, no incontinence and no confusion afterwards.'},
+    {t: 'Legs up', d: '<b>What you see:</b> she is flat with her legs up on the chair. Gravity now works for her: the blood standing in her legs runs back to the heart within seconds, the chamber fills, each beat carries more, and her brain is no longer uphill from her heart.<br><b>What the numbers do:</b> <b>72 a minute</b>, <b>112/68</b>, cardiac index <b>2.8</b>, and the EEG is normal again. She woke within twenty seconds and knew where she was.<br><b>Why lying down is the whole treatment:</b> it undoes both halves of the reflex at once. The vagal brake fades on its own, and the return of blood gives the open vessels something to hold.'}],
+  draw(G) { const c = G.ctx, T = G.TAU, D = this.D = this.D || {step: -1, at: 0};
+    if (D.step !== G.step) { D.step = G.step; D.at = G.t; } const since = G.t - D.at, n = G.step, el = since,
+      cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lp = (a, b, u) => a + (b - a) * u, beats = [],
+      sh = (a, b) => G.narrow ? b : a, SKIN = '#c89a82', NRV = '#f0e2b4', EPI = '#ffd76a';
+    G.bg('#101620', '#05060a');
+    // a heart that looks like a heart: atria, ventricles, aorta and lung artery
+    const HEART = (x, y, s, bt, cut) => { c.save(); c.translate(x, y); c.scale(s, s); c.rotate(.16);
+      c.strokeStyle = '#9c2a36'; c.lineWidth = 22; c.lineCap = 'round';
+      c.beginPath(); c.moveTo(-4, -64); c.quadraticCurveTo(14, -118, -42, -124); c.stroke();
+      c.strokeStyle = '#4a6a9a'; c.lineWidth = 18;
+      c.beginPath(); c.moveTo(-34, -70); c.quadraticCurveTo(-64, -102, -98, -88); c.stroke();
+      c.fillStyle = G.mix('#7a1c28', '#a03a46', bt); c.beginPath(); c.ellipse(-30, -56, 40, 30, -.2, 0, T); c.fill();
+      c.beginPath(); c.ellipse(36, -54, 33, 27, .2, 0, T); c.fill();
+      c.fillStyle = G.mix('#8e2430', '#c05060', bt); c.beginPath();
+      c.moveTo(-62, -30); c.bezierCurveTo(-92, 44, -38, 112, 8, 92); c.bezierCurveTo(62, 70, 78, -8, 52, -42); c.closePath(); c.fill();
+      c.strokeStyle = 'rgba(240,170,158,.35)'; c.lineWidth = 3; c.stroke();
+      if (cut) { const sq = cut.sq || 0, half = cut.fill;
+        c.save(); c.beginPath(); c.ellipse(-2, 22, 44 - sq * 16, 54 - sq * 16, .1, 0, T); c.clip();
+        c.fillStyle = '#3a060c'; c.fillRect(-60, -40, 120, 130);
+        c.fillStyle = '#9c1a26'; c.fillRect(-60, 22 + 54 * (1 - 2 * half), 120, 130); c.restore();
+        c.strokeStyle = '#f0a89a'; c.lineWidth = 4; c.beginPath(); c.ellipse(-2, 22, 44 - sq * 16, 54 - sq * 16, .1, 0, T); c.stroke(); }
+      c.strokeStyle = 'rgba(255,214,140,.45)'; c.lineWidth = 5;
+      c.beginPath(); c.moveTo(-58, -20); c.quadraticCurveTo(-4, 10, 56, -26); c.stroke();
+      c.restore(); };
+    // a girl seen from the side, sitting (sit = 1) or lying with her legs up (sit = 0)
+    const girl = (x, y, s, sit) => { c.save(); c.translate(x, y); c.scale(s, s);
+      c.strokeStyle = '#46566f'; c.lineWidth = 34; c.lineCap = 'round';
+      if (sit) { c.beginPath(); c.moveTo(0, 0); c.lineTo(0, 110); c.stroke();
+        c.beginPath(); c.moveTo(0, 110); c.lineTo(86, 118); c.stroke();
+        c.strokeStyle = '#3c4a5e'; c.lineWidth = 28; c.beginPath(); c.moveTo(86, 118); c.lineTo(96, 236); c.stroke();
+        c.fillStyle = '#20262f'; c.beginPath(); c.roundRect(92, 234, 44, 22, 8); c.fill(); }
+      else { c.beginPath(); c.moveTo(0, 110); c.lineTo(112, 110); c.stroke();
+        c.strokeStyle = '#3c4a5e'; c.lineWidth = 28; c.beginPath(); c.moveTo(112, 110); c.lineTo(182, 58); c.stroke();
+        c.beginPath(); c.moveTo(182, 58); c.lineTo(250, 48); c.stroke();
+        c.fillStyle = '#20262f'; c.beginPath(); c.roundRect(248, 34, 24, 30, 8); c.fill(); }
+      c.fillStyle = SKIN; c.beginPath(); c.arc(sit ? 0 : -34, sit ? -40 : 110, 30, 0, T); c.fill();
+      c.fillStyle = '#6a4a38'; c.beginPath(); c.arc(sit ? 0 : -34, sit ? -46 : 104, 30, Math.PI * .95, Math.PI * 2.05); c.fill();
+      c.restore(); };
+
+    if (n === 0) {   // ---- the needle, and the body's alarm
+      c.fillStyle = SKIN; c.beginPath(); c.roundRect(20, 118, 390, 104, 48); c.fill();
+      c.strokeStyle = 'rgba(120,80,64,.35)'; c.lineWidth = 2; c.stroke();
+      c.strokeStyle = '#4a6a9a'; c.lineWidth = 13; c.lineCap = 'round';
+      c.beginPath(); c.moveTo(44, 182); c.lineTo(170, 172); c.lineTo(300, 180); c.lineTo(402, 172); c.stroke();
+      c.fillStyle = '#6a4a6a'; c.beginPath(); c.roundRect(60, 110, 26, 120, 8); c.fill();
+      { c.save(); c.translate(250, 176); c.rotate(-.38);
+        c.fillStyle = '#cfdbe4'; c.beginPath(); c.roundRect(-10, -9, 64, 18, 5); c.fill();
+        c.strokeStyle = '#9aa6b4'; c.lineWidth = 3; c.beginPath(); c.moveTo(-10, 0); c.lineTo(-34, 4); c.stroke(); c.restore();
+        const fill = cl((since - .6) / 3.4);
+        c.strokeStyle = '#9aa6b4'; c.lineWidth = 4; c.beginPath(); c.moveTo(288, 160); c.quadraticCurveTo(400, 120, 448, 130); c.stroke();
+        c.fillStyle = 'rgba(20,26,34,.9)'; c.beginPath(); c.roundRect(436, 128, 40, 96, 10); c.fill();
+        c.fillStyle = '#8e1a22'; c.fillRect(438, 222 - 92 * fill, 36, 92 * fill);
+        c.strokeStyle = '#9aa6b4'; c.lineWidth = 2; c.strokeRect(436, 128, 40, 96); }
+      { c.save(); c.translate(486, 404);   // the kidney, with its adrenal cap
+        c.fillStyle = '#9c5a4a'; c.beginPath();
+        c.moveTo(-10, -62); c.bezierCurveTo(46, -62, 54, 58, -8, 62); c.bezierCurveTo(-46, 56, -40, 22, -22, 0); c.bezierCurveTo(-40, -22, -44, -56, -10, -62); c.closePath(); c.fill();
+        c.strokeStyle = 'rgba(40,16,12,.4)'; c.lineWidth = 2.5; c.stroke();
+        c.fillStyle = '#b4705c'; c.beginPath(); c.ellipse(12, 0, 26, 42, 0, 0, T); c.fill();
+        c.strokeStyle = '#d8ccb0'; c.lineWidth = 9; c.lineCap = 'round'; c.beginPath(); c.moveTo(-20, 4); c.lineTo(-48, 30); c.lineTo(-54, 74); c.stroke(); c.restore();
+        const lit = .5 + .5 * Math.sin(G.t * 3);
+        c.fillStyle = G.mix('#e0b858', '#fff0c0', lit); c.beginPath();
+        c.moveTo(456, 348); c.quadraticCurveTo(486, 312, 520, 350); c.quadraticCurveTo(488, 338, 456, 348); c.closePath(); c.fill();
+        G.glow(488, 336, 62, EPI, .16 + lit * .18);
+        G.text(492, 480, 'Adrenal gland on the kidney', {fs: 13, col: EPI, w: 210}); }
+      { const HX = 170, HY = 388, bt = Math.abs(Math.sin(G.t * T * 96 / 120));   // the heart, running
+        HEART(HX, HY, .94 - bt * .03, bt);
+        G.glow(HX, HY, 100, '#ff6a5a', .08 + bt * .1);
+        for (let i = 0; i < 5; i++) { const u = (G.t * .5 + i / 5) % 1;
+          G.dot(lp(450, HX + 50, u), lp(340, HY - 10, u) + Math.sin(u * 6) * 14, 6, EPI, 6, 1 - u * .5); } }
+      { c.fillStyle = 'rgba(10,14,20,.85)'; c.beginPath(); c.roundRect(34, 490, 300, 84, 12); c.fill();
+        c.strokeStyle = 'rgba(159,179,194,.4)'; c.lineWidth = 1.4; c.stroke(); G.taken(28, 484, 312, 96);
+        G.text(184, 516, 'WHAT THE PRESSURE DOES FIRST', {fs: 12, col: '#9fb3c2', w: 290});
+        G.arrow(120, 556, 120, 530, EPI, 5); G.text(250, 554, 'a little up', {fs: 16, col: EPI, raw: 1}); }
+      G.label(250, 176, sh('The needle, the sight of it, and her fear', 'The needle, and her fear'), 240, 66, {fs: 15, col: '#cfdbe4'});
+      G.label2(170, 388, 'Epinephrine: the heart speeds up', 140, 290, {fs: 13, col: EPI});
+    } else if (n === 1) {   // ---- blood standing in the legs
+      c.fillStyle = '#3c3026'; c.beginPath(); c.roundRect(44, 318, 200, 16, 5); c.fill();
+      c.fillStyle = '#2f261e'; c.fillRect(56, 334, 14, 150); c.fillRect(218, 334, 14, 150);
+      girl(120, 200, 1, 1);
+      { const fillv = cl((since - .4) / 4);   // the veins of the hanging leg, widening as blood stands in them
+        const LV = [[214, 322], [222, 380], [228, 432]];
+        G.duct(LV, 10 + fillv * 16, {wall: '#5a7aa8', lum: '#23406a', wt: 2});
+        for (let i = 0; i < 6; i++) { const u = cl(fillv * 1.3 - i * .1), Pp = G.along(LV, 1 - u * .9);
+          if (u > 0) G.rbc(Pp[0], Pp[1], 9, i, '#6a2a58', .85); }
+        for (let i = 0; i < 4; i++) { const u = (G.t * .3 + i / 4) % 1; G.arrow(260, lp(330, 430, u), 260, lp(350, 450, u), '#7aa8d8', 3, .7); } }
+      { const HX = 448, HY = 236, ph = (G.t * 92 / 60) % 1, sq = ph < .34 ? Math.sin(ph / .34 * Math.PI) : 0;
+        HEART(HX, HY, 1.1, sq, {sq, fill: .5});
+        for (let i = 0; i < 4; i++) { const u = (G.t * .6 + i / 4) % 1; if (u < .5) G.dot(HX + 46 + u * 80, HY - 80 - u * 40, 5 - u * 2, '#ff9a8a', 4, (1 - u * 2) * .8); }
+        G.text(HX, 392, sh('It fills only half, and squeezes hard', 'Half full, squeezing hard'), {fs: 14, col: '#ff9a8a', w: 250}); }
+      G.label(226, 400, sh('The leg veins widen and hold the blood', 'Blood stands in the leg veins'), 250, 520, {fs: 14, col: '#7aa8d8'});
+      G.label2(120, 160, 'Sitting, with her legs hanging down', 140, 80, {fs: 13, col: '#cfdbe4'});
+    } else if (n === 2) {   // ---- the nerve to the vessel falls silent
+      const quiet = cl((since - .8) / 3.2), wide = lp(26, 44, quiet);
+      const AR = [[0, 250], [160, 238], [340, 256], [610, 244]];
+      G.duct(AR, wide, {wall: '#c06a70', lum: '#7a1a24', wt: 3});
+      for (let i = 0; i < 7; i++) { const u = (G.t * .16 + i / 7) % 1, Pp = G.along(AR, u); G.rbc(Pp[0], Pp[1] + Math.sin(u * 9) * 6, 10, i, '#8e1a22', .85); }
+      { const NV = [[0, 146], [150, 156], [330, 142], [610, 152]];
+        c.strokeStyle = NRV; c.lineWidth = 7; c.lineCap = 'round'; c.beginPath();
+        for (let i = 0; i <= 30; i++) { const Pp = G.along(NV, i / 30); c.lineTo(Pp[0], Pp[1]); } c.stroke();
+        for (let i = 0; i < 7; i++) { const Pp = G.along(NV, .06 + i * .14);   // the swellings that hold the transmitter
+          c.fillStyle = NRV; c.beginPath(); c.ellipse(Pp[0], Pp[1], 13, 10, 0, 0, T); c.fill();
+          c.strokeStyle = 'rgba(120,104,60,.6)'; c.lineWidth = 1.6; c.stroke();
+          const on = (G.t * (1.4 - quiet * 1.35) + i * .13) % 1;
+          if (quiet < .92 && on < .3) for (let k = 0; k < 3; k++) G.dot(Pp[0] - 8 + k * 8, lp(Pp[1] + 12, 232 - wide / 2, on / .3), 5, '#8fd0ff', 5, 1 - on / .3); } }
+      { const X = 34, Y = 430, W = 540, H = 96;   // the burst trace: many, then fewer, then none
+        c.fillStyle = 'rgba(4,10,12,.92)'; c.fillRect(X, Y - H, W, H); G.taken(X, Y - H - 26, W, H + 34);
+        c.strokeStyle = 'rgba(159,179,194,.35)'; c.lineWidth = 1.2; c.strokeRect(X, Y - H, W, H);
+        G.text(X + 8, Y - H + 15, 'TRAFFIC IN THAT NERVE', {fs: 13, col: '#a8f0c0', al: 'left', raw: 1});
+        c.strokeStyle = '#8fe0a0'; c.lineWidth = 2.2; c.beginPath(); c.moveTo(X + 4, Y - 14);
+        for (let i = 0; i < 260; i++) { const u = i / 260, x = X + 6 + u * (W - 12), dens = cl(1 - u * 1.12);
+          const hit = hash(Math.floor(i / 3) + 1) < dens * .34 && i % 3 === 0;
+          c.lineTo(x, Y - 14 - (hit ? 20 + hash(i) * 42 : 0)); c.lineTo(x + 1.6, Y - 14); } c.stroke();
+        G.text(X + 10, Y + 20, sh('Now', 'Now'), {fs: 12, col: '#9fb3c2', al: 'left', raw: 1});
+        G.text(X + W - 10, Y + 20, sh('A minute later: nothing', 'Later: nothing'), {fs: 12, col: '#ff9a8a', al: 'right', raw: 1}); }
+      G.label(330, 142, sh('The sympathetic nerve that holds this vessel tight', 'The nerve that holds it tight'), 300, 64, {fs: 14, col: NRV});
+      G.label(250, 252, quiet > .6 ? sh('No bursts: the wall lets go and the vessel opens', 'It lets go, and opens') : sh('Each burst tightens the muscle a little', 'Each burst tightens it'), 260, 338, {fs: 14, col: quiet > .6 ? '#ff9a8a' : '#8fd0ff'});
+    } else if (n === 3) {   // ---- the vagus puts the brake on
+      c.fillStyle = '#c8a890'; c.beginPath(); c.ellipse(108, 126, 62, 48, -.2, 0, T); c.fill();
+      c.fillStyle = '#b89480'; c.beginPath(); c.roundRect(84, 150, 46, 96, 18); c.fill();
+      c.strokeStyle = 'rgba(90,60,46,.4)'; c.lineWidth = 2.5;
+      for (let i = 0; i < 4; i++) { c.beginPath(); c.arc(108, 126, 20 + i * 12, Math.PI * 1.1, Math.PI * 1.9); c.stroke(); }
+      G.text(108, 70, 'BRAINSTEM', {fs: 12, col: '#9fb3c2', w: 180});
+      { const VG = [[112, 242], [142, 312], [196, 368], [262, 386]];
+        c.strokeStyle = NRV; c.lineWidth = 12; c.lineCap = 'round'; c.beginPath();
+        for (let i = 0; i <= 30; i++) { const Pp = G.along(VG, i / 30); c.lineTo(Pp[0], Pp[1]); } c.stroke();
+        for (let i = 0; i < 4; i++) { const u = ((G.t * .45 + i / 4) % 1), Pp = G.along(VG, u); G.dot(Pp[0], Pp[1], 7, '#c8a0ff', 7, .9); }
+        G.text(128, 300, 'Vagus', {fs: 14, col: NRV, raw: 1}); }
+      { const HX = 330, HY = 438, bt = Math.abs(Math.sin(G.t * T * 38 / 120));
+        HEART(HX, HY, 1.05, bt);
+        c.fillStyle = '#ffd76a'; c.beginPath(); c.arc(296, 382, 15, 0, T); c.fill();
+        G.glow(296, 382, 46, '#ffd76a', .2 + .2 * bt);
+        G.text(330, 566, 'The sinus node, with the brake on', {fs: 14, col: '#ffd76a', w: 260}); }
+      { const X = 330, Y = 96, W = 262, H = 150;   // the node's climb to the next beat, flatter now
+        c.fillStyle = 'rgba(4,10,12,.92)'; c.fillRect(X, Y, W, H); G.taken(X, Y - 26, W, H + 30);
+        c.strokeStyle = 'rgba(159,179,194,.35)'; c.lineWidth = 1.2; c.strokeRect(X, Y, W, H);
+        G.text(X + 9, Y + 16, 'ONE CLIMB TO THE NEXT BEAT', {fs: 12, col: '#a8f0c0', al: 'left', raw: 1});
+        c.strokeStyle = 'rgba(180,196,212,.45)'; c.lineWidth = 2; c.setLineDash([6, 5]); c.beginPath();
+        for (let i = 0; i <= 40; i++) { const u = i / 40; c.lineTo(X + 10 + u * 110, Y + H - 22 - u * 86); } c.stroke(); c.setLineDash([]);
+        c.strokeStyle = '#6cf09a'; c.lineWidth = 3; c.beginPath();
+        for (let i = 0; i <= 60; i++) { const u = i / 60; c.lineTo(X + 10 + u * 240, Y + H - 22 - u * 58); } c.stroke();
+        G.dot(X + 10 + ((G.t * .42) % 1) * 240, Y + H - 22 - ((G.t * .42) % 1) * 58, 7, '#6cf09a', 8, 1);
+        G.text(X + 92, Y + 44, 'Normal', {fs: 12, col: '#9fb3c2', raw: 1});
+        G.text(X + 176, Y + 128, 'Now', {fs: 12, col: '#6cf09a', raw: 1}); }
+      { c.fillStyle = 'rgba(10,14,20,.85)'; c.beginPath(); c.roundRect(430, 300, 164, 140, 12); c.fill();
+        c.strokeStyle = 'rgba(255,122,106,.5)'; c.lineWidth = 1.4; c.stroke(); G.taken(424, 294, 176, 152);
+        G.text(512, 330, '38 a minute', {fs: 17, col: rd, raw: 1}); G.text(512, 368, '72/40', {fs: 17, col: rd, raw: 1});
+        G.text(512, 406, 'CI 1.7', {fs: 17, col: rd, raw: 1}); }
+      G.label2(296, 382, 'Acetylcholine opens a potassium channel here', 300, 604 - 36, {fs: 13, col: '#c8a0ff'});
+    } else if (n === 4) {   // ---- 12 inches of blood between the heart and the brain
+      c.fillStyle = '#3c3026'; c.beginPath(); c.roundRect(44, 414, 180, 15, 5); c.fill();
+      c.fillStyle = '#2f261e'; c.fillRect(56, 429, 13, 124); c.fillRect(200, 429, 13, 124);
+      girl(104, 214, .92, 1);
+      { const jk = (el % 2.4) < .22 ? Math.sin(G.t * 42) * 7 : 0;
+        c.strokeStyle = '#46566f'; c.lineWidth = 22; c.lineCap = 'round';
+        c.beginPath(); c.moveTo(104, 250); c.lineTo(150 + jk, 306); c.lineTo(190 + jk * 2, 332); c.stroke();
+        c.fillStyle = SKIN; c.beginPath(); c.arc(198 + jk * 2, 336, 12, 0, T); c.fill(); }
+      { const dark = cl((since - 1) / 2.6);
+        c.fillStyle = G.mix('#e8b0b8', '#6a4a58', dark); c.beginPath(); c.ellipse(104, 168, 34, 28, -.2, 0, T); c.fill();
+        c.strokeStyle = 'rgba(80,40,50,.5)'; c.lineWidth = 2;
+        for (let i = 0; i < 4; i++) { c.beginPath(); c.arc(104, 168, 10 + i * 7, Math.PI * 1.05, Math.PI * 1.95); c.stroke(); }
+        for (let i = 0; i < 5; i++) { const u = (G.t * .5 + i / 5) % 1; if (u < 1 - dark) G.dot(104 - 20 + u * 40, 210 - u * 30, 4, '#ff7a6a', 3, (1 - dark) * .8); } }
+      { const X = 268, Y0 = 150, Y1 = 430;   // the scale between the brain and the heart
+        c.strokeStyle = 'rgba(180,196,212,.5)'; c.lineWidth = 2; c.setLineDash([5, 5]);
+        c.beginPath(); c.moveTo(130, Y0); c.lineTo(X + 40, Y0); c.moveTo(130, Y1); c.lineTo(X + 40, Y1); c.stroke(); c.setLineDash([]);
+        G.arrow(X, Y1, X, Y0, '#9fd0ff', 4); G.arrow(X, Y0, X, Y1, '#9fd0ff', 4);
+        G.text(X + 86, (Y0 + Y1) / 2 + 6, '12 inches', {fs: 15, col: '#9fd0ff', raw: 1});
+        G.text(X + 130, Y0 + 6, '28 at the brain', {fs: 16, col: rd, raw: 1});
+        G.text(X + 130, Y1 + 6, '51 at the heart', {fs: 16, col: am, raw: 1});
+        G.text(X + 152, Y0 + 32, 'mmHg, mean', {fs: 12, col: '#9fb3c2', raw: 1}); }
+      { const X = 34, Y = 560, W = 560, H = 96;
+        c.fillStyle = 'rgba(4,10,12,.92)'; c.fillRect(X, Y - H, W, H); G.taken(X, Y - H - 24, W, H + 30);
+        c.strokeStyle = 'rgba(159,179,194,.35)'; c.lineWidth = 1.2; c.strokeRect(X, Y - H, W, H);
+        G.text(X + 9, Y - H + 16, 'EEG', {fs: 13, col: '#a8f0c0', al: 'left', raw: 1});
+        c.strokeStyle = '#6cf09a'; c.lineWidth = 2.2; c.beginPath();
+        for (let i = 0; i <= 420; i++) { const u = i / 420, x = X + 8 + u * (W - 16);
+          const amp = u < .3 ? 14 : u < .62 ? 26 : u < .78 ? 26 * (1 - (u - .62) / .16) : 1.2,
+            fr = u < .3 ? 58 : u < .62 ? 15 : 9;
+          c.lineTo(x, Y - 46 + Math.sin(u * fr + G.t * 3) * amp * (.7 + .3 * Math.sin(u * 37))); } c.stroke();
+        G.text(X + 70, Y - 8, 'Awake', {fs: 12, col: '#9fb3c2', raw: 1});
+        G.text(X + 250, Y - 8, 'Slow', {fs: 12, col: am, raw: 1});
+        G.text(X + 470, Y - 8, 'Flat: about 20 seconds', {fs: 12, col: rd, raw: 1}); }
+      G.label(104, 168, sh('Below about 30 mmHg the brain cannot keep up', 'The brain cannot keep up'), 150, 74, {fs: 14, col: rd});
+      G.label2(198, 336, 'A few jerks: ordinary in a faint', 214, 268, {fs: 13, col: am});
+    } else {   // ---- flat, with her legs up
+      c.fillStyle = '#3c3026'; c.beginPath(); c.roundRect(356, 370, 206, 16, 5); c.fill();
+      c.fillStyle = '#2f261e'; c.fillRect(370, 386, 14, 66); c.fillRect(534, 386, 14, 66);
+      c.fillStyle = '#20282f'; c.fillRect(0, 452, 610, 14);
+      girl(150, 342, 1, 0);
+      for (let i = 0; i < 5; i++) { const u = (G.t * .45 + i / 5) % 1;   // the leg blood running back
+        G.arrow(lp(436, 238, u), lp(376, 438, u), lp(414, 218, u), lp(384, 444, u), '#7aa8d8', 4, .75); }
+      { const HX = 232, HY = 414, ph = (G.t * 72 / 60) % 1, sq = ph < .34 ? Math.sin(ph / .34 * Math.PI) : 0;
+        HEART(HX, HY, .64, sq, {sq: sq * .4, fill: .92});
+        G.glow(HX, HY, 86, '#5fe08a', .12);
+        G.text(HX + 10, 530, sh('Full again, and the beats carry more', 'Full again'), {fs: 14, col: g1, w: 260}); }
+      { const X = 34, Y = 230, W = 540, H = 86;
+        c.fillStyle = 'rgba(4,10,12,.92)'; c.fillRect(X, Y - H, W, H); G.taken(X, Y - H - 24, W, H + 26);
+        c.strokeStyle = 'rgba(159,179,194,.35)'; c.lineWidth = 1.2; c.strokeRect(X, Y - H, W, H);
+        G.text(X + 9, Y - H + 16, 'EEG: normal again', {fs: 13, col: '#a8f0c0', al: 'left', raw: 1});
+        c.strokeStyle = '#6cf09a'; c.lineWidth = 2.2; c.beginPath();
+        for (let i = 0; i <= 420; i++) { const u = i / 420; c.lineTo(X + 8 + u * (W - 16), Y - 36 + Math.sin(u * 58 + G.t * 3) * 15 * (.7 + .3 * Math.sin(u * 31))); } c.stroke(); }
+      { c.fillStyle = 'rgba(10,14,20,.85)'; c.beginPath(); c.roundRect(430, 494, 166, 94, 12); c.fill();
+        c.strokeStyle = 'rgba(95,224,138,.5)'; c.lineWidth = 1.4; c.stroke(); G.taken(424, 488, 178, 106);
+        G.text(513, 524, '72 a minute', {fs: 16, col: g1, raw: 1}); G.text(513, 552, '112/68', {fs: 16, col: g1, raw: 1});
+        G.text(513, 578, 'CI 2.8', {fs: 16, col: g1, raw: 1}); }
+      G.label(440, 372, sh('Legs on the chair: the blood runs back in seconds', 'Legs up: the blood runs back'), 400, 306, {fs: 14, col: g1});
+    }
+    // ---------------------------------------------------------------- the strip
+    { const hr = [96, 92, 88, 38, 38, 72][n], per = 60 / hr;
+      for (let k = 0; k < 12; k++) { const tt = D.at + (Math.floor(el / per) - k) * per; if (tt > 0) beats.push({t: tt, p: 1}); }
+      G.ecg(620, 44, 356, 180, beats, ['EKG: 96 a minute as the needle goes in', 'EKG: 92 a minute, and each beat is small',
+        'EKG: 88 a minute, and the pressure is already falling', 'EKG: 38 a minute', 'EKG: 38 a minute through the twenty seconds', 'EKG: 72 a minute'][n]); }
+    const rows = n === 0 ? [['First blood draw, and no breakfast', wt], ['Epinephrine: the heart speeds up', am], ['The pressure goes a little up first', am], ['She has fainted at the sight of blood before', wt]]
+      : n === 1 ? [['Sitting, with her legs hanging down', wt], ['The leg veins widen and hold the blood', am], ['The heart fills only half', rd], ['It squeezes hard on a half-empty chamber', rd]]
+      : n === 2 ? [['The nerve to the small arteries falls silent', rd], ['The bursts grow rarer, then stop', am], ['The vessels open, and the pressure falls', rd], ['Nothing has been lost from the body', wt]]
+      : n === 3 ? [['The vagus puts the brake on the node', rd], ['38 a minute, 72/40', rd], ['Cardiac index 1.7', rd], ['Hot, sick, sweating: the reflex in progress', am]]
+      : n === 4 ? [['Mean 51 mmHg at the heart', am], ['About 28 at the brain, 12 inches higher', rd], ['EEG slows, flattens, about 20 seconds', rd], ['Limp, eyes open, a few jerks', am]]
+      : [['Flat, with her legs on the chair', g1], ['The blood in her legs runs back', g1], ['72 a minute, 112/68', g1], ['Cardiac index 2.8, and the EEG is normal', g1]];
+    G.readout(620, 262, 356, G.clean ? rows.slice(0, 3) : rows, 15); }});
+
 })();
