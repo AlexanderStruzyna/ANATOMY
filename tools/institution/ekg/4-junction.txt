@@ -83,7 +83,7 @@ tx: g7;g7p
 sign: Narrow, regular and over 100, without sinus P waves, and it speeds up slowly
 goal: Know the fast junction, and why a shock or adenosine does not end it.
 feel: Four hours later the same 86-year-old woman is more confused. The regular rhythm on the monitor has climbed step by step from 80 to 124.
-mech: A group of cells in the junction fires by itself, faster and faster ; It is a spot and not a loop, so it warms up and cools down instead of starting in one beat ; The atria follow from below, or they go on with their own rhythm: then more QRS complexes than P waves pass by ; Too much digoxin, a stitch or swelling near the node after surgery, and adrenaline all feed it
+mech: A group of cells in the junction fires by itself, faster and faster ; It is a spot and not a loop, so it warms up and cools down instead of starting in one beat ; The atria follow from below, or they go on with their own rhythm: then more QRS complexes than P waves pass by ; Too much digoxin, a stitch or swelling near the node after surgery, and epinephrine all feed it
 pulse: The ventricles are fast, and the atrial kick is missing. A small child after heart surgery can lose a third of the output this way.
 look: How did it start: slowly, or in one beat? ; Digoxin: level, kidneys, potassium ; In a child: the first two days after heart surgery ; Look for P waves that are slower than the QRS ; Fever, pain, epinephrine or milrinone drips
 plan: Take away what drives the spot. Shocks and adenosine stop loops, and this is not a loop.
@@ -100,7 +100,7 @@ tx: g7;g8@heart:jet;g10@heart:jet
 - It is sinus tachycardia || Sinus P waves would stand before each QRS.
 # patient
 ? A 5-month-old girl has this rhythm at 206 a minute, eight hours after heart surgery. What helps first? | A child after surgery | g8@heart:jet
-+ Cooling, sedation, and less epinephrine || Right. Heat, pain and adrenaline drive the spot. Then come amiodarone and pacing of the atria.
++ Cooling, sedation, and less epinephrine || Right. Heat, pain and epinephrine drive the spot. Then come amiodarone and pacing of the atria.
 - A shock, repeated until it stops || It starts again within seconds.
 - More epinephrine, because the pressure is low || It feeds the spot, and the pressure falls further.
 - Digoxin, to slow the ventricles || It can irritate the junction even more.

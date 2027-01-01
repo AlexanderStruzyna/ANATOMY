@@ -19,9 +19,9 @@ why: Nothing in this table shows danger. The rhythm is wrong, but he is not in t
 - His watch showed 138, and not more than 150 || No single number of beats separates safe from dangerous. What counts is whether blood still reaches the brain and the skin.
 
 # How the rhythm is lost
-## Three nights of drinking, hardly any sleep | x:mol/b1ar-2~norepi=Adrenaline at a heart cell, 3D
-Alcohol calms the brain, but the heart sees something else. While he drinks, and even more while the alcohol leaves his body again, his nerves pour out adrenaline. The same happens to a body that has not slept.
-Adrenaline docks onto the cells of the heart and tells them: beat faster, beat harder, be ready to fire. That is useful when you run away from a dog. For a heart at rest it is noise.
+## Three nights of drinking, hardly any sleep | x:mol/b1ar-2~norepi=Epinephrine at a heart cell, 3D
+Alcohol calms the brain, but the heart sees something else. While he drinks, and even more while the alcohol leaves his body again, his nerves pour out epinephrine (adrenaline). The same happens to a body that has not slept.
+Epinephrine docks onto the cells of the heart and tells them: beat faster, beat harder, be ready to fire. That is useful when you run away from a dog. For a heart at rest it is noise.
 At the beer festival in Munich, researchers recorded the EKG of 3,028 visitors. The more alcohol they had in their breath, the more often the heart was too fast or out of rhythm [beer17].
 
 ## Water, potassium and magnesium go down the drain | blood/kshift/0=Where potassium lives, 3D
@@ -58,7 +58,7 @@ Alcohol explains a lot. But the first attack of a life is also the chance to fin
 find: Potassium 3.4 mEq/L, magnesium 1.6 mg/dL | Both at the lower edge | Lost with the water, and with three days of drinks in place of food. Low values keep the attack going, so this is the first thing to correct.
 find: Thyroid hormone (TSH) | Normal | Too much thyroid hormone drives the heart day and night and can bring on this rhythm at any age. One blood test rules it out.
 find: Troponin | Normal | No heart muscle has died. You ask for it because a racing heart can hide a heart attack, or cause one in a narrowed artery.
-find: Drug test | Negative | Cocaine and amphetamine do to the heart what adrenaline does, only stronger. Ask without judging, or you will not get an honest answer.
+find: Drug test | Negative | Cocaine and amphetamine do to the heart what epinephrine does, only stronger. Ask without judging, or you will not get an honest answer.
 find: Ultrasound of the heart | Healthy valves, normal size | This is good news for the future. A stretched atrium or a sick valve would make new attacks very likely.
 find: EKG between the attacks | No sign of an extra wire | An inborn extra wire between atria and ventricles would change the treatment completely: then medicines that slow the AV node are dangerous.
 
@@ -67,7 +67,7 @@ dx: Fast sinus rhythm after a hangover | Fast but regular, with the same small P
 dx: A short circuit at the AV node | It starts from one beat to the next and is as regular as a clock, 150 to 250 a minute | The wave runs in one small circle, so every lap takes the same time
 dx: Atrial flutter | Regular, often close to 150, and the line between the beats looks like the teeth of a saw | One large wave runs around the right atrium, and every second lap gets through
 dx: ! Fibrillation with an extra wire | Irregular as well, but often over 200, and the beats are wide and change their shape | The extra wire has no brake, so the waves of the atria reach the ventricles unfiltered
-dx: ! Cocaine or amphetamine | Wide pupils, sweat, high pressure, sometimes chest pain | The drug keeps adrenaline at the cells and can close a coronary artery
+dx: ! Cocaine or amphetamine | Wide pupils, sweat, high pressure, sometimes chest pain | The drug keeps epinephrine at the cells and can close a coronary artery
 settle: No P waves, and gaps that follow no pattern at all, in the EKG that you record while he feels it.
 trap: Calling every fast pulse after a party a hangover. A hangover makes a pulse fast, but it does not make it irregular.
 
@@ -81,8 +81,8 @@ why: Each hour without alcohol makes the rest of the cells longer again. The sma
 
 ## If the racing bothers him: slow the door | x:mol/b1ar-2~blocker=The place a beta blocker takes, 3D
 You do not have to end the fibrillation to make him feel better. It is enough when fewer waves get through the AV node.
-A beta blocker such as metoprolol sits down in the place where adrenaline would dock. The door gets slower, the heart has time to fill, and the thumping fades.
-num: 2.5 to 5 mg | metoprolol slowly into a vein, up to three times | It fits him well, because adrenaline is his problem. In somebody with asthma or a weak heart you would think twice | af23
+A beta blocker such as metoprolol sits down in the place where epinephrine would dock. The door gets slower, the heart has time to fill, and the thumping fades.
+num: 2.5 to 5 mg | metoprolol slowly into a vein, up to three times | It fits him well, because epinephrine is his problem. In somebody with asthma or a weak heart you would think twice | af23
 num: Under 100 to 110 | the pulse to aim for at rest | It does not have to be 70. Whoever chases a beautiful number gives too much | race10
 warn: Before any medicine that slows the AV node, look at the strip once more: narrow beats, all of the same shape. Wide beats that change their shape mean an extra wire, and then this medicine can kill.
 
@@ -160,7 +160,7 @@ why: In a young, healthy atrium a stray wave dies because it meets sleeping musc
 While she sleeps, the walls of her throat fall together. She pulls, but no air comes in. Three things then hit her heart at the same time.
 - <b>Suction.</b> She pulls against a closed throat. The pull inside her chest stretches the thin walls of the atria.
 - <b>Lack of oxygen.</b> The number falls, and the muscle gets unsteady.
-- <b>An alarm.</b> After half a minute the brain wakes her for a moment, with a wave of adrenaline.
+- <b>An alarm.</b> After half a minute the brain wakes her for a moment, with a wave of epinephrine (adrenaline).
 why: This explains the hour. Her heart did not start to race although she was asleep, but because she was asleep.
 
 ## Two glasses of wine finish the job | x:ekg/pac-step2=Any cell of the atria can start a beat, 3D
@@ -270,8 +270,8 @@ why: She is awake, her chest does not hurt, and the EKG shows no sign of a bypas
 
 # Why on day two
 ## Before the operation her beta blocker is stopped | x:mol/b1ar-2~blocker=The place her beta blocker used to take, 3D
-For years she took a beta blocker against her high blood pressure. This medicine sits in the docking places for adrenaline on the heart cells, so that adrenaline finds them taken. Before the operation her pressure was low, and the pill was stopped.
-A heart that has lived with a beta blocker for years has built extra docking places. When the pill is missing, adrenaline finds more of them than in a heart that never had one. So her heart went into the operation more excitable than before.
+For years she took a beta blocker against her high blood pressure. This medicine sits in the docking places for epinephrine (adrenaline) on the heart cells, so that epinephrine finds them taken. Before the operation her pressure was low, and the pill was stopped.
+A heart that has lived with a beta blocker for years has built extra docking places. When the pill is missing, epinephrine finds more of them than in a heart that never had one. So her heart went into the operation more excitable than before.
 why: A beta blocker is the best-proven protection against this rhythm. It should be continued or started before a heart operation whenever nothing speaks against it [poaf19].
 
 ## The surgeon opens her left atrium and closes it again | heart/reentry/2=A wave that comes back from behind
@@ -285,7 +285,7 @@ The second thing is water. During the operation she got a lot of fluid, and much
 why: Swollen, stretched, irritated muscle fires early beats, and it passes waves on more slowly. Both make it easier for a wave to lose its way.
 
 ## On her first walk a spark sets it off | heart/af/1=Early beats from the lung veins
-Walking for the first time after an operation is work. It hurts, the heart has to pump more, and the body pours out adrenaline. Her heart meets it without its beta blocker, with extra docking places, with fewer red cells and with potassium and magnesium at the lower edge.
+Walking for the first time after an operation is work. It hurts, the heart has to pump more, and the body pours out epinephrine. Her heart meets it without its beta blocker, with extra docking places, with fewer red cells and with potassium and magnesium at the lower edge.
 A few early beats start where the lung veins open into the left atrium. In a healthy atrium they would die out. In hers they find detours and muscle that is ready again too soon, and they break into many small waves. From this moment her atria only quiver.
 It happens to one in three people after a heart operation: in one large study to 695 of 2,109 [postop16].
 
@@ -297,7 +297,7 @@ why: This is why her pressure is 96/62 mmHg and why she is tired and short of br
 >> Put her week in the right order | How it happens | x:ekg/af-hide
 
 ? Why does this rhythm come two to four days after the operation, and not on the operating table? | How it happens | g1=Her heart, 3D
-+ Swelling, returning water and adrenaline need days to come together || The cuts are there from the first minute. What the rhythm needs in addition builds up over the first days.
++ Swelling, returning water and epinephrine need days to come together || The cuts are there from the first minute. What the rhythm needs in addition builds up over the first days.
 - The stitches in the atrium only begin to hold on the second day || Stitches hold from the moment they are tied. What changes over the days is the tissue around them.
 - The anesthesia protects the heart for exactly 48 hours || No anesthetic gives such a protection, and these medicines have left the body long before.
 - A heart at rest in bed cannot lose its rhythm, a walking one can || The walk was only the last push. The same rhythm also begins in people who are still lying in the intensive care unit.
@@ -325,7 +325,7 @@ trap: Saying "this is only the usual rhythm after surgery" before anybody has lo
 # What helps her
 ## First take away what feeds it | x:mol/cav-2~magnesium=Magnesium at the heart cell, 3D
 A medicine for the rhythm works badly while the reasons for the rhythm are still there. So the first orders are simple ones.
-- <b>Pain.</b> Enough pain medicine that she can breathe deeply and cough. Pain is adrenaline.
+- <b>Pain.</b> Enough pain medicine that she can breathe deeply and cough. Pain releases epinephrine.
 - <b>Water.</b> The extra 4 lb have to leave. The team decides how fast, because her pressure is low.
 - <b>Oxygen and blood.</b> The oxygen is watched, and the hemoglobin is measured again.
 - <b>Potassium and magnesium.</b> Both are replaced until they stand in the middle of the normal range.
@@ -455,17 +455,17 @@ num: 48 to 72 hours | after the last drink is when delirium tremens begins. It c
 num: Up to 15 of 100 | people with an alcohol use disorder get seizures or delirium tremens when they stop | It is not rare. It is the dangerous end of withdrawal | aws17
 num: 1 of 100 or fewer | die when delirium tremens is found early and treated well | Left alone it is a deadly illness. So finding it early is one of the most useful things anybody can do on a ward | aws17
 
-## Adrenaline floods his body | x:mol/b1ar-2~norepi=Adrenaline at a heart cell, 3D;g2p=His heart, cut open
-The overexcited brain switches on the nerves that prepare the body for a fight. They pour out adrenaline and its relatives, far more than any fright could.
+## Epinephrine floods his body | x:mol/b1ar-2~norepi=Epinephrine at a heart cell, 3D;g2p=His heart, cut open
+The overexcited brain switches on the nerves that prepare the body for a fight. They pour out epinephrine (adrenaline) and its relatives, far more than any fright could.
 - <b>The vessels</b> tighten: 168/96 mmHg.
 - <b>The heart</b> is driven: every cell is told to fire sooner and more often.
 - <b>Sweat glands and muscles</b> work without a pause. He is drenched, he shakes, and his temperature climbs to 101.1 °F.
-- <b>Potassium</b> moves out of the blood into the cells, because adrenaline speeds up the pump that carries it there [aws17].
+- <b>Potassium</b> moves out of the blood into the cells, because epinephrine speeds up the pump that carries it there [aws17].
 why: So the high pressure and the fever are not a second and a third illness. They are the same storm, seen in different organs.
 
 ## His atria, short of magnesium, begin to quiver | g1p=Day three without alcohol;x:mol/nak-4~insulin=The pump that pulls potassium into the cells, 3D
-Two things now meet in his atria. The first is the adrenaline, which makes heart cells fire early. The second is what 20 years of drinking have done to the minerals in his blood.
-His magnesium is 1.3 mg/dL, because long, heavy drinking disturbs the way the body handles magnesium [aws17]. His potassium is 3.1 mEq/L, because adrenaline speeds up this pump, as its relative albuterol does.
+Two things now meet in his atria. The first is the epinephrine, which makes heart cells fire early. The second is what 20 years of drinking have done to the minerals in his blood.
+His magnesium is 1.3 mg/dL, because long, heavy drinking disturbs the way the body handles magnesium [aws17]. His potassium is 3.1 mEq/L, because epinephrine speeds up this pump, as its relative albuterol does.
 Heart cells need both minerals to come to rest properly after each beat. Without them the cells are ready to fire again too soon. Early beats from the lung veins then find muscle that is awake too early, the wave breaks into many small ones, and the atria only quiver. The AV node passes on 148 of these waves a minute.
 why: His heart muscle and his valves are healthy. The rhythm is the answer of a healthy heart to a storm and to missing minerals. This decides the whole treatment.
 
@@ -475,7 +475,7 @@ why: His heart muscle and his valves are healthy. The rhythm is the answer of a 
 + Its nerve cells have fewer brakes and more gas pedals || The brain rebuilt itself to stay in balance against a calming drug that came every day. Without the drug, the rebuilt brain runs away.
 - Many cells have died, so nothing holds the rest back || Dead cells cannot fire. And withdrawal passes within days to weeks, which lost cells would not explain.
 - Alcohol is stored in its fat and now floods out again || Alcohol is not stored. It can be found in the body for a day at most [aws17], and exactly that is the problem.
-- It has stopped making adrenaline and now makes too much || The adrenaline is a result. First the nerve cells lose their brake, and then they drive the body.
+- It has stopped making epinephrine and now makes too much || The epinephrine is a result. First the nerve cells lose their brake, and then they drive the body.
 
 # What you look for
 ## What you check, and why | g3p=His strip, measured;g3=His heart, 3D
@@ -493,14 +493,14 @@ dx: ! Infection in the blood or of the brain's coverings | Fever with a source, 
 dx: ! Bleeding under the skull after the fall | A weak side, or alertness that goes up and down without following the days since the last drink | Blood presses on the brain. A CT scan of the head shows it
 dx: ! Wernicke encephalopathy | Confusion with eyes that do not move together and an unsteady walk, above all after sugar without thiamine | The brain runs out of thiamine (vitamin B1), which it needs to burn sugar
 dx: A liver that no longer cleans the blood | Yellow skin, hands that flap, a high ammonia. The person is slow and sleepy, not stormy | Poisons that the liver should remove reach the brain and dampen it
-dx: Thyroid storm or a stimulant such as cocaine | A large thyroid and a thyroid-stimulating hormone (TSH) near zero, or wide pupils and a history of the drug | Both drive the body like adrenaline, with no link to a last drink
+dx: Thyroid storm or a stimulant such as cocaine | A large thyroid and a thyroid-stimulating hormone (TSH) near zero, or wide pupils and a history of the drug | Both drive the body like epinephrine, with no link to a last drink
 dx: Low blood sugar | Sweat, shaking and confusion that end minutes after sugar | The brain has no fuel. One drop of blood at the bed shows it
 settle: The count of days since the last drink, the shaking, the sweat and the things he sees. And the storm calms down when he gets a benzodiazepine.
 trap: Calling it withdrawal and then no longer looking. A drinker who fell can have withdrawal and a bleed, or withdrawal and pneumonia, at the same time.
 
 # What helps him
 ## Give his brain its brake back | x:mol/gabaa-3=Diazepam at the brake of a nerve cell, 3D;g4=His heart, 3D
-The storm starts in the brain, so the treatment starts there. A benzodiazepine such as diazepam binds to the same brake that alcohol used to press. The nerve cells become quiet, and with them the nerves that pour out adrenaline. His pulse and his pressure fall without any heart medicine.
+The storm starts in the brain, so the treatment starts there. A benzodiazepine such as diazepam binds to the same brake that alcohol used to press. The nerve cells become quiet, and with them the nerves that pour out epinephrine. His pulse and his pressure fall without any heart medicine.
 The medicine goes into a vein, dose after dose, until he is calm. The goal is a light sleep from which a voice can wake him [dt04]. Before every dose somebody checks his breathing and how awake he is, because too much dampens both.
 num: 10 to 20 mg | diazepam is one dose of the loading method. It is repeated until the person is calm | Large doses early work better than small ones spread over days. Diazepam acts for more than a day, so it wears off slowly by itself. How closely the doses follow each other in delirium is set by the protocol of the hospital | aws17
 num: 40 to 210 mg | diazepam in total was needed by 51 people with delirium tremens, 87 mg on average | With loading their delirium lasted 7 hours on average. With the usual divided doses it lasted 34 hours. No serious problems were seen | dtload96
@@ -508,7 +508,7 @@ num: 8 fewer seizures and 5 fewer cases of delirium | among 100 people in withdr
 tip: His liver values are raised, but his liver still works. In old age and in severe liver disease diazepam piles up, and lorazepam is preferred [aws17].
 
 ? His pulse is 148 and his blood pressure 168/96 mmHg. Which medicine comes first? | Treatment | x:ekg/afrvr-hide
-+ Diazepam into a vein, repeated until he sleeps lightly || It gives the nerve cells their brake back. When the brain calms down, the adrenaline falls, and pulse and pressure follow.
++ Diazepam into a vein, repeated until he sleeps lightly || It gives the nerve cells their brake back. When the brain calms down, the epinephrine falls, and pulse and pressure follow.
 - Metoprolol into a vein, until the pulse is under 100 || It would make the monitor look better while the brain stays as it is. A seizure can still come, and the warning signs are hidden.
 - Haloperidol, because he sees things that are not there || It does not replace the missing brake. It lowers the threshold for seizures and lengthens the QT interval [aws17].
 - Diltiazem, which slows the AV node and spares the brain || That is exactly its weakness here. The cause sits in the brain, and the heart only follows.
@@ -540,16 +540,16 @@ err: Treating the numbers of the heart and calling the job done | Pulse and rhyt
 watch: Low magnesium and potassium raise the risk of a dangerous rhythm of the ventricles, above all together with medicines that lengthen the QT interval [af23]. So his QT interval is measured again after the replacement.
 
 ## And the pulse itself? | g6p=A beta blocker alone;g6=His heart, 3D
-Often nothing more is needed. When the brain is calm and the minerals are replaced, the adrenaline falls, the AV node lets fewer waves through, and the normal rhythm often returns by itself.
+Often nothing more is needed. When the brain is calm and the minerals are replaced, the epinephrine falls, the AV node lets fewer waves through, and the normal rhythm often returns by itself.
 table: The question | The answer for him
 row: A beta blocker? | Only in addition, if the pulse stays fast after he is calm. Never alone [aws97]
-row: A shock to bring the rhythm back? | Only if the rhythm itself puts him in danger: shock, chest pain from a heart that gets too little blood, or water in the lungs. While the adrenaline is high, the rhythm would soon be back
+row: A shock to bring the rhythm back? | Only if the rhythm itself puts him in danger: shock, chest pain from a heart that gets too little blood, or water in the lungs. While the epinephrine is high, the rhythm would soon be back
 row: A blood thinner? | Not now. It is decided later by his risk of a stroke, and against it stand a fresh fall, a bruised head and few platelets [af23]
 err: Metoprolol alone, without a benzodiazepine | The monitor looks better: pulse 112, blood pressure 130/80 mmHg. But his brain still has no brake. He can still seize, and the fast pulse that would have warned you is hidden | First the benzodiazepine. A beta blocker lowers the signs of withdrawal, but it has not been shown to prevent seizures or delirium [aws97]
 
 ? Two hours later he sleeps lightly and wakes to your voice. His pulse is 104 and still irregular, his blood pressure 138/84 mmHg. What now? | Treatment | g5=His heart, 3D
 + Go on replacing magnesium and potassium, and watch || The storm is calming down, and the rhythm does not endanger him. It often ends by itself once the cause is treated.
-- A timed shock, because the rhythm has lasted for hours || He is stable, so nothing forces a shock. And with the adrenaline still high, the rhythm would soon be back.
+- A timed shock, because the rhythm has lasted for hours || He is stable, so nothing forces a shock. And with the epinephrine still high, the rhythm would soon be back.
 - Stop the diazepam, since pulse and pressure are fine now || They are fine because of the diazepam. The delirium can last for days, and his brain needs its brake for all of them.
 - Start a blood thinner today, to be on the safe side || He fell on his head three days ago, and he has few platelets. This is decided later, by his risk of a stroke.
 
@@ -635,7 +635,7 @@ why: Keep both limits in mind. The first one explains why a storm needs more tha
 ## She stops the tablets, and the hormone climbs again | endocrine/storm/1=Without treatment: more hormone, a faster heart;x:mol/tr-2=T3 in its receptor beside the genes, 3D
 Three months ago she stopped taking methimazole. Her record does not say why. The enzyme was free again, the antibody was still pressing the switch, and the gland went back to full production.
 What does the extra hormone do? T3 slips into a cell and settles in a receptor that lies beside the genes. There it switches genes on, and the cell burns more fuel and makes more heat. This is why she sweats and why her hands tremble.
-In the heart the hormone does one more thing, and for this case it is the most important one. It makes the heart answer more strongly to adrenaline [af23]. The amount of adrenaline in the blood of such a person is typically normal [stormrev26]. What has changed is how loudly the heart hears it. The label in the picture names the place: the beta receptors, which are the docking places for adrenaline on the heart cell. So the pulse of such a person is fast even at rest, and every beat is forceful.
+In the heart the hormone does one more thing, and for this case it is the most important one. It makes the heart answer more strongly to epinephrine (adrenaline) [af23]. The amount of epinephrine in the blood of such a person is typically normal [stormrev26]. What has changed is how loudly the heart hears it. The label in the picture names the place: the beta receptors, which are the docking places for epinephrine on the heart cell. So the pulse of such a person is fast even at rest, and every beat is forceful.
 A body can bear this for months.
 num: 70 of 100 | people in a thyroid storm had a trigger that could be named | Tablets that were taken irregularly or stopped led the list, and an infection came second. She has both. These numbers come from 356 people in Japan | stormjp18
 
@@ -652,7 +652,7 @@ num: 5 to 6 of 100 | died within 30 days among 110 people in Japan who were trea
 
 ## Her atria begin to quiver | g1p=Her heart: many small waves in the atria
 In a healthy heart one wave starts at the sinus node, crosses both atria, and passes through the AV node to the ventricles. Every beat has one wave.
-Her atria are driven by thyroid hormone and hear adrenaline far too loudly. People with an overactive thyroid get atrial fibrillation more often than others [af23], and in a storm it is common [storm26]. Early beats start where the lung veins enter the left atrium. In atria that are driven this hard, one of them is enough to break the single wave into many small ones. From then on the atria only quiver.
+Her atria are driven by thyroid hormone and hear epinephrine far too loudly. People with an overactive thyroid get atrial fibrillation more often than others [af23], and in a storm it is common [storm26]. Early beats start where the lung veins enter the left atrium. In atria that are driven this hard, one of them is enough to break the single wave into many small ones. From then on the atria only quiver.
 The AV node is the only bridge to the ventricles. It is driven by the same signal, so it lets through as many waves as it can: 156 a minute, at uneven times.
 Two things are lost at once. The atria no longer push the last part of the blood into the ventricles. And at 156 beats a minute the ventricles have very little time to fill. Each beat moves less blood, while her hot body asks for more than ever.
 The picture also marks a small pouch of the left atrium. In atria that only quiver, blood stands still there, and a clot can form. This comes back when a blood thinner is discussed.
@@ -671,7 +671,7 @@ num: Odds 9 times as high | of dying in the intensive care unit, when the heart 
 ? Her free thyroxine (free T4) is no higher than in many people with Graves disease who only feel driven and warm. What makes her state a storm? | How it happens | x:ekg/af-bare=A heart in atrial fibrillation
 + Her brain, heart and liver are beginning to fail || A storm is defined by what the hormone does to the organs. That is why it is recognized at the bed and not in the lab.
 - Her antibody became stronger during the infection || Nothing shows that. And no blood value, neither of the antibody nor of the hormone, separates a storm from an overactive gland.
-- Her adrenal glands pour out far more adrenaline || The amount of adrenaline in a storm is typically normal [stormrev26]. Her heart only answers to it more strongly.
+- Her adrenal glands pour out far more epinephrine || The amount of epinephrine in a storm is typically normal [stormrev26]. Her heart only answers to it more strongly.
 - The bacteria from her bladder have reached the thyroid || The gland is not infected. The infection is a second load on a body that was already at its limit.
 
 # What you look for
@@ -701,7 +701,7 @@ watch: The scale gives many points for fever and a fast pulse, and an infection 
 @alike What else makes a young woman hot, fast and confused? | g5=Her heart from behind, 3D
 dx: ! Infection of the blood (sepsis) | Fever and a fast pulse with a source of infection and high signs of inflammation in the blood, while the thyroid works normally | It is the closest look-alike, and in her it is also the trigger. So she is treated for both at once
 dx: ! Infection of the brain or of its coverings | Fever and confusion with a stiff neck, a new weakness on one side, or changes in the fluid around the brain | Bacteria or viruses inflame the brain itself. This needs its own urgent treatment
-dx: Cocaine or amphetamines | Severe restlessness, high blood pressure and a fast pulse after the drug was taken | These drugs drive the body like adrenaline. The thyroid values stay normal
+dx: Cocaine or amphetamines | Severe restlessness, high blood pressure and a fast pulse after the drug was taken | These drugs drive the body like epinephrine. The thyroid values stay normal
 dx: Heatstroke | A very high temperature after heat or hard effort, often with skin that is dry | The body can no longer get rid of heat. In a storm the skin is wet with sweat
 dx: Neuroleptic malignant syndrome | A new medicine that blocks dopamine, muscles as stiff as a lead pipe, and a high creatine kinase | The medicine upsets the control of muscles and temperature in the brain
 dx: An overactive thyroid without a storm | The same thyroid values, but a clear mind and organs that still cope | The hormone is too high, and the body can still make up for it
@@ -710,9 +710,9 @@ trap: Treating only the infection because it explains the fever, or only the sto
 
 # What helps her
 ## Five jobs at the same time | endocrine/thyroid/0=Thyroid cells around their store of hormone
-No single medicine can stop a storm, because the hormone does its harm at several places at once. The gland builds new hormone. Its store holds a supply of finished hormone. T4 in the blood is still being turned into the active T3. And the heart hears adrenaline too loudly. Each place needs its own medicine, and all of them are started in the first hours [storm26].
+No single medicine can stop a storm, because the hormone does its harm at several places at once. The gland builds new hormone. Its store holds a supply of finished hormone. T4 in the blood is still being turned into the active T3. And the heart hears epinephrine too loudly. Each place needs its own medicine, and all of them are started in the first hours [storm26].
 table: The job | The medicine | What it does
-row: Quiet the heart | A beta blocker | It takes the adrenaline signal off the heart, long before the hormone itself falls
+row: Quiet the heart | A beta blocker | It takes the epinephrine signal off the heart, long before the hormone itself falls
 row: Stop the building of new hormone | Methimazole or propylthiouracil (PTU) | It blocks the enzyme that builds iodine into hormone
 row: Stop the release from the store | Iodine, at least one hour after the tablet | A large dose of iodine makes the gland hold its hormone back
 row: Slow the change of T4 into T3 | Hydrocortisone | Less of the active form reaches the cells. It also supports the adrenal glands
@@ -722,9 +722,9 @@ num: 24 to 72 hours | is the time after which a clear improvement usually shows 
 num: 50 against 5 of 100 | of the sickest people died, depending on whether the guideline was left aside or followed (110 people in Japan) | Sickest means 12 points or more on the Acute Physiology and Chronic Health Evaluation (APACHE II), a score for how ill a person in intensive care is | stormjp24
 
 ## Look at her heart before you slow it | g4p=A beta blocker at her AV node;g5p=Her numbers after the beta blocker
-A beta blocker is the core of the treatment [storm26]. It lies down in the docking place for adrenaline on the heart cell and gives no order. The AV node lets fewer waves through, the pulse falls, and the ventricles get time to fill.
+A beta blocker is the core of the treatment [storm26]. It lies down in the docking place for epinephrine on the heart cell and gives no order. The AV node lets fewer waves through, the pulse falls, and the ventricles get time to fill.
 For a strong heart the usual choice is propranolol by mouth in high doses. In such doses it also slows the change of T4 into T3 [storm26]. The treatment card of this case names propranolol too, and it adds: an ultrasound first if possible, and esmolol if she is unstable.
-Her heart is not strong. Her ejection fraction (EF) is 35%, and fluid is collecting in her lungs. In a heart like this, adrenaline is part of what holds the output up. A beta blocker that takes it away too fast can end in a collapse of the circulation [storm26]. Such collapses and cardiac arrests have been reported after beta blockers in thyroid storm [stormbb23].
+Her heart is not strong. Her ejection fraction (EF) is 35%, and fluid is collecting in her lungs. In a heart like this, epinephrine is part of what holds the output up. A beta blocker that takes it away too fast can end in a collapse of the circulation [storm26]. Such collapses and cardiac arrests have been reported after beta blockers in thyroid storm [stormbb23].
 So the statements of 2026 ask for two things: an early ultrasound of the heart, and for a weak heart a beta blocker that acts for minutes only, given into a vein in small steps [storm26]. This medicine is esmolol.
 num: 500 mcg per kg over 1 minute, then 50 to 100 mcg per kg a minute | is the dose of esmolol into a vein | Half of its effect is gone after about 9 minutes. If her pressure falls, the drip is stopped, and her heart is free again before harm is done | stormrev26
 num: 60 to 80 mg every 4 hours | is the dose of propranolol by mouth for a storm with a strong heart | A tablet that has been swallowed acts for hours and cannot be taken back. This is the reason not to begin with it in her | storm26
@@ -767,7 +767,7 @@ warn: No aspirin for her fever. Aspirin pushes thyroid hormone off the proteins 
 - Give half the usual dose of aspirin, to be careful || Half a dose still pushes hormone off its carrier, only less of it. A fever medicine without this effect is at hand.
 - Give nothing, because the thyroid tablet will lower it || The tablet needs days to bring the hormone down. Until then the fever drives her pulse and her heart, so it is treated from the first hour.
 
-## Four ways to make her worse | x:mol/b1ar-2=The docking place for adrenaline on a heart cell, 3D
+## Four ways to make her worse | x:mol/b1ar-2=The docking place for epinephrine on a heart cell, 3D
 In 2026 a report described a man of 72 in a thyroid storm. On one evening he was given aspirin for his fever and iodine drops without a thyroid tablet before them, and he got no steroid. Within 12 hours his blood pressure fell and his organs failed, and he died [stormrev26]. Each of these mistakes is easy to make, and each has a simple fix.
 err: Iodine first, because the drops are at hand | Iodine is the raw material of the hormone. While the enzyme is not blocked, the gland can build new hormone from the dose | The thyroid tablet first, and iodine at least one hour later [storm26]
 err: Aspirin for the fever | It pushes thyroid hormone off its carrier proteins, and more free hormone reaches the cells [storm26] | Acetaminophen and active cooling
@@ -910,7 +910,7 @@ find: Potassium 4.0 mEq/L, magnesium 1.8 mg/dL and thyroid-stimulating hormone (
 
 ## What if every lap got through? | g4p=The ladder when the AV node passes every wave
 His AV node protects him as long as it filters. Two things can take this filter away.
-- <b>Adrenaline.</b> Effort, pain and fear speed up the AV node. It recovers faster and may pass every wave.
+- <b>Epinephrine (adrenaline).</b> Effort, pain and fear speed up the AV node. It recovers faster and may pass every wave.
 - <b>A medicine that slows the lap.</b> Flecainide and propafenone slow the wave in the muscle of the atria. That sounds helpful, but it is the trap. A slower lap gives the AV node more time to recover between two waves, and then it can pass every one of them.
 In the picture every stroke of the atria is followed by a stroke of the ventricles. When all 300 laps get through, one beat lasts 0.2 seconds, and the ventricles have almost no time to fill. The blood pressure collapses. This is an emergency, and it is ended with a synchronized shock [als25].
 Reports describe exactly this in people who took flecainide for a rhythm of the atria [flec21], in one person even though diltiazem was given along with it [flec23].
@@ -1047,16 +1047,16 @@ why: What he was born with carries the names of the three people who described i
 
 ? The clinic wanted to treat him like any other fast atrial fibrillation. Which finding should have stopped them? | First look | x:ekg/preaf-hide=His heart and his strip
 + Wide beats that change their shape, at 210 a minute || Beats that come through the AV node are narrow, and the node holds most waves back. Wide beats of changing shape at this rate mean that the waves have a second way down. A medicine for the AV node does not close that way.
-- A pulse that is irregular, with no pattern in the gaps || Every atrial fibrillation has this. It tells you what the atria do. It does not tell you which way the beats take to the ventricles.
-- His oxygen saturation (SpO2) of 98% with 14 breaths a minute || It shows that his lungs do their work. It says nothing about the wiring of his heart.
+- A pulse that is irregular, with no pattern in the gaps || Every atrial fibrillation has this. It tells you what the atria do, but not which way the beats take to the ventricles.
+- His oxygen saturation (SpO2) of 98% with 14 breaths a minute || It shows that his lungs do their work, but it says nothing about the wiring of his heart.
 - The two energy drinks that he had before the race || They may or may not have helped to start the rhythm. They do not change which medicine is safe for him.
 
 # A wire from birth
 ## Before he is born, one strand of muscle stays behind | heart/conduct/0=The normal wiring: one way down;g3=His heart in 3D
-The atria and the ventricles are two separate sheets of muscle. Between them lies a plate of tough tissue that holds the four valves. This plate does not conduct electricity. It insulates the upper chambers from the lower ones.
+The atria and the ventricles are two separate sheets of muscle. Between them lies a plate of tough tissue that holds the four valves. This plate does not conduct electricity, so it insulates the upper chambers from the lower ones.
 A finished heart has one single bridge through this plate: the AV node with the bundle below it. The first picture shows it. Every beat starts in the sinus node, spreads over the atria, waits a moment in the AV node, and then runs down fast wires into both ventricles.
 The wait is on purpose, and so is something else. The cells of the AV node fire slowly, and after each wave they need a long rest. The faster the waves arrive, the more of them the node lets die. So the node is a brake. Whatever happens in the atria, the ventricles get only as many beats as the node passes.
-Very early in the life before birth, atria and ventricles are joined by muscle all around. This muscle disappears when the plate forms. In him one thin strand stayed behind. Its name is accessory pathway, and the pictures call it the extra pathway.
+Very early in the life before birth, atria and ventricles are joined by muscle all around, and this muscle disappears when the plate forms. In him one thin strand stayed behind. Its name is accessory pathway, and the pictures call it the extra pathway.
 The strand is made of the same kind of muscle as the atria [af23]. Such muscle conducts fast. It does not wait, and it does not grow slower when the waves come faster. A wave either passes at full speed or, if it comes too soon after the one before, not at all. He has a second bridge, and this one has no brake.
 tip: You will meet two names. The Wolff-Parkinson-White pattern means that the extra pathway shows on the EKG of a person who has never had a fast rhythm. The Wolff-Parkinson-White syndrome means that fast rhythms have occurred. Until this morning he had the pattern.
 
@@ -1066,27 +1066,27 @@ On the EKG this leaves two marks.
 - <b>A short PR interval.</b> The PR interval runs from the start of the P wave to the start of the QRS complex. Normally it lasts 0.12 to 0.20 seconds, and most of that is the wait in the AV node. His ventricles start without the wait, so his PR interval is shorter than 0.12 seconds. The second picture shows a calm sinus rhythm with this pattern, and its calipers measure 0.11 seconds.
 - <b>A slurred start of the QRS.</b> The first part of his QRS rises slowly, because it comes from the slow spread out of the pathway. This slur is the delta wave, and the third picture shows where in the ventricle it begins: at the end of the extra pathway. Then the fast wires take over, and the rest of the QRS is steep. The whole QRS is a little wide, because it began early.
 None of this harms him. His ventricles get every beat at the rate that the sinus node sets, and they fill and empty as in any other heart. This is why he felt nothing for 24 years, and why it was easy to forget the visit to the specialist.
-num: 1.25 of 1,000 | people with this EKG pattern and no symptoms died suddenly in one year | Twenty studies followed 1,869 such people for 11,722 years in all and counted 10 sudden deaths. For one year the risk is small. But it is a risk of dying young, and it can be removed. So the advice he got as a teenager was right | wpwrisk12
+num: 1.25 of 1,000 | people with this EKG pattern and no symptoms died suddenly in one year | Twenty studies followed 1,869 such people for 11,722 years in all and counted 10 sudden deaths. For one year the risk is small, but it is a risk of dying young, and it can be removed. So the advice he got as a teenager was right | wpwrisk12
 num: 16 of 1,000 | of the same people had a first fast rhythm in one year | These were fast rhythms that start above the ventricles. They are far more common than a death, and each of them is a warning | wpwrisk12
 
 ## At the race his atria begin to fibrillate | x:ekg/preaf-step1=His atria quiver;g4=His heart in 3D
 Atrial fibrillation is a disorder of the atria alone. In place of one wave from the sinus node, many small waves wander over them at the same time. Every spot of atrial muscle is hit several hundred times a minute, never in the same order. The atria stop pumping and only quiver.
 In a healthy man of 24 atrial fibrillation is rare. Among people with WPW about 15 of 100 get it at some time, and the reason for that is not clear. So atrial fibrillation in a young person without any other disease is itself a hint at an extra pathway [af23].
-Why it began today is not certain either. The race is a fair suspect, because adrenaline makes heart muscle fire more easily. The two energy drinks are less clear. Many people blame caffeine, but for caffeine in usual amounts the studies behind the 2023 guideline found no higher risk of atrial fibrillation [af23]. Two cans before a race may be more than a usual amount, so nobody can clear them either.
+Why it began today is not certain either. The race is a fair suspect, because epinephrine (adrenaline) makes heart muscle fire more easily. The two energy drinks are less clear. Many people blame caffeine, but for caffeine in usual amounts the studies behind the 2023 guideline found no higher risk of atrial fibrillation [af23]. Two cans before a race may be more than a usual amount, so nobody can clear them either.
 In another heart this would be unpleasant and no more. All these waves would arrive at the AV node, and the node would pass only as many as it can carry. His atria have a second door.
 
 ## The extra pathway passes the waves without a brake | g4p=His beats as a ladder;x:ekg/preaf-meas=A strip like his, gaps measured
-Several hundred waves a minute now arrive at both bridges. The AV node does what it always does. It passes one wave, rests, and lets the next ones die.
+Several hundred waves a minute now arrive at both bridges. The AV node does what it always does: it passes one wave, rests, and lets the next ones die.
 The extra pathway has only one limit. After each wave its muscle needs a short rest before it can fire again. This rest is its refractory period. A wave that arrives during the rest is lost. Every wave that arrives after it is passed on at full speed. So the length of this rest decides how fast his ventricles are driven. On his EKG the shortest gap between two beats is 0.2 seconds, which is 200 milliseconds (ms). On the strip in the second picture the gaps jump between about 0.2 and 0.4 seconds.
 sum: His fastest beats | 60 seconds ÷ 0.2 seconds = 300 a minute | Two beats this close together prove that his pathway can carry waves at a rate of 300 a minute. His mean rate of 210 is lower only because the waves do not always arrive at the right moment
 The same two bridges explain the shape of his beats. A wave that comes over the pathway spreads slowly through the muscle and draws a wide beat. A wave that comes through the AV node uses the fast wires and draws a narrow one. Most of his beats are a blend of both, and the share of each changes from beat to beat. This is why no two of them look alike.
 Fast, wide and irregular: these three together are the signature of his rhythm.
 num: Under 250 ms | a rest of the pathway this short marks the dangerous ones | With a refractory period under 250 ms a pathway can drive the ventricles so fast that ventricular fibrillation and sudden death become possible. His shortest gap is 200 ms | af23
 num: 220 ms or less | the shortest gap during atrial fibrillation in people with WPW whose ventricles went on to fibrillate | Seven European hospitals compared 23 such people with 100 people with WPW who never had this. A shortest gap of 220 ms or less was one of the things that set the two groups apart | vfwpw91
-num: 265 ms lying down, 235 ms on a treadmill | the rest of the pathway in 17 adults with WPW | Effort and adrenaline shorten the rest of the pathway. The body that races a motocross bike makes its own extra pathway faster, and so does fear in an emergency room | wpwex91
+num: 265 ms lying down, 235 ms on a treadmill | the rest of the pathway in 17 adults with WPW | Effort and epinephrine shorten the rest of the pathway. The body that races a motocross bike makes its own extra pathway faster, and so does fear in an emergency room | wpwex91
 
 ## His ventricles have no time to fill | g2p=His four chambers, with catheter values;g2=His heart in 3D
-A ventricle works in two steps. It relaxes and fills, then it squeezes and empties. When the rate rises, the squeeze stays almost as long as before. What shrinks is the time to fill.
+A ventricle works in two steps: it relaxes and fills, then it squeezes and empties. When the rate rises, the squeeze stays almost as long as before, and what shrinks is the time to fill.
 His atria add to the problem. A healthy atrium squeezes just before the ventricle and tops it up. His atria only quiver.
 The first picture gives the values that a catheter in his lung artery would show. His cardiac output (CO), the blood that his heart pumps in one minute, is 3.2 L/min. The normal range in the picture is 4 to 8.
 sum: The time for one beat | 60 seconds ÷ 210 beats = 0.29 seconds | Squeeze and filling have to share this time. Some of his beats come after only 0.2 seconds and squeeze a ventricle that is almost empty
@@ -1096,10 +1096,10 @@ Now look at the filling pressure of his left heart, the pulmonary artery occlusi
 tip: Three more values stand in the picture. The central venous pressure (CVP) of 6 mmHg is the pressure in the large veins in front of the right heart. The systemic vascular resistance (SVR) shows how tightly the vessels of the body are closed, and the next page explains why his is high. The mixed venous oxygen saturation (SvO2) of 61% is the oxygen left in the blood that comes back to the heart. With less blood passing by, his organs take more oxygen out of each portion.
 
 ## His body tightens its vessels to save his brain | g6p=What his body does;g6=His heart in 3D
-Sensors in the walls of the large arteries in his neck and chest notice within seconds that the pressure has fallen. The brainstem answers through the sympathetic nerves and with adrenaline. Three things follow.
+Sensors in the walls of the large arteries in his neck and chest notice within seconds that the pressure has fallen. The brainstem answers through the sympathetic nerves and with epinephrine, and three things follow.
 - <b>The vessels of the skin, the gut and the kidneys narrow.</b> The picture gives his systemic vascular resistance (SVR), the measure of how tightly the vessels are closed, as 1,530 dyn·s/cm5. The monitor of the simulator marks 800 to 1,200 as normal. Blood is saved for the brain and the heart. This is why he is pale and his skin is cool.
 - <b>The kidneys hold back salt and water.</b> They sense the low flow and make less urine, to keep the vessels filled.
-- <b>The heart is told to beat faster and harder.</b> In most emergencies this helps. In him it is a trap. Adrenaline shortens the rest of his extra pathway, as the treadmill study on the page before showed [wpwex91]. The harder his body fights for pressure, the faster his ventricles are driven.
+- <b>The heart is told to beat faster and harder.</b> In most emergencies this helps, but in him it is a trap. Epinephrine shortens the rest of his extra pathway, as the treadmill study on the page before showed [wpwex91]. The harder his body fights for pressure, the faster his ventricles are driven.
 sum: His mean arterial pressure (MAP) | 58 + (86 − 58) ÷ 3 = 67 mmHg | The MAP is the pressure that pushes blood through his organs, averaged over the whole beat. The usual shortcut takes the diastolic pressure and adds one third of the distance to the systolic pressure. 67 mmHg is low, and it fits a man who becomes light-headed as soon as he sits up
 This rescue buys minutes, and it feeds the cause. The only real help is to end the rhythm.
 
@@ -1114,13 +1114,13 @@ This rescue buys minutes, and it feeds the cause. The only real help is to end t
 # What you look for
 ## What you check, and why | g7=His heart in 3D;x:ekg/preaf-cal=His strip under the calipers
 find: The first look: is he awake, and how is his skin? | Awake and able to answer, but pale and light-headed | A fast rhythm becomes an emergency when it takes blood flow away from the organs: a clouded mind, a low pressure with cold pale skin, pain in the chest, or fluid in the lungs [als25]. He shows two of these. So the plan is a shock, and it is made within minutes.
-find: Blood pressure, measured again every few minutes | 86/58 mmHg, with a mean arterial pressure (MAP) of 67 mmHg | The pressure shows how much room is left. Every medicine that could be tried lowers it further. This is one more reason why no medicine comes first in him.
+find: Blood pressure, measured again every few minutes | 86/58 mmHg, with a mean arterial pressure (MAP) of 67 mmHg | The pressure shows how much room is left. Every medicine that could be tried lowers it further, which is one more reason why no medicine comes first in him.
 find: The rate on the monitor | 210 a minute on average, with runs up to 280 | Rates that climb toward 300 are far more than an AV node usually lets through. They tell you that the waves have found a way around the node.
 find: The EKG with 12 leads | Fast, wide and irregular, with beats whose width and shape change from one to the next | Each of the three clues alone has many causes. Together, in a young person, they mean atrial fibrillation over an extra pathway until the opposite is proved. The changing shape is the blend of two waves that you have met.
 find: The shortest gap between two beats | 0.2 seconds, which is 200 ms | This gap shows how fast the pathway recovers. A pathway that needs less than 250 ms belongs to the dangerous ones [af23]. In the people whose rhythm ended in ventricular fibrillation the shortest gap was 220 ms or less [vfwpw91].
 find: An old EKG, or the EKG after the rhythm has ended | A PR interval under 0.12 seconds and a delta wave | This is the proof. The pathway shows itself in every calm sinus beat. Nobody waits for this proof before treating him, because the three clues are enough.
 find: Potassium 3.9 mEq/L, magnesium 2.1 mg/dL and thyroid-stimulating hormone (TSH) | All normal | Low potassium, low magnesium and an overactive thyroid can set off atrial fibrillation, and each of them can be corrected. Potassium and magnesium also have to be known before a medicine such as ibutilide may be given [af23].
-find: Troponin and a urine drug screen | Normal and negative | Troponin leaks from damaged heart muscle. A normal value fits a healthy heart that is only driven too fast. Cocaine and amphetamines can start fast rhythms in young people, so they are looked for. He took neither.
+find: Troponin and a urine drug screen | Normal and negative | Troponin leaks from damaged heart muscle, so a normal value fits a healthy heart that is only driven too fast. Cocaine and amphetamines can start fast rhythms in young people, so they are looked for, but he took neither.
 
 ## What happens if nobody ends it | g5p=The turn into ventricular fibrillation;x:ekg/vf-heart=Ventricles that only quiver
 His ventricles are healthy, but no muscle can be driven 300 times a minute for long. Sooner or later a wave arrives at a place that has not recovered from the beat before. It cannot pass straight through. It breaks into several small waves that turn around the resting spots and meet each other again. From this second on the ventricles have no common beat. They quiver, just as his atria do.
@@ -1155,18 +1155,18 @@ row: How short is the shortest gap? | 0.2 seconds | His pathway is one of the fa
 ## Why the diltiazem could have killed him | heart/myo-ap/1=The spark: sodium rushes in;heart/myo-ap/2=Then calcium comes in
 Diltiazem is a good medicine for ordinary atrial fibrillation. To see why it is the wrong one here, look at how heart cells fire.
 A working muscle cell, of the kind that his atria, his ventricles and his extra pathway are made of, fires with a rush of sodium. This is the first picture. The rush is over in a moment and passes the spark on to the next cell very fast. Calcium follows through gates of its own, as in the second picture, and makes the cell pull.
-The cells of the AV node are built differently. They have hardly any sodium gates. Their spark is carried by calcium, and calcium gates open slowly. This is the reason why the node is slow.
-Diltiazem blocks calcium gates. So it slows the AV node, and in an ordinary heart the pulse falls. The spark of his extra pathway runs on sodium, and diltiazem does not touch it. After the injection his AV node would have passed fewer waves, and his pathway just as many as before. That alone helps nothing. Two more things make it dangerous.
-- <b>The pressure falls.</b> The muscle in the walls of the arteries works with calcium, and so does the pull of the heart muscle. Diltiazem relaxes the one and weakens the other. In a man at 86/58 mmHg the body answers with more adrenaline, and adrenaline shortens the rest of the pathway [wpwex91].
+The cells of the AV node are built differently. They have hardly any sodium gates, and their spark is carried by calcium. Because calcium gates open slowly, the node is slow.
+Diltiazem blocks calcium gates, so it slows the AV node, and in an ordinary heart the pulse falls. The spark of his extra pathway runs on sodium, and diltiazem does not touch it. After the injection his AV node would have passed fewer waves, and his pathway just as many as before. That alone helps nothing, and two more things make it dangerous.
+- <b>The pressure falls.</b> The muscle in the walls of the arteries works with calcium, and so does the pull of the heart muscle. Diltiazem relaxes the one and weakens the other. In a man at 86/58 mmHg the body answers with more epinephrine, and epinephrine shortens the rest of the pathway [wpwex91].
 - <b>A hidden brake is lost.</b> A beat that comes down through the AV node spreads through the ventricles and can enter the extra pathway from below. For a moment the pathway is then not ready for the next wave from above. A study showed this hidden entry in 16 of 26 people with WPW [conceal84]. When the AV node is slowed, fewer beats come down through it, and the pathway is left free.
-num: 279 to 236 ms | the shortest gap between two beats over the pathway, before and after verapamil | Verapamil is a sister of diltiazem. Eight people with WPW got it during a study of their heart rhythm, while their atria fibrillated. Their fastest beats came closer together | verapwpw82
+num: 279 to 236 ms | the shortest gap between two beats over the pathway, before and after verapamil | Verapamil is a sister of diltiazem. Eight people with WPW got it during a study of their heart rhythm, while their atria fibrillated, and their fastest beats came closer together | verapwpw82
 num: 2 of 8 | of these people got so much worse that they had to be shocked | In the four people whose beats came mostly over the pathway, the rate of the ventricles went up after the medicine | verapwpw82
 warn: The 2023 guideline lists six medicines that must not be given in this rhythm, because they can set off ventricular fibrillation or a collapse: verapamil, diltiazem, beta blockers, digoxin, adenosine and amiodarone. All of them slow the AV node. Amiodarone is the one that surprises people, because it is used in so many other wide rhythms. Ventricular fibrillation has been reported after it was given through a vein in this rhythm [af23].
 
 ? A colleague wants to give adenosine, only to see what the rhythm is. Why is that dangerous in him? | The wrong medicine | g5=His heart in 3D
 + It blocks the AV node and leaves the pathway as the only way down || For some seconds no wave passes the node. The pathway goes on passing every wave that it can, and the beats that used to come through the node no longer get in its way.
 - It slows the extra pathway so much that his heart stands still || Adenosine acts on the cells of the AV node. It does not slow the working muscle that his extra pathway is made of.
-- It raises his blood pressure and with it the work of his heart || Adenosine does not raise the pressure. For a few seconds it tends to lower it.
+- It raises his blood pressure and with it the work of his heart || Adenosine does not raise the pressure, but for a few seconds it tends to lower it.
 - It stays in his blood for hours, so a mistake cannot be taken back || Adenosine is broken down within seconds. The trouble is what can happen in his ventricles during those seconds.
 
 ## The shock that ends it | g8p=The shock, and his numbers before and after;g8=His heart in 3D
@@ -1179,7 +1179,7 @@ What about a clot? In atrial fibrillation that has lasted for days a clot can gr
 tip: Every step of the shock itself is in the lesson <a href="case.html?case=skill-cardiovert" target="_blank" rel="noopener">Synchronized cardioversion</a>.
 
 ? After the shock his EKG shows a sinus rhythm at 76 with a PR interval of 0.11 seconds and a slurred start of every QRS. What does this tell you? | After the shock | g9=His heart in 3D
-+ The extra pathway is still there and conducts in every beat || The shock ended the atrial fibrillation. It did nothing to the strand of muscle. The short PR interval and the delta wave prove that every sinus beat still uses it.
++ The extra pathway is still there and conducts in every beat || The shock ended the atrial fibrillation, but it did nothing to the strand of muscle. The short PR interval and the delta wave prove that every sinus beat still uses it.
 - The shock has hurt the AV node, which now conducts too fast || A shock does not make the AV node faster. A short PR interval together with a slurred start has another meaning, and it was there long before today.
 - A heart attack has begun, because the start of the QRS is slurred || A heart attack shows first in the part after the QRS, the ST segment. His troponin is normal, and he has no pain in the chest.
 - The rhythm is still not normal, so he needs a second shock || One P wave before every QRS at a calm rate of 76 is a sinus rhythm. A shock cannot remove what this EKG shows.
@@ -1196,7 +1196,7 @@ watch: The pads stay on the chest for as long as the medicine runs. If the press
 
 ? Another patient with the same rhythm is alert, with a blood pressure of 124/78 mmHg. She gets procainamide. Which change tells you to stop the infusion and get ready to shock? | The medicine | g7=A heart in 3D
 + Her pressure falls to 88/50 mmHg and she becomes drowsy || Procainamide lowers the pressure in 5 to 12 of 100 people. With a low pressure and a clouded mind the rhythm now harms her, and the answer to that is the shock.
-- Her pulse comes down from 200 to 150 beats a minute, still irregular || This is what the medicine is meant to do. The pathway passes fewer waves.
+- Her pulse comes down from 200 to 150 beats a minute, still irregular || This is what the medicine is meant to do, because the pathway passes fewer waves.
 - The gaps between her beats slowly become longer || Longer gaps mean that the pathway needs more rest after each wave. That is the wanted effect.
 - A P wave appears in front of every one of her beats on the monitor || P waves in front of every beat mean that the atrial fibrillation has ended. The infusion has done its work.
 
@@ -1219,7 +1219,7 @@ watch: As long as he is in the hospital he stays on a monitor. If the fast, wide
 - <b>One sentence.</b> "I have Wolff-Parkinson-White, and I have had atrial fibrillation with it." Said in any emergency room, this sentence protects him from the wrong medicine. A card in his wallet and a note in his phone say it when he cannot.
 - <b>The list.</b> During a fast rhythm he must not be given verapamil, diltiazem, beta blockers, digoxin, adenosine or amiodarone [af23].
 - <b>If it starts again.</b> A racing, irregular heart, a light head or a blackout: he lies down, and somebody calls 911. He does not drive himself.
-- <b>No races and no hard training for now.</b> Effort and adrenaline make his pathway faster [wpwex91]. The specialist decides when he may ride again, and the ablation is the way back.
+- <b>No races and no hard training for now.</b> Effort and epinephrine make his pathway faster [wpwex91]. The specialist decides when he may ride again, and the ablation is the way back.
 - <b>The date.</b> The visit to the heart rhythm specialist is fixed before he leaves. He missed this visit once, as a teenager.
 - <b>The good news.</b> His heart muscle is healthy. With a success of 93 to 95 of 100, the ablation is likely to end the problem for good [af23].
 
@@ -1234,7 +1234,7 @@ row: Will I need tablets for life? | That is decided after the ablation. In a yo
 # Remember
 ## What to take with you | g2=His heart in 3D
 - <b>Fast, wide, irregular.</b> These three together, in a young person, mean atrial fibrillation over an extra pathway until the opposite is proved.
-- <b>Two bridges.</b> The AV node has a brake. The extra pathway has none, and adrenaline makes it faster.
+- <b>Two bridges.</b> The AV node has a brake. The extra pathway has none, and epinephrine makes it faster.
 - <b>The shortest gap.</b> It shows what the pathway can do. Under 250 ms is dangerous, and his is 200 ms.
 - <b>Never slow the AV node in this rhythm.</b> No verapamil, diltiazem, beta blocker, digoxin, adenosine or amiodarone.
 - <b>Unstable means a shock.</b> Synchronized, 200 J or more, with the pads on before anything else.
@@ -1398,7 +1398,7 @@ She has seen the numbers, and she chooses the ablation.
 ## How the slow way is found and switched off | x:ekg/svt-step3=Fast way above, slow way below;g1p=The circle that is cut
 The procedure begins as a test, the electrophysiology study. Thin wires are pushed through a vein in her groin into the right side of her heart. Their tips record the electrical signal at the place where they lie, and they can give tiny impulses of their own.
 <b>First the proof.</b> The specialist paces her atrium with eight even beats and then adds one early beat. This is repeated, and each time the early beat comes 10 milliseconds sooner. The time that the wave needs through the AV node grows a little with every step. Then, from one step to the next, it jumps by 50 milliseconds or more. That jump is the moment when the fast way is still asleep and the wave has to take the slow one. It proves that she has two ways [dual14].
-<b>Then the attack itself.</b> Often such an early beat starts her circle on the table, and every signal of it can be recorded. If it does not start, a drip of isoproterenol, a relative of adrenaline, makes it start more easily.
+<b>Then the attack itself.</b> Often such an early beat starts her circle on the table, and every signal of it can be recorded. If it does not start, a drip of isoproterenol, a relative of epinephrine (adrenaline), makes it start more easily.
 <b>Then the place.</b> The AV node lies low in the wall between the two atria, in a small triangle that is named after the anatomist Koch. It has three borders: the septal leaflet of the tricuspid valve in front, a strand of tough tissue called the tendon of Todaro behind, and the opening of the coronary sinus, the large vein of the heart, at its base. The node sits at the tip of this triangle. The fast way reaches it near the tip. The slow way comes up from the base, from the opening of the vein.
 num: About 15 mm | lie between the slow way and the fast way | This distance makes the cure possible. The tip of the wire heats a small spot at the base of the triangle, far from the node | dual14
 num: 5 to 7 mm long, 3 to 4 mm wide | the compact AV node | It is the only electrical door of the heart, and it is this small. If it were destroyed, no beat would reach the ventricles, and she would need a pacemaker | dual14
@@ -1644,7 +1644,7 @@ num: 2 of 37, against 21 of 35 | people had a rhythm problem within 5 years, wit
 
 ? Suppose that on a treadmill his delta wave vanishes from one beat to the next at a heart rate of 150. Is his pathway now proven harmless? | The way ahead | x:ekg/wpw-hide=His calm rhythm
 + It makes a fast pathway less likely, but it is no proof || Among 1,589 young people, pathways of the high-risk kind were less common when the delta wave was lost in such tests: 13 of 100 against 23 of 100. But 6 of the 61 who had a cardiac arrest or very fast atrial fibrillation had shown the same sign [wpwloss20].
-- Yes, a pathway that stops at 150 can never carry more || Adrenaline changes how fast a pathway recovers, and a treadmill is not an emergency. Look at what was found in the young people who later had a cardiac arrest.
+- Yes, a pathway that stops at 150 can never carry more || Epinephrine (adrenaline) changes how fast a pathway recovers, and a treadmill is not an emergency. Look at what was found in the young people who later had a cardiac arrest.
 - No, the test says nothing at all about the pathway || The test does carry information. Pathways that were judged to be of high risk were found clearly less often when the delta wave was lost.
 - Yes, because the delta wave will now stay away for good || The delta wave returns as soon as the heart rate falls again. The test shows at which rate the pathway fails to keep up, and it changes nothing in the heart.
 
@@ -1746,27 +1746,27 @@ tip: The fever under the second picture belongs to the patient of that picture. 
 
 ## Short of breath, she takes the nebulizer every hour and extra tablets | g3p@lungs:cor-pulm=A body in alarm;x:mol/nak-4~insulin=Potassium moves into cells
 From her chair at home, what she did next made sense. Seen from her heart, three drivers now push in the same direction.
-- <b>Her own adrenaline.</b> The first picture shows what low oxygen and high carbon dioxide set off. Sensors report to the brainstem, and the body goes into alarm: the breathing speeds up, and the heart is told to beat faster and harder. The messenger of this order is adrenaline, which is also called epinephrine. The monitor that the picture shows for a moment at its start belongs to another patient.
-- <b>Albuterol every hour.</b> Albuterol opens the airways by switching on a receptor of the adrenaline family in the muscle around them. Heart cells carry receptors of the same family. The more often she takes it, the more of it reaches them.
-- <b>Extra theophylline.</b> Theophylline is a relative of caffeine. It makes the body release more of its own adrenaline-like messengers, and it blocks the enzymes that switch their signal off inside the cell [theotox26]. At higher levels it also blocks the receptor for adenosine, one of the brakes of the heart, and this is held responsible for the rhythm disturbances that it causes [theo13]. Her level is 22 mcg/mL, and the upper limit of the usual range is 20.
+- <b>Her own epinephrine.</b> The first picture shows what low oxygen and high carbon dioxide set off. Sensors report to the brainstem, and the body goes into alarm: the breathing speeds up, and the heart is told to beat faster and harder. The messenger of this order is epinephrine, which is also called adrenaline. The monitor that the picture shows for a moment at its start belongs to another patient.
+- <b>Albuterol every hour.</b> Albuterol opens the airways by switching on a receptor of the epinephrine family in the muscle around them. Heart cells carry receptors of the same family. The more often she takes it, the more of it reaches them.
+- <b>Extra theophylline.</b> Theophylline is a relative of caffeine. It makes the body release more of its own epinephrine-like messengers, and it blocks the enzymes that switch their signal off inside the cell [theotox26]. At higher levels it also blocks the receptor for adenosine, one of the brakes of the heart, and this is held responsible for the rhythm disturbances that it causes [theo13]. Her level is 22 mcg/mL, and the upper limit of the usual range is 20.
 The same three drivers do one more thing. They speed up the pump that carries potassium from the blood into the cells, which the second picture shows. This potassium has not left her body. It has moved to a place where a blood test cannot see it. And a heart cell with too little potassium around it gets rid of its calcium less well, which will matter on the next page.
-num: 0.82 mEq/L | was the fall of the potassium in the blood of six healthy people who were given adrenaline through a vein | The level of adrenaline in their blood was like the one found after a severe heart attack. A blocker of one receptor of the adrenaline family, the beta-2 receptor, prevented the fall | epik83
+num: 0.82 mEq/L | was the fall of the potassium in the blood of six healthy people who were given epinephrine through a vein | The level of epinephrine in their blood was like the one found after a severe heart attack. A blocker of one receptor of the epinephrine family, the beta-2 receptor, prevented the fall | epik83
 num: 0.62 mEq/L | was the fall after 10 mg of albuterol from a nebulizer | It showed within 30 minutes and lasted for at least 2 hours. The ten people in this study had kidney failure, and the fall was wanted: albuterol is one of the treatments for a potassium that is too high | albk89
 num: Below 2.5 mEq/L | fell the potassium of some healthy people who were given albuterol through a vein while they took theophylline tablets | Fourteen volunteers took part. With theophylline the potassium fell further and the heart raced more than with albuterol alone | theok88
 Her potassium is 3.2 mEq/L and her magnesium is 1.5 mg/dL. Both are low.
 
 ## Overfilled cells in her atria begin to fire by themselves | heart/myo-ap/3=Calcium inside a heart cell;g1p=Three spots take turns
 Each heart cell keeps a store of calcium. In the first picture it is the violet tube that lies over the threads of the muscle. A beat goes like this. The electrical wave arrives, a little calcium enters through gates in the cell wall, and the store answers by releasing much more. The calcium lets the thick and the thin threads grip each other, and the cell shortens. Then pumps carry the calcium back into the store and out of the cell. The cell relaxes and waits for the next order.
-Adrenaline and its relatives change this cycle. More calcium enters with every beat, and the store is filled faster and fuller. This is how they make a heart beat harder. Low potassium, low oxygen and acid blood work in the same direction, because with them a cell is less able to carry its calcium out.
+Epinephrine and its relatives change this cycle. More calcium enters with every beat, and the store is filled faster and fuller. This is how they make a heart beat harder. Low potassium, low oxygen and acid blood work in the same direction, because with them a cell is less able to carry its calcium out.
 An overfilled store leaks. Between two beats, when no order has come, it lets go of a portion of calcium. The cell moves this calcium out through an exchanger that takes sodium in, and the sodium brings positive charge with it. For a moment the voltage of the cell rises: a small bump after the beat. Its medical name is a delayed afterdepolarization. If the bump is high enough, the cell fires. Its neighbors follow, a wave runs over both atria, and the EKG draws a P wave that the sinus node never ordered.
-A beat that is set off by the beat before it is called triggered activity. Reviews of her rhythm hold this to be its mechanism, and they name what overfills the store: low potassium, low oxygen, acid blood and adrenaline-like drive [matrev89]. It is the explanation that fits best, and it has not been proven [mat98].
+A beat that is set off by the beat before it is called triggered activity. Reviews of her rhythm hold this to be its mechanism, and they name what overfills the store: low potassium, low oxygen, acid blood and epinephrine-like drive [matrev89]. It is the explanation that fits best, and it has not been proven [mat98].
 She has all four, in atria that are stretched. So more than one spot fires, each from its own place and each with its own shape of P wave. The second picture shows three of them. How to find and count them on a strip is the subject of <a href="case.html?case=ekg-mat" target="_blank" rel="noopener">her EKG lesson</a>.
 why: Nothing in her atria runs in a circle. A circle can be broken at one place, by a shock or by one well-chosen medicine. Overfilled cells can only be calmed by taking away what fills them. This is the reason why her treatment aims at her lungs, her potassium, her magnesium and her tablets.
 
 >> Put the road from her lungs to her rhythm in the right order | How it happens | g1=Her atria in 3D
 
 ? Albuterol and theophylline are different medicines. Why do their effects on her heart add up? | How it happens | x:ekg/mat-hide=Her heart and her strip
-+ Both drive heart cells the way adrenaline does || Albuterol switches on receptors of the adrenaline family. Theophylline makes the body release more of its own adrenaline-like messengers and keeps their signal inside the cell from being switched off [theotox26]. Two drivers push in one direction, and her own adrenaline is the third.
++ Both drive heart cells the way epinephrine does || Albuterol switches on receptors of the epinephrine family. Theophylline makes the body release more of its own epinephrine-like messengers and keeps their signal inside the cell from being switched off [theotox26]. Two drivers push in one direction, and her own epinephrine is the third.
 - Both lower the oxygen that reaches her heart || Both medicines open airways, so if anything they help oxygen on its way in. What they do to heart cells is a direct effect.
 - Both block the same potassium channel there || Neither of them blocks potassium channels. They do change her potassium, but in another way: they move it out of the blood and into the cells.
 - Both leave the body by the same liver enzyme || A shared way out would raise the level of a medicine in the blood. It would not explain what the two do inside a heart cell once they are there.
@@ -1874,12 +1874,12 @@ num: 30 mcg/mL | is the level from which a slow overdose can bring seizures, dea
 ## Potassium and magnesium are replaced together | g4p=Magnesium at the cell wall
 Two of the things that overfill her heart cells can be put right within hours: her potassium of 3.2 mEq/L and her magnesium of 1.5 mg/dL.
 - <b>Magnesium.</b> The picture is the drawing of her treatment in the simulator. Magnesium settles at the gates in the wall of the heart cell, and the small bumps of voltage after a beat, the afterdepolarizations, stop. These are the bumps that made her spots fire. In people with COPD and her rhythm, magnesium through a vein slowed the pulse [matmag98]. The line under the picture names the best-known use of magnesium, a dangerous fast rhythm of the ventricles called torsades de pointes. She does not have that rhythm.
-- <b>Potassium.</b> Much of what is missing in her blood sits inside her cells, where the nebulizer, the tablets and her own adrenaline have driven it. As these three let up, it can be expected to come back out. So her value is measured again after a few hours, and the dose is chosen anew each time.
+- <b>Potassium.</b> Much of what is missing in her blood sits inside her cells, where the nebulizer, the tablets and her own epinephrine have driven it. As these three let up, it can be expected to come back out. So her value is measured again after a few hours, and the dose is chosen anew each time.
 - <b>Why together.</b> In the last stretch of the small tubes of the kidney, a channel lets potassium out into the urine. Magnesium inside the cell holds this channel partly shut. When magnesium is short, the channel stands open and the kidney loses potassium. A low potassium then does not come up, however much is given, until the magnesium has been replaced [mgk07].
 
 ? Her potassium is 3.2 mEq/L and her magnesium is 1.5 mg/dL. Why is the magnesium replaced together with the potassium? | What helps | x:ekg/mat-still=Her kind of rhythm, standing still
 + Without magnesium her kidneys pass the potassium out again || Magnesium inside the cells of the kidney holds a potassium channel partly shut. When it is short, potassium runs out into the urine, and the low value does not answer to treatment [mgk07].
-- Magnesium carries potassium through the wall of heart cells || Potassium is carried into cells by a pump of its own, the one that albuterol and adrenaline speed up. Magnesium does not ferry it.
+- Magnesium carries potassium through the wall of heart cells || Potassium is carried into cells by a pump of its own, the one that albuterol and epinephrine speed up. Magnesium does not ferry it.
 - Potassium burns in the vein unless magnesium is mixed in || Potassium can irritate a vein when it runs in fast or strong. Magnesium in the same bag would change nothing about that.
 - The laboratory cannot measure potassium while magnesium is low || The two values are measured separately, and each of them is valid by itself.
 
@@ -1906,7 +1906,7 @@ err: Aiming for a carbon dioxide of 40 mmHg on the machine | Her kidneys hold 31
 ## Which medicines go home with her | x:mol/m3r-2=Tiotropium at work
 Before this week she took four medicines for her lungs. Each of them is looked at again before she leaves.
 table: Medicine | What it does | The plan
-row: Tiotropium | A long-acting medicine. It blocks the nerve signal that tightens the airways, as in the picture | It stays. It does not act through the adrenaline family
+row: Tiotropium | A long-acting medicine. It blocks the nerve signal that tightens the airways, as in the picture | It stays. It does not act through the epinephrine family
 row: Budesonide with formoterol | An inhaled steroid together with a long-acting relative of albuterol | It stays. The guideline wants long-acting openers of the airways continued through an attack
 row: Albuterol by nebulizer | It opens the airways within minutes, for a few hours | It stays for bad moments, with a written upper limit for one day
 row: Theophylline | A weak opener of the airways with a narrow margin between help and harm | Stopped. Her lung specialist decides whether she ever takes it again
@@ -1948,7 +1948,7 @@ row: "Theophylline level 22 mcg/mL, stopped. Potassium 3.2 mEq/L and magnesium 1
 # Remember
 ## What to take with you | g1p=Three spots take turns
 - Her rhythm is the last link of a chain: dissolved air sacs, narrowed lung vessels, a strained right heart, a stretched atrium, and cells that are overfilled with calcium.
-- Four things overfill these cells: low oxygen, acid blood, low potassium and adrenaline-like drive. A nebulizer every hour and extra theophylline belong to the last one.
+- Four things overfill these cells: low oxygen, acid blood, low potassium and epinephrine-like drive. A nebulizer every hour and extra theophylline belong to the last one.
 - Nothing runs in a circle, so nothing can be interrupted. What fills the cells is taken away.
 - The bicarbonate tells you how old a high carbon dioxide is. The pH tells you whether she needs a machine: below 7.35 with a carbon dioxide above 45 mmHg.
 - A mask is a trial with a deadline. If her pH has not risen after two hours and she is less awake, the answer is a breathing tube.

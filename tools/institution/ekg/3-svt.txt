@@ -269,7 +269,7 @@ src: af ; svt ; als
 tx: g8;g8p;x:dev/pads
 # heart
 ? Why can diltiazem kill him? | The AV node | x:ekg/preaf-heart-slow
-+ It closes the AV node, and all impulses go down the bridge || Right. It also widens the vessels, and the adrenaline that follows makes the bridge even faster. VF can follow.
++ It closes the AV node, and all impulses go down the bridge || Right. It also widens the vessels, and the epinephrine that follows makes the bridge even faster. VF can follow.
 - It stops the SA node, and the heart stands still || The SA node plays no part while the atria fibrillate.
 - It makes the bridge longer || The drug does not change the bridge itself.
 - It lowers potassium within minutes || It does not change potassium.
