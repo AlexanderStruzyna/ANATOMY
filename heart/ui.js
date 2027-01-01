@@ -1,30 +1,30 @@
-import {THREE, S, U, LAYERS, VIEWS, init, tick, setView, flyTo, setCut, moveCut, applyVis, pickAt, get, setAorticOpen, mitralShape, stopFly, aimLight, warm, defaultDist, project, setShift, skipNextRender} from './core.js?v=1030';
-import * as LES from './lesion3d.js?v=1030';
-import * as __C from './core.js?v=1030'; window.__simC = __C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
-import {Engine, Monitor, Live12, RHYTHMS, LEADS, ST_SETS, draw12, PACED, EXTRA as EKX} from './rhythm.js?v=1030';
-import './ekgrhythms.js?v=1030';   // adds the extra rhythms (bigeminy, bidirectional VT, pre-excited AF and others) that cases use
-import {RX, DX} from './explain.js?v=1030';
-import {SCEN, GROUPS} from './scen.js?v=1030';
-import {PT} from './patients.js?v=1030';
+import {THREE, S, U, LAYERS, VIEWS, init, tick, setView, flyTo, setCut, moveCut, applyVis, pickAt, get, setAorticOpen, mitralShape, stopFly, aimLight, warm, defaultDist, project, setShift, skipNextRender} from './core.js?v=1031';
+import * as LES from './lesion3d.js?v=1031';
+import * as __C from './core.js?v=1031'; window.__simC = __C;   // shared bodyctl.js (travel bar, skin double-tap, vitals size) reads the camera through this
+import {Engine, Monitor, Live12, RHYTHMS, LEADS, ST_SETS, draw12, PACED, EXTRA as EKX} from './rhythm.js?v=1031';
+import './ekgrhythms.js?v=1031';   // adds the extra rhythms (bigeminy, bidirectional VT, pre-excited AF and others) that cases use
+import {RX, DX} from './explain.js?v=1031';
+import {SCEN, GROUPS} from './scen.js?v=1031';
+import {PT} from './patients.js?v=1031';
 window.__heartPT = PT;   // patient stories, also read by walkheart.js
 // words the shared case search (casefind.js) also matches: summary, story, findings, diagnosis
 const _cfT = v => typeof v === 'string' ? v : Array.isArray(v) ? v.map(_cfT).join(' ') : v && typeof v === 'object' ? Object.values(v).map(_cfT).join(' ') : '';
 window.CASEFIND_TEXT = id => { const c = SCEN.find(s => s.id === id); return c ? _cfT([c.sum, c.find, c.rhythm, PT[id]]) : ''; };
-import * as EX from './extras.js?v=1030';
-import * as DV2 from './devices2.js?v=1030';
-import {addOutline, outlineFrame} from './devoutline.js?v=1030';
-import {initDevBest, devBest, hasBest, devExit} from './devbest.js?v=1030';
-import * as FLOW from './flow.js?v=1030';
-import {MEDS, MED_GROUPS, applyMeds, rhythmEffect} from './meds.js?v=1030';
-import {IMG} from './images.js?v=1030';
-import {STUDY} from './study.js?v=1030';
-import * as L3 from './leads3d.js?v=1030';
-import {PEARL, together} from './pearls.js?v=1030';
-import {LEADDIR, leadOf} from './rhythm.js?v=1030';
-import {CH, PROC, LEVELS, actName, actInfo} from './challenge.js?v=1030';
-import * as CL from './clot.js?v=1030';
-import * as HS from './sounds.js?v=1030';
-import * as DRP from './drips.js?v=1030';
+import * as EX from './extras.js?v=1031';
+import * as DV2 from './devices2.js?v=1031';
+import {addOutline, outlineFrame} from './devoutline.js?v=1031';
+import {initDevBest, devBest, hasBest, devExit} from './devbest.js?v=1031';
+import * as FLOW from './flow.js?v=1031';
+import {MEDS, MED_GROUPS, applyMeds, rhythmEffect} from './meds.js?v=1031';
+import {IMG} from './images.js?v=1031';
+import {STUDY} from './study.js?v=1031';
+import * as L3 from './leads3d.js?v=1031';
+import {PEARL, together} from './pearls.js?v=1031';
+import {LEADDIR, leadOf} from './rhythm.js?v=1031';
+import {CH, PROC, LEVELS, actName, actInfo} from './challenge.js?v=1031';
+import * as CL from './clot.js?v=1031';
+import * as HS from './sounds.js?v=1031';
+import * as DRP from './drips.js?v=1031';
 
 const $ = s => document.querySelector(s), el = (t, a = {}, ...kids) => { const e = document.createElement(t); for (const [k, v] of Object.entries(a)) { if (k === 'on') for (const [ev, f] of Object.entries(v)) e.addEventListener(ev, f); else if (k === 'html') e.innerHTML = v; else if (v != null && v !== false) e.setAttribute(k, v); } kids.flat().forEach(c => c != null && e.append(c)); return e; };
 const eng = new Engine();
@@ -115,7 +115,7 @@ function showErr(msg) {
 }
 window.addEventListener('error', e => showErr(e.message || String(e.error)));
 window.addEventListener('unhandledrejection', e => showErr(String(e.reason?.message || e.reason)));
-import('./core.js?v=1030').then(m => m.on('error', showErr));
+import('./core.js?v=1031').then(m => m.on('error', showErr));
 (async () => {
   try {
     await init($('#stage'), f => $('#lbar').style.width = (f * 100).toFixed(0) + '%');
@@ -1347,7 +1347,7 @@ function openImg(im) {
   p.classList.add('on');
 }
 // The treatment rules below know the basic rhythms only: this gives the basic rhythm that an extra one is treated as.
-const KIN = {bidir:'vt', vtcap:'vt', preaf:'af', afchb:'chb', chbn:'chb', bigem:'pvc', trigem:'pvc', multipvc:'pvc', spause:'sss', avrt:'svt', atach:'svt', flut4:'flutter', flutv:'flutter', hgavb:'mob2'};
+const KIN = {bidir:'vt', vtcap:'vt', preaf:'af', afchb:'chb', chbn:'chb', bigem:'pvc', trigem:'pvc', multipvc:'pvc', spause:'sss', sine:'pea', avrt:'svt', atach:'svt', flut4:'flutter', flutv:'flutter', hgavb:'mob2'};
 const kinR = () => KIN[eng.rhythm] || eng.rhythm;
 // In second-degree block the engine runs on the atrial rate; the vital signs show the ventricular rate.
 const ATR = {mob1:4 / 3, mob2:1.5, avb21:2};
@@ -1363,7 +1363,7 @@ function read12() {
     const axTxt = ax >= -30 && ax <= 90 ? 'normal' : ax < -30 && ax >= -90 ? 'left axis deviation' : ax > 90 && ax <= 180 ? 'right axis deviation' : 'extreme (northwest) axis';
     out.push(`<b>Axis:</b> about ${ax}° (${axTxt}). Quick check: QRS in lead I is ${sx > 0 ? 'positive' : 'negative'} and in aVF is ${-sy > 0 ? 'positive' : 'negative'}.`);
     const wide = b.wide || m.wideQRS || m.lbbb || m.rbbb;
-    const why = b.biv ? 'biventricular paced: positive V1, negative lead I' : b.pace ? 'RV paced: LBBB-like with a superior axis' : r === 'bidir' ? 'ventricular beats whose direction flips from beat to beat (bidirectional VT): the axis above is that of one beat only' : r === 'preaf' ? 'atrial fibrillation running down an extra pathway: every QRS starts slurred and its width changes from beat to beat' : kinR() === 'vt' ? (m.rvot ? 'ventricular tachycardia from the right ventricular outflow tract: left bundle branch block shape, tall R in II, III and aVF' : m.rvlow ? 'ventricular tachycardia from the lower right ventricle: left bundle branch block shape with a superior axis' : m.fasc ? 'fascicular ventricular tachycardia: right bundle branch block shape with left axis, only a little wide' : 'ventricular tachycardia: no RS complex in the chest leads, positive aVR, AV dissociation') : m.lbbb ? 'left bundle branch block: broad R in I, aVL, V5, V6, deep QS in V1, no septal q waves, ST-T opposite to the QRS' : m.rbbb ? 'right bundle branch block: rSR′ in V1, wide slurred S in I and V6' + (m.lafb ? '; with left anterior fascicular block (left axis): bifascicular block' : '') : m.peakedT ? 'high potassium widens the QRS' : m.naR ? 'sodium channel block: a late R wave in aVR and a late S wave in I' : m.delta ? 'pre-excitation (delta wave)' : r === 'aivr' ? 'a focus in the ventricle at 50 to 110 a minute (accelerated idioventricular rhythm)' : b.esc || r === 'chb' ? 'ventricular escape rhythm' : 'intraventricular delay';
+    const why = b.biv ? 'biventricular paced: positive V1, negative lead I' : b.pace ? 'RV paced: LBBB-like with a superior axis' : r === 'bidir' ? 'ventricular beats whose direction flips from beat to beat (bidirectional VT): the axis above is that of one beat only' : r === 'preaf' ? 'atrial fibrillation running down an extra pathway: every QRS starts slurred and its width changes from beat to beat' : m.sine ? 'the QRS and the T wave have melted into one wide, smooth wave (sine wave pattern of a very high potassium)' : kinR() === 'vt' ? (m.rvot ? 'ventricular tachycardia from the right ventricular outflow tract: left bundle branch block shape, tall R in II, III and aVF' : m.rvlow ? 'ventricular tachycardia from the lower right ventricle: left bundle branch block shape with a superior axis' : m.fasc ? 'fascicular ventricular tachycardia: right bundle branch block shape with left axis, only a little wide' : 'ventricular tachycardia: no RS complex in the chest leads, positive aVR, AV dissociation') : m.lbbb ? 'left bundle branch block: broad R in I, aVL, V5, V6, deep QS in V1, no septal q waves, ST-T opposite to the QRS' : m.rbbb ? 'right bundle branch block: rSR′ in V1, wide slurred S in I and V6' + (m.lafb ? '; with left anterior fascicular block (left axis): bifascicular block' : '') : m.peakedT ? 'high potassium widens the QRS' : m.naR ? 'sodium channel block: a late R wave in aVR and a late S wave in I' : m.delta ? 'pre-excitation (delta wave)' : r === 'aivr' ? 'a focus in the ventricle at 50 to 110 a minute (accelerated idioventricular rhythm)' : b.esc || r === 'chb' ? 'ventricular escape rhythm' : 'intraventricular delay';
     out.push(`<b>QRS:</b> ${wide ? 'wide (120 ms or more): ' + why : 'narrow (under 120 ms): normal conduction through the His-Purkinje system'}.`);
     if (r === 'mob1') { const P = (m.prs || [0.2, 0.3, 0.36]).map(x => Math.round(x * 1000)); out.push(`<b>PR:</b> grows from ${P[0]} to ${P[P.length - 1]} ms until one P wave has no QRS, then starts again (Wenckebach).`); }
     else if (!b.wide && b.p != null) out.push(`<b>PR:</b> about ${Math.round(((b.pr || 0.16) - (m.delta ? 0.045 : 0)) * 1000)} ms${b.pr > 0.2 ? ' (prolonged: first-degree block)' : m.delta ? ' (short, with a delta wave)' : ''}.`);
@@ -1383,7 +1383,7 @@ function read12() {
   if (m.dewinter) extra.push('upsloping ST depression at the J point in V1 to V6 with tall symmetric T waves (de Winter: a STEMI equivalent, proximal LAD occlusion)'); if (m.delta && r !== 'preaf') extra.push('short PR with a slurred upstroke (delta wave): pre-excitation (WPW)');
   if (m.jwave) extra.push('Osborn (J) waves: hypothermia'); if (m.dig) extra.push('scooped ST depression ("reverse tick"): digoxin effect'); if (m.longST) extra.push('long flat ST segment in front of a T wave of normal shape (low calcium)'); if (m.uWave) extra.push('flat T waves, ST segments that sag about 1 mm, and U waves taller than the T in V2 and V3 (low potassium)');
   if (m.rvh) extra.push('tall R in V1 with deep S in V5 and V6 and right axis deviation: right ventricular hypertrophy'); if (m.ppulm) extra.push('P waves over 2.5 mm tall in II: large right atrium');
-  if (m.qant) extra.push('Q waves in V1 to V4: dead or replaced muscle in the front wall'); if (m.latq) extra.push('deep, wide Q waves in I, aVL, V5 and V6: dead or starved muscle in the side wall'); if (m.sepq) extra.push('deep, narrow Q waves in the side leads from a thick septum');
+  if (m.qant) extra.push('Q waves in V1 to V4: dead or replaced muscle in the front wall'); if (m.latq) extra.push('deep, wide Q waves in I, aVL, V5 and V6: dead or starved muscle in the side wall'); if (m.infq) extra.push('deep, wide Q waves in II, III and aVF: dead muscle in the bottom wall'); if (m.sepq) extra.push('deep, narrow Q waves in the side leads from a thick septum');
   if (m.naR) extra.push('late R wave in aVR over 3 mm and late S wave in I: sodium channel block'); if (m.eps) extra.push('epsilon wave: a small notch just after the QRS in V1 to V3'); if (m.notchT) extra.push('low T waves with a notch (two humps)'); if (m.flatT) extra.push('flat T waves');
   if (m.invTL) extra.push('T inversion in I, aVL, V5 and V6'); if (m.lvhv) extra.push('tall voltage at the upper limit, without strain'); if (m.p2) extra.push('a second, unrelated set of P waves (the remnant of the patient\'s own atria)'); if (m.avrt) extra.push('inverted P waves in the ST segment, about 130 ms after the start of the QRS: the way back up runs over an extra pathway');
   if (m.iart) extra.push('small, fast atrial waves that hide in the T waves (2:1 conduction)'); if (m.prDep) extra.push('PR depression');
