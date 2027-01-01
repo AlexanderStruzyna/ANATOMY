@@ -445,13 +445,13 @@ export const SCEN = [
  tx:[{label:'IV potassium and magnesium', set:{rhythm:'nsr', hr:80, mods:{}, vit:{hr:80}}, note:'The U waves fade and the ectopic beats stop.'}]},
 
 {id:'rupture', g:'Acute coronary syndromes', title:'LV free wall rupture after MI', rhythm:'stach', hr:118,
- vit:V({hr:118, sbp:70, dbp:52, spo2:92, cvp:20, pas:26, pad:20, paop:20, ci:1.3, svr:1800, svo2:42, rr:28}), lead:'V4', st:'lad', mods:{pulsus:true, lowVolt:true, tampo:true, qant:true},
+ vit:V({hr:118, sbp:70, dbp:52, spo2:92, cvp:20, pas:26, pad:20, paop:20, co:2.1, ci:1.3, svr:1450, svo2:42, rr:28}), lead:'V4', st:'lad', mods:{pulsus:true, lowVolt:true, tampo:true, qant:true},
  vis:{inf:{lad:1}, kin:{lad:0.05}, blood:1, eff:0.9, col:1, swing:1}, view:'front', layers:{peri:true},
  sum:'Three to five days after a late-presenting anterior MI, the necrotic wall tears. Blood fills the pericardium: acute tamponade, then PEA unless the tear is contained.',
  find:['Sudden chest pain, hypotension, raised JVP, then PEA', 'Echo: pericardial effusion with clot and RV collapse', 'Risk factors: first MI, late or no reperfusion, older women, hypertension'],
  mgmt:['Emergency surgical repair is the only definitive treatment', 'Pericardiocentesis as a temporizing bridge; fluids and inotropes', 'Call cardiac surgery at once'],
  watch:['Contained rupture forms a pseudoaneurysm (narrow neck) that can still burst'],
- tx:[{label:'Pericardiocentesis, then surgical repair', set:{hr:100, rhythm:'stach', mods:{qant:true}, vit:{spo2:96, pad:13, pas:26, rr:16, hr:100, sbp:104, dbp:64, cvp:9, paop:12, ci:2.2, svo2:60}, vis:{eff:0.1, col:0, swing:0}, dev:['pcent']}, note:'Draining the sac restores filling until the surgeon patches the tear.'}]},
+ tx:[{label:'Pericardiocentesis, then surgical repair', set:{hr:100, rhythm:'stach', mods:{qant:true}, vit:{spo2:96, pad:13, pas:26, rr:16, hr:100, sbp:104, dbp:64, cvp:9, paop:12, co:3.5, ci:2.2, svr:1560, svo2:60}, vis:{eff:0.1, col:0, swing:0}, dev:['pcent']}, note:'Draining the sac restores filling until the surgeon patches the tear.'}]},
 
 {id:'tca', g:'Electrolytes, drugs and pacing', title:'Tricyclic antidepressant overdose', rhythm:'stach', hr:134,
  vit:V({hr:134, sbp:78, dbp:42, spo2:94, cvp:6, ci:2.4, svr:700, svo2:60, rr:12}), lead:'aVR', mods:{wideQRS:true, longQT:1.15, naR:true}, vis:{}, view:'front', show:{cond:true}, see:true,
