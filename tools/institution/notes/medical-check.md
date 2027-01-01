@@ -219,3 +219,15 @@ No clinician has reviewed these pages. Points without a source that was read:
 - That a wire through a vein is placed before the pacemaker in a man with a pulse of 56 and a good state of mind. Many teams would go straight to the pacemaker.
 - The study of two dead wires is from 1982 and the survival study from 1985. Neither drew lots. The 2018 guideline was read in its short official version only.
 - PRESS and SPRITELY were read as abstracts.
+
+## heart:wenck (bakery owner, 59, Wenckebach after a stent), PR 667, 2027-01-01
+No clinician has reviewed these pages. Points without a source that was read:
+- All usual ranges. The PR intervals (0.20, 0.30, 0.36 seconds) and the rates come from the simulator.
+- That the AV node is stunned and not dead, that small side vessels keep it alive, and that caffeine is a weaker blocker of the same receptor.
+- "Four causes that add up" in him. His adenosine and the part of the tablet were not measured.
+- The point at which watching ends: systolic pressure below 90 mmHg, confusion, fainting. Atropine doses are from the 2025 life support guideline.
+- Theophylline after atropine: studies with very few people (8 in the one that is cited). It is not in every hospital plan.
+- Going home: the 48-hour trial had 179 people without an AV block. "The block should be gone or no longer become deeper" is the judgment of the text.
+- Flour sacks, half days, heart training, a daily pulse count, ticagrelor at 4 a.m. and 4 p.m.
+- Metoprolol later: the two newer analyses were read as abstracts. His ultrasound is open in the story.
+- Nitroglycerin and water tablets when the right ventricle is hit, and atropine in sleep for athletes, are common teaching without a citation here.
