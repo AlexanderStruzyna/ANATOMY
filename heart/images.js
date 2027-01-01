@@ -571,7 +571,7 @@ export const IMG = {
 },
 "type2mi": {
 "src": "img/type2mi.jpg",
-"cap": "A bleeding duodenal ulcer at endoscopy. Blood loss and low pressure starve the heart muscle: a type 2 MI",
+"cap": "Black, tarry stool (melena) in a toilet bowl, from a bleeding duodenal ulcer. The lost blood starves the heart muscle: a secondary MI (type 2)",
 "credit": "Ashashyou, CC BY-SA 4.0",
 "page": "https://commons.wikimedia.org/wiki/File:Melena_Bleeding_DU.jpg",
 "title": "Melena Bleeding DU.jpg"
