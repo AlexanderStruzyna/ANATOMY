@@ -685,3 +685,22 @@ No clinician has reviewed these pages. Points without a source that was read:
 - Five-year numbers (62.5 and 36.7 of 100) come from one Scottish center, with patients from before the new names.
 - The plan for home (when to call 911) is our own wording.
 - The look-alike table is general knowledge.
+
+## heart:stableangina (diner owner, 62, stable angina, 80% narrowing of the LAD), PR 724, 2027-01-01
+- Height 178 cm and weight 98 kg were chosen to fit the body mass index of 31 in the story. Body surface 2.20 m².
+- Pulse 128, pressure 182/86 and a cardiac index of 5.6 at the moment of the tightness, and 82, 124/76 after rest and nitroglycerin, are our choice. The story gives only his values at rest and "stage 2".
+- "His number lies near 23,000": one single test. In the source the product differed by about 6% from try to try in the same person.
+- The treadmill score of −13 assumes that he had to stop after five minutes ("Suppose that"). The survival numbers are from 1983 to 1985.
+- Call 911 when it is not better 5 minutes after the first tablet: MedlinePlus and the American Heart Association. The label of the tablets still says "after three tablets". The text follows the stricter rule.
+- How many hours must pass between sildenafil or tadalafil and nitroglycerin is not given, only that the team decides.
+- Metoprolol 100 mg a day as the first dose for angina is from the US label. Many clinicians begin lower. His record names only "a beta blocker".
+- LDL below 70, better below 55: the 2026 guideline, read in search results of the societies. Whether he counts as "very high risk" (then below 55) is for a clinician. He has had no heart attack.
+- "61% with statin and ezetimibe" comes from people after a heart attack. "About half of the events" is calculated from the rate ratio of 0.78 for each 39 mg/dL.
+- The guideline of 2023 was read in its official slide set, not in the full document.
+- The 2023 guideline does not recommend a beta blocker to prolong life in people like him. A Canadian registry study saw slightly fewer heart attacks with one. The text follows the guideline.
+- A stent for the first part of the LAD in one single artery: the text says that it does not prevent a heart attack in his situation (ISCHEMIA, COURAGE). Some teams advise it earlier at this place.
+- "A firm plaque": the story says "fixed". The scan report does not describe its cover.
+- "Over 1 to 2 weeks the dose is made smaller": US label of metoprolol succinate.
+- "He trains at a pulse that lies safely below 128": the usual rule is about 10 beats below the pulse at which the shortage begins. We found no source to cite for the exact number, so none is given.
+- The cold, the meal and the warm-up were tested in small groups (14 to 33 people) many years ago.
+- The look-alike table, the wallet card and the sentences for the patient are our own wording.

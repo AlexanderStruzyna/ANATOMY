@@ -1746,3 +1746,30 @@ hpacg24 | 2024 ACG guideline on H. pylori treatment | https://pubmed.ncbi.nlm.ni
 ironold24 | Iron after bleeding in older people, 59 people (Age Ageing 2024) | https://pubmed.ncbi.nlm.nih.gov/38706390/
 ironpill14 | Bager, iron by mouth or vein after bleeding, 97 people (2014) | https://pubmed.ncbi.nlm.nih.gov/24251969/
 typetwo18 | Chapman, five years after a type 2 heart attack (Circulation 2018) | https://pubmed.ncbi.nlm.nih.gov/29150426/
+ccd23 | 2023 AHA/ACC guideline on chronic coronary disease | https://pubmed.ncbi.nlm.nih.gov/37471501/
+sibling05 | Murabito, a brother or sister with heart disease, Framingham (JAMA 2005) | https://pubmed.ncbi.nlm.nih.gov/16380592/
+arcus11 | Christoffersen, rings and patches around the eye, 12,745 people (BMJ 2011) | https://pubmed.ncbi.nlm.nih.gov/21920887/
+widerwall87 | Glagov, how a diseased artery grows wider, 136 hearts (N Engl J Med 1987) | https://pubmed.ncbi.nlm.nih.gov/3574413/
+restflow94 | Uren, narrowing and blood flow of the heart muscle (N Engl J Med 1994) | https://pubmed.ncbi.nlm.nih.gov/8190154/
+cardmech99 | Foreman, mechanisms of cardiac pain (Annu Rev Physiol 1999) | https://pubmed.ncbi.nlm.nih.gov/10099685/
+silent95 | Silent shortage of blood in the heart, a review (Can J Cardiol 1995) | https://pubmed.ncbi.nlm.nih.gov/7728640/
+painpoint76 | Clausen, pulse times pressure at the start of angina, 29 people (Circulation 1976) | https://pubmed.ncbi.nlm.nih.gov/813911/
+mealang93 | Angina on the treadmill after a large meal (J Am Coll Cardiol 1993) | https://pubmed.ncbi.nlm.nih.gov/8459057/
+coldang81 | Angina in the cold, a bicycle test at several temperatures (1981) | https://pubmed.ncbi.nlm.nih.gov/6941637/
+cohill89 | Carbon monoxide and exercise, 63 men with narrow arteries (N Engl J Med 1989) | https://pubmed.ncbi.nlm.nih.gov/2682242/
+warmup89 | Pupita, angina after different ways to begin, 33 people (Am Heart J 1989) | https://pubmed.ncbi.nlm.nih.gov/2505603/
+warmup12 | Lockie, why the second effort is easier, 16 people (Circulation 2012) | https://pubmed.ncbi.nlm.nih.gov/23124033/
+exstand13 | Exercise standards for testing and training, AHA (Circulation 2013) | https://pubmed.ncbi.nlm.nih.gov/23877260/
+duke91 | Mark, the treadmill score, 613 people (N Engl J Med 1991) | https://pubmed.ncbi.nlm.nih.gov/1875969/
+scotten25 | SCOT-HEART after 10 years, 4,146 people (Lancet 2025) | https://pubmed.ncbi.nlm.nih.gov/39863372/
+stressekg18 | Knuuti, what each heart test can prove, 132 studies (Eur Heart J 2018) | https://pubmed.ncbi.nlm.nih.gov/29850808/
+ischemia20 | ISCHEMIA trial, 5,179 people (N Engl J Med 2020) | https://pubmed.ncbi.nlm.nih.gov/32227755/
+ischext26 | ISCHEMIA-EXTEND, deaths after 11 years (JAMA 2026) | https://pubmed.ncbi.nlm.nih.gov/42998244/
+courage07 | COURAGE trial, 2,287 people (N Engl J Med 2007) | https://pubmed.ncbi.nlm.nih.gov/17387127/
+orbitatwo23 | ORBITA-2, a stent against a sham procedure, 301 people (N Engl J Med 2023) | https://pubmed.ncbi.nlm.nih.gov/38015442/
+orbitafire26 | ORBITA-FIRE, a balloon that brings angina back, 65 people (Circulation 2026) | https://pubmed.ncbi.nlm.nih.gov/42100816/
+mildplaque88 | Little, arteries before a heart attack, 42 people (Circulation 1988) | https://pubmed.ncbi.nlm.nih.gov/3180375/
+sildnitro00 | Webb, sildenafil with nitroglycerin in stable angina (J Am Coll Cardiol 2000) | https://pubmed.ncbi.nlm.nih.gov/10898408/
+anginaml26 | MedlinePlus, stable angina and when to call 911 | https://medlineplus.gov/ency/article/000198.htm
+trainpci04 | Hambrecht, a year of training against a stent, 101 men (Circulation 2004) | https://pubmed.ncbi.nlm.nih.gov/15007010/
+dpp02 | Diabetes Prevention Program, 3,234 people (N Engl J Med 2002) | https://pubmed.ncbi.nlm.nih.gov/11832527/
