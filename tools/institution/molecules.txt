@@ -884,3 +884,9 @@ see: You are inside a fiber of her right ventricle. The pink strand above is the
 
 = ar-2~gym | Testosterone at work | Testosterone lies in its receptor and switches genes on, also the ones for red blood cells.
 see: This blue protein inside the cell waits for <b>testosterone</b>, which is slipping into its pocket in the picture. Together they switch on the genes for muscle, for the sex drive and for more red blood cells. The cell cannot tell whether the testosterone comes from his own body, from a pharmacy or from a bottle on the internet. It only follows the order, and the more testosterone there is, the longer the order lasts.
+
+= otr-2~milk | Oxytocin lets milk flow | Oxytocin lies in its receptor. Small muscle cells around the milk glands squeeze, and the milk flows.
+see: When the baby drinks, the brain of the mother releases <b>oxytocin</b>. In the picture it arrives from above and lies down in its receptor. The part on the inside (orange and green) starts the signal, calcium rises, and the small muscle cells around the milk glands squeeze the milk forward. The same messenger also makes the womb smaller again after the birth, which some women feel as cramps while they breastfeed.
+
+= er-2~birth | Estrogen softens tissue | Estrogen lies down in this protein and switches on genes. (In the picture: a relative.)
+see: Estrogen lies down in this violet protein inside the cell, and a small arm (yellow) folds over it and switches on genes. In the picture a relative, tamoxifen, lies in the pocket. The cells in the wall of a heart artery have this protein too. During a pregnancy much more estrogen arrives than at any other time, and researchers suspect that the wall becomes softer in this way, just as the ligaments do.

@@ -624,3 +624,26 @@ No clinician has reviewed these pages. Points without a source that was read:
 - Snow: odds from one Canadian province. The advice not to shovel after a heart attack or stent comes from a news page of the American Heart Association, read in search results.
 - "Push, do not lift, breathe out, scarf, five minutes, then 911": usual advice, partly from the same page.
 - The look-alike table is general knowledge.
+
+## heart:scad (emergency physician assistant, 39, split heart artery four weeks after a birth), PR 716, 2027-01-01
+- Height 168 cm and weight 65 kg were chosen (the story had none). BMI 23, body surface 1.74 m². The outputs are calculated with it.
+- The story said "no cardiovascular risk factors" and also "workup for high blood pressure". It now says never smoked, normal cholesterol, and the lesson speaks of her high blood pressure.
+- Raised line: the limits (1.5 mm in women, 2.5 mm in men under 40, V2 and V3) come from the 2025 guideline. The 12 leads of the lesson show 1.3 to 1.6 mm in V2 to V4 and 1 mm in V5.
+- Troponin T "in most women below 14 ng/L": usual US limit for women.
+- "Within a minute the muscle pulls more weakly", "almost no store of oxygen": general physiology.
+- The table "cracked plaque or split wall" is general knowledge, except for the two rows with a source.
+- "79% in the middle case": median of 182 lesions, among them closed ones. It is not a number of this patient.
+- Hormones and the softer wall: a hypothesis of the 2018 statement, and the page says so.
+- "Around a pregnancy most happen in the first four weeks after the birth": 2018 statement.
+- 27 against 7 of 100 with an ejection fraction below 40%: registry of 2026, self-selected people.
+- "19 against 6 of 100" with two or one platelet medicine, and the beta blocker with 0.36 times the risk: observational studies. The trial BA-SCAD had no published result when this was written.
+- Systolic pressure below 130 mmHg in the hospital, medicines for the bowels and against nausea, and a pump for the milk: usual practice. The statement gives 130/80 for the training group only.
+- Three to five days on a monitor: 2018 statement. "Five nights" for this patient is our choice.
+- Clopidogrel: "after a stent, yes, without one, rather not" follows the 2021 registry. The 2018 statement leaves it open.
+- Ibuprofen and related tablets: the 2018 statement advises against them because of the heart. Many women receive them after a birth.
+- The sumatriptan label names a history of a heart attack. Whether it forbids it after a split artery without plaques is a matter of opinion among specialists.
+- "1 in 3 had used a triptan": the abstract says 32.5% "of patients" in the paragraph about people with migraines.
+- LactMed pages (aspirin, metoprolol) were read in search results.
+- A woman can become pregnant before her first period after a birth, and babies of four weeks mostly weigh less than 12 pounds: general knowledge.
+- The IUD with a hormone is named in the 2018 statement. It names tubal ligation too.
+- The look-alike table is general knowledge, except for the odds of a clot (2014).
