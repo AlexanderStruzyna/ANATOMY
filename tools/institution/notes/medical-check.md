@@ -107,3 +107,25 @@ no source was found or read, and places where the simulator and the text could d
 - The page on flecainide (CAST, 1991): the sums of the deaths (63 of 755, 26 of 743) are added up from the abstract. "Medicines that slow the signal make the circle close more easily" is said as one explanation; the study
   calls the reason unknown. Moricizine, the third medicine of the trial, is not mentioned.
 - His body surface is taken as 1.8 m² (the picture shows 3.6 L a minute at a cardiac index of 2.0), so 4.3 L a minute after the shock is worked out, not given.
+
+## heart:arvc (pull request 640)
+
+- No cited source for: the usual ranges in the table, that the pressure should climb during a race, how the leads are read, "a shock works within a second", the sleep for the shock, the four mistakes (verapamil,
+  home with a normal pulse, too little to drink), the table of her numbers (simulator), the clues of the look-alikes except sarcoidosis, that an ultrasound misses
+  small bulges of the right wall, how the lead looks for living muscle, 220 minus the age, a resting pulse of about 50, wrong shocks with a fast normal pulse, side effects of amiodarone over the years,
+  QT and sotalol, which sports she may do in detail (races no, league games no, easy cycling yes), being able to talk while moving, the advice on grief, team and coach, 988, the letter to the family,
+  the register, medicines checked before a pregnancy.
+- Her pace (8 minutes a mile), a right ventricle of 198 mL and "6 METs" for her running are examples. The pages say so, except that they call 6 METs "at the least".
+- That her attacks of the year before were short runs of the same circle is called a guess on the page.
+- The points: 2 for a strong and 1 for a weak finding, 4 for a sure diagnosis, come from the study that tested the list of 2010. The weights of the single findings come from a review of the European list of 2023.
+  That list also asks for at least one finding in the picture or the tissue, which she has. "1 more for the scar" holds only if the contrast agent shows it in two views. Her story does not say this.
+- In the list of 2023 a change in PKP2 gives 2 points only if it is called pathogenic (1 if likely pathogenic). Her story says "variant".
+- Beta blocker: recommended by all guidelines, no benefit seen in 95 people. The page says both. Flecainide in a damaged heart muscle is against the US label (the page says so).
+- 93 of 100 circles in the lower or free wall is the sum of 50% and 43% from the abstract. 31 athletes and 18 with later rhythms come from the full text of the study of 2018.
+- The plan for family checks is a proposal from one study of 295 relatives with a PKP2 change. The guidelines begin at 10 to 12 years and repeat every 1 to 3 years (the page says so).
+- Hard sport for a healthy carrier: the European guideline of 2023 is careful ("may be considered" to avoid it), the statement of 2025 is stricter for PKP2. The question about the 13-year-old swimmer follows both.
+- An ICD under the skin is also used in ARVC. That her regular VT speaks for the lead inside the heart is a common argument, not a rule.
+- Her negative T waves (about 5 mm in V1 and V2, 3 mm in V3) and the epsilon wave (about 1 mm, 0.11 s after the start of the QRS) are drawn for this lesson (heart/ekg12.js, OLD). Her QRS in V1 and V5 is the one of the
+  simulator, so "12 + 9 = 21 mm" shows what the simulator draws.
+- Shock, pressures, cardiac index, SVR and SvO2 come from the simulator.
+- The close-up of the cell joints (heart/desmosome) says two things without a source: a small sample from the inside can look normal, and less epinephrine means fewer early beats.
