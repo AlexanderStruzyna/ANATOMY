@@ -681,7 +681,7 @@ neoresus:{who:'Term newborn boy, 3.2 kg, born to a 29-year-old first-time mother
  ex:'Floppy (tone absent), no cry, no breathing, central cyanosis. Heart rate 48. Pre-ductal saturation on the right hand 40% at 1 minute. Temperature 97.9 °F (36.6 °C) under the warmer.',
  labs:'Cord gas: pH 7.08, base deficit 13, lactate 7.4 mmol/L. Glucose 52 mg/dL at 20 minutes.',
  img:'EKG leads applied for an accurate heart rate (more reliable than palpation or auscultation). Chest X-ray after the resuscitation: clear lungs, no diaphragmatic hernia, tube 1 cm above the carina.'},
-burnshock:{who:'48-year-old man, warehouse supervisor, 45% flame burn from a gasoline fire',
+burnshock:{who:'48-year-old man, 5\'11" (180 cm), 222 lb (101 kg), warehouse supervisor, 45% flame burn from a gasoline fire',
  story:'Six hours after the burn. He has had only 1.2 liters of fluid in transfer: less than half of what the formula calls for. He is cold, tachycardic and has passed almost no urine.',
  hx:'Type 2 diabetes on metformin, BMI 31, smokes. No cardiac history. Tetanus up to date.',
  ex:'HR 132, BP 92/58, RR 26, SpO2 97% on 6 L. Deep burns over the chest, both arms and the left thigh. Cool, mottled peripheries, capillary refill 4 seconds. Urine 12 mL in the last hour, dark. Abdomen soft, bladder pressure 11 mmHg.',

@@ -17491,7 +17491,7 @@ S.push({id: 'emptytank', sim: 'heart', lv: 'Organ', title: 'The empty tank: a to
     {t: 'Her heart today: pumping an empty chamber', d: '<b>What you see:</b> her left ventricle, squeezing hard and fast on almost nothing. The walls nearly touch at the end of each beat, which on ultrasound is called kissing walls, and the big vein coming back to the heart is flat.<br><b>Why it matters:</b> the muscle is healthy. The problem is upstream of it. Drugs that whip the heart faster, or that squeeze the arteries, do not add a drop of volume; they only raise the price of every beat.<br><b>Numbers:</b> HR 132, BP 82/60, a mean of 67. CVP 1 mmHg, wedge 3. 21 mL a beat, 2.8 L/min, CI 1.5. SvO2 52%.'},
     {t: 'Who still gets blood, and who is cut off', d: '<b>What you see:</b> the order the body chooses. The brain and the heart keep their share; the skin, the gut, the muscle and the kidneys are clamped down to hand their blood over. Her skin is cold and white, and a pressed fingertip takes 4 seconds to fill again.<br><b>Why it matters:</b> she looks awake and talks to you because the brain is being protected at the cost of everything else. The lactate is the bill for that: the cut-off organs are burning fuel without enough oxygen.<br><b>Numbers:</b> capillary refill 4 seconds, lactate 4.8 mmol/L, urine 10 mL in the first hour, SVR about 1,900.'},
     {t: 'Why the hemoglobin lies at first', d: '<b>What you see:</b> the blood she is losing has exactly the strength of the blood that stays. Early on, what leaves the vessel is whole blood, so the count in a sample barely moves. Over hours, water is pulled in from the tissue to fill the gap, and only then does the number fall.<br><b>Why it matters:</b> a normal hemoglobin in the first minutes of a bleed means nothing at all. Treat what you can see: the pulse, the pressure, the skin and where the blood is going.<br><b>Numbers:</b> her hemoglobin is 10.1 g/dL now, hours after the crash, on the way down. The first one drawn in the field was 13.8.'},
-    {t: 'Four things that keep the bleeding going', d: '<b>What you see:</b> the four that feed each other. Cold slows every clotting enzyme. Acid does the same. The clotting proteins are being used up and washed out. And calcium, which every step of clotting needs, is bound by the citrate in stored blood.<br><b>Why it matters:</b> each one alone is survivable, together they make a bleed that will not stop whatever the surgeon does. All four are preventable at the bedside: warm her, warm the blood, give the products early, and give calcium.<br><b>Numbers:</b> temperature 34.8 C, pH 7.21, INR 1.4, fibrinogen 140 mg/dL, ionized calcium 0.92 mmol/L.'},
+    {t: 'Four things that keep the bleeding going', d: '<b>What you see:</b> the four that feed each other. Cold slows every clotting enzyme. Acid does the same. The clotting proteins are being used up and washed out. And calcium, which every step of clotting needs, is bound by the citrate in stored blood.<br><b>Why it matters:</b> each one alone is survivable, together they make a bleed that will not stop whatever the surgeon does. All four are preventable at the bedside: warm her, warm the blood, give the products early, and give calcium.<br><b>Numbers:</b> temperature 94.6 F (34.8 C), pH 7.21, INR 1.4, fibrinogen 140 mg/dL, ionized calcium 0.92 mmol/L.'},
     {t: 'Warm bags, in equal numbers', d: '<b>What you see:</b> red cells, plasma and platelets going in together in roughly equal numbers, through a warmer, with calcium, and tranexamic acid early.<br><b>Why it matters:</b> replacing blood with salt water dilutes what is left of the clotting proteins and makes the bleeding worse. Giving the parts together comes closest to replacing what is on the floor. Tranexamic acid works only if it is given early.<br><b>Numbers:</b> in the PROPPR trial, 1:1:1 against 1:1:2 gave no difference in death at 30 days, but more patients stopped bleeding. Tranexamic acid within 3 hours reduced deaths from bleeding; later it did not help.'},
     {t: 'Steady enough for the scanner, and for coils', d: '<b>What you see:</b> she answers to the blood and stays steady, so the CT is done: a deep tear of the spleen with a bright jet of contrast leaking out. Through a small puncture in the groin a thin catheter is steered up the aorta into the splenic artery, and tiny metal coils are dropped in to close it. The pressure behind the tear falls and the clot holds, while smaller arteries keep the spleen alive.<br><b>Why it matters:</b> an unstable patient goes to the operating room, not to the scanner. A patient who answers to blood can keep her spleen.<br><b>Numbers:</b> HR 96, BP 108/66, a mean of 80. CVP 6, 51 mL a beat, 4.9 L/min. Grade IV tear, contrast blush on CT.'},
     {t: 'What the spleen she kept is for', d: '<b>What you see:</b> why it was worth keeping. A pneumococcus wears a slippery capsule that scavenger cells elsewhere cannot get hold of. In the spleen, blood is pushed slowly through narrow gaps lined with waiting cells, so the bug is held long enough to be caught. The smaller picture shows the same capsule coated with antibody from a vaccine, which gives every other scavenger cell in the body a handle.<br><b>Why it matters:</b> this is the argument for saving the organ. After embolization the spleen goes on working in most people, which is not true of an empty left upper quadrant.<br><b>Numbers:</b> vaccines against pneumococcus, meningococcus and Haemophilus influenzae type b are given to anyone whose spleen is gone or not working.'}],
@@ -17684,7 +17684,7 @@ S.push({id: 'emptytank', sim: 'heart', lv: 'Organ', title: 'The empty tank: a to
         G.text(bx + bw / 2, y + sh(26, 34), ttl, {al: 'center', fs: FIT2(ttl, F(13), bw), col: col, raw: 1});
         c.save(); c.beginPath(); c.rect(bx, y + 34, bw, h - 34); c.clip(); fn(bx + bw / 2, y + h * .56, bw); c.restore();
         if (!G.clean) G.text(bx + bw / 2, y + h - 12, sub, {al: 'center', fs: FIT2(sub, 12, bw), col: '#9fb3c6', raw: 1}); };
-      box(0, sh('cold', 'cold'), '34.8 C', bl, (px, py) => {                                    // a thermometer
+      box(0, sh('cold', 'cold'), '94.6 F', bl, (px, py) => {                                    // a thermometer
         c.fillStyle = '#23303c'; c.beginPath(); c.roundRect(px - 9, py - 44, 18, 72, 9); c.fill();
         c.strokeStyle = '#cfe0ee'; c.lineWidth = 2; c.stroke();
         c.fillStyle = bl; c.beginPath(); c.arc(px, py + 22, 13, 0, T); c.fill();
@@ -17929,7 +17929,7 @@ S.push({id: 'emptytank', sim: 'heart', lv: 'Organ', title: 'The empty tank: a to
         [sh('all four can be prevented', 'all preventable'), g1],
         [sh('warm her, and warm the blood', 'warm the blood'), am]],
         sh('Four things', 'Four things'), rd);
-      rows = [['Temperature 34.8 C, pH 7.21', rd], ['INR 1.4, fibrinogen 140 mg/dL', rd],
+      rows = [['Temperature 94.6 F (34.8 C), pH 7.21', rd], ['INR 1.4, fibrinogen 140 mg/dL', rd],
         ['Ionized calcium 0.92 mmol/L', rd], ['Salt water dilutes what clotting is left', '#9fb3c6']]; }
 
     if (n === 7) { bags(sh(112, 100), sh(162, 150), 1);
@@ -18008,7 +18008,7 @@ S.push({id: 'blockedkidney', sim: 'heart', lv: 'Organ', title: 'The blocked kidn
     {t: 'A stone shuts the way out', d: '<b>What you see:</b> both kidneys. The right one drains normally. On the left, a stone sits in the ureter and nothing can leave: the collecting system is stretched wide and full of pus, and the kidney tissue around it is thinned by the pressure.<br><b>Why it matters:</b> infected urine behind an obstruction is not a urinary tract infection any more; it is an abscess with a pipe to the bloodstream. No antibiotic cures it while the pressure stays up.<br><b>Numbers:</b> creatinine 1.0 mg/dL two months ago, 2.4 mg/dL now. Left collecting system dilated on ultrasound, a 9 mm stone at the lower ureter.'},
     {t: 'Pressure pushes it into the blood', d: '<b>What you see:</b> the pressure inside the blocked collecting system driving infected urine backwards, through the thin tissue, into the small veins of the kidney. A white cell meets a bacterium in the blood, and the alarm goes out through the whole body.<br><b>Why it matters:</b> this is why a blocked, infected kidney turns into septic shock in hours rather than days. The obstruction is both the cause and the door.<br><b>Numbers:</b> temperature 102.9 F, white cells 22,400 with 18% bands, lactate 4.6 mmol/L, blood cultures sent from two sites.'},
     {t: 'The rings around the arteries let go', d: '<b>What you see:</b> a small artery from the inside. Pieces of the bacterial wall reach the lining, which answers by making a flood of nitric oxide. The ring of muscle around the vessel relaxes, and the same heartbeat now pushes into a far wider pipe.<br><b>Why it matters:</b> this is the whole of distributive shock. There is enough blood and the pump is working; the container has grown. Fluid helps for a while because the container is bigger, but only squeezing the container back, and killing what started it, ends it.<br><b>Numbers:</b> BP 84/38, a mean of 53. Resistance about 480, where 900 to 1,400 would be usual. Wide pulse pressure, warm hands.'},
-    {t: 'Warm, fast, and still not enough', d: '<b>What you see:</b> his heart at 124 a minute, sending 66 mL with every beat, over 8 litres a minute: more than a healthy man at rest, and still not enough to hold a pressure. Around it, water is leaking out of leaky capillaries into the tissue.<br><b>Why it matters:</b> do not be reassured by a high output in sepsis. The oxygen is being delivered and not taken up. A patient can be warm, pink, and dying.<br><b>Numbers:</b> HR 124, 66 mL a beat, 8.2 L/min, CI 4.3. CVP 4, wedge 7, SpO2 93% with a respiratory rate of 26.'},
+    {t: 'Warm, fast, and still not enough', d: '<b>What you see:</b> his heart at 124 a minute, sending 66 mL with every beat, over 8 liters a minute: more than a healthy man at rest, and still not enough to hold a pressure. Around it, water is leaking out of leaky capillaries into the tissue.<br><b>Why it matters:</b> do not be reassured by a high output in sepsis. The oxygen is being delivered and not taken up. A patient can be warm, pink, and dying.<br><b>Numbers:</b> HR 124, 66 mL a beat, 8.2 L/min, CI 4.3. CVP 4, wedge 7, SpO2 93% with a respiratory rate of 26.'},
     {t: 'Blood that rushes past the cells', d: '<b>What you see:</b> one small patch of capillaries. Some are plugged by clumps of platelets and swollen lining cells; beside them others are wide open and running fast. The blood that races through the open ones never gets near the cells that need it.<br><b>Why it matters:</b> this is why his mixed venous oxygen is high while the lactate climbs. The oxygen is not being used, because the delivery and the need are in different places.<br><b>Numbers:</b> SvO2 80%, lactate 4.6 mmol/L, platelets 88,000, mottled knees.'},
     {t: 'A new tube first, then the sample', d: '<b>What you see:</b> the old catheter, biofilm and all, is taken out, a new one goes in, and the urine for culture is drawn from the new tube. Then antibiotics: the drug cuts the wall of the bacterium until it bursts.<br><b>Why it matters:</b> urine taken from an old catheter grows what lives in the tube, not what is infecting the kidney. The sample from a new catheter is the one that tells you which drug to narrow to on day three.<br><b>Numbers:</b> cultures first, then antibiotics within the hour. 30 mL/kg of balanced fluid, about 2.2 L for him, reassessed as it goes in.'},
     {t: 'The rings hold again', d: '<b>What you see:</b> norepinephrine reaching the same ring of muscle through the alpha-1 lock. The vessel tightens back towards its usual width, the pressure comes up, and the kidneys and the brain get a head of pressure to work with.<br><b>Why it matters:</b> it is not a drug that makes anyone better; it buys the hours until the source is drained. At 81, with stiff arteries, the first target is the lower end: a mean pressure of 60 to 65 rather than more.<br><b>Numbers:</b> HR 104, BP 108/58, a mean of 75. 66 mL a beat, 6.9 L/min, resistance about 775. CVP 8, SvO2 74%.'},
@@ -18475,6 +18475,547 @@ S.push({id: 'blockedkidney', sim: 'heart', lv: 'Organ', title: 'The blocked kidn
     for (let kk = 0; kk < 34; kk++) { const tt = D.at + (Mi - kk) * per;
       if (tt > 0) beats.push(hr === 124 ? {t: tt, sm: .85} : {t: tt}); }
     G.ecg(620, 44, 356, 180, beats, ttl, af);
+    G.readout(620, 262, 356, G.clean ? rows.slice(0, 3) : rows, 15);
+  }
+});
+
+
+S.push({id: 'waterleaves', sim: 'heart', lv: 'Organ', title: 'When the water leaves the vessels: the first hours of a 45% burn',
+  zin: 'myo-ap', zout: 'organ',
+  kw: /burn|Parkland|lactated Ringer|capillary leak|eschar|escharotomy|fluid creep|rhabdomyolysis|myoglobin|abdominal compartment|albumin|hematocrit/i,
+  src: [['American Burn Association practice guidelines: burn shock resuscitation', P('18182930')],
+    ['The burn edema process: where the water goes, and why it also leaves unburned skin', P('15879742')],
+    ['Burned tissue pulls: interstitial pressure falls far below zero within minutes (rats)', P('10563680')],
+    ['"Fluid creep": how over-resuscitation became the commoner harm', P('17438489')],
+    ['Colloids in acute burn resuscitation: albumin after the first 8 to 12 hours', P('27600123')],
+    ['Intra-abdominal hypertension and abdominal compartment syndrome in burn patients', P('11003313')],
+  ],
+  steps: [
+    {t: 'Heat tears the mesh under the skin', d: '<b>What you see:</b> a block of his burned skin, cut across. Heat has broken the collagen and hyaluronan threads that hold open the space between the cells. The broken mesh does not simply sit there: it pulls, and the pressure in that space falls far below zero, sucking water out of the small vessels that run through it.<br><b>Why it matters:</b> this is why a burn swells where no vessel has been cut, and why the swelling is fastest in the first hours. Nothing is bleeding; the water is moving a few millimeters, out of the circulation and into the tissue.<br><b>Numbers:</b> 45% of his body surface burned, six hours ago, 101 kg. In burned animal skin the pressure in that space falls from about -1 mmHg to below -30 mmHg within minutes.'},
+    {t: 'Gaps open between the lining cells', d: '<b>What you see:</b> one capillary, cut along its length. The joints between the lining cells pull apart, and water, salt and whole albumin molecules leave through the gaps. Beside it, skin that was never burned: the gaps are smaller, but in a burn this large they are there too.<br><b>Why it matters:</b> a burn over roughly a third of the body leaks everywhere, not only under the burn. That is why the fluid is worked out from his whole weight and the burned area together, and why it has to keep coming for a day.<br><b>Numbers:</b> 45% burn, six hours in, only 1.2 L given so far. Albumin 4.6 g/dL now, falling over the next day as protein follows the water out.'},
+    {t: 'The blood left behind is thick', d: '<b>What you see:</b> the same vessel a few hours later. Plasma has gone and the red cells are crowded against each other. Beside it, his spun blood: the packed red column fills more than half the tube, where a little over 40% would be usual.<br><b>Why it matters:</b> a high hematocrit early in a burn is a sign that plasma has left the vessels, not that the patient is well filled. Thick blood also moves slowly through the smallest vessels, which is part of why his fingertips are cold.<br><b>Numbers:</b> hematocrit 56%, hemoglobin 18.4 g/dL, sodium 148 mEq/L, albumin 4.6 g/dL and falling.'},
+    {t: 'A dry, fast heart', d: '<b>What you see:</b> his heart cut across in the middle of a beat. The chambers are small and the walls nearly meet at the end of each squeeze. The rate is up, but every beat carries little.<br><b>Why it matters:</b> burn shock is hypovolemic and distributive at once: the container leaks and what is left is not enough to fill the heart. Signals from the burn also weaken the muscle for the first day, so the rate stays high even once he is filled. Do not chase it with a beta blocker.<br><b>Numbers:</b> HR 132, BP 92/58, CVP 3, wedge 6, 32 mL a beat, 4.3 L/min, CI 1.9, resistance about 1,240.'},
+    {t: 'Cold edges and 12 mL of dark urine', d: '<b>What you see:</b> his knees mottled, a fingertip that takes four seconds to turn pink again, and an hour of urine in the bag: 12 mL, dark.<br><b>Why it matters:</b> urine output is the dial for burn resuscitation, not the formula. For 101 kg, 0.5 mL/kg/h is about 50 mL an hour; he is making a quarter of that. Cold, mottled skin and a rising lactate say the same thing from the other end.<br><b>Numbers:</b> capillary refill 4 seconds, urine 12 mL in the last hour, lactate 4.6 mmol/L, creatinine 1.6 mg/dL, SvO2 52%.'},
+    {t: 'What the broken muscle sends', d: '<b>What you see:</b> muscle under the deep burn. Torn fibers spill potassium and myoglobin into the blood, and the pigment reaches the kidney, where it settles as dark casts inside the small tubes.<br><b>Why it matters:</b> potassium rises early in a large burn from dying cells, and falls later with the diuresis. The pigment casts, on top of a low flow, are how the kidney is damaged in the first day; deep and electrical burns are therefore filled to a higher urine output, about 1 mL/kg/h.<br><b>Numbers:</b> potassium 5.9 mEq/L, creatine kinase 26,000 U/L, creatinine 1.6 mg/dL, dark urine, glucose 212 mg/dL.'},
+    {t: 'Catching up: the formula and the clock', d: '<b>What you see:</b> the arithmetic written on the bag of lactated Ringer. Two milliliters for every kilogram for every percent burned: 2 x 101 x 45 = 9,090 mL in the first 24 hours, counted from the moment of the burn, with half of it in the first 8 hours. That is about 570 mL an hour to start, and he has had 1.2 L in six.<br><b>Why it matters:</b> the formula is a starting point, not a prescription. The rate is moved up or down every hour against the urine, and lactated Ringer is used rather than saline because this much saline brings its own acidosis.<br><b>Numbers:</b> after catching up: HR 112, 112/66, CVP 8, wedge 12, 60 mL a beat, 6.7 L/min, resistance about 870, urine over 50 mL an hour.'},
+    {t: 'Albumin holds it in', d: '<b>What you see:</b> the same capillary after 8 to 12 hours. The gaps between the lining cells are closing. Albumin given now stays inside the vessel and holds water in with it, so the drip can be turned down.<br><b>Why it matters:</b> given in the first hours, albumin leaks into the tissue and drags water after it. Given once the leak is slowing, it lowers the total volume needed in patients who are running past their predicted amount, which is exactly the group that gets into trouble from volume.<br><b>Numbers:</b> 5% albumin after 8 to 12 hours. The crystalloid rate falls, urine stays above 0.5 mL/kg/h, about 50 mL an hour for him.'},
+    {t: 'A number that lies', d: '<b>What you see:</b> norepinephrine started instead of filling him. On the monitor the pressure rises. In the vessels, the same small volume is being squeezed through a tighter pipe, so the flow falls, and the burn wound, which has only marginal blood supply to begin with, gets less.<br><b>Why it matters:</b> a pressor before volume makes the chart look better and the patient worse. In the first 24 hours of a burn the answer to a low pressure is almost always more fluid, not a tighter circulation.<br><b>Numbers:</b> 106/70 instead of 92/58, but CVP 4, wedge 7, 4.0 L/min instead of 4.3, CI 1.8, SvO2 48%.'},
+    {t: 'Too much water has its own harm', d: '<b>What you see:</b> the other end of the mistake. Fluid that keeps running after the leak has closed swells the belly until the pressure inside it rises, swells the arm under its stiff, unyielding eschar, and fills the lungs.<br><b>Why it matters:</b> over-resuscitation, "fluid creep", is now a commoner killer in burn units than under-resuscitation. Abdominal compartment syndrome, limb compartments, pulmonary edema and the need to cut the eschar all rise with the volume given.<br><b>Numbers:</b> bladder pressure 11 mmHg now; above 20 with a failing organ is abdominal compartment syndrome. Check the arm under a circumferential burn hourly, and watch the oxygen.'},
+  ],
+  draw(G) { const c = G.ctx, T = G.TAU, D = this.D = this.D || {step: -1, at: 0};
+    if (D.step !== G.step) { D.step = G.step; D.at = G.t; }
+    const since = G.t - D.at, n = G.step, sh = (a, b) => G.narrow ? b : a,
+      cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lp = (a, b, u) => a + (b - a) * u,
+      hs = i => { const v = Math.sin(i * 127.1 + 11.7) * 43758.5; return v - Math.floor(v); },
+      ease = u => { const x = cl(u); return x * x * (3 - 2 * x); };
+    G.bg('#11161b', '#040607');
+    const wt = '#e8eef4', g1 = '#5fe08a', rd = '#ff7a6a', am = '#ffd9a0', bl = '#9fd8ff', vi = '#c9a1e8',
+      SKN = '#e3bd9c', DRM = '#d89a93', FAT = '#e8d58f', CHR = '#4a3b33', VES = '#b4505c',
+      PLS = '#e9d9a6', ALB = '#ffd27a', MUS = '#b05a60', URN = '#e6cf72', DRK = '#8a5a2a';
+    const F = v => G.clean && v < 20 ? Math.round(v * 1.9) : v;
+    const TS = G.ts || 1, FIT2 = (t, fs, w) => Math.max(9, Math.min(fs, (w - 16) / (String(t).length * .6 * TS)));
+    const panel = (x, y, w, lines, ttl, col) => { const cn = G.clean, L = cn ? lines.slice(0, 1) : lines,
+      lh = cn ? 34 : 22, h = (cn ? 16 : 22) + L.length * lh + (ttl ? (cn ? 30 : 16) : 0),
+      fsL = L.reduce((m, [s]) => Math.min(m, FIT2(s, cn ? 23 : 13, w - 12)), 99),
+      fsT = ttl ? FIT2(ttl, cn ? 26 : 12, w - 12) : 0;
+      c.fillStyle = 'rgba(8,10,18,.92)'; c.beginPath(); c.roundRect(x, y, w, h, 10); c.fill(); G.taken(x, y, w, h);
+      c.strokeStyle = G.rgba(col, .5); c.lineWidth = 1.5; c.stroke();
+      if (ttl) G.text(x + 12, y + (cn ? 34 : 22), ttl, {al: 'left', fs: fsT, col: col, raw: 1});
+      L.forEach(([s, cc], i) => G.text(x + 12, y + (ttl ? (cn ? 72 : 48) : (cn ? 38 : 26)) + i * lh, s,
+        {al: 'left', fs: fsL, col: cc || wt, raw: 1})); };
+    const tagt = (px, py, t, col, al, fs) => { const f = (fs || 12) * (G.clean ? 1.9 : 1),
+      bw = t.length * f * TS * .58 + 14, bh = f * TS * 1.2 + 8,
+      bx = al === 'right' ? px - bw + 7 : al === 'left' ? px - 7 : px - bw / 2;
+      c.fillStyle = 'rgba(6,8,16,.9)'; c.beginPath(); c.roundRect(bx, py - bh + 6, bw, bh, 6); c.fill();
+      G.text(px, py, t, {al: al, fs: f, col: col, raw: 1}); };
+    const arw = (x1, y1, x2, y2, col, w = 3) => { const a = Math.atan2(y2 - y1, x2 - x1), h = 7 + w;
+      c.strokeStyle = col; c.lineWidth = w; c.lineCap = 'round'; c.beginPath(); c.moveTo(x1, y1);
+      c.lineTo(x2 - Math.cos(a) * h * .6, y2 - Math.sin(a) * h * .6); c.stroke();
+      c.fillStyle = col; c.beginPath(); c.moveTo(x2, y2);
+      c.lineTo(x2 - Math.cos(a - .42) * h, y2 - Math.sin(a - .42) * h);
+      c.lineTo(x2 - Math.cos(a + .42) * h, y2 - Math.sin(a + .42) * h); c.closePath(); c.fill(); };
+    const rbc = (px, py, r, a) => { c.fillStyle = '#ff9e9e'; c.beginPath();
+      c.ellipse(px, py, r, r * .66, a || 0, 0, T); c.fill();
+      c.fillStyle = 'rgba(150,36,46,.45)'; c.beginPath(); c.ellipse(px, py, r * .45, r * .3, a || 0, 0, T); c.fill(); };
+    const drop = (px, py, r, col) => { c.fillStyle = col; c.beginPath(); c.arc(px, py, r, 0, T); c.fill();
+      c.fillStyle = 'rgba(255,255,255,.3)'; c.beginPath(); c.arc(px - r * .3, py - r * .3, r * .34, 0, T); c.fill(); };
+    const albm = (px, py, r) => { c.fillStyle = ALB; c.beginPath();                              // an albumin molecule
+      for (let k = 0; k < 3; k++) c.ellipse(px + Math.cos(k * 2.1) * r * .5, py + Math.sin(k * 2.1) * r * .45, r * .62, r * .46, k * .8, 0, T);
+      c.fill(); c.strokeStyle = 'rgba(120,80,20,.5)'; c.lineWidth = 1; c.stroke(); };
+
+    // ---- a block of skin, cut across: epidermis, dermis with its mesh, fat -----
+    const skin = (x, y, w, h, burn, u) => { const ep = h * .1, dm = h * .52;
+      c.save(); c.beginPath(); c.roundRect(x, y, w, h, 6); c.clip();
+      c.fillStyle = FAT; c.fillRect(x, y, w, h);                                                 // fat at the bottom
+      for (let k = 0; k < 26; k++) { const cx = x + hs(k + burn * 9) * w, cy = y + h * .68 + hs(k + 31) * h * .3;
+        c.fillStyle = 'rgba(255,255,255,.3)'; c.beginPath(); c.ellipse(cx, cy, 13, 10, 0, 0, T); c.fill();
+        c.strokeStyle = 'rgba(180,150,60,.5)'; c.lineWidth = 1; c.stroke(); }
+      c.fillStyle = DRM; c.fillRect(x, y, w, ep + dm);                                           // dermis
+      for (let k = 0; k < 34; k++) {                                                             // collagen threads
+        const x0 = x + hs(k) * w, y0 = y + ep + 6 + hs(k + 7) * (dm - 10), L = 26 + hs(k + 3) * 30,
+          a = (hs(k + 5) - .5) * 1.5, br = burn ? cl((u - hs(k + 11) * .5) * 2) : 0;
+        c.strokeStyle = burn ? G.rgba('#b07c62', .95) : 'rgba(255,248,244,.8)'; c.lineWidth = 2.8;
+        c.beginPath(); c.moveTo(x0, y0);
+        if (br > .15) { const mx = x0 + Math.cos(a) * L * .4, my = y0 + Math.sin(a) * L * .4;    // snapped in two
+          c.lineTo(mx, my); c.stroke(); c.beginPath();
+          c.moveTo(x0 + Math.cos(a) * L * (.6 + br * .25), y0 + Math.sin(a) * L * (.6 + br * .25) + br * 5);
+          c.lineTo(x0 + Math.cos(a) * L, y0 + Math.sin(a) * L + br * 7); }
+        else c.lineTo(x0 + Math.cos(a) * L, y0 + Math.sin(a) * L);
+        c.stroke(); }
+      c.fillStyle = burn ? CHR : SKN; c.fillRect(x, y, w, ep);                                   // epidermis or char
+      if (burn) { c.fillStyle = 'rgba(30,20,16,.85)';                                            // a blistered, charred top
+        c.beginPath(); c.moveTo(x, y + ep);
+        for (let k = 0; k <= 12; k++) c.lineTo(x + w * k / 12, y + ep - 3 + Math.sin(k * 1.7 + 1) * 4);
+        c.lineTo(x + w, y); c.lineTo(x, y); c.closePath(); c.fill(); }
+      c.restore(); c.strokeStyle = 'rgba(255,255,255,.18)'; c.lineWidth = 1.5;
+      c.beginPath(); c.roundRect(x, y, w, h, 6); c.stroke(); };
+
+    // ---- a vessel running through the skin, leaking water ---------------------
+    const vess = (x, y, w, lk, u) => { c.strokeStyle = '#8e3a44'; c.lineWidth = 30;              // the vessel wall
+      c.lineCap = 'round'; c.beginPath(); c.moveTo(x, y); c.lineTo(x + w, y); c.stroke();
+      c.strokeStyle = '#c4737d'; c.lineWidth = 25; c.beginPath(); c.moveTo(x, y); c.lineTo(x + w, y); c.stroke();
+      c.strokeStyle = '#4a121a'; c.lineWidth = 19; c.beginPath(); c.moveTo(x, y); c.lineTo(x + w, y); c.stroke();
+      for (let k = 0; k < 11; k++) { const px = x + ((k * 47 + u * 80) % (w - 20)) + 10;
+        rbc(px, y + Math.sin(k * 2.2) * 4, 6.4, Math.sin(k) * .5); }
+      if (lk) for (let k = 0; k < 10; k++) { const p = (u * .45 + k / 10) % 1, px = x + 22 + k * (w - 44) / 10,
+        dy = (k % 2 ? 1 : -1) * (16 + p * 40);
+        drop(px, y + dy, 5 - p * 1.6, G.rgba('#bfe4ff', .95 - p * .55)); } };
+
+    // ---- a gauge needle for the pressure in the tissue ------------------------
+    const gauge = (x, y, r, v, lo, hi, lbl, col) => { c.fillStyle = 'rgba(10,14,20,.9)';
+      c.beginPath(); c.arc(x, y, r, 0, T); c.fill();
+      c.strokeStyle = 'rgba(255,255,255,.3)'; c.lineWidth = 2; c.stroke();
+      for (let k = 0; k <= 6; k++) { const a = Math.PI * (1 + k / 6);
+        c.strokeStyle = 'rgba(255,255,255,.45)'; c.lineWidth = 1.6; c.beginPath();
+        c.moveTo(x + Math.cos(a) * r * .78, y + Math.sin(a) * r * .78);
+        c.lineTo(x + Math.cos(a) * r * .94, y + Math.sin(a) * r * .94); c.stroke(); }
+      const a = Math.PI * (1 + cl((v - lo) / (hi - lo)));
+      c.strokeStyle = col; c.lineWidth = 3.4; c.lineCap = 'round'; c.beginPath(); c.moveTo(x, y);
+      c.lineTo(x + Math.cos(a) * r * .8, y + Math.sin(a) * r * .8); c.stroke();
+      c.fillStyle = col; c.beginPath(); c.arc(x, y, 3.4, 0, T); c.fill();
+      if (lbl) G.text(x, y + r * .56, lbl, {al: 'center', fs: F(13), col: col, raw: 1}); };
+
+    // ---- a capillary cut along its length, with gaps between the lining cells --
+    const cap = (x, y, w, h, gap, u, thick) => { const cy = y + h / 2;
+      c.fillStyle = 'rgba(180,80,90,.18)'; c.beginPath(); c.roundRect(x, y, w, h, h * .4); c.fill();
+      const cells = 7, cw = w / cells;
+      for (let s = 0; s < 2; s++) { const ey = s ? y + h - 14 : y + 2;                           // the two linings
+        for (let k = 0; k < cells; k++) { const g = gap * (10 + hs(k + s * 5) * 16),
+          px = x + k * cw + g * .5, pw = cw - g;
+          c.fillStyle = s ? '#caa0a8' : '#d9b0b6'; c.beginPath(); c.roundRect(px, ey, Math.max(4, pw), 13, 5); c.fill();
+          c.strokeStyle = 'rgba(90,50,56,.7)'; c.lineWidth = 1.2; c.stroke();
+          c.fillStyle = 'rgba(70,40,50,.8)'; c.beginPath();
+          c.ellipse(px + pw / 2, ey + 6.5, 3.4, 2.8, 0, 0, T); c.fill(); } }
+      const nR = thick ? 16 : 8;
+      for (let k = 0; k < nR; k++) { const px = x + ((k * (w / nR) + u * 70) % (w - 16)) + 8,
+        py = thick ? cy + ((k % 4) - 1.5) * 7.5 : cy + Math.sin(k * 1.9 + u) * (h * .16);
+        rbc(px, py, 5.4, Math.sin(k) * .6); }
+      if (!thick) for (let k = 0; k < 5; k++) { const px = x + 30 + k * (w - 60) / 4; albm(px, cy + Math.sin(k * 2.3 + u * 2) * 6, 5); }
+      if (gap > .15) for (let k = 0; k < 8; k++) { const p = ((u * .6 + k / 8) % 1), s = k % 2 ? 1 : -1,
+        px = x + 24 + k * (w - 48) / 8, py = cy + s * (h * .5 + p * 30);
+        drop(px, py, 3.2 - p, G.rgba('#bfe4ff', .9 - p * .55));
+        if (k % 3 === 0 && p < .6) { c.globalAlpha = .9 - p; albm(px + 9, py + s * 6, 4.6); c.globalAlpha = 1; } } };
+
+    // ---- a spun tube of blood ------------------------------------------------
+    const tube = (x, y, w, h, pct, lbl, col) => { c.fillStyle = 'rgba(255,255,255,.08)';
+      c.beginPath(); c.roundRect(x, y, w, h, w * .45); c.fill();
+      c.save(); c.beginPath(); c.roundRect(x, y, w, h, w * .45); c.clip();
+      c.fillStyle = PLS; c.fillRect(x, y, w, h * (1 - pct));                                     // plasma on top
+      c.fillStyle = '#b8323f'; c.fillRect(x, y + h * (1 - pct), w, h * pct);                      // packed red cells
+      c.fillStyle = 'rgba(255,255,255,.22)'; c.fillRect(x + w * .18, y, w * .18, h);
+      c.restore(); c.strokeStyle = 'rgba(255,255,255,.4)'; c.lineWidth = 1.6;
+      c.beginPath(); c.roundRect(x, y, w, h, w * .45); c.stroke();
+      c.strokeStyle = G.rgba(col, .9); c.lineWidth = 2; c.beginPath();
+      c.moveTo(x - 6, y + h * (1 - pct)); c.lineTo(x + w + 6, y + h * (1 - pct)); c.stroke();
+      if (lbl) G.text(x + w / 2, y + h + F(17), lbl, {al: 'center', fs: F(13), col: col, raw: 1}); };
+
+    // ---- the heart in cross-section, filled or nearly empty --------------------
+    const heart4 = (x, y, s, fill, u) => { const k = s, sq = Math.sin(u * T) * .5 + .5;
+      const R = 86 * k, cav = Math.max(5 * k, (R * .56) * lp(.32, 1, fill) * lp(1, .68, sq));
+      c.lineCap = 'butt';
+      c.strokeStyle = '#8d3f49'; c.lineWidth = 26 * k; c.beginPath();                             // the right ventricle
+      c.arc(x, y, R + 9 * k, 2.16, 4.14); c.stroke();
+      c.strokeStyle = '#3a1018'; c.lineWidth = (14 - (1 - fill) * 9) * k; c.beginPath();          // its cavity
+      c.arc(x, y, R + 9 * k, 2.3, 4.0); c.stroke();
+      c.fillStyle = '#a84e57'; c.beginPath(); c.arc(x, y, R, 0, T); c.fill();                     // the left ventricle
+      c.strokeStyle = 'rgba(40,10,14,.55)'; c.lineWidth = 2; c.stroke();
+      for (let i = 0; i < 20; i++) { const a = i / 20 * T;                                        // muscle fibers
+        c.strokeStyle = 'rgba(255,196,196,.16)'; c.lineWidth = 1.4; c.beginPath();
+        c.arc(x, y, R * (.5 + (i % 4) * .14), a, a + .5); c.stroke(); }
+      c.fillStyle = '#34090f'; c.beginPath(); c.ellipse(x + 3 * k, y, cav * .94, cav, 0, 0, T); c.fill();
+      c.strokeStyle = 'rgba(255,190,190,.25)'; c.lineWidth = 1.5; c.stroke();
+      [[.9, 1], [2.3, 1]].forEach(([a]) => { c.fillStyle = '#9d4750'; c.beginPath();              // papillary muscles
+        c.arc(x + 3 * k + Math.cos(a) * cav * .62, y + Math.sin(a) * cav * .62, Math.max(2, cav * .2), 0, T); c.fill(); });
+      c.fillStyle = '#efe0c8'; c.beginPath();                                                     // the septum mark
+      c.ellipse(x - R * .74, y - R * .1, 4 * k, 7 * k, .3, 0, T); c.fill();
+      if (fill < .4) { c.strokeStyle = G.rgba(rd, .45 + sq * .4); c.lineWidth = 2; c.setLineDash([5, 5]);
+        c.beginPath(); c.arc(x + 3 * k, y, cav + 7 * k, 0, T); c.stroke(); c.setLineDash([]); } };
+
+    // ---- a knee with mottled skin, a nail that refills, a bag of urine ---------
+    const knee = (x, y, s) => { const k = s;                                                   // a knee, from the front
+      const leg = () => { c.beginPath();
+        c.moveTo(x - 36 * k, y - 96 * k); c.quadraticCurveTo(x - 46 * k, y - 30 * k, x - 50 * k, y - 4 * k);
+        c.quadraticCurveTo(x - 54 * k, y + 34 * k, x - 36 * k, y + 94 * k);
+        c.lineTo(x + 36 * k, y + 94 * k);
+        c.quadraticCurveTo(x + 54 * k, y + 34 * k, x + 50 * k, y - 4 * k);
+        c.quadraticCurveTo(x + 46 * k, y - 30 * k, x + 36 * k, y - 96 * k); c.closePath(); };
+      leg(); c.fillStyle = SKN; c.fill();
+      c.save(); leg(); c.clip();
+      c.fillStyle = 'rgba(255,255,255,.14)'; c.beginPath();                                      // the kneecap
+      c.ellipse(x, y - 4 * k, 27 * k, 33 * k, 0, 0, T); c.fill();
+      c.strokeStyle = 'rgba(160,110,92,.4)'; c.lineWidth = 2; c.stroke();
+      for (let i = 0; i < 30; i++) { const a = hs(i) * T, r = hs(i + 4) * 58 * k,
+        px = x + Math.cos(a) * r, py = y + Math.sin(a) * r * 1.5;
+        const g = c.createRadialGradient(px, py, 1, px, py, (13 + hs(i + 2) * 14) * k);
+        g.addColorStop(0, G.rgba('#9c4a58', .5 + hs(i + 9) * .3));
+        g.addColorStop(1, 'rgba(156,74,88,0)');
+        c.fillStyle = g; c.beginPath();
+        c.ellipse(px, py, (15 + hs(i + 2) * 16) * k, (12 + hs(i + 6) * 12) * k, hs(i) * 3, 0, T); c.fill(); }
+      c.restore();
+      c.strokeStyle = 'rgba(130,84,70,.6)'; c.lineWidth = 2.2; leg(); c.stroke(); };
+
+    const nail = (x, y, s, white) => { const k = s;                                              // a fingertip pressed
+      c.fillStyle = SKN; c.beginPath();
+      c.moveTo(x - 20 * k, y + 34 * k); c.quadraticCurveTo(x - 22 * k, y - 26 * k, x, y - 32 * k);
+      c.quadraticCurveTo(x + 22 * k, y - 26 * k, x + 20 * k, y + 34 * k); c.closePath(); c.fill();
+      c.strokeStyle = 'rgba(120,80,70,.5)'; c.lineWidth = 1.6; c.stroke();
+      c.fillStyle = white > .5 ? G.rgba('#f4e3d6', 1) : G.rgba('#e8a0a0', 1); c.beginPath();
+      c.ellipse(x, y - 8 * k, 13 * k, 17 * k, 0, 0, T); c.fill();
+      c.strokeStyle = 'rgba(255,255,255,.5)'; c.lineWidth = 1.2; c.stroke(); };
+
+    const ubag = (x, y, s, fill, col) => { const k = s, w = 62 * k, h = 90 * k;
+      c.fillStyle = 'rgba(255,255,255,.1)'; c.beginPath(); c.roundRect(x - w / 2, y, w, h, 8); c.fill();
+      c.save(); c.beginPath(); c.roundRect(x - w / 2, y, w, h, 8); c.clip();
+      c.fillStyle = col; c.fillRect(x - w / 2, y + h * (1 - fill), w, h * fill); c.restore();
+      c.strokeStyle = 'rgba(255,255,255,.4)'; c.lineWidth = 1.6;
+      c.beginPath(); c.roundRect(x - w / 2, y, w, h, 8); c.stroke();
+      c.strokeStyle = 'rgba(220,230,240,.7)'; c.lineWidth = 3; c.beginPath();
+      c.moveTo(x, y); c.quadraticCurveTo(x - 16 * k, y - 26 * k, x - 36 * k, y - 34 * k); c.stroke(); };
+
+    // ---- muscle fibers under the burn, torn and spilling -----------------------
+    const fibers = (x, y, w, h, u) => { const rows = 5, rh = h / rows;
+      for (let r = 0; r < rows; r++) { const fy = y + r * rh + rh / 2, torn = r === 1 || r === 3;
+        c.fillStyle = MUS; c.beginPath(); c.roundRect(x, fy - rh * .34, w, rh * .68, rh * .3); c.fill();
+        c.strokeStyle = 'rgba(60,20,26,.6)'; c.lineWidth = 1.2; c.stroke();
+        for (let k = 0; k < 16; k++) { c.strokeStyle = 'rgba(255,220,220,.22)'; c.lineWidth = 1;
+          const px = x + 8 + k * (w - 16) / 16; c.beginPath();
+          c.moveTo(px, fy - rh * .3); c.lineTo(px, fy + rh * .3); c.stroke(); }
+        if (torn) { const bx = x + w * (r === 1 ? .46 : .62);                                    // a gap in the fiber
+          c.save(); c.globalCompositeOperation = 'destination-out';
+          c.beginPath(); c.ellipse(bx, fy, 17, rh * .42, 0, 0, T); c.fill(); c.restore();
+          c.strokeStyle = G.rgba('#ffb0b0', .7); c.lineWidth = 1.6;
+          c.beginPath(); c.ellipse(bx, fy, 17, rh * .42, 0, 0, T); c.stroke();
+          for (let k = 0; k < 5; k++) { const p = ((u * .55 + k / 5) % 1);                       // what leaks out
+            if (k % 2) { c.fillStyle = G.rgba(vi, .9 - p * .6); c.beginPath();
+              c.arc(bx + 12 + p * 52, fy - 10 - p * 16, 3.6, 0, T); c.fill(); }
+            else { c.globalAlpha = .95 - p * .6; albm(bx + 16 + p * 58, fy + 9 + p * 14, 5.4); c.globalAlpha = 1; } } } } };
+
+    // ---- one kidney tubule with dark casts inside ------------------------------
+    const tubule = (x, y, w, h, u) => { c.fillStyle = '#c98f86'; c.beginPath();
+      c.roundRect(x, y, w, h, h * .42); c.fill();
+      c.strokeStyle = 'rgba(90,50,44,.7)'; c.lineWidth = 1.6; c.stroke();
+      const cells = 9;
+      for (let k = 0; k < cells; k++) { const px = x + 5 + k * (w - 10) / cells;
+        c.strokeStyle = 'rgba(70,40,36,.45)'; c.lineWidth = 1; c.beginPath();
+        c.moveTo(px, y + 2); c.lineTo(px, y + h - 2); c.stroke();
+        c.fillStyle = 'rgba(60,34,30,.6)'; c.beginPath();
+        c.ellipse(px + (w - 10) / cells / 2, y + 8, 2.6, 2.2, 0, 0, T); c.fill();
+        c.beginPath(); c.ellipse(px + (w - 10) / cells / 2, y + h - 8, 2.6, 2.2, 0, 0, T); c.fill(); }
+      c.save(); c.beginPath(); c.roundRect(x + 4, y + h * .26, w - 8, h * .48, h * .2); c.clip();
+      c.fillStyle = G.rgba(URN, .5); c.fillRect(x, y, w, h);
+      for (let k = 0; k < 4; k++) { const px = x + 18 + ((k * 74 + u * 26) % (w - 40));           // the pigment casts
+        c.fillStyle = DRK; c.beginPath(); c.roundRect(px, y + h * .3, 48, h * .4, h * .18); c.fill();
+        c.fillStyle = 'rgba(40,20,8,.5)'; c.beginPath(); c.roundRect(px + 6, y + h * .36, 30, h * .1, 4); c.fill(); }
+      c.restore(); };
+
+    // ---- a bag of lactated Ringer, running --------------------------------------
+    const ivbag = (x, y, s, fill, u, col) => { const k = s, w = 76 * k, h = 112 * k;
+      c.fillStyle = 'rgba(255,255,255,.1)'; c.beginPath(); c.roundRect(x - w / 2, y, w, h, 10); c.fill();
+      c.save(); c.beginPath(); c.roundRect(x - w / 2, y, w, h, 10); c.clip();
+      c.fillStyle = G.rgba(col || '#bfe4ff', .5); c.fillRect(x - w / 2, y + h * (1 - fill), w, h * fill);
+      c.fillStyle = 'rgba(255,255,255,.2)'; c.fillRect(x - w * .3, y, w * .16, h); c.restore();
+      c.strokeStyle = 'rgba(255,255,255,.45)'; c.lineWidth = 1.6;
+      c.beginPath(); c.roundRect(x - w / 2, y, w, h, 10); c.stroke();
+      c.fillStyle = 'rgba(255,255,255,.3)'; c.beginPath(); c.roundRect(x - 7 * k, y - 9 * k, 14 * k, 9 * k, 3); c.fill();
+      c.strokeStyle = 'rgba(200,220,240,.7)'; c.lineWidth = 2.6; c.beginPath();                  // the line down
+      c.moveTo(x, y + h); c.lineTo(x, y + h + 54 * k); c.stroke();
+      for (let d = 0; d < 3; d++) { const p = ((u * 1.1 + d / 3) % 1);
+        drop(x, y + h + 8 + p * 44 * k, 3.4, G.rgba('#bfe4ff', .9)); } };
+
+    // ---- a 24 hour bar, half of it in the first 8 hours -------------------------
+    const bar24 = (x, y, w, h, u) => { const half = w * 8 / 24;
+      c.fillStyle = 'rgba(255,255,255,.08)'; c.beginPath(); c.roundRect(x, y, w, h, 5); c.fill();
+      c.fillStyle = G.rgba(bl, .55); c.beginPath(); c.roundRect(x, y, half, h, 5); c.fill();
+      c.fillStyle = G.rgba(bl, .3); c.beginPath(); c.roundRect(x + half, y, w - half, h, 5); c.fill();
+      c.strokeStyle = 'rgba(255,255,255,.45)'; c.lineWidth = 1.4;
+      c.beginPath(); c.roundRect(x, y, w, h, 5); c.stroke();
+      c.beginPath(); c.moveTo(x + half, y - 4); c.lineTo(x + half, y + h + 4); c.stroke();
+      const sixth = x + w * 6 / 24;                                                              // where he is now
+      c.strokeStyle = G.rgba(rd, .95); c.lineWidth = 2.4; c.beginPath();
+      c.moveTo(sixth, y - 9); c.lineTo(sixth, y + h + 9); c.stroke();
+      c.fillStyle = G.rgba(rd, .55); c.beginPath(); c.roundRect(x, y + h * .3, (sixth - x) * .27, h * .4, 3); c.fill(); };
+
+    // ---- the belly from above, the pressure inside rising ----------------------
+    const belly = (x, y, s, sw, u) => { const k = s, R = 96 * k * (1 + sw * .14);
+      c.fillStyle = SKN; c.beginPath(); c.ellipse(x, y, R * 1.18, R, 0, 0, T); c.fill();
+      c.strokeStyle = 'rgba(130,80,64,.55)'; c.lineWidth = 2.4; c.stroke();
+      c.fillStyle = G.rgba(FAT, .8); c.beginPath(); c.ellipse(x, y, R * 1.06, R * .88, 0, 0, T); c.fill();
+      c.fillStyle = '#c08a7c'; c.beginPath(); c.ellipse(x, y + R * .06, R * .9, R * .72, 0, 0, T); c.fill();
+      for (let i = 0; i < 7; i++) { const a = i / 7 * T + u * .3;                                 // loops of bowel
+        c.fillStyle = '#d9a48e'; c.beginPath();
+        c.ellipse(x + Math.cos(a) * R * .42, y + Math.sin(a) * R * .34, R * .26, R * .2, a, 0, T); c.fill();
+        c.strokeStyle = 'rgba(120,70,56,.5)'; c.lineWidth = 1.4; c.stroke(); }
+      c.fillStyle = '#8d4a52'; c.beginPath();                                                    // the spine behind
+      c.roundRect(x - R * .16, y + R * .62, R * .32, R * .26, 6); c.fill();
+      if (sw > .05) for (let i = 0; i < 10; i++) { const a = i / 10 * T, p = (u * .7 + i / 10) % 1;
+        arw(x + Math.cos(a) * R * .56, y + Math.sin(a) * R * .48,
+          x + Math.cos(a) * R * (.9 + p * .2), y + Math.sin(a) * R * (.78 + p * .2), G.rgba(rd, .5 + sw * .4), 2.4); } };
+
+    // ---- an arm cut across, under a stiff eschar -------------------------------
+    const armx = (x, y, s, tight) => { const k = s, R = 58 * k * (1 + tight * .1);
+      c.fillStyle = CHR; c.beginPath(); c.arc(x, y, R + 9 * k, 0, T); c.fill();                  // the stiff eschar
+      c.strokeStyle = '#2b201b'; c.lineWidth = 3; c.stroke();
+      c.fillStyle = SKN; c.beginPath(); c.arc(x, y, R, 0, T); c.fill();
+      c.fillStyle = MUS; c.beginPath(); c.arc(x, y, R * .82, 0, T); c.fill();
+      for (let i = 0; i < 4; i++) { const a = i / 4 * T + .6;                                     // the compartments
+        c.strokeStyle = 'rgba(240,230,220,.55)'; c.lineWidth = 2.4; c.beginPath();
+        c.moveTo(x, y); c.lineTo(x + Math.cos(a) * R * .82, y + Math.sin(a) * R * .82); c.stroke(); }
+      c.fillStyle = '#efe4d2'; c.beginPath(); c.ellipse(x + R * .1, y + R * .1, R * .2, R * .16, 0, 0, T); c.fill();
+      c.strokeStyle = G.rgba(VES, .95); c.lineWidth = 5 * (1 - tight * .6); c.beginPath();        // the artery, squeezed
+      c.arc(x - R * .3, y - R * .2, R * .1, 0, T); c.stroke();
+      if (tight > .2) for (let i = 0; i < 8; i++) { const a = i / 8 * T;
+        arw(x + Math.cos(a) * (R + 22 * k), y + Math.sin(a) * (R + 22 * k),
+          x + Math.cos(a) * (R + 9 * k), y + Math.sin(a) * (R + 9 * k), G.rgba(rd, .5), 2.2); } };
+
+    // ---- one air sac, wet -------------------------------------------------------
+    const alv = (x, y, r, wet, u) => { c.fillStyle = 'rgba(255,255,255,.07)';
+      c.beginPath(); c.arc(x, y, r, 0, T); c.fill();
+      c.strokeStyle = '#c99ea4'; c.lineWidth = 4; c.stroke();
+      c.strokeStyle = G.rgba(VES, .8); c.lineWidth = 7; c.beginPath();
+      c.arc(x, y, r + 7, .6, 2.6); c.stroke();
+      if (wet > .05) { c.save(); c.beginPath(); c.arc(x, y, r - 2, 0, T); c.clip();
+        c.fillStyle = G.rgba('#bfe4ff', .45); c.fillRect(x - r, y + r - r * 1.5 * wet, r * 2, r * 2); c.restore();
+        for (let k = 0; k < 4; k++) { const p = (u * .6 + k / 4) % 1;
+          drop(x - r * .4 + k * r * .3, y - r * .3 + p * r * .8, 3, G.rgba('#bfe4ff', .8 - p * .4)); } } };
+
+    const PX = sh(8, 630), PW = sh(244, 344), PY = sh(16, 252), PB = sh(452, 252);
+    let rows = [], ttl = 'Sinus tach 132', per = 60 / 132, beats = [];
+
+    if (n === 0) {                                                                               // heat tears the mesh
+      const u = cl(since / 3.2), nd = lp(-1, -32, ease(cl((since - .6) / 3.4)));
+      skin(sh(40, 34), sh(170, 182), sh(420, 432), sh(214, 226), 1, u);
+      vess(sh(50, 44), sh(306, 322), sh(400, 412), since > 1.4, since);
+      gauge(sh(534, 512), sh(244, 306), sh(52, 56), nd, -40, 10, null, bl);
+      tagt(sh(534, 512), sh(316, 386), Math.round(nd) + ' mmHg', bl, 'center', 13);
+      tagt(sh(534, 500), sh(168, 226), sh('pressure in the space', 'it pulls'), bl, 'center', 12);
+      tagt(sh(250, 240), sh(152, 150), sh('his burned skin, cut across', 'burned skin'), am, 'center', 12);
+      tagt(sh(148, 186), sh(424, 458), sh('collagen threads, snapped', 'threads snapped'), wt, 'center', 12);
+      tagt(sh(402, 324), sh(424, 520), sh('water pulled out of the vessel', 'water pulled out'), bl, 'center', 12);
+      panel(PX, PY, PW, [[sh('the mesh that held the space open is broken', 'the mesh is broken'), wt],
+        [sh('broken mesh pulls: the pressure falls below zero', 'it pulls on the vessels'), am],
+        [sh('water leaves the vessels in minutes', 'water leaves'), bl]], sh('Heat tears the mesh', 'Torn mesh'), am);
+      rows = [['45% of his body, burned six hours ago', am], ['101 kg, and only 1.2 L given so far', rd],
+        ['Tissue pressure below -30 mmHg in animals', bl], ['Nothing is bleeding: the water is moving', wt]];
+    }
+
+    if (n === 1) {                                                                               // gaps in the vessels
+      const u = since;
+      cap(sh(36, 30), sh(168, 176), sh(390, 400), 78, cl(.25 + since * .3, 0, 1), u, 0);
+      cap(sh(36, 30), sh(376, 392), sh(390, 400), 70, .3, u, 0);
+      tagt(sh(231, 228), sh(150, 152), sh('skin under the burn', 'burned skin'), rd, 'center', 12);
+      tagt(sh(231, 232), sh(358, 368), sh('skin that was never burned', 'skin never burned'), am, 'center', 12);
+      if (!G.clean) { tagt(470, 196, 'water', bl, 'center', 11); tagt(470, 222, 'salt', bl, 'center', 11);
+        tagt(470, 248, 'albumin', ALB, 'center', 11); }
+      tagt(sh(231, 240), sh(496, 520), sh('the gaps are smaller, but they are there', 'gaps, still open'), wt, 'center', 12);
+      panel(PX, PY, PW, [[sh('the joints between the lining cells pull apart', 'the joints pull apart'), wt],
+        [sh('water, salt and whole albumin go through', 'albumin goes through too'), ALB],
+        [sh('a big burn leaks everywhere, not only under it', 'it leaks everywhere'), rd]],
+        sh('Gaps in the wall', 'Gaps open'), am);
+      rows = [['Albumin 4.6 g/dL, and falling', am], ['The leak runs 24 to 48 hours', rd],
+        ['Sodium 148 mEq/L', wt], ['1.2 L given of the 4.5 L he should have had', rd]];
+    }
+
+    if (n === 2) {                                                                               // the blood thickens
+      const u = since;
+      cap(sh(34, 28), sh(196, 206), sh(372, 382), 84, .5, u, 1);
+      tagt(sh(220, 212), sh(166, 168), sh('the same vessel, plasma gone', 'plasma gone'), rd, 'center', 12);
+      tagt(sh(220, 212), sh(312, 324), sh('red cells crowded against each other', 'red cells crowded'), am, 'center', 12);
+      tube(sh(438, 428), sh(196, 212), sh(48, 52), sh(168, 176), .56, null, rd);
+      tube(sh(530, 524), sh(196, 212), sh(48, 52), sh(168, 176), .42, null, g1);
+      tagt(sh(462, 452), sh(398, 410), sh('his 56%', 'his 56%'), rd, 'center', 12);
+      tagt(sh(554, 552), sh(398, 476), sh('usual 42%', 'usual 42%'), g1, 'center', 12);
+      if (!G.clean) { tagt(508, 172, 'spun blood, his and a usual one', wt, 'center', 11);
+        G.text(424, 226, 'plasma', {al: 'right', fs: 11, col: '#bdae80', raw: 1});
+        G.text(424, 320, 'red cells', {al: 'right', fs: 11, col: '#d07a80', raw: 1}); }
+      panel(PX, PB, PW, [[sh('a high hematocrit early in a burn means lost plasma', 'thick, not full'), rd],
+        [sh('not a well filled patient: the opposite', 'plasma has left'), wt],
+        [sh('thick blood also crawls through small vessels', 'thick blood crawls'), am]],
+        sh('The blood thickens', 'Thick blood'), rd);
+      rows = [['Hematocrit 56%, hemoglobin 18.4 g/dL', rd], ['Albumin 4.6 g/dL, falling', am],
+        ['Sodium 148 mEq/L', wt], ['Cool, mottled skin, refill 4 seconds', wt]];
+    }
+
+    if (n === 3) {                                                                               // a dry, fast heart
+      const u = since * 2.2;
+      heart4(sh(190, 180), sh(300, 314), sh(1, 1.02), .16, u);
+      tagt(sh(190, 178), sh(168, 168), sh('small chambers, walls nearly meeting', 'small chambers'), rd, 'center', 12);
+      tagt(sh(190, 178), sh(440, 456), sh('32 mL with every beat', '32 mL a beat'), am, 'center', 12);
+      const bx = sh(380, 372), bw = sh(190, 210);
+      [[0, '32 mL, his', .46, rd], [1, '70 mL, usual', 1, g1]].forEach(([i, lb, f, col]) => {
+        const by = sh(250, 262) + i * sh(84, 92);
+        c.fillStyle = 'rgba(255,255,255,.08)'; c.beginPath(); c.roundRect(bx, by, bw, 26, 5); c.fill();
+        c.fillStyle = G.rgba(col, .6); c.beginPath(); c.roundRect(bx, by, bw * f, 26, 5); c.fill();
+        c.strokeStyle = 'rgba(255,255,255,.35)'; c.lineWidth = 1.2;
+        c.beginPath(); c.roundRect(bx, by, bw, 26, 5); c.stroke();
+        tagt(bx + bw * .5, by + sh(-8, -14), lb, col, 'center', 12); });
+      panel(PX, PY, PW, [[sh('the leak empties the veins: less comes back', 'less comes back'), wt],
+        [sh('the burn also weakens the muscle for a day', 'the muscle is weaker'), am],
+        [sh('a fast rate that filling will not settle', 'fast even when filled'), rd]],
+        sh('A dry, fast heart', 'Dry and fast'), rd);
+      rows = [['HR 132, BP 92/58', rd], ['CVP 3, wedge 6', rd], ['32 mL a beat, 4.3 L/min, CI 1.9', am],
+        ['Resistance about 1,240', wt]];
+    }
+
+    if (n === 4) {                                                                               // cold edges, dark urine
+      const cyc = since % 9, white = cyc > .8 && cyc < 6.4 ? 1 : 0, secs = Math.min(4, Math.max(1, Math.floor(cyc)));
+      knee(sh(108, 96), sh(296, 306), sh(1, 1.02));
+      tagt(sh(108, 92), sh(180, 178), sh('mottled knees', 'mottled'), vi, 'center', 12);
+      nail(sh(300, 292), sh(258, 264), sh(1.5, 1.55), white);
+      tagt(sh(300, 300), sh(180, 178), sh('press, then let go', 'press, let go'), wt, 'center', 12);
+      tagt(sh(300, 292), sh(342, 356), white ? sh(secs + ' seconds, still white', secs + ' s, still white') : sh('pink again', 'pink again'),
+        white ? rd : g1, 'center', 12);
+      ubag(sh(494, 486), sh(262, 274), sh(1.25, 1.3), .17, G.rgba('#8a5420', .98));
+      tagt(sh(494, 486), sh(248, 256), sh('one hour of urine', 'one hour'), am, 'center', 12);
+      tagt(sh(494, 486), sh(412, 434), sh('12 mL, dark', '12 mL, dark'), rd, 'center', 12);
+      panel(PX, PB, PW, [[sh('the dial is the urine, not the formula', 'watch the urine'), g1],
+        [sh('0.5 mL/kg/h is about 50 mL an hour for him', 'he needs 50 mL an hour'), wt],
+        [sh('he is making a quarter of that', 'he makes a quarter'), rd]],
+        sh('Cold edges, dark urine', 'Cold and dry'), rd);
+      rows = [['Urine 12 mL in the last hour', rd], ['Capillary refill 4 seconds, knees mottled', rd],
+        ['Lactate 4.6 mmol/L, SvO2 52%', am], ['He should make about 50 mL an hour', wt]];
+    }
+
+    if (n === 5) {                                                                               // what the muscle sends
+      const u = since;
+      fibers(sh(34, 28), sh(162, 172), sh(330, 344), sh(150, 158), u);
+      tagt(sh(199, 200), sh(148, 150), sh('muscle under the deep burn', 'burned muscle'), MUS, 'center', 12);
+      tagt(sh(470, 470), sh(196, 200), sh('potassium', 'potassium'), vi, 'center', 12);
+      tagt(sh(470, 470), sh(268, 278), sh('myoglobin', 'myoglobin'), ALB, 'center', 12);
+      arw(sh(372, 374), sh(230, 238), sh(430, 432), sh(230, 238), G.rgba(wt, .5), 2.4);
+      tubule(sh(40, 34), sh(380, 396), sh(520, 530), sh(70, 74), u);
+      tagt(sh(300, 292), sh(362, 376), sh('a small tube in the kidney', 'a kidney tube'), am, 'center', 12);
+      tagt(sh(300, 292), sh(494, 516), sh('dark casts of pigment inside it', 'dark pigment casts'), DRK === 0 ? wt : '#d2a06a', 'center', 12);
+      panel(PX, PY, PW, [[sh('dying cells send potassium out early', 'potassium early'), vi],
+        [sh('pigment from torn muscle settles in the tubes', 'pigment in the tubes'), am],
+        [sh('deep burns are filled to 1 mL/kg/h, not 0.5', 'aim 1 mL/kg/h here'), g1]],
+        sh('What the muscle sends', 'From the muscle'), vi);
+      rows = [['Potassium 5.9 mEq/L', rd], ['Creatine kinase 26,000 U/L', rd],
+        ['Creatinine 1.6 mg/dL, urine dark', am], ['Pigment, not blood: the dipstick misleads', wt]];
+    }
+
+    if (n === 6) {                                                                               // catching up
+      const u = since;
+      ivbag(sh(116, 80), sh(140, 150), sh(1, 1), cl(.85 - since * .03, .3, 1), u, '#bfe4ff');
+      tagt(sh(116, 80), sh(126, 132), sh('lactated Ringer', 'Ringer'), bl, 'center', 12);
+      const ax = sh(216, 176), ay = sh(186, 200), lh = sh(34, 46);
+      [[sh('2 mL  x  101 kg  x  45%', '2 x 101 kg x 45%'), wt], [sh('= 9,090 mL in 24 hours', '= 9,090 mL'), g1],
+       [sh('half of it in the first 8 hours', 'half in 8 hours'), g1],
+       [sh('about 570 mL an hour to start', 'about 570 mL/h'), am]].forEach(([s, col], i) =>
+        G.text(ax, ay + i * lh, s, {al: 'left', fs: G.clean ? (i === 0 ? 21 : 18) : (i === 0 ? 15 : 13), col: col, raw: 1}));
+      bar24(sh(60, 52), sh(396, 414), sh(470, 486), sh(26, 30), u);
+      if (!G.clean) { G.text(60, 386, 'the burn', {al: 'left', fs: 11, col: wt, raw: 1});
+        G.text(60 + 470 * 8 / 24, 386, '8 hours', {al: 'center', fs: 11, col: wt, raw: 1});
+        G.text(530, 386, '24 hours', {al: 'right', fs: 11, col: wt, raw: 1}); }
+      arw(sh(360, 330), sh(470, 500), sh(60 + 470 * 6 / 24 + 4, 52 + 486 * 6 / 24 + 4), sh(436, 464), G.rgba(rd, .7), 2.4);
+      tagt(sh(430, 396), sh(482, 514), sh('he is here: 1.2 L in six hours', 'here: 1.2 L in 6 h'), rd, 'center', 12);
+      panel(PX, PB, PW, [[sh('the formula starts it, the urine steers it', 'the urine steers it'), g1],
+        [sh('lactated Ringer, not saline, in this volume', 'Ringer, not saline'), wt],
+        [sh('counted from the burn, not from arrival', 'counted from the burn'), am]],
+        sh('Catching up', 'Catching up'), g1);
+      ttl = 'Sinus tach 112'; per = 60 / 112;
+      rows = [['2 x 101 kg x 45% = 9,090 mL', g1], ['Half of it in the first 8 hours', g1],
+        ['After catching up: 112/66, CVP 8, wedge 12', g1], ['60 mL a beat, 6.7 L/min, resistance 870', wt]];
+    }
+
+    if (n === 7) {                                                                               // albumin holds it in
+      const u = since, gp = cl(.5 - since * .08, .08, 1);
+      cap(sh(34, 28), sh(214, 224), sh(392, 400), 84, gp, u, 0);
+      tagt(sh(230, 224), sh(194, 196), sh('the same capillary, 10 hours in', 'the gaps close'), g1, 'center', 12);
+      for (let k = 0; k < 4; k++) { const px = sh(80, 74) + k * sh(104, 106), p = (u * .6 + k / 4) % 1;
+        arw(px, sh(372, 386) - p * 18, px, sh(320, 332) - p * 14, G.rgba(ALB, .8 - p * .4), 2.6); }
+      tagt(sh(230, 224), sh(412, 430), sh('albumin stays in, and holds water with it', 'albumin holds water in'), ALB, 'center', 12);
+      ubag(sh(520, 516), sh(214, 230), sh(.95, 1), .55, G.rgba(URN, .9));
+      tagt(sh(520, 516), sh(196, 204), sh('urine rising', 'urine rising'), g1, 'center', 12);
+      tagt(sh(520, 516), sh(336, 358), sh('over 50 mL an hour', 'over 50 mL/h'), g1, 'center', 12);
+      panel(PX, PB, PW, [[sh('after 8 to 12 hours the leak is closing', 'the leak is closing'), g1],
+        [sh('given early, albumin leaks out and pulls water after it', 'too early, it leaks out'), am],
+        [sh('given now, it lowers the total volume needed', 'now, it saves volume'), wt]],
+        sh('Albumin holds it in', 'Albumin holds'), g1);
+      ttl = 'Sinus tach 110'; per = 60 / 110;
+      rows = [['5% albumin after 8 to 12 hours', g1], ['The crystalloid rate comes down', g1],
+        ['Urine over 0.5 mL/kg/h, about 50 mL an hour', wt], ['Albumin 4.6 g/dL, falling with the leak', am]];
+    }
+
+    if (n === 8) {                                                                               // a number that lies
+      const u = since, sw = ease(cl((since - .8) / 2.4));
+      gauge(sh(132, 120), sh(250, 258), sh(62, 64), lp(70, 82, sw), 40, 120, null, sw > .5 ? am : wt);
+      tagt(sh(132, 110), sh(190, 192), sh('the pressure on the monitor', 'pressure'), am, 'center', 12);
+      tagt(sh(132, 120), sh(344, 356), sw > .5 ? sh('106/70, a mean of 82', '106/70') : sh('92/58, a mean of 69', '92/58'), am, 'center', 12);
+      gauge(sh(330, 318), sh(250, 258), sh(62, 64), lp(4.3, 4.0, sw), 2, 8, null, rd);
+      tagt(sh(330, 306), sh(190, 192), sh('the flow through the body', 'flow'), rd, 'center', 12);
+      tagt(sh(330, 318), sh(344, 356), sw > .5 ? sh('4.0 L/min, CI 1.8', '4.0 L/min') : sh('4.3 L/min, CI 1.9', '4.3 L/min'), rd, 'center', 12);
+      const wx = sh(494, 488), wy = sh(214, 228), ww = sh(116, 120), wh = sh(150, 158);
+      c.save(); c.beginPath(); c.roundRect(wx - ww / 2, wy, ww, wh, 10); c.clip();                 // the burn wound
+      c.fillStyle = FAT; c.fillRect(wx - ww / 2, wy, ww, wh);
+      c.fillStyle = DRM; c.fillRect(wx - ww / 2, wy, ww, wh * .6);
+      c.fillStyle = CHR; c.fillRect(wx - ww / 2, wy, ww, wh * .17);
+      c.fillStyle = 'rgba(30,20,16,.8)'; c.beginPath(); c.moveTo(wx - ww / 2, wy + wh * .17);
+      for (let k = 0; k <= 8; k++) c.lineTo(wx - ww / 2 + ww * k / 8, wy + wh * .17 - 3 + Math.sin(k * 1.8) * 4);
+      c.lineTo(wx + ww / 2, wy); c.lineTo(wx - ww / 2, wy); c.closePath(); c.fill();
+      c.strokeStyle = VES; c.lineCap = 'round'; c.lineWidth = lp(12, 5.5, sw);                     // the artery below it
+      c.beginPath(); c.moveTo(wx, wy + wh); c.lineTo(wx, wy + wh * .62); c.stroke();
+      [[-36, .34], [2, .26], [34, .38]].forEach(([dx, ty]) => { c.lineWidth = lp(7, 2.8, sw);
+        c.beginPath(); c.moveTo(wx, wy + wh * .62);
+        c.quadraticCurveTo(wx + dx * .6, wy + wh * .46, wx + dx, wy + wh * ty); c.stroke(); });
+      for (let k = 0; k < 6; k++) { const p = ((u * (sw > .5 ? .22 : .55) + k / 6) % 1);
+        if (sw > .5 && k > 2) continue;
+        rbc(wx + Math.sin(k * 1.7) * 9, wy + wh - p * wh * .42, 4.8, 0); }
+      c.restore(); c.strokeStyle = 'rgba(255,255,255,.2)'; c.lineWidth = 1.5;
+      c.beginPath(); c.roundRect(wx - ww / 2, wy, ww, wh, 10); c.stroke();
+      tagt(sh(492, 500), sh(196, 206), sh('the burn wound', 'the wound'), wt, 'center', 12);
+      tagt(sh(492, 486), sh(396, 416), sw > .5 ? sh('even less reaches it', 'less reaches it') : sh('already marginal', 'already marginal'), rd, 'center', 12);
+      panel(PX, PB, PW, [[sh('a tighter pipe around the same small volume', 'tighter, not fuller'), rd],
+        [sh('the chart looks better, the patient is worse', 'the chart lies'), am],
+        [sh('in the first day the answer is fluid, not a pressor', 'fill him first'), g1]],
+        sh('A number that lies', 'It lies'), rd);
+      ttl = 'Sinus tach 128'; per = 60 / 128;
+      rows = [['106/70 looks better than 92/58', am], ['Flow falls: 4.0 L/min, CI 1.8', rd],
+        ['CVP 4, wedge 7, SvO2 48%', rd], ['The burn wound gets less than before', wt]];
+    }
+
+    if (n === 9) {                                                                               // too much water
+      const u = since, sw = ease(cl(since / 3)) * .9;
+      belly(sh(162, 152), sh(282, 292), sh(.92, .96), sw, u);
+      tagt(sh(162, 152), sh(152, 150), sh('the belly, from above', 'the belly'), wt, 'center', 12);
+      tagt(sh(162, 184), sh(432, 450), sh('bladder pressure 11 mmHg', 'pressure 11 mmHg'), am, 'center', 12);
+      armx(sh(420, 414), sh(216, 222), sh(.92, .96), sw);
+      tagt(sh(420, 414), sh(128, 128), sh('the arm under its eschar', 'the arm, swelling'), rd, 'center', 12);
+      if (!G.clean) tagt(420, 318, 'the stiff skin does not give', '#caa890', 'center', 11);
+      alv(sh(470, 462), sh(444, 464), sh(46, 50), sw * .7, u);
+      tagt(sh(470, 462), sh(540, 566), sh('water in the air sacs', 'wet lungs'), bl, 'center', 12);
+      panel(PX, PY, PW, [[sh('fluid that runs on after the leak closes', 'too much, too late'), am],
+        [sh('belly, limbs and lungs all pay for it', 'belly, limbs, lungs'), rd],
+        [sh('over 20 mmHg with a failing organ is the syndrome', 'over 20 is the syndrome'), wt]],
+        sh('Too much water', 'Fluid creep'), am);
+      ttl = 'Sinus tach 112'; per = 60 / 112;
+      rows = [['Bladder pressure 11 mmHg', am], ['Over 20 with a failing organ: compartment syndrome', rd],
+        ['Check the arm under the eschar hourly', wt], ['Fluid creep kills as under-filling once did', wt]];
+    }
+
+    const Mi = Math.floor((G.t - D.at) / per);
+    for (let kk = 0; kk < 34; kk++) { const tt = D.at + (Mi - kk) * per;
+      if (tt > 0) beats.push(n === 5 ? {t: tt, tw: 1.7} : {t: tt}); }
+    G.ecg(620, 44, 356, 180, beats, sh(ttl, ttl.replace(' tach', '')));
     G.readout(620, 262, 356, G.clean ? rows.slice(0, 3) : rows, 15);
   }
 });
