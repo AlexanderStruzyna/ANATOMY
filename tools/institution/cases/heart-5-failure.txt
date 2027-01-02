@@ -3163,3 +3163,788 @@ You have followed iron from a plate in the kitchen to a man's heart, and out aga
 - <a href="/blood/?case=haemochrom" target="_blank" rel="noopener">The same illness, found early</a>: a 49-year-old accountant in the blood simulator, whose heart is still healthy.
 - <a href="case.html?guide=heart:amyloid" target="_blank" rel="noopener">Protein that stiffens the heart</a> shows another thing that can settle in the muscle.
 - <a href="case.html?guide=heart:tachycm" target="_blank" rel="noopener">A heart that raced for weeks</a> shows a weak heart that recovers when the pulse is slowed.
+
+=== heart:chemo | 45
+
+# Only the chemo?
+@patient
+
+## Ten months is too long | g0=Her heart, 3D
+"It's just the chemo." This is what she has told herself, and it is easy to believe, because nearly everybody is exhausted during chemotherapy. But this tiredness has a shape of its own. It is worst in the days after an infusion, it lies on the whole body like lead, and in the months after the last one it slowly becomes lighter.
+Hers goes the other way. Ten months after the last doxorubicin it is growing, it comes with the stairs, and at night it makes her build a tower of three pillows. A tired body wants to lie flat. A body that cannot lie flat has water in its lungs.
+how: Ask for something that can be counted: "How many stairs could you climb at Christmas, and how many today?" ; ask how many pillows she sleeps on, and since when ; ask if she wakes up at night and has to sit on the edge of the bed ; write down the name of each cancer medicine, the total dose, and the date of the last one ; ask for the last ultrasound of her heart, and whether there is one that was missed.
+
+## Her numbers | g6p=Her strip and numbers
+She is 5 ft 4 in (163 cm) tall and weighs 151 pounds (68 kg). Her body mass index is 26, and her body surface is 1.75 square meters.
+table: Measured | In her | Usual
+row: Heart rate (HR) | 102, regular | 60 to 100
+row: Blood pressure | 104/68 mmHg | about 120/80. With her high blood pressure it used to be higher
+row: Mean arterial pressure (MAP) | 80 mmHg | 70 to 100
+row: Oxygen saturation (SpO2) | 94% | 95 to 100%
+row: Breaths in a minute | 22 | 12 to 20
+row: Central venous pressure (CVP), in front of the right heart | 10 mmHg | 2 to 8
+row: Pressure in front of the left heart (PAOP) | 21 mmHg | 6 to 12
+row: Cardiac index | 2.1 liters for each square meter | 2.5 to 4
+row: Oxygen left in the returning blood (SvO2) | 58% | 65 to 75%
+PAOP stands for pulmonary artery occlusion pressure. Look at the blood pressure once more. For many people 104/68 would be a good value. She has had high blood pressure for years, and when such a person suddenly has a low one without a new tablet, the heart may be unable to push any harder.
+A tube in the lung artery measures the last four rows. Most people with her complaints never need it, and the simulator shows these numbers so that you can see what happens inside.
+
+## What the laboratory says | g1=Her heart, 3D
+table: Test | In her | Usual | What it says
+row: NT-proBNP | 3,420 pg/mL | below 125 | The walls of her heart are stretched
+row: Troponin T, sensitive test | 38 ng/L | below 14 | Heart muscle cells are leaking
+row: Hemoglobin | 11.4 g/dL | 12 to 16 | A little low, and not enough to explain three pillows
+row: TSH, for the thyroid | normal | 0.4 to 4 mIU/L | The thyroid is not the reason
+row: Potassium | 4.0 mEq/L | 3.5 to 5.0 | There is room for the medicines to come
+The third row is a trap. Her blood count is low after the chemotherapy, and somebody who looks for a harmless answer has found one. But a hemoglobin of 11.4 does not fill lungs with water.
+
+## All walls are equally weak | heart/brokenladder/5=Her left ventricle
+The ultrasound gives the answer. Her <b>ejection fraction (EF)</b> is 36%. Of the blood in the left ventricle 36 of 100 parts leave with a beat. Before the treatment it was 62%.
+Just as important is how the walls move. After a heart attack one region stands still and the rest works, because one artery supplies one region. In her every wall moves, and every wall moves too little. Something has reached all the muscle at the same time, and the only road that leads everywhere is the blood.
+Another number is worse than it sounds. The <b>strain</b> shows by how much the muscle fibers shorten with a beat, about 20% in a healthy heart and 9% in hers. The minus sign in the report only means "shorter".
+num: 10 points, to below 50% | is the fall of the ejection fraction that counts as harm from cancer treatment | She has fallen by 26 points, to 36% | oncoearly15
+
+## What you find | g6=Her heart;g3=From the front
+find: Her heart sounds | After the usual two you hear a soft third one | Blood falls into a ventricle that is already full and makes the wall tremble. In a woman of 48 this is never normal
+find: Her lungs | Crackles at the bottom on both sides | Water collects where gravity pulls it. With a pneumonia it would more often be one side
+find: Her ankles | A little swollen, and a finger leaves a dent | The right heart is beginning to feel the load of the left one
+find: The port in her chest | On the right, clean and dry | She still needs it every three weeks. Look for redness, and for a swollen arm or neck that could mean a clot around the tube
+find: The skin over the left breast | A scar, and skin that was tanned by the radiation | It reminds you that the heart lies just behind it. The left side matters, because more radiation reaches the heart there
+
+@alike What else takes the breath away after breast cancer? | g1=Her heart, 3D
+dx: ! A clot in the lungs | Sudden, often with one swollen leg or pain when breathing in | Cancer, surgery and a port all make clots more likely. Her breath became short over weeks, and both lungs crackle
+dx: Cancer around the lung | Water on one side, a dull sound when you tap, weight loss | The X-ray shows it. Hers shows mild congestion on both sides
+dx: ! Fluid around the heart | Low pressure, full neck veins, faint heart sounds | The same ultrasound answers it within a minute
+dx: Lungs that were hurt by radiation | Dry cough and fever one to six months after radiation, on that side only | Steroids help here, and water tablets do not
+dx: ! A narrow heart artery | Pressure in the chest with effort, years after radiation to the left side | It makes one region weak. In her all of them are weak, but the arteries still deserve a look
+settle: An ultrasound of the heart on the same day, with the NT-proBNP from the same blood draw [oncostd26].
+trap: "She is 48, she is anemic, and she has been through so much." Each of these words is true, and together they have cost many women half a year.
+
+? A 61-year-old woman finished chemotherapy for bowel cancer six weeks ago. This morning she became breathless within minutes. Her left calf is thick and tender, her lungs sound clear, and her oxygen saturation is 88%. What comes first? | Breathless within minutes | g1@heart:normal=A healthy heart, to compare
++ A CT scan of the lung arteries, because a clot is likely || Cancer makes blood clot more easily. A sudden start, one thick calf and clear lungs with little oxygen fit a clot that has traveled.
+- An ultrasound of the heart next week, because of the chemotherapy || The heart deserves a look, but a weak heart does not begin within minutes, and it makes the lungs crackle.
+- Water tablets, because her leg is swollen and she is short of air || One swollen leg is not water from the heart, which goes to both. Losing water would lower her pressure.
+- A blood transfusion, because most people are anemic after chemotherapy || Anemia makes people slowly tired. It does not lower the oxygen saturation to 88%.
+
+? A man of 66 has finished his treatment for lymphoma, and doxorubicin was part of it. He tells you four things about the past weeks. Which one worries you the most about his heart? | Four complaints | g2@heart:normal=A healthy heart, to compare
++ "I wake up at two and have to sit up to breathe" || When he lies flat, water from his legs returns to a heart that cannot pump it on. It backs up into the lungs, and sitting up brings relief.
+- "My fingertips are still numb, and I drop small things" || Some cancer medicines injure the nerves of hands and feet. It is a nuisance, and it has nothing to do with his heart.
+- "Food tastes like cardboard, so I do not enjoy my meals" || Taste often changes for months after chemotherapy. It comes back in most people.
+- "I am more tired in the afternoon than I used to be" || Nearly everyone says this after such a treatment. Watch it, and ask about stairs and pillows before you worry.
+
+# Two wounds
+## Doxorubicin cuts the ladder | heart/brokenladder/0=Inside a cancer cell
+Think of DNA as a rope ladder that is twisted many thousand times. A cell that wants to divide must untwist it, and for this it has a clever tool, <b>topoisomerase 2</b>. The tool cuts both sides of the ladder, lets another piece pass through the gap, and closes the cut again, all within a moment.
+Doxorubicin slips between the rungs and holds the tool in the middle of its work. The ladder stays cut. A cancer cell divides again and again, so it runs into more and more open cuts, and in the end it dies. This is how the medicine helped to save her life.
+It is red, and patients remember the color for years.
+
+## It cuts in the heart as well | heart/brokenladder/1=Inside her heart muscle cell
+Heart muscle cells hardly ever divide, so for a long time nobody understood why this medicine should hurt them. Then a second form of the tool was found in the heart, called topoisomerase 2-beta. Doxorubicin holds it just like the other one. When scientists took this form out of the hearts of mice, the medicine no longer made the hearts weak [oncotop12].
+The heart muscle cell does not die at once. But genes that it needs for its daily work can no longer be read, and among them are those for its power stations.
+num: 1 of 100 | heart muscle cells is replaced in a year at the age of 25, and later even fewer | A lost cell leaves a gap that is hardly ever filled. This is why the damage by doxorubicin lasts | oncocell09
+
+## The cell runs out of fuel | heart/brokenladder/2=Power stations torn
+Nowhere else in the body are there as many <b>mitochondria</b> as in the heart. They make up about a third of each muscle cell, because a muscle that never rests needs fuel without a break.
+Doxorubicin hits them twice. Cut genes mean that no new mitochondria are built. And inside the old ones the medicine makes radicals, especially where there is iron, and these tear the thin folds on which the fuel is made.
+For a while the cell lives on its reserve. She felt nothing at that time, and an ultrasound would have looked normal. In the blood there was already a little troponin, since some cells were leaking.
+
+## A signal that repairs | heart/brokenladder/3=The repair signal
+Now to the second medicine, and for this you have to know what a healthy heart does every day. A muscle that beats 100,000 times tears a little here and there. The cells that line its fine blood vessels send out a messenger, <b>neuregulin</b>. It docks on the muscle cell at a pair of receptors, and one of them is called <b>HER2</b>. Inside, a chain of signals tells the cell to mend its fibers and to stay alive.
+About one in five breast cancers carries far too many of these HER2 receptors [oncorepair26]. To the cancer the signal says: grow. To the heart it says: repair. It is the same receptor in both places, and there lies the whole problem.
+table: | Doxorubicin | Trastuzumab
+row: What it does | It cuts DNA and injures the mitochondria | It blocks the repair signal
+row: Does the dose matter? | Yes, each infusion adds to the last | No, it can happen early or late
+row: What happens to the cells | Some are lost | They are weak, but most are alive
+row: Afterwards | Gaps remain | Most hearts recover within weeks to months
+
+## Trastuzumab turns the repair off | heart/brokenladder/4=The signal is covered
+<b>Trastuzumab</b> is an antibody, a protein made to fit on one single target. It sits on HER2 and covers it. On the cancer cell the command to grow falls silent, and the immune system sees the antibody as a flag and attacks.
+On the heart muscle cell the same cap covers the same receptor, and the repair stops. In a healthy heart this often goes unnoticed. But hers had just been through doxorubicin, and now it had to mend many tears without its repair signal. Mice whose hearts have no HER2 show the same thing: their hearts become wide and weak, and doxorubicin harms their heart cells more than those of other mice [oncomice02].
+This is why the two are not given on the same day any more, but one after the other [doxolab26].
+
+## Strain falls before the squeeze | heart/brokenladder/6=How much the fibers shorten
+How does one notice this early? The ejection fraction falls late, because healthy cells work harder for the weak ones, and a slightly wider chamber makes up for the rest. The fibers themselves cannot hide it. Their shortening, the strain, falls weeks to months before the ejection fraction does.
+When treatment was started as soon as the strain fell, fewer people went on to a weak heart in the first year. After three years there was no clear difference any more [oncostrain23]. So strain is an early warning, and somebody has to look for it and then to act.
+She missed the ultrasound at which it would have been seen. Do not blame her for it. Ask how many appointments she had in that month.
+
+>> Put the events in her heart in the order in which they happened | From the first infusion to a weak pump | g3=Her heart, 3D
+
+## How much did she receive? | g2=Her heart, 3D
+The harm grows with every infusion and is never erased, so the doses of a whole life are added up. They are given in milligrams for each square meter of body surface.
+sum: Her doses | 300 mg × 1.75 m² = 525 mg | The 300 is what matters for the comparison with other people
+num: 1 to 2 of 100 | people have a weak heart after 300 mg for each square meter | At 400 it is 3 to 5 of 100, and at 500 it is 6 to 20 | doxolab26
+num: 26 of 100 | have a failing heart after 550 | The steep part of the curve begins after 400, above all in people over 65 | oncodose03
+So with 300 she should have been safe. But these numbers hold for doxorubicin alone. In her three more things were added: trastuzumab, radiation to the left side of her chest, and a heart that had been working against a high blood pressure for years. Each of them is a small risk, and together they are not small any more.
+
+? A 58-year-old woman never received doxorubicin. She has had trastuzumab for five months, and her ejection fraction has fallen from 63% to 44%. She asks: "Is my heart broken for good?" What is the best answer? | For good? | g3@heart:normal=A healthy heart, to compare
++ "Most likely not. Your cells are weak but alive, and most hearts recover" || Trastuzumab takes the repair signal away and leaves the cells in place. In a group of 38 people the squeeze became stronger again in 37, after about six weeks on average.
+- "Yes. Heart muscle cells that were harmed by this medicine do not come back" || This would fit doxorubicin, which destroys some of the cells. She has never received it.
+- "No. It will be normal tomorrow if we leave out a single dose" || The antibody stays in the body for months, and repair takes time. Promise weeks to months, not days.
+- "Nobody can say, because too few women have taken this medicine" || Very many women have received it since the 1990s, and how their hearts recover is well described.
+
+? A 31-year-old man had bone cancer at 15 and received 280 mg of doxorubicin for each square meter. Now he has a lymphoma, and the plan contains another 300. His ejection fraction is 60%. What must be said before the first infusion? | Two plans, one heart | g4@heart:normal=A healthy heart, to compare
++ Both doses add up to 580, and this is where many hearts fail || The heart does not forget. Above 550 about one in four people had a failing heart, so the team looks for another plan or protects his heart.
+- After 16 years the first dose no longer counts || The gaps of that time have never been filled. This is why the doses of a whole life are added up.
+- With an ejection fraction of 60% he can have as much as he needs || The ejection fraction falls late. His heart may have no reserve left and still look normal at rest.
+- At 31 the heart is too young to be harmed by this || Children and young adults are harmed as well, and they have more years in front of them in which it can show.
+
+# A tired pump
+## Fewer hands for the same work | g1=Her heart, 3D
+Imagine a rowing boat with a hundred rowers. Some have left, others are still on board but too tired to pull, and the boat has to cross the lake in the same time as before. What can the rest do? They can pull more often, and somebody can shout at them.
+Her body does both. The heart beats 102 times a minute, because each beat brings so little. And it shouts with two hormones. <b>Norepinephrine</b> drives the heart and narrows the arteries, and <b>angiotensin</b> does the same and also makes the kidneys keep salt and water.
+For a few days this is a blessing. For months it is a burden, since the tired cells have to push against narrow arteries, and the water that the kidneys keep has nowhere to go. Under this constant shouting more cells die. This is why her treatment does not begin by driving the heart harder. It begins by making the shouting stop.
+
+## Work it out | g7=Her heart, 3D
+sum: Blood in one minute | 2.1 × 1.75 = 3.7 liters | A healthy woman of her size pumps 4.4 to 7
+sum: Blood with each beat | 3,675 ÷ 102 = 36 mL | Usual: 60 to 100 mL
+sum: The full chamber | 36 ÷ 0.36 = 100 mL | The 0.36 is her ejection fraction of 36%
+sum: What stays behind | 100 − 36 = 64 mL | Before the treatment it was 38 of 100
+Her chamber is not huge, as it is in people whose heart has been weak for twenty years. This is good news. A heart that has not yet changed its shape has a better chance to find its way back.
+
+## Why three pillows? | g1@lungs:cardiogenic=Water in the lungs (example)
+Follow the blood backward. The left ventricle cannot empty itself, so the pressure in front of it rises to 21 mmHg. The left atrium has to push against this, and behind the atrium lie the veins of the lungs.
+In their finest branches only a thin skin separates blood and air. Up to about 18 mmHg the water stays in the vessels, and above that more of it seeps out than can be drained away. First it makes the walls thick and stiff, and she feels that as a short breath on the stairs. Then it reaches the air sacs, and you hear it as crackles.
+In bed half a liter of blood flows back from her legs to her chest, and the pressure rises further. With three pillows it stays in her legs. She has found the right treatment for the night all by herself.
+
+## Small waves, fast pulse | x:leads/chemo-II-V5=Her 12 leads
+The EKG shows a regular fast rhythm with a P wave before every beat, so the order still comes from the sinus node. It is fast because the body asks for it, and nobody should slow it down just to make the number look better.
+The waves are low in all leads. Muscle that is weak and full of water sends a weaker signal. There is no sign of a fresh heart attack, and this agrees with the ultrasound.
+tip: Look for the QT interval on each of her EKGs. Several medicines against nausea and some antibiotics make it longer, and a heart that is ill tolerates that badly.
+
+## Do the arteries need a look? | g4=Her heart, 3D
+An <b>MRI</b> can look into the muscle itself. In her it found no scar of a heart attack, and this rules out an old one that nobody noticed.
+But the question stays on the list, because of the radiation. The left breast lies in front of the heart, and its front artery often receives a part of the dose. Over the years the wall of such an artery can thicken, as if she had aged faster there.
+num: 7% | more heart attacks and deaths from narrow arteries, for each gray of radiation that the whole heart received | The gray is the unit for the dose. The women in this study had received 4.9 on average, and today it is usually less | oncoray13
+It begins within the first five years and goes on for at least twenty [oncoray13]. So her cholesterol, her blood pressure and smoking matter more for her than for another woman of 48, and pain in the chest at 60 must make somebody remember the radiation at 47.
+
+? A 54-year-old man has a weak heart after cancer treatment. His heart rate is 108, his blood pressure is 106/70, his lungs crackle, and his hands are warm. A colleague wants to slow the pulse at once with a full dose of a beta blocker. What do you say? | A pulse of 108 | g5@heart:normal=A healthy heart, to compare
++ "First the water has to leave, then we start with a small dose" || Each beat of his brings little blood, and the pulse makes up for it. If you slow it in this state, his heart sends out even less.
+- "Yes, because every fast pulse wears the heart out within days" || Over months a fast pulse does harm. Tonight it is the only thing that keeps his blood moving.
+- "No, he must never receive a beta blocker with such a heart" || Later he needs one very much. It is a question of the right moment and of the dose.
+- "Yes, and together with a liter of saline for his pressure" || His lungs are full of water already. A liter more would end up there.
+
+? A 45-year-old woman has an ejection fraction of 40%. Her left ventricle holds 110 mL when it is full, and her heart beats 90 times a minute. How much blood does it pump in one minute? | One minute | g1@heart:normal=A healthy heart, to compare
++ About 4 liters || 110 × 0.40 is 44 mL with each beat, and 44 × 90 is 3,960 mL.
+- About 10 liters || This would be right if the ventricle emptied itself completely with each beat.
+- About 2 liters || Multiply once more. 44 mL with each of 90 beats is nearly twice as much.
+- About 6 liters || This is the blood that stays behind, 66 mL for each of 90 beats.
+
+# Heart and cancer
+## Two doctors, one table | g5=Her heart, 3D
+Her heart doctor might say: stop everything that harms the heart. Her cancer doctor might say: she needs this antibody to stay alive. Both are right, and if each of them decides alone, she is the one who pays. The US guideline therefore asks for one talk with everybody at the table, including her [hf22].
+What does the antibody give her?
+num: 84 and 75 of 100 | women were alive after ten years, with and without trastuzumab | 4,046 women with this kind of breast cancer. They had all received doxorubicin first, as she had | oncogain14
+What does it cost her at the moment? Her ejection fraction has fallen from 62% to 36%, and she cannot climb a flight of stairs. The label is clear: with a fall of 16 points or more, the antibody is held for at least four weeks [herclab26]. Hers is 26 points.
+So it is paused, not given up. Write down who decides about the next step and on which day. The worst plan is one in which each doctor believes that the other one has taken care of it.
+
+## The repair begins again | heart/brokenladder/7=The antibodies leave
+When no new antibody comes, the old ones leave the cells slowly. HER2 is free again, and the signal to repair returns.
+num: 37 of 38 | people had a stronger heart again after the antibody was stopped | It took a month and a half on average. Most of them also received heart medicines | oncoback05
+In her the picture is mixed, because doxorubicin came first. The cells that are only weak will recover. The cells that are gone stay gone, and the others have to do their work. Nobody can tell from the outside how many there are of each kind. The next two ultrasounds will show it.
+watch: The ultrasound is repeated every four weeks as long as the antibody is on hold [herclab26]. Give her the date before she leaves.
+
+## Medicines that quiet the shouting | heart/brokenladder/8=A shield for the cells
+First she loses the water, with <b>furosemide</b>. Then come the medicines that shield the surviving cells from angiotensin and norepinephrine.
+- <b>Sacubitril with valsartan</b>, 24/26 mg twice a day at the start. It blocks angiotensin and keeps the body's own hormones that release salt and widen the arteries. Her pressure of 104/68 is no obstacle as long as she is not dizzy [entrlab26].
+- <b>Carvedilol</b>, 3.125 mg twice a day with food, shields her from norepinephrine. It is started when her lungs are dry, and the dose is doubled every two weeks, as far as she can take it [coreglab26].
+- <b>Spironolactone</b> and <b>dapagliflozin</b> follow over the next weeks, when her potassium and her kidneys have been checked.
+watch: Check her pressure lying down and standing, and potassium and creatinine one to two weeks after each new medicine. Chemotherapy and poor appetite may have left her with little reserve.
+warn: Sacubitril with valsartan can badly harm an unborn child, and so can trastuzumab. At 48 a pregnancy is rare, but it is possible. Ask, test, and talk about contraception, which is needed until seven months after the last antibody [herclab26].
+
+## Weeks count | g3p=Strain falls first
+Why the hurry, when she has already lived with this for months? Because a door is closing. The cells that are only weak do not wait forever.
+num: 42 of 100 | people with a weak heart after this kind of chemotherapy recovered with treatment | 201 people. The longer it took until the treatment began, the fewer of them recovered, and after more than six months nobody recovered completely | oncotime10
+num: 82 of 100 | recovered fully or in part when they were checked every three months from the start | Almost every weak heart was found within the first year | oncoearly15
+Set the two lines side by side. The medicines were much the same. What was different was how early somebody had looked.
+For her it has been ten months since the last doxorubicin, and nobody knows how long her heart has been weak. This is a reason to begin today, and no reason to take away her hope.
+
+## What goes wrong most often | g8p=The second treatment
+err: The heart medicines are stopped when the ejection fraction is back at 55% | When people with a recovered heart stopped their tablets, 44 of 100 became weak again within six months [tredhf19] | They go on for years. The good number is the work of the tablets
+err: "Take it easy and rest" | A body that lies still loses muscle, and then the stairs are harder with the same heart | A walk every day, as far as she can still talk while walking, and then a program (chapter 5)
+err: She takes ibuprofen for her aching joints | It makes the kidneys keep salt and water, and together with two of her new medicines it can harm them | Acetaminophen in the usual dose, and a call before she buys anything else
+err: The infusion center goes on giving the antibody because nobody has told them | Two clinics have two computers | A call from person to person today, and the pause written on her own medicine list
+
+## Six months later | heart/brokenladder/9=Six months later
+In the simulator you can follow her for half a year.
+table: Measured | On arrival | Antibody paused, first medicines | After six months
+row: Heart rate (HR) | 102 | 78 | 68
+row: Blood pressure | 104/68 | 102/64 | 108/66 mmHg
+row: Central venous pressure (CVP) | 10 | 7 | 6 mmHg
+row: Pressure in front of the left heart (PAOP) | 21 | 14 | 10 mmHg
+row: Oxygen in the returning blood (SvO2) | 58% | 65% | 70%
+row: Ejection fraction (EF) | 36% | not measured again | 52%
+52% is not the 62% that she once had. Ten points are missing, and they are the cells that did not come back. But with 52% a second-grade teacher can run after a child on the playground again.
+The blood pressure is nearly the same in all three columns. It was never the goal.
+
+## May the antibody come back? | g8=Her heart, 3D
+Some months of her treatment are still missing, and now her heart is stronger. Here the papers do not agree, and it is honest to tell her so.
+- <b>The label</b> is strict. The antibody may return if the ejection fraction is normal again within four to eight weeks. If the heart stays weak for longer than eight weeks, it should be stopped for good [herclab26].
+- <b>Experts today</b> go further. With heart medicines and close checks, many women can receive the rest of it [oncostd26]. In one hospital 47 of 51 people finished it although their hearts had become weaker [oncoperm23].
+num: 22 of 25 | people who received the antibody again kept a strong heart | All of them went on with their heart medicines | oncoback05
+num: 27 of 30 | women whose ejection fraction was only 40 to 49% finished their treatment without trouble from the heart | They were seen by a heart doctor the whole time. Three and a half years later it was 52% on average | oncosafe21
+In the simulator her team resumes it, with an ultrasound every three months. It is a decision for her, and not for a computer: how high is the risk that the cancer comes back, and how much does she fear each of the two illnesses?
+
+? A 50-year-old woman receives trastuzumab. At the planned ultrasound her ejection fraction has fallen from 58% to 45%. She feels well and climbs four floors. What fits best today? | No complaints | g2@heart:normal=A healthy heart, to compare
++ Start heart medicines now, and let both teams plan the rest || She has lost 13 points, so her heart needs protection today. Many women in this state can finish the antibody under close watch, and the decision needs both sides.
+- Nothing, because she climbs four floors without any trouble || Complaints come late. This is the moment at which treatment helps the most, and it would be lost.
+- End the antibody for good, because the heart comes first || It raises her chance to be alive in ten years. Nobody gives it up for a fall that often goes back.
+- Check again in six months, because one number can be wrong || A doubtful picture is repeated within days or weeks. In six months her heart could be much weaker.
+
+? A 62-year-old man had a weak heart after doxorubicin. After a year of carvedilol, an ARNI and spironolactone his ejection fraction is 57%. He asks: "I am cured. May I throw the tablets away?" What do you answer? | Cured? | g3@heart:normal=A healthy heart, to compare
++ "Your heart is strong because of them, so please go on" || In a trial 44 of 100 people with a recovered heart became weak again within six months without their tablets. Some of his cells are lost, and the rest need the shield.
+- "Yes, a number above 55 means that the damage is gone" || The lost cells have not come back. The remaining ones do the work, and the tablets make it lighter.
+- "Yes, but stop only one of them in each month" || Slow or fast, the shield would be gone. In the trial the tablets were stopped step by step, and the hearts became weak all the same.
+- "No, because these tablets also keep the cancer away" || They protect the heart only. A wrong reason is soon found out, and then he trusts the right ones no longer.
+
+# The next years
+## Dates for her heart | g5=Her heart, 3D
+A heart like hers is not looked at when somebody happens to think of it. It has a calendar, and she keeps a copy.
+table: When | What | Why
+row: While the antibody is on hold | Ultrasound every four weeks [herclab26] | To see if the repair has begun
+row: While she receives it again | Ultrasound with strain every three months [herclab26] | A new fall is found before she feels it
+row: After the last infusion | Ultrasound every six months for at least two years [herclab26] | Some hearts become weak late
+row: Every visit | Weight, pressure lying and standing, pulse, potassium and creatinine | Her medicines need it
+row: Once now, then each year | Cholesterol and glucose | Arteries in the radiation field age faster
+The same laboratory and the same machine are best, and the last picture should lie beside the new one. Two people can measure 48 and 54% in the same heart on the same day. A fall counts when it is larger than this difference, or when it is seen twice.
+
+## Moving again | g9=Her heart, 3D
+For years people like her were told to rest. Today she is sent to a program, as people are after a heart attack [oncorehab19].
+In a study 104 women trained during and after chemotherapy or lived as usual. After a year the training had not changed the squeeze of the heart at rest, and this was a disappointment. But under load the trained hearts could add much more, and the women could do more with them [oncofit23]. It is as with a car that has lost a part of its engine: a light body and good tires still take it up the hill.
+how: Begin in the program, with a monitor, when her lungs are dry and her pulse is calm ; walk at a pace at which she can talk but not sing ; add five minutes each week until she reaches half an hour on five days ; train the legs twice a week with light weights, because chemotherapy takes muscle too ; stop and call when she has chest pressure, a racing heart or dizziness ; on bad days walk for five minutes instead of none.
+tip: She teaches seven-year-olds. Count the stairs of her school and make them her goal. A goal with a name is reached more often than a number.
+
+## Could it have been prevented? | g1p=What the medicine did
+She will ask this, and she has a right to an honest answer: perhaps, in part. What matters now is the next woman.
+- <b>A plan before the first infusion.</b> High blood pressure, radiation to the left side and two medicines that harm the heart: this made her a patient at high risk from the first day, and she should have had closer checks [oncoesc22].
+- <b>Fewer milligrams.</b> Some women with this cancer can be treated without doxorubicin. The cancer team weighs it in each case.
+- <b>Dexrazoxane</b> catches iron and keeps doxorubicin away from the tool in the heart.
+- <b>A statin</b> has worked in people with lymphoma.
+num: 77 of 100 | cases of heart failure were avoided with dexrazoxane | 16 studies with 3,996 people. In the US its label allows it in breast cancer only after 300 mg for each square meter | oncodexra26
+num: 9 and 22 of 100 | lost much of their squeeze within a year, with atorvastatin and with placebo | 300 people with lymphoma. The number with real heart failure was small and did not clearly differ | oncostatin23
+And one thing costs nothing. When somebody misses a heart ultrasound, the infusion center should call on the same day.
+
+## Two fears at once | g7=Her heart, 3D
+People who have survived a cancer live with the question if it will come back, and now a second illness has been added, caused by the cure itself. Many of them do not say this, because they think that they have to be grateful.
+Ask two questions at each visit: "How often do you think about it?" and "Is there anything that you no longer do because of it?" Poor sleep for weeks, no joy, or staying away from people are reasons to offer her somebody who knows this fear professionally.
+After her last doxorubicin she rang the bell, as people do when the worst is over. Now she has to tell her class that she is ill again, and she may want help to find words for seven-year-olds. Something like this is enough: "The strong medicine made my heart very tired. Now I take another one that helps it."
+
+## A child who was cured | g2@heart:normal=A healthy heart, to compare
+Her story has a larger one behind it. Thousands of adults had cancer as children and received the same red medicine. They were cured, they grew up, and many of them do not know its name.
+Their hearts had few cells to begin with, and the gaps were never filled. Twenty or thirty years later the first load can bring it to light: a pregnancy, a marathon, a severe infection.
+Such people need an ultrasound of the heart for life, more often when the dose was high or when the chest was radiated [oncochild23]. So ask every young adult with a weak heart one more question: "Did you have cancer as a child?" And ask every survivor: "Do you know what you were given, and how much?"
+tip: A letter that lists the medicines, the doses and the radiation fits on one page. It should go home with each patient on the last day of treatment.
+
+? A 29-year-old woman is 10 weeks pregnant and feels well. In passing she mentions that she had leukemia at the age of six. She does not know which medicines she received. What is the best next step? | In passing | g4@heart:normal=A healthy heart, to compare
++ An ultrasound of her heart now, and a search for the old records || Many children with leukemia received a medicine like doxorubicin. Pregnancy makes the heart pump almost half as much again, so it has to be known now how much reserve there is.
+- Nothing special, because she has been healthy for 23 years || A heart with gaps can look healthy for decades. The load of a pregnancy is often the first real test.
+- An ultrasound when she becomes short of breath || In late pregnancy nearly everybody is a little short of breath, and the sign would be missed. And then it is late for a plan.
+- A talk about ending the pregnancy, because the risk is too high || Nobody knows yet whether there is any risk at all. First comes the picture, and then the talk.
+
+? A 47-year-old woman with high blood pressure is going to receive doxorubicin and then trastuzumab. Nobody has thought of her heart yet. What does she need before the first infusion? | Before the first infusion | g5@heart:normal=A healthy heart, to compare
++ An ultrasound with strain, and a calm blood pressure || Without a first picture nobody can say later how much has been lost. And a calm blood pressure is a risk that can be taken away before it starts.
+- An ultrasound as soon as she has complaints || At that time the squeeze has usually fallen by a lot. And there would be no earlier picture to compare it with.
+- All four heart medicines, to be on the safe side || When tablets were given to everybody, they protected only a little. They are chosen for women at high risk, one at a time.
+- A different treatment, because of her blood pressure || High blood pressure alone does not forbid the best treatment. It asks for closer checks.
+
+# Remember
+## When to call | g4=Her heart, 3D
+how: Breathless at rest, pressure in the chest, a faint, or lips that turn blue: call 911 ; one leg that swells, or sudden breathlessness with sharp pain: call 911, because it may be a clot ; 3 pounds more within a day or 5 within a week, or one more pillow: call the heart clinic on the same day ; 100.4 °F (38 °C) or more, or chills after the port was used: call the cancer clinic at once, also at night ; dizzy when standing up, or vomiting so that no tablet stays down: call before the next dose.
+tip: Put both phone numbers on one card, with the names of her heart medicines and with the sentence "Trastuzumab on hold since", followed by the date.
+
+## Tell it in one minute | g6=Her heart, 3D
+"This is a 48-year-old teacher with HER2-positive cancer of the left breast. She received 300 of doxorubicin for each square meter, which ended ten months ago, then radiation on the left, and trastuzumab every three weeks until now.
+Her ejection fraction has fallen from 62 to 36%, and all walls are equally weak. There is no scar on the MRI. She came with 102 a minute, 104/68, 94% oxygen, crackles on both sides and a PAOP of 21.
+Trastuzumab is on hold, and oncology knows about it. She has lost water with furosemide and takes the first dose of sacubitril with valsartan tonight. Carvedilol starts when her lungs are clear, so please listen again at six.
+Do not slow her pulse with anything else, and please no fluid for her pressure. She was high before, so a systolic pressure of 100 is fine as long as she is clear and warm.
+She may ask you if the cancer can come back while the antibody is paused. Please do not guess. The two teams will talk with her tomorrow at ten."
+
+## Seven things to keep | g2=Her heart, 3D
+- Tiredness after chemotherapy gets better with the months. Shortness of breath that grows is the heart until an ultrasound has shown the opposite.
+- Doxorubicin cuts DNA and leaves gaps. What counts is the dose of a whole life.
+- Trastuzumab turns off a repair signal. Most of these hearts recover when it is paused.
+- The two together, with radiation and high blood pressure, harm more than each alone.
+- Strain falls first, the ejection fraction later, and complaints come last.
+- The sooner the heart medicines start, the more comes back, and they stay when the heart is strong again.
+- Nobody stops or restarts a cancer medicine alone. Two teams and the patient decide together.
+
+? A student sums up her story: "The chemo was a mistake, because it ruined her heart." Which answer is best? | In one sentence | g3@heart:normal=A healthy heart, to compare
++ "It saved her life. The mistake was that nobody watched her heart" || Without this treatment fewer women are alive after ten years. The harm can be seen early, and then much of it can be turned back.
+- "That is right, and nobody should receive these medicines any more" || They cure many people who would otherwise die. What has to change is the care around them.
+- "That is wrong, because her heart was already weak before it" || Her ejection fraction was 62% at the start. The fall came with the treatment.
+- "That is right, but her heart will now be weak for life" || In the simulator it reaches 52% within six months. Many hearts recover when the treatment starts early.
+
+## Where to go from here | g3=Her heart, 3D
+You have followed a red medicine into two kinds of cells, and a woman from three pillows back to the playground.
+<a href="/heart/?case=chemo" target="_blank" rel="noopener">Open her in the heart simulator</a>, look at how evenly all the walls move, and give the two treatments one after the other.
+- <a href="case.html?guide=heart:icimyo" target="_blank" rel="noopener">A heart under attack by the immune system</a> shows how a different cancer medicine harms the heart, and much faster.
+- <a href="case.html?guide=heart:peripartum" target="_blank" rel="noopener">A weak heart after twins</a> shows another young woman whose tiredness had a harmless name.
+- <a href="case.html?guide=heart:hfref" target="_blank" rel="noopener">A wide heart that drowns in water</a> explains the four heart medicines one by one.
+
+=== heart:myocarditis | 46
+# A stomach bug?
+@patient
+
+## Ten days and one faint | g0=His heart, 3D
+Read his story once more, and this time look at the days. Fever, a sore throat and diarrhea came ten days ago and went away again, as they do in every dormitory in the fall. Then there was a gap in which he felt almost well. After the gap something new began, and it was not a second stomach bug.
+
+- <b>Two days ago:</b> pain in his chest, short breath, vomiting.
+- <b>Today:</b> he fainted.
+
+This gap is the clue. A virus needs about a week to reach the heart, and the immune system needs another few days to follow it there. So whoever asks only "What is wrong today?" hears vomiting and thinks of his stomach, while the question "Were you ill in the last weeks?" leads to his heart.
+
+num: 1,511 | children's doctors in Japan were asked about wrong first diagnoses that they remember | Fever, belly pain and vomiting were the usual complaints, and "stomach flu" the usual wrong answer. An inflamed heart muscle was one of three illnesses that often ended badly after such a mistake | myodiag25
+
+His illness has a name, <b>myocarditis</b>, an inflammation of the heart muscle. Because it has brought him into shock within days, it is called <b>fulminant</b>, from the Latin word for lightning.
+
+## His numbers | g6p=His strip and numbers
+He is 6 feet tall (183 cm) and weighs 170 pounds (77 kg). His body mass index is 23, and his body surface is 1.98 square meters.
+
+table: Measured | In him | Usual
+row: Heart rate (HR) | 128 | 60 to 100, in a trained swimmer often below 60
+row: Blood pressure | 80/56 mmHg | about 120/80
+row: Mean arterial pressure (MAP) | 64 mmHg | 70 to 100
+row: Breaths in a minute | 28 | 12 to 20
+row: Oxygen saturation (SpO2) | 92% | 95 or more
+row: Central venous pressure (CVP) | 14 mmHg | 2 to 8
+row: Pulmonary artery occlusion pressure (PAOP) | 24 mmHg | 6 to 12
+row: Cardiac index | 1.6 | 2.5 to 4.0
+row: Oxygen left in the returning blood (SvO2) | 46% | 65 to 75
+
+Nobody waits for the last four values. They come from a thin tube in an artery of his lungs, which he received only after his pressure had been treated, and the simulator shows them from the start so that you can see what is going on inside him.
+
+sum: Mean arterial pressure (MAP) | (80 + 2 × 56) ÷ 3 = 64 mmHg | Just below 65, where the organs begin to miss something
+sum: The gap between his two pressures | 80 − 56 = 24 mmHg | In a healthy swimmer it is 40 or more. A small gap means that each beat brings little blood
+
+## Why does his belly hurt? | g5=His heart, 3D
+He vomits, and he may pull a face when you press under his right ribs. Both point to his belly, and both come from his chest.
+
+The blood that leaves the bowel and the liver has to flow back into the right side of his heart. There the pressure is 14 mmHg instead of 2 to 8, so the blood has to wait in front of a door that hardly opens. The liver holds much of it and swells until its tight coat is stretched, which hurts, and its edge comes down 3 cm below the ribs. The wall of the stomach and the bowel swells as well, and a swollen stomach does not want food.
+
+how: Lay your left hand behind his lowest ribs and your right hand flat on the belly, well below them ; Ask him to breathe in, and let the edge of the liver come to your fingers ; Press gently on the liver for about ten seconds and watch the vein on his neck, because it fills higher when the right heart cannot take more blood
+warn: A liver that is too large does not belong to a stomach bug. If you find one in a pale young person who vomits, listen to the heart and write an EKG before anybody hangs a second liter of fluid.
+
+## What you find | g6=His heart;g2=A slice
+Your hands and ears find most of it within two minutes.
+
+find: His skin | Pale, cold and clammy. Press on a fingernail, and the color needs longer than two seconds to return. | The small arteries of the skin are shut, so that the blood that is left goes to the brain and the heart. Warm red skin would speak for an infection of the blood.
+find: A third heart sound | After the usual two you hear a soft third one, like a gallop. | Blood falls into a ventricle that has not emptied, and its soaked wall trembles. In a healthy swimmer this sound can be harmless, but not together with a pulse of 128 and cold hands.
+find: A soft murmur | Under his left nipple, during the squeeze. | The ring that holds the mitral valve no longer tightens, so the two leaflets do not quite meet and a little blood leaks back.
+find: His lungs | Fine crackles at the bottom on both sides. | The pressure behind the left ventricle is twice as high as it should be, and water is pressed into the air sacs.
+find: His liver | Its edge stands 3 cm below the ribs. | The right ventricle is ill as well. A virus does not respect the border between left and right, and this will matter for the choice of a pump.
+
+## What the laboratory says | g1=His heart, 3D
+table: Test | In him | Usual | What it says
+row: Troponin T | 2,400 ng/L | below 14 | Heart muscle cells are torn open, and not only a few
+row: NT-proBNP | 8,200 pg/mL | below 125 | The walls of the heart are stretched
+row: C-reactive protein (CRP) | 96 mg/L | below 5 | Somewhere in the body there is a strong inflammation
+row: Lactate | 5.8 mmol/L | below 2 | His organs receive too little oxygen
+row: Creatinine | 1.5 mg/dL | 0.7 to 1.3 | His kidneys already make less urine
+row: AST | 340 U/L | below 40 | Liver cells suffer, and heart muscle cells leak the same enzyme
+row: Virus test | Coxsackievirus B | none | The likely culprit, found by its genes
+
+Such a virus is a strong hint and not yet a proof, because many students carry it without any harm. What proves the illness is the muscle itself, in a picture or under the microscope.
+
+? A 20-year-old woman had a cold twelve days ago. Since yesterday she has vomited four times and is short of breath on the stairs. Her pulse is 124, her pressure 94/72 mmHg, and her hands are cold. What should happen first? | Thinking of the heart | g1@heart:normal=A healthy heart, to compare
++ An EKG, a troponin and an ultrasound of her heart || A cold that is over, then vomiting, short breath, a fast pulse and a small gap between the two pressures fit a heart that is failing. These three tests are quick, and all of them can be done where she lies.
+- Two liters of fluid and a medicine against vomiting || This treats her stomach. Her cold hands and her short breath on the stairs are not explained by lost fluid after four times of vomiting, and a weak heart can drown in two liters.
+- A stool test, and home with a sheet of advice || The stool test takes days. She has signs that her circulation is already close to its limit, and somebody like this should not go home.
+- A scan of her belly with dye to look for appendicitis || The belly deserves a look, but it does not explain why she cannot climb stairs. The dye and the time in the scanner could also harm her while the real cause is missed.
+
+? A 22-year-old runner has a third heart sound. He feels well, his pulse is 52, his pressure 118/70 mmHg, and he ran ten miles yesterday. His roommate, who studies medicine, is worried. What do you tell them? | A third heart sound | g2@heart:normal=A healthy heart, to compare
++ In a young athlete without complaints this sound is usually harmless || A large and healthy ventricle fills fast, and the blood can make its wall sound. The same sound is a warning only in the company of other signs, such as a fast pulse, cold skin or short breath.
+- He probably has an early inflammation of his heart muscle and needs a troponin || Nothing in his story points to it. There was no infection, and he has no pain, no short breath and no drop in what he can do.
+- He must not run until he has had a biopsy || A biopsy takes pieces out of the heart. Nobody does this for a single sound in a healthy man whose other signs are all normal.
+- It proves that one of his valves leaks, so he should have an operation soon || A leaking valve makes a murmur, a long rushing noise while blood flows back. A third sound is short and comes when the ventricle fills.
+
+# A virus moves in
+## From the bowel into the blood | heart/virusheart/0=From the bowel to the blood
+The virus is called <b>coxsackievirus B</b>. It belongs to the enteroviruses, which means bowel viruses, and the virus of polio is a cousin. It is one of the most common visitors in a dormitory.
+
+It travels on hands, on door handles and in the spray of a cough. In the throat and the bowel it finds its first cells and multiplies, which gives him the sore throat and the diarrhea. From there a part of the new viruses enters the blood and reaches every organ.
+
+num: 10 to 15 million | infections with such viruses happen in the United States each year, most of them in summer and fall | Most people notice nothing or have a cold. In the years around twenty the immune system wins almost every time | enterocdc26
+num: 16 of 100,000 | young people between 15 and 39 have an inflamed heart muscle in a year, all causes counted | It is an estimate for the whole world. Young men are affected more often than young women | myoyoung25
+
+So nobody did anything wrong. He met a common virus and had rare bad luck.
+
+## A lock on the heart cell | heart/virusheart/1=The lock between two cells
+Why the heart, of all organs? A virus can only enter a cell that carries the right lock on its surface. The lock for this virus is a protein that the cell needs for something else: it helps to glue two neighbors together. It is called the <b>coxsackievirus and adenovirus receptor</b>, and heart muscle cells carry a lot of it [myolock08].
+
+It sits where one muscle cell ends and the next begins. In this joint the cells pass on force and electricity with each beat. The virus docks exactly there, the cell swallows it, and its shell opens. What slips out is a single strand of RNA, a building plan with only a few instructions: copy me, pack the copies, break out.
+
+why: The place explains two parts of his illness. Force is lost at the joints, so the squeeze becomes weak, and electricity is passed on badly there, so runs of fast beats can begin.
+
+## The cell becomes a factory | heart/virusheart/2=The copy factory
+Within hours the muscle cell works for the virus. One of the first tools that are built from the plan is a pair of scissors, an enzyme with the name <b>protease 2A</b>. It cuts the cell's own machines, so that they build nothing but virus.
+
+It also cuts <b>dystrophin</b>. This long protein lies under the skin of the cell and ties the pulling fibers to the outside, like the ropes of a tent. In experiments with cells and with mice the virus destroyed it during the infection [myodys99]. Boys with Duchenne muscular dystrophy are born without the same protein, and their hearts grow weak as well.
+
+Without the ropes the thin skin of the cell tears when the heart squeezes. Calcium rushes in, <b>troponin</b> leaks out, and thousands of new viruses leave for the neighbors. This is what the 2,400 in his blood means.
+
+## Help arrives and does harm | heart/virusheart/3=White cells push in
+After about a week the immune system knows its enemy. White blood cells, above all <b>lymphocytes</b> and <b>macrophages</b>, leave the small vessels and push between the muscle fibers. They look for cells that show pieces of the virus and order them to die, because a dead cell builds no more virus.
+
+In the throat this is a good plan, since new cells grow within days. In the heart it costs more than it gives. Heart muscle cells are hardly ever replaced, each order to die leaves a gap, and the messengers of the white blood cells also make the healthy neighbors tired.
+
+So two illnesses follow each other: first the virus, and then the answer to it. On the day of his faint the second one is at its height, while there may be little virus left. This is why no medicine against the virus can simply turn him around.
+
+photo: heart/img/myocarditis.jpg | The same illness in another person, under the microscope. Small dark lymphocytes have pushed between the red muscle fibers, and the cells beside them are dying | Wikimedia Commons | https://commons.wikimedia.org/wiki/File:Histopathology_of_lymphocytic_myocarditis_with_myocyte_necrosis,_annotated.jpg
+
+## The wall fills with water | heart/virusheart/4=Water between the fibers
+Inflamed vessels leak. You know it from a sprained ankle, which becomes thick, warm and stiff. The same happens in the wall of his heart. Water fills the space between the fibers, and within days the wall becomes thicker, although there is less working muscle in it than before.
+
+Around a swollen ankle the skin can give way. The heart swells inward as well, and it sits in a tight sac, so its chambers stay small. This is the picture of a storm that came fast: <b>thick walls, a chamber that is not wide, and hardly any movement</b>. A heart that has been weak for months looks different, because it has had time to stretch.
+
+The good news is hidden in the same picture. Water can leave again, and a tired cell can recover. Only the dead ones are lost, and nobody knows on the first day how many they are.
+
+>> Put his two weeks in order, from the bowel to the heart. | The course of his illness | g3@heart:normal=A healthy heart, to compare
+
+## Was it the swimming? | g3=His heart, 3D
+Suppose his mother asks whether he went back to training too early, or whether a tablet for the sore throat was a mistake. Nobody can answer this for him. But there are experiments that are worth knowing.
+
+num: 20 to 40 of 100 | mice died when they had to swim an hour every day with this virus in the heart | Of infected mice that rested, 0 to 10 of 100 died. There was more virus in the hearts of the swimmers, and more muscle was lost | myoswim89
+num: 3.1 and 2.1 | points of damage in the hearts of infected mice, with ibuprofen and without it | The scale ends at 4. The mice had received it from the first day | myoibu85
+
+A mouse is not a student, and no one may test this in people. The rule that follows is still a good one, because it costs nothing: <b>no training with a fever, and none for some days after it</b>. For aches during an infection acetaminophen is the more careful choice.
+
+tip: Say it without blame. Thousands of students train too early each winter, and nothing happens to them. He did not cause this.
+
+? A 21-year-old man has an inflamed heart muscle after an infection with coxsackievirus. His sister asks: "There must be an antibiotic for this. Why does he not get one?" What is the best answer? | The cause | g4@heart:normal=A healthy heart, to compare
++ Antibiotics act on bacteria, and this is a virus that uses his own cells as a factory || An antibiotic attacks parts that only bacteria have, such as their wall. A virus has none of them, because it borrows everything from the cell in which it lives.
+- He is still too weak for antibiotics, so they will be given to him as soon as he is better || Weak people receive antibiotics every day when bacteria make them ill. Waiting for a better day would not make the medicine fit the cause.
+- The antibiotic is already in the infusion, but nobody has told her yet || This would only calm her for an hour. It is not true, and she will trust the team less when she finds out.
+- Antibiotics cannot reach the heart muscle, because it has no vessels of its own || They can. The heart muscle has a dense net of vessels, and an infection of a heart valve by bacteria is treated for weeks with antibiotics through a vein.
+
+? Two patients have weak hearts. In a 24-year-old woman the squeeze became weak within six days. In a 50-year-old man it has been weak for three years. Whose ultrasound shows thick walls and a chamber of normal width? | Fast or slow | g5@heart:normal=A healthy heart, to compare
++ The woman's, because her wall is swollen and had no time to stretch || In a few days water can make a wall thick. A chamber needs weeks to months of high pressure before it becomes wide.
+- The man's, because muscle that works hard for years becomes thick || This happens when the pressure is high or a valve is narrow. In a muscle that has simply been weak for years the wall usually becomes thin, and the chamber becomes wide.
+- Both, because weak hearts look alike on an ultrasound || They all move badly. But width and thickness tell how long the problem has lasted, and here the times are very different.
+- Neither, because an ultrasound cannot measure the thickness of a wall || It can, to the millimeter, and it takes a few seconds. This is one of the first things that are measured.
+
+# A swollen heart
+## Twenty-five milliliters | heart/virusheart/5=His heart on arrival
+His left ventricle holds 137 mL of blood when it is full. Of this it sends out 25 mL, which are less than two tablespoons. The rest stays behind and meets the blood that comes in with the next beat.
+
+sum: Blood in one minute | 1.6 × 1.98 = 3.2 liters | At rest he needs about 5 to 8 liters
+sum: Blood with one beat | 3,200 mL ÷ 128 = 25 mL | In health about 80 mL
+sum: Ejection fraction (EF) | 25 ÷ 137 = 18% | Usual: 55 to 70%
+sum: And with the calm pulse of a swimmer? | 25 × 60 = 1.5 liters | Nobody can live with this for long
+
+The last line is the most important one. He lives because his heart beats 128 times a minute. The fast pulse is not his illness, it is his life belt.
+
+Look also at how his heart moves. In a heart attack one part stands still, namely the part behind the closed artery. In him every wall moves a little and none moves well, because a virus does not follow the map of the arteries.
+
+## Young arteries fight well | heart/virusheart/6=Arteries hold on
+Why could he walk to class yesterday with such a heart? His body hid the problem.
+
+When too little blood leaves the heart, nerves and hormones tighten the small arteries. In a man of 75 they are stiff and answer slowly. At 19 they are as elastic as new rubber, so they shut down skin, bowel and kidneys, and the pressure in the large arteries stays up. You see pale hands, and a pressure that looks almost normal.
+
+sum: Resistance of his arteries | (64 − 14) ÷ 3.2 × 80 = 1,250 | Usual: 800 to 1,200. At his age it was probably much higher yesterday. Now it begins to give way
+sum: Oxygen that his organs take out | (92 − 46) ÷ 92 = 50% | Twice the usual quarter. They take what they can get, and there is no more reserve
+
+Then comes an hour in which the arteries are exhausted, and the pressure falls from 100 to 80 and from 80 to 60 within a short time. In an old patient the curve goes down like a ramp. In a young one it is a table with an edge.
+
+warn: A young patient whose hands are cold is in shock, whatever the cuff says. Do not wait for a low pressure.
+
+## His 12 leads | x:leads/myocarditis-II-V4-st=His 12 leads
+table: What you see | In which leads | What it means
+row: The line behind the QRS complex (ST segment) is raised | In II, orange, and in V4, violet, and in most of the others | The outer layer of the muscle is inflamed almost everywhere
+row: It is pressed down in one lead | aVR | This lead looks at the heart from the opposite side, so it shows the mirror image
+row: The waves of the squeeze (QRS) are small | In all leads on the left side of the sheet | Water in the wall lets less electricity reach the skin
+row: The QRS is narrow | In all leads | The cables inside the heart still work
+
+A closed artery lifts the line in neighboring leads and presses it down in the opposite ones. In him it is raised in leads that belong to all three arteries at once.
+
+num: 5 | signs belong to the fulminant form: runs of fast beats from the ventricles, a block between atria and ventricles, a fast pulse, small waves, and a QRS of 120 ms or more | EKGs of 274 people with myocarditis were compared. He has three of the five | myoekg20
+num: 43 and 16 of 100 | died or needed a new heart, with a wide QRS and with a narrow one | 186 people with suspected myocarditis were followed for about five years | myowide11
+
+So write a new EKG every few hours and measure this one number. A QRS that was narrow in the morning and is wide in the evening means that the fire has reached the cables.
+
+## Is an artery closed? | g1=His heart, 3D
+Chest pain, a raised ST segment and a troponin of 2,400: on paper this is a heart attack. At 19 it is unlikely, but it is possible. There are people who were born with an artery in the wrong place, and the inner layer of an artery can tear at any age. Cocaine closes arteries as well.
+
+So he goes to the catheter room, because an open question here can cost his life. The result: <b>all coronary arteries are open and smooth</b>. It takes half an hour, and the same access in his groin will soon be needed for something else.
+
+The ultrasound is done before that, at his bed. It shows walls that are thick and bright, a chamber that is not wide, a weak squeeze on all sides, and only a trace of fluid in the sac around the heart.
+
+why: Nobody had to choose between "heart attack" and "virus" in the emergency room. A team that treats the more dangerous possibility first and then looks again has done it right.
+
+## One crumb of muscle | c:ijpace/3=The same way in (example)
+The pictures show that his heart is inflamed. They do not show by what. Three different armies can march into the muscle, and they look the same on the ultrasound, so a doctor takes a few crumbs of it, which is called an <b>endomyocardial biopsy</b>. Through a vein of the neck or the groin a thin wire with two tiny spoons at its end is led into the right ventricle, where it nips off pieces as large as a pinhead. He feels pressure and perhaps an extra beat.
+
+table: What the microscope shows | Who has it | What changes
+row: Lymphocytes | Most people after a virus | Hold the circulation, and the muscle can recover
+row: Giant cells | Often adults around forty, some with another immune disease | Strong medicines against the immune system at once. People lived about 12 months with them and 3 months without [myogiant97]
+row: Eosinophils | People with an allergy, a new medicine or a blood disease | Stop the medicine, and give steroids
+
+num: 0.12 of 100 | of these procedures led to a serious problem such as blood in the sac around the heart | 3,048 biopsies in one experienced hospital. Nobody died. In a very sick heart or in untrained hands the risk is higher | myobiop08
+
+Most people with a mild inflammation never need it. He does, because he is in shock within days, and because the answer could change his treatment tonight [myoacc24]. In him the microscope shows <b>lymphocytes</b>.
+
+## Later, the magnet | g4=His heart, 3D
+The best picture of an inflamed heart comes from a magnet, in an <b>MRI</b> scan. It can show water and dead muscle without a knife. He cannot have it today, because he would have to lie flat and alone in a tube for the better part of an hour, and a pump made of metal may not go in with him.
+
+So it waits until he is stable. Then the doctors look for two things, and both together make the diagnosis almost certain [myolake18]:
+
+- <b>Water in the wall.</b> In one kind of picture, called T2, wet muscle is bright.
+- <b>Injured muscle.</b> A dye leaks into places where cells have died, and minutes later they still glow. On a report this is called late gadolinium enhancement.
+
+After a closed artery the inner layer glows, because it is the last to receive blood. After a virus it is often the outer layer of the side wall, where no artery can explain it.
+
+@alike A young person in shock: what else? | g2=The four chambers
+dx: ! Heart attack from a closed artery | The ST segment is raised only in the leads of one artery, and one wall stands still | Opening the artery saves muscle within minutes, so this comes first
+dx: ! Septic shock from bacteria | Warm red skin at first, a wide gap between the two pressures, a fever now | Needs antibiotics within the hour, and more fluid than a weak heart can take
+dx: ! Giant-cell myocarditis | The same shock, often with a block between atria and ventricles, and no answer to the usual care | Only the microscope can tell, and only strong immune medicines help
+dx: Stomach bug with lost fluid | Flat neck veins, clear lungs, a small liver, and a pulse that falls with the first liter | Common and harmless, and therefore the most frequent mistake
+dx: Inflamed sac around the heart (pericarditis) | Pain that eases when sitting up, a scratching sound, and a strong squeeze | The muscle still works, so there is no shock unless fluid presses on the heart
+dx: Heart damage after cocaine or another stimulant | Very high pressure at first, wide pupils, a story from last night | Changes which medicines are safe
+settle: An ultrasound shows in two minutes whether the heart is the problem. Open arteries then rule out the closed one, and the microscope names the kind of inflammation.
+trap: A positive virus test ends the search too early. Viruses are common, and a second illness can hide behind one.
+
+? A 41-year-old woman has been in shock from an inflamed heart for two days. Now her pulse falls to 38, because nothing passes from the atria to the ventricles. Her virus tests are negative. Which step can change her treatment the most? | The kind of inflammation | g1@heart:normal=A healthy heart, to compare
++ A biopsy of the heart muscle, today || Shock, a complete block and no virus at her age raise the suspicion of giant cells. This kind hardly ever heals by itself, and it needs strong medicines against the immune system as soon as it is seen.
+- An MRI of the heart, as soon as a place is free || The magnet shows water and injured muscle, which she surely has. It cannot tell which cells caused them, and she is too unstable for the tube.
+- A second and wider search for viruses in her blood || Even a positive result would leave the question open, since many people carry viruses. And while the laboratory works, her heart is being destroyed.
+- Waiting for a week, because most inflamed hearts recover || This is true for mild forms after a virus. A heart that loses its signal and its force within two days does not give her a week.
+
+? A 23-year-old man has chest pain and a raised ST segment in II, III, aVF, V4, V5 and V6. He had a fever a week ago. A student says: "It is surely the virus, so we can skip the angiogram." What is the best answer? | Reading the EKG | x:leads/normal-II-V5=Twelve healthy leads, to compare
++ "Probably, but a closed artery costs muscle with every minute. We look" || The story fits an inflammation. But one artery can supply the lower and the side wall together, and nobody can tell this apart with certainty from the paper.
+- "Right. Nobody has a heart attack at 23" || It is rare and it happens, through a tear in the artery, an artery that was born in the wrong place, or cocaine. Rare is not the same as never.
+- "Right, because in a heart attack the ST segment always goes down and never up" || It is the other way round. When an artery is completely closed, the ST segment rises in the leads that look at the damaged wall.
+- "We wait for the second troponin tonight and then decide in the morning" || The troponin is high in both illnesses, so the second value would not answer the question, and the night would be lost.
+
+# Buying time
+## The right house | g7=His heart, 3D
+Nothing that exists today stops this virus or repairs his muscle overnight. What can be done is to keep his brain, his liver and his kidneys alive until the swelling goes down. This needs a hospital that has pumps, heart surgeons and a team for transplants, and it needs him to arrive there before his organs fail.
+
+American experts ask for a <b>low threshold</b>: call such a center as soon as the squeeze is very weak, the pressure is low, or dangerous rhythms appear, and not only when everything else has failed [myoacc24]. An hour on the phone early in the day is worth more than a helicopter at night.
+
+how: Call the center while the first ultrasound is still on the screen ; Say his age, the days since the infection, pulse, pressure, lactate and how well the heart squeezes ; Ask who will put in a pump if he becomes worse before he leaves ; Stick the shock pads on his chest before the trip, and leave them there
+
+## What could harm him now | g3=His heart, 3D
+Well-meant help is dangerous here. Each line of this table stands in a textbook as the treatment of something that he seems to have.
+
+table: The idea | Where it comes from | What it does to him
+row: Metoprolol or diltiazem for a pulse of 128 | Used for a pulse that races by itself | Takes away the one thing that keeps his blood moving [myoaha20]
+row: Two liters of fluid for a pressure of 80 | Right in lost blood and in many infections | His ventricle is overfilled already, and the water goes to his lungs
+row: Ibuprofen for the chest pain | Right for an inflamed sac around the heart | Holds back salt and water and hurts the kidneys. It should be avoided when the heart is failing [myoacc24]
+row: A large dose of a sleeping medicine before a breathing tube | Usual in a healthy patient | Opens his vessels all at once, and the heart can stop
+row: Lying flat for a long scan | A picture is always welcome | Water rises in his lungs while nobody stands beside him
+
+err: To slow his pulse "because the heart needs rest" | It sounds kind. With 25 mL in a beat and a pulse of 80 only 2 liters a minute would be left | Ask why it is fast, and help the pump. When each beat grows, the pulse comes down by itself
+err: To be calmed by the sentence "He is still talking to me" | The brain is served last of all, so he talks until shortly before the end | Look at his hands, his urine and the lactate, which fell silent hours ago
+
+## A little push, not a whip | x:mol/b1ar-3~dobutamine=Dobutamine at work
+Two infusions help him for the first hours. <b>Norepinephrine</b> holds the arteries tight, so that enough pressure is left for the brain and for the heart's own vessels. <b>Dobutamine</b> makes the cells that still live squeeze harder.
+
+sum: A low start with dobutamine | 2.5 × 77 = about 190 micrograms in a minute | The usual range reaches much higher. In an inflamed muscle as little as possible is used
+num: 5 of 100 | people had more extra beats while dobutamine was running | His muscle already fires by itself, so watch the monitor and not only the pressure | dobulab25
+
+The push has a price. Each cell that squeezes harder burns more oxygen, and these cells are ill. So both infusions are a bridge of a few hours to something that works without burning his muscle. If the lactate has not fallen after two or three hours, the next step is due.
+
+## Runs of fast beats | x:ekg/nsvt-heart=A short run from the ventricle
+On the monitor three to ten wide, fast beats appear in a row and stop again. They come from the joints between his cells, where the virus entered, because there the electricity stumbles. In such a run his heart sends out almost nothing, and one of them may not stop by itself.
+
+- <b>Look for what makes it worse.</b> Potassium above 4.0 and magnesium above 2.0 calm the cells, and less dobutamine does so as well.
+- <b>Amiodarone</b> is the medicine that weak hearts tolerate best. It slows the electricity, but it also opens the vessels, so it runs in slowly.
+- <b>A shock</b> comes at once if a run does not stop and his pulse is gone.
+
+sum: The first dose of amiodarone | 150 mg in 10 minutes | Then 1 mg in a minute for six hours, which is another 360 mg [amiolab25]
+watch: Two things can look like the end of the runs and are worse: the beats become wide all the time, or the pulse suddenly drops to 40. Both mean that the inflammation has reached the cables of the heart.
+
+## The pump does the work | heart/virusheart/7=The pump takes over
+Through the artery in his groin a thin pump is pushed up into the left ventricle. Its front end sucks blood out of the chamber, and its back end gives it to the aorta. It is called an <b>Impella</b>, and it turns so fast that the blood flows without a beat of its own.
+
+In him it does two things at once. It supplies his organs, and it lets his muscle rest. An inflamed wall that is stretched with each beat heals badly. A chamber that is kept empty is not stretched, and small studies with pieces of heart muscle suggest that the inflammation itself calms down [myorelief19].
+
+table: Measured | On arrival | With the pump
+row: Heart rate (HR) | 128 | 104
+row: Blood pressure | 80/56 mmHg | 96/62 mmHg
+row: Mean arterial pressure (MAP) | 64 mmHg | 73 mmHg
+row: Pulmonary artery occlusion pressure (PAOP) | 24 mmHg | 16 mmHg
+row: Blood in one minute | 3.2 liters | 4.8 liters
+row: Oxygen left in the returning blood (SvO2) | 46% | 62%
+
+Nobody has slowed his pulse. It fell because every organ receives more now. A larger model of this pump is put in through the artery below the collarbone, and with it people can sit, eat and walk for weeks [myorelief19].
+
+## And if the right side fails? | c:ecmo/5=Blood leaves and returns
+The pump on the left can only send on what the right heart brings. In a heart attack of the front wall the right side is usually healthy. A virus hits both.
+
+sum: How strong is his right side? | (40 − 24) ÷ 14 = 1.1 | The pressure that it builds, divided by the pressure in front of it. Below about 1.0 it is too weak for a pump on the left alone
+
+He stands right at the border. If the pump on the left reports that it runs dry while his neck veins stay full, the right heart has given up. Then <b>venoarterial ECMO</b> takes blood from a large vein, adds oxygen and pushes it back into an artery, past the whole heart. It is also the fastest way to help somebody whose heart has just stopped.
+
+num: 42 of 100 | people with shock from the heart left the hospital alive after this machine | 3,846 people. Those with an inflamed heart muscle did better than most others | myosave15
+
+## Should he receive steroids? | x:mol/gr-3~night=A steroid in its pocket
+If his own immune system does the damage, why not silence it? The idea is good, and it has been tested more than once.
+
+num: 10 and 7 points | the ejection fraction rose with medicines against the immune system and without them | 111 people drew lots, and the difference can be chance. Just as many died in both groups | myotrial95
+num: 719 people | took part in eight trials of steroids for myocarditis after a virus | They did not live longer. Their hearts squeezed a little better, but the trials were small and weak | myococh13
+
+In him the rule is therefore: <b>not as a routine after a virus, but at once for giant cells and eosinophils</b>. And because nobody knows on the first night which kind he has, many teams give one dose of 1 gram of methylprednisolone before the biopsy when they suspect one of these. It does not spoil the result [myoaha20].
+
+## Will he live? | g4@heart:normal=A healthy heart, to compare
+Every family asks this question, and the papers give very different answers.
+
+num: 93 of 100 | were alive with their own heart eleven years after a fulminant myocarditis | From one hospital, and only 15 people | myolong00
+num: 28 of 100 | had died or needed a new heart after 60 days | 165 people from many countries. With lymphocytes under the microscope it was 20 of 100 | myoreg19
+num: 36 of 100 | had died after a year, among those who needed a pump or an ECMO machine as he does | Almost 300 people, and half of them were older than 39. It was worse when help came only after the heart had stopped | myopump26
+
+How can all of them be true? The first group was tiny, and only people who had received a biopsy were counted. The other two are newer and much larger, and they also hold people with giant cells. So the honest answer is: "He is in great danger this week. Two out of three people like him survive it, and many of them get a good heart back. We will know more in a few days."
+
+tip: Give them one thing to look at each day, for example the size of his own pulse wave on the monitor. When it grows while the pump runs at the same speed, his heart is coming back.
+
+? A 17-year-old girl with an inflamed heart has a pulse of 134 and a pressure of 84/60 mmHg. Her hands are cold. A tired resident orders 5 mg of metoprolol through the vein "to give the heart a rest". You stand beside the bed. What do you say? | A fast pulse | g2@heart:normal=A healthy heart, to compare
++ "Please stop. Each beat is tiny, and her pulse is what keeps her alive" || When a heart cannot make its beats larger, only their number is left. A medicine that slows and weakens it can bring the circulation to an end within minutes.
+- "Could we give half of the dose first and then see?" || Half a dose of the wrong medicine is still the wrong medicine. Once it is in the vein, nobody can take it back.
+- "Good idea, but she should have two liters of fluid before it" || The fluid would not protect her. It adds water to lungs that already have to hold what the weak ventricle does not move on.
+- "I would rather use diltiazem, because it does not act on the lungs" || Diltiazem also weakens the squeeze and opens the arteries. For a failing heart it is at least as dangerous.
+
+? A 26-year-old man with myocarditis has a pump in his left ventricle. Since an hour it reports "suction" again and again. His pressure is 78/58 mmHg, his lungs are clear, and his central venous pressure (CVP) has climbed from 11 to 19 mmHg. What is the most likely reason? | The pump runs dry | g3@heart:normal=A healthy heart, to compare
++ His right ventricle has become too weak to fill the left one || Blood piles up in front of the right heart, as the climbing number shows, and behind it nothing arrives. The pump on the left then sucks at an empty chamber.
+- He has lost too much fluid and needs two liters through a vein || With lost fluid the pressure in front of the right heart would be low. His has nearly doubled.
+- The pump is turned too low and should run two or three steps faster || A faster pump would suck even harder at a chamber that is already empty, and the walls would close around it.
+- Water has collected in his lungs again || His lungs are clear. Water there would mean that too much blood stands behind the left heart, and here it is too little.
+
+# Back in the pool?
+## The water leaves the wall | heart/virusheart/8=The water drains
+On the fifth or sixth day something changes that no medicine has done. The white blood cells have found fewer and fewer cells with virus in them, they stop calling for more, and most of them die or wander off. The vessels become tight again, and the water drains through the lymph vessels of his heart.
+
+On the ultrasound the wall becomes thinner from day to day, which is a good sign here. On the monitor the small waves grow. And for the first time his own pulse wave rises above the steady flow of the pump, because the cells that were only stunned begin to pull again.
+
+Where cells have died, scar tissue fills the gaps. In him this is a thin line in the outer layer of the side wall. It holds the wall together, but it does not pull, and it does not conduct electricity as well as muscle does.
+
+## Ten days later | heart/virusheart/9=Ten days later
+Nobody pulls out a pump on a good morning and hopes for the best. Its speed is turned down in steps, and at each step the team waits and looks at the ultrasound, the pressure and the urine. If his own heart holds everything at the lowest step, the pump may leave.
+
+table: Measured | On arrival | With the pump | Ten days later
+row: Heart rate (HR) | 128 | 104 | 76
+row: Blood pressure, mmHg | 80/56 | 96/62 | 112/68
+row: Central venous pressure (CVP), mmHg | 14 | 10 | 5
+row: Blood in one minute, liters | 3.2 | 4.8 | 5.9
+row: Ejection fraction (EF) | 18% | supported | 55%
+
+sum: Blood with one beat | 5,900 ÷ 76 = 78 mL | It was 25. His chamber is almost as large as before, it only empties again
+num: 15 of 100 | people who came in shock, with dangerous rhythms or with a weak squeeze still had an ejection fraction below 50% half a year later | It was 1 of 100 when the illness had begun mildly | myolomb18
+
+Fifty-five percent is a normal number. It is not yet a healthy heart, and the next pages explain the difference.
+
+## What the scar tells | g8=His heart, 3D
+Before he goes home, he may now lie in the magnet. The dye still glows in the side wall. But early on nobody can say whether this is a scar or only muscle that is soaked and injured. So the same picture is taken again after about six months, as American experts advise for everybody who was as ill as he was [myoacc24].
+
+num: 11 of 100 | had neither water nor a glowing spot in the second scan | 187 people were scanned twice, six months apart. In 73 of 100 the spot stayed while the water was gone, so it was a scar. In 16 of 100 there was still water | myoscar19
+num: 2.7 | are the odds of a later problem when the spot lies in the middle of the front septum, compared with other places | 374 people whose squeeze had stayed normal. His spot lies in the side wall, which is the friendlier place | myoscar17
+
+So a small scar does not make him an invalid. It is a reason to come to every appointment.
+
+## A vest that watches? | x:ekg/nsvt-pulse=A short run and the pulse
+In the first week he had runs of fast beats. They have stopped, but while the last of the inflammation burns out, they could come back. Should he carry a device under his skin for the rest of his life, for an illness that may be gone in half a year? Usually not. A device that is put in belongs to people whose danger stays.
+
+For the months between there is a <b>wearable defibrillator</b>, a vest with flat electrodes and a battery at the belt. It watches every beat. If a deadly rhythm begins, it sounds an alarm, and if he does not press a button, it gives a shock.
+
+num: 2 of 100 | people with an inflamed heart received a shock from the vest that they needed | 1,049 people. Without the vest some of them would have died, and 98 of 100 wore it without needing it | myovest26
+
+So it is offered and not ordered. It makes most sense when the squeeze is still weak or the runs have not stopped. His ejection fraction is 55%, and his monitor has been quiet for days, so he may well go home without it.
+
+## Months on dry land | g2=The four chambers
+For a swimmer this is the hardest page. An inflamed heart that is driven hard can slip into a deadly rhythm, even when its owner feels strong, and feeling strong is exactly what happens after three weeks.
+
+How long? The experts do not agree, and he has a right to know it.
+
+table: Who says it | What they say
+row: American College of Cardiology, 2024 | After a severe form no hard exercise for 3 to 6 months, and tests before the return [myoacc24]
+row: American Heart Association with the College, 2025 | No fixed number of months. What counts is that symptoms, blood tests, squeeze and rhythm are back to normal [sports25]
+row: European guideline, 2025 | At least one month of rest for everybody, and a new MRI within half a year [myosport26]
+
+He was in shock and had runs of fast beats, so the careful way fits him better: no training for at least three months, and the whole set of tests after that.
+
+how: Walk every day from the first week, slowly enough to sing ; After three to six months have blood tests, an ultrasound, an exercise test and a monitor for at least 24 hours ; If all are quiet, begin in the water with a friend and a lifeguard beside you, at half of the old distance ; Add a little every week, and stop on a day with a flutter, a pressure in the chest or a fever
+
+why: The place of the tests is after the rest and not before it. A calm monitor in the second week says nothing about a hard race in the third.
+
+## Is there a weak gene behind it? | g5=His heart, 3D
+Millions of people catch such a virus, and very few become as ill as he did. In some of them the heart was vulnerable from birth, because one of the proteins that hold the muscle together is built badly. The virus then tears down a wall that had cracks before.
+
+num: 8 of 100 | people with an acute myocarditis carry a gene change that also causes a weak heart without any virus | In healthy people it is fewer than 1 in 100 | myogene22
+num: 11 and 3 of 100 | had died after five years, with such a change and without it | The groups were small, and the difference can be chance | myogene22
+
+His family history is clean, so nobody has to hurry. But a blood test for these genes is worth offering to him, because of the severe course. If a change is found, his parents, brothers and sisters can be examined while they are still well.
+
+## Tablets for a healing heart | x:mol/at1r-2~swimmer=Valsartan at its lock
+As soon as his pressure allows it, he receives small doses of the medicines that protect weak hearts. <b>Carvedilol</b> or metoprolol succinate, which were poison on the first day, are right now, because his heart can make larger beats again and no longer lives on speed. <b>Sacubitril with valsartan</b> or an ACE inhibitor lowers the resistance and slows down the growth of scars.
+
+For how long? Nobody has tested it for his illness. What we have is a warning from a related one.
+
+num: 44 of 100 | people became weak again within six months when they stopped their heart tablets after a full recovery | 51 people whose weak heart of another kind had recovered | tredhf19
+
+So he does not stop on his own when he feels well. The decision belongs to the visit after the second MRI.
+
+err: To take ibuprofen for a headache in these months | It sits in every dormitory drawer. It holds back salt and water and works against his new tablets | Acetaminophen, up to 3 grams a day, is the better choice for him
+
+## Back to the dorm | g6=His heart, 3D
+Suppose his roommate asks whether it is catching. The honest answer has two halves. The virus is, and the illness of the heart is practically not. He may still pass the virus on for several weeks, and most of the people who catch it will have a cold or nothing at all.
+
+- <b>Hands</b> with soap for 20 seconds after the bathroom and before eating, his own cup and towel, and a wipe over the door handles [enterocdc26].
+- <b>Nobody on the team needs a tablet or a heart scan.</b> But a teammate with a fever stays out of the water, and one with chest pain or a faint after an infection goes to the emergency room.
+- <b>There is no vaccine</b> against this virus.
+
+Then there is the part that nobody sees. A young man who was close to death, and who was always "the swimmer", may now sit beside the pool and listen to his pulse at night. In a survey of 45 teenagers who had had an inflamed heart after a vaccination, almost half felt more depressed afterward [myomood25]. So ask him how he sleeps, tell him that fear after such a week is usual, and give him the name of a counselor at the college before he asks for it.
+
+## May he still be vaccinated? | g1=His heart, 3D
+Suppose he has read that vaccines against COVID-19 can inflame the heart, and now he does not want any vaccine again. He deserves a clear answer.
+
+num: 52 of a million | doses with one of these vaccines were followed by an inflamed heart in men between 18 and 24, after the second dose | 354 million doses were watched in the United States. Most of the people affected became well soon | myovacc22
+
+It is true, and it is rare. His own illness had another cause, because he had received no vaccine in the weeks before it. The flu and COVID-19 themselves can attack a heart, and his should not meet them without protection. So the usual vaccines stay on his list, and the date is set together with his heart doctor, when the inflammation has gone.
+
+## When to call 911 | g4=His heart, 3D
+He lives among people who will help if they know what to look for. Put this list on the door of his room.
+
+- He faints, or nearly faints.
+- His heart races or stumbles for more than a few minutes, and he feels ill with it.
+- He has pressure or pain in his chest.
+- He needs two pillows at night, or he is breathless on the way to class.
+- He wakes up with a heavy belly and swollen feet.
+
+how: If he collapses and does not answer, call 911 and send somebody for the defibrillator of the dormitory ; Press hard and fast in the middle of his chest, 100 to 120 times a minute ; Switch the defibrillator on and do what it says ; Do not stop until the ambulance takes over
+
+? An 18-year-old soccer player had a severe myocarditis seven weeks ago. She feels strong, her ultrasound is normal, and there is an important game on Saturday. Her mother asks you to sign the form. What do you do? | Back to sport | g3@heart:normal=A healthy heart, to compare
++ Not sign it, and plan an exercise test and a long monitor before any game || An ultrasound shows how the heart squeezes. It does not show whether a hard run sets off a dangerous rhythm, and after a severe form this can happen while the player feels well.
+- Sign it, because a normal ultrasound means that the heart has healed || The squeeze often recovers before the inflammation and the electricity do. The most dangerous weeks are those in which everything feels normal.
+- Sign it for one half of the game only || A dangerous rhythm does not look at the clock. It can begin in the first sprint.
+- Forbid her all sport for the rest of her life || Most people return to sport after tests that are quiet. Taking it away for good would harm her without any reason.
+
+? A 20-year-old man recovered from a myocarditis five months ago. His ejection fraction went from 25% to 58%. He writes: "I am cured, so I stopped the three heart tablets last week." What is the best answer? | After the recovery | g4@heart:normal=A healthy heart, to compare
++ "Please start them again, and we decide together after your next scan" || A good number can be the work of the tablets. In people with a related weak heart almost half slid back within half a year after they had stopped.
+- "Good. Tablets are only for hearts that are still weak, and yours is not" || This is how it feels to him. But nobody knows yet whether his heart would hold this number without help.
+- "Take them only on days with training or stress" || These medicines work by being there every day. Taken now and then, they only make the pressure jump.
+- "Then you must take all three every single day until the end of your life" || Nobody can promise this either. It has not been tested for his illness, and the next scans will help to decide.
+
+# Remember
+## Tell it in one minute | g7=His heart, 3D
+"This is a 19-year-old swimmer with a fulminant myocarditis from coxsackievirus B. He had a fever and diarrhea ten days before, then chest pain and vomiting for two days, and he fainted. On arrival he had a pulse of 128, 80/56 and a lactate of 5.8, and his ejection fraction was 18% with thick walls. His coronary arteries are open, and the biopsy shows lymphocytes. He has a pump in the left ventricle through his groin, and since then he has 96/62 with a lactate that falls. No beta blocker, no ibuprofen. If the pump reports suction and his neck veins fill, think of the right heart and call the ECMO team."
+
+It takes one minute, and it holds the cause, the danger, what works, what must not be given, and what to do next.
+
+## Seven things to keep | g3=His heart, 3D
+- Ask every young person who vomits and is pale: "Were you ill in the last weeks?"
+- A cold hand and a fast pulse in a young patient are shock, even with a good pressure. The fall comes late, and it comes at once.
+- First the virus harms the muscle, then the immune system does. After ten days it is mostly the second.
+- Thick walls, a narrow chamber and a weak squeeze mean that it came fast. What came fast can also go.
+- The fast pulse keeps him alive. Do not slow it down.
+- Open arteries and a biopsy answer the two questions that change the treatment.
+- Early help from a pump buys the days that the muscle needs. Afterward the calendar counts: no hard sport for months, and tests before the return.
+
+? A 25-year-old man had the flu nine days ago. Now his pulse is 130, his pressure 86/64 mmHg, and his ejection fraction is 20%. He receives dobutamine and norepinephrine. After three hours his lactate has gone up from 3.9 to 5.2 mmol/L, and the next heart center is 40 miles away. What is the best next step? | The next step | g5@heart:normal=A healthy heart, to compare
++ Call the heart center now, and ask about a pump before or during the trip || Two infusions run, and his organs still receive less than before. A pump can take over while the muscle heals, and the sooner it is asked for, the more of his organs are saved.
+- Double both infusions and measure the lactate again in the morning || More push burns more oxygen in cells that are ill, and it can set off dangerous rhythms. By the morning his liver and kidneys may have failed.
+- Give two liters of fluid, because the lactate is high || A high lactate means too little flow. In him the flow is low because the pump is weak, and its chambers are already full.
+- Wait for the biopsy, because the treatment depends on it || The result matters, but it takes hours, and a small hospital can often not do it at all. Nobody in shock should wait for it.
+
+## Where to go from here | g3=His heart, 3D
+You have followed a virus from a door handle to the joints of a heart muscle, and a swimmer from the floor of his dormitory to the edge of the pool.
+
+<a href="/heart/?case=myocarditis" target="_blank" rel="noopener">Open him in the heart simulator</a>, give him the pump, and watch his pulse come down although nobody has slowed it.
+
+Two other lessons show an inflamed heart from another side: <a href="case.html?guide=heart:icimyo" target="_blank" rel="noopener">an immune system that lost its brake</a> during a cancer treatment, and <a href="case.html?guide=heart:dressler" target="_blank" rel="noopener">the sac around the heart</a> that becomes sore weeks after a heart attack.

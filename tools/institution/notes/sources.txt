@@ -2287,3 +2287,54 @@ feprlab26 | Deferiprone (Ferriprox) tablets, US label, 2026 | https://dailymed.n
 irondiet26 | National Institute of Diabetes and Digestive and Kidney Diseases, eating with hemochromatosis | https://www.niddk.nih.gov/health-information/liver-disease/hemochromatosis/eating-diet-nutrition
 oysterhan23 | CDC health alert on Vibrio vulnificus, 2023 | https://www.cdc.gov/han/2023/han00497.html
 irongive23 | Blood of donors with hemochromatosis helps patients (2023) | https://pmc.ncbi.nlm.nih.gov/articles/PMC10690737/
+oncostd26 | US consensus on a weak heart from cancer treatment (Cancer Med 2026) | https://pmc.ncbi.nlm.nih.gov/articles/PMC13140896/
+oncoesc22 | European guideline on the heart in cancer treatment (Eur Heart J 2022) | https://pubmed.ncbi.nlm.nih.gov/36017568/
+oncotop12 | Zhang, how doxorubicin harms the heart, mice (Nat Med 2012) | https://pubmed.ncbi.nlm.nih.gov/23104132/
+oncomice02 | Crone, hearts without HER2, mice (Nat Med 2002) | https://pubmed.ncbi.nlm.nih.gov/11984589/
+oncorepair26 | The repair signal HER2 in the heart, a review (Biol Pharm Bull 2026) | https://pubmed.ncbi.nlm.nih.gov/41485987/
+oncocell09 | Bergmann, how often heart muscle cells are replaced (Science 2009) | https://pubmed.ncbi.nlm.nih.gov/19342590/
+oncodose03 | Swain, doxorubicin and heart failure, 630 people (Cancer 2003) | https://pubmed.ncbi.nlm.nih.gov/12767102/
+doxolab26 | Doxorubicin injection, US label (Pfizer), 2026 | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1fd148fb-0fbc-4b6f-b790-23546fb46a71
+herclab26 | Trastuzumab (Herceptin) injection, US label, 2026 | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=492dbdb2-077e-4064-bff3-372d6af0a7a2
+oncoearly15 | Cardinale, hearts after chemotherapy, 2,625 people (Circulation 2015) | https://pubmed.ncbi.nlm.nih.gov/25948538/
+oncotime10 | Cardinale, early and late treatment, 201 people (J Am Coll Cardiol 2010) | https://pubmed.ncbi.nlm.nih.gov/20117401/
+oncoback05 | Ewer, hearts that recover after trastuzumab, 38 people (J Clin Oncol 2005) | https://pubmed.ncbi.nlm.nih.gov/16258084/
+oncoperm23 | Trastuzumab continued with a weaker heart, 51 people (Oncologist 2023) | https://pubmed.ncbi.nlm.nih.gov/37094996/
+oncosafe21 | SAFE-HEaRt, 30 people after 42 months (Breast Cancer Res Treat 2021) | https://pubmed.ncbi.nlm.nih.gov/33400034/
+oncogain14 | Perez, trastuzumab and survival over ten years (J Clin Oncol 2014) | https://pubmed.ncbi.nlm.nih.gov/25332249/
+oncoray13 | Darby, radiation for breast cancer and heart attacks (N Engl J Med 2013) | https://pubmed.ncbi.nlm.nih.gov/23484825/
+oncofit23 | Exercise during chemotherapy, 104 women (Circulation 2023) | https://pubmed.ncbi.nlm.nih.gov/36342348/
+oncorehab19 | American Heart Association, heart rehabilitation in cancer (Circulation 2019) | https://pubmed.ncbi.nlm.nih.gov/30955352/
+oncostatin23 | STOP-CA, atorvastatin during chemotherapy, 300 people (JAMA 2023) | https://pubmed.ncbi.nlm.nih.gov/37552303/
+oncodexra26 | Dexrazoxane, 16 studies, 3,996 people (Can J Cardiol 2026) | https://pubmed.ncbi.nlm.nih.gov/42497984/
+oncostrain23 | SUCCOUR, treatment guided by strain, 331 people (JACC Cardiovasc Imaging 2023) | https://pubmed.ncbi.nlm.nih.gov/36435732/
+oncochild23 | Heart checks after cancer in childhood (Lancet Oncol 2023) | https://pubmed.ncbi.nlm.nih.gov/37052966/
+myoacc24 | American plan for an inflamed heart muscle (J Am Coll Cardiol 2024) | https://pubmed.ncbi.nlm.nih.gov/39665703/
+myoaha20 | American Heart Association on fulminant myocarditis (Circulation 2020) | https://pubmed.ncbi.nlm.nih.gov/31902242/
+myolomb18 | Myocarditis in Lombardy, 443 people (Circulation 2018) | https://pubmed.ncbi.nlm.nih.gov/29764898/
+myoreg19 | Fulminant myocarditis, registry of 220 people (J Am Coll Cardiol 2019) | https://pubmed.ncbi.nlm.nih.gov/31319912/
+myolong00 | Eleven years after fulminant myocarditis (N Engl J Med 2000) | https://pubmed.ncbi.nlm.nih.gov/10706898/
+myodys99 | A virus enzyme cuts dystrophin (Nat Med 1999) | https://pubmed.ncbi.nlm.nih.gov/10086389/
+myolock08 | How coxsackievirus enters a heart cell (2008) | https://pubmed.ncbi.nlm.nih.gov/18357777/
+myoibu85 | Ibuprofen in mice with coxsackie myocarditis (J Am Coll Cardiol 1985) | https://pubmed.ncbi.nlm.nih.gov/2995470/
+myoswim89 | Mice that swam with coxsackie myocarditis (1989) | https://pubmed.ncbi.nlm.nih.gov/2551723/
+myorelief19 | Taking the load off an inflamed heart with a pump (2019) | https://pubmed.ncbi.nlm.nih.gov/30084076/
+myogiant97 | Giant-cell myocarditis, 63 people (N Engl J Med 1997) | https://pubmed.ncbi.nlm.nih.gov/9197214/
+myotrial95 | Myocarditis Treatment Trial (N Engl J Med 1995) | https://pubmed.ncbi.nlm.nih.gov/7596370/
+myococh13 | Steroids for viral myocarditis, Cochrane review (2013) | https://pubmed.ncbi.nlm.nih.gov/24136037/
+myosave15 | Who survives on ECMO, 3,846 people with shock (Eur Heart J 2015) | https://pubmed.ncbi.nlm.nih.gov/26033984/
+myogene22 | Genes in acute myocarditis (Circulation 2022) | https://pubmed.ncbi.nlm.nih.gov/36154167/
+myoscar19 | Two MRI scans six months apart after myocarditis (2019) | https://pubmed.ncbi.nlm.nih.gov/31727281/
+myoscar17 | Where the scar lies after myocarditis (2017) | https://pubmed.ncbi.nlm.nih.gov/29025554/
+myovest26 | A vest that shocks, 50 studies (Heart 2026) | https://pubmed.ncbi.nlm.nih.gov/41802849/
+myoyoung25 | Myocarditis in young people worldwide (2025) | https://pubmed.ncbi.nlm.nih.gov/41162894/
+myodiag25 | Errors in first diagnoses of children, Japan (2025) | https://pubmed.ncbi.nlm.nih.gov/40905629/
+myobiop08 | Safety of 3,048 heart muscle biopsies (Circulation 2008) | https://pubmed.ncbi.nlm.nih.gov/18838566/
+myolake18 | What MRI must show in myocarditis (J Am Coll Cardiol 2018) | https://pubmed.ncbi.nlm.nih.gov/30545455/
+myoekg20 | EKGs of 274 people with myocarditis (2020) | https://pubmed.ncbi.nlm.nih.gov/32934685/
+myowide11 | A wide QRS in suspected myocarditis, 186 people (2011) | https://pubmed.ncbi.nlm.nih.gov/21239404/
+myovacc22 | Myocarditis after COVID-19 vaccination in the US (JAMA 2022) | https://pubmed.ncbi.nlm.nih.gov/35076665/
+myomood25 | Mood of 45 young people after myocarditis (2025) | https://pubmed.ncbi.nlm.nih.gov/40085436/
+enterocdc26 | CDC, non-polio enteroviruses | https://www.cdc.gov/non-polio-enterovirus/about/index.html
+myosport26 | Exercise after an inflamed heart, a review (JACC Advances 2026) | https://pmc.ncbi.nlm.nih.gov/articles/PMC13918716/
+myopump26 | Pumps in fulminant myocarditis (Intensive Care Med 2026) | https://pubmed.ncbi.nlm.nih.gov/41524796/

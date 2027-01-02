@@ -1015,3 +1015,31 @@ No clinician has reviewed these pages. Points without a source that was read:
 - Life insurance and gene tests: general, no source cited in this lesson.
 - Donation: FDA rule and Red Cross since 2022, from a 2023 article.
 - Recovery table ("often much better", "rarely gone"): AASLD 2011 table 8 in plain words.
+
+## heart:chemo (48-year-old woman, second-grade teacher, weak heart after doxorubicin and trastuzumab), PR 770, 2027-01-01
+- Body surface 1.75 m² from 163 cm and 68 kg. Total dose of 525 mg worked out from 300 mg/m².
+- Full chamber of 100 mL follows from a cardiac index of 2.1, 102 a minute and an ejection fraction of 36%. An ejection fraction after the first treatment is not given.
+- "The heart needs about 18 mmHg before water leaves the lung vessels": general physiology, no source cited.
+- Holding trastuzumab: the label (fall of 16 points or more) and the 2026 US consensus differ from each other for women WITHOUT complaints. The lesson teaches to hold it in her (heart failure with complaints) and shows both opinions on giving it again.
+- Label: stop for good when the fall lasts longer than 8 weeks. In the simulator it is resumed after six months at 52%. The lesson says openly that this goes beyond the label.
+- First doses: sacubitril with valsartan 24/26 mg twice a day, carvedilol 3.125 mg twice a day (labels). "First dose tonight" at 104/68 after furosemide is ours.
+- Contraception until seven months after trastuzumab: label.
+- Dexrazoxane: US label only after 300 mg/m² in metastatic breast cancer. The lesson says "in breast cancer only after 300 mg for each square meter". Please check.
+- Statin: shown for lymphoma only.
+- Radiation: 7.4% more major coronary events for each gray (relative), Darby 2013.
+- Exercise plan (talk but not sing, half an hour on five days, weights twice a week): general advice, the study trained under supervision.
+- Ultrasound plan: trastuzumab label. Yearly cholesterol and glucose: ours.
+- Question on the 29-year-old pregnant woman: heart output rises by almost half in pregnancy, no source cited.
+- "100.4 °F or chills after the port was used": usual advice of cancer clinics, no source cited.
+
+## heart:myocarditis (19-year-old man, college swimmer, fulminant myocarditis from coxsackievirus B), PR 770, 2027-01-01
+- The ACC decision pathway of 2024 and the AHA/ACC sports statement of 2025 were read as summaries (acc.org, professional.heart.org) and through a review of December 2026, not in full. They differ: 3 to 6 months without hard exercise, or no fixed number of months. The lesson shows both and chooses at least three months for him.
+- The course after the pump (ten days, 76, 112/68, ejection fraction 55%) is ours; the story ends with the diagnosis.
+- "Potassium above 4.0 and magnesium above 2.0" and "amiodarone is the medicine that weak hearts tolerate best" are usual practice without a source of our own.
+- Dobutamine from 2.5 micrograms per kg and minute, norepinephrine beside it, no fluid bolus: correct for you with a wedge pressure of 24?
+- Pulmonary artery pulsatility index 1.1 as "at the border" for the right heart: the limit differs between studies.
+- One dose of 1 gram of methylprednisolone before the biopsy "when giant cells or eosinophils are suspected": the AHA statement of 2020 as read in search results.
+- Warning against ibuprofen: from mouse data (1985) and the ACC pathway (heart failure). Acetaminophen up to 3 grams a day after his liver has recovered.
+- Carvedilol, sacubitril with valsartan or an ACE inhibitor after recovery; nobody has tested how long. The 44 of 100 come from another illness (TRED-HF).
+- "He may pass the virus on for several weeks" and hand washing for 20 seconds: CDC page, read in search results.
+- Vaccines "stay on his list, date with his heart doctor": please check the wording.
