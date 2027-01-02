@@ -17994,4 +17994,489 @@ S.push({id: 'emptytank', sim: 'heart', lv: 'Organ', title: 'The empty tank: a to
   }
 });
 
+S.push({id: 'blockedkidney', sim: 'heart', lv: 'Organ', title: 'The blocked kidney: a stone, a catheter, and a pressure that pushed infection into the blood',
+  zin: 'myo-ap', zout: 'organ',
+  kw: /urosepsis|pyelonephritis|pyonephrosis|nephrostomy|catheter|biofilm|ureteral stone|septic shock|norepinephrine|source control/i,
+  src: [['Surviving Sepsis Campaign 2021: cultures, antibiotics, fluid, norepinephrine and source control', P('34599691')],
+    ['Catheter-associated urinary infection: why the old catheter comes out before the sample (IDSA 2010)', P('20175247')],
+    ['Urgent decompression of an obstructed, infected kidney: a drain or a stent, but without delay', P('9751331')],
+    ['The small vessels in sepsis: some plugged, some racing (Am J Respir Crit Care Med 2002)', P('12091178')],
+    ['Living with an indwelling catheter: the biofilm, and what prevents infection', P('41244024')],
+  ],
+  steps: [
+    {t: 'The film on the tube he has worn for years', d: '<b>What you see:</b> his bladder catheter, cut open along its length. The inside is not bare plastic: it carries a living layer, a biofilm, where bacteria sit in a slime of their own making. The urine running past it is cloudy.<br><b>Why it matters:</b> a catheter that has been in for weeks is colonized in almost everyone. That alone is not an infection and is not treated. It becomes one when the bacteria get somewhere they should not be, and a blocked kidney is exactly such a place.<br><b>Numbers:</b> a long-term catheter, changed rarely. Two urinary infections this year. Cloudy, foul-smelling urine for two days.'},
+    {t: 'A stone shuts the way out', d: '<b>What you see:</b> both kidneys. The right one drains normally. On the left, a stone sits in the ureter and nothing can leave: the collecting system is stretched wide and full of pus, and the kidney tissue around it is thinned by the pressure.<br><b>Why it matters:</b> infected urine behind an obstruction is not a urinary tract infection any more; it is an abscess with a pipe to the bloodstream. No antibiotic cures it while the pressure stays up.<br><b>Numbers:</b> creatinine 1.0 mg/dL two months ago, 2.4 mg/dL now. Left collecting system dilated on ultrasound, a 9 mm stone at the lower ureter.'},
+    {t: 'Pressure pushes it into the blood', d: '<b>What you see:</b> the pressure inside the blocked collecting system driving infected urine backwards, through the thin tissue, into the small veins of the kidney. A white cell meets a bacterium in the blood, and the alarm goes out through the whole body.<br><b>Why it matters:</b> this is why a blocked, infected kidney turns into septic shock in hours rather than days. The obstruction is both the cause and the door.<br><b>Numbers:</b> temperature 102.9 F, white cells 22,400 with 18% bands, lactate 4.6 mmol/L, blood cultures sent from two sites.'},
+    {t: 'The rings around the arteries let go', d: '<b>What you see:</b> a small artery from the inside. Pieces of the bacterial wall reach the lining, which answers by making a flood of nitric oxide. The ring of muscle around the vessel relaxes, and the same heartbeat now pushes into a far wider pipe.<br><b>Why it matters:</b> this is the whole of distributive shock. There is enough blood and the pump is working; the container has grown. Fluid helps for a while because the container is bigger, but only squeezing the container back, and killing what started it, ends it.<br><b>Numbers:</b> BP 84/38, a mean of 53. Resistance about 480, where 900 to 1,400 would be usual. Wide pulse pressure, warm hands.'},
+    {t: 'Warm, fast, and still not enough', d: '<b>What you see:</b> his heart at 124 a minute, sending 66 mL with every beat, over 8 litres a minute: more than a healthy man at rest, and still not enough to hold a pressure. Around it, water is leaking out of leaky capillaries into the tissue.<br><b>Why it matters:</b> do not be reassured by a high output in sepsis. The oxygen is being delivered and not taken up. A patient can be warm, pink, and dying.<br><b>Numbers:</b> HR 124, 66 mL a beat, 8.2 L/min, CI 4.3. CVP 4, wedge 7, SpO2 93% with a respiratory rate of 26.'},
+    {t: 'Blood that rushes past the cells', d: '<b>What you see:</b> one small patch of capillaries. Some are plugged by clumps of platelets and swollen lining cells; beside them others are wide open and running fast. The blood that races through the open ones never gets near the cells that need it.<br><b>Why it matters:</b> this is why his mixed venous oxygen is high while the lactate climbs. The oxygen is not being used, because the delivery and the need are in different places.<br><b>Numbers:</b> SvO2 80%, lactate 4.6 mmol/L, platelets 88,000, mottled knees.'},
+    {t: 'A new tube first, then the sample', d: '<b>What you see:</b> the old catheter, biofilm and all, is taken out, a new one goes in, and the urine for culture is drawn from the new tube. Then antibiotics: the drug cuts the wall of the bacterium until it bursts.<br><b>Why it matters:</b> urine taken from an old catheter grows what lives in the tube, not what is infecting the kidney. The sample from a new catheter is the one that tells you which drug to narrow to on day three.<br><b>Numbers:</b> cultures first, then antibiotics within the hour. 30 mL/kg of balanced fluid, about 2.2 L for him, reassessed as it goes in.'},
+    {t: 'The rings hold again', d: '<b>What you see:</b> norepinephrine reaching the same ring of muscle through the alpha-1 lock. The vessel tightens back towards its usual width, the pressure comes up, and the kidneys and the brain get a head of pressure to work with.<br><b>Why it matters:</b> it is not a drug that makes anyone better; it buys the hours until the source is drained. At 81, with stiff arteries, the first target is the lower end: a mean pressure of 60 to 65 rather than more.<br><b>Numbers:</b> HR 104, BP 108/58, a mean of 75. 66 mL a beat, 6.9 L/min, resistance about 775. CVP 8, SvO2 74%.'},
+    {t: 'A drain through the back', d: '<b>What you see:</b> under ultrasound and X-ray, a needle goes through the skin of his back into the swollen collecting system, and a fine tube is left in it. Thick, cloudy pus runs out. The stone is not touched today.<br><b>Why it matters:</b> this is the treatment. Everything else holds him steady until the pressure is let out. A drain through the back or a stent passed from below work about as well as each other; what matters is that it happens now, not tomorrow.<br><b>Numbers:</b> 60 mL of pus at once. Fever settles over 24 to 48 hours, the pressor comes down, creatinine starts to fall.'},
+    {t: 'Three weeks later, the stone itself', d: '<b>What you see:</b> once the infection is out of the way, a thin scope is passed from below and a laser fiber breaks the stone into dust that washes out. The kidney is slim again, the drain is gone.<br><b>Why it matters:</b> the order is the lesson. Drain the infection first and treat the stone in a quiet, clean field weeks later. Taking on the stone during sepsis turns a 20-minute job into a disaster.<br><b>Numbers:</b> creatinine 1.2 mg/dL. The catheter stays, because of his prostate, so the plan is a changed catheter, fluids, and no antibiotics for cloudy urine without fever.'}],
+  draw(G) { const c = G.ctx, T = G.TAU, D = this.D = this.D || {step: -1, at: 0};
+    if (D.step !== G.step) { D.step = G.step; D.at = G.t; }
+    const since = G.t - D.at, n = G.step, sh = (a, b) => G.narrow ? b : a,
+      cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lp = (a, b, u) => a + (b - a) * u,
+      hs = i => { const v = Math.sin(i * 127.1 + 11.7) * 43758.5; return v - Math.floor(v); },
+      ease = u => { const x = cl(u); return x * x * (3 - 2 * x); };
+    G.bg('#101419', '#040607');
+    const wt = '#e8eef4', g1 = '#5fe08a', rd = '#ff7a6a', am = '#ffd9a0', bl = '#9fd8ff', vi = '#c9a1e8',
+      KID = '#a8525a', URN = '#e6cf72', PUS = '#d8d09a', MUS = '#b4666e', VN = '#3f6f9e', SKN = '#d9b49a';
+    const F = v => G.clean && v < 20 ? Math.round(v * 1.9) : v;
+    const TS = G.ts || 1, FIT2 = (t, fs, w) => Math.max(9, Math.min(fs, (w - 16) / (String(t).length * .6 * TS)));
+    const panel = (x, y, w, lines, ttl, col) => { const cn = G.clean, L = cn ? lines.slice(0, 1) : lines,
+      lh = cn ? 34 : 22, h = (cn ? 16 : 22) + L.length * lh + (ttl ? (cn ? 30 : 16) : 0),
+      fsL = L.reduce((m, [s]) => Math.min(m, FIT2(s, cn ? 23 : 13, w - 12)), 99),
+      fsT = ttl ? FIT2(ttl, cn ? 26 : 12, w - 12) : 0;
+      c.fillStyle = 'rgba(8,10,18,.92)'; c.beginPath(); c.roundRect(x, y, w, h, 10); c.fill(); G.taken(x, y, w, h);
+      c.strokeStyle = G.rgba(col, .5); c.lineWidth = 1.5; c.stroke();
+      if (ttl) G.text(x + 12, y + (cn ? 34 : 22), ttl, {al: 'left', fs: fsT, col: col, raw: 1});
+      L.forEach(([s, cc], i) => G.text(x + 12, y + (ttl ? (cn ? 72 : 48) : (cn ? 38 : 26)) + i * lh, s,
+        {al: 'left', fs: fsL, col: cc || wt, raw: 1})); };
+    const tagt = (px, py, t, col, al, fs) => { const f = (fs || 12) * (G.clean ? 1.9 : 1),
+      bw = t.length * f * TS * .58 + 14, bh = f * TS * 1.2 + 8,
+      bx = al === 'right' ? px - bw + 7 : al === 'left' ? px - 7 : px - bw / 2;
+      c.fillStyle = 'rgba(6,8,16,.9)'; c.beginPath(); c.roundRect(bx, py - bh + 6, bw, bh, 6); c.fill();
+      G.text(px, py, t, {al: al, fs: f, col: col, raw: 1}); };
+    const arw = (x1, y1, x2, y2, col, w = 3) => { const a = Math.atan2(y2 - y1, x2 - x1), h = 7 + w;
+      c.strokeStyle = col; c.lineWidth = w; c.lineCap = 'round'; c.beginPath(); c.moveTo(x1, y1);
+      c.lineTo(x2 - Math.cos(a) * h * .6, y2 - Math.sin(a) * h * .6); c.stroke();
+      c.fillStyle = col; c.beginPath(); c.moveTo(x2, y2);
+      c.lineTo(x2 - Math.cos(a - .42) * h, y2 - Math.sin(a - .42) * h);
+      c.lineTo(x2 - Math.cos(a + .42) * h, y2 - Math.sin(a + .42) * h); c.closePath(); c.fill(); };
+    const rbc = (px, py, r, a) => { c.fillStyle = '#ff9e9e'; c.beginPath();
+      c.ellipse(px, py, r, r * .66, a || 0, 0, T); c.fill();
+      c.fillStyle = 'rgba(150,36,46,.45)'; c.beginPath(); c.ellipse(px, py, r * .45, r * .3, a || 0, 0, T); c.fill(); };
+    const rod = (px, py, r, a, col) => { c.save(); c.translate(px, py); c.rotate(a);                // one bacterium
+      c.fillStyle = col || '#8fd0a8'; c.beginPath(); c.roundRect(-r, -r * .42, r * 2, r * .84, r * .42); c.fill();
+      c.strokeStyle = 'rgba(20,40,30,.5)'; c.lineWidth = 1.2; c.stroke();
+      c.fillStyle = 'rgba(255,255,255,.22)'; c.beginPath();
+      c.roundRect(-r * .7, -r * .3, r * 1.2, r * .24, r * .12); c.fill(); c.restore(); };
+
+    // ---- the catheter in the bladder, and the same tube cut open ---------------
+    const cath = (x, y, s) => { const k = s;
+      c.fillStyle = '#c9a0a8'; c.beginPath(); c.ellipse(x, y, 88 * k, 72 * k, 0, 0, T); c.fill();     // the bladder
+      c.strokeStyle = 'rgba(255,220,220,.5)'; c.lineWidth = 2.4; c.stroke();
+      c.save(); c.beginPath(); c.ellipse(x, y, 88 * k, 72 * k, 0, 0, T); c.clip();
+      c.fillStyle = G.rgba('#c8bc78', .9); c.fillRect(x - 90 * k, y - 30 * k, 180 * k, 110 * k);      // cloudy urine
+      for (let i = 0; i < 26; i++) { const u = hs(i), v = hs(i + 7);
+        c.fillStyle = 'rgba(244,240,214,.6)'; c.beginPath();
+        c.arc(x - 80 * k + u * 160 * k, y - 20 * k + v * 86 * k + Math.sin(G.t + i) * 2 * k, (3 + v * 4) * k, 0, T); c.fill(); }
+      c.restore();
+      c.strokeStyle = '#e8e4d8'; c.lineWidth = 11 * k; c.lineCap = 'round';                           // the catheter
+      c.beginPath(); c.moveTo(x, y - 10 * k); c.lineTo(x, y + 58 * k);
+      c.quadraticCurveTo(x + 6 * k, y + 116 * k, x + 64 * k, y + 140 * k); c.stroke();
+      c.strokeStyle = 'rgba(160,176,192,.8)'; c.lineWidth = 4 * k;
+      c.beginPath(); c.moveTo(x, y - 6 * k); c.lineTo(x, y + 56 * k);
+      c.quadraticCurveTo(x + 6 * k, y + 114 * k, x + 62 * k, y + 138 * k); c.stroke();
+      c.fillStyle = 'rgba(236,232,220,.95)'; c.beginPath();                                           // the balloon
+      c.ellipse(x, y - 16 * k, 22 * k, 15 * k, 0, 0, T); c.fill();
+      c.strokeStyle = 'rgba(150,160,172,.8)'; c.lineWidth = 2; c.stroke(); };
+
+    const tubecut = (x, y, w, h) => { const grow = ease(cl((since - .6) / 2.4));
+      c.fillStyle = '#e8e4d8'; c.beginPath(); c.roundRect(x, y, w, h, 18); c.fill();                  // the wall of the tube
+      c.strokeStyle = 'rgba(150,160,172,.8)'; c.lineWidth = 2; c.stroke();
+      c.fillStyle = '#20262e'; c.beginPath(); c.roundRect(x + 16, y + 26, w - 32, h - 52, 12); c.fill();
+      c.save(); c.beginPath(); c.roundRect(x + 16, y + 26, w - 32, h - 52, 12); c.clip();
+      [[1, y + 26], [-1, y + h - 26]].forEach(([sd, yy]) => {                                          // the slime layer
+        c.fillStyle = G.rgba('#9ec9a8', .3 + grow * .2); c.beginPath();
+        c.moveTo(x + 16, yy);
+        for (let i = 0; i <= 26; i++) { const u = i / 26;
+          c.lineTo(x + 16 + u * (w - 32), yy + sd * (16 + Math.sin(u * 9 + G.t * .5) * 5) * (0.5 + grow * .5)); }
+        c.lineTo(x + w - 16, yy); c.closePath(); c.fill();
+        for (let i = 0; i < 16; i++) { const u = (i + .5) / 16;
+          rod(x + 16 + u * (w - 32), yy + sd * (9 + hs(i) * 9) * (0.5 + grow * .5), 7, hs(i + 3) * 3,
+            i % 3 ? '#8fd0a8' : '#c8d88a'); } });
+      for (let i = 0; i < 12; i++) { const u = ((G.t * .16 + i / 12) % 1);                             // urine going past
+        c.fillStyle = 'rgba(214,202,120,.8)'; c.beginPath();
+        c.ellipse(x + 20 + u * (w - 40), y + h / 2 + Math.sin(i * 2.2) * 12, 9, 6, 0, 0, T); c.fill(); }
+      c.restore(); };
+
+    // ---- one kidney, drawn whole or blocked -----------------------------------
+    const kid = (x, y, s, o) => { const k = s, big = o.block ? 1 : 0;
+      c.save(); c.translate(x, y); c.rotate(o.flip ? .1 : -.1); if (o.flip) c.scale(-1, 1);
+      c.fillStyle = KID; c.beginPath(); c.ellipse(0, 0, 56 * k, 80 * k, 0, 0, T); c.fill();
+      c.save(); c.beginPath(); c.ellipse(0, 0, 56 * k, 80 * k, 0, 0, T); c.clip();
+      c.fillStyle = '#0f1318'; c.beginPath(); c.ellipse(60 * k, 0, 32 * k, 30 * k, 0, 0, T); c.fill();   // the notch
+      c.fillStyle = '#bd666e'; c.beginPath(); c.ellipse(0, 0, 48 * k, 72 * k, 0, 0, T); c.fill();        // cortex
+      c.fillStyle = big ? G.rgba(PUS, .92) : '#e8d6c4'; c.beginPath();                                   // the collecting system
+      if (big) { c.ellipse(4 * k, 0, 34 * k, 54 * k, 0, 0, T); c.fill();
+        for (let i = 0; i < 12; i++) { const u = hs(i), v = hs(i + 4);                                   // pus in it
+          c.fillStyle = 'rgba(180,176,110,.8)'; c.beginPath();
+          c.arc(-16 * k + u * 44 * k, -44 * k + v * 90 * k + Math.sin(G.t * .6 + i) * 2 * k, (4 + v * 5) * k, 0, T); c.fill(); } }
+      else { c.ellipse(18 * k, 0, 16 * k, 26 * k, 0, 0, T); c.fill();
+        for (let i = 0; i < 6; i++) { const a = -1.1 + i * .44;                                          // pyramids
+          c.fillStyle = '#8a3e46'; c.beginPath();
+          c.moveTo(Math.cos(a) * 46 * k - 7 * k, Math.sin(a) * 64 * k);
+          c.lineTo(Math.cos(a) * 46 * k + 7 * k, Math.sin(a) * 64 * k + 5 * k);
+          c.lineTo(10 * k, Math.sin(a) * 28 * k); c.closePath(); c.fill(); } }
+      if (big) { c.strokeStyle = 'rgba(255,214,206,.35)'; c.lineWidth = 9 * k;                           // a thin rim left
+        c.beginPath(); c.ellipse(0, 0, 50 * k, 74 * k, 0, 0, T); c.stroke(); }
+      c.restore();
+      c.strokeStyle = 'rgba(255,200,196,.45)'; c.lineWidth = 2; c.beginPath(); c.ellipse(0, 0, 56 * k, 80 * k, 0, 0, T); c.stroke();
+      c.strokeStyle = big ? G.rgba(PUS, .9) : '#e8d6c4'; c.lineWidth = big ? 16 * k : 9 * k;             // the ureter
+      c.lineCap = 'round'; c.beginPath(); c.moveTo(34 * k, 40 * k);
+      c.quadraticCurveTo(52 * k, 110 * k, 36 * k, 186 * k); c.stroke();
+      if (big) { c.strokeStyle = G.rgba(PUS, .25); c.lineWidth = 4 * k;
+        c.beginPath(); c.moveTo(34 * k, 40 * k); c.quadraticCurveTo(52 * k, 110 * k, 36 * k, 186 * k); c.stroke(); }
+      if (o.stone) { c.fillStyle = '#dcd2bc'; c.beginPath();                                             // the stone
+        for (let i = 0; i <= 14; i++) { const a = i / 14 * T, rr = (13 + Math.sin(a * 5) * 3.4) * k;
+          const px = 38 * k + Math.cos(a) * rr, py = 150 * k + Math.sin(a) * rr * 1.1;
+          i ? c.lineTo(px, py) : c.moveTo(px, py); } c.closePath(); c.fill();
+        c.strokeStyle = '#8a8270'; c.lineWidth = 2; c.stroke();
+        for (let i = 0; i < 7; i++) { c.fillStyle = 'rgba(120,112,92,.45)'; c.beginPath();
+          c.arc(30 * k + hs(i) * 16 * k, 142 * k + hs(i + 5) * 18 * k, 2.6 * k, 0, T); c.fill(); } }
+      else for (let i = 0; i < 4; i++) { const u = ((G.t * .3 + i / 4) % 1);                             // urine running down
+        c.fillStyle = 'rgba(230,207,114,.85)'; c.beginPath();
+        c.arc(34 * k + Math.sin(u * 3) * 10 * k, 50 * k + u * 130 * k, 5 * k, 0, T); c.fill(); }
+      c.restore(); };
+
+    // ---- the pressure inside, pushed back into a vein -------------------------
+    const backflow = (x, y, s) => { const k = s, push = ease(cl((since - .8) / 2));
+      c.fillStyle = '#bd666e'; c.beginPath(); c.ellipse(x, y, 150 * k, 124 * k, 0, 0, T); c.fill();       // kidney tissue
+      c.strokeStyle = 'rgba(255,200,196,.4)'; c.lineWidth = 2; c.stroke();
+      c.save(); c.beginPath(); c.ellipse(x, y, 150 * k, 124 * k, 0, 0, T); c.clip();
+      c.fillStyle = G.rgba(PUS, .92); c.beginPath();                                                      // the swollen pelvis
+      c.ellipse(x - 26 * k, y, (74 + push * 10) * k, (86 + push * 8) * k, 0, 0, T); c.fill();
+      for (let i = 0; i < 14; i++) { const u = hs(i), v = hs(i + 9);
+        rod(x - 86 * k + u * 120 * k, y - 70 * k + v * 140 * k, 8 * k, hs(i + 2) * 3, '#8fd0a8'); }
+      for (let i = 0; i < 6; i++) { const a = -1 + i * .4;                                                // the pressure pushing out
+        arw(x - 26 * k + Math.cos(a) * 52 * k, y + Math.sin(a) * 62 * k,
+          x - 26 * k + Math.cos(a) * (84 + push * 16) * k, y + Math.sin(a) * (92 + push * 12) * k,
+          G.rgba(am, .35 + push * .45), 3); }
+      c.strokeStyle = VN; c.lineWidth = 22 * k; c.lineCap = 'round';                                      // a vein
+      c.beginPath(); c.moveTo(x + 150 * k, y + 46 * k); c.quadraticCurveTo(x + 40 * k, y + 30 * k, x + 34 * k, y - 34 * k); c.stroke();
+      c.strokeStyle = 'rgba(150,190,230,.5)'; c.lineWidth = 2;
+      c.beginPath(); c.moveTo(x + 150 * k, y + 46 * k); c.quadraticCurveTo(x + 40 * k, y + 30 * k, x + 34 * k, y - 34 * k); c.stroke();
+      for (let i = 0; i < 5; i++) { const u = ((G.t * .4 + i / 5) % 1);                                   // bugs carried away
+        const px = lp(x + 34 * k, x + 150 * k, u), py = lp(y - 20 * k, y + 46 * k, u * u * .5 + u * .5);
+        rod(px, py, 8 * k, .3, '#8fd0a8'); }
+      c.restore();
+      const wx = x + 196 * k, wy = y - 62 * k;                                                            // a white cell meets one
+      c.fillStyle = 'rgba(214,232,255,.9)'; c.beginPath();
+      for (let i = 0; i <= 26; i++) { const a = i / 26 * T, rr = (30 + Math.sin(a * 6 + G.t) * 3.4) * k;
+        const px = wx + Math.cos(a) * rr, py = wy + Math.sin(a) * rr; i ? c.lineTo(px, py) : c.moveTo(px, py); }
+      c.closePath(); c.fill();
+      c.fillStyle = 'rgba(120,150,200,.75)'; [[-8, -6], [6, -10], [2, 8]].forEach(([dx, dy]) => {
+        c.beginPath(); c.ellipse(wx + dx * k, wy + dy * k, 10 * k, 8 * k, 0, 0, T); c.fill(); });
+      rod(wx + 34 * k, wy + 22 * k, 9 * k, -.5, '#8fd0a8');
+      for (let i = 0; i < 7; i++) { const u = ((G.t * .8 + i / 7) % 1);                                   // the alarm going out
+        c.strokeStyle = G.rgba(rd, .6 * (1 - u)); c.lineWidth = 2.4;
+        c.beginPath(); c.arc(wx, wy, (34 + u * 56) * k, 0, T); c.stroke(); } };
+
+    // ---- a small artery from the inside, with its ring of muscle --------------
+    const ring = (x, y, s, o) => { const k = s, slack = o.slack, R = 96 * k;
+      const lum = lp(34, 74, slack) * k;
+      c.fillStyle = '#3a2a2e'; c.beginPath(); c.arc(x, y, R + 10 * k, 0, T); c.fill();
+      c.fillStyle = MUS; c.beginPath(); c.arc(x, y, R, 0, T); c.fill();
+      c.strokeStyle = 'rgba(255,214,206,.5)'; c.lineWidth = 2.4; c.stroke();
+      c.save(); c.beginPath(); c.arc(x, y, R, 0, T); c.arc(x, y, lum, 0, T, true); c.clip();
+      const nn = 22;
+      for (let i = 0; i < nn; i++) { const a = i / nn * T, rr = (lum + R) / 2;                      // muscle cells, slack or tight
+        c.save(); c.translate(x + Math.cos(a) * rr, y + Math.sin(a) * rr); c.rotate(a + Math.PI / 2);
+        c.fillStyle = i % 2 ? '#c9868e' : '#9e555e'; c.beginPath();
+        c.ellipse(0, 0, (R - lum) * .42, lp(5, 3.2, slack) * k, 0, 0, T); c.fill();
+        c.strokeStyle = 'rgba(70,30,38,.5)'; c.lineWidth = 1; c.stroke(); c.restore(); }
+      c.restore();
+      c.fillStyle = '#5a141c'; c.beginPath(); c.arc(x, y, lum, 0, T); c.fill();
+      c.strokeStyle = '#f2dada'; c.lineWidth = 3 * k; c.beginPath(); c.arc(x, y, lum, 0, T); c.stroke();
+      for (let i = 0; i < 12; i++) { const a = i / 12 * T + G.t * (o.fast ? 1.1 : .5);
+        rbc(x + Math.cos(a) * lum * .55, y + Math.sin(a) * lum * .55, 8 * k, a); }
+      if (o.no) for (let i = 0; i < 16; i++) { const a = hs(i) * T, u = ((G.t * .5 + hs(i + 3)) % 1);  // nitric oxide from the lining
+        const r2 = lp(lum + 4 * k, R - 6 * k, u);
+        c.fillStyle = G.rgba('#9fd8ff', .8 * (1 - u) * o.no); c.beginPath();
+        c.arc(x + Math.cos(a) * r2, y + Math.sin(a) * r2, 4.4 * k, 0, T); c.fill(); }
+      if (o.lps) for (let i = 0; i < 5; i++) { const a = hs(i + 7) * T;                                // the wall pieces arriving
+        rod(x + Math.cos(a) * lum * .82, y + Math.sin(a) * lum * .82, 7 * k, a, '#8fd0a8'); }
+      if (o.ne) for (let i = 0; i < 9; i++) { const a = hs(i + 2) * T, u = ((G.t * .6 + hs(i)) % 1);   // the drug on the muscle
+        const r2 = lp(R + 14 * k, (lum + R) / 2, u);
+        c.fillStyle = G.rgba(am, .9 * (1 - u * .4)); c.beginPath();
+        c.arc(x + Math.cos(a) * r2, y + Math.sin(a) * r2, 5 * k, 0, T); c.fill(); }
+      if (o.ttl) tagt(x, y + R + sh(30, 50) * k, o.ttl, o.col || wt, 'center', 12); };
+
+    // ---- the heart pumping fast into a container that has grown ---------------
+    const fast = (x, y, s) => { const k = s, per = 60 / 124, ph = ((G.t - D.at) / per) % 1,
+      sq = ph < .34 ? Math.sin(ph / .34 * Math.PI) : 0;
+      c.fillStyle = '#b0454e'; c.beginPath();
+      const kk = k * (1 - sq * .1);
+      c.moveTo(x, y + 62 * kk);
+      c.bezierCurveTo(x - 54 * kk, y + 22 * kk, x - 56 * kk, y - 40 * kk, x - 24 * kk, y - 42 * kk);
+      c.bezierCurveTo(x - 7 * kk, y - 43 * kk, x - 1 * kk, y - 30 * kk, x, y - 22 * kk);
+      c.bezierCurveTo(x + 1 * kk, y - 30 * kk, x + 7 * kk, y - 43 * kk, x + 24 * kk, y - 42 * kk);
+      c.bezierCurveTo(x + 56 * kk, y - 40 * kk, x + 54 * kk, y + 22 * kk, x, y + 62 * kk);
+      c.closePath(); c.fill();
+      c.strokeStyle = 'rgba(255,220,210,.5)'; c.lineWidth = 2; c.stroke();
+      for (let i = 0; i < 10; i++) { const u = ((G.t * .9 + i / 10) % 1);                              // the output leaving
+        c.fillStyle = G.rgba('#ff9e9e', .85 * (1 - u * .5)); c.beginPath();
+        c.arc(x + 30 * k + u * 150 * k, y - 34 * k + Math.sin(i * 1.7) * 12 * k, 6 * k, 0, T); c.fill(); } };
+
+    const leaky = (x, y, w, h) => {                                                                     // a capillary that leaks
+      c.fillStyle = '#4b1820'; c.beginPath(); c.roundRect(x, y - h / 2, w, h, h / 2); c.fill();
+      c.strokeStyle = '#e8b8b8'; c.lineWidth = 2.4; c.setLineDash([9, 7]); c.stroke(); c.setLineDash([]);
+      c.save(); c.beginPath(); c.roundRect(x, y - h / 2, w, h, h / 2); c.clip();
+      for (let i = 0; i < 9; i++) { const u = ((G.t * .2 + i / 9) % 1); rbc(x + u * w, y + Math.sin(i * 2.3) * h * .22, 9, 0); }
+      c.restore();
+      for (let i = 0; i < 7; i++) { const u = ((G.t * .5 + i / 7) % 1), px = x + 28 + i * (w - 56) / 6;  // water leaving
+        c.fillStyle = G.rgba(bl, .7 * (1 - u)); c.beginPath();
+        c.arc(px, y + h / 2 + u * 34, 5, 0, T); c.fill();
+        c.beginPath(); c.arc(px - 12, y - h / 2 - u * 30, 4, 0, T); c.fill(); } };
+
+    // ---- a patch of capillaries: some plugged, some racing --------------------
+    const bed = (x, y, w, h) => { const rows = 5;
+      for (let r = 0; r < rows; r++) { const yy = y + (r + .5) * h / rows, plug = r === 1 || r === 3;
+        c.strokeStyle = plug ? 'rgba(90,60,70,.85)' : '#5a141c'; c.lineWidth = 15;
+        c.beginPath(); c.moveTo(x, yy);
+        c.bezierCurveTo(x + w * .3, yy + (r % 2 ? -22 : 20), x + w * .7, yy + (r % 2 ? 22 : -20), x + w, yy); c.stroke();
+        c.strokeStyle = plug ? 'rgba(180,150,160,.5)' : '#e8b8b8'; c.lineWidth = 2;
+        c.beginPath(); c.moveTo(x, yy);
+        c.bezierCurveTo(x + w * .3, yy + (r % 2 ? -22 : 20), x + w * .7, yy + (r % 2 ? 22 : -20), x + w, yy); c.stroke();
+        const at = u => { const t2 = u, mt = 1 - t2;                                                     // a point on that curve
+          const px = mt * mt * mt * x + 3 * mt * mt * t2 * (x + w * .3) + 3 * mt * t2 * t2 * (x + w * .7) + t2 * t2 * t2 * (x + w);
+          const y0 = yy, y1 = yy + (r % 2 ? -22 : 20), y2 = yy + (r % 2 ? 22 : -20), y3 = yy;
+          const py = mt * mt * mt * y0 + 3 * mt * mt * t2 * y1 + 3 * mt * t2 * t2 * y2 + t2 * t2 * t2 * y3;
+          return [px, py]; };
+        if (plug) { const [px, py] = at(.42);                                                            // the plug
+          c.fillStyle = 'rgba(232,216,160,.9)'; c.beginPath();
+          for (let i = 0; i <= 12; i++) { const a = i / 12 * T, rr = 13 + Math.sin(a * 5) * 3;
+            const qx = px + Math.cos(a) * rr, qy = py + Math.sin(a) * rr; i ? c.lineTo(qx, qy) : c.moveTo(qx, qy); }
+          c.closePath(); c.fill();
+          const [ax2, ay2] = at(.2); rbc(ax2, ay2, 7, 0);
+          const [bx2, by2] = at(.3); rbc(bx2, by2, 7, 0); }
+        else for (let i = 0; i < 5; i++) { const u = ((G.t * .5 + i / 5) % 1), [px, py] = at(u); rbc(px, py, 7, 0); }
+        if (!G.clean && r === 1) G.text(x + w + 12, yy + 4, 'plugged', {al: 'left', fs: 12, col: am, raw: 1});
+        if (!G.clean && r === 2) G.text(x + w + 12, yy + 4, 'racing past', {al: 'left', fs: 12, col: rd, raw: 1}); }
+      for (let r = 0; r < rows; r++) { const yy = y + (r + .5) * h / rows;                               // the cells waiting
+        for (let i = 0; i < 4; i++) { c.fillStyle = 'rgba(150,120,130,.45)'; c.beginPath();
+          c.ellipse(x + 40 + i * (w - 80) / 3, yy + 32, 13, 9, 0, 0, T); c.fill(); } } };
+
+    // ---- the old tube out, a new one in, and the drug on the bug --------------
+    const swap = (x, y, s) => { const k = s, go = ease(cl((since - .8) / 2));
+      c.save(); c.translate(x, y);
+      c.globalAlpha = 1 - go * .55;                                                                    // the old one leaving
+      c.strokeStyle = '#cfc8b4'; c.lineWidth = 12 * k; c.lineCap = 'round';
+      c.beginPath(); c.moveTo(-90 * k - go * 70 * k, -36 * k); c.lineTo(40 * k - go * 70 * k, -36 * k); c.stroke();
+      for (let i = 0; i < 9; i++) rod(-80 * k + i * 14 * k - go * 70 * k, -36 * k + (i % 2 ? 5 : -5) * k, 5 * k, 0, '#8fd0a8');
+      c.globalAlpha = 1;
+      c.strokeStyle = '#f2efe6'; c.lineWidth = 12 * k;                                                  // the new one
+      c.beginPath(); c.moveTo(-90 * k + (1 - go) * 70 * k, 26 * k); c.lineTo(40 * k + (1 - go) * 70 * k, 26 * k); c.stroke();
+      c.strokeStyle = 'rgba(160,176,192,.7)'; c.lineWidth = 4 * k;
+      c.beginPath(); c.moveTo(-88 * k + (1 - go) * 70 * k, 26 * k); c.lineTo(38 * k + (1 - go) * 70 * k, 26 * k); c.stroke();
+      if (go > .6) { c.fillStyle = 'rgba(230,207,114,.9)'; c.beginPath();                               // the sample from the new tube
+        c.roundRect(58 * k, 6 * k, 26 * k, 54 * k, 6 * k); c.fill();
+        c.strokeStyle = 'rgba(240,248,255,.7)'; c.lineWidth = 2; c.stroke(); }
+      c.restore(); };
+
+    const burst = (x, y, s) => { const k = s, ph = ((G.t - D.at) % 4) / 4, br = cl((ph - .45) / .35);
+      c.save(); c.translate(x, y);
+      c.fillStyle = '#8fd0a8'; c.beginPath();
+      c.roundRect(-44 * k, -20 * k, 88 * k * (1 + br * .1), 40 * k * (1 + br * .35), 20 * k); c.fill();
+      c.strokeStyle = br > .1 ? G.rgba(rd, .9) : 'rgba(20,40,30,.6)'; c.lineWidth = 2.4; c.stroke();
+      for (let i = 0; i < 6; i++) { const u = ((G.t * .7 + i / 6) % 1);                                  // the antibiotic arriving
+        c.fillStyle = G.rgba(vi, .9 * (1 - u * .4)); c.beginPath();
+        c.arc(-92 * k + u * 54 * k, -30 * k + i * 11 * k, 5.4 * k, 0, T); c.fill(); }
+      if (br > .05) for (let i = 0; i < 9; i++) { const a = i / 9 * T;                                   // the wall giving way
+        c.fillStyle = G.rgba('#8fd0a8', .8 * br); c.beginPath();
+        c.arc(Math.cos(a) * (46 + br * 40) * k, Math.sin(a) * (24 + br * 30) * k, 4.4 * k, 0, T); c.fill(); }
+      c.restore(); };
+
+    // ---- the drain through the back --------------------------------------------
+    const neph = (x, y, s) => { const k = s, run = ease(cl((since - 1.4) / 2));
+      c.fillStyle = SKN; c.beginPath();                                                                  // the back
+      c.moveTo(x - 150 * k, y - 120 * k);
+      c.quadraticCurveTo(x - 186 * k, y, x - 150 * k, y + 130 * k);
+      c.lineTo(x - 104 * k, y + 130 * k); c.lineTo(x - 104 * k, y - 120 * k); c.closePath(); c.fill();
+      c.strokeStyle = 'rgba(120,80,60,.5)'; c.lineWidth = 2; c.stroke();
+      c.fillStyle = 'rgba(234,222,206,.5)'; c.beginPath();                                               // a rib above
+      c.ellipse(x - 128 * k, y - 96 * k, 30 * k, 11 * k, .3, 0, T); c.fill();
+      kid(x + 30 * k, y, .92 * k, {block: 1, stone: 1});
+      c.strokeStyle = '#dfe8f2'; c.lineWidth = 6 * k; c.lineCap = 'round';                               // the tube in
+      c.beginPath(); c.moveTo(x - 168 * k, y + 74 * k);
+      c.quadraticCurveTo(x - 80 * k, y + 52 * k, x + 8 * k, y + 6 * k); c.stroke();
+      c.strokeStyle = 'rgba(120,150,180,.8)'; c.lineWidth = 2;
+      c.beginPath(); c.moveTo(x - 168 * k, y + 74 * k);
+      c.quadraticCurveTo(x - 80 * k, y + 52 * k, x + 8 * k, y + 6 * k); c.stroke();
+      c.fillStyle = 'rgba(216,208,154,.25)'; c.beginPath();                                              // the bag
+      c.roundRect(x - 212 * k, y + 80 * k, 58 * k, 78 * k, 10 * k); c.fill();
+      c.strokeStyle = 'rgba(200,220,235,.6)'; c.lineWidth = 2; c.stroke();
+      c.save(); c.beginPath(); c.roundRect(x - 212 * k, y + 80 * k, 58 * k, 78 * k, 10 * k); c.clip();
+      c.fillStyle = G.rgba(PUS, .85); c.fillRect(x - 212 * k, y + 158 * k - run * 54 * k, 58 * k, 60 * k); c.restore();
+      for (let i = 0; i < 7; i++) { const u = ((G.t * .5 + i / 7) % 1);                                  // pus running out
+        c.fillStyle = G.rgba(PUS, .9 * run); c.beginPath();
+        c.arc(lp(x + 6 * k, x - 166 * k, u), lp(y + 8 * k, y + 76 * k, u), 5.4 * k, 0, T); c.fill(); } };
+
+    // ---- the scope from below, and the laser ----------------------------------
+    const laser = (x, y, s) => { const k = s, on = ((G.t - D.at) % 3) / 3, hit = on > .35;
+      c.strokeStyle = '#e8d6c4'; c.lineWidth = 26 * k; c.lineCap = 'round';                              // the ureter
+      c.beginPath(); c.moveTo(x - 30 * k, y - 140 * k); c.quadraticCurveTo(x + 24 * k, y, x - 10 * k, y + 150 * k); c.stroke();
+      c.strokeStyle = '#2a1c20'; c.lineWidth = 17 * k;
+      c.beginPath(); c.moveTo(x - 30 * k, y - 140 * k); c.quadraticCurveTo(x + 24 * k, y, x - 10 * k, y + 150 * k); c.stroke();
+      const shards = cl((on - .35) / .5);
+      c.fillStyle = '#dcd2bc'; c.beginPath();                                                            // what is left of the stone
+      for (let i = 0; i <= 14; i++) { const a = i / 14 * T, rr = (15 - shards * 9 + Math.sin(a * 5) * 3) * k;
+        const px = x + 8 * k + Math.cos(a) * rr, py = y - 26 * k + Math.sin(a) * rr * 1.1;
+        i ? c.lineTo(px, py) : c.moveTo(px, py); } c.closePath(); c.fill();
+      c.strokeStyle = '#8a8270'; c.lineWidth = 2; c.stroke();
+      if (shards > .05) for (let i = 0; i < 12; i++) { const a = hs(i) * T;                               // dust washing out
+        c.fillStyle = G.rgba('#dcd2bc', .85 * shards); c.beginPath();
+        c.arc(x + 8 * k + Math.cos(a) * (20 + shards * 40) * k, y - 26 * k + Math.sin(a) * (16 + shards * 54) * k + shards * 30 * k,
+          (2.4 + hs(i + 3) * 2.6) * k, 0, T); c.fill(); }
+      c.strokeStyle = '#8fa8c0'; c.lineWidth = 9 * k;                                                     // the scope
+      c.beginPath(); c.moveTo(x - 12 * k, y + 150 * k); c.quadraticCurveTo(x + 20 * k, y + 60 * k, x + 8 * k, y + 14 * k); c.stroke();
+      c.strokeStyle = G.rgba('#9fe8ff', hit ? .95 : .25); c.lineWidth = 3.4 * k;                          // the fiber and its light
+      c.beginPath(); c.moveTo(x + 8 * k, y + 14 * k); c.lineTo(x + 8 * k, y - 12 * k); c.stroke();
+      if (hit) { c.fillStyle = G.rgba('#bff2ff', .6); c.beginPath(); c.arc(x + 8 * k, y - 16 * k, 13 * k, 0, T); c.fill(); } };
+
+    const PX = sh(8, 630), PW = sh(244, 344), PY = sh(16, 252), PB = sh(452, 252);
+    let rows = [], hr = 124, ttl = '', af = 0;
+
+    if (n === 0) { cath(sh(130, 120), sh(250, 244), .95);
+      tubecut(sh(292, 284), sh(214, 206), sh(300, 312), sh(184, 190));
+      arw(sh(220, 212), sh(268, 262), sh(284, 276), sh(290, 286), 'rgba(200,220,235,.5)', 2.6);
+      tagt(sh(130, 152), sh(160, 140), sh('cloudy urine in the bladder', 'cloudy urine'), URN, 'center', 12);
+      tagt(sh(442, 440), sh(432, 442), sh('a living film on the wall', 'a film on the wall'), g1, 'center', 12);
+      if (!G.clean) tagt(130, 424, 'the balloon holds it in', '#9fb3c6', 'center', 11);
+      panel(PX, PY, PW, [[sh('bacteria live in the tube', 'bugs in the tube'), g1],
+        [sh('that alone is not an infection', 'not yet an infection'), wt],
+        [sh('it matters once they are shut in', 'unless shut in'), am]],
+        sh('The film on the tube', 'The tube'), g1);
+      rows = [['A long-term catheter, two infections this year', am], ['Cloudy, foul-smelling urine for two days', rd],
+        ['Fever and confusion', rd], ['Colonized is not infected: it is not treated alone', '#9fb3c6']]; }
+
+    if (n === 1) { kid(sh(160, 150), sh(250, 240), .94, {block: 1, stone: 1});
+      kid(sh(432, 430), sh(250, 240), .94, {flip: 1});
+      tagt(sh(160, 150), sh(130, 112), sh('left: stretched and full of pus', 'full of pus'), PUS, 'center', 12);
+      tagt(sh(432, 430), sh(130, 112), sh('right: draining normally', 'the right is fine'), g1, 'center', 12);
+      arw(sh(380, 372), sh(462, 478), sh(252, 244), sh(438, 430), G.rgba(rd, .6), 2.4);
+      tagt(sh(444, 438), sh(478, 496), sh('a 9 mm stone, and nothing passes', 'a 9 mm stone'), rd, 'center', 12);
+      panel(PX, sh(452, 252), PW, [[sh('infected urine with no way out', 'no way out'), rd],
+        [sh('an abscess with a pipe to the blood', 'it is an abscess'), rd],
+        [sh('no antibiotic reaches it alone', 'drugs alone fail'), am]],
+        sh('A stone shuts the way', 'The stone'), rd);
+      rows = [['Creatinine 1.0 two months ago, 2.4 now', rd], ['Left collecting system dilated on ultrasound', am],
+        ['A 9 mm stone at the lower ureter', rd], ['The right kidney is normal', g1]]; }
+
+    if (n === 2) { backflow(sh(186, 172), sh(300, 296), .92);
+      tagt(sh(150, 160), sh(160, 140), sh('the pressure has nowhere to go', 'pressure inside'), am, 'center', 12);
+      tagt(sh(420, 440), sh(180, 160), sh('into a vein of the kidney', 'into a vein'), VN === 0 ? bl : bl, 'center', 12);
+      tagt(sh(420, 414), sh(500, 520), sh('a white cell meets one, and the alarm goes out', 'the alarm goes out'), rd, 'center', 12);
+      panel(PX, PY, PW, [[sh('urine is pressed backwards', 'pressed backwards'), am],
+        [sh('the bugs reach the blood', 'into the blood'), rd],
+        [sh('hours, not days', 'hours, not days'), rd]],
+        sh('Pushed into the blood', 'Into the blood'), rd);
+      rows = [['Temperature 102.9 F', rd], ['White cells 22,400 with 18% bands', rd],
+        ['Lactate 4.6 mmol/L', rd], ['Blood cultures from two sites', wt]]; }
+
+    if (n === 3) { const slack = ease(cl((since - .8) / 2.2));
+      ring(sh(182, 170), sh(296, 292), 1, {slack: slack, no: slack, lps: 1, fast: 1,
+        col: rd, ttl: sh('his, now', 'his, now')});
+      ring(sh(452, 448), sh(296, 292), .72, {slack: 0, no: 0, col: g1, ttl: sh('how it should be', 'as it should be')});
+      tagt(sh(182, 170), sh(148, 126), sh('the lining pours out nitric oxide', 'nitric oxide'), bl, 'center', 12);
+      panel(PX, sh(452, 252), PW, [[sh('the ring of muscle lets go', 'the ring lets go'), rd],
+        [sh('the container has grown', 'a bigger container'), am],
+        [sh('enough blood, and not enough pressure', 'pressure falls'), rd]],
+        sh('The rings let go', 'Rings let go'), rd);
+      rows = [['BP 84/38, a mean of 53', rd], ['Resistance about 480', rd],
+        ['Wide pulse pressure, warm hands', am], ['Usual would be 900 to 1,400', '#9fb3c6']]; }
+
+    if (n === 4) { fast(sh(150, 140), sh(230, 214), 1.5);
+      leaky(sh(40, 30), sh(440, 448), sh(520, 546), 56);
+      tagt(sh(150, 140), sh(342, 330), sh('124 beats of 66 mL: 8.2 L a minute', '8.2 L a minute'), rd, 'center', 12);
+      tagt(sh(420, 410), sh(196, 176), sh('warm, pink hands', 'warm hands'), am, 'center', 12);
+      tagt(sh(300, 290), sh(544, 560), sh('and water leaking out of the capillaries', 'water leaks out'), bl, 'center', 12);
+      { const hx = sh(440, 432), hy = sh(272, 258), k = .92;                                       // a warm hand
+        c.fillStyle = SKN; c.beginPath(); c.ellipse(hx, hy, 40 * k, 50 * k, .2, 0, T); c.fill();
+        c.strokeStyle = 'rgba(120,80,60,.5)'; c.lineWidth = 2; c.stroke();
+        for (let i = 0; i < 4; i++) { c.beginPath();
+          c.roundRect(hx - 30 * k + i * 19 * k, hy - 78 * k, 15 * k, 46 * k, 8 * k); c.fill(); c.stroke(); }
+        c.beginPath(); c.roundRect(hx + 30 * k, hy - 20 * k, 32 * k, 14 * k, 7 * k); c.fill(); c.stroke();
+        for (let i = 0; i < 6; i++) { const u = ((G.t * .6 + i / 6) % 1);
+          c.strokeStyle = G.rgba(rd, .45 * (1 - u)); c.lineWidth = 2;
+          c.beginPath(); c.arc(hx, hy, (46 + u * 26) * k, -.6, 2.4); c.stroke(); } }
+      panel(PX, PY, PW, [[sh('more flow than a healthy man', 'more than normal'), am],
+        [sh('and still no pressure', 'still no pressure'), rd],
+        [sh('warm and pink is not safe', 'warm is not safe'), rd]],
+        sh('Warm, fast, in vain', 'Warm and fast'), am);
+      rows = [['HR 124, 66 mL a beat, 8.2 L/min, CI 4.3', am], ['CVP 4, wedge 7', rd],
+        ['SpO2 93%, RR 26', rd], ['A high output does not mean he is safe', '#9fb3c6']]; }
+
+    if (n === 5) { bed(sh(30, 22), sh(150, 140), sh(430, 440), sh(300, 320));
+      tagt(sh(244, 238), sh(136, 116), sh('one patch of small vessels', 'small vessels'), wt, 'center', 12);
+      tagt(sh(244, 238), sh(494, 512), sh('the blood that races never reaches the cells', 'it never reaches them'), rd, 'center', 12);
+      panel(PX, PY, PW, [[sh('some plugged, some racing', 'plugged or racing'), am],
+        [sh('oxygen arrives and is not used', 'not taken up'), rd],
+        [sh('high SvO2 with a rising lactate', 'SvO2 high, lactate up'), rd]],
+        sh('Blood that rushes past', 'Rushing past'), am);
+      rows = [['SvO2 80% while the lactate climbs', rd], ['Lactate 4.6 mmol/L', rd],
+        ['Platelets 88,000', am], ['Mottled knees', '#9fb3c6']]; }
+
+    if (n === 6) { swap(sh(214, 200), sh(216, 200), 1.05);
+      burst(sh(408, 400), sh(408, 412), 1);
+      tagt(sh(214, 208), sh(120, 102), sh('the old tube comes out, film and all', 'the old tube out'), am, 'center', 12);
+      tagt(sh(214, 222), sh(320, 306), sh('the sample comes from the new one', 'sample from the new'), g1, 'center', 12);
+      tagt(sh(408, 400), sh(512, 530), sh('then the drug cuts the wall', 'then the drug'), vi, 'center', 12);
+      panel(PX, sh(452, 252), PW, [[sh('cultures first, then the drug', 'cultures first'), g1],
+        [sh('an old tube grows the tube', 'old tube lies'), am],
+        [sh('about 2.2 L of fluid for him', '30 mL per kg'), bl]],
+        sh('A new tube first', 'New tube first'), g1);
+      rows = [['Cultures first, antibiotics within the hour', g1], ['Urine from the new catheter, not the old one', g1],
+        ['30 mL/kg: about 2.2 L, reassessed as it goes', bl], ['Narrow the drug on day three', '#9fb3c6']]; }
+
+    if (n === 7) { const tight = ease(cl((since - 1) / 2.2));
+      ring(sh(196, 182), sh(292, 288), 1.04, {slack: 1 - tight * .72, no: .3, ne: 1,
+        col: g1, ttl: sh('the ring holds again', 'it holds again')});
+      { const gx = sh(402, 396), gy = sh(214, 200);                                                  // the pressure coming up
+        c.fillStyle = 'rgba(8,10,16,.55)'; c.beginPath(); c.roundRect(gx, gy, sh(182, 190), sh(190, 200), 10); c.fill();
+        c.strokeStyle = 'rgba(160,184,206,.22)'; c.lineWidth = 1; c.stroke();
+        const base = gy + sh(168, 176);
+        c.strokeStyle = 'rgba(160,184,206,.5)'; c.setLineDash([5, 5]); c.lineWidth = 1.4;
+        c.beginPath(); c.moveTo(gx + 10, base - sh(84, 88)); c.lineTo(gx + sh(172, 180), base - sh(84, 88)); c.stroke(); c.setLineDash([]);
+        c.strokeStyle = g1; c.lineWidth = 3.4; c.beginPath();
+        for (let i = 0; i <= 50; i++) { const u = i / 50, px = gx + 12 + u * sh(156, 164);
+          const v = lp(53, 75, ease(cl(u / Math.max(.08, tight))));
+          const py = base - (v - 40) / 50 * sh(140, 146); i ? c.lineTo(px, py) : c.moveTo(px, py); } c.stroke();
+        if (!G.clean) G.text(gx + 14, base - 92, 'a mean of 65', {al: 'left', fs: 11, col: '#9fb3c6', raw: 1});
+        tagt(gx + sh(90, 95), base + sh(30, 48), sh('mean 53 to 75', 'mean 53 to 75'), g1, 'center', 12); }
+      hr = 104;
+      panel(PX, PY, PW, [[sh('norepinephrine on the muscle', 'on the muscle'), am],
+        [sh('it buys hours, it does not cure', 'it buys hours'), wt],
+        [sh('at 81, aim at the lower end', 'aim lower at 81'), g1]],
+        sh('The rings hold again', 'Holding again'), g1);
+      rows = [['HR 104, BP 108/58 (mean 75)', g1], ['66 mL a beat, 6.9 L/min', g1],
+        ['Resistance about 775', g1], ['CVP 8, SvO2 74%', g1]]; }
+
+    if (n === 8) { neph(sh(290, 282), sh(286, 280), .96);
+      tagt(sh(158, 178), sh(168, 146), sh('a needle through the back', 'through the back'), wt, 'center', 12);
+      tagt(sh(120, 140), sh(520, 542), sh('60 mL of pus at once', '60 mL of pus'), PUS, 'center', 12);
+      tagt(sh(392, 386), sh(470, 490), sh('the stone stays where it is, for now', 'the stone stays'), am, 'center', 12);
+      hr = 104;
+      panel(PX, PY, PW, [[sh('letting the pressure out is the treatment', 'let the pressure out'), g1],
+        [sh('a drain or a stent, either way', 'drain or stent'), wt],
+        [sh('today, not tomorrow', 'today, not tomorrow'), rd]],
+        sh('A drain through the back', 'The drain'), g1);
+      rows = [['60 mL of pus drained', PUS], ['Fever settles over 24 to 48 hours', g1],
+        ['The pressor comes down, creatinine falls', g1], ['Everything else only held him steady', '#9fb3c6']]; }
+
+    if (n === 9) { laser(sh(250, 240), sh(300, 296), 1);
+      kid(sh(470, 462), sh(250, 244), .78, {});
+      tagt(sh(250, 240), sh(126, 106), sh('a scope from below, and a laser', 'a laser from below'), bl, 'center', 12);
+      tagt(sh(470, 462), sh(452, 468), sh('the kidney is slim again', 'slim again'), g1, 'center', 12);
+      hr = 82;
+      panel(PX, sh(452, 252), PW, [[sh('the stone, three weeks later', 'three weeks later'), g1],
+        [sh('a quiet field, not a septic one', 'a quiet field'), wt],
+        [sh('no antibiotic for cloudy urine alone', 'no drug for cloudy'), am]],
+        sh('Then the stone itself', 'The stone, later'), g1);
+      rows = [['Creatinine 1.2 mg/dL', g1], ['The drain is out, the stone is dust', g1],
+        ['The catheter stays, because of his prostate', am],
+        ['Cloudy urine without fever is not treated', '#9fb3c6']]; }
+
+    ttl = hr === 124 ? sh('Sinus tach 124', 'Sinus 124') : hr === 104 ? sh('Sinus 104', 'Sinus 104') : sh('Sinus 82', 'Sinus 82');
+    const per = 60 / hr, beats = [], Mi = Math.floor((G.t - D.at) / per);
+    for (let kk = 0; kk < 34; kk++) { const tt = D.at + (Mi - kk) * per;
+      if (tt > 0) beats.push(hr === 124 ? {t: tt, sm: .85} : {t: tt}); }
+    G.ecg(620, 44, 356, 180, beats, ttl, af);
+    G.readout(620, 262, 356, G.clean ? rows.slice(0, 3) : rows, 15);
+  }
+});
+
 })();

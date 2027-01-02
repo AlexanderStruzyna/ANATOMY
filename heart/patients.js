@@ -45,7 +45,7 @@ hypovol:{who:'27-year-old woman, 5\'8" (173 cm), 160 lb (73 kg), landscaper, bel
  ex:'Pale, anxious, thirsty. HR 132, BP 82/60, RR 26, cool clammy skin, capillary refill 4 seconds, collapsed neck veins. Seat-belt bruise across the abdomen, left upper quadrant tenderness and guarding. GCS 14.',
  labs:'Hemoglobin 10.1 g/dL (it lags behind blood loss), lactate 4.8 mmol/L, base deficit minus 8, INR 1.4, fibrinogen 140 mg/dL. Pregnancy test negative.',
  img:'FAST scan: free fluid in Morison pouch and around the spleen. Inferior vena cava under 1 cm and collapsing fully. Bedside echo: small, hyperdynamic "kissing" LV. CT (after stabilization): grade IV splenic laceration with active contrast blush.'},
-septic:{who:'81-year-old man, retired machinist, admitted from a nursing home',
+septic:{who:'81-year-old man, 5\'9" (175 cm), 165 lb (75 kg), retired machinist, admitted from a nursing home',
  story:'Two days of fever and confusion. Staff noticed cloudy, foul-smelling urine from his long-term catheter and he stopped eating. Now drowsy and mottled.',
  hx:'Parkinson disease, benign prostatic hyperplasia with a long-term indwelling catheter, mild dementia, type 2 diabetes. Takes carbidopa-levodopa, tamsulosin, metformin. Two urinary infections this year.',
  ex:'Febrile 102.9 °F (39.4 °C), flushed and warm peripheries early on with bounding pulses. HR 124, BP 84/38 (MAP 53), RR 26. Dry mucous membranes. Suprapubic tenderness. Purulent urine in the bag.',

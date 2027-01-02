@@ -86,13 +86,13 @@ export const SCEN = [
  tx:[{label:'Transfuse blood products', set:{rhythm:'nsr', hr:96, vit:{spo2:98, rr:18, hr:96, sbp:108, dbp:66, cvp:6, pas:22, pad:9, paop:9, ci:2.6, co:4.9, svr:1210, svo2:68}, vis:{dil:[0,0,0,0]}}, note:'Filling pressures and output recover.'}]},
 
 {id:'septic', g:'Shock and hemodynamics', title:'Septic (distributive) shock', rhythm:'stach', hr:124,
- vit:V({hr:124, sbp:84, dbp:38, spo2:93, cvp:4, pas:22, pad:8, paop:7, co:8.2, ci:4.3, svr:520, svo2:80, rr:26}),
+ vit:V({hr:124, sbp:84, dbp:38, spo2:93, cvp:4, pas:22, pad:8, paop:7, co:8.2, ci:4.3, svr:480, svo2:80, rr:26}),
  vis:{dil:[-0.03, -0.03, -0.03, -0.03]}, view:'front',
  sum:'Vasodilation drops SVR. Early on the heart is hyperdynamic with a high output; later, septic cardiomyopathy can set in.',
  find:['Low SVR, high CO/CI, wide pulse pressure, low diastolic pressure', 'High SvO₂ (poor oxygen extraction), rising lactate', 'Warm flushed skin early'],
  mgmt:['Cultures, then antibiotics within 1 hour; source control', 'At least 30 mL/kg balanced crystalloid over 3 hours for shock or poor perfusion, guided by reassessment', 'Norepinephrine first-line to a MAP of 65 for most adults (60 to 65 is the suggested first target at age 65 and over); add vasopressin; hydrocortisone while a vasopressor is needed'],
  watch:['Fluid overload; reassess with dynamic measures (pulse pressure variation, passive leg raise)'],
- tx:[{label:'Fluids and norepinephrine', set:{hr:104, vit:{spo2:95, rr:22, hr:104, sbp:108, dbp:58, svr:880, cvp:8, paop:10, ci:3.6, svo2:74}, vis:{dil:[0,0,0,0]}}, note:'MAP back above 65. The infected source still has to be drained or removed.'}]},
+ tx:[{label:'Fluids and norepinephrine', set:{hr:104, vit:{spo2:95, rr:22, hr:104, sbp:108, dbp:58, svr:775, cvp:8, paop:10, ci:3.6, co:6.9, svo2:74}, vis:{dil:[0,0,0,0]}}, note:'MAP back above 65. The infected source still has to be drained or removed.'}]},
 
 {id:'tamponade', g:'Pericardium, valves and muscle', title:'Cardiac tamponade', rhythm:'stach', hr:124,
  vit:V({hr:124, sbp:82, dbp:66, spo2:94, cvp:20, pas:28, pad:20, paop:20, co:3.0, ci:1.6, svr:1600, svo2:50, rr:26}), lead:'II',
