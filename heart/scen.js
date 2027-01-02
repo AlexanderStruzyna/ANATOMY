@@ -306,7 +306,7 @@ export const SCEN = [
  tx:[{label:'Fluid and a short-acting beta blocker (esmolol)', set:{hr:88, vit:{rr:16, hr:88, sbp:108, dbp:66, cvp:8, paop:15, ci:2.8, co:4.54, svo2:66}}, note:'Filling the small chamber and slowing the hard base widens the way out: the gradient falls from 40 to about 15 mmHg. Dobutamine and nitroglycerin would narrow it further.'}]},
 
 {id:'lvad', g:'Cardiac surgery and devices', title:'LVAD patient (continuous-flow pump)', rhythm:'nsr', hr:84,
- vit:V({hr:84, sbp:88, dbp:76, spo2:97, cvp:8, paop:10, ci:2.5, svo2:66}), lead:'II', mods:{vad:true}, dev:['lvad'], vis:{dil:[0, 0.05, 0.05, 0.12], kin:{lad:0.3, lcx:0.3, rca:0.4}}, view:'front',
+ vit:V({hr:84, sbp:78, dbp:69, spo2:97, cvp:8, paop:10, ci:1.3, co:3.1, svo2:56}), lead:'II', mods:{vad:true}, dev:['lvad'], vis:{dil:[0, 0.05, 0.05, 0.12], kin:{lad:0.3, lcx:0.3, rca:0.4}}, view:'front',
  sum:'A pump at the LV apex pulls blood continuously into the aorta. The patient may have no palpable pulse; BP is read as a mean with Doppler.',
  find:['Narrow pulse pressure or no pulse; MAP target 70 to 90 by Doppler', 'Pump speed, flow, power and pulsatility index on the controller', 'Suction events with low volume (low flow, arrhythmias)'],
  mgmt:['Unresponsive LVAD patient with poor perfusion: start chest compressions while someone else checks the pump (hum, alarms, driveline and power)', 'Low flow: give fluid, check for RV failure, tamponade or thrombosis', 'Anticoagulation with warfarin; watch for GI bleeding and driveline infection'],

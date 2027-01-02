@@ -21759,4 +21759,535 @@ S.push({id: 'ninedaysstill', sim: 'heart', lv: 'Organ', title: 'Nine days still:
   }
 });
 
+// ------------------------------------------------------------------------------------
+// heart/pumpandbleed: a continuous-flow pump, no pulse, and bleeding from the stomach (case lvad)
+// ------------------------------------------------------------------------------------
+S.push({id: 'pumpandbleed', sim: 'heart', lv: 'Organ', title: 'Pump and bleed: a heart pump with no pulse, and why its owner bleeds from the stomach',
+  zin: 'myo-ap', zout: 'organ',
+  kw: /LVAD|assist device|HeartMate|continuous.flow|driveline|Doppler|opening pressure|von Willebrand|ADAMTS|angiodysplasia|GI bleed|melena|low.flow|pulsatility|pump thrombosis|LDH/i,
+  src: [['2023 ISHLT guidelines for mechanical circulatory support', P('37245143')],
+    ['The fully magnetically levitated heart pump: final trial report', P('30883052')],
+    ['Loss of the long von Willebrand chains in every pump patient tested, and bleeding', P('20598466')],
+    ['Missing von Willebrand factor and fragile new vessels in the gut', P('41587100')],
+    ['Bleeding from the gut after a heart pump: how often, and where', P('30973400')],
+    ['Clots in the pump, and the LDH that announces them', P('24283197')],
+    ['How accurate the Doppler blood pressure is in pump patients', P('31099483')],
+  ],
+  steps: [
+    {t: 'A pump at the tip of the left ventricle', d: '<b>What you see:</b> his heart with the pump that has kept him alive for 18 months. A short metal inlet sits in the tip of the left ventricle. Inside the housing one rotor floats in a magnetic field and spins, throwing blood into a fabric tube, the outflow graft, which is sewn into the aorta just above the heart. A cable, the driveline, leaves the pump, passes under the skin and comes out through the wall of the belly to the controller and two batteries that he wears.<br><b>Why it matters:</b> his own left ventricle is too weak to keep him alive, so the pump does its work. Everything depends on three things that a healthy heart never needs: electricity, a cable through the skin, and blood thin enough not to clot on metal. Each of them is a way this can go wrong, and a patient who comes in sick is checked along that list: power, driveline, alarms, then the blood.<br><b>Numbers:</b> speed 5,400 turns a minute, set by his team and held by the controller. Usual flow about 4 to 6 L/min. His before this week: 4.8 L/min.'},
+    {t: 'Why he has no pulse', d: '<b>What you see:</b> two pressure tracings. A healthy artery swings between 120 and 80 with each beat, and that swing is the pulse you feel. His is almost a straight line, because the rotor pushes blood at one steady rate. Below, his aortic valve: it stays shut, since the blood leaves the ventricle through the pump and enters the aorta above the valve. On the right, how his pressure is measured.<br><b>Why it matters:</b> no pulse at the wrist is normal for him and does not mean his heart has stopped. An automatic cuff and often the finger clip need a pulse to work, so they fail or give nonsense. Instead a cuff is pumped up and slowly let down while a Doppler probe listens over the artery. The pressure at which the sound of flow first returns is the opening pressure, and with so little swing it is close to the mean.<br><b>Numbers:</b> Doppler opening pressure 72 mmHg. The aim is a mean of 70 to 90. Higher pressures make it harder for the pump to push blood out and raise the risk of a stroke.'},
+    {t: 'His numbers tonight', d: '<b>What you see:</b> the screen of his controller beside two tubes of his blood. The speed is what it always is. The flow has dropped and the low-flow alarm is sounding. The power, the electricity the rotor draws, has not changed. The pulsatility index, the small swing in flow that his own ventricle adds with each beat, is low.<br><b>Why it matters:</b> only two of these numbers are measured, the speed and the power. The flow is calculated from them, so anything that changes the power falsely changes the flow reading. The pulsatility index tells how full the ventricle is: a full chamber adds a swing with each beat, an empty one adds almost nothing. Read together with a hemoglobin that has fallen by a third, the screen says there is too little blood in the chamber for the pump to move.<br><b>Numbers:</b> hemoglobin 6.9 g/dL (10.5 before). INR 3.4 (goal 2 to 3). Flow 4.8 down to 3.1 L/min. Speed 5,400. Power steady. Pulsatility index low.'},
+    {t: 'Three reasons he bleeds', d: '<b>What you see:</b> the same small wound in a vessel wall three times. To close it the blood needs three things in order: a glue that catches platelets at the torn edge, platelets that pile up and call in more, and a net of fibrin that ties the pile down. Each picture shows one of them switched off. Warfarin takes away the net. Aspirin keeps the platelets from calling each other. The pump takes away the glue.<br><b>Why it matters:</b> two of the three are there on purpose, because blood clots on metal and a clot in the pump can kill. The third is a side effect of the pump itself that no tablet causes and no tablet fixes. Together they mean that a small leak in the gut, which a healthy person would seal in minutes without noticing, goes on for days.<br><b>Numbers:</b> INR 3.4, above his goal of 2 to 3. Aspirin daily. Black stools for 2 days. Hemoglobin 6.9 g/dL.'},
+    {t: 'Inside the pump: the glue is cut', d: '<b>What you see:</b> the narrow gap between the spinning rotor and its housing. Von Willebrand factor, the glue, travels in the blood as long chains coiled into balls. In the gap the blood next to the rotor moves far faster than the blood next to the wall, and that difference pulls each ball out into a straight chain. An enzyme called ADAMTS-13 cuts every chain that unrolls. What leaves the pump is short pieces.<br><b>Why it matters:</b> at a wound the same unrolling is useful, because a long stretched chain is what catches platelets out of fast-flowing blood. Short pieces cannot do it. The body keeps making new long chains and the pump keeps cutting them, all day, so the loss lasts as long as the pump runs. The same thing happens in an older person with a tightly narrowed aortic valve who bleeds from the gut, and it stops when the valve is replaced.<br><b>Numbers:</b> the longest chains were missing in every pump patient tested in one study. His laboratory report shows the same: low large von Willebrand multimers.'},
+    {t: 'In the stomach wall: a tangle of thin vessels', d: '<b>What you see:</b> a cut through the wall of his stomach, and the view through the camera. Just under the lining lies a flat red tangle of widened, thin-walled vessels, an angiodysplasia. One of them has opened and blood is seeping into the stomach, where acid turns it black on its way through the gut.<br><b>Why it matters:</b> these tangles grow in people whose blood flow no longer pulses, and the missing glue plays a part here too, because von Willebrand factor normally holds the growth of new vessels in check. They are fragile, they sit at the surface, and in blood that cannot clot they ooze for days. That is why the black stools came before the weakness. The camera finds the spot and can seal it with heat or a clip, and it will look for more, since they come in groups.<br><b>Numbers:</b> black stools for 2 days. Hemoglobin 10.5 down to 6.9 g/dL. With earlier pumps about 1 in 4 patients bled from the gut.'},
+    {t: 'One alarm, four causes', d: '<b>What you see:</b> four hearts with the same low-flow alarm. In the first the left ventricle is nearly empty, because blood has been lost. In the second the right ventricle has failed and sends too little across the lungs. In the third, fluid around the heart squeezes every chamber. In the fourth a clot sits in the pump itself.<br><b>Why it matters:</b> the pump can only send on what reaches it. Three of the four causes starve it from upstream, and one blocks it from inside, and they are treated in opposite ways: blood and fluid for the first, support for the right ventricle for the second, drainage for the third, and for the fourth stronger blood thinning or a new pump. The trap in all of them is to turn the speed up because the flow reads low. In an empty chamber a faster rotor pulls the wall against the inlet and the flow falls further.<br><b>Numbers:</b> his flow is 3.1 L/min, a cardiac index of 1.3 for his 2.35 m². CVP 8 mmHg, at the low end. PAOP 10. SvO2 56%.'},
+    {t: 'What tells them apart: power and LDH', d: '<b>What you see:</b> the four causes in a table, with the three findings that separate them: how full the veins are, what the power is doing, and the LDH, an enzyme that spills out of red cells when they are destroyed. His row is marked.<br><b>Why it matters:</b> a clot makes the rotor fight, so the power climbs, and it grinds red cells, so the LDH rises and the urine turns dark. A failing right ventricle and fluid around the heart both fill the veins. He has none of that: his veins are not full, his power has not moved and his LDH is not raised. What is left is an empty chamber, and the black stools say why. It matters to be sure, because the treatment he needs, stopping his blood thinners, is the last thing a pump with a clot in it should get.<br><b>Numbers:</b> LDH 280 U/L, not raised. Power steady. CVP 8 mmHg, neck veins not full. Echo: a small left ventricle and no fluid around the heart.'},
+    {t: 'The first hour', d: '<b>What you see:</b> what is done before the camera. Two units of red cells. Warfarin and aspirin stopped. A small dose of vitamin K. An acid blocker running into a vein. And a call to the center that put the pump in.<br><b>Why it matters:</b> the red cells fill the chamber, and the flow and the alarm answer within the hour, which also proves the diagnosis. The blood thinning is eased, not wiped out: large doses of vitamin K or clotting factor concentrates can tip a pump into clotting, and a clotted pump is worse than a bleeding stomach. They are kept for bleeding that threatens his life. Less acid lets a clot hold on the stomach wall. The center is called early because its team knows his pump, his speed and his history, and decides with you how far to reverse him and when to restart.<br><b>Numbers:</b> 2 units of red cells. Hemoglobin 6.9 g/dL to start. INR 3.4 to start. Speed left at 5,400.'},
+    {t: 'What never changes', d: '<b>What you see:</b> the three facts that stay true of him on every visit. No pulse at the wrist. A pressure that is one number, read with a Doppler probe and kept between 70 and 90. And blood that has to stay thin for as long as the pump runs.<br><b>Why it matters:</b> once the bleeding has stopped, warfarin is started again, because the danger of a clot in the pump never goes away. What can change is how much else he takes: with this newer pump aspirin is often left out for good, which lowers bleeding without a clear cost. Whoever meets him next, in an ambulance or an emergency room, needs to know the rest. An unresponsive pump patient with no pulse may be perfectly perfused, so look at his color and his breathing, listen for the hum of the pump, and check the controller, the driveline and the batteries. If he is not being perfused, chest compressions are started while someone else checks the pump.<br><b>Numbers:</b> Doppler mean 70 to 90 mmHg. INR goal 2 to 3. Speed 5,400 turns a minute. Two batteries, changed by hand.'},
+  ],
+  draw(G) { const c = G.ctx, T = G.TAU, D = this.D = this.D || {step: -1, at: 0};
+    if (D.step !== G.step) { D.step = G.step; D.at = G.t; }
+    const since = G.t - D.at, n = G.step, sh = (a, b) => G.narrow ? b : a,
+      cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lp = (a, b, u) => a + (b - a) * u,
+      hs = i => { const v = Math.sin(i * 127.1 + 11.7) * 43758.5; return v - Math.floor(v); },
+      ease = u => { const x = cl(u); return x * x * (3 - 2 * x); };
+    G.bg('#0e141a', '#040607');
+    const wt = '#e8eef4', g1 = '#5fe08a', rd = '#ff7a6a', am = '#ffd9a0', bl = '#9fd8ff', vi = '#c9a1e8',
+      MUS = '#b4666f', WALL = '#9d4750', PLA = '#9fb3c6', SKN = '#e8bfa0', NO = '#8ef0bc',
+      DRG = '#ffc46b', LIV = '#8e3f33';
+    const F = v => G.clean && v < 20 ? Math.round(v * 1.9) : v;
+    const TS = G.ts || 1, FIT2 = (t, fs, w) => Math.max(9, Math.min(fs, (w - 16) / (String(t).length * .6 * TS)));
+    const PX = sh(8, 630), PW = sh(244, 344), PY = sh(16, 252), PB = sh(452, 252);
+    const panel = (x, y, w, lines, ttl, col) => { const cn = G.clean, L = cn ? lines.slice(0, 1) : lines,
+      lh = cn ? 34 : 22, h = (cn ? 16 : 22) + L.length * lh + (ttl ? (cn ? 30 : 16) : 0),
+      fsL = L.reduce((m, [s]) => Math.min(m, FIT2(s, cn ? 23 : 13, w - 12)), 99),
+      fsT = ttl ? FIT2(ttl, cn ? 26 : 12, w - 12) : 0;
+      c.fillStyle = 'rgba(8,10,18,.92)'; c.beginPath(); c.roundRect(x, y, w, h, 10); c.fill(); G.taken(x, y, w, h);
+      c.strokeStyle = G.rgba(col, .5); c.lineWidth = 1.5; c.stroke();
+      if (ttl) G.text(x + 12, y + (cn ? 34 : 22), ttl, {al: 'left', fs: fsT, col: col, raw: 1});
+      L.forEach(([s, cc], i) => G.text(x + 12, y + (ttl ? (cn ? 72 : 48) : (cn ? 38 : 26)) + i * lh, s,
+        {al: 'left', fs: fsL, col: cc || wt, raw: 1})); };
+    const tagt = (px, py, t, col, al, fs) => { const f = (fs || 12) * (G.clean ? 1.9 : 1),
+      bw = t.length * f * TS * .58 + 14, bh = f * TS * 1.2 + 8,
+      bx = al === 'right' ? px - bw + 7 : al === 'left' ? px - 7 : px - bw / 2;
+      c.fillStyle = 'rgba(6,8,16,.9)'; c.beginPath(); c.roundRect(bx, py - bh + 6, bw, bh, 6); c.fill();
+      G.text(px, py, t, {al: al, fs: f, col: col, raw: 1}); };
+    const arw = (x1, y1, x2, y2, col, w = 3) => { const a = Math.atan2(y2 - y1, x2 - x1), h = 7 + w;
+      c.strokeStyle = col; c.lineWidth = w; c.lineCap = 'round'; c.beginPath(); c.moveTo(x1, y1);
+      c.lineTo(x2 - Math.cos(a) * h * .6, y2 - Math.sin(a) * h * .6); c.stroke();
+      c.fillStyle = col; c.beginPath(); c.moveTo(x2, y2);
+      c.lineTo(x2 - Math.cos(a - .42) * h, y2 - Math.sin(a - .42) * h);
+      c.lineTo(x2 - Math.cos(a + .42) * h, y2 - Math.sin(a + .42) * h); c.closePath(); c.fill(); };
+    const rbc = (px, py, r, a) => { c.fillStyle = '#ff9e9e'; c.beginPath();
+      c.ellipse(px, py, r, r * .66, a || 0, 0, T); c.fill();
+      c.fillStyle = 'rgba(150,36,46,.45)'; c.beginPath(); c.ellipse(px, py, r * .45, r * .3, a || 0, 0, T); c.fill(); };
+    const dot = (px, py, r, col) => { c.fillStyle = col; c.beginPath(); c.arc(px, py, r, 0, T); c.fill(); };
+
+    // ---- a smooth curve through points, a vessel, a place along a route ---------------
+    const crv = (pts, closed) => { const nn = pts.length; c.beginPath();
+      for (let i = 0; i < (closed ? nn : nn - 1); i++) { const p1 = pts[i], p2 = pts[(i + 1) % nn],
+        p0 = closed || i > 0 ? pts[(i - 1 + nn) % nn] : p1, p3 = closed || i < nn - 2 ? pts[(i + 2) % nn] : p2;
+        if (!i) c.moveTo(p1[0], p1[1]);
+        c.bezierCurveTo(p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6,
+          p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6, p2[0], p2[1]); }
+      if (closed) c.closePath(); };
+    const along = (pts, p) => { const L = []; let tot = 0;
+      for (let i = 1; i < pts.length; i++) { const d = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+        L.push(d); tot += d; }
+      let d = cl(p) * tot;
+      for (let i = 0; i < L.length; i++) { if (d <= L[i] || i === L.length - 1) { const f = L[i] ? cl(d / L[i]) : 0;
+        return [lp(pts[i][0], pts[i + 1][0], f), lp(pts[i][1], pts[i + 1][1], f)]; } d -= L[i]; }
+      return pts[0]; };
+    const rbc2 = (px, py, r, a, col) => { c.fillStyle = col; c.beginPath();
+      c.ellipse(px, py, r, r * .66, a || 0, 0, T); c.fill();
+      c.fillStyle = 'rgba(30,10,30,.35)'; c.beginPath(); c.ellipse(px, py, r * .45, r * .3, a || 0, 0, T); c.fill(); };
+    const beat = (u, per2) => { const ph = (u % per2) / per2; return ph < .4 ? ease(ph / .4) : 1 - ease(cl((ph - .4) / .5)); };
+
+    const STL = '#c9d3df', GRF = '#e9e2cf', DRV = '#aeb7c6', VWF = '#7ee0c2', PLT = '#c9a1e8', FIB = '#e8c48a';
+    const metal = (x1, y1, x2, y2) => { const g = c.createLinearGradient(x1, y1, x2, y2);
+      g.addColorStop(0, '#eef3f8'); g.addColorStop(.45, '#9aa6b6'); g.addColorStop(1, '#5d6878'); return g; };
+    const frame = (x, y, w, h, col, lw) => { c.strokeStyle = col || 'rgba(190,205,225,.6)'; c.lineWidth = lw || 2;
+      c.beginPath(); c.roundRect(x, y, w, h, 14); c.stroke(); };
+    const cap2 = (x, y, w, t, col) => G.text(x + 10, y + (G.clean ? 30 : 19), t, {al: 'left', fs: FIT2(t, G.clean ? 22 : 12, w - 8), col: col, raw: 1});
+
+    // ---- his chest, the heart, the pump at its tip, the graft, the driveline ----------
+    const pumpfig = (x, y, s, u) => { const M = a => a.map(q => [x + q[0] * s, y + q[1] * s]), P = (a, b) => [x + a * s, y + b * s];
+      crv(M([[-150, -200], [-172, -60], [-156, 120], [-140, 330], [140, 330], [156, 120], [172, -60], [150, -200]]), 1);
+      c.fillStyle = 'rgba(232,191,160,.12)'; c.fill(); c.strokeStyle = 'rgba(232,191,160,.42)'; c.lineWidth = 1.6; c.stroke();
+      crv(M([[-160, 156], [-80, 128], [0, 146], [80, 128], [160, 156]])); c.strokeStyle = 'rgba(232,191,160,.3)'; c.lineWidth = 2; c.stroke();
+      c.lineCap = 'round'; c.lineJoin = 'round';
+      const ao = M([[-22, -66], [-30, -130], [-6, -170], [40, -172], [62, -130], [64, -30]]);
+      crv(ao); c.strokeStyle = '#7d2724'; c.lineWidth = 35 * s; c.stroke(); crv(ao); c.strokeStyle = '#c45a52'; c.lineWidth = 28 * s; c.stroke();
+      crv(M([[30, -70], [50, -120]])); c.strokeStyle = '#6a78b8'; c.lineWidth = 28 * s; c.stroke();
+      const g = c.createRadialGradient(x + 20 * s, y, 20 * s, x, y + 20 * s, 170 * s);
+      g.addColorStop(0, '#b4626c'); g.addColorStop(1, '#8a3c45');
+      crv(M([[-72, -78], [-104, -8], [-84, 64], [-22, 112], [52, 120], [112, 70], [122, 0], [92, -70], [20, -98]]), 1);
+      c.fillStyle = g; c.fill(); c.strokeStyle = 'rgba(30,8,12,.6)'; c.lineWidth = 2; c.stroke();
+      crv(M([[-6, -70], [-14, 20], [30, 104]])); c.strokeStyle = 'rgba(70,24,30,.45)'; c.lineWidth = 3; c.stroke();     // the groove between the ventricles
+      crv(M([[-6, -70], [-14, 20], [30, 104]])); c.strokeStyle = 'rgba(224,90,74,.55)'; c.lineWidth = 1.6; c.stroke();
+      for (let i = 0; i < 8; i++) { c.strokeStyle = 'rgba(70,24,30,.22)'; c.lineWidth = 1.2;
+        crv(M([[-70 + i * 22, -64 + i * 3], [-56 + i * 21, 20], [-10 + i * 12, 106]])); c.stroke(); }
+      const graft = M([[92, 152], [20, 156], [-70, 122], [-128, 40], [-124, -60], [-82, -120], [-36, -128]]);
+      crv(graft); c.strokeStyle = '#857c66'; c.lineWidth = 19 * s; c.stroke(); crv(graft); c.strokeStyle = GRF; c.lineWidth = 15 * s; c.stroke();
+      for (let i = 1; i < 44; i++) { const a = along(graft, i / 44), b = along(graft, i / 44 + .004), an = Math.atan2(b[1] - a[1], b[0] - a[0]) + 1.57;
+        c.strokeStyle = 'rgba(110,100,78,.55)'; c.lineWidth = 1.2; c.beginPath();
+        c.moveTo(a[0] - Math.cos(an) * 7 * s, a[1] - Math.sin(an) * 7 * s); c.lineTo(a[0] + Math.cos(an) * 7 * s, a[1] + Math.sin(an) * 7 * s); c.stroke(); }
+      const drv = M([[84, 166], [20, 204], [-60, 244], [-150, 236], [-210, 236], [-262, 214]]);
+      crv(drv); c.strokeStyle = '#4d5562'; c.lineWidth = 8 * s; c.stroke(); crv(drv); c.strokeStyle = DRV; c.lineWidth = 5 * s; c.stroke();
+      c.strokeStyle = 'rgba(232,150,130,.9)'; c.lineWidth = 2.4; c.beginPath(); c.ellipse(...P(-151, 236), 6 * s, 10 * s, 0, 0, T); c.stroke();
+      c.save(); c.translate(...P(84, 112)); c.rotate(.62); c.fillStyle = metal(-14 * s, 0, 14 * s, 0);             // the inlet
+      c.beginPath(); c.roundRect(-13 * s, -34 * s, 26 * s, 50 * s, 5); c.fill(); c.strokeStyle = '#3c4450'; c.lineWidth = 1.4; c.stroke(); c.restore();
+      c.save(); c.translate(...P(106, 144)); c.rotate(.62); c.fillStyle = metal(-44 * s, -26 * s, 44 * s, 26 * s);     // the housing
+      c.beginPath(); c.ellipse(0, 0, 46 * s, 28 * s, 0, 0, T); c.fill(); c.strokeStyle = '#3c4450'; c.lineWidth = 1.6; c.stroke();
+      c.strokeStyle = 'rgba(40,60,90,.85)'; c.lineWidth = 2; c.beginPath(); c.ellipse(0, 0, 27 * s, 15 * s, 0, 0, T); c.stroke();
+      for (let k = 0; k < 3; k++) { const a = u * 9 + k * 2.094; dot(Math.cos(a) * 27 * s, Math.sin(a) * 15 * s, 3.2 * s, bl); }
+      c.restore();
+      const cx2 = x - 330 * s, cy2 = y + 176 * s;                                                     // controller and batteries
+      c.fillStyle = '#1b222c'; c.beginPath(); c.roundRect(cx2, cy2, 88 * s, 64 * s, 9); c.fill(); c.strokeStyle = '#aab4c4'; c.lineWidth = 1.8; c.stroke();
+      c.fillStyle = '#07231c'; c.beginPath(); c.roundRect(cx2 + 9 * s, cy2 + 9 * s, 70 * s, 32 * s, 4); c.fill();
+      c.strokeStyle = g1; c.lineWidth = 1.8; c.beginPath(); c.moveTo(cx2 + 14 * s, cy2 + 26 * s); c.lineTo(cx2 + 74 * s, cy2 + 26 * s); c.stroke();
+      dot(cx2 + 18 * s, cy2 + 52 * s, 4 * s, g1); dot(cx2 + 34 * s, cy2 + 52 * s, 4 * s, am);
+      for (let k = 0; k < 2; k++) { const bx = cx2 - 6 * s + k * 56 * s, by = cy2 + 88 * s;
+        c.strokeStyle = '#4d5562'; c.lineWidth = 4 * s; c.beginPath(); c.moveTo(cx2 + (24 + k * 40) * s, cy2 + 64 * s); c.lineTo(bx + 22 * s, by); c.stroke();
+        c.fillStyle = '#2a3240'; c.beginPath(); c.roundRect(bx, by, 44 * s, 66 * s, 7); c.fill(); c.strokeStyle = '#aab4c4'; c.lineWidth = 1.6; c.stroke();
+        c.fillStyle = g1; for (let j = 0; j < 4; j++) { c.beginPath(); c.roundRect(bx + 8 * s, by + (48 - j * 12) * s, 28 * s, 8 * s, 2); c.fill(); } }
+      const fl = M([[30, 20], [64, 84], [98, 136]]).concat(graft);
+      for (let i = 0; i < 9; i++) { const q = along(fl, (u * .2 + i / 9) % 1); rbc(q[0], q[1], 5 * s, u + i); }
+      return {pump: P(106, 144), exit: P(-151, 236), ctrl: [cx2 + 44 * s, cy2]}; };
+
+    // ---- a pressure tracing, with a pulse or without one ------------------------------
+    const ptrace = (x, y, w, h, flat, u, lbl, col) => { c.fillStyle = 'rgba(6,10,14,.9)'; c.beginPath(); c.roundRect(x, y, w, h, 10); c.fill();
+      c.strokeStyle = G.rgba(col, .4); c.lineWidth = 1.4; c.stroke();
+      const Y = v => y + h - 14 - (v - 40) / 100 * (h - 50);
+      [60, 80, 100, 120].forEach(v => { c.strokeStyle = 'rgba(160,180,200,.12)'; c.lineWidth = 1; c.beginPath(); c.moveTo(x + 6, Y(v)); c.lineTo(x + w - 6, Y(v)); c.stroke();
+        if (!G.clean) G.text(x + w - 8, Y(v) - 3, v + '', {al: 'right', fs: 9, col: '#8fa3b8', raw: 1}); });
+      c.strokeStyle = col; c.lineWidth = G.clean ? 3.4 : 2.4; c.lineJoin = 'round'; c.beginPath();
+      for (let i = 0; i <= 120; i++) { const tt = u * .9 + i / 120 * 3.4, ph = (tt % .72) / .72;
+        const v = flat ? 72 + 2.2 * Math.sin(ph * T) : 80 + 40 * (ph < .14 ? Math.sin(ph / .14 * 1.571) : Math.exp(-(ph - .14) * 3.1) * (1 + .12 * Math.exp(-Math.pow((ph - .42) / .05, 2))));
+        const px = x + 8 + i / 120 * (w - 16); i ? c.lineTo(px, Y(v)) : c.moveTo(px, Y(v)); }
+      c.stroke(); cap2(x, y, w, lbl, col); };
+
+    // ---- the aortic valve, shut, with the graft joining above it ----------------------
+    const aoroot = (x, y, s, u) => { const P = (a, b) => [x + a * s, y + b * s], M = a => a.map(q => P(q[0], q[1]));
+      c.lineCap = 'round'; c.lineJoin = 'round';
+      crv(M([[-150, -36], [-96, -52], [-40, -66]])); c.strokeStyle = '#857c66'; c.lineWidth = 34 * s; c.stroke();
+      crv(M([[-150, -36], [-96, -52], [-40, -66]])); c.strokeStyle = GRF; c.lineWidth = 28 * s; c.stroke();
+      crv(M([[-150, -36], [-96, -52], [-30, -68]])); c.strokeStyle = '#7a1c22'; c.lineWidth = 20 * s; c.stroke();
+      const wallp = M([[-42, -150], [-44, -40], [-56, 6], [-40, 40], [-70, 120], [70, 120], [40, 40], [56, 6], [44, -40], [42, -150]]);
+      c.beginPath(); wallp.forEach((q, i) => i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1])); c.closePath();
+      const g = c.createLinearGradient(0, y - 150 * s, 0, y + 120 * s); g.addColorStop(0, '#a0201e'); g.addColorStop(.55, '#7a1c22'); g.addColorStop(1, '#4a1020');
+      c.fillStyle = g; c.fill();
+      c.strokeStyle = '#d98a86'; c.lineWidth = 7 * s; c.beginPath();
+      [[0, 1, 2, 3, 4], [9, 8, 7, 6, 5]].forEach(a => { a.forEach((k, i) => i ? c.lineTo(wallp[k][0], wallp[k][1]) : c.moveTo(wallp[k][0], wallp[k][1])); }); c.stroke();
+      c.strokeStyle = '#f4e4e0'; c.lineWidth = 4.4 * s;                                               // two cusps, meeting
+      for (let sd = -1; sd < 2; sd += 2) { c.beginPath(); c.moveTo(...P(sd * 50, 0));
+        c.bezierCurveTo(...P(sd * 46, 44), ...P(sd * 6, 46), ...P(0, 18)); c.stroke(); }
+      c.beginPath(); c.moveTo(...P(0, 18)); c.lineTo(...P(0, 4)); c.stroke();
+      for (let i = 0; i < 9; i++) { const p = (u * .3 + i / 9) % 1, q = along(M([[-150, -36], [-96, -52], [-30, -70], [-6, -100], [0, -150]]), p);
+        rbc(q[0] + (hs(i) - .5) * 10, q[1] + (hs(i + 3) - .5) * 10, 6 * s, p * 4); }
+      for (let i = 0; i < 4; i++) rbc(x + (hs(i + 20) - .5) * 70 * s, y + (70 + hs(i + 30) * 36) * s + Math.sin(u * .5 + i) * 2, 6 * s, i);
+      for (let i = 0; i < 3; i++) rbc(x + (hs(i + 40) - .5) * 50 * s, y + (-30 + hs(i + 44) * 30) * s + Math.sin(u * .6 + i) * 3, 6 * s, i * 2); };
+
+    // ---- an arm with a cuff, a gauge and a Doppler probe ------------------------------
+    const dial = (x, y, r, v, mn, mx, lo, hi, u) => { c.fillStyle = '#eef2f6'; c.beginPath(); c.arc(x, y, r, 0, T); c.fill();
+      c.strokeStyle = '#5d6878'; c.lineWidth = 3; c.stroke();
+      const A = q => Math.PI * .8 + (q - mn) / (mx - mn) * Math.PI * 1.4;
+      c.strokeStyle = g1; c.lineWidth = r * .2; c.lineCap = 'butt'; c.beginPath(); c.arc(x, y, r * .76, A(lo), A(hi)); c.stroke();
+      for (let k = 0; k <= 10; k++) { const a = A(mn + (mx - mn) * k / 10); c.strokeStyle = '#3c4450'; c.lineWidth = 1.6; c.beginPath();
+        c.moveTo(x + Math.cos(a) * r * .9, y + Math.sin(a) * r * .9); c.lineTo(x + Math.cos(a) * r * .74, y + Math.sin(a) * r * .74); c.stroke(); }
+      if (v === null) { dot(x, y, r * .1, '#3c4450'); return; } const a = A(v); c.strokeStyle = '#c2302a'; c.lineWidth = 3; c.lineCap = 'round'; c.beginPath(); c.moveTo(x, y);
+      c.lineTo(x + Math.cos(a) * r * .8, y + Math.sin(a) * r * .8); c.stroke(); dot(x, y, r * .1, '#3c4450'); };
+    const dopparm = (x, y, s, u) => { const P = (a, b) => [x + a * s, y + b * s], M = a => a.map(q => P(q[0], q[1])),
+      cyc = u % 9.5, v = cyc < 3 ? lp(118, 72, ease(cyc / 3)) : 72, on = cyc >= 3;
+      const g = c.createLinearGradient(0, y - 30 * s, 0, y + 30 * s); g.addColorStop(0, '#d9ab8c'); g.addColorStop(.5, SKN); g.addColorStop(1, '#c4957a');
+      crv(M([[-150, -28], [-60, -32], [20, -22], [96, -17], [128, -22], [152, -12], [156, 6], [128, 16], [96, 16], [20, 22], [-60, 32], [-150, 30]]), 1);
+      c.fillStyle = g; c.fill(); c.strokeStyle = 'rgba(60,30,20,.5)'; c.lineWidth = 1.6; c.stroke();
+      crv(M([[-150, 4], [-40, 8], [60, 4], [120, 2]])); c.strokeStyle = 'rgba(200,60,60,.55)'; c.lineWidth = 3 * s; c.stroke();
+      c.fillStyle = '#27406a'; c.beginPath(); c.roundRect(...P(-128, -40), 76 * s, 80 * s, 8); c.fill(); c.strokeStyle = '#9fb3d6'; c.lineWidth = 1.6; c.stroke();
+      c.strokeStyle = '#4d5562'; c.lineWidth = 4 * s; c.beginPath(); c.moveTo(...P(-90, -40)); c.quadraticCurveTo(...P(-96, -74), ...P(-74, -96)); c.stroke();
+      dial(x - 60 * s, y - 124 * s, 40 * s, v, 0, 160, 70, 90, u);
+      c.save(); c.translate(...P(74, -16)); c.rotate(-.9); c.fillStyle = metal(-8 * s, 0, 8 * s, 0); c.beginPath();
+      c.roundRect(-7 * s, -60 * s, 14 * s, 62 * s, 6); c.fill(); c.strokeStyle = '#3c4450'; c.lineWidth = 1.2; c.stroke(); c.restore();
+      if (on) for (let k = 0; k < 3; k++) { const pp = ((u * 1.2 + k / 3) % 1); c.strokeStyle = G.rgba(bl, 1 - pp); c.lineWidth = 2.6;
+        c.beginPath(); c.arc(...P(132, -84), (10 + pp * 26) * s, -1.1, .5); c.stroke(); }
+      return {v: Math.round(v), on: on, dial: P(-60, -124)}; };
+
+    // ---- the screen of his controller, and two tubes of blood -------------------------
+    const ctrlscreen = (x, y, w, h, u) => { const fl = lp(4.8, 3.1, ease(u / 3)), bl2 = Math.sin(u * 6) > 0;
+      c.fillStyle = '#1b222c'; c.beginPath(); c.roundRect(x, y, w, h, 18); c.fill(); c.strokeStyle = '#aab4c4'; c.lineWidth = 2; c.stroke();
+      c.fillStyle = '#07120f'; c.beginPath(); c.roundRect(x + 12, y + 12, w - 24, h - 24, 10); c.fill();
+      const rh = (h - 24 - 50) / 4, R = [['Speed', '5,400', wt], ['Flow, L/min', fl.toFixed(1), rd], ['Power', 'steady', g1], ['Pulsatility', 'low', am]];
+      c.fillStyle = G.rgba(rd, bl2 ? .95 : .35); c.beginPath(); c.roundRect(x + 20, y + 20, w - 40, 36, 6); c.fill();
+      G.text(x + w / 2, y + 45, 'LOW FLOW', {al: 'center', fs: FIT2('LOW FLOW', G.clean ? 22 : 15, w - 60), col: '#fff', raw: 1});
+      R.forEach((q, i) => { const yy = y + 62 + rh * i + rh * .66;
+        c.strokeStyle = 'rgba(160,180,200,.15)'; c.lineWidth = 1; c.beginPath(); c.moveTo(x + 22, yy + rh * .3); c.lineTo(x + w - 22, yy + rh * .3); c.stroke();
+        G.text(x + 26, yy, q[0], {al: 'left', fs: G.clean ? 19 : 14, col: PLA, raw: 1});
+        G.text(x + w - 26, yy, q[1], {al: 'right', fs: G.clean ? 28 : 24, col: q[2], raw: 1}); });
+      if (!G.clean) G.text(x + w - 26, y + 62 + rh * 1.94, 'was 4.8', {al: 'right', fs: 11, col: PLA, raw: 1}); };
+    const btube = (x, y, w, h, frac, lbl, col) => { c.fillStyle = 'rgba(230,208,138,.5)'; c.beginPath(); c.roundRect(x - w / 2, y, w, h, [4, 4, w / 2, w / 2]); c.fill();
+      c.save(); c.clip(); const g = c.createLinearGradient(0, y + h * (1 - frac), 0, y + h); g.addColorStop(0, '#c8342c'); g.addColorStop(1, '#7a1216');
+      c.fillStyle = g; c.fillRect(x - w / 2, y + h * (1 - frac), w, h * frac); c.restore();
+      c.strokeStyle = 'rgba(220,232,245,.75)'; c.lineWidth = 2; c.beginPath(); c.roundRect(x - w / 2, y, w, h, [4, 4, w / 2, w / 2]); c.stroke();
+      c.fillStyle = '#7a4fb0'; c.beginPath(); c.roundRect(x - w / 2 - 4, y - 16, w + 8, 18, 4); c.fill();
+      G.text(x, y + h + (G.clean ? 34 : 22), lbl, {al: 'center', fs: F(13), col: col, raw: 1}); };
+
+    // ---- one small wound: the glue, the platelets, the net; miss = which one is gone ---
+    const wound = (x, y, w, h, miss, u, lbl, col, k) => { const wy = y + h - 58, gx = x + w * .5, gw = 44;
+      c.save(); c.beginPath(); c.roundRect(x, y, w, h, 14); c.clip();
+      c.translate(gx, wy + 20); c.scale(k || 1, k || 1); c.translate(-gx, -wy - 20);
+      const lg = c.createLinearGradient(0, y, 0, wy); lg.addColorStop(0, '#5a1422'); lg.addColorStop(1, '#6e1a2a'); c.fillStyle = lg; c.fillRect(x, y, w, h);
+      c.fillStyle = '#2a1116'; c.fillRect(x, wy + 26, w, h);
+      c.fillStyle = '#b06a70'; c.fillRect(x, wy, gx - gw / 2 - x, 26); c.fillRect(gx + gw / 2, wy, w, 26);
+      for (let i = 0; i < 6; i++) { c.strokeStyle = '#f0d890'; c.lineWidth = 2; c.beginPath();                    // torn edge
+        c.moveTo(gx - gw / 2 + (i % 2 ? gw : 0), wy + 3 + (i >> 1) * 8); c.lineTo(gx - gw / 2 + (i % 2 ? gw - 9 : 9), wy + 6 + (i >> 1) * 8); c.stroke(); }
+      for (let i = 0; i < 6; i++) { const p = (u * .16 + hs(i + 3)) % 1; rbc(x + p * (w + 20) - 10, y + 40 + hs(i) * (wy - y - 110), 7, .2); }
+      const L = miss === 2 ? 11 : 62;                                                                  // the glue strands
+      for (let k = 0; k < 4; k++) { const ax = gx + (k < 2 ? -gw / 2 - 4 + k * 6 : gw / 2 - 2 + (k - 2) * 6), ay = wy;
+        c.strokeStyle = VWF; c.lineWidth = 2.4; c.lineCap = 'round'; c.beginPath(); c.moveTo(ax, ay);
+        for (let j = 1; j <= 8; j++) c.lineTo(ax + j / 8 * L * (.5 + .12 * k), ay - j / 8 * L * (.75 - .1 * k) + Math.sin(u * 2.4 + j * .9 + k) * 3 * (j / 8));
+        c.stroke(); }
+      const pl = (px, py, a) => { c.fillStyle = PLT; c.beginPath(); c.ellipse(px, py, 6.5, 4.2, a, 0, T); c.fill();
+        c.strokeStyle = 'rgba(70,40,110,.6)'; c.lineWidth = 1; c.stroke(); };
+      const nS = miss === 2 ? 0 : miss === 1 ? 5 : 16;
+      for (let i = 0; i < nS; i++) { const row = miss === 1 ? 0 : Math.floor(i / 6), kk = miss === 1 ? i : i % 6, nrow = miss === 1 ? 5 : 6 - row * 2;
+        pl(gx + (kk - (nrow - 1) / 2) * 13 + (row % 2) * 3, wy - 6 - row * 9 + Math.sin(u * 1.5 + i) * .8, hs(i) * 3); }
+      for (let i = 0; i < (miss === 2 ? 7 : miss === 1 ? 5 : miss === 0 ? 2 : 0); i++) { const p = (u * .2 + hs(i + 60)) % 1;
+        pl(x + p * (w + 20) - 10, wy - 26 - hs(i + 70) * 70 - (miss === 0 ? p * 30 : 0), p * 5); }
+      if (miss < 0) { c.strokeStyle = FIB; c.lineWidth = 2; for (let i = 0; i < 9; i++) { c.beginPath();            // the net
+          c.moveTo(gx - 50 + i * 8, wy + 2); c.lineTo(gx - 26 + i * 9, wy - 36); c.moveTo(gx + 50 - i * 8, wy + 2); c.lineTo(gx + 26 - i * 9, wy - 36); c.stroke(); } }
+      if (miss === 0) { c.strokeStyle = G.rgba(FIB, .4); c.lineWidth = 1.6; c.setLineDash([3, 6]); for (let i = 0; i < 4; i++) { c.beginPath();
+          c.moveTo(gx - 44 + i * 22, wy + 2); c.lineTo(gx - 20 + i * 18, wy - 36); c.stroke(); } c.setLineDash([]); }
+      if (miss >= 0) for (let i = 0; i < 4; i++) { const p = (u * (miss === 2 ? .5 : .3) + i / 4) % 1;             // it leaks
+        rbc(gx + (hs(i + 80) - .5) * (gw - 16), wy - 4 + p * 62, 6.5, 1.57); }
+      c.restore(); frame(x, y, w, h, col ? G.rgba(col, .7) : 0); if (lbl) cap2(x, y, w, lbl, col || wt); };
+
+    // ---- the gap between rotor and housing: coiled, pulled straight, cut --------------
+    const rotorgap = (x, y, w, h, u) => { c.save(); c.beginPath(); c.roundRect(x, y, w, h, 14); c.clip();
+      const rx = x + w * .3, hx = x + w * .88;
+      const lg = c.createLinearGradient(rx, 0, hx, 0); lg.addColorStop(0, '#7a1c2a'); lg.addColorStop(1, '#4a1020'); c.fillStyle = lg; c.fillRect(x, y, w, h);
+      c.fillStyle = metal(x, 0, rx, 0); c.fillRect(x, y, rx - x, h); c.fillStyle = metal(x + w, 0, hx, 0); c.fillRect(hx, y, x + w - hx, h);
+      for (let i = 0; i < 14; i++) { const p = (u * 1.7 + hs(i)) % 1; c.strokeStyle = 'rgba(30,40,60,.5)'; c.lineWidth = 3; c.lineCap = 'round';   // the rotor races past
+        const xx = x + 10 + hs(i + 9) * (rx - x - 20); c.beginPath(); c.moveTo(xx, y + p * (h + 80) - 80); c.lineTo(xx, y + p * (h + 80) - 30); c.stroke(); }
+      for (let k = 0; k < 5; k++) { const ax = lp(rx + 16, hx - 14, k / 4), len = lp(58, 8, k / 4);                 // fast beside the rotor, slow at the wall
+        arw(ax, y + 20, ax, y + 20 + len, 'rgba(255,255,255,.55)', 2); }
+      for (let i = 0; i < 5; i++) { const p = (u * (.3 - i * .04) + hs(i + 4)) % 1; rbc(lp(rx + 20, hx - 16, (i + .5) / 5), y + p * h, 7, 1.57); }
+      for (let i = 0; i < 3; i++) { const p = (u * .105 + i / 3) % 1, cx2 = lp(rx + 34, hx - 40, [.14, .5, .3][i]), cy2 = y + 90 + p * (h - 110);
+        c.strokeStyle = VWF; c.lineWidth = 5; c.lineCap = 'round'; c.lineJoin = 'round';
+        if (p < .24) { c.beginPath(); for (let j = 0; j <= 26; j++) { const a = j * .9 + i, rr = 7 + (j % 7) * 3.2;
+            const px = cx2 + Math.cos(a) * rr, py = cy2 + Math.sin(a * 1.3) * rr; j ? c.lineTo(px, py) : c.moveTo(px, py); } c.stroke(); }
+        else { const st = cl((p - .24) / .2), len = lp(44, 190, ease(st)), cut = p > .56, sep = cut ? (p - .56) * 90 : 0;
+          for (let sgm = 0; sgm < 3; sgm++) { const y1 = cy2 - len / 2 + sgm * len / 3 + (sgm - 1) * sep, xo = (sgm - 1) * sep * .5; c.beginPath();
+            for (let j = 0; j <= 8; j++) { const px = cx2 + xo + Math.sin(j * 1.6 + i) * (1 - st) * 9 + Math.sin(j * .8) * 2, py = y1 + j / 8 * (len / 3 - 3);
+              j ? c.lineTo(px, py) : c.moveTo(px, py); } c.stroke();
+            for (let j = 0; j <= 2; j++) dot(cx2 + xo + Math.sin(j * 3.2) * 2, y1 + j / 2 * (len / 3 - 3), 5.5, '#b8f4e0'); }
+          if (p > .46 && p < .66) for (let q = 0; q < 2; q++) { const sy = cy2 - len / 6 + q * len / 3; c.fillStyle = DRG; c.beginPath();    // the enzyme
+            c.arc(cx2 + 16, sy, 14, .6, T - .6); c.lineTo(cx2 + 16, sy); c.closePath(); c.fill(); } } }
+      c.restore(); frame(x, y, w, h);
+      if (!G.clean) { G.text(x + (rx - x) / 2, y + h - 12, 'rotor', {al: 'center', fs: 11, col: '#1c2430', raw: 1});
+        [[.2, 'coiled ball'], [.52, 'pulled straight'], [.66, 'cut by ADAMTS-13'], [.9, 'short pieces']].forEach(q =>
+          G.text(hx - 8, y + h * q[0], q[1], {al: 'right', fs: 11, col: '#cfe9df', raw: 1})); } };
+
+    // ---- a cut through the stomach wall, and the view through the camera --------------
+    const stomachwall = (x, y, w, h, u) => { const yM = y + h * .27, yS = y + h * .56, yU = y + h * .78, cx = x + w * .37;
+      c.save(); c.beginPath(); c.roundRect(x, y, w, h, 14); c.clip();
+      c.fillStyle = '#160a0c'; c.fillRect(x, y, w, h);
+      const gm = c.createLinearGradient(0, yM, 0, yS); gm.addColorStop(0, '#e29a9c'); gm.addColorStop(1, '#b8606a');
+      c.fillStyle = gm; c.beginPath(); c.moveTo(x, yS);
+      for (let xx = x; xx <= x + w; xx += 4) c.lineTo(xx, yM + 5 * Math.sin(xx * .2) + 3 * Math.sin(xx * .057)); c.lineTo(x + w, yS); c.closePath(); c.fill();
+      for (let xx = x + 8; xx < x + w; xx += 14) { c.strokeStyle = 'rgba(120,40,52,.5)'; c.lineWidth = 2.4; c.lineCap = 'round'; c.beginPath();
+        c.moveTo(xx, yM + 6 + 5 * Math.sin(xx * .2)); c.lineTo(xx + 2 * Math.sin(xx), yM + (yS - yM) * .7); c.stroke(); }
+      c.fillStyle = '#8a3c48'; c.fillRect(x, yS - 2, w, 6);
+      c.fillStyle = '#e6c0ae'; c.fillRect(x, yS + 4, w, yU - yS - 4);
+      for (let i = 0; i < 9; i++) { c.strokeStyle = 'rgba(190,140,120,.55)'; c.lineWidth = 1.4; c.beginPath();
+        for (let xx = x; xx <= x + w; xx += 10) { const yy = yS + 12 + i * (yU - yS - 16) / 9 + 4 * Math.sin(xx * .05 + i * 1.7); xx === x ? c.moveTo(xx, yy) : c.lineTo(xx, yy); } c.stroke(); }
+      [[.12, '#c0392b', 9], [.2, '#5b6fc0', 12], [.62, '#c0392b', 8], [.7, '#5b6fc0', 11]].forEach(q => {
+        c.fillStyle = '#5a1422'; c.beginPath(); c.arc(x + w * q[0], (yS + yU) / 2 + 4, q[2], 0, T); c.fill(); c.strokeStyle = q[1]; c.lineWidth = 3.4; c.stroke(); });
+      c.fillStyle = '#a8505a'; c.fillRect(x, yU, w, (y + h - yU) * .5); c.fillStyle = '#964650'; c.fillRect(x, yU + (y + h - yU) * .5, w, h);
+      for (let xx = x + 6; xx < x + w; xx += 12) dot(xx, yU + (y + h - yU) * .25 + 3 * Math.sin(xx), 3.4, 'rgba(70,24,30,.45)');
+      for (let i = 0; i < 3; i++) { c.strokeStyle = 'rgba(70,24,30,.4)'; c.lineWidth = 1.6; c.beginPath();
+        c.moveTo(x, yU + (y + h - yU) * (.62 + i * .13)); c.lineTo(x + w, yU + (y + h - yU) * (.62 + i * .13)); c.stroke(); }
+      c.lineCap = 'round'; c.lineJoin = 'round';
+      crv([[x + w * .12, (yS + yU) / 2 + 4], [cx - 60, yS + 18], [cx - 30, yS - 4]]); c.strokeStyle = '#c0392b'; c.lineWidth = 6; c.stroke();   // its feeder
+      const loops = []; for (let i = 0; i < 8; i++) { const pts = [];
+        for (let j = 0; j < 6; j++) pts.push([cx + (hs(i * 7 + j) - .5) * 170, lp(yM + 12, yS + 16, hs(i * 5 + j + 40))]); loops.push(pts); }
+      loops.forEach(pts => { crv(pts); c.strokeStyle = '#6a0c10'; c.lineWidth = 10; c.stroke(); });
+      loops.forEach(pts => { crv(pts); c.strokeStyle = '#e8392e'; c.lineWidth = 7; c.stroke(); });
+      loops.forEach((pts, i) => { const q = along(pts, (u * .06 + i / 8) % 1); dot(q[0], q[1], 2.4, '#ffd0c8'); });
+      for (let i = 0; i < 22; i++) { const p = (u * .05 + i / 22) % 1, px = cx + 6 + p * w * .56, py = yM - 7 - 9 * Math.sin(Math.min(1, p * 6) * 1.57) + (hs(i) - .5) * 6,   // it seeps, and turns black
+        k = cl(p * 1.6); dot(px, py, 4.5 + 3 * k, 'rgb(' + Math.round(lp(232, 30, k)) + ',' + Math.round(lp(57, 12, k)) + ',' + Math.round(lp(46, 10, k)) + ')'); }
+      c.restore(); frame(x, y, w, h);
+      if (!G.clean) [['lining', (yM + yS) / 2 + 20], ['under the lining', (yS + yU) / 2 + 4], ['muscle', (yU + y + h) / 2 + 4]].forEach(q =>
+        G.text(x + w - 10, q[1], q[0], {al: 'right', fs: 11, col: '#2a1116', raw: 1})); };
+    const scopeview = (x, y, r, u) => { c.save(); c.beginPath(); c.arc(x, y, r, 0, T); c.clip();
+      const g = c.createRadialGradient(x - r * .2, y - r * .2, r * .1, x, y, r); g.addColorStop(0, '#f0b0ac'); g.addColorStop(.7, '#c8707a'); g.addColorStop(1, '#5a2028');
+      c.fillStyle = g; c.fillRect(x - r, y - r, 2 * r, 2 * r);
+      for (let i = 0; i < 4; i++) { c.strokeStyle = 'rgba(120,40,52,.35)'; c.lineWidth = 9; c.beginPath();
+        c.arc(x + r * 1.4, y + (i - 1.5) * r * .5, r * 1.5, 2.5, 3.8); c.stroke(); }
+      const lx = x - r * .18, ly = y + r * .08; c.strokeStyle = '#c0181c'; c.lineCap = 'round';
+      for (let i = 0; i < 11; i++) { const a = i / 11 * T + .3, l1 = r * (.2 + hs(i) * .14); c.lineWidth = 3; c.beginPath(); c.moveTo(lx, ly);
+        const mx = lx + Math.cos(a) * l1, my = ly + Math.sin(a) * l1; c.lineTo(mx, my); c.stroke(); c.lineWidth = 1.8;
+        for (let sd = -1; sd < 2; sd += 2) { c.beginPath(); c.moveTo(mx, my); c.lineTo(mx + Math.cos(a + sd * .7) * l1 * .5, my + Math.sin(a + sd * .7) * l1 * .5); c.stroke(); } }
+      dot(lx, ly, r * .1, '#d0181c');
+      for (let i = 0; i < 6; i++) dot(lx + 4 + i * r * .09, ly + r * .12 + i * r * .07, 3.4 - i * .3, 'rgba(60,10,10,' + (.9 - i * .1) + ')');
+      c.restore(); c.strokeStyle = '#0a0c10'; c.lineWidth = 7; c.beginPath(); c.arc(x, y, r, 0, T); c.stroke();
+      c.strokeStyle = 'rgba(190,205,225,.7)'; c.lineWidth = 2; c.beginPath(); c.arc(x, y, r + 3, 0, T); c.stroke(); };
+
+    // ---- a small heart with the pump: empty, right side failing, squeezed, or clotted -
+    const mini = (x, y, w, h, kind, u, lbl, his, fill) => { c.fillStyle = 'rgba(8,10,18,.88)'; c.beginPath(); c.roundRect(x, y, w, h, 12); c.fill();
+      frame(x, y, w, h, his ? g1 : 'rgba(190,205,225,.45)', his ? 3 : 1.6);
+      const s = h / 245, ox = x + w * .42, oy = y + h * .57, P = (a, b) => [ox + a * s, oy + b * s], M = a => a.map(q => P(q[0], q[1]));
+      if (kind === 2) { crv(M([[-84, -70], [-102, 0], [-62, 74], [0, 102], [62, 74], [102, 0], [84, -70], [0, -88]]), 1);
+        c.fillStyle = 'rgba(159,216,255,.4)'; c.fill(); c.strokeStyle = bl; c.lineWidth = 1.6; c.stroke(); }
+      crv(M([[-68, -58], [-82, 0], [-50, 58], [0, 82], [50, 58], [82, 0], [68, -58], [0, -70]]), 1);
+      c.fillStyle = '#9b464f'; c.fill(); c.strokeStyle = 'rgba(30,8,12,.6)'; c.lineWidth = 1.6; c.stroke();
+      const f = fill || 0, rvx = kind === 1 ? 40 : kind === 2 ? 15 : 24, lvx = kind === 0 ? lp(8, 24, f) : kind === 1 ? 11 : kind === 2 ? 13 : 25,
+        sep = kind === 1 ? 16 : 0;
+      c.fillStyle = '#3f0f18'; c.beginPath(); c.ellipse(...P(-36 + sep * .5, 0), rvx * s, (kind === 2 ? 30 : 46) * s, .18, 0, T); c.fill();
+      c.fillStyle = '#6e1d26'; c.beginPath(); c.ellipse(...P(34 + sep, 2), lvx * s, (kind === 2 ? 30 : 44) * s, -.18, 0, T); c.fill();
+      c.save(); c.translate(...P(50, 58)); c.rotate(.7); c.fillStyle = metal(-8 * s, 0, 8 * s, 0); c.beginPath(); c.roundRect(-7 * s, -24 * s, 14 * s, 30 * s, 3); c.fill();
+      c.beginPath(); c.ellipse(0, 18 * s, 25 * s, 14 * s, 0, 0, T); c.fillStyle = metal(-25 * s, 0, 25 * s, 20 * s); c.fill(); c.strokeStyle = '#3c4450'; c.lineWidth = 1.2; c.stroke();
+      if (kind === 3) { c.fillStyle = '#2a060c'; c.beginPath(); c.ellipse(-2 * s, 16 * s, 15 * s, 9 * s, .3, 0, T); c.fill(); c.strokeStyle = '#ff8a7a'; c.lineWidth = 1.4; c.stroke(); }
+      c.restore();
+      if (kind === 3) for (let i = 0; i < 6; i++) { const p = (u * .4 + i / 6) % 1; dot(ox + (60 + p * 40) * s, oy + (84 - p * 30 + hs(i) * 14) * s, 2.6, G.rgba(rd, 1 - p)); }
+      if (kind === 0 && !f) { const pu = .5 + .5 * Math.sin(u * 5); arw(ox + 22 * s, oy + 30 * s, ox + 40 * s, oy + 46 * s, G.rgba(rd, .5 + .5 * pu), 2.4); }
+      const vx = x + w - 30 * s - 10, vy = y + h - 16, vh = h * .56, lev = kind === 1 || kind === 2 ? .86 : kind === 0 ? lp(.24, .4, f) : .42;   // how full the veins are
+      c.fillStyle = 'rgba(160,180,200,.14)'; c.beginPath(); c.roundRect(vx - 9, vy - vh, 18, vh, 6); c.fill(); c.strokeStyle = 'rgba(160,180,200,.4)'; c.lineWidth = 1.2; c.stroke();
+      c.fillStyle = lev > .6 ? rd : '#6f86c8'; c.beginPath(); c.roundRect(vx - 6, vy - vh * lev, 12, vh * lev - 3, 4); c.fill();
+      if (!G.clean) G.text(vx, vy - vh - 6, 'veins', {al: 'center', fs: 10, col: PLA, raw: 1});
+      cap2(x, y, w, lbl, his ? g1 : wt); };
+
+    // ---- four causes against three findings -------------------------------------------
+    const grid7 = (x, y, w, h, u) => { const cw = [w * .37, w * .21, w * .21, w * .21], rh = h / 5, cn = G.clean;
+      const H = sh(['', 'neck veins', 'power', 'LDH'], ['', 'veins', 'power', 'LDH']),
+        R = [[sh('empty chamber: his', 'empty: his'), 'low', 'steady', 'normal', 1], [sh('right ventricle failing', 'right side'), 'full', 'steady', 'normal'],
+          [sh('fluid around the heart', 'fluid'), 'full', 'steady', 'normal'], [sh('clot in the pump', 'clot'), 'any', 'rising', 'raised']];
+      const bad = {full: 1, rising: 1, raised: 1}, fsV = FIT2('normal', cn ? 21 : 13, cw[1] - 18), fsR = R.reduce((m, r) => Math.min(m, FIT2(r[0], cn ? 21 : 13, cw[0] - 8)), 99);
+      c.fillStyle = 'rgba(8,10,18,.9)'; c.beginPath(); c.roundRect(x, y, w, h, 12); c.fill(); frame(x, y, w, h);
+      let xx = x; H.forEach((t, i) => { if (t) G.text(xx + cw[i] / 2, y + rh * .64, t, {al: 'center', fs: FIT2(t, cn ? 21 : 13, cw[i]), col: PLA, raw: 1}); xx += cw[i]; });
+      R.forEach((r, ri) => { const yy = y + rh * (ri + 1); if (r[4]) { c.fillStyle = G.rgba(g1, .13 + .05 * Math.sin(u * 3)); c.beginPath(); c.roundRect(x + 4, yy + 3, w - 8, rh - 6, 8); c.fill();
+          c.strokeStyle = g1; c.lineWidth = 2; c.stroke(); }
+        c.strokeStyle = 'rgba(160,180,200,.18)'; c.lineWidth = 1; c.beginPath(); c.moveTo(x + 8, yy); c.lineTo(x + w - 8, yy); c.stroke();
+        G.text(x + 14, yy + rh * .62, r[0], {al: 'left', fs: fsR, col: r[4] ? g1 : wt, raw: 1});
+        let x2 = x + cw[0]; for (let k = 1; k < 4; k++) { const t = r[k], col = bad[t] ? rd : t === 'any' ? PLA : g1, pw = cw[k] - 18;
+          c.fillStyle = G.rgba(col, .16); c.beginPath(); c.roundRect(x2 + 9, yy + rh * .2, pw, rh * .6, 8); c.fill();
+          G.text(x2 + cw[k] / 2, yy + rh * .62, t, {al: 'center', fs: fsV, col: col, raw: 1}); x2 += cw[k]; } }); };
+
+    // ---- the first hour, as five cards -------------------------------------------------
+    const card = (x, y, w, h, kind, u, l1, l2) => { c.fillStyle = 'rgba(8,10,18,.88)'; c.beginPath(); c.roundRect(x, y, w, h, 12); c.fill(); frame(x, y, w, h, 'rgba(190,205,225,.45)', 1.6);
+      const cx = x + w / 2, cy = y + h * .42, X = (px, py, r) => { c.strokeStyle = rd; c.lineWidth = 5; c.lineCap = 'round'; c.beginPath();
+        c.moveTo(px - r, py - r); c.lineTo(px + r, py + r); c.moveTo(px + r, py - r); c.lineTo(px - r, py + r); c.stroke(); };
+      const bagd = (bx, by, col) => { c.fillStyle = col; c.beginPath(); c.roundRect(bx - 17, by - 30, 34, 52, 8); c.fill(); c.strokeStyle = 'rgba(220,232,245,.7)'; c.lineWidth = 1.6; c.stroke();
+        c.fillStyle = '#eef2f6'; c.fillRect(bx - 11, by - 14, 22, 14); c.strokeStyle = 'rgba(220,232,245,.7)'; c.beginPath(); c.moveTo(bx, by + 22); c.lineTo(bx, by + 40); c.stroke();
+        dot(bx, by + 26 + ((u * 26) % 14), 2.2, col); };
+      if (kind === 0) { bagd(cx - 22, cy, '#a81c20'); bagd(cx + 22, cy, '#a81c20'); }
+      if (kind === 1) { [[-22, '#f2e6d8'], [22, '#f6f6f6']].forEach(q => { c.fillStyle = q[1]; c.beginPath(); c.arc(cx + q[0], cy, 17, 0, T); c.fill();
+          c.strokeStyle = 'rgba(60,60,70,.5)'; c.lineWidth = 1.4; c.stroke(); c.beginPath(); c.moveTo(cx + q[0] - 11, cy); c.lineTo(cx + q[0] + 11, cy); c.stroke(); X(cx + q[0], cy, 15); }); }
+      if (kind === 2) { c.fillStyle = 'rgba(200,215,230,.25)'; c.beginPath(); c.roundRect(cx - 14, cy - 26, 28, 56, 5); c.fill(); c.strokeStyle = 'rgba(220,232,245,.8)'; c.lineWidth = 1.6; c.stroke();
+        c.fillStyle = '#e8d060'; c.beginPath(); c.roundRect(cx - 11, cy + 8, 22, 19, 3); c.fill(); c.fillStyle = '#8a96a8'; c.fillRect(cx - 9, cy - 36, 18, 10); }
+      if (kind === 3) bagd(cx, cy, '#6fa8dc');
+      if (kind === 4) { c.strokeStyle = g1; c.lineWidth = 9; c.lineCap = 'round'; c.beginPath(); c.arc(cx, cy + 22, 34, Math.PI * 1.18, Math.PI * 1.82); c.stroke();
+        for (let k = 0; k < 2; k++) { const pp = (u * .8 + k / 2) % 1; c.strokeStyle = G.rgba(g1, 1 - pp); c.lineWidth = 2.4; c.beginPath(); c.arc(cx, cy - 16, 8 + pp * 18, -2.3, -.84); c.stroke(); } }
+      if (!G.clean) { G.text(cx, y + h - 30, l1, {al: 'center', fs: FIT2(l1, 12, w), col: wt, raw: 1});
+        G.text(cx, y + h - 13, l2, {al: 'center', fs: FIT2(l2, 11, w), col: PLA, raw: 1}); } };
+
+    // ---- a wrist, and two fingers that feel nothing -----------------------------------
+    const wrist = (x, y, s, u) => { const M = a => a.map(q => [x + q[0] * s, y + q[1] * s]);
+      const g = c.createLinearGradient(0, y - 40 * s, 0, y + 40 * s); g.addColorStop(0, '#d9ab8c'); g.addColorStop(.5, SKN); g.addColorStop(1, '#c4957a');
+      c.lineCap = 'round'; c.lineJoin = 'round';
+      for (let k = 0; k < 4; k++) { crv(M([[70, -20 + k * 12], [100, -24 + k * 14]])); c.strokeStyle = '#d9b196'; c.lineWidth = 11 * s; c.stroke(); }
+      crv(M([[16, -26], [34, -52], [56, -62]])); c.strokeStyle = '#d9b196'; c.lineWidth = 17 * s; c.stroke();
+      crv(M([[-90, -24], [-30, -22], [10, -28], [44, -32], [76, -28], [84, -8], [80, 14], [56, 26], [10, 26], [-30, 22], [-90, 26]]), 1);
+      c.fillStyle = g; c.fill(); c.strokeStyle = 'rgba(60,30,20,.5)'; c.lineWidth = 1.6; c.stroke();
+      crv(M([[-90, -10], [-30, -9], [14, -12]])); c.strokeStyle = 'rgba(200,60,60,.5)'; c.lineWidth = 3 * s; c.stroke();
+      for (let k = 0; k < 2; k++) { const bx = -44 + k * 24; crv(M([[bx - 34, -100], [bx - 14, -58], [bx, -18]]));
+        c.strokeStyle = 'rgba(60,30,20,.55)'; c.lineWidth = 22 * s; c.stroke(); c.strokeStyle = '#c99f84'; c.lineWidth = 19 * s; c.stroke();
+        c.fillStyle = '#f1dcd0'; c.beginPath(); c.ellipse(x + (bx - 3) * s, y - 26 * s, 6 * s, 8 * s, -.4, 0, T); c.fill(); }
+      c.strokeStyle = am; c.lineWidth = 2.6; c.beginPath(); c.moveTo(x - 86 * s, y + 62 * s); c.lineTo(x + 96 * s, y + 62 * s); c.stroke(); };
+
+    let rows = [];
+
+    if (n === 0) {                                                                         // the pump and its parts
+      pumpfig(sh(392, 400), sh(210, 250), sh(1, .86), since);
+      tagt(sh(415, 520), sh(436, 470), sh('inlet in the tip of the ventricle', 'the pump'), bl, sh('left', 'center'), 12);
+      tagt(sh(256, 284), sh(250, 230), sh('outflow graft into the aorta', 'graft to aorta'), GRF, 'right', 12);
+      tagt(sh(330, 300), sh(500, 562), sh('driveline, out through the skin of the belly', 'driveline'), DRV, 'center', 12);
+      if (!G.clean) tagt(106, 372, 'controller and two batteries', PLA, 'center', 12);
+      panel(PX, PY, PW, [[sh('a rotor floats and spins in the housing', 'a spinning rotor'), bl],
+        [sh('it needs power, a cable and thin blood', 'power, cable, thin blood'), am],
+        [sh('speed 5,400 turns a minute', 'speed 5,400'), wt]], sh('Eighteen months on a pump', 'Heart pump'), bl);
+      rows = [['59 years old, football coach', vi], ['A pump at the tip of the left ventricle, 18 months', bl],
+        ['Speed 5,400 turns a minute', wt], ['Driveline, controller, two batteries', PLA]];
+    }
+
+    if (n === 1) {                                                                         // why there is no pulse
+      ptrace(12, sh(24, 20), 286, sh(150, 170), 0, since, sh('healthy: 120/80, a pulse with each beat', 'healthy: a pulse'), g1);
+      ptrace(312, sh(24, 20), 286, sh(150, 170), 1, since, sh('his: one steady pressure, no pulse', 'his: steady 72'), am);
+      aoroot(170, sh(384, 400), sh(1, .96), since);
+      const dp = dopparm(452, sh(440, 436), .94, since);
+      tagt(sh(170, 164), sh(536, 584), sh('his aortic valve stays shut', 'valve stays shut'), rd, 'center', 12);
+      if (!G.clean) tagt(150, 216, 'blood enters the aorta above the valve', GRF, 'center', 12);
+      tagt(sh(452, 456), sh(520, 540), dp.on ? sh('the sound of flow returns at 72', 'Doppler: 72') : sh('the cuff is let down: ' + dp.v, 'cuff: ' + dp.v),
+        dp.on ? g1 : PLA, 'center', 12);
+      if (G.clean) panel(PX, PY, PW, [['one number: 72', g1]], 'No pulse', am);
+      rows = [['No pulse at the wrist', am], ['Doppler opening pressure 72 mmHg', g1],
+        ['Aim: a mean of 70 to 90', g1], ['His aortic valve does not open', wt]];
+    }
+
+    if (n === 2) {                                                                         // his numbers tonight
+      ctrlscreen(sh(16, 12), sh(30, 24), sh(330, 340), sh(370, 420), since);
+      btube(sh(436, 440), sh(104, 130), 56, sh(250, 270), .32, sh('before: 10.5', '10.5'), g1);
+      btube(sh(530, 540), sh(104, 130), 56, sh(250, 270), .21, sh('tonight: 6.9', '6.9'), rd);
+      tagt(sh(483, 490), sh(66, 90), sh('hemoglobin, g/dL', 'hemoglobin'), rd, 'center', 12);
+      tagt(sh(483, 490), sh(420, 500), sh('INR 3.4 (goal 2 to 3)', 'INR 3.4'), am, 'center', 12);
+      panel(PX, PB, PW, [[sh('only speed and power are measured', 'flow is calculated'), wt],
+        [sh('the flow is worked out from them', 'from speed and power'), am],
+        [sh('low swing: the chamber is not full', 'chamber not full'), rd]], sh('Reading the screen', 'The screen'), bl);
+      rows = [['Hemoglobin 6.9 g/dL (was 10.5)', rd], ['INR 3.4 (goal 2 to 3)', rd],
+        ['Flow 4.8 down to 3.1 L/min', rd], ['Power steady, pulsatility index low', am]];
+    }
+
+    if (n === 3) {                                                                         // three reasons he bleeds
+      const bx = [10, 210, 410], by = sh(76, 84), bh = sh(300, 330);
+      wound(bx[0], by, 190, bh, 0, since, 0, 0, 1.5); wound(bx[1], by, 190, bh, 1, since, 0, 0, 1.5); wound(bx[2], by, 190, bh, 2, since, 0, 0, 1.5);
+      tagt(105, by - 12, sh('warfarin: no fibrin net', 'warfarin'), FIB, 'center', sh(11, 12));
+      tagt(305, by - 12, sh('aspirin: platelets idle', 'aspirin'), PLT, 'center', sh(11, 12));
+      tagt(505, by - 12, sh('the pump: the glue is cut', 'the pump'), VWF, 'center', sh(11, 12));
+      if (G.clean) tagt(305, 486, 'all three at once', rd, 'center', 12);
+      else { [[24, VWF, 'glue: von Willebrand factor'], [250, PLT, 'platelets'], [380, FIB, 'fibrin net']].forEach(q => {
+          dot(q[0], 404, 6, q[1]); G.text(q[0] + 14, 408, q[2], {al: 'left', fs: 12, col: q[1], raw: 1}); });
+        panel(PX, PB, PW, [['two are there on purpose', wt], ['the third comes with the pump', VWF],
+          ['so a small leak goes on for days', rd]], 'Three locks, all open', rd); }
+      if (G.clean) panel(PX, PY, PW, [['leaks for days', rd]], 'Three reasons', rd);
+      rows = [['Warfarin: INR 3.4', rd], ['Aspirin: platelets blocked', am],
+        ['The pump: von Willebrand chains cut', vi], ['Black stools for 2 days', rd]];
+    }
+
+    if (n === 4) {                                                                         // inside the rotor gap
+      rotorgap(12, sh(30, 56), 330, sh(400, 384), since);
+      wound(366, sh(30, 56), 232, sh(192, 184), -1, since, sh('healthy: long chains catch platelets', 'healthy'), g1, 1.2);
+      wound(366, sh(238, 256), 232, sh(192, 184), 2, since, sh('his: short pieces catch nothing', 'his'), rd, 1.2);
+      if (G.clean) { tagt(177, 500, 'chains cut short', VWF, 'center', 12); tagt(482, 500, 'no glue left', rd, 'center', 12); }
+      panel(PX, PB, PW, [[sh('shear pulls each chain straight', 'shear unrolls them'), VWF],
+        [sh('ADAMTS-13 cuts what unrolls', 'an enzyme cuts them'), DRG],
+        [sh('as long as the pump runs', 'all day, every day'), wt]], sh('The glue is cut', 'The glue is cut'), VWF);
+      rows = [['Shear in the pump unrolls the chains', vi], ['ADAMTS-13 cuts each one that unrolls', am],
+        ['The longest chains are missing', rd], ['Seen in every pump patient tested', wt]];
+    }
+
+    if (n === 5) {                                                                         // the stomach wall
+      stomachwall(12, sh(120, 136), 586, sh(300, 290), since);
+      scopeview(sh(506, 500), sh(108, 124), sh(86, 82), since);
+      tagt(sh(200, 170), sh(104, 120), sh('blood seeps into the stomach and turns black', 'blood seeps out'), rd, 'center', 12);
+      tagt(sh(440, 300), sh(452, 486), sh('angiodysplasia: a thin-walled tangle', 'thin-walled tangle'), am, 'center', 12);
+      tagt(sh(506, 490), sh(216, 264), 'camera view', bl, 'center', 12);
+      panel(PX, PB, PW, [[sh('they grow where flow never pulses', 'no pulse, new vessels'), am],
+        [sh('fragile, and right at the surface', 'fragile, at the surface'), rd],
+        [sh('the camera can seal them', 'a camera seals them'), g1]], sh('A tangle under the lining', 'Angiodysplasia'), rd);
+      rows = [['Angiodysplasia in the stomach', rd], ['Thin-walled vessels under the lining', am],
+        ['Black stools, hemoglobin 6.9 g/dL', rd], ['Earlier pumps: about 1 in 4 bled from the gut', wt]];
+    }
+
+    if (n === 6) {                                                                         // one alarm, four causes
+      const mw = 288, mh = sh(204, 236), my = sh(26, 20), gp = sh(214, 250);
+      mini(12, my, mw, mh, 0, since, sh('too little blood in the chamber: his', 'empty: his'), 1);
+      mini(310, my, mw, mh, 1, since, sh('the right ventricle is failing', 'right side fails'));
+      mini(12, my + gp, mw, mh, 2, since, sh('fluid around the heart squeezes it', 'fluid around it'));
+      mini(310, my + gp, mw, mh, 3, since, sh('a clot inside the pump', 'clot in the pump'));
+      panel(PX, PB, PW, [[sh('the pump sends on only what reaches it', 'it needs inflow'), wt],
+        [sh('three starve it, one blocks it', 'three starve, one blocks'), am],
+        [sh('never just turn the speed up', 'do not speed it up'), rd]], sh('Low-flow alarm', 'Low-flow alarm'), rd);
+      rows = [['Low-flow alarm, flow 3.1 L/min', rd], ['His: too little blood in the chamber', g1],
+        ['Also possible: right ventricle, fluid, clot', am], ['CI 1.3, CVP 8, PAOP 10, SvO2 56%', wt]];
+    }
+
+    if (n === 7) {                                                                         // power and LDH
+      grid7(12, sh(36, 30), 586, sh(330, 400), since);
+      tagt(305, sh(404, 490), sh('his LDH is 280 U/L and his power is steady: no clot', 'LDH 280: no clot'), g1, 'center', 12);
+      panel(PX, PB, PW, [[sh('a clot makes the rotor fight: power climbs', 'a clot raises power'), rd],
+        [sh('and it grinds red cells: LDH rises', 'and raises LDH'), rd],
+        [sh('he has neither', 'he has neither'), g1]], sh('Telling them apart', 'Telling them apart'), bl);
+      rows = [['Power steady', g1], ['LDH 280 U/L: not raised', g1],
+        ['CVP 8, neck veins not full', g1], ['So: an empty chamber, not a clot', wt]];
+    }
+
+    if (n === 8) {                                                                         // the first hour
+      const cy3 = sh(40, 26), ch = sh(170, 166);
+      [['red cells', '2 units'], ['warfarin, aspirin', 'stopped'], ['vitamin K', 'a small dose'], ['acid blocker', 'into a vein'],
+        ['pump center', 'called early']].forEach((q, i) => card(12 + i * 118, cy3, 112, ch, i, since, q[0], q[1]));
+      mini(sh(310, 163), sh(236, 412), 288, sh(204, 176), 0, since, sh('the chamber fills, the alarm stops', 'the chamber fills'), 1, ease((since % 9.5) / 5));
+      if (G.clean) { tagt(305, 256, '2 units of blood', rd, 'center', 12); tagt(305, 323, 'thinners stopped', am, 'center', 12);
+        tagt(305, 390, 'center called', g1, 'center', 12); panel(PX, PY, PW, [['eased, not undone', am]], 'The first hour', g1); }
+      else { panel(8, 250, 290, [['blood thinning is eased, not wiped out', am], ['full reversal can clot the pump', rd],
+          ['the speed stays at 5,400', wt]], 'The first hour', g1);
+        tagt(305, 486, 'do not turn the speed up: it pulls the wall onto the inlet', rd, 'center', 12); }
+      rows = [['Two units of red cells', rd], ['Warfarin and aspirin stopped', am],
+        ['Vitamin K, acid blocker', bl], ['Pump center called, endoscopy booked', g1]];
+    }
+
+    if (n === 9) {                                                                         // what never changes
+      const cx3 = [105, 305, 505], cy4 = sh(226, 210), dr = sh(90, 78);
+      wrist(cx3[0], cy4, sh(1.12, 1.08), since);
+      dial(cx3[1], cy4, dr, 72, 40, 120, 70, 90, since); dial(cx3[2], cy4, dr, null, 1, 5, 2, 3, since);
+      if (!G.clean) { G.text(cx3[1], cy4 - dr - 14, 'Doppler mean, mmHg', {al: 'center', fs: 12, col: PLA, raw: 1});
+        G.text(cx3[2], cy4 - dr - 14, 'INR', {al: 'center', fs: 12, col: PLA, raw: 1});
+        G.text(cx3[1], cy4 + dr * .55, '72', {al: 'center', fs: 16, col: '#1c2430', raw: 1});
+        G.text(cx3[1], cy4 - dr * .38, '70 to 90', {al: 'center', fs: 11, col: '#1c6a3a', raw: 1});
+        G.text(cx3[2], cy4 - dr * .38, '2 to 3', {al: 'center', fs: 11, col: '#1c6a3a', raw: 1}); }
+      tagt(sh(140, 105), sh(372, 400), sh('no pulse at the wrist: normal for him', 'no pulse'), am, 'center', 12);
+      tagt(cx3[1], sh(410, 460), sh('one number by Doppler: 70 to 90', 'mean 70 to 90'), g1, 'center', 12);
+      tagt(sh(496, 500), sh(372, 400), sh('blood kept thin: INR 2 to 3', 'INR 2 to 3'), DRG, 'center', 12);
+      panel(PX, PB, PW, [[sh('warfarin restarts when the bleeding stops', 'warfarin restarts'), DRG],
+        [sh('aspirin is often left out for good', 'aspirin often left out'), bl],
+        [sh('no pulse does not mean no circulation', 'no pulse is not arrest'), am]], sh('What never changes', 'Never changes'), g1);
+      rows = [['No pulse: that is normal for him', am], ['Doppler mean 70 to 90 mmHg', g1],
+        ['Warfarin restarted once the bleeding stops', DRG], ['Aspirin is often left out for good', bl]];
+    }
+
+    const per = 60 / 84, beats = [], Mi = Math.floor((G.t - D.at) / per);
+    for (let kk = 0; kk < 30; kk++) { const tt = D.at + (Mi - kk) * per; if (tt > 0) beats.push({t: tt, p: 1}); }
+    G.ecg(620, 44, 356, 180, beats, 'Sinus rhythm 84');
+    G.readout(620, 262, 356, G.clean ? rows.slice(0, 3) : rows, 15);
+  }
+});
+
 })();
