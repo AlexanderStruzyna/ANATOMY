@@ -2375,3 +2375,21 @@ atglab26 | Thymoglobulin (antithymocyte globulin), US label 2026 | https://daily
 neorlab26 | Neoral (cyclosporine), US label 2026 | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=94461af3-11f1-4670-95d4-2965b9538ae3
 inflilab26 | Infliximab, US label 2026 | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=dbf738c4-3fac-4422-a9d8-51d9c83a8789
 giantsoil22 | Giant cells again in a new heart, and an infection from the soil (2022) | https://pubmed.ncbi.nlm.nih.gov/36157972/
+scaperev25 | Sudden water in the lungs with very high pressure, a review (Am J Emerg Med 2025) | https://pubmed.ncbi.nlm.nih.gov/39799613/
+nitrohigh24 | Much or little nitroglycerin, 54 people (Emerg Med J 2024) | https://pubmed.ncbi.nlm.nih.gov/38050078/
+nitrohigh26 | Much or little nitroglycerin, 64 people (Indian Heart J 2026) | https://pubmed.ncbi.nlm.nih.gov/42248244/
+nitrometa26 | Much or little nitroglycerin, six studies together (Am J Emerg Med 2026) | https://pubmed.ncbi.nlm.nih.gov/42784941/
+nitrobolus21 | One large dose of nitroglycerin at the start, 25 people (J Emerg Med 2021) | https://pubmed.ncbi.nlm.nih.gov/34215472/
+maskthree08 | Mask or oxygen alone, 1,069 people (N Engl J Med 2008) | https://pubmed.ncbi.nlm.nih.gov/18614781/
+mimo22 | MIMO trial, midazolam or morphine, 111 people (Eur J Heart Fail 2022) | https://pubmed.ncbi.nlm.nih.gov/35780488/
+stiffflood01 | The heart during the attack and after it, 38 people (N Engl J Med 2001) | https://pubmed.ncbi.nlm.nih.gov/11136955/
+veinstore11 | Blood that moves out of the veins (Circ Heart Fail 2011) | https://pubmed.ncbi.nlm.nih.gov/21934091/
+clevipronto14 | PRONTO trial, clevidipine, 104 people (Am Heart J 2014) | https://pubmed.ncbi.nlm.nih.gov/24655702/
+renovaha22 | American Heart Association, opening narrowed kidney arteries (Hypertension 2022) | https://pubmed.ncbi.nlm.nih.gov/35708012/
+flashrenal14 | Narrowed kidney arteries and sudden water in the lungs, 467 people (Am J Kidney Dis 2014) | https://pubmed.ncbi.nlm.nih.gov/24074824/
+coralstent14 | CORAL trial, a stent or tablets alone, 947 people (N Engl J Med 2014) | https://pubmed.ncbi.nlm.nih.gov/24245566/
+pickering23 | Five people with Pickering syndrome (J Am Heart Assoc 2023) | https://pubmed.ncbi.nlm.nih.gov/37750563/
+bpguide25 | American guideline on high blood pressure (2025) | https://pubmed.ncbi.nlm.nih.gov/40811516/
+nitrobag26 | Nitroglycerin in dextrose for infusion, US label, 2026 | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3de5231c-f5c0-4c9b-ac73-7cf051530a62
+lungsono19 | Lung ultrasound at the first examination, 518 people (Eur J Heart Fail 2019) | https://pubmed.ncbi.nlm.nih.gov/30690825/
+duplexren07 | Ultrasound of the kidney arteries, 88 studies together (AJR 2007) | https://pubmed.ncbi.nlm.nih.gov/17312071/
