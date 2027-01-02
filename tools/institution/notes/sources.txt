@@ -2431,3 +2431,101 @@ mentwo22 | Multiple endocrine neoplasia type 2, a review (Semin Cancer Biol 2022
 phentolab24 | Phentolamine for injection, US label, 2024 | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ed6c506c-5535-4b7c-ae1a-d63f09d796c9
 phenoxylab26 | Phenoxybenzamine capsules, US label, 2026 | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1d2108fa-4352-4f3f-9314-732ed8b6394c
 labetinj26 | Labetalol for injection, US label, 2026 | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=abfc6b75-1ed5-41f1-0484-4597488237bc
+bloodvol06 | How much blood an adult has for each kilogram, 2006 | https://pubmed.ncbi.nlm.nih.gov/16756741/
+beltsign24 | Seat belt bruise and injured organs, nine studies, 2024 | https://pubmed.ncbi.nlm.nih.gov/38086186/
+bdefclass13 | Base deficit and blood loss, trauma register, 2013 | https://pubmed.ncbi.nlm.nih.gov/23497602/
+shockindex13 | Shock index in 21,853 injured people, 2013 | https://pubmed.ncbi.nlm.nih.gov/23938104/
+hypolate06 | Low pressure is a late sign of shock, US trauma bank, 2006 | https://pubmed.ncbi.nlm.nih.gov/17161083/
+classreal20 | The four classes of blood loss in 630,635 people, 2020 | https://pubmed.ncbi.nlm.nih.gov/31419641/
+fastmiss09 | What the quick ultrasound misses in unstable patients, 2009 | https://pubmed.ncbi.nlm.nih.gov/19667885/
+laptime02 | Each minute before the operation counts, 2002 | https://pubmed.ncbi.nlm.nih.gov/11901314/
+easttrans17 | EAST guideline: blood in heavy bleeding, 2017 | https://pubmed.ncbi.nlm.nih.gov/28225743/
+eastspleen12 | EAST guideline: the torn spleen, 2012 | https://pubmed.ncbi.nlm.nih.gov/23114484/
+wsesspleen17 | World guideline on injuries of the spleen, 2017 | https://pubmed.ncbi.nlm.nih.gov/28828034/
+airplasma18 | Plasma in the helicopter (PAMPer), 2018 | https://pubmed.ncbi.nlm.nih.gov/30044935/
+wholeswift26 | Whole blood before the hospital (SWiFT), 2026 | https://pubmed.ncbi.nlm.nih.gov/41841706/
+wholetowar26 | Whole blood in the helicopter (TOWAR), 2026 | https://pubmed.ncbi.nlm.nih.gov/42150044/
+txalab26 | Tranexamic acid injection, US label, 2026 | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=32750a05-6617-46e8-b9e7-04e613e6bf4b
+rhdwomen26 | Rh factor and women who may have children, 2026 | https://pubmed.ncbi.nlm.nih.gov/39800429/
+citrate23 | Citrate from many bags of blood, a review, 2023 | https://pubmed.ncbi.nlm.nih.gov/37275654/
+inducedrop26 | Pressure after being put to sleep, injured people, 2026 | https://pubmed.ncbi.nlm.nih.gov/42285729/
+spleenten26 | High-grade tears of the spleen, ten years, 2026 | https://pubmed.ncbi.nlm.nih.gov/42442209/
+spleencoil21 | Closing the artery of the spleen, a review, 2021 | https://pubmed.ncbi.nlm.nih.gov/34430635/
+spleenlong22 | Immune function years after the coils, 2022 | https://pubmed.ncbi.nlm.nih.gov/35489783/
+spleensep14 | Blood poisoning after the spleen is removed, 2014 | https://pubmed.ncbi.nlm.nih.gov/24374533/
+spleenrebl18 | When a torn spleen bleeds again, 2018 | https://pubmed.ncbi.nlm.nih.gov/28600670/
+cathold14 | Infections from bladder catheters in older people, a review (Drugs Aging 2014) | https://pubmed.ncbi.nlm.nih.gov/24288197/
+cdcfoley24 | CDC, urine cultures in people with a catheter | https://www.cdc.gov/uti/hcp/clinical-guidance/index.html
+cathswap00 | A new catheter before the antibiotic, 54 people in nursing homes (J Urol 2000) | https://pubmed.ncbi.nlm.nih.gov/10992375/
+kidneypress25 | Pressure in the kidney and bacteria in the blood, animal study (BJU Int 2025) | https://pubmed.ncbi.nlm.nih.gov/40704894/
+septicno15 | Why vessels go slack in septic shock, a review (2015) | https://pubmed.ncbi.nlm.nih.gov/25802451/
+platstone14 | Blocked and infected kidneys, who goes into shock, 69 people (World J Urol 2014) | https://pubmed.ncbi.nlm.nih.gov/24037335/
+deliruti24 | Antibiotics for confusion with bacteria in the urine, a review (J Am Geriatr Soc 2024) | https://pubmed.ncbi.nlm.nih.gov/38895992/
+utidrug26 | IDSA guideline, choice of the antibiotic in severe urinary infection (Clin Infect Dis 2026) | https://pubmed.ncbi.nlm.nih.gov/41419213/
+utidays26 | IDSA guideline, how long to treat a severe urinary infection (Clin Infect Dis 2026) | https://pubmed.ncbi.nlm.nih.gov/41419448/
+abxshock26 | Hours until the antibiotic, 39,842 hospital stays (Clin Infect Dis 2026) | https://pubmed.ncbi.nlm.nih.gov/42456126/
+merolab26 | Meropenem injection, US label (Fresenius Kabi), 2026 | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=12714f80-d6e5-4453-b66c-62f57c16ddfc
+norlab26 | Norepinephrine injection, US label (Long Grove), 2026 | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=759807dd-61a8-4f6f-8bf5-f6ee773c81bc
+norarm26 | Norepinephrine through an arm vein, 8,926 people (2026) | https://pubmed.ncbi.nlm.nih.gov/43169552/
+oldmap20 | The 65 trial, a lower pressure goal in older people, 2,463 people (JAMA 2020) | https://pubmed.ncbi.nlm.nih.gov/32049269/
+drainwait20 | Waiting with the drain in an infected, blocked kidney (J Urol 2020) | https://pubmed.ncbi.nlm.nih.gov/32501124/
+drainrev25 | When to drain a blocked, infected kidney, a review (J Clin Med 2025) | https://pubmed.ncbi.nlm.nih.gov/41375849/
+drainway24 | Drain through the back or stent from below, 34,009 people (2024) | https://pubmed.ncbi.nlm.nih.gov/40641810/
+stoneaua26 | American Urological Association, guideline on stones (2026) | https://www.auanet.org/documents/Guidelines/PDF/2025%20Guidelines/Surgical%20Stones%20Unabridged%202026.pdf
+parkerror17 | Medicine errors in people with Parkinson disease, 1,628 people (2017) | https://pubmed.ncbi.nlm.nih.gov/28065403/
+parkfever09 | High fever after stopping Parkinson medicines, a review (Neurocrit Care 2009) | https://pubmed.ncbi.nlm.nih.gov/18712508/
+parkguide26 | Parkinson's Foundation, hospital safety guide (April 2026) | https://www.parkinson.org/sites/default/files/documents/hospital-safety-guide-april-2026.pdf
+levocarb26 | Carbidopa and levodopa tablets, US label, 2026 | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a855cdc7-9697-4048-a400-5699b07452af
+sepsismind10 | Mind and strength after severe sepsis in older people (JAMA 2010) | https://pubmed.ncbi.nlm.nih.gov/20978258/
+suprapub19 | Catheter through the belly or the urethra, 208 people in nursing homes (2019) | https://pubmed.ncbi.nlm.nih.gov/30056015/
+bleedsir19 | Society of Interventional Radiology, bleeding risk before procedures (2019) | https://pubmed.ncbi.nlm.nih.gov/31229333/
+burnaba24 | American Burn Association, guideline on fluid in burn shock (J Burn Care Res 2024) | https://pubmed.ncbi.nlm.nih.gov/38051821/
+burnalb26 | Ringer's with or without albumin in large burns, 99 people (Ann Surg 2026) | https://pubmed.ncbi.nlm.nih.gov/42144653/
+burnalbuse23 | How burn centers in North America give fluid, 379 people (Ann Surg 2023) | https://pubmed.ncbi.nlm.nih.gov/34417368/
+burnrescue21 | Albumin as a rescue, 91 people (Burns 2021) | https://pubmed.ncbi.nlm.nih.gov/33658146/
+burnfollow23 | Following the fluid guideline, 74 people (J Burn Care Res 2023) | https://pubmed.ncbi.nlm.nih.gov/35709512/
+burnedema92 | How the swelling after a burn comes about, review (World J Surg 1992) | https://pubmed.ncbi.nlm.nih.gov/1290261/
+burnsuck89 | The suction in burned skin, measured (Am J Physiol 1989) | https://pubmed.ncbi.nlm.nih.gov/2705564/
+burnperm79 | How far the leak reaches with burn size, in rats (1979) | https://pubmed.ncbi.nlm.nih.gov/462350/
+burnaki24 | Kidney failure after burns, review (Nat Rev Nephrol 2024) | https://pubmed.ncbi.nlm.nih.gov/37758939/
+burnbaux10 | Age, burn size and smoke: the revised Baux score (J Trauma 2010) | https://pubmed.ncbi.nlm.nih.gov/20038856/
+burnbaux14 | The revised Baux score tested on 5,000 people (2014) | https://pubmed.ncbi.nlm.nih.gov/24553558/
+burnvitc26 | High-dose vitamin C in severe burns, 238 people (JAMA 2026) | https://pubmed.ncbi.nlm.nih.gov/42267875/
+burnglut22 | Glutamine in severe burns, 1,200 people (N Engl J Med 2022) | https://pubmed.ncbi.nlm.nih.gov/36082909/
+burnprop17 | Propranolol after severe burns, 1,236 people (World J Emerg Surg 2017) | https://pubmed.ncbi.nlm.nih.gov/28265298/
+burnmeta16 | What the body burns after a burn, review (J Burn Care Res 2016) | https://pubmed.ncbi.nlm.nih.gov/26132047/
+burnfeed13 | Feeding after a major burn, European recommendations (Clin Nutr 2013) | https://pubmed.ncbi.nlm.nih.gov/23582468/
+burnnutri26 | US trauma and burn nutrition guideline (J Trauma Acute Care Surg 2026) | https://pubmed.ncbi.nlm.nih.gov/42647750/
+burneschar26 | Cutting the stiff eschar: escharotomy (StatPearls 2026) | https://pubmed.ncbi.nlm.nih.gov/29489153/
+burnbelly25 | Pressure in the belly, review (J Trauma Acute Care Surg 2025) | https://pubmed.ncbi.nlm.nih.gov/40189748/
+burncool22 | Twenty minutes of cool running water, review of seven studies (2022) | https://pubmed.ncbi.nlm.nih.gov/35688782/
+burncyan22 | Smoke, cyanide and the lactate (Clin Toxicol 2022) | https://pubmed.ncbi.nlm.nih.gov/35635241/
+burnhydroxo26 | Hydroxocobalamin for cyanide from smoke, 512 people (2026) | https://pubmed.ncbi.nlm.nih.gov/41799837/
+burnexc26 | Early or late removal of the burned skin, 5,070 people (2026) | https://pubmed.ncbi.nlm.nih.gov/42343617/
+burnpain25 | Several medicines instead of opioids alone, 127 people (Burns 2025) | https://pubmed.ncbi.nlm.nih.gov/40288005/
+burnmind25 | Low mood and stress after a burn, what predicts them (Injury 2025) | https://pubmed.ncbi.nlm.nih.gov/39883967/
+vasoalgo26 | Vasoplegic shock after heart surgery, expert pathway (Ann Thorac Surg 2026) | https://pubmed.ncbi.nlm.nih.gov/42309294/
+vasowhy22 | Why the vessels open after the heart and lung machine, review (J Clin Med 2022) | https://pmc.ncbi.nlm.nih.gov/articles/PMC9658078/
+vasodef25 | Vasoplegic syndrome in heart surgery, narrative review and definition (2025) | https://pubmed.ncbi.nlm.nih.gov/40157894/
+vasoblue24 | Methylene blue in shock, meta-analysis of 11 trials (J Cardiothorac Vasc Anesth 2024) | https://pubmed.ncbi.nlm.nih.gov/37880041/
+vasoathos17 | ATHOS-3, angiotensin II for vasodilatory shock (NEJM 2017) | https://pubmed.ncbi.nlm.nih.gov/28528561/
+vasoangcs24 | Angiotensin II for vasoplegia after heart surgery, 30 patients (Perfusion 2024) | https://pubmed.ncbi.nlm.nih.gov/37955639/
+vasohydro25 | Hydroxocobalamin for vasoplegia in heart surgery, 229 matched pairs (Br J Anaesth 2025) | https://pubmed.ncbi.nlm.nih.gov/40634185/
+vasononad24 | Vasopressors that are not adrenaline-like, 51 trials (Crit Care 2024) | https://pubmed.ncbi.nlm.nih.gov/39736782/
+vasobluelab26 | Methylene blue (ProvayBlue) injection, US label | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4f6848e5-35ed-4046-b13c-3032b5ba3232
+vasonorlab26 | Norepinephrine bitartrate injection, US label | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e375a0b9-4d26-4749-bbc3-43d63a7cf65a
+phguide22 | European guideline on pulmonary hypertension (2022) | https://pubmed.ncbi.nlm.nih.gov/36017548/
+phrisk22 | COMPERA 2.0, four risk groups, 1,655 patients (Eur Respir J 2022) | https://pubmed.ncbi.nlm.nih.gov/34737226/
+phsota23 | STELLAR, sotatercept added to treatment, 323 patients (NEJM 2023) | https://pubmed.ncbi.nlm.nih.gov/36877098/
+phcombo15 | AMBITION, two medicines from the start, 500 patients (NEJM 2015) | https://pubmed.ncbi.nlm.nih.gov/26308684/
+phselex15 | GRIPHON, selexipag, 1,156 patients (NEJM 2015) | https://pubmed.ncbi.nlm.nih.gov/26699168/
+phdiet96 | Appetite suppressants and lung artery pressure, 95 patients (NEJM 1996) | https://pubmed.ncbi.nlm.nih.gov/8692238/
+phscler24 | Pulmonary hypertension in systemic sclerosis, review (2024) | https://pubmed.ncbi.nlm.nih.gov/38531379/
+phscreen20 | Screening for it in systemic sclerosis, systematic review (2020) | https://pubmed.ncbi.nlm.nih.gov/32540411/
+phrvf16 | Acute right heart failure, statement of the Heart Failure Association (2016) | https://pubmed.ncbi.nlm.nih.gov/26995592/
+phsurg21 | Operations in patients with pulmonary hypertension, review (Br J Anaesth 2021) | https://pubmed.ncbi.nlm.nih.gov/33612249/
+phnolab26 | Nitric oxide for breathing in (INOmax), US label | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=762b51be-1893-4cd1-9511-e645fc420d3a
+trepolab26 | Treprostinil (Remodulin) injection, US label | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6c80bb38-e8db-4138-9f0d-dbbf9c673185
+epolab26 | Epoprostenol (Veletri) injection, US label | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=df502787-46ec-4dd1-a2c0-be90f6d95a5d
+bmprjp18 | Genes in pulmonary arterial hypertension, Japanese patients (Clin Genet 2018) | https://pubmed.ncbi.nlm.nih.gov/29023671/
+ecmolung13 | Artificial lung support as a bridge to transplant, 31 patients (2013) | https://pubmed.ncbi.nlm.nih.gov/23312979/
