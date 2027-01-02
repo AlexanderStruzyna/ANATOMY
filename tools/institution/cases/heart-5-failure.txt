@@ -4738,3 +4738,351 @@ You have seen a kidney that looked thirsty and was drowning, and how it woke up 
 <a href="/heart/?case=cardiorenal" target="_blank" rel="noopener">Open her in the heart simulator</a>, give the three treatments one after the other, and subtract the pressure in the veins from the mean arterial pressure (MAP) after each of them.
 
 If you want to go further, <a href="case.html?guide=heart:hfref" target="_blank" rel="noopener">the lesson on the newly weak heart</a> explains the four groups of medicines, and <a href="case.html?guide=renal:cardiorenal" target="_blank" rel="noopener">the kidney simulator has a patient of its own</a> with the same illness, seen from inside the kidney.
+
+=== heart:flash | 45
+
+# Three in the morning
+@patient
+
+## Nobody asks her questions | g4=Her heart, 3D
+She could not answer anyway, because between two breaths there is room for a single word. So the story has to come from her body, and from one fact that explains most of it: four days ago she ran out of her blood pressure tablets.
+
+A person who goes to bed well and is drowning at three has not collected gallons of water in between, so something must have moved very fast. The name <b>flash pulmonary edema</b> says just that: water in the lungs, as sudden as the flash of a camera [pickering23].
+
+In this lesson you follow the water to the place where it is now, and you send it back within an hour. Then comes the question behind it all. It has happened to her twice before, so why does it come again and again?
+
+warn: This is one of the few illnesses in which somebody looks close to death and can talk in full sentences an hour later. But that hour has to be used.
+
+## Her numbers | g6p=Her strip and numbers
+table: Measured | In her | Usual
+row: Heart rate (HR) | 118, sinus rhythm | 60 to 100
+row: Blood pressure | 212/118 mmHg | below 130/80 mmHg
+row: Mean arterial pressure (MAP) | 149 mmHg | 70 to 100 mmHg
+row: Oxygen in the blood (SpO2) | 84% | 95% or more
+row: Breaths in a minute | 34 | 12 to 20
+row: Central venous pressure (CVP) | 12 mmHg | 2 to 8 mmHg
+row: Pulmonary artery occlusion pressure (PAOP) | 32 mmHg | 6 to 12 mmHg
+row: Resistance of her arteries (SVR) | about 2,300 dyn·s/cm5 | 800 to 1,200 dyn·s/cm5
+
+Read the last line together with the one above it. Because the resistance of her arteries is twice as high as usual, her heart has to push against pipes that are half closed. What it cannot push out stands in front of it, and there the pressure has climbed to 32 mmHg, although about 25 are enough to press water into the air sacs.
+
+sum: Her mean arterial pressure (MAP) | (212 + 2 × 118) ÷ 3 = 149 mmHg | The heart rests for longer than it squeezes, so the second number counts twice
+
+tip: The last three rows need a catheter in the heart, and nobody would place one tonight. The simulator shows them so that you can see what lies behind the picture at the bed.
+
+## What you find | g6=Her heart;g2=Cut across
+find: Her position | Bolt upright. She cannot breathe lying down. | In this position the blood sinks into her legs and away from her lungs. Whoever lays her flat for an examination can kill her.
+find: Her skin | Wet with sweat. | The same alarm that narrows her arteries also turns on the sweat glands. She has no fever, so it is not an infection that makes her sweat.
+find: Her lungs | Crackles up to the top on both sides, and a wheeze. | The crackles are air sacs that snap open in water. The wheeze comes from airways that are swollen with water. It sounds like asthma, and this is why some people receive nothing but an inhaler.
+find: Her heart | An extra sound just before the first one. | The left atrium kicks its blood into a ventricle that hardly gives way. This is called a fourth heart sound (S4), and it betrays a stiff wall.
+find: Her neck and her legs | The neck veins are only a little full, and her legs are hardly swollen. | Remember this well, because it decides about the treatment. She does not look like somebody who has held on to water for weeks.
+find: Her belly, left of the navel | A soft hiss with each beat. | Blood that squeezes through a narrow place makes a noise, like a garden hose under a shoe. What lies there is the artery to her left kidney.
+
+## Her breath is giving out | x:mol/ca2-2=Carbon dioxide becomes acid
+A blood sample from her artery tells how much time is left.
+
+table: Measured | In her | Usual | What it says
+row: pH | 7.24 | 7.35 to 7.45 | The blood has become too acidic
+row: Carbon dioxide (PaCO2) | 52 mmHg | 35 to 45 mmHg | She no longer breathes out all that she makes
+
+At first sight the second line makes no sense. She breathes 34 times a minute, so the carbon dioxide should be low. At the beginning it probably was. But because the lungs are heavy with water, each of these breaths moves only a little air, and her muscles grow weaker with every minute that they lift this weight. <b>A normal or high carbon dioxide in somebody who gasps is the sign that the strength is running out.</b>
+
+The rest of her laboratory sheet can wait, although one value will be important tomorrow: her creatinine is 1.9 mg/dL, when it was 1.5 before. Her BNP, a messenger of stretched heart muscle, is 1,600 pg/mL (usual: below 100), which fits what you hear in her lungs.
+
+? A 72-year-old man sits gasping on a stretcher with pink foam on his lips and 208/114 mmHg. The CT team calls: "We need him flat for two minutes." What do you answer? | Flat for two minutes | g2@heart:normal=A healthy heart, to compare
++ "Not now. First he needs to breathe" || In a lying man the blood from the legs flows back into full lungs within seconds. The picture can wait until he can talk, and an ultrasound works while he sits.
+- "Yes, if he receives oxygen through the nose" || A little oxygen in the nose does not reach air sacs that are full of water. And the blood would still run back to his chest.
+- "Yes, because without a CT we do not know what he has" || The pressure, the foam and the crackles tell it already. A possible clot can be looked for when he is stable.
+- "Yes, but we put him to sleep for it" || This would take away his own breathing, and a tube in the windpipe brings dangers of its own. It is a step for when the mask has failed.
+
+? A 64-year-old woman with water in her lungs breathes 36 times a minute. An hour ago her carbon dioxide was 31 mmHg, and now it is 44 mmHg, "back to normal", as a student notes. She has become quiet. What do you think? | Back to normal? | g3@heart:normal=A healthy heart, to compare
++ She is tiring, and this is more dangerous than the value an hour ago || With 36 breaths a minute the value has to be low. If it climbs to normal while she becomes quiet, her muscles are giving up. She needs help with her breathing now.
+- She is recovering, so she can go to a normal ward || Somebody who recovers breathes more slowly and talks more. She does neither.
+- The value is normal, so the blood sample can be repeated tomorrow || A number means something only together with the breathing that made it. Tomorrow would be too late.
+- She has calmed down, because the fear has passed || Quiet can look like peace. In a person who still breathes 36 times a minute it is exhaustion.
+
+# The flood
+## A strong heart with little room | heart/nightflood/2=A thick, stiff ventricle
+Her left ventricle has worked against a high pressure for decades, and like every muscle that lifts heavy loads it has become thick. Its wall measures 15 mm, when up to 9 mm is usual in a woman. The squeeze is not the problem, because her ejection fraction is 50%, which means that half of the blood in the chamber leaves with each beat. A year ago it was 55%.
+
+The trouble lies in the other half of the beat, when the chamber has to fill. A healthy ventricle fills like a balloon, but hers, with its thick wall, fills like a leather bag. In quiet hours nobody notices the difference. As soon as more blood arrives, however, each extra spoonful raises the pressure inside steeply, and this pressure stands all the way back to the lungs.
+
+num: 50% and 50% | was the ejection fraction on average during such an attack and one to three days after it | 38 people with a systolic pressure of 200 mmHg. So the squeeze had not failed. The stiff filling was the problem | stiffflood01
+
+## Four days without tablets | heart/nightflood/3=Four days without tablets
+Four medicines held her blood pressure: amlodipine, carvedilol, hydralazine and chlorthalidone. Each of them did a job of its own, and four days ago all four stopped at once.
+
+- <b>Amlodipine and hydralazine</b> kept the small arteries wide. Without them the arteries tighten again.
+- <b>Carvedilol</b> shielded her heart from epinephrine. When it stops suddenly, the heart reacts more strongly to epinephrine than before. Its label warns against stopping it from one day to the next [coreglab26].
+- <b>Chlorthalidone</b> let salt leave with the urine. Without it she keeps a little more each day.
+
+So on the fourth night her pressure is 212/118, and against it the heart moves only 40 mL with each beat.
+
+sum: Blood in one minute | 40 mL × 118 = 4.7 liters | Almost normal, but only because the heart races
+sum: The time in which the ventricle can fill | At 118 about a quarter of a second, at 70 about half a second | A stiff chamber would need more time, and it has less
+
+## She lies down to sleep | heart/nightflood/4=Lying flat at three
+Why does it happen at three in the morning, and not at noon? While she is on her feet, gravity holds a part of her blood in the veins of her legs. When she lies down it returns to her chest, and during the night the water that has seeped into her legs follows slowly.
+
+A healthy heart swallows this without trouble. In a stiff heart that already pushes against tight arteries, it is the last drop in a full bucket, and the pressure in the left atrium climbs from 18 to 32 mmHg.
+
+why: None of the three steps would have been enough alone. She has had a stiff heart for years, and she lies down every night. It was the four days without tablets that turned an ordinary night into this one.
+
+## The air sacs fill | heart/nightflood/5=Water breaks through
+Around each air sac runs a net of the finest vessels, and two forces work on the water in them. The pressure pushes it out, while the protein of the blood holds it back like a sponge, with about 25 mmHg. At 32 the push wins, and the water runs first into the wall and then into the sac itself. Mixed with air and a few red cells, it becomes the pink foam that she coughs up.
+
+Blood that passes a flooded sac finds no air there and leaves as dark as it came, which is why her oxygen falls to 84%. At the same time the lungs become as heavy as a wet coat, so that each breath costs her much more work than usual.
+
+## Fear closes the circle | heart/nightflood/6=The circle of fear
+Few things frighten a human being as much as having no air. Her brain sounds the alarm, and her nerves and adrenal glands pour out <b>norepinephrine</b> and <b>epinephrine</b>. In a person who has to run from danger they would help. Tonight each of their three effects makes things worse.
+
+- They close the small arteries even more, so the pressure climbs.
+- They squeeze the veins of the belly, where much of the spare blood rests, and push it into the chest. In this way the lungs can flood although not a single glass of water has been added to the body [veinstore11].
+- They speed up the heart, so that the stiff chamber has even less time to fill.
+
+More water means less air, less air means more fear, and more fear brings more water. This is why minutes matter, and why the treatment has to break the circle at two places at once.
+
+>> Put the night in the right order | From the empty box to the flood | g2=Her heart, 3D
+
+? A 70-year-old man had sudden water in his lungs with a pressure of 220/120 mmHg. The ultrasound in the emergency room shows an ejection fraction of 58%. The student says: "Then it cannot have been his heart." What is the best answer? | The squeeze is fine | g4@heart:normal=A healthy heart, to compare
++ "It was. His heart squeezes well, but it does not fill well" || A thick, stiff ventricle needs a high pressure to fill. When the arteries close as well, this pressure stands back into the lungs, although the ejection fraction is normal.
+- "Right. With 58% the water must come from an infection" || An infection brings a fever and builds up over days. It does not come with 220/120 and vanish within an hour.
+- "The ultrasound is wrong, because the value must have been low during the attack" || It was measured in people during such attacks and again days later, and it was the same both times.
+- "It was his heart valve, because nothing else is so fast" || A torn valve can do this. But then the pressure is usually low, and the ultrasound would show it.
+
+? A 67-year-old woman takes carvedilol, amlodipine and a water tablet. Before a long flight she wants to stop all three for two days, "so that I do not have to run to the bathroom". What do you advise? | Two days without | g5@heart:normal=A healthy heart, to compare
++ To keep all three, and to ask about a later hour for the water tablet || Carvedilol must not be stopped suddenly, and the pressure climbs without amlodipine. The bathroom problem belongs to one tablet only, and it can be solved by the hour at which she takes it.
+- To stop all three, since two days are too short to matter || In some people two to four days have been enough for a crisis. The risk is largest with medicines that shield the heart from epinephrine.
+- To stop only the carvedilol, because it makes her tired on the flight || This is the one that is the most dangerous to stop suddenly.
+- To take the double amount on the day before || Medicine cannot be stored in this way. Her pressure would fall on the first day and climb on the third.
+
+# Water, not asthma
+## What the tests show | x:leads/flash-I-aVL-V5-V6=Her 12 leads
+Four tests can be done while she sits, and none of them has to delay the treatment.
+
+table: Test | What it shows in her | What it tells you
+row: EKG with 12 leads | Fast and regular. The beats in I and V6 are tall, and their T waves point down. In V1 to V3 the ST segment is a little raised | A thick wall makes a strong signal and turns the T wave over. The rise in V1 to V3 is its mirror image and not a heart attack. A second EKG after an hour has to confirm this
+row: X-ray of the chest | White clouds on both sides of the heart, like the wings of a bat. The heart has a normal size | The water came quickly. In a weak heart that has been overfilled for months you would expect a large shadow
+row: Ultrasound of the lungs | Bright stripes that run down from the surface and move with each breath, on both sides | The air sacs and their walls hold water. A lung in an asthma attack stays black between the ribs
+row: Ultrasound of the heart | A thick wall and an ejection fraction of 50%. A value for the filling pressure, called E/e', is 22 (usual: below 8) | The pump squeezes, but it can fill only under high pressure
+
+num: 8 of 100 | wrong first diagnoses were avoided when an ultrasound of the lungs was added to the examination | 518 people with breathlessness in two emergency rooms. An X-ray with a blood test avoided only 2 of 100 | lungsono19
+
+Of the four, the ultrasound of the lungs helps the most in the first minutes, because it takes about as long as listening with a stethoscope.
+
+## Moved, not added | g3=Her heart, 3D
+Two women can sit side by side in the emergency room, both with water in the lungs, and need almost opposite treatments. Compare your patient with somebody whose weak heart has collected water for three weeks, like the retired school principal in <a href="case.html?guide=heart:cardiorenal" target="_blank" rel="noopener">another lesson</a>.
+
+table: Question | Your patient tonight | After three weeks of water
+row: How long did it take? | Minutes to hours | Weeks
+row: The weight | As always | 20 pounds more
+row: The legs | Hardly swollen | Swollen to the knees or higher
+row: The blood pressure | 212/118 mmHg | Normal or low
+row: Where is the mistake? | Her water is in the wrong place | There is too much water
+row: What helps first? | Opening the vessels, so that it can go back | Water tablets, or furosemide through a vein
+
+why: If you force a quart of urine out of a woman who has no water to spare, her lungs clear a little, and the rest of her body runs dry. Her kidneys, which are already short of blood, pay for it tomorrow.
+
+@alike She gasps in the night: what else could it be? | g5=Her heart, 3D
+dx: Asthma or COPD | A long history of attacks and a whistle that is loudest when the air goes out. The lungs are black in the ultrasound | The swollen wall of her airways whistles too, so the wheeze alone decides nothing.
+dx: ! A large heart attack | Pressure in the chest, and ST segments that change from one EKG to the next. The blood pressure is more often low | A ventricle without blood supply becomes stiff and weak within minutes. Her troponin is a little raised because her heart works too hard, so the EKG belongs to the first ten minutes and is repeated.
+dx: ! A torn mitral valve | The same sudden flood, but with a low blood pressure and often with a loud murmur | The blood shoots back into the lungs with each beat. Here a surgeon is needed, not a tablet.
+dx: ! A clot in the lung | A sudden start, clear lungs, a low pressure and full neck veins | The blood does not reach the lungs at all, so there is no water in them.
+dx: ! Anaphylaxis | Hives, swollen lips, a new medicine, food or sting, and a low pressure | The vessels leak and open everywhere. Nitroglycerin would be the worst of all choices.
+dx: Pneumonia | Days of fever and cough, mostly on one side | The water there is pus and plasma, and it does not leave within an hour.
+settle: The blood pressure sorts them best. Water in the lungs with a systolic pressure above 160 mmHg is a problem of closed arteries, and opening them helps quickly. Water in the lungs with a low pressure is a problem of the pump or of a valve.
+trap: The word "asthma" in the chart. In somebody of 69 who has never had asthma, the first attack at night is a sick heart until the opposite is proven.
+
+? A 74-year-old man with high blood pressure wakes up gasping and wheezes loudly. He has never smoked and never had asthma. In the ambulance he received two inhalers with albuterol, and nothing changed except his pulse, which went from 104 to 128. What now? | The inhaler did not help | g6@heart:normal=A healthy heart, to compare
++ Measure his pressure and look at his lungs with ultrasound || An inhaler that only makes the heart faster hints that the whistle does not come from asthma. Two quick looks tell water from tight airways.
+- Give a third and a fourth inhaler, because two are often too few || In asthma this would be right. In a flooded lung it makes the heart even faster, and a fast heart has less time to fill.
+- Give steroids and wait for four hours || Steroids need hours in asthma and do nothing against water. He does not have four hours.
+- Give an antibiotic, since wheezing at his age is mostly an infection || There is no fever and no cough, and it began within minutes. This is not how an infection starts.
+
+? A 66-year-old woman with water in her lungs has a blood pressure of 84/50 mmHg, cold hands and a new loud murmur. Three days ago she had a heart attack. A colleague holds the nitroglycerin ready, "like last night". What do you say? | Like last night? | g7@heart:normal=A healthy heart, to compare
++ "Stop. Her pressure is already low" || Nitroglycerin opens vessels, and hers are not the problem. A torn valve or a hole after the attack is likely, and she needs an ultrasound, support and a surgeon.
+- "Yes, water in the lungs is treated in the same way every time" || The water looks the same, but what pushed it there is different. Last night it was a pressure of 212, and now it is a pump that fails.
+- "Yes, but only half the dose" || Half a dose can still push 84 down to 60. Then the heart muscle itself receives no blood.
+- "Let us give a quart of saline first, and then the nitroglycerin" || The quart would run into lungs that are full already.
+
+# One hour
+## Air that pushes back | heart/nightflood/7=Air that pushes back
+The mask comes first, because it works with the first breath. It sits tightly on her nose and mouth, and a machine blows air through it with two pressures: 12 cmH2O while she breathes in, and 6 cmH2O while she breathes out. This is called bilevel positive airway pressure (BiPAP).
+
+- <b>The lower pressure never lets go.</b> It keeps the sacs open at the end of each breath, so that oxygen has a surface again, and it presses against the water.
+- <b>The higher pressure does a part of her work.</b> It is 6 points above the other one, and this push moves the air that her tired muscles can no longer move. So the carbon dioxide falls.
+- <b>Both together help the heart.</b> The higher pressure in the chest holds back some of the blood that streams in from the belly and the legs.
+
+num: 35% and 51% | fewer deaths and fewer breathing tubes with such a mask than with oxygen alone | 24 studies with 2,664 people in the hospital | maskcoch19
+num: 9.5% and 9.8% | of people died within a week with the mask and with oxygen alone | 1,069 people, the largest single study. The mask made breathing easier within an hour, but not the survival better. So it is no reason to forget the medicine | maskthree08
+
+how: Tell her in one sentence what comes: "This mask will feel like too much air, and in two minutes it helps." ; Hold the mask on her face with your hand before you close the straps, because somebody who is drowning fears everything that covers her mouth ; Begin with the low numbers and raise them while you breathe with her ; Look at her, not at the screen: after ten minutes her shoulders should drop and her words come back ; If she becomes sleepy or vomits, take the mask off at once and call for somebody who can place a tube.
+
+## Nitroglycerin, and enough of it | heart/nightflood/8=The arteries open
+At the same time the arteries have to open. <b>Nitroglycerin</b> becomes nitric oxide in the wall of the vessels, and this tells the muscle there to let go. In small amounts it opens the veins, so that the blood from the chest finds room in the belly and the legs again. In larger amounts it also opens the arteries, and that is what she needs most.
+
+The word "larger" is where it often fails. Calculate what one small tablet under the tongue does, and compare it with the drip.
+
+sum: One tablet of 0.4 mg | 0.4 mg × 40% = 0.16 mg = 160 micrograms reach the blood | The label gives the 40% [nitrolab24]
+sum: Spread over about five minutes | 160 ÷ 5 = 32 micrograms a minute | This is what one tablet every five minutes brings
+sum: A drip of 10 micrograms a minute | 10 ÷ 32 = about a third | So the "strong" drip is weaker than the tablets that it replaces
+
+Tonight she starts at 100 micrograms a minute, and the dose goes up every few minutes as long as her pressure is high, often to 200. Some teams begin with one large dose of about 1 mg instead. In 25 people who received it, the pressure did not fall too low in a single one [nitrobolus21].
+
+num: 65% and 12% | were free of distress after six hours with much and with little nitroglycerin | 54 people with such an attack | nitrohigh24
+num: 88% and 53% | had recovered after three hours with 100 to 200 and with 10 to 100 micrograms a minute | 64 people, all with the mask in addition | nitrohigh26
+num: 1.4 times | the risk of a pressure that falls too low, and no clear difference in breathing tubes | Six studies together. The evidence is still thin, and somebody has to stay beside the bed | nitrometa26
+
+## How far down, and how fast? | g8p=Her numbers over time
+Within the hour her pressure falls to 152/84 mmHg. Is that good, or is it too much?
+
+sum: The usual limit for the first hour | 212 × 0.75 = 159 mmHg | Not more than a quarter of the systolic pressure [bpguide25]
+sum: What happened | (212 − 152) ÷ 212 = 28% | A little more than a quarter
+sum: Mean arterial pressure (MAP) | From 149 to (152 + 2 × 84) ÷ 3 = 107 mmHg | Still above what a healthy person has
+
+Brain and kidneys have been used to a high pressure for years, and their vessels have set themselves to it. If the pressure drops to 120 at once, too little blood may pass. So this is the point where the drip goes down, although the number on the screen still looks high. In the next six hours 160/100 is good enough, and a normal value may take a day or two [bpguide25].
+
+table: Measured | At three | An hour later
+row: Blood pressure | 212/118 mmHg | 152/84 mmHg
+row: Heart rate | 118 | 92
+row: Oxygen in the blood (SpO2) | 84% | 95%
+row: Breaths in a minute | 34 | 20
+row: Pressure in front of the left ventricle (PAOP) | 32 mmHg | 17 mmHg
+row: Blood with each beat | 40 mL | 61 mL
+row: Blood in one minute | 4.7 liters | 5.6 liters
+
+warn: Nitroglycerin is gone from the blood within minutes, since half of it disappears every three minutes [nitrobag26]. That is a gift when the pressure falls too far. But it also means that the pressure can jump back when a syringe runs empty. Her tablets have to be on board before the drip stops.
+
+## What can go wrong in this hour | g0=Her heart, cut open
+err: Furosemide alone, 80 mg at once | It needs an hour to work fully, and she hardly has water to spare, so it is not meant as a routine in such an attack [scaperev25]. The closed arteries stay closed | Mask and nitroglycerin first. A small dose of furosemide only if she is really overfilled
+err: Morphine against the fear | It slows a breath that is already too weak. In a study with 111 people 43% had a serious event after morphine, and 18% after midazolam [mimo22] | The mask, a calm voice and a hand on the shoulder. The fear goes with the water
+err: Carvedilol through the drip, "because she has missed it" | It slows and weakens a heart that is drowning. She needs it again, but when her lungs are dry | Give it on the next day, in her old dose
+err: Nitroglycerin without asking about other tablets | Together with sildenafil or tadalafil, which are also given for high pressure in the lungs, the blood pressure can collapse [nitrobag26] | Ask everybody, also women
+err: A tube with the pump running at the old speed | Some plastic tubing swallows part of the nitroglycerin, so that only 20 to 60% arrived in studies [nitrobag26] | Use tubing made for it, and steer by her pressure and not by the number on the pump
+
+## When an hour is not enough | g7=Her heart, 3D
+Most people turn the corner within the hour. If she does not, ask in this order.
+
+- <b>Is the pressure still high?</b> Then a second medicine joins that opens only the arteries. <b>Clevidipine</b> and <b>nicardipine</b> do this through a vein. In 104 people with breathlessness from high pressure, 71% reached their goal within 30 minutes with clevidipine, and 37% with the usual medicines [clevipronto14].
+- <b>Is the pressure fine, but she is still gasping?</b> Then look again for something else: a heart attack, a valve, a rhythm.
+- <b>Is she becoming sleepy?</b> Then her strength is at its end, and she needs a tube in the windpipe. It is best placed while it can still be planned.
+
+how: Write down the time at which the mask went on ; Measure her pressure every three to five minutes as long as the dose changes ; After one hour take a second blood sample and compare the carbon dioxide with 52 mmHg ; If pH and carbon dioxide are better and she talks in sentences, take the mask off for a few minutes and watch her.
+
+? A 70-year-old man with 224/126 mmHg and water in his lungs has a nitroglycerin drip at 10 micrograms a minute. After 20 minutes nothing has changed. "Nitroglycerin does not work in him," says the resident. What do you think? | It does not work | g8@heart:normal=A healthy heart, to compare
++ The dose is too small to open his arteries || At 10 micrograms a minute he receives less than from one tablet under the tongue every five minutes. With a pressure of 224 there is room to raise it quickly.
+- He is right, so it is time for a breathing tube || A tube is for somebody who is exhausted. Here the medicine has not been tried properly yet.
+- It needs two hours, so be patient || It works within a minute or two. If nothing has happened after 20 minutes, waiting will not help.
+- The pressure is a reaction to the fear, so he needs morphine || The fear does drive the pressure. But morphine weakens his breathing, and the cause stays.
+
+? After 40 minutes with mask and drip a 68-year-old woman talks in sentences, and her pressure has gone from 216/120 to 150/84 mmHg. A student wants to raise the dose once more, "so that we reach 120 tonight". What do you answer? | 120 tonight? | g1@heart:normal=A healthy heart, to compare
++ "No. We stop here and go down slowly over a day or two" || Her pressure has fallen by about 30%, and she breathes well. Brain and kidneys are used to higher values, and a sudden normal number can leave them short of blood.
+- "Yes, because every hour above 120 harms her vessels" || That counts over years, not in one night. Tonight a fall that is too deep is the larger danger.
+- "No, we let it go back up to 200, since she is used to it" || At 200 the flood would begin again. Between 120 and 200 there is a good middle.
+- "Yes, but with a tablet instead of the drip" || A tablet can be steered even less than a drip. The goal itself is wrong for tonight.
+
+# Why again?
+## The hiss beside the navel | heart/nightflood/0=Two narrow doors
+In the morning she drinks coffee and wants to go home. Twice before, the story ended here, with new boxes of the same tablets. This time somebody puts three things side by side: a hiss in the belly, kidneys that became weaker, and a third flood in a heart that squeezes well.
+
+They have one common cause. From the big artery in the belly one branch runs to each kidney. In her, deposits of fat and calcium have narrowed the mouth of both branches, as they do in the arteries of the heart. Behind the narrow place the kidneys receive too little pressure.
+
+## A kidney that calls for more | heart/nightflood/1=The false alarm
+A kidney measures the pressure of its own artery, and it cannot know that the rest of the body has far too much. So it does what it would do after a bleeding. It sends out <b>renin</b>, which leads to <b>angiotensin II</b> and <b>aldosterone</b>. The first closes the arteries of the whole body, and the second holds salt and water back.
+
+The pressure climbs until enough of it arrives behind the narrow place. For the kidneys this is a success. For the heart it is a wall against which it has to work day and night, and this is one reason why her ventricle has become so thick.
+
+why: Four medicines worked against these signals from outside, and the kidneys never stopped calling. When the medicines ended, nothing held the signals back.
+
+## Why two are so much worse than one | renal/raas/2=Salt is held back (example)
+table: What happens | One artery narrow | Both arteries narrow
+row: The narrow side | It calls for more pressure | Both call
+row: The healthy side | It notices the high pressure and lets salt and water go | There is none
+row: The result | A high pressure, but hardly too much water | A high pressure, and no way out for the salt
+row: Water in the lungs | Seldom | Again and again
+
+A person with only one kidney and a narrow artery to it stands in the right column too. This picture, sudden floods together with narrow arteries to all the kidneys that a person has, carries the name <b>Pickering syndrome</b> [pickering23].
+
+num: 28 and 37 | milliliters a minute are what her kidneys clean now, and what they cleaned before | Calculated from a creatinine of 1.9 and 1.5 mg/dL at the age of 69. Both values mean weak kidneys | ckdepi21
+
+## Look without doing harm | g1@vascular:ras=Narrow kidney artery (example)
+Contrast dye can burden weak kidneys, so the search begins without it. An <b>ultrasound of the kidney arteries</b> measures how fast the blood runs. Where a pipe is narrow, the blood has to hurry, as water does when you press your thumb on the end of a garden hose.
+
+num: 85% and 92% | of narrow arteries are found, and of healthy ones are recognized as healthy, by the highest speed of the blood | 88 studies with 8,147 people. So a normal result makes it less likely, but it does not rule it out | duplexren07
+
+In her both arteries are clearly narrow. Before anybody opens them, the team checks three more things: how large the kidneys are, since a small and scarred one does not recover, how the narrow places look, and whether another reason for her high pressure has been missed.
+
+## A stent for whom? | heart/nightflood/9=Both doors open again
+Most people with a narrow kidney artery do not need a stent. This was a disappointment when it came out, because the pictures look so convincing. She belongs to the few who are different, and it is worth knowing why.
+
+num: 35.1% and 35.8% | had a bad event of heart, vessels or kidneys with a stent and with tablets alone | 947 people with a narrow kidney artery and high pressure or weak kidneys. No difference | coralstent14
+num: 2.2 times | the risk of dying if a flood of the lungs was how the narrow artery was noticed | 467 people, compared with those without such a sign, all treated with medicines | flashrenal14
+num: 0.4 times | the risk of dying if the artery was opened after such a flood | Only 37 of the 467 had had one, and nobody drew lots. So it is a strong hint and not a proof | flashrenal14
+num: 3 of 4 | had no further flood after the arteries were opened | Several small groups of patients, put together by the American Heart Association | renovaha22
+
+So both arteries are opened with a balloon and held open with a stent. Weeks later her pressure is 134/78 mmHg with two medicines instead of four, and her creatinine is back at 1.5 mg/dL.
+
+warn: A stent can become narrow again, mostly within the first year. In studies it happened in 13 to 39 of 100 [renovaha22]. If her pressure climbs or her creatinine rises without a reason, the ultrasound is repeated.
+
+## The tablet that unmasks it | x:mol/ace-1=Lisinopril in its enzyme
+A group of very common medicines against high pressure, such as lisinopril and losartan, works against angiotensin II. In most people they protect the kidneys. In somebody with two narrow arteries they can stop them.
+
+The reason is the way out of the filter. Little pressure arrives in front, so the kidney narrows the vessel behind the filter to dam the blood up, and it uses angiotensin II for this. Take the signal away, and the dam is gone. The pressure in the filter falls, and the creatinine climbs within days.
+
+sum: A rise that you can expect | up to 30% | From 1.5 to about 1.9 mg/dL. Go on and measure again
+sum: A rise that means stop and look | more than 30% | From 1.5 to 2.0 mg/dL or more within two weeks. Think of narrow arteries on both sides
+
+After her stents such a medicine can be a good choice for her. It is started with a small dose, and her blood is tested after one to two weeks.
+
+## Never four days again | g4=Her heart, 3D
+The stents open the arteries, but what set off this night was an empty box. So before she goes home, somebody asks the question that often sounds like an accusation, and asks it kindly: "What made it hard to get the tablets?" The answer may be the price, a closed pharmacy, a refill that nobody had signed, or the hope to manage without them. Each needs another solution.
+
+how: Order both medicines for 90 days at a time, to be renewed on the same day ; Write the date for the refill two weeks before the box is empty ; Put the tablets where she sees them in the morning, in a box with the days of the week ; Measure the pressure at home while sitting, after five quiet minutes, twice in the morning and twice in the evening in the week before each visit ; Keep the list with three limits on the refrigerator.
+
+table: What she notices | What she does
+row: Above 180/120, but she feels well | Rest for five minutes and measure again. If it stays, take a missed tablet and call the office on the same day
+row: Above 180/120 with breathlessness, chest pain, a weak arm, or trouble with speech or sight | Call 911 and sit upright
+row: She wakes up because she cannot breathe lying down | Call 911, even if it gets better when she sits
+row: Only a week of tablets left | Call the pharmacy today
+
+The goal for the next months is below 130/80 mmHg [bpguide25], and it is reached slowly.
+
+? A 71-year-old man begins lisinopril for his blood pressure. Ten days later his creatinine has gone from 1.4 to 2.3 mg/dL. He feels well, and you hear a hiss in his belly. What do you do? | Ten days later | g2@heart:normal=A healthy heart, to compare
++ Stop the lisinopril, and have the arteries of his kidneys examined || The rise is 64%, far more than the 30% that one can accept. Together with the hiss this points to narrow arteries on both sides.
+- Go on, because a rise of the creatinine is expected with this medicine || A small rise is. This one is twice as large as the limit, and the filter is losing its pressure.
+- Double the dose, since the kidneys need more protection || It would take away even more of the pressure that his filter still has.
+- Stop it, and write "allergic to lisinopril" in his chart || This is no allergy but a clue. With such a note nobody would look for the cause.
+
+? A 67-year-old woman hears that her left kidney artery is narrow. It was found by chance. Her pressure is 128/76 mmHg with two tablets, and her creatinine is normal. "Put a stent in before something happens," she asks. What do you explain? | Found by chance | g3@heart:normal=A healthy heart, to compare
++ "In your situation a stent has not been better than tablets" || In a study with almost a thousand people the two groups did equally well. She has one narrow artery, a good pressure and healthy kidneys, and no flood.
+- "Yes, a narrow artery always has to be opened" || This is true for some arteries in some moments. Here the procedure has risks of its own and brings her no gain that could be measured.
+- "It is too dangerous at your age" || Her age is not the reason. People who are older receive such a stent if they have a reason for it.
+- "We wait until you have had water in the lungs twice" || Nobody waits for a catastrophe. She keeps her tablets, and her pressure and kidneys are checked regularly.
+
+# Remember
+## Tell it in one minute | g6=Her heart, 3D
+A good handover tells the next team what was the cause, what worked, and what must not be forgotten.
+
+"This is a 69-year-old retired bus driver with her third flood of the lungs. She came at three in the morning with 212/118, an SpO2 of 84% and a carbon dioxide of 52, four days after her tablets had run out. With BiPAP and nitroglycerin from 100 micrograms a minute upward she was at 152/84 and 95% within the hour. Her ejection fraction is 50%, the wall is thick, and she is not overloaded, so she has received no large dose of furosemide. Her creatinine is 1.9 instead of 1.5, and there is a hiss to the left of the navel. Please have the arteries of both kidneys examined with ultrasound before she leaves, and start her tablets before the drip ends."
+
+Notice the last sentence. Without it she would go home for the third time with the same boxes and the same cause.
+
+## Seven things to keep | g3=Her heart, 3D
+- <b>Flash pulmonary edema</b> is water that has moved within minutes, and mostly not water that was added.
+- A normal ejection fraction does not protect from it, because the stiff ventricle fails to fill and not to squeeze.
+- Somebody who gasps and has a <b>normal or high carbon dioxide</b> is tiring.
+- <b>Keep her upright.</b> The CT can wait.
+- The mask and <b>enough nitroglycerin</b> start together. A drip of 10 micrograms a minute is less than a tablet under the tongue.
+- In the first hour the systolic pressure falls by about a <b>quarter</b>, and a normal value takes a day or two.
+- If it happens again, think of <b>narrow arteries to both kidneys</b>, and look for them without contrast dye first.
+
+? At four in the morning a 73-year-old woman is brought in, gasping, with 218/124 mmHg and crackles in both lungs. It is her second time this year. Her ankles are slim. Her creatinine is 2.0 mg/dL. Which plan fits best? | The whole night in one line | g4@heart:normal=A healthy heart, to compare
++ Mask and high-dose nitroglycerin now, kidney arteries tomorrow || The first two bring the water back to where it belongs. The second flood within a year, together with weak kidneys, asks for a look at their arteries.
+- 120 mg of furosemide now, and home in the morning with new tablets || Her ankles show that she has no water to spare. And the cause would stay unknown until the third time.
+- A breathing tube at once, and a stent in the kidney arteries tonight || A mask is enough in most people. The stent is planned with care when she is stable.
+- Nitroglycerin until 120/80 within the hour, and a CT with contrast tonight || The pressure would fall much too fast, she cannot lie flat, and the dye burdens her kidneys.
+
+## Where to go from here | g2=Her heart, 3D
+Open <a href="/heart/?case=flash" target="_blank" rel="noopener">her case in the heart simulator</a>. Watch the pressure in front of her left ventricle before you treat, then turn on the mask and the nitroglycerin, and see which number moves first.
+
+If you want to compare, the <a href="case.html?guide=heart:mrpap" target="_blank" rel="noopener">torn mitral valve</a> shows a flood with a low pressure, and the <a href="case.html?guide=heart:hfpef" target="_blank" rel="noopener">stiff heart</a> shows the same ventricle on an ordinary day. How narrow kidney arteries look from the side of the vessels is shown in <a href="case.html?guide=vascular:ras" target="_blank" rel="noopener">another case</a>.
