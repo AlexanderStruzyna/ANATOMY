@@ -2393,3 +2393,26 @@ bpguide25 | American guideline on high blood pressure (2025) | https://pubmed.nc
 nitrobag26 | Nitroglycerin in dextrose for infusion, US label, 2026 | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3de5231c-f5c0-4c9b-ac73-7cf051530a62
 lungsono19 | Lung ultrasound at the first examination, 518 people (Eur J Heart Fail 2019) | https://pubmed.ncbi.nlm.nih.gov/30690825/
 duplexren07 | Ultrasound of the kidney arteries, 88 studies together (AJR 2007) | https://pubmed.ncbi.nlm.nih.gov/17312071/
+cuffsize23 | Cuff(SZ) trial, the wrong size of cuff, 195 people (JAMA Intern Med 2023) | https://pubmed.ncbi.nlm.nih.gov/37548984/
+armplace24 | ARMS trial, where the arm rests, 133 people (JAMA Intern Med 2024) | https://pubmed.ncbi.nlm.nih.gov/39373998/
+ibupress17 | Ibuprofen and blood pressure over 24 hours, 444 people (Eur Heart J 2017) | https://pubmed.ncbi.nlm.nih.gov/29020251/
+saltweek23 | One week with much and one with little salt, 213 people (JAMA 2023) | https://pubmed.ncbi.nlm.nih.gov/37950918/
+dashsalt01 | DASH-Sodium trial, 412 people (N Engl J Med 2001) | https://pubmed.ncbi.nlm.nih.gov/11136953/
+weightbp03 | Losing weight and blood pressure, 25 trials (Hypertension 2003) | https://pubmed.ncbi.nlm.nih.gov/12975389/
+trainbp23 | Exercise and blood pressure, 270 trials (Br J Sports Med 2023) | https://pubmed.ncbi.nlm.nih.gov/37491419/
+alcobp23 | Alcohol and blood pressure, 19,548 people (Hypertension 2023) | https://pubmed.ncbi.nlm.nih.gov/37522179/
+twopills09 | Two medicines or twice the dose, 42 trials (Am J Med 2009) | https://pubmed.ncbi.nlm.nih.gov/19272490/
+onepill21 | One pill or two, 44 studies (Hypertension 2021) | https://pubmed.ncbi.nlm.nih.gov/33390044/
+accomp08 | ACCOMPLISH trial, 11,506 people (N Engl J Med 2008) | https://pubmed.ncbi.nlm.nih.gov/19052124/
+sprintfin21 | SPRINT trial, final report, 9,361 people (N Engl J Med 2021) | https://pubmed.ncbi.nlm.nih.gov/34010531/
+preventeq24 | PREVENT equations, 6.6 million people (Circulation 2024) | https://pubmed.ncbi.nlm.nih.gov/37947085/
+homeweek22 | How many days of measuring at home are enough? (Blood Press 2022) | https://pubmed.ncbi.nlm.nih.gov/35574599/
+aldoguide25 | Endocrine Society, guideline on primary aldosteronism (2025) | https://pubmed.ncbi.nlm.nih.gov/40658480/
+aceswell20 | Swelling of lips and tongue from ACE inhibitors, a review (2020) | https://pubmed.ncbi.nlm.nih.gov/31835086/
+amlobenlab26 | Amlodipine with benazepril, US label, 2026 | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7c75fa72-9b0f-44bf-a745-dfa647ed1e78
+chlortlab26 | Chlorthalidone tablets, US label, 2026 | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2de92cea-8f03-4af0-9d91-d4578510cc53
+drivermed24 | US Department of Transportation, handbook for the medical check of drivers (2024) | https://www.fmcsa.dot.gov/sites/fmcsa.dot.gov/files/2024-01/Medical%20Examiner's%20Handbook%202024%20Edition_0.pdf
+acetabp22 | Acetaminophen every day and blood pressure, 110 people (Circulation 2022) | https://pubmed.ncbi.nlm.nih.gov/35130054/
+bphf96 | From high blood pressure to heart failure, 5,143 people (JAMA 1996) | https://pubmed.ncbi.nlm.nih.gov/8622246/
+bpmillion02 | Blood pressure and death, one million adults (Lancet 2002) | https://pubmed.ncbi.nlm.nih.gov/12493255/
+lvmass03 | Treatment and the mass of the left ventricle, 80 trials (Am J Med 2003) | https://pubmed.ncbi.nlm.nih.gov/12867233/
