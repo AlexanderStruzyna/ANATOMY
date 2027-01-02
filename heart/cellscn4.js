@@ -16885,4 +16885,593 @@ S.push({id: 'quietpressure', sim: 'heart', lv: 'Organ', title: 'The quiet pressu
   }
 });
 
+S.push({id: 'adrenalstorm', sim: 'heart', lv: 'Organ', title: 'The adrenal storm: a flood of hormone, and the blocker that made it worse',
+  zin: 'myo-ap', zout: 'organ',
+  kw: /pheochromocytoma|paraganglioma|adrenal|catecholamine|metanephrine|phentolamine|phenoxybenzamine|unopposed alpha|\bMEN2\b|\bRET\b/i,
+  src: [['Pheochromocytoma and paraganglioma: the Endocrine Society guideline (alpha blockade first, then volume, then surgery)', P('24893135')],
+    ['Which test finds it: plasma free metanephrines (JAMA 2002)', P('11903030')],
+    ['Treating the pressure in pheochromocytoma, and why a beta-blocker alone is dangerous', P('23817839')],
+    ['Reversible cardiomyopathy and EKG changes in pheochromocytoma and paraganglioma', P('43236867')],
+    ['Multiple endocrine neoplasia type 2: the RET gene, medullary thyroid cancer and pheochromocytoma', P('30085596')],
+  ],
+  steps: [
+    {t: 'The gland that sits on the kidney', d: '<b>What you see:</b> the left adrenal gland, a small cap on top of the kidney, and the same gland cut through. The outer layers make the salt and stress hormones. The core makes adrenaline and noradrenaline, and in his core sits a 5 cm tumor built of those same core cells.<br><b>Why it matters:</b> this is not a new kind of cell. It is the normal core cell multiplied, with no nerve telling it when to fire and no brake on it. Its vein runs straight into the main vein of the body.<br><b>Numbers:</b> the tumor measures 5 cm. About 1 in 10 of these sit outside the adrenal gland, and attacks are set off by pressure on the belly, exertion, anesthesia, contrast dye and certain drugs.'},
+    {t: 'One tumor cell, at the moment of an attack', d: '<b>What you see:</b> a single tumor cell packed with granules, each one already full of made hormone. In an attack the granules move to the wall of the cell, fuse with it and empty straight into the vein beside it. Most of what this tumor sends out is noradrenaline, with some adrenaline.<br><b>Why it matters:</b> the hormone does not trickle out, it comes in bursts. That is why his attacks start within seconds, last about 20 minutes, and why he can look completely normal in between.<br><b>Numbers:</b> months of attacks of pounding headache, drenching sweat and palpitations, about 20 minutes each. He lost weight without trying.'},
+    {t: 'Three locks the flood can open', d: '<b>What you see:</b> the three receptors that decide what this hormone does. Alpha-1 on the small arteries closes them. Beta-1 on the heart makes it beat faster and harder. Beta-2 on the vessels inside muscle opens them. Noradrenaline works mostly on alpha-1; adrenaline works on all three.<br><b>Why it matters:</b> every drug in this case is chosen by which lock it fits, and in which order. Block one lock and the flood simply keeps working through the others.<br><b>Numbers:</b> HR 142, BP 236/132. His hands are cold and wet, which is alpha-1 at the skin.'},
+    {t: 'Three days of metoprolol', d: '<b>What you see:</b> metoprolol sitting in the beta-1 lock, while alpha-1 is untouched and the small arteries clamp down as hard as the hormone tells them. Beta-2, which would have let the vessels in muscle open and take some of the load, is partly blocked as well.<br><b>Why it matters:</b> this is the classic mistake. He was told his attacks were anxiety and started on a beta-blocker. With the alpha side left unopposed, the pressure does not fall, it climbs. That is what brought him in.<br><b>Numbers:</b> BP 236/132, a mean of 167. HR 142. Output 3.7 L/min with a resistance of about 3,430, more than three times normal.'},
+    {t: 'A heart stunned by its own hormone', d: '<b>What you see:</b> his left ventricle beside a healthy one. Every wall moves too little, not just one region. Too much catecholamine poisons the muscle cell directly: calcium floods in, the fuel stations fail, and small patches of muscle die.<br><b>Why it matters:</b> this looks exactly like a heart attack, with chest pain, a raised troponin and ST changes, and the coronary arteries are usually clean. It is the flood, not a clot. Once the flood is stopped, this muscle usually recovers completely over weeks.<br><b>Numbers:</b> EF 30%, 26 mL leaving a chamber of 87 mL. Filling pressure behind the lungs 24 mmHg. CVP 8.'},
+    {t: 'Water in the lungs, blood at the back of the eye', d: '<b>What you see:</b> an air sac with water pressed into it from a capillary at 24 mmHg, and the back of his eye, where small vessels have burst into flame-shaped streaks along the nerve fibers.<br><b>Why it matters:</b> two organs show the same thing from different angles. The lungs show the pressure behind the heart; the eye shows what that pressure is doing to small vessels everywhere, including the brain and the kidney. The eye is the only place where those vessels can be seen directly.<br><b>Numbers:</b> SpO2 93% on room air, RR 26. Mixed venous oxygen 52%: the tissues are pulling hard on a low flow.'},
+    {t: 'Why one blood test finds it', d: '<b>What you see:</b> the hormone itself arrives in spikes, so a blood level drawn between attacks can be normal. Inside the tumor cell an enzyme breaks down the hormone all day long, and those breakdown products, the metanephrines, leak out steadily. The flat high line is what the test measures.<br><b>Why it matters:</b> this is why plasma free metanephrines are the test to order, and why a normal one makes a pheochromocytoma very unlikely. The blood is drawn lying down after 30 minutes of rest, because sitting up raises it on its own.<br><b>Numbers:</b> his plasma free metanephrines are 12 times the top of normal. Levels more than 3 to 4 times the limit are almost always a real tumor.'},
+    {t: 'Phentolamine: the alpha lock first', d: '<b>What you see:</b> phentolamine sitting in the alpha-1 lock. The ring of muscle in the small arteries lets go, the resistance falls, and the stunned ventricle, now pushing against much less, empties far better.<br><b>Why it matters:</b> the order is the whole lesson. Open the alpha lock first, and only then, if the heart is still racing, add a beta-blocker. Phentolamine is short acting, which is what you want in a crisis where the next minute may be different.<br><b>Numbers:</b> BP 142/86, a mean of 105. HR 96. Output 5.2 L/min, 54 mL a beat, resistance about 1,490. Filling pressure 14 mmHg, SpO2 96%.'},
+    {t: 'Two weeks before the operation', d: '<b>What you see:</b> the plan before surgery. An alpha blocker by mouth every day for 10 to 14 days, salt and fluid to refill vessels that have been squeezed half empty for months, and a beta-blocker added only near the end, for the heart rate. Then the gland comes out through four small cuts.<br><b>Why it matters:</b> on the day of surgery, handling the tumor sends one last flood, and the moment its vein is tied the flood stops dead. A body whose vessels are already open and full rides both of those; a dry one crashes.<br><b>Numbers:</b> 10 to 14 days of alpha blockade. After the gland is out, watch for low blood pressure and low blood sugar for the first day.'},
+    {t: 'Weeks later, and his family', d: '<b>What you see:</b> his heart back to its own shape and squeeze, and his family tree. His father had a medullary thyroid cancer and "very high blood pressure", which is the pattern of MEN2, carried by the RET gene.<br><b>Why it matters:</b> about a third of these tumors come from an inherited gene change, so everyone with one is offered genetic testing, whatever their age or family history. If RET is found, his children are tested, and the thyroid is watched from childhood.<br><b>Numbers:</b> BP 118/74, HR 72. EF back to 60%, 75 mL a beat. Plasma metanephrines normal. Yearly checks, because it can come back.'}],
+  draw(G) { const c = G.ctx, T = G.TAU, D = this.D = this.D || {step: -1, at: 0};
+    if (D.step !== G.step) { D.step = G.step; D.at = G.t; }
+    const since = G.t - D.at, n = G.step, sh = (a, b) => G.narrow ? b : a,
+      cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lp = (a, b, u) => a + (b - a) * u,
+      hs = i => { const v = Math.sin(i * 127.1 + 11.7) * 43758.5; return v - Math.floor(v); },
+      ease = u => { const x = cl(u); return x * x * (3 - 2 * x); };
+    G.bg('#11141a', '#040607');
+    const wt = '#e8eef4', g1 = '#5fe08a', rd = '#ff7a6a', am = '#ffd9a0', bl = '#9fd8ff', vi = '#c9a1e8',
+      KID = '#8e4048', CTX = '#e6d3a0', MED = '#a8606c', TUM = '#c4737f', VN = '#3f6f9e', MUS = '#b4666e';
+    const F = v => G.clean && v < 20 ? Math.round(v * 1.9) : v;
+    const TS = G.ts || 1, FIT2 = (t, fs, w) => Math.max(9, Math.min(fs, (w - 16) / (String(t).length * .6 * TS)));
+    const panel = (x, y, w, lines, ttl, col) => { const cn = G.clean, L = cn ? lines.slice(0, 1) : lines,
+      lh = cn ? 34 : 22, h = (cn ? 16 : 22) + L.length * lh + (ttl ? (cn ? 30 : 16) : 0),
+      fsL = L.reduce((m, [s]) => Math.min(m, FIT2(s, cn ? 23 : 13, w - 12)), 99),
+      fsT = ttl ? FIT2(ttl, cn ? 26 : 12, w - 12) : 0;
+      c.fillStyle = 'rgba(8,10,18,.92)'; c.beginPath(); c.roundRect(x, y, w, h, 10); c.fill(); G.taken(x, y, w, h);
+      c.strokeStyle = G.rgba(col, .5); c.lineWidth = 1.5; c.stroke();
+      if (ttl) G.text(x + 12, y + (cn ? 34 : 22), ttl, {al: 'left', fs: fsT, col: col, raw: 1});
+      L.forEach(([s, cc], i) => G.text(x + 12, y + (ttl ? (cn ? 72 : 48) : (cn ? 38 : 26)) + i * lh, s,
+        {al: 'left', fs: fsL, col: cc || wt, raw: 1})); };
+    const tagt = (px, py, t, col, al, fs) => { const f = (fs || 12) * (G.clean ? 1.9 : 1),
+      bw = t.length * f * TS * .58 + 14, bh = f * TS * 1.2 + 8,
+      bx = al === 'right' ? px - bw + 7 : al === 'left' ? px - 7 : px - bw / 2;
+      c.fillStyle = 'rgba(6,8,16,.9)'; c.beginPath(); c.roundRect(bx, py - bh + 6, bw, bh, 6); c.fill();
+      G.text(px, py, t, {al: al, fs: f, col: col, raw: 1}); };
+    const arw = (x1, y1, x2, y2, col, w = 3) => { const a = Math.atan2(y2 - y1, x2 - x1), h = 7 + w;
+      c.strokeStyle = col; c.lineWidth = w; c.lineCap = 'round'; c.beginPath(); c.moveTo(x1, y1);
+      c.lineTo(x2 - Math.cos(a) * h * .6, y2 - Math.sin(a) * h * .6); c.stroke();
+      c.fillStyle = col; c.beginPath(); c.moveTo(x2, y2);
+      c.lineTo(x2 - Math.cos(a - .42) * h, y2 - Math.sin(a - .42) * h);
+      c.lineTo(x2 - Math.cos(a + .42) * h, y2 - Math.sin(a + .42) * h); c.closePath(); c.fill(); };
+
+    // ---- a dial for the mean pressure -----------------------------------------
+    const dial = (x, y, r, v, lo, hi, col, lbl) => {
+      c.fillStyle = 'rgba(10,14,20,.92)'; c.beginPath(); c.arc(x, y, r, 0, T); c.fill();
+      c.strokeStyle = 'rgba(160,184,206,.5)'; c.lineWidth = 2; c.stroke();
+      const a0 = Math.PI * .8, a1 = Math.PI * 2.2, sp = a1 - a0, at = u => a0 + sp * cl((u - lo) / (hi - lo));
+      c.lineWidth = 6; c.strokeStyle = 'rgba(95,224,138,.45)';
+      c.beginPath(); c.arc(x, y, r - 10, a0, at(100)); c.stroke();
+      c.strokeStyle = 'rgba(255,122,106,.45)'; c.beginPath(); c.arc(x, y, r - 10, at(100), a1); c.stroke();
+      for (let i = 0; i <= 6; i++) { const a = a0 + sp * i / 6; c.strokeStyle = 'rgba(200,220,235,.5)'; c.lineWidth = 2;
+        c.beginPath(); c.moveTo(x + Math.cos(a) * (r - 18), y + Math.sin(a) * (r - 18));
+        c.lineTo(x + Math.cos(a) * (r - 8), y + Math.sin(a) * (r - 8)); c.stroke(); }
+      const a = at(v); c.strokeStyle = col; c.lineWidth = 4; c.lineCap = 'round';
+      c.beginPath(); c.moveTo(x - Math.cos(a) * 8, y - Math.sin(a) * 8);
+      c.lineTo(x + Math.cos(a) * (r - 20), y + Math.sin(a) * (r - 20)); c.stroke();
+      c.fillStyle = col; c.beginPath(); c.arc(x, y, 5, 0, T); c.fill();
+      if (lbl) tagt(x, y + r + sh(18, 34), lbl, col, 'center', 12); };
+
+    // ---- a small artery seen along its length, with a ring of muscle ----------
+    const tube = (x, y, w, h, tight, col) => { const g = lp(h * .4, h * .12, tight);
+      c.fillStyle = MUS; c.beginPath(); c.roundRect(x, y - h / 2, w, h, 12); c.fill();
+      c.strokeStyle = 'rgba(255,214,206,.45)'; c.lineWidth = 2; c.stroke();
+      c.save(); c.beginPath(); c.roundRect(x, y - h / 2, w, h, 12); c.clip();
+      for (let i = 0; i < 16; i++) { const rx = x + 10 + i * (w - 16) / 15;          // spindle muscle cells in the wall
+        [-1, 1].forEach(s => { c.save(); c.translate(rx, y + s * (g + (h / 2 - g) / 2));
+          c.fillStyle = i % 2 ? '#c9868e' : '#9e555e'; c.beginPath(); c.ellipse(0, 0, 5, (h / 2 - g) * .4, 0, 0, T); c.fill();
+          c.strokeStyle = 'rgba(70,30,38,.5)'; c.lineWidth = 1; c.stroke(); c.restore(); }); }
+      c.fillStyle = '#5a141c'; c.fillRect(x, y - g, w, g * 2);
+      c.strokeStyle = '#f2dada'; c.lineWidth = 2; c.beginPath();
+      c.moveTo(x, y - g); c.lineTo(x + w, y - g); c.moveTo(x, y + g); c.lineTo(x + w, y + g); c.stroke();
+      const sp = Math.max(22, 54 - tight * 18);
+      for (let i = 0; i < 14; i++) { const u = ((G.t * (1 - tight * .55) * .16 + i / 14) % 1), px = x + u * w;
+        c.fillStyle = G.rgba('#ff9e9e', .92); c.beginPath(); c.ellipse(px, y + Math.sin(i * 2.3) * g * .5, 7, Math.min(5, g * .7), 0, 0, T); c.fill(); }
+      c.restore(); c.strokeStyle = G.rgba(col, .85); c.lineWidth = 2.5;
+      c.beginPath(); c.roundRect(x, y - h / 2, w, h, 12); c.stroke(); };
+
+    // ---- a receptor in a piece of cell wall, with a key that may sit in it ----
+    const lock = (x, y, s, o) => { const k = s;                                      // o: {fit, col, blocked}
+      c.fillStyle = '#2b3442'; c.beginPath(); c.roundRect(x - 54 * k, y - 11 * k, 108 * k, 22 * k, 6 * k); c.fill();
+      c.strokeStyle = 'rgba(180,206,228,.45)'; c.lineWidth = 1.4; c.stroke();
+      for (let i = 0; i < 7; i++) { c.fillStyle = 'rgba(180,206,228,.22)'; c.beginPath();
+        c.arc(x - 45 * k + i * 15 * k, y - 11 * k, 3.4 * k, 0, T); c.fill(); }
+      c.fillStyle = o.col; c.beginPath();                                            // the receptor itself
+      c.moveTo(x - 20 * k, y + 11 * k); c.lineTo(x - 20 * k, y - 14 * k);
+      c.lineTo(x - 8 * k, y - 26 * k); c.lineTo(x - 8 * k, y - 10 * k);
+      c.lineTo(x + 8 * k, y - 10 * k); c.lineTo(x + 8 * k, y - 26 * k);
+      c.lineTo(x + 20 * k, y - 14 * k); c.lineTo(x + 20 * k, y + 11 * k); c.closePath(); c.fill();
+      c.strokeStyle = 'rgba(10,14,20,.6)'; c.lineWidth = 1.4; c.stroke();
+      const f = o.fit || 0;
+      if (f > .02) { const dy = lp(-72 * k, -17 * k, ease(f));                       // the hormone dropping in
+        c.fillStyle = o.blocked ? 'rgba(160,184,206,.85)' : am; c.beginPath();
+        c.arc(x, y + dy, 9 * k, 0, T); c.fill();
+        c.fillStyle = 'rgba(10,14,20,.5)'; c.beginPath(); c.arc(x - 3 * k, y + dy - 3 * k, 3 * k, 0, T); c.fill(); }
+      if (o.blocked) { c.strokeStyle = bl; c.lineWidth = 4 * k; c.lineCap = 'round';  // the blocker already in place
+        c.beginPath(); c.arc(x, y - 18 * k, 13 * k, 0, T); c.stroke();
+        c.strokeStyle = rd; c.lineWidth = 3.4 * k;
+        c.beginPath(); c.moveTo(x - 9 * k, y - 27 * k); c.lineTo(x + 9 * k, y - 9 * k); c.stroke(); } };
+
+    // ---- a beating heart silhouette -------------------------------------------
+    const hsil = (x, y, s, sq, col) => { const k = s * (1 - sq * .07);
+      c.fillStyle = col; c.beginPath();
+      c.moveTo(x, y + 52 * k);
+      c.bezierCurveTo(x - 46 * k, y + 18 * k, x - 48 * k, y - 34 * k, x - 20 * k, y - 36 * k);
+      c.bezierCurveTo(x - 6 * k, y - 37 * k, x - 1 * k, y - 26 * k, x, y - 19 * k);
+      c.bezierCurveTo(x + 1 * k, y - 26 * k, x + 6 * k, y - 37 * k, x + 20 * k, y - 36 * k);
+      c.bezierCurveTo(x + 48 * k, y - 34 * k, x + 46 * k, y + 18 * k, x, y + 52 * k);
+      c.closePath(); c.fill();
+      c.strokeStyle = 'rgba(255,220,210,.5)'; c.lineWidth = 2; c.stroke();
+      c.strokeStyle = 'rgba(120,30,30,.5)'; c.lineWidth = 3; c.beginPath();
+      c.moveTo(x - 22 * k, y - 18 * k); c.quadraticCurveTo(x - 4 * k, y + 6 * k, x - 12 * k, y + 34 * k); c.stroke(); };
+
+    // ---- the kidney with its gland on top -------------------------------------
+    const gland = (x, y, s) => { const k = s;
+      c.save(); c.translate(x, y); c.rotate(-.12);
+      c.fillStyle = KID; c.beginPath(); c.ellipse(0, 0, 58 * k, 82 * k, 0, 0, T); c.fill();
+      c.save(); c.beginPath(); c.ellipse(0, 0, 58 * k, 82 * k, 0, 0, T); c.clip();
+      c.fillStyle = '#0c1016'; c.beginPath(); c.ellipse(62 * k, 2 * k, 34 * k, 30 * k, 0, 0, T); c.fill();  // the notch
+      c.fillStyle = '#a4545c'; c.beginPath(); c.ellipse(0, 0, 50 * k, 74 * k, 0, 0, T); c.fill();
+      for (let i = 0; i < 7; i++) { const a = -1.1 + i * .37;                                      // pyramids
+        c.fillStyle = '#7a343c'; c.beginPath();
+        c.moveTo(Math.cos(a) * 48 * k - 6 * k, Math.sin(a) * 66 * k);
+        c.lineTo(Math.cos(a) * 48 * k + 6 * k, Math.sin(a) * 66 * k + 4 * k);
+        c.lineTo(8 * k, Math.sin(a) * 30 * k); c.closePath(); c.fill(); }
+      c.fillStyle = '#e8d6c4'; c.beginPath(); c.ellipse(26 * k, 0, 16 * k, 26 * k, 0, 0, T); c.fill();       // pelvis
+      c.restore();
+      c.strokeStyle = 'rgba(255,200,196,.45)'; c.lineWidth = 2; c.beginPath(); c.ellipse(0, 0, 58 * k, 82 * k, 0, 0, T); c.stroke();
+      c.fillStyle = VN; c.beginPath();                                                              // the vein, behind the cap
+      c.moveTo(14 * k, -72 * k); c.quadraticCurveTo(58 * k, -64 * k, 78 * k, -20 * k);
+      c.lineTo(92 * k, -28 * k); c.quadraticCurveTo(68 * k, -84 * k, 16 * k, -88 * k); c.closePath(); c.fill();
+      c.fillStyle = CTX; c.beginPath();                                                             // the adrenal cap
+      c.moveTo(-50 * k, -62 * k);
+      c.bezierCurveTo(-52 * k, -96 * k, -26 * k, -116 * k, -6 * k, -106 * k);
+      c.bezierCurveTo(10 * k, -98 * k, 12 * k, -82 * k, 26 * k, -78 * k);
+      c.bezierCurveTo(42 * k, -74 * k, 44 * k, -56 * k, 30 * k, -52 * k);
+      c.bezierCurveTo(4 * k, -44 * k, -26 * k, -48 * k, -50 * k, -62 * k); c.closePath(); c.fill();
+      c.strokeStyle = 'rgba(255,248,226,.6)'; c.lineWidth = 2; c.stroke();
+      for (let i = 0; i < 26; i++) { const u = hs(i), v = hs(i + 40);                               // a grainy surface
+        c.fillStyle = 'rgba(160,130,80,.22)'; c.beginPath();
+        c.arc(-40 * k + u * 74 * k, -100 * k + v * 44 * k, 3 * k, 0, T); c.fill(); }
+      c.strokeStyle = 'rgba(160,120,70,.5)'; c.lineWidth = 1.6; c.beginPath();                      // the line of the cut
+      c.moveTo(-34 * k, -64 * k); c.quadraticCurveTo(-8 * k, -86 * k, 22 * k, -66 * k); c.stroke();
+      c.restore(); };
+
+    // ---- the same gland cut through, with the tumor in its core ---------------
+    const xsec = (x, y, s, o) => { const k = s, R = 124 * k, bands = [['#f6ecc8', 1], ['#e6cf92', .9], ['#c9a468', .72]];
+      c.fillStyle = '#cfc2ae'; c.beginPath(); c.ellipse(x, y, R + 7 * k, R * .82 + 7 * k, 0, 0, T); c.fill();  // capsule
+      bands.forEach(([col, f], i) => { c.fillStyle = col; c.beginPath();
+        c.ellipse(x, y, R * (1 - i * .1), R * .82 * (1 - i * .1), 0, 0, T); c.fill(); });
+      c.save(); c.beginPath(); c.ellipse(x, y, R * .8, R * .82 * .8, 0, 0, T); c.clip();
+      c.fillStyle = MED; c.fillRect(x - R, y - R, R * 2, R * 2);
+      for (let i = 0; i < 90; i++) { const u = hs(i) * T, rr = hs(i + 7);                            // core cells
+        c.fillStyle = 'rgba(70,24,34,.5)'; c.beginPath();
+        c.arc(x + Math.cos(u) * R * .74 * rr, y + Math.sin(u) * R * .6 * rr, 3.4 * k, 0, T); c.fill(); }
+      c.restore();
+      for (let i = 0; i < 40; i++) { const a = i / 40 * T;                                           // cortical columns
+        c.strokeStyle = 'rgba(150,118,64,.3)'; c.lineWidth = 1.6; c.beginPath();
+        c.moveTo(x + Math.cos(a) * R * .84, y + Math.sin(a) * R * .82 * .84);
+        c.lineTo(x + Math.cos(a) * R * .99, y + Math.sin(a) * R * .82 * .99); c.stroke(); }
+      const tr = 58 * k * (1 + Math.sin(G.t * 1.1) * .008);                                          // the tumor
+      c.fillStyle = TUM; c.beginPath();
+      for (let i = 0; i <= 40; i++) { const a = i / 40 * T, rr = tr * (1 + Math.sin(a * 5 + 1.1) * .08 + Math.sin(a * 9) * .05);
+        const px = x - 14 * k + Math.cos(a) * rr, py = y + 4 * k + Math.sin(a) * rr * .86;
+        i ? c.lineTo(px, py) : c.moveTo(px, py); } c.closePath(); c.fill();
+      c.strokeStyle = '#f0b8bf'; c.lineWidth = 2.4; c.stroke();
+      c.save(); c.clip();
+      for (let i = 0; i < 48; i++) { const u = hs(i + 3), v = hs(i + 19);
+        c.fillStyle = i % 4 ? 'rgba(240,180,190,.5)' : 'rgba(120,40,52,.55)'; c.beginPath();
+        c.arc(x - 70 * k + u * 112 * k, y - 48 * k + v * 104 * k, (3 + hs(i + 61) * 4) * k, 0, T); c.fill(); }
+      c.restore();
+      c.fillStyle = VN; c.beginPath();                                                               // the vein out
+      c.moveTo(x + R * .9, y + 16 * k); c.quadraticCurveTo(x + R + 50 * k, y + 26 * k, x + R + 74 * k, y + 72 * k);
+      c.lineTo(x + R + 92 * k, y + 64 * k); c.quadraticCurveTo(x + R + 62 * k, y + 8 * k, x + R * .92, y - 4 * k);
+      c.closePath(); c.fill();
+      for (let i = 0; i < 7; i++) { const u = (G.t * .22 + i / 7) % 1;                                // hormone leaving
+        const px = lp(x + R * .9, x + R + 82 * k, u), py = lp(y + 8 * k, y + 68 * k, u * u);
+        c.fillStyle = G.rgba(am, .9); c.beginPath(); c.arc(px, py, 5 * k, 0, T); c.fill(); }
+      if (o.cal) { const cy2 = y + R * .82 + 22 * k;                                                  // the 5 cm caliper
+        c.strokeStyle = wt; c.lineWidth = 2; c.beginPath();
+        c.moveTo(x - 14 * k - tr, cy2 - 8 * k); c.lineTo(x - 14 * k - tr, cy2 + 8 * k);
+        c.moveTo(x - 14 * k + tr, cy2 - 8 * k); c.lineTo(x - 14 * k + tr, cy2 + 8 * k);
+        c.moveTo(x - 14 * k - tr, cy2); c.lineTo(x - 14 * k + tr, cy2); c.stroke();
+        tagt(x - 14 * k, cy2 + sh(26, 40), sh('the tumor: 5 cm', '5 cm'), wt, 'center', 12); } };
+
+    // ---- one tumor cell emptying its granules ---------------------------------
+    const tcell = (x, y, s, burst) => { const k = s, R = 150 * k;
+      c.fillStyle = '#1b2430'; c.beginPath(); c.ellipse(x, y, R + 10 * k, R * .94 + 10 * k, 0, 0, T); c.fill();
+      c.fillStyle = '#d8b0a0'; c.beginPath(); c.ellipse(x, y, R + 5 * k, R * .94 + 5 * k, 0, 0, T); c.fill();
+      c.fillStyle = '#6e4450'; c.beginPath(); c.ellipse(x, y, R, R * .94, 0, 0, T); c.fill();
+      c.fillStyle = '#44283a'; c.beginPath(); c.ellipse(x - 56 * k, y - 18 * k, 42 * k, 36 * k, -.2, 0, T); c.fill();
+      c.strokeStyle = 'rgba(220,200,230,.5)'; c.lineWidth = 2; c.stroke();
+      for (let i = 0; i < 16; i++) { const u = hs(i + 5);                                              // chromatin
+        c.fillStyle = 'rgba(200,170,220,.3)'; c.beginPath();
+        c.arc(x - 76 * k + u * 40 * k, y - 36 * k + hs(i + 31) * 36 * k, 4 * k, 0, T); c.fill(); }
+      for (let i = 0; i < 34; i++) { const a = hs(i) * T, rr = .3 + hs(i + 11) * .64;                  // granules
+        let gx = x + Math.cos(a) * R * .72 * rr, gy = y + Math.sin(a) * R * .68 * rr;
+        const mine = i % 3 === 0, go = mine ? ease(cl((burst - hs(i + 2) * .25) * 1.6)) : 0;
+        if (mine) { gx = lp(gx, x + R * .88, go); gy = lp(gy, y + Math.sin(a) * R * .3, go); }
+        const rad = (9 + hs(i + 17) * 5) * k * (1 - go * .5);
+        c.fillStyle = G.rgba(mine ? am : '#e8c98a', .95 - go * .4); c.beginPath(); c.arc(gx, gy, rad, 0, T); c.fill();
+        c.fillStyle = G.rgba('#6b4a12', .85 - go * .5); c.beginPath(); c.arc(gx, gy, rad * .55, 0, T); c.fill(); }
+      c.strokeStyle = 'rgba(255,224,210,.6)'; c.lineWidth = 2.6;
+      c.beginPath(); c.ellipse(x, y, R, R * .94, 0, 0, T); c.stroke(); };
+
+    // ---- his left ventricle cut across, beside a healthy one ------------------
+    const lvx = (x, y, s, o) => { const k = s, R = 86 * k, wall = 13 * k, sq = o.sq;
+      const r0 = R - wall - (R - wall) * .42 * sq;
+      c.fillStyle = '#7e3740'; c.beginPath(); c.arc(x, y, R + wall * sq * .2, 0, T); c.fill();
+      c.strokeStyle = 'rgba(255,214,206,.45)'; c.lineWidth = 2; c.stroke();
+      c.save(); c.beginPath(); c.arc(x, y, R, 0, T); c.arc(x, y, r0, 0, T, true); c.clip();
+      for (let i = 0; i < 54; i++) { const a = i / 54 * T;                                    // muscle fibers
+        c.strokeStyle = i % 2 ? 'rgba(210,130,136,.4)' : 'rgba(96,36,44,.4)'; c.lineWidth = 3;
+        c.beginPath(); c.arc(x, y, r0 + (i % 5) * wall * .2 + wall * .1, a, a + .1); c.stroke(); }
+      c.restore();
+      c.fillStyle = '#4a0f18'; c.beginPath(); c.arc(x, y, r0, 0, T); c.fill();
+      c.strokeStyle = '#f2dada'; c.lineWidth = 2.2; c.beginPath(); c.arc(x, y, r0, 0, T); c.stroke();
+      c.strokeStyle = '#9d4750'; c.lineWidth = 30 * k; c.lineCap = 'round';                     // the right ventricle
+      c.beginPath(); c.arc(x, y, R + 12 * k, 2.16, 4.14); c.stroke();
+      c.strokeStyle = 'rgba(255,214,206,.3)'; c.lineWidth = 2; c.beginPath();
+      c.arc(x, y, R + 27 * k, 2.16, 4.14); c.stroke();
+      for (let i = 0; i < 11; i++) { const a = hs(i) * T + G.t * .4, rr = .2 + hs(i + 5) * .6;   // blood inside
+        c.fillStyle = G.rgba('#ff9e9e', .85); c.beginPath();
+        c.ellipse(x + Math.cos(a) * r0 * rr, y + Math.sin(a) * r0 * rr, 6 * k, 4 * k, a, 0, T); c.fill(); }
+      if (o.ghost) { c.strokeStyle = 'rgba(190,212,232,.85)'; c.setLineDash([7, 6]); c.lineWidth = 2.4;
+        c.beginPath(); c.arc(x, y, R - wall - (R - wall) * .42, 0, T); c.stroke(); c.setLineDash([]); }
+      if (o.ttl) tagt(x, y + R + sh(32, 52), o.ttl, o.col || wt, 'center', 12); };
+
+    // ---- one air sac with water pressed into it -------------------------------
+    const sac = (x, y, s, o) => { const k = s, R = 96 * k;
+      [[-118, -64, .62], [116, -58, .58], [-104, 92, .54], [112, 86, .5]].forEach(([dx, dy, f]) => {
+        c.fillStyle = 'rgba(48,64,78,.5)'; c.beginPath(); c.arc(x + dx * k, y + dy * k, R * f, 0, T); c.fill();
+        c.strokeStyle = 'rgba(180,206,228,.22)'; c.lineWidth = 2; c.stroke(); });
+      c.fillStyle = '#23303c'; c.beginPath(); c.arc(x, y, R + 16 * k, 0, T); c.fill();
+      c.fillStyle = '#0d1219'; c.beginPath(); c.arc(x, y, R, 0, T); c.fill();
+      c.strokeStyle = '#cfe0ee'; c.lineWidth = 3 * k; c.beginPath(); c.arc(x, y, R, 0, T); c.stroke();
+      for (let i = 0; i < 22; i++) { const a = i / 22 * T;                                      // the two-cell wall
+        c.fillStyle = i % 2 ? 'rgba(206,224,238,.5)' : 'rgba(150,180,204,.45)'; c.beginPath();
+        c.ellipse(x + Math.cos(a) * (R + 7 * k), y + Math.sin(a) * (R + 7 * k), 8 * k, 4.4 * k, a, 0, T); c.fill(); }
+      c.save(); c.beginPath(); c.arc(x, y, R - 2 * k, 0, T); c.clip();                          // water in the sac
+      const lvl = y + R - (R * 2) * .42 * o.wet;
+      c.fillStyle = 'rgba(150,200,240,.4)'; c.fillRect(x - R, lvl, R * 2, R * 2);
+      for (let i = 0; i < 26; i++) { const u = hs(i), v = hs(i + 9);                             // froth
+        const bx = x - R + u * R * 2, by = lvl + 6 * k + v * (y + R - lvl);
+        c.fillStyle = 'rgba(236,248,255,.5)'; c.beginPath();
+        c.arc(bx, by + Math.sin(G.t * 2 + i) * 3 * k, (4 + v * 7) * k, 0, T); c.fill();
+        c.strokeStyle = 'rgba(255,255,255,.5)'; c.lineWidth = 1; c.stroke(); }
+      c.restore();
+      const cy2 = y + R + 34 * k;                                                                // the capillary below
+      c.fillStyle = '#4b1820'; c.beginPath(); c.roundRect(x - R - 10 * k, cy2 - 16 * k, (R + 10 * k) * 2, 32 * k, 16 * k); c.fill();
+      c.strokeStyle = '#e8b8b8'; c.lineWidth = 2; c.stroke();
+      for (let i = 0; i < 9; i++) { const u = (G.t * .18 + i / 9) % 1;
+        const px = x - R - 4 * k + u * (R + 6 * k) * 2;
+        c.fillStyle = '#ff9e9e'; c.beginPath(); c.ellipse(px, cy2, 11 * k, 7 * k, 0, 0, T); c.fill();
+        c.fillStyle = 'rgba(160,40,50,.5)'; c.beginPath(); c.ellipse(px, cy2, 5 * k, 3.4 * k, 0, 0, T); c.fill(); }
+      for (let i = 0; i < 5; i++) { const u = (G.t * .5 + i / 5) % 1;                             // water pressed up
+        arw(x - 60 * k + i * 30 * k, cy2 - 18 * k, x - 60 * k + i * 30 * k, cy2 - 18 * k - 22 * k * (.4 + u * .6), G.rgba(bl, .8 - u * .5), 2.4); } };
+
+    // ---- the back of the eye ---------------------------------------------------
+    const fundus = (x, y, s) => { const k = s, R = 116 * k;
+      c.fillStyle = '#1a0d0c'; c.beginPath(); c.arc(x, y, R + 9 * k, 0, T); c.fill();
+      c.strokeStyle = 'rgba(200,170,150,.4)'; c.lineWidth = 2; c.stroke();
+      const gd = c.createRadialGradient(x - 20 * k, y - 20 * k, 10 * k, x, y, R);
+      gd.addColorStop(0, '#d8684e'); gd.addColorStop(.6, '#b94c3c'); gd.addColorStop(1, '#8e3228');
+      c.fillStyle = gd; c.beginPath(); c.arc(x, y, R, 0, T); c.fill();
+      c.save(); c.beginPath(); c.arc(x, y, R, 0, T); c.clip();
+      const dx = x - R * .46, dy = y - 4 * k;
+      c.fillStyle = '#f2d9a8'; c.beginPath(); c.ellipse(dx, dy, 24 * k, 27 * k, 0, 0, T); c.fill();   // the disc
+      c.strokeStyle = 'rgba(180,140,90,.7)'; c.lineWidth = 2; c.stroke();
+      c.fillStyle = 'rgba(190,150,110,.55)'; c.beginPath(); c.ellipse(dx + 2 * k, dy, 9 * k, 11 * k, 0, 0, T); c.fill();
+      [[-1.05, 1], [-.35, 1], [.35, 1], [1.05, 1]].forEach(([a, w], i) => {                           // vessels
+        [['#8e2a24', 5.5], ['#c8544a', 3.6]].forEach(([col, lw], j) => {
+          c.strokeStyle = col; c.lineWidth = lw * k * (1 - j * .1); c.lineCap = 'round'; c.beginPath();
+          c.moveTo(dx + 18 * k, dy + (i - 1.5) * 6 * k);
+          c.bezierCurveTo(dx + 90 * k, dy + Math.sin(a) * 60 * k, dx + 150 * k, dy + Math.sin(a) * 150 * k,
+            dx + 230 * k, dy + Math.sin(a) * 210 * k); c.stroke();
+          for (let t2 = .35; t2 < .9; t2 += .25) {                                                    // branches
+            c.lineWidth = lw * k * .5; c.beginPath();
+            const bx = dx + 18 * k + (230 * k - 18 * k) * t2, by = dy + Math.sin(a) * 190 * k * t2 * t2;
+            c.moveTo(bx, by); c.lineTo(bx + 34 * k, by + Math.sin(a + 1.4) * 40 * k); c.stroke(); } }); });
+      for (let i = 0; i < 7; i++) { const a = hs(i + 3) * T, rr = (.3 + hs(i + 12) * .6) * R;          // flame bleeds
+        const fx = x + Math.cos(a) * rr * .9, fy = y + Math.sin(a) * rr * .8, ang = Math.atan2(fy - dy, fx - dx);
+        c.save(); c.translate(fx, fy); c.rotate(ang);
+        c.fillStyle = 'rgba(122,14,16,.95)'; c.beginPath();
+        c.moveTo(-18 * k, 0); c.quadraticCurveTo(0, -9 * k, 20 * k, -2 * k);
+        c.quadraticCurveTo(0, 2 * k, -18 * k, 7 * k); c.closePath(); c.fill();
+        for (let j = 0; j < 5; j++) { c.beginPath();                                                   // the feathered edge
+          c.moveTo(-10 * k + j * 7 * k, -4 * k); c.lineTo(-6 * k + j * 7 * k, -13 * k);
+          c.lineTo(-2 * k + j * 7 * k, -4 * k); c.closePath(); c.fill(); }
+        c.restore(); }
+      c.fillStyle = 'rgba(248,244,224,.8)'; c.beginPath();                                             // a cotton-wool spot
+      c.ellipse(x + 30 * k, y - 52 * k, 17 * k, 11 * k, .3, 0, T); c.fill();
+      c.restore(); };
+
+    // ---- spikes of hormone against a steady line of metanephrines -------------
+    const spikes = (x, y, w, h) => { const base = y + h - 34;
+      c.fillStyle = 'rgba(8,10,16,.55)'; c.beginPath(); c.roundRect(x, y, w, h, 10); c.fill();
+      c.strokeStyle = 'rgba(160,184,206,.22)'; c.lineWidth = 1; c.stroke();
+      c.strokeStyle = 'rgba(200,220,235,.5)'; c.lineWidth = 1.6;
+      c.beginPath(); c.moveTo(x + 42, y + 14); c.lineTo(x + 42, base); c.lineTo(x + w - 14, base); c.stroke();
+      const lim = base - h * .3;
+      c.strokeStyle = 'rgba(160,184,206,.5)'; c.setLineDash([5, 5]); c.lineWidth = 1.4;              // upper limit
+      c.beginPath(); c.moveTo(x + 42, lim); c.lineTo(x + w - 14, lim); c.stroke(); c.setLineDash([]);
+      c.strokeStyle = am; c.lineWidth = 2.6; c.beginPath();                                           // the hormone itself
+      for (let i = 0; i <= 200; i++) { const u = i / 200, px = x + 42 + u * (w - 58);
+        let v = .06 + Math.sin(u * 31) * .012;
+        [.16, .38, .52, .78].forEach((p, j) => { const d = Math.abs(u - p);
+          if (d < .05) v += (1 - d / .05) * (.62 + j * .07); });
+        const py = base - v * (h - 56); i ? c.lineTo(px, py) : c.moveTo(px, py); } c.stroke();
+      c.strokeStyle = g1; c.lineWidth = 3; c.beginPath();                                             // the metanephrines
+      for (let i = 0; i <= 120; i++) { const u = i / 120, px = x + 42 + u * (w - 58);
+        const py = base - (.52 + Math.sin(u * 14) * .022) * (h - 56); i ? c.lineTo(px, py) : c.moveTo(px, py); } c.stroke();
+      if (!G.clean) { G.text(x + 50, lim - 6, 'top of normal', {al: 'left', fs: 11, col: '#7f93a6', raw: 1});
+        G.text(x + w / 2, base + 22, 'one day', {al: 'center', fs: 12, col: '#7f93a6', raw: 1}); }
+      tagt(x + sh(146, 106), base - (h - 56) * sh(1.02, .86), sh('the hormone comes in bursts', 'bursts'), am, 'center', 12);
+      tagt(x + w - sh(18, 30), base - (h - 56) * .52 - sh(14, 30), sh('metanephrines: high all day', 'high all day'), g1, 'right', 12); };
+
+    // ---- the bar that says how many times the limit ---------------------------
+    const bar12 = (x, y, w, h) => { const base = y + h - 26;
+      c.fillStyle = 'rgba(160,184,206,.16)'; c.fillRect(x, base - h * .07, w, h * .07);               // the normal band
+      c.strokeStyle = 'rgba(160,184,206,.5)'; c.lineWidth = 1.2; c.strokeRect(x, base - h * .07, w, h * .07);
+      const up = ease(cl((since - .8) / 1.6)), hh = (h - 44) * up;
+      c.fillStyle = G.rgba(rd, .85); c.fillRect(x + w * .26, base - hh, w * .48, hh);
+      c.strokeStyle = '#ffd0c6'; c.lineWidth = 2; c.strokeRect(x + w * .26, base - hh, w * .48, hh);
+      tagt(x + w * .5, base - hh - sh(10, 16), '12x', rd, 'center', 13);
+      if (!G.clean) G.text(x + w * .5, base + 18, 'the top of normal', {al: 'center', fs: 11, col: '#7f93a6', raw: 1}); };
+
+    // ---- the two weeks before the operation -----------------------------------
+    const prep = (x, y, w, h) => { const days = 14, gap = (w - 30) / days, by = y + sh(74, 96);
+      c.fillStyle = 'rgba(8,10,16,.5)'; c.beginPath(); c.roundRect(x, y, w, sh(190, 212), 10); c.fill();
+      c.strokeStyle = 'rgba(160,184,206,.2)'; c.lineWidth = 1; c.stroke();
+      for (let i = 0; i < days; i++) { const px = x + 16 + gap * (i + .5), on = since > .4 + i * .12;
+        c.fillStyle = on ? G.rgba(vi, .9) : 'rgba(90,104,120,.35)';                                    // the alpha blocker
+        c.beginPath(); c.roundRect(px - gap * .3, by - 12, gap * .6, 24, 8); c.fill();
+        c.strokeStyle = 'rgba(255,255,255,.35)'; c.lineWidth = 1; c.stroke();
+        if (i >= 9) { c.fillStyle = since > 2.1 ? G.rgba(bl, .9) : 'rgba(90,104,120,.3)';               // the beta blocker, last
+          c.beginPath(); c.arc(px, by + sh(34, 44), gap * .26, 0, T); c.fill();
+          c.strokeStyle = 'rgba(255,255,255,.3)'; c.stroke(); }
+        if (i >= 2 && i % 2 === 0) { const u = ease(cl((since - .9 - i * .06) / 1.2));                  // salt and water
+          c.fillStyle = G.rgba(bl, .35 + u * .5); c.beginPath();
+          c.moveTo(px, by - sh(30, 38) - 9); c.quadraticCurveTo(px + 7, by - sh(30, 38), px, by - sh(30, 38) + 7);
+          c.quadraticCurveTo(px - 7, by - sh(30, 38), px, by - sh(30, 38) - 9); c.fill(); } }
+      if (!G.clean) { G.text(x + 16, y + 178, 'day 1', {al: 'left', fs: 12, col: '#7f93a6', raw: 1});
+        G.text(x + w - 16, y + 178, 'day 14', {al: 'right', fs: 12, col: '#7f93a6', raw: 1}); }
+      tagt(x + sh(20, 14), y + sh(30, 36), sh('an alpha blocker every day', 'alpha blocker daily'), vi, 'left', 12);
+      tagt(x + w - sh(16, 10), by + sh(62, 90), sh('the beta-blocker only at the end', 'beta-blocker last'), bl, 'right', 12); };
+
+    // ---- four small cuts, and the gland comes out -----------------------------
+    const lap = (x, y, s) => { const k = s;
+      c.fillStyle = '#d9b49a'; c.beginPath(); c.ellipse(x, y, 116 * k, 86 * k, 0, 0, T); c.fill();      // the belly
+      c.strokeStyle = 'rgba(120,80,60,.5)'; c.lineWidth = 2; c.stroke();
+      c.strokeStyle = 'rgba(120,80,60,.35)'; c.lineWidth = 7 * k; c.lineCap = 'round';                  // the ribs above
+      [0, 1, 2].forEach(i => { c.beginPath();
+        c.arc(x, y - 96 * k - i * 4 * k, (74 + i * 16) * k, .42, Math.PI - .42); c.stroke(); });
+      c.fillStyle = 'rgba(168,82,90,.5)'; c.beginPath();                                                // where the gland was
+      c.ellipse(x - 34 * k, y - 34 * k, 17 * k, 13 * k, -.3, 0, T); c.fill();
+      c.strokeStyle = 'rgba(255,224,200,.5)'; c.lineWidth = 1.6; c.stroke();
+      c.fillStyle = 'rgba(160,110,86,.3)'; c.beginPath(); c.ellipse(x, y + 26 * k, 14 * k, 10 * k, 0, 0, T); c.fill();
+      const ports = [[-62, -22], [-16, -44], [34, -26], [62, 16]];
+      ports.forEach(([px, py], i) => { c.fillStyle = '#23303c'; c.beginPath();
+        c.arc(x + px * k, y + py * k, 9 * k, 0, T); c.fill();
+        c.strokeStyle = '#cfe0ee'; c.lineWidth = 2; c.stroke();
+        c.strokeStyle = 'rgba(200,220,235,.75)'; c.lineWidth = 4 * k; c.lineCap = 'round';              // the instruments
+        c.beginPath(); c.moveTo(x + px * k, y + py * k);
+        c.lineTo(x + px * k * 1.5 - (i - 1.5) * 12 * k, y + py * k - 54 * k); c.stroke(); });
+      const out = ease(cl((since - 2) / 1.6));                                                          // the gland in its bag
+      c.fillStyle = G.rgba(CTX, .9); c.beginPath();
+      c.ellipse(x - 16 * k, y - 30 * k - out * 78 * k, 20 * k, 14 * k, -.3, 0, T); c.fill();
+      c.strokeStyle = G.rgba('#cfe0ee', .8); c.lineWidth = 2; c.stroke();
+      if (out > .3) tagt(x - 16 * k, y - 48 * k - out * 78 * k, sh('the gland, out', 'out'), g1, 'center', 12); };
+
+    // ---- his family ------------------------------------------------------------
+    const tree = (x, y, s) => { const k = s;
+      const sq = (px, py, fill, col) => { c.fillStyle = fill; c.beginPath();
+        c.rect(px - 22 * k, py - 22 * k, 44 * k, 44 * k); c.fill();
+        c.strokeStyle = col; c.lineWidth = 2.6; c.stroke(); };
+      const ci = (px, py, fill, col) => { c.fillStyle = fill; c.beginPath();
+        c.arc(px, py, 22 * k, 0, T); c.fill(); c.strokeStyle = col; c.lineWidth = 2.6; c.stroke(); };
+      const fx = x - 70 * k, mx = x + 30 * k, fy = y;
+      c.strokeStyle = 'rgba(200,220,235,.6)'; c.lineWidth = 2;
+      c.beginPath(); c.moveTo(fx + 22 * k, fy); c.lineTo(mx - 22 * k, fy);
+      c.moveTo((fx + mx) / 2, fy); c.lineTo((fx + mx) / 2, fy + 52 * k);
+      c.moveTo(x - 58 * k, fy + 52 * k); c.lineTo(x + 52 * k, fy + 52 * k);
+      c.moveTo(x - 58 * k, fy + 52 * k); c.lineTo(x - 58 * k, fy + 78 * k);
+      c.moveTo(x + 52 * k, fy + 52 * k); c.lineTo(x + 52 * k, fy + 78 * k); c.stroke();
+      sq(fx, fy, 'rgba(255,122,106,.35)', rd); ci(mx, fy, 'rgba(40,50,62,.8)', '#8fa2b4');
+      sq(x - 58 * k, fy + 100 * k, 'rgba(255,122,106,.55)', rd);
+      ci(x + 52 * k, fy + 100 * k, 'rgba(40,50,62,.8)', am);
+      G.text(x + 52 * k, fy + 108 * k, '?', {al: 'center', fs: F(20), col: am, raw: 1});
+      c.strokeStyle = G.rgba(vi, .9); c.lineWidth = 3; c.lineCap = 'round';                             // the gene
+      c.beginPath();
+      for (let i = 0; i <= 40; i++) { const u = i / 40, px = x + 116 * k + u * 74 * k;
+        const py = fy + 30 * k + Math.sin(u * 9) * 13 * k; i ? c.lineTo(px, py) : c.moveTo(px, py); } c.stroke();
+      c.beginPath();
+      for (let i = 0; i <= 40; i++) { const u = i / 40, px = x + 116 * k + u * 74 * k;
+        const py = fy + 30 * k - Math.sin(u * 9) * 13 * k; i ? c.lineTo(px, py) : c.moveTo(px, py); } c.stroke();
+      tagt(x + 153 * k, fy + sh(-2, -14) * k, 'RET', vi, 'center', 13); };
+
+    const PX = sh(8, 630), PW = sh(244, 344), PY = sh(16, 252), PB = sh(452, 252);
+    let rows = [], hr = 142, ttl = '', af = 0;
+    const beat = (h2) => { const per2 = 60 / h2, ph = ((G.t - D.at) / per2) % 1;
+      return ph < .35 ? Math.sin(ph / .35 * Math.PI) : 0; };
+
+    if (n === 0) { gland(118, 336, .95); xsec(sh(402, 398), 300, .92, {cal: 1});
+      arw(196, 280, 268, 292, 'rgba(200,220,235,.6)', 3);
+      tagt(sh(118, 152), sh(196, 182), sh('the adrenal gland on the kidney', 'on the kidney'), CTX, 'center', 12);
+      tagt(sh(402, 398), sh(180, 164), sh('the outer layers: salt and cortisol', 'the outer layers'), '#d8b87e', 'center', 12);
+      if (!G.clean) tagt(300, 356, 'the core: adrenaline', am, 'center', 12);
+      if (!G.clean) tagt(540, 392, 'its vein', bl, 'center', 12);
+      panel(PX, PY, PW, [[sh('the core makes the hormone', 'the core'), am],
+        [sh('a 5 cm tumor sits in it', 'a 5 cm tumor'), rd],
+        [sh('its vein runs to the heart', 'to the heart'), bl]],
+        sh('Where it starts', 'The gland'), am);
+      rows = [['A 5 cm tumor in the left adrenal', rd], ['BP 236/132, HR 142', rd],
+        ['Output 3.7 L/min, resistance about 3,430', am],
+        ['Months of attacks: headache, sweat, palpitations', '#9fb3c6']]; }
+
+    if (n === 1) { const burst = cl((since - 1.1) / 2.2);
+      c.fillStyle = '#2a1a22'; c.beginPath(); c.roundRect(sh(438, 452), 70, 74, 440, 24); c.fill();   // the vein
+      c.strokeStyle = '#8fb4d8'; c.lineWidth = 2.4; c.stroke();
+      c.save(); c.beginPath(); c.roundRect(sh(438, 452), 70, 74, 440, 24); c.clip();
+      for (let i = 0; i < 12; i++) { const u = (G.t * .2 + i / 12) % 1;
+        c.fillStyle = '#ff9e9e'; c.beginPath();
+        c.ellipse(sh(438, 452) + 18 + (i % 3) * 20, 70 + u * 440, 11, 7, 0, 0, T); c.fill();
+        c.fillStyle = 'rgba(160,40,50,.45)'; c.beginPath();
+        c.ellipse(sh(438, 452) + 18 + (i % 3) * 20, 70 + u * 440, 5, 3.4, 0, 0, T); c.fill(); }
+      if (burst > .1) for (let i = 0; i < 16; i++) { const u = ((G.t * .45 + hs(i)) % 1);
+        c.fillStyle = G.rgba(i % 4 ? am : '#ffb3c8', .9 * burst * (1 - u * .4)); c.beginPath();
+        c.arc(sh(438, 452) + 12 + hs(i + 3) * 52, 140 + u * 340, 7, 0, T); c.fill(); }
+      c.restore();
+      tcell(sh(240, 236), 300, 1, burst);
+      tagt(sh(184, 196), sh(272, 486), sh('granules, already full', 'granules full'), am, 'center', 12);
+      if (burst > .3) tagt(sh(404, 480), sh(196, 110), sh('it empties into the vein', 'into the vein'), g1, 'center', 12);
+      tagt(sh(475, 500), sh(500, 520), sh('mostly noradrenaline', 'noradrenaline'), am, 'center', 12);
+      panel(PX, PY, PW, [[sh('granules full of hormone', 'granules'), am],
+        [sh('an attack is a burst, not a trickle', 'a burst, not a trickle'), rd],
+        [sh('about 20 minutes, then quiet', 'then quiet again'), '#9fb3c6']],
+        sh('One tumor cell', 'The cell'), am);
+      rows = [['Attacks of about 20 minutes', rd], ['Mostly noradrenaline, some adrenaline', am],
+        ['Between attacks he looks well', '#9fb3c6'], ['He lost weight without trying', '#9fb3c6']]; }
+
+    if (n === 2) { const fit = cl((since % 2.4) / 1.2), sq = beat(142);
+      const col1 = sh(104, 100), col2 = sh(306, 300), col3 = sh(508, 500);
+      tube(col1 - 84, 176, 168, 64, .3 + fit * .62, rd);
+      hsil(col2, 166, 1.35 + sq * .1, sq, '#b0454e');
+      tube(col3 - 84, 176, 168, 64, .3 - fit * .22, g1);
+      lock(col1, 318, 1.12, {col: rd, fit: fit});
+      lock(col2, 318, 1.12, {col: am, fit: fit});
+      lock(col3, 318, 1.12, {col: bl, fit: fit});
+      [[col1, 'alpha-1', 'alpha-1', rd], [col2, 'beta-1', 'beta-1', am], [col3, 'beta-2', 'beta-2', bl]]
+        .forEach(([cx2, t1, t2, cc]) => tagt(cx2, sh(392, 398), sh(t1, t2), cc, 'center', 13));
+      tagt(col1, sh(430, 466), sh('the artery closes', 'closes'), rd, 'center', 12);
+      tagt(col2, sh(430, 466), sh('faster and stronger', 'faster'), am, 'center', 12);
+      tagt(col3, sh(430, 466), sh('muscle vessels open', 'opens'), bl, 'center', 12);
+      panel(PX, sh(462, 252), PW, [[sh('alpha-1 closes the artery', 'alpha-1 closes'), rd],
+        [sh('noradrenaline works mostly here', 'mostly alpha-1'), rd],
+        [sh('every drug is picked by its lock', 'drugs pick a lock'), wt]],
+        sh('Three locks', 'Three locks'), wt);
+      rows = [['Alpha-1: the small arteries close', rd], ['Beta-1: faster and stronger', am],
+        ['Beta-2: the vessels in muscle open', bl], ['Cold, wet hands: that is alpha-1 at the skin', '#9fb3c6']]; }
+
+    if (n === 3) { const fit = cl((since % 2.4) / 1.2), sq = beat(142), tight = ease(cl((since - .6) / 2.2));
+      hsil(sh(136, 120), sh(166, 156), 1.5, sq, '#b0454e');
+      lock(sh(136, 120), sh(306, 300), .95, {col: am, fit: fit, blocked: 1});
+      tube(sh(292, 276), sh(166, 156), 276, 64, .25 + tight * .68, rd);
+      lock(sh(430, 414), sh(306, 300), .95, {col: rd, fit: fit});
+      for (let i = 0; i < 9; i++) { const u = ((G.t * .6 + i / 9) % 1);                       // the flood keeps coming
+        c.fillStyle = G.rgba(am, .8 * (1 - u)); c.beginPath();
+        c.arc(sh(430, 414) - 60 + u * 120, sh(240, 234) - 40 + hs(i) * 26, 5, 0, T); c.fill(); }
+      tagt(sh(136, 160), sh(374, 392), sh('beta-1: blocked', 'beta-1 blocked'), bl, 'center', 12);
+      tagt(sh(430, 436), sh(374, 392), sh('alpha-1: wide open', 'alpha-1 open'), rd, 'center', 12);
+      dial(sh(300, 292), sh(474, 486), 62, lp(182, 167 + Math.sin(G.t * 2) * 3, tight), 60, 200, rd,
+        sh('mean pressure 167', 'mean 167'));
+      panel(PX, PY, PW, [[sh('beta-1 blocked, alpha-1 open', 'alpha still open'), rd],
+        [sh('so the arteries clamp harder', 'arteries clamp'), rd],
+        [sh('the pressure climbs, not falls', 'it climbs'), rd]],
+        sh('The wrong drug first', 'Wrong first'), rd);
+      rows = [['Metoprolol for 3 days, for "anxiety"', rd], ['BP 236/132 (mean 167), HR 142', rd],
+        ['Resistance about 3,430', rd], ['Output 3.7 L/min, CVP 8, SvO2 52%', am]]; }
+
+    if (n === 4) { const sq = beat(142);
+      lvx(sh(156, 146), 300, 1, {sq: sq * .34, ghost: 1, col: rd, ttl: sh('his, EF 30%', 'his: EF 30%')});
+      lvx(sh(438, 430), 300, 1, {sq: sq, col: g1, ttl: sh('a healthy squeeze', 'healthy')});
+      tagt(sh(156, 146), sh(186, 168), sh('every wall moves too little', 'all walls weak'), rd, 'center', 12);
+      if (!G.clean) tagt(156, 462, 'the dashes: where a healthy squeeze reaches', '#9fb3c6', 'center', 11);
+      panel(PX, PY, PW, [[sh('the flood poisons the muscle', 'the flood stuns'), rd],
+        [sh('clean coronary arteries', 'clean arteries'), am],
+        [sh('it recovers over weeks', 'it recovers'), g1]],
+        sh('Every wall is weak', 'Every wall'), rd);
+      rows = [['EF 30%: 26 mL of a chamber of 87 mL', rd], ['Filling pressure behind the lungs 24 mmHg', rd],
+        ['Troponin up, coronary arteries clean', am], ['Usually back to normal in weeks', '#9fb3c6']]; }
+
+    if (n === 5) { const wet = ease(cl((since - .8) / 2.4));
+      sac(sh(146, 140), sh(272, 252), .92, {wet: wet});
+      fundus(sh(440, 434), sh(306, 300), .95);
+      tagt(sh(146, 172), sh(146, 120), sh('water pressed into the air sac', 'water in the sac'), bl, 'center', 12);
+      tagt(sh(146, 140), sh(440, 430), sh('capillary pressure 24', 'pressure 24'), rd, 'center', 12);
+      tagt(sh(440, 434), sh(438, 430), sh('fresh flame-shaped bleeds', 'fresh bleeds'), rd, 'center', 12);
+      panel(PX, PY, PW, [[sh('water pressed into the sac', 'water in the sac'), bl],
+        [sh('small vessels burst in the eye', 'vessels burst'), rd],
+        [sh('the same pressure, two organs', 'one pressure'), wt]],
+        sh('Two organs, one pressure', 'Two organs'), bl);
+      rows = [['SpO2 93% on room air, RR 26', rd], ['Mixed venous oxygen 52%', rd],
+        ['Fresh flame-shaped bleeds at the back of the eye', am], ['Chest pain and breathlessness', '#9fb3c6']]; }
+
+    if (n === 6) { spikes(sh(20, 16), sh(140, 130), sh(400, 404), sh(230, 226));
+      bar12(sh(452, 456), sh(140, 130), sh(130, 130), sh(230, 226));
+      { const mx = sh(132, 128), my = sh(468, 456), k = .52;                                   // the cell goes on working
+        c.fillStyle = '#6e4450'; c.beginPath(); c.ellipse(mx, my, 150 * k, 140 * k, 0, 0, T); c.fill();
+        c.strokeStyle = 'rgba(255,224,210,.6)'; c.lineWidth = 2; c.stroke();
+        for (let i = 0; i < 12; i++) { const a = hs(i) * T, rr = .3 + hs(i + 11) * .6;
+          c.fillStyle = am; c.beginPath();
+          c.arc(mx + Math.cos(a) * 150 * k * .62 * rr, my + Math.sin(a) * 140 * k * .62 * rr, 8 * k * 1.6, 0, T); c.fill();
+          c.fillStyle = 'rgba(107,74,18,.85)'; c.beginPath();
+          c.arc(mx + Math.cos(a) * 150 * k * .62 * rr, my + Math.sin(a) * 140 * k * .62 * rr, 4 * k * 1.6, 0, T); c.fill(); }
+        for (let i = 0; i < 7; i++) { const u = (G.t * .3 + i / 7) % 1;                         // metanephrine leaking out
+          c.fillStyle = G.rgba(g1, .9 * (1 - u * .5)); c.beginPath();
+          c.arc(mx + 84 * k + u * 150, my + Math.sin(i * 1.7) * 18, 5, 0, T); c.fill(); }
+        tagt(mx, my + sh(96, 124), sh('broken down inside, all day', 'broken down inside'), g1, 'center', 12); }
+      panel(PX, PY, PW, [[sh('bursts, but a steady trace', 'steady all day'), g1],
+        [sh('drawn lying down, after 30 min', 'lying down, 30 min'), wt],
+        [sh('a normal level nearly rules it out', 'normal rules it out'), g1]],
+        sh('Why the test works', 'The test'), g1);
+      rows = [['Plasma free metanephrines 12 times the limit', rd], ['Drawn lying down, after 30 minutes of rest', wt],
+        ['A normal level makes it very unlikely', g1], ['The hormone itself can be normal between attacks', '#9fb3c6']]; }
+
+    if (n === 7) { const drug = ease(cl((since - .9) / 1.6)), open = ease(cl((since - 1.4) / 2.2)), sq = beat(96);
+      lock(sh(160, 150), sh(216, 206), 1.05, {col: rd, fit: drug, blocked: drug > .8 ? 1 : 0});
+      tube(sh(300, 286), sh(216, 206), 290, 70, .92 - open * .72, g1);
+      tagt(sh(160, 142), sh(286, 292), sh('phentolamine in the alpha lock', 'phentolamine'), g1, 'center', 12);
+      tagt(sh(446, 430), sh(288, 294), sh('the ring lets go', 'the ring lets go'), g1, 'center', 12);
+      dial(sh(166, 156), sh(432, 444), 62, lp(167, 105, open), 60, 200, g1, sh('mean pressure 105', 'mean 105'));
+      lvx(sh(420, 424), sh(432, 438), .74, {sq: sq * .62, col: g1, ttl: sh('54 mL a beat now', '54 mL now')});
+      panel(PX, PY, PW, [[sh('the ring lets go', 'the ring lets go'), g1],
+        [sh('alpha first, beta only after', 'alpha first'), g1],
+        [sh('short acting, on purpose', 'short acting'), wt]],
+        sh('Alpha lock first', 'Alpha first'), g1);
+      hr = 96; rows = [['BP 142/86 (mean 105), HR 96', g1], ['Output 5.2 L/min, 54 mL a beat', g1],
+        ['Resistance about 1,490', g1], ['Filling pressure 14 mmHg, SpO2 96%', g1]]; }
+
+    if (n === 8) { const full = ease(cl((since - 1) / 2.4));
+      prep(sh(16, 14), sh(46, 34), sh(572, 586));
+      tube(sh(24, 18), sh(382, 400), sh(232, 236), 62, .74 - full * .56, bl);
+      for (let i = 0; i < 6; i++) { const u = ((G.t * .5 + i / 6) % 1);                                 // salt and water going in
+        c.fillStyle = G.rgba(bl, .85 * full * (1 - u * .6)); c.beginPath();
+        c.arc(sh(40, 34) + i * 36, sh(330, 348) + u * 22, 5, 0, T); c.fill(); }
+      lap(sh(440, 434), sh(424, 442), .96);
+      tagt(sh(140, 160), sh(318, 336), sh('salt and water refill him', 'salt and water'), bl, 'center', 12);
+      tagt(sh(140, 152), sh(438, 466), sh('the vessels fill again', 'vessels full'), bl, 'center', 12);
+      panel(PX, sh(452, 252), PW, [[sh('fill him up first', 'fill him first'), bl],
+        [sh('10 to 14 days of alpha blocker', '10 to 14 days'), vi],
+        [sh('then four small cuts', 'then surgery'), g1]],
+        sh('Before the operation', 'Before surgery'), vi);
+      hr = 96; rows = [['An alpha blocker for 10 to 14 days', vi], ['Then salt and fluid, then a beta-blocker', bl],
+        ['Four small cuts, the gland comes out', g1], ['After it is out: watch pressure and blood sugar', am]]; }
+
+    if (n === 9) { const sq = beat(72);
+      lvx(sh(150, 140), sh(300, 296), 1, {sq: sq, col: g1, ttl: sh('EF 60%, 75 mL a beat', 'EF 60% now')});
+      tree(sh(412, 408), sh(214, 204), 1);
+      tagt(sh(342, 338), sh(168, 154), sh('his father', 'father'), rd, 'center', 12);
+      tagt(sh(342, 338), sh(374, 372), sh('him', 'him'), rd, 'center', 12);
+      tagt(sh(490, 486), sh(374, 372), sh('test the children', 'test them'), am, 'left', 12);
+      if (!G.clean) tagt(342, 132, 'thyroid cancer, high pressure', rd, 'center', 11);
+      panel(PX, sh(452, 252), PW, [[sh('the heart recovered', 'heart recovered'), g1],
+        [sh('about 1 in 3 are inherited', '1 in 3 inherited'), am],
+        [sh('the gene is tested, whatever the age', 'test the gene'), vi]],
+        sh('Weeks later', 'Weeks later'), g1);
+      hr = 72; rows = [['BP 118/74, HR 72', g1], ['EF 60%, 75 mL a beat', g1],
+        ['Plasma metanephrines normal', g1], ['Yearly checks: it can come back', am]]; }
+
+    ttl = hr === 142 ? sh('Sinus tach 142, strain', 'Sinus 142') : hr === 96 ? sh('Sinus 96', 'Sinus 96') : sh('Sinus 72', 'Sinus 72');
+    const per = 60 / hr, beats = [], Mi = Math.floor((G.t - D.at) / per);
+    for (let kk = 0; kk < 34; kk++) { const tt = D.at + (Mi - kk) * per;
+      if (tt > 0) beats.push(hr === 142 ? {t: tt, tall: 1, st: -.083, tw: -.7}
+        : hr === 96 ? {t: tt, tall: .85, st: -.028} : {t: tt}); }
+    G.ecg(620, 44, 356, 180, beats, ttl, af);
+    G.readout(620, 262, 356, G.clean ? rows.slice(0, 3) : rows, 15);
+  }
+});
+
 })();

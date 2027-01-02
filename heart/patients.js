@@ -657,7 +657,7 @@ pve:{who:'74-year-old man, retired dry cleaner, 2 months after aortic valve repl
  ex:'Temperature 101.5 °F (38.6 °C), HR 112, BP 104/52 (widened pulse pressure). New early diastolic murmur (paravalvular leak). Healed sternotomy. Splenomegaly. Conjunctival hemorrhages.',
  labs:'3 of 3 blood cultures: Staphylococcus epidermidis (in early PVE this is a true pathogen, not a contaminant). WBC 14,800/mm3, CRP 140 mg/L, hemoglobin 9.6 g/dL, creatinine 1.8 mg/dL.',
  img:'Serial ECGs: PR lengthening from 0.18 to 0.28 s (abscess near the conduction system). TEE: aortic root abscess with a paravalvular leak and a small vegetation. PET-CT: uptake around the valve ring. Needs redo surgery plus vancomycin, rifampin and gentamicin.'},
-pheo:{who:'39-year-old man, high school math teacher',
+pheo:{who:'39-year-old man, 5\'10" (178 cm), 154 lb (70 kg), high school math teacher',
  story:'Months of sudden attacks of pounding headache, sweating and palpitations, each lasting 20 minutes. Was told it was anxiety and started on metoprolol 3 days ago. Now extreme headache, chest pain and breathlessness.',
  hx:'"Anxiety", hypertension that does not respond to amlodipine, weight loss. His father had a thyroid cancer (medullary) and "very high blood pressure" (think MEN2).',
  ex:'HR 142, BP 236/132, RR 26, SpO2 93%. Pale (vasoconstriction), sweaty, tremor. Crackles at both bases. Fundi: flame hemorrhages.',
