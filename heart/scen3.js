@@ -99,12 +99,12 @@ export const SCEN3 = [
  tx:[{label:'IV antibiotics and redo valve surgery with abscess debridement', set:{hr:88, vit:{hr:88, sbp:118, dbp:68, paop:12, ci:2.8, svo2:66, rr:16}, vis:{vegao:0, areg:0}}, note:'The infected valve and abscess are removed and replaced; 6 weeks of IV antibiotics follow.'}]},
 
 {id:'pheo', g:'Shock and hemodynamics', title:'Headache, sweating and palpitations in spells: pheochromocytoma crisis', rhythm:'stach', hr:142, lead:'V5', st:'isch',
- vit:V({hr:142, sbp:236, dbp:132, spo2:93, cvp:8, paop:24, ci:2.0, svr:2900, svo2:52, rr:26}), mods:{lvh:true}, vis:{kin:{lad:0.6, lcx:0.6, rca:0.6}, dil:[0, 0, 0.1, 0.2]}, view:'4ch',
+ vit:V({hr:142, sbp:236, dbp:132, spo2:93, cvp:8, paop:24, ci:2.0, co:3.7, svr:3440, svo2:52, rr:26}), mods:{lvh:true}, vis:{kin:{lad:0.6, lcx:0.6, rca:0.6}, dil:[0, 0, 0.1, 0.2]}, view:'4ch',
  sum:'A 39-year-old with months of attacks of pounding headache, sweating and palpitations was given metoprolol for "anxiety and high blood pressure". Now extreme hypertension, chest pain and pulmonary edema; echo shows a poorly moving LV.',
  find:['A catecholamine-secreting adrenal tumor; attacks come with pressure on the abdomen, exercise, surgery, contrast or certain drugs', 'Catecholamine cardiomyopathy (often takotsubo-like) with very high SVR', 'Plasma free metanephrines are the screening test'],
  mgmt:['Alpha blockade FIRST: phentolamine IV in a crisis, then phenoxybenzamine or doxazosin for 10 to 14 days before surgery', 'Beta-blocker only after alpha blockade, to control the heart rate', 'Volume and salt loading during alpha blockade; then laparoscopic adrenalectomy'],
  watch:['Beta-blocker alone leaves alpha stimulation unopposed: blood pressure rises further (as here)', 'After the tumor is removed: hypotension and hypoglycemia'],
- tx:[{label:'IV phentolamine (alpha blocker), then cautious beta-blocker', set:{st:null, hr:96, vit:{hr:96, sbp:142, dbp:86, paop:14, ci:2.8, svr:1300, svo2:66, spo2:96, rr:18}, vis:{kin:{lad:0.85, lcx:0.85, rca:0.85}}}, note:'Afterload falls, the LV empties and the edema clears; the cardiomyopathy usually recovers within weeks.'}]},
+ tx:[{label:'IV phentolamine (alpha blocker), then cautious beta-blocker', set:{st:null, hr:96, vit:{hr:96, sbp:142, dbp:86, cvp:8, paop:14, ci:2.8, co:5.2, svr:1490, svo2:66, spo2:96, rr:18}, vis:{kin:{lad:0.85, lcx:0.85, rca:0.85}}}, note:'Afterload falls, the LV empties and the edema clears; the cardiomyopathy usually recovers within weeks.'}]},
 
 {id:'lvthrombus', g:'Acute coronary syndromes', title:'Stroke 10 days after a large anterior MI: LV thrombus', rhythm:'nsr', hr:88, lead:'V2',
  vit:V({rr:16, hr:88, sbp:128, dbp:76, spo2:96, cvp:7, paop:16, ci:2.3, co:4.7, svo2:62}), mods:{invTV:true, qant:true}, vis:{inf:{lad:0.7}, kin:{lad:0.2}, dil:[0, 0, 0.05, 0.2]}, view:'4ch',
