@@ -131,6 +131,10 @@
         'The left artery out of the wrong pocket',
         'The left artery leaves the right pocket beside the right one, through a slit at a sharp angle, so its first stretch is a thin line instead of a wide trunk.',
         'With the roof taken off, the mouth is wide and round and the trunk fills fully.');
+    if (/myocarditis/.test(String(story || '').toLowerCase() + ' ' + String(all || '').toLowerCase())
+      && !has(/infarct|stemi|\blad\b|\brca\b|left main|stent|bypass|\bcabg\b/))   // the muscle, not the plumbing: the angiogram that rules an infarct out
+      return M('heart', {les: []}, 'Clean coronary arteries',
+        'The catheter fills both arteries to their tips: no narrowing, no clot, nothing to stent. In a young patient whose heart has suddenly become weak, this is the picture that rules out an infarct and leaves the muscle itself as the problem.', '');
     if (has(/\b(n|non.?)?stemi|myocardial infarct|\bmi\b|acute coronary|\bacs\b|unstable angina|heart attack|coronary|prinzmetal|variant angina|left main|\blad\b|\brca\b|wellens|de winter|stent thrombosis|cardiogenic shock|papillary muscle rupture|ventricular septal rupture|free wall rupture/) && !has(/pulmon|mesenteric|valve repair|anomalous|kawasaki|sinus|cardiomyopathy|sepsis|septic/)) {
       if (has(/prinzmetal|variant|cocaine|spasm/)) return M('heart', {les: [{k: 'mrca', m: 'nar', p: .85, say: 'Spasm'}], yaw: -.7}, 'Spasm on the angiogram', 'The artery clamps down by itself, with no clot. The dye squeezes through a thread.', 'With nitroglycerin the spasm lets go and the artery is wide again.');
       if (has(/dissection/)) return M('heart', {les: [{k: 'mlad', m: 'nar', p: .72, say: 'Torn wall'}]}, 'The torn artery on the angiogram', 'Blood inside the wall squeezes the LAD from the side: a long, smooth narrowing with no plaque.', 'Most of these tears heal by themselves over weeks, and the artery opens up again.');

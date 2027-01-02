@@ -1,7 +1,7 @@
 import {SCEN2} from './scen2.js?v=1236';
 import {SCEN3} from './scen3.js?v=1282';
 import {SCEN4} from './scen4.js?v=1291';
-import {SCEN5} from './scen5.js?v=1224';
+import {SCEN5} from './scen5.js?v=1293';
 import {SCEN6} from './scen6.js?v=1277';
 import {SCEN7} from './scen7.js?v=1269';
 import {deepen} from './scen-deep.js?v=1224';
@@ -313,9 +313,9 @@ export const SCEN = [
  watch:['SpO₂ and automated cuffs may not read with low pulsatility']},
 
 {id:'ecmo', g:'Cardiac surgery and devices', title:'VA-ECMO for refractory cardiogenic shock', rhythm:'stach', hr:110,
- vit:V({hr:110, sbp:82, dbp:72, spo2:96, cvp:10, pas:28, pad:16, paop:18, ci:2.4, svo2:68}), lead:'II', mods:{vad:true, shockSV:0.3}, dev:['ecmo', 'pa'], st:'lad', see:true,
- vis:{inf:{lad:1}, kin:{lad:0.05, lcx:0.4, rca:0.5}, dil:[0, 0.02, 0.06, 0.16]}, view:'front',
- sum:'Blood is drained from the right atrium through a femoral cannula, oxygenated and pumped back up the aorta. The failing LV barely ejects against the returning flow.',
+ vit:V({hr:110, sbp:82, dbp:72, spo2:96, cvp:10, pas:28, pad:16, paop:18, ci:2.4, svo2:68}), lead:'II', mods:{vad:true, shockSV:0.3}, dev:['ecmo', 'pa'], st:'myoc', see:true,
+ vis:{kin:{lad:0.22, lcx:0.22, rca:0.24}, dil:[0, 0.02, 0.06, 0.16]}, view:'front',
+ sum:'Her heart muscle, not her coronary arteries, is the problem: a virus has stunned both ventricles. Blood is drained from the right atrium through a femoral cannula, oxygenated and pumped back up the aorta. The failing LV barely ejects against the returning flow.',
  find:['Low arterial pulsatility (the LV is barely ejecting)', 'Watch for LV distension: rising PAOP, pulmonary edema, closed aortic valve', 'Differential hypoxia (north-south): check a right radial gas'],
  mgmt:['Flow 3 to 5 L/min to restore perfusion; MAP 65 or more', 'Anticoagulation, limb perfusion checks (distal perfusion cannula)', 'LV venting (Impella, IABP or septostomy) if the LV distends', 'Treat the cause; daily weaning assessment'],
  watch:['Bleeding, limb ischemia, stroke, hemolysis']},

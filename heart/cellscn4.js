@@ -19020,4 +19020,489 @@ S.push({id: 'waterleaves', sim: 'heart', lv: 'Organ', title: 'When the water lea
   }
 });
 
+
+S.push({id: 'openpipes', sim: 'heart', lv: 'Organ', title: 'Open pipes after bypass: why his pressure is low while his flow is high',
+  zin: 'myo-ap', zout: 'organ',
+  kw: /vasoplegia|vasoplegic|cardiopulmonary bypass|nitric oxide|guanylate cyclase|methylene blue|vasopressin|norepinephrine|warm shock|SVR/i,
+  src: [['The pathogenesis of vasodilatory shock: nitric oxide, potassium channels, and an empty vasopressin store (NEJM 2001)', P('11529214')],
+    ['Vasoplegic syndrome after cardiopulmonary bypass: what starts it and what is done about it', P('36362635')],
+    ['VANCS: vasopressin instead of norepinephrine in vasoplegic shock after cardiac surgery', P('27841822')],
+    ['Methylene blue in vasoplegic patients after cardiac surgery', P('14759425')],
+    ['Vasopressin receptors: why V1 still answers when the catecholamine receptors do not', P('14624682')],
+  ],
+  steps: [
+    {t: 'Off the pump, with the lining switched on', d: '<b>What you see:</b> the circuit he was on for 168 minutes. His blood left the body through a cannula, ran over plastic and through an oxygenator, and came back into the aorta. Every pass set off complement and released cytokines. Beside it, the wall of that tubing: white cells stick to it and interleukin-6 climbs.<br><b>Why it matters:</b> a long run on the pump is one of the things that predicts this picture, along with an ACE inhibitor taken on the morning of surgery, which he did take. The inflammation does not stop when the cannulas come out; it runs on into the evening.<br><b>Numbers:</b> 168 minutes on bypass, three grafts, off the pump three hours ago. Lisinopril that morning.'},
+    {t: 'An enzyme that does not stop', d: '<b>What you see:</b> two lining cells side by side. The healthy one makes small, controlled puffs of nitric oxide with the enzyme it always carries. His has been switched on by the inflammation to build a second, inducible enzyme, and that one pours nitric oxide out without pausing.<br><b>Why it matters:</b> the usual enzyme answers a signal and then stops. The induced one does not, and it keeps going for hours. That is why the pressure does not come back on its own and why more volume will not fix it.<br><b>Numbers:</b> MAP 53 with a cardiac index of 3.4. There is nothing wrong with the pump.'},
+    {t: 'The ring of muscle lets go', d: '<b>What you see:</b> the chain inside one muscle cell in the artery wall. Nitric oxide reaches guanylate cyclase, cGMP rises, potassium channels open, the cell loses its charge, the calcium gates shut, and calcium inside falls. Without calcium the ring cannot hold, and the vessel opens.<br><b>Why it matters:</b> every drug used tonight works somewhere on this chain, or on a lock beside it. Methylene blue sits on guanylate cyclase; the vasoconstrictors push from the other end.<br><b>Numbers:</b> SVR 560, where 900 to 1,400 would be usual. Wide pulse pressure, warm hands, brisk refill.'},
+    {t: 'Two more reasons the pipes stay open', d: '<b>What you see:</b> on the left, the store of vasopressin in the pituitary, run down by hours of low pressure. On the right, an alpha-1 receptor that has been bathed in norepinephrine, his own and the drip\'s, and no longer answers well.<br><b>Why it matters:</b> this is why a second drug through a different door often works where more of the first does not. The empty store is also an argument for adding vasopressin early rather than last.<br><b>Numbers:</b> norepinephrine 0.3 mcg/kg/min, about 24 micrograms a minute, and still 78/40.'},
+    {t: 'Warm shock at the bedside', d: '<b>What you see:</b> everything about him says full and flowing. Warm hands, a nail that refills in a second, chest tubes nearly dry, and a heart moving 6.7 liters a minute. Only the pressure is wrong.<br><b>Why it matters:</b> the shape of the numbers is the diagnosis: a mean pressure under 65 with a cardiac index over 2.2, a low resistance, and filling pressures that are normal or low. Cold, clamped shock after bypass is a different problem with a different answer.<br><b>Numbers:</b> HR 106, 78/40 (MAP 53), CVP 6, wedge 9, CI 3.4, 6.7 L/min, 63 mL a beat, SVR 560, SvO2 78%, chest tubes 30 mL an hour, refill 1 second.'},
+    {t: 'What it is not', d: '<b>What you see:</b> the four that have to be excluded before this is called vasoplegia. Bleeding: the filling pressure low and the chest tubes filling. Tamponade: the filling pressure high and the pressures on both sides equal. A failing ventricle: the index low and the mixed venous oxygen low with it. Tension pneumothorax: one lung squeezed and the windpipe pushed across.<br><b>Why it matters:</b> vasoplegia is a diagnosis of exclusion, and three of the four alternatives are treated by the surgeon, not by a drip.<br><b>Numbers:</b> CVP 6, wedge 9, chest tubes 30 mL an hour, SvO2 78%, echo hyperdynamic with no effusion, breath sounds equal.'},
+    {t: 'More of the same drug', d: '<b>What you see:</b> norepinephrine at 0.3 mcg/kg/min, about 24 micrograms a minute, docking on alpha-1 receptors that have gone deaf. The ring barely tightens and the pressure has not moved.<br><b>Why it matters:</b> climbing the dose past this point buys little and costs fingers, gut and kidney. When one door stops answering, the next step is a different door, not a louder knock.<br><b>Numbers:</b> still 78/40, MAP 53, SVR 560, SvO2 78%, lactate 3.1 mmol/L.'},
+    {t: 'A different door', d: '<b>What you see:</b> vasopressin at 0.03 units a minute arriving at the V1 receptor, a separate lock with its own key, working through a pathway that the catecholamine receptors do not share. The ring tightens and the pressure comes up.<br><b>Why it matters:</b> in vasoplegic shock after cardiac surgery, vasopressin as the first vasoconstrictor gave fewer complications than norepinephrine in a randomized trial. It also lets the norepinephrine dose come down.<br><b>Numbers:</b> 94/52 (MAP 66), CI 3.1, 6.1 L/min, SVR 790, SvO2 74%.'},
+    {t: 'Methylene blue blocks the signal', d: '<b>What you see:</b> methylene blue, 1.5 mg/kg over 20 minutes, sitting on guanylate cyclase so that nitric oxide can no longer raise cGMP. The muscle holds again. On the finger, the oximeter slides to 91%: that is the dye coloring the blood, not the lungs failing.<br><b>Why it matters:</b> the evidence is small trials rather than large ones, so it is a later step. Check first for SSRIs and other serotonergic drugs, and for G6PD deficiency.<br><b>Numbers:</b> 112/62 (MAP 79), CI 2.8, 5.5 L/min, SVR 1,060. SpO2 reads 91% from the dye while the blood gas is normal.'},
+    {t: 'The next morning', d: '<b>What you see:</b> the doses coming down hour by hour, and the lactate falling with them. The vasopressin is the last to go.<br><b>Why it matters:</b> vasoplegia that answers in the first night is usually over in a day or two. What matters then is to come off the drugs while the pressure holds, and to look at the kidneys, which took the low pressure hardest.<br><b>Numbers:</b> lactate 3.1 falling to 1.4 mmol/L, norepinephrine 0.3 down to 0.05 mcg/kg/min, MAP holding above 65, urine 0.8 mL/kg/h.'},
+  ],
+  draw(G) { const c = G.ctx, T = G.TAU, D = this.D = this.D || {step: -1, at: 0};
+    if (D.step !== G.step) { D.step = G.step; D.at = G.t; }
+    const since = G.t - D.at, n = G.step, sh = (a, b) => G.narrow ? b : a,
+      cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lp = (a, b, u) => a + (b - a) * u,
+      hs = i => { const v = Math.sin(i * 127.1 + 11.7) * 43758.5; return v - Math.floor(v); },
+      ease = u => { const x = cl(u); return x * x * (3 - 2 * x); };
+    G.bg('#0f151b', '#040607');
+    const wt = '#e8eef4', g1 = '#5fe08a', rd = '#ff7a6a', am = '#ffd9a0', bl = '#9fd8ff', vi = '#c9a1e8',
+      NO = '#8ef0bc', MUS = '#c0707a', WALL = '#9d4750', PLA = '#9fb3c6', BLU = '#5c7fd6', SKN = '#e8bfa0';
+    const F = v => G.clean && v < 20 ? Math.round(v * 1.9) : v;
+    const TS = G.ts || 1, FIT2 = (t, fs, w) => Math.max(9, Math.min(fs, (w - 16) / (String(t).length * .6 * TS)));
+    const panel = (x, y, w, lines, ttl, col) => { const cn = G.clean, L = cn ? lines.slice(0, 1) : lines,
+      lh = cn ? 34 : 22, h = (cn ? 16 : 22) + L.length * lh + (ttl ? (cn ? 30 : 16) : 0),
+      fsL = L.reduce((m, [s]) => Math.min(m, FIT2(s, cn ? 23 : 13, w - 12)), 99),
+      fsT = ttl ? FIT2(ttl, cn ? 26 : 12, w - 12) : 0;
+      c.fillStyle = 'rgba(8,10,18,.92)'; c.beginPath(); c.roundRect(x, y, w, h, 10); c.fill(); G.taken(x, y, w, h);
+      c.strokeStyle = G.rgba(col, .5); c.lineWidth = 1.5; c.stroke();
+      if (ttl) G.text(x + 12, y + (cn ? 34 : 22), ttl, {al: 'left', fs: fsT, col: col, raw: 1});
+      L.forEach(([s, cc], i) => G.text(x + 12, y + (ttl ? (cn ? 72 : 48) : (cn ? 38 : 26)) + i * lh, s,
+        {al: 'left', fs: fsL, col: cc || wt, raw: 1})); };
+    const tagt = (px, py, t, col, al, fs) => { const f = (fs || 12) * (G.clean ? 1.9 : 1),
+      bw = t.length * f * TS * .58 + 14, bh = f * TS * 1.2 + 8,
+      bx = al === 'right' ? px - bw + 7 : al === 'left' ? px - 7 : px - bw / 2;
+      c.fillStyle = 'rgba(6,8,16,.9)'; c.beginPath(); c.roundRect(bx, py - bh + 6, bw, bh, 6); c.fill();
+      G.text(px, py, t, {al: al, fs: f, col: col, raw: 1}); };
+    const arw = (x1, y1, x2, y2, col, w = 3) => { const a = Math.atan2(y2 - y1, x2 - x1), h = 7 + w;
+      c.strokeStyle = col; c.lineWidth = w; c.lineCap = 'round'; c.beginPath(); c.moveTo(x1, y1);
+      c.lineTo(x2 - Math.cos(a) * h * .6, y2 - Math.sin(a) * h * .6); c.stroke();
+      c.fillStyle = col; c.beginPath(); c.moveTo(x2, y2);
+      c.lineTo(x2 - Math.cos(a - .42) * h, y2 - Math.sin(a - .42) * h);
+      c.lineTo(x2 - Math.cos(a + .42) * h, y2 - Math.sin(a + .42) * h); c.closePath(); c.fill(); };
+    const rbc = (px, py, r, a) => { c.fillStyle = '#ff9e9e'; c.beginPath();
+      c.ellipse(px, py, r, r * .66, a || 0, 0, T); c.fill();
+      c.fillStyle = 'rgba(150,36,46,.45)'; c.beginPath(); c.ellipse(px, py, r * .45, r * .3, a || 0, 0, T); c.fill(); };
+    const dot = (px, py, r, col) => { c.fillStyle = col; c.beginPath(); c.arc(px, py, r, 0, T); c.fill(); };
+    const wbc = (px, py, r) => { c.fillStyle = '#dfe6ee'; c.beginPath();                          // a white cell
+      c.arc(px, py, r, 0, T); c.fill(); c.strokeStyle = 'rgba(120,140,160,.8)'; c.lineWidth = 1.2; c.stroke();
+      c.fillStyle = '#9aa9bd'; for (let k = 0; k < 3; k++) { c.beginPath();
+        c.arc(px + Math.cos(k * 2.1) * r * .34, py + Math.sin(k * 2.1) * r * .34, r * .3, 0, T); c.fill(); } };
+
+    // ---- the bypass circuit: heart, cannulas, oxygenator, pump head -----------
+    const circuit = (x, y, s, u) => { const k = s, bx = x + 168 * k, by = y - 4 * k,
+      px = x + 78 * k, py = y + 96 * k;
+      const tube = (pts, col, w) => { c.lineCap = 'round'; c.lineJoin = 'round';
+        c.strokeStyle = '#d7e2ec'; c.lineWidth = w + 5 * k; c.beginPath();
+        pts.forEach((p, i) => i ? c.lineTo(p[0], p[1]) : c.moveTo(p[0], p[1])); c.stroke();
+        c.strokeStyle = col; c.lineWidth = w; c.stroke(); };
+      tube([[x - 26 * k, y - 34 * k], [x - 26 * k, y - 78 * k], [bx, y - 78 * k], [bx, by - 46 * k]], '#7d2b36', 9 * k);
+      tube([[bx, by + 46 * k], [bx, py], [px + 24 * k, py]], '#c23d4a', 9 * k);
+      tube([[px - 24 * k, py], [x + 30 * k, py], [x + 30 * k, y - 26 * k]], '#c23d4a', 9 * k);
+      for (let i = 0; i < 6; i++) { const p = (u * .22 + i / 6) % 1, L = p * 3;                    // blood going round
+        let bxx, byy;
+        if (L < 1) { bxx = x - 26 * k; byy = lp(y - 34 * k, y - 78 * k, L); }
+        else if (L < 2) { bxx = lp(x - 26 * k, bx, L - 1); byy = y - 78 * k; }
+        else { bxx = bx; byy = lp(y - 78 * k, by - 46 * k, L - 2); }
+        rbc(bxx, byy, 4.4 * k, L > 1 && L < 2 ? 0 : 1.57); }
+      c.fillStyle = 'rgba(180,200,220,.2)'; c.beginPath();                                         // the oxygenator
+      c.roundRect(bx - 32 * k, by - 46 * k, 64 * k, 92 * k, 8); c.fill();
+      c.strokeStyle = PLA; c.lineWidth = 2; c.stroke();
+      for (let i = 0; i < 6; i++) { c.strokeStyle = 'rgba(200,220,240,.4)'; c.lineWidth = 2.4;
+        c.beginPath(); c.moveTo(bx - 25 * k + i * 10 * k, by - 40 * k); c.lineTo(bx - 25 * k + i * 10 * k, by + 40 * k); c.stroke(); }
+      c.fillStyle = 'rgba(120,30,40,.5)'; c.fillRect(bx - 30 * k, by + 12 * k, 60 * k, 32 * k);
+      c.fillStyle = '#2a3440'; c.beginPath(); c.arc(px, py, 26 * k, 0, T); c.fill();               // the roller pump
+      c.strokeStyle = PLA; c.lineWidth = 2.4; c.stroke();
+      c.strokeStyle = '#c23d4a'; c.lineWidth = 7 * k; c.beginPath(); c.arc(px, py, 19 * k, .5, 2.64); c.stroke();
+      c.save(); c.translate(px, py); c.rotate(u * 1.8);
+      c.strokeStyle = '#97a6b6'; c.lineWidth = 4; c.beginPath(); c.moveTo(-17 * k, 0); c.lineTo(17 * k, 0); c.stroke();
+      c.fillStyle = '#d7e2ec'; c.beginPath(); c.arc(-17 * k, 0, 5 * k, 0, T); c.fill();
+      c.beginPath(); c.arc(17 * k, 0, 5 * k, 0, T); c.fill(); c.restore();
+      c.fillStyle = WALL; c.beginPath();                                                           // the heart
+      c.moveTo(x, y + 62 * k); c.bezierCurveTo(x - 58 * k, y + 14 * k, x - 48 * k, y - 44 * k, x - 16 * k, y - 32 * k);
+      c.bezierCurveTo(x - 5 * k, y - 26 * k, x + 3 * k, y - 26 * k, x + 14 * k, y - 32 * k);
+      c.bezierCurveTo(x + 46 * k, y - 44 * k, x + 56 * k, y + 14 * k, x, y + 62 * k); c.closePath(); c.fill();
+      c.strokeStyle = 'rgba(40,10,14,.55)'; c.lineWidth = 2; c.stroke();
+      c.fillStyle = '#8b2e38'; c.beginPath();                                                      // the venous stub
+      c.roundRect(x - 34 * k, y - 40 * k, 16 * k, 22 * k, 5); c.fill();
+      c.fillStyle = '#c96a74'; c.beginPath();                                                      // the aortic stub
+      c.roundRect(x + 22 * k, y - 34 * k, 16 * k, 22 * k, 5); c.fill();
+      c.strokeStyle = 'rgba(255,200,200,.2)'; c.lineWidth = 1.4;
+      for (let i = 0; i < 5; i++) { c.beginPath();
+        c.moveTo(x - 30 * k + i * 15 * k, y + 2 * k); c.lineTo(x - 22 * k + i * 15 * k, y + 40 * k); c.stroke(); } };
+
+    // ---- the inside of the plastic tubing ------------------------------------
+    const plastic = (x, y, w, h, u) => { c.fillStyle = 'rgba(160,185,210,.2)';
+      c.beginPath(); c.roundRect(x, y, w, 14, 5); c.fill();
+      c.beginPath(); c.roundRect(x, y + h - 14, w, 14, 5); c.fill();
+      c.strokeStyle = PLA; c.lineWidth = 1.4; c.beginPath(); c.roundRect(x, y, w, 14, 5); c.stroke();
+      c.beginPath(); c.roundRect(x, y + h - 14, w, 14, 5); c.stroke();
+      c.fillStyle = 'rgba(120,20,30,.22)'; c.fillRect(x, y + 14, w, h - 28);
+      for (let k = 0; k < 9; k++) rbc(x + ((k * 61 + u * 58) % (w - 20)) + 10, y + h / 2 + Math.sin(k * 2.1) * (h * .2), 5.4, 0);
+      [[.22, 0], [.52, 1], [.78, 0]].forEach(([fx, side], i) => { const px = x + w * fx, py = side ? y + h - 20 : y + 20;
+        wbc(px, py, 11);                                                                           // cells stuck to it
+        for (let d = 0; d < 3; d++) { const p = ((u * .5 + d / 3 + i * .2) % 1);
+          dot(px + Math.cos(d * 2.3) * (14 + p * 26), py + (side ? -1 : 1) * (10 + p * 26), 3.4 - p * 1.4, G.rgba(am, .9 - p * .5)); } }); };
+
+    // ---- a lining cell making nitric oxide ------------------------------------
+    const linecell = (x, y, s, ind, u) => { const k = s;
+      c.fillStyle = ind ? '#c79aa2' : '#c0a8b0'; c.beginPath();
+      c.roundRect(x - 62 * k, y - 30 * k, 124 * k, 60 * k, 16 * k); c.fill();
+      c.strokeStyle = 'rgba(70,40,50,.6)'; c.lineWidth = 1.6; c.stroke();
+      c.fillStyle = 'rgba(60,34,44,.8)'; c.beginPath(); c.ellipse(x - 22 * k, y, 15 * k, 11 * k, 0, 0, T); c.fill();
+      c.fillStyle = ind ? G.rgba(rd, .85) : G.rgba(g1, .8); c.beginPath();                        // the enzyme
+      c.roundRect(x + 10 * k, y - 12 * k, 34 * k, 24 * k, 7); c.fill();
+      G.text(x + 27 * k, y + 4 * k, ind ? 'i' : 'e', {al: 'center', fs: F(13), col: '#101418', raw: 1});
+      const nDots = ind ? 12 : 3, sp = ind ? .9 : .35;
+      for (let d = 0; d < nDots; d++) { const p = ((u * sp + d / nDots) % 1),
+        a = -1.1 + hs(d) * 2.2, rr = 16 + p * (ind ? 86 : 42);
+        if (!ind && (u % 3) > 2.1) continue;
+        dot(x + 27 * k + Math.cos(a) * rr, y - 10 * k - Math.sin(a) * rr * .8, (ind ? 4.4 : 3.6) - p * 1.4, G.rgba(NO, .95 - p * .6)); } };
+
+    // ---- an artery in cross-section, its ring slack or holding -----------------
+    const ringv = (x, y, s, slack, u) => { const k = s, R = 72 * k, th = lp(22, 9, slack) * k,
+      lum = R - th, pulse = Math.sin(u * 2.2) * 1.5 * k;
+      c.fillStyle = '#e4d7c6'; c.beginPath(); c.arc(x, y, R + 7 * k, 0, T); c.fill();              // outer coat
+      c.fillStyle = MUS; c.beginPath(); c.arc(x, y, R, 0, T); c.fill();                            // muscle ring
+      c.strokeStyle = 'rgba(60,24,30,.5)'; c.lineWidth = 1.6; c.stroke();
+      for (let i = 0; i < 22; i++) { const a = i / 22 * T;                                         // muscle cells
+        c.save(); c.translate(x + Math.cos(a) * (lum + th / 2), y + Math.sin(a) * (lum + th / 2));
+        c.rotate(a + Math.PI / 2); c.fillStyle = 'rgba(255,200,200,.18)'; c.beginPath();
+        c.roundRect(-th * .36, -5 * k, th * .72, 10 * k, 4); c.fill(); c.restore(); }
+      c.fillStyle = '#2a0d12'; c.beginPath(); c.arc(x, y, lum + pulse, 0, T); c.fill();             // the lumen
+      c.strokeStyle = '#f0d9d9'; c.lineWidth = 2.4 * k; c.stroke();                                 // the lining
+      const nC = Math.round(lum / 9);
+      for (let i = 0; i < nC; i++) { const a = u * .7 + i / nC * T, rr = (lum - 9 * k) * (.25 + hs(i) * .7);
+        rbc(x + Math.cos(a) * rr, y + Math.sin(a) * rr, 5.2 * k, a); } };
+
+    // ---- the signal chain inside one muscle cell -------------------------------
+    const chain = (x, y, w, u, dead) => { const cn = G.clean,
+      steps = [[cn ? 'NO' : 'NO', NO], ['GC', bl], ['cGMP', bl], [cn ? 'K+' : 'K+ out', vi], [cn ? 'Ca' : 'Ca down', rd]],
+      gap = w / (steps.length - 1), R = cn ? 36 : 27;
+      steps.forEach(([lb, col], i) => { const px = x + i * gap, on = dead ? i < 2 : ((u * .9) % 5) >= i;
+        c.fillStyle = on ? G.rgba(col, .25) : 'rgba(255,255,255,.06)';
+        c.beginPath(); c.arc(px, y, R, 0, T); c.fill();
+        c.strokeStyle = on ? col : 'rgba(255,255,255,.2)'; c.lineWidth = on ? 2.4 : 1.4; c.stroke();
+        G.text(px, y + (cn ? 7 : 4), lb, {al: 'center', fs: cn ? 17 : (on ? 13 : 12), col: on ? col : '#8fa0b0', raw: 1});
+        if (i < steps.length - 1) arw(px + R + 3, y, px + gap - R - 3, y, on ? G.rgba(col, .8) : 'rgba(255,255,255,.2)', 2.4); }); };
+
+    // ---- the pituitary store of vasopressin -------------------------------------
+    const store = (x, y, s, frac) => { const k = s;
+      c.fillStyle = '#b8a08f'; c.beginPath(); c.ellipse(x, y - 34 * k, 40 * k, 26 * k, 0, 0, T); c.fill();  // the brain above
+      c.fillStyle = '#d9b9a6'; c.beginPath(); c.ellipse(x, y + 4 * k, 26 * k, 30 * k, 0, 0, T); c.fill();   // the gland
+      c.strokeStyle = 'rgba(90,60,50,.6)'; c.lineWidth = 1.6; c.stroke();
+      c.strokeStyle = '#c9a68f'; c.lineWidth = 7 * k; c.beginPath();
+      c.moveTo(x, y - 30 * k); c.lineTo(x, y - 14 * k); c.stroke();
+      c.save(); c.beginPath(); c.ellipse(x, y + 4 * k, 26 * k, 30 * k, 0, 0, T); c.clip();
+      c.fillStyle = G.rgba(vi, .75); c.fillRect(x - 30 * k, y + 34 * k - 60 * k * frac, 60 * k, 60 * k);
+      c.restore();
+      for (let i = 0; i < 6; i++) { const on = i / 6 < frac;
+        dot(x - 16 * k + (i % 3) * 16 * k, y + (i < 3 ? -4 : 12) * k, 4 * k, on ? G.rgba(vi, .95) : 'rgba(255,255,255,.12)'); }
+      const rx = x + 52 * k, ry = y - 40 * k, rw = 26 * k, rh = 96 * k;                            // what is left of it
+      c.fillStyle = 'rgba(255,255,255,.07)'; c.beginPath(); c.roundRect(rx, ry, rw, rh, 6); c.fill();
+      c.save(); c.beginPath(); c.roundRect(rx, ry, rw, rh, 6); c.clip();
+      c.fillStyle = G.rgba(vi, .8); c.fillRect(rx, ry + rh * (1 - frac), rw, rh * frac); c.restore();
+      c.strokeStyle = 'rgba(255,255,255,.4)'; c.lineWidth = 1.4;
+      c.beginPath(); c.roundRect(rx, ry, rw, rh, 6); c.stroke();
+      for (let i = 1; i < 4; i++) { c.strokeStyle = 'rgba(255,255,255,.3)'; c.lineWidth = 1;
+        c.beginPath(); c.moveTo(rx + rw - 9 * k, ry + rh * i / 4); c.lineTo(rx + rw, ry + rh * i / 4); c.stroke(); }
+      c.strokeStyle = G.rgba(am, .8); c.lineWidth = 2; c.setLineDash([4, 4]); c.beginPath();
+      c.moveTo(rx - 7 * k, ry + rh * .25); c.lineTo(rx + rw + 7 * k, ry + rh * .25); c.stroke(); c.setLineDash([]); };
+
+    // ---- a receptor in the membrane, answering or deaf ---------------------------
+    const recep = (x, y, s, deaf, col, u, lig) => { const k = s;
+      c.fillStyle = 'rgba(200,170,180,.3)'; c.fillRect(x - 70 * k, y, 140 * k, 16 * k);             // the membrane
+      c.strokeStyle = 'rgba(120,80,90,.5)'; c.lineWidth = 1.2; c.strokeRect(x - 70 * k, y, 140 * k, 16 * k);
+      c.fillStyle = deaf ? '#7d7f8c' : col; c.beginPath();                                          // the receptor
+      c.roundRect(x - 15 * k, y - 16 * k, 30 * k, 48 * k, 8); c.fill();
+      c.strokeStyle = 'rgba(20,24,30,.5)'; c.lineWidth = 1.4; c.stroke();
+      c.fillStyle = deaf ? 'rgba(40,44,52,.9)' : 'rgba(20,24,30,.75)'; c.beginPath();               // its pocket
+      c.moveTo(x - 9 * k, y - 16 * k); c.lineTo(x - (deaf ? 2 : 5) * k, y - 2 * k);
+      c.lineTo(x + (deaf ? 2 : 5) * k, y - 2 * k); c.lineTo(x + 9 * k, y - 16 * k); c.closePath(); c.fill();
+      for (let i = 0; i < 4; i++) { const p = ((u * .8 + i / 4) % 1), off = deaf ? Math.sin(p * 9) * 16 * k : 0;
+        const py = y - 54 * k + p * 36 * k, px = x + (i - 1.5) * 20 * k + off;
+        if (deaf && p > .7) continue;
+        c.fillStyle = G.rgba(lig || col, deaf ? .5 : .95); c.beginPath();
+        c.moveTo(px, py + 9 * k); c.lineTo(px - 7 * k, py - 4 * k); c.lineTo(px + 7 * k, py - 4 * k); c.closePath(); c.fill(); }
+      if (deaf) { c.strokeStyle = G.rgba(rd, .8); c.lineWidth = 3; c.beginPath();
+        c.moveTo(x - 20 * k, y - 22 * k); c.lineTo(x + 20 * k, y + 6 * k); c.stroke(); } };
+
+    // ---- a warm hand, a chest drain, a finger probe --------------------------------
+    const hand = (x, y, s, warm) => { const k = s;
+      c.fillStyle = warm ? '#f0bfa2' : '#c9b4ab'; c.beginPath();
+      c.roundRect(x - 26 * k, y - 16 * k, 52 * k, 58 * k, 12 * k); c.fill();
+      for (let i = 0; i < 4; i++) { c.beginPath();
+        c.roundRect(x - 24 * k + i * 15 * k, y - 52 * k + Math.abs(i - 1.4) * 5 * k, 12 * k,
+          44 * k - Math.abs(i - 1.4) * 5 * k, 6 * k); c.fill(); }
+      c.beginPath(); c.roundRect(x + 20 * k, y - 4 * k, 22 * k, 12 * k, 6 * k); c.fill();
+      c.strokeStyle = 'rgba(150,90,70,.4)'; c.lineWidth = 1.4;
+      c.beginPath(); c.roundRect(x - 26 * k, y - 16 * k, 52 * k, 58 * k, 12 * k); c.stroke();
+      if (warm) for (let i = 0; i < 3; i++) { const p = (s * 0 + i / 3);
+        c.strokeStyle = G.rgba(am, .3); c.lineWidth = 2; c.beginPath();
+        c.arc(x, y + 6 * k, (44 + i * 13) * k, -2.4, -.7); c.stroke(); } };
+
+    const drainb = (x, y, s, fill) => { const k = s, w = 62 * k, h = 78 * k;
+      c.fillStyle = 'rgba(200,220,240,.1)'; c.beginPath(); c.roundRect(x - w / 2, y, w, h, 6); c.fill();
+      c.save(); c.beginPath(); c.roundRect(x - w / 2, y, w, h, 6); c.clip();
+      c.fillStyle = G.rgba('#b8323f', .85); c.fillRect(x - w / 2, y + h * (1 - fill), w, h * fill); c.restore();
+      c.strokeStyle = 'rgba(210,225,240,.6)'; c.lineWidth = 1.6;
+      c.beginPath(); c.roundRect(x - w / 2, y, w, h, 6); c.stroke();
+      for (let i = 1; i < 4; i++) { c.strokeStyle = 'rgba(255,255,255,.25)'; c.lineWidth = 1;
+        c.beginPath(); c.moveTo(x + w / 2 - 12 * k, y + h * i / 4); c.lineTo(x + w / 2, y + h * i / 4); c.stroke(); }
+      c.strokeStyle = 'rgba(220,230,240,.7)'; c.lineWidth = 3.4; c.beginPath();
+      c.moveTo(x - 6 * k, y); c.quadraticCurveTo(x - 30 * k, y - 34 * k, x - 56 * k, y - 40 * k); c.stroke(); };
+
+    const finger = (x, y, s, blue, rdg) => { const k = s;
+      c.fillStyle = blue ? '#c9b6cf' : SKN; c.beginPath();                                          // the finger
+      c.moveTo(x - 17 * k, y + 34 * k); c.quadraticCurveTo(x - 19 * k, y - 22 * k, x, y - 28 * k);
+      c.quadraticCurveTo(x + 19 * k, y - 22 * k, x + 17 * k, y + 34 * k); c.closePath(); c.fill();
+      c.strokeStyle = 'rgba(120,80,70,.5)'; c.lineWidth = 1.4; c.stroke();
+      c.fillStyle = blue ? '#9aa6d8' : '#eaa5a5'; c.beginPath();
+      c.ellipse(x, y - 8 * k, 11 * k, 14 * k, 0, 0, T); c.fill();
+      c.fillStyle = 'rgba(40,50,64,.92)'; c.beginPath();                                            // the probe
+      c.roundRect(x - 27 * k, y - 48 * k, 54 * k, 15 * k, 5); c.fill();
+      c.beginPath(); c.roundRect(x - 27 * k, y + 20 * k, 54 * k, 15 * k, 5); c.fill();
+      c.strokeStyle = 'rgba(40,50,64,.92)'; c.lineWidth = 5 * k; c.beginPath();
+      c.moveTo(x - 25 * k, y - 40 * k); c.lineTo(x - 34 * k, y - 10 * k); c.lineTo(x - 25 * k, y + 26 * k); c.stroke();
+      c.strokeStyle = 'rgba(210,225,240,.6)'; c.lineWidth = 2.4; c.beginPath();
+      c.moveTo(x + 22 * k, y + 32 * k); c.quadraticCurveTo(x + 48 * k, y + 44 * k, x + 58 * k, y + 30 * k); c.stroke();
+      c.fillStyle = G.rgba(rd, .9); c.beginPath(); c.arc(x, y - 40 * k, 4.4 * k, 0, T); c.fill();
+      if (rdg) tagt(x, y + 58 * k, rdg, blue ? BLU : g1, 'center', 13); };
+
+    // ---- a small line that falls --------------------------------------------------
+    const trend = (x, y, w, h, pts, col, u) => {
+      c.fillStyle = 'rgba(255,255,255,.05)'; c.beginPath(); c.roundRect(x, y, w, h, 6); c.fill();
+      c.strokeStyle = 'rgba(255,255,255,.18)'; c.lineWidth = 1; c.stroke();
+      const np = pts.length, show = cl(u * .5, .15, 1);
+      c.strokeStyle = col; c.lineWidth = 3; c.lineJoin = 'round'; c.beginPath();
+      pts.forEach((v, i) => { if (i / (np - 1) > show) return; const px = x + w * i / (np - 1), py = y + h - h * v;
+        i ? c.lineTo(px, py) : c.moveTo(px, py); }); c.stroke();
+      pts.forEach((v, i) => { if (i / (np - 1) > show) return;
+        dot(x + w * i / (np - 1), y + h - h * v, 3.6, col); }); };
+
+    // ---- the four that have to be excluded ----------------------------------------
+    const mini = (x, y, w, h, kind, u) => { const cx = x + w / 2, cy = y + h * .44;
+      c.fillStyle = 'rgba(255,255,255,.05)'; c.beginPath(); c.roundRect(x, y, w, h, 8); c.fill();
+      c.strokeStyle = 'rgba(255,255,255,.2)'; c.lineWidth = 1.2; c.stroke();
+      const lilHeart = (hx, hy, k, col, sq) => { c.fillStyle = col || WALL; c.beginPath();
+        c.moveTo(hx, hy + 20 * k * sq); c.bezierCurveTo(hx - 22 * k, hy + 2 * k, hx - 18 * k, hy - 18 * k, hx - 6 * k, hy - 13 * k);
+        c.bezierCurveTo(hx - 2 * k, hy - 11 * k, hx + 2 * k, hy - 11 * k, hx + 6 * k, hy - 13 * k);
+        c.bezierCurveTo(hx + 18 * k, hy - 18 * k, hx + 22 * k, hy + 2 * k, hx, hy + 20 * k * sq); c.closePath(); c.fill(); };
+      if (kind === 0) { lilHeart(cx - 16, cy, 1, WALL, 1);                                          // bleeding
+        c.fillStyle = 'rgba(200,220,240,.12)'; c.beginPath(); c.roundRect(cx + 16, cy - 16, 30, 44, 5); c.fill();
+        c.fillStyle = G.rgba('#b8323f', .9); c.beginPath(); c.roundRect(cx + 16, cy + 2, 30, 26, 5); c.fill();
+        c.strokeStyle = 'rgba(210,225,240,.6)'; c.lineWidth = 1.4;
+        c.beginPath(); c.roundRect(cx + 16, cy - 16, 30, 44, 5); c.stroke();
+        for (let i = 0; i < 2; i++) { const p = ((u * .8 + i / 2) % 1);
+          dot(cx + 2 + p * 16, cy - 10 + p * 12, 3.4, G.rgba('#e05060', .9 - p * .4)); } }
+      if (kind === 1) { c.fillStyle = 'rgba(210,190,160,.35)'; c.beginPath();                       // tamponade
+        c.ellipse(cx, cy, 36, 32, 0, 0, T); c.fill();
+        c.strokeStyle = '#d8c39a'; c.lineWidth = 2; c.stroke();
+        lilHeart(cx, cy + 2, .8, WALL, .8);
+        c.strokeStyle = G.rgba(am, .9); c.lineWidth = 2;
+        for (let i = 0; i < 6; i++) { const a = i / 6 * T;
+          arw(cx + Math.cos(a) * 33, cy + Math.sin(a) * 30, cx + Math.cos(a) * 19, cy + Math.sin(a) * 17, G.rgba(am, .8), 2); } }
+      if (kind === 2) { lilHeart(cx, cy, 1.15, '#8e4b52', .55);                                      // a failing pump
+        c.strokeStyle = G.rgba(rd, .85); c.lineWidth = 2.6;
+        arw(cx + 26, cy - 14, cx + 26, cy + 16, G.rgba(rd, .85), 2.6); }
+      if (kind === 3) { c.fillStyle = 'rgba(180,200,220,.2)'; c.beginPath();                         // tension pneumothorax
+        c.ellipse(cx - 17, cy, 16, 26, 0, 0, T); c.fill();
+        c.fillStyle = 'rgba(180,200,220,.2)'; c.beginPath(); c.ellipse(cx + 19, cy, 17, 26, 0, 0, T); c.fill();
+        c.fillStyle = '#b07a80'; c.beginPath(); c.ellipse(cx - 17, cy + 6, 9, 13, 0, 0, T); c.fill();
+        c.fillStyle = '#c08a90'; c.beginPath(); c.ellipse(cx + 19, cy, 14, 22, 0, 0, T); c.fill();
+        c.strokeStyle = '#e8dfd0'; c.lineWidth = 5; c.beginPath();
+        c.moveTo(cx - 2, cy - 30); c.lineTo(cx + 7, cy - 6); c.stroke();
+        arw(cx - 6, cy - 34, cx + 12, cy - 30, G.rgba(rd, .8), 2.2); } };
+
+    // ---- a dose dial -----------------------------------------------------------------
+    const dial = (x, y, r, v, lo, hi, col) => { c.fillStyle = 'rgba(10,14,20,.9)';
+      c.beginPath(); c.arc(x, y, r, 0, T); c.fill();
+      c.strokeStyle = 'rgba(255,255,255,.3)'; c.lineWidth = 2; c.stroke();
+      c.strokeStyle = G.rgba(col, .35); c.lineWidth = 7; c.beginPath();
+      c.arc(x, y, r - 9, Math.PI * .78, Math.PI * 2.22); c.stroke();
+      const a = Math.PI * (.78 + 1.44 * cl((v - lo) / (hi - lo)));
+      c.strokeStyle = col; c.lineWidth = 7; c.beginPath(); c.arc(x, y, r - 9, Math.PI * .78, a); c.stroke();
+      c.strokeStyle = col; c.lineWidth = 3; c.lineCap = 'round'; c.beginPath();
+      c.moveTo(x, y); c.lineTo(x + Math.cos(a) * (r - 20), y + Math.sin(a) * (r - 20)); c.stroke();
+      c.fillStyle = col; c.beginPath(); c.arc(x, y, 3.4, 0, T); c.fill(); };
+
+    const PX = sh(8, 630), PW = sh(244, 344), PY = sh(16, 252), PB = sh(452, 252);
+    let rows = [], hr = 106;
+
+    if (n === 0) {                                                                                 // off the pump
+      circuit(sh(164, 156), sh(246, 256), sh(1, 1.02), since);
+      if (!G.clean) tagt(120, 330, 'his heart, three hours ago', wt, 'center', 12);
+      tagt(sh(332, 330), sh(146, 142), sh('168 minutes on the pump', '168 minutes'), am, 'center', 12);
+      if (!G.clean) { tagt(332, 330, 'the oxygenator', '#9fb3c6', 'center', 11);
+        tagt(332, 368, 'the roller pump', '#9fb3c6', 'center', 11); }
+      plastic(sh(56, 48), sh(424, 442), sh(476, 492), sh(84, 88), since);
+      tagt(sh(294, 286), sh(408, 424), sh('the inside of the tubing', 'inside the tubing'), PLA, 'center', 12);
+      tagt(sh(294, 286), sh(540, 566), sh('white cells stick, interleukin-6 climbs', 'cells stick, IL-6 up'), am, 'center', 12);
+      panel(PX, PY, PW, [[sh('a long run on the pump lights the inflammation', 'the pump lights it'), am],
+        [sh('it does not stop when the cannulas come out', 'it runs on for hours'), rd],
+        [sh('his lisinopril that morning adds to it', 'lisinopril that morning'), wt]],
+        sh('Off the pump', 'Off the pump'), am);
+      rows = [['168 minutes on bypass, three grafts', am], ['Off the pump three hours ago', wt],
+        ['Lisinopril on the morning of surgery', rd], ['Chest tubes 30 mL an hour: not bleeding', wt]];
+    }
+
+    if (n === 1) {                                                                                 // an enzyme that does not stop
+      linecell(sh(148, 140), sh(250, 258), sh(1.1, 1.12), 0, since);
+      linecell(sh(432, 424), sh(250, 258), sh(1.1, 1.12), 1, since);
+      tagt(sh(148, 140), sh(172, 172), sh('a healthy lining cell', 'healthy cell'), g1, 'center', 12);
+      tagt(sh(432, 424), sh(172, 172), sh('his, after the pump', 'his cell'), rd, 'center', 12);
+      tagt(sh(148, 140), sh(392, 410), sh('small puffs, then it stops', 'small puffs'), g1, 'center', 12);
+      tagt(sh(432, 424), sh(392, 410), sh('a flood that does not stop', 'a flood'), rd, 'center', 12);
+      if (!G.clean) { tagt(148, 472, 'the enzyme it always carries', '#9fb3c6', 'center', 11);
+        tagt(432, 472, 'a second enzyme, built tonight', '#9fb3c6', 'center', 11); }
+      panel(PX, PB, PW, [[sh('the usual enzyme answers a signal and stops', 'the usual one stops'), g1],
+        [sh('the induced one runs for hours on its own', 'the new one does not'), rd],
+        [sh('so the pressure will not come back by itself', 'it will not self-correct'), wt]],
+        sh('An enzyme that does not stop', 'It does not stop'), rd);
+      rows = [['MAP 53 with a cardiac index of 3.4', rd], ['Nothing is wrong with the pump', wt],
+        ['SvO2 78%: the tissues are not short of flow', wt], ['Warm hands, refill 1 second', am]];
+    }
+
+    if (n === 2) {                                                                                 // the ring lets go
+      chain(sh(74, 66), sh(196, 202), sh(456, 468), since, 0);
+      tagt(sh(302, 296), sh(146, 144), sh('inside one muscle cell of the wall', 'inside one cell'), wt, 'center', 12);
+      ringv(sh(300, 292), sh(408, 426), sh(1, 1.04), .92, since);
+      tagt(sh(300, 292), sh(534, 560), sh('the ring cannot hold: SVR 560', 'the ring lets go'), rd, 'center', 12);
+      ringv(sh(506, 498), sh(402, 420), sh(.56, .58), .12, since);
+      tagt(sh(506, 498), sh(472, 494), sh('how it should be', 'as it should be'), g1, 'center', 12);
+      panel(PX, PY, PW, [[sh('nitric oxide raises cGMP inside the muscle', 'NO raises cGMP'), NO],
+        [sh('potassium leaves, the calcium gates shut', 'the calcium gates shut'), vi],
+        [sh('without calcium the ring cannot squeeze', 'no calcium, no squeeze'), rd]],
+        sh('The ring lets go', 'The ring lets go'), rd);
+      rows = [['SVR 560, where 900 to 1,400 is usual', rd], ['Wide pulse pressure, warm hands', am],
+        ['Every drug tonight works on this chain', wt], ['Methylene blue blocks the second step', bl]];
+    }
+
+    if (n === 3) {                                                                                 // two more reasons
+      const fr = cl(.72 - since * .14, .08, 1);
+      store(sh(134, 126), sh(276, 288), sh(1.55, 1.6), fr);
+      tagt(sh(134, 126), sh(160, 158), sh('the vasopressin store', 'the store'), vi, 'center', 12);
+      tagt(sh(134, 130), sh(412, 430), sh('run down by hours of low pressure', 'nearly empty'), vi, 'center', 12);
+      recep(sh(424, 416), sh(316, 328), sh(1.05, 1.08), 1, am, since, am);
+      tagt(sh(424, 416), sh(182, 180), sh('the alpha-1 receptor', 'the alpha-1 lock'), am, 'center', 12);
+      tagt(sh(424, 416), sh(430, 448), sh('bathed in norepinephrine, and deaf', 'it has gone deaf'), rd, 'center', 12);
+      panel(PX, PB, PW, [[sh('two reasons more of the same drug fails', 'why more fails'), rd],
+        [sh('an empty store, and a lock that stopped answering', 'empty store, deaf lock'), am],
+        [sh('a second drug through another door works', 'use another door'), g1]],
+        sh('Two more reasons', 'Two reasons'), am);
+      rows = [['Norepinephrine 0.3 mcg/kg/min', am], ['About 24 micrograms a minute', wt],
+        ['Still 78/40, a mean of 53', rd], ['An argument for adding vasopressin early', g1]];
+    }
+
+    if (n === 4) {                                                                                 // warm shock at the bedside
+      hand(sh(108, 100), sh(270, 282), sh(1.25, 1.3), 1);
+      tagt(sh(108, 116), sh(162, 160), sh('warm hands, refill 1 second', 'warm hands'), am, 'center', 12);
+      drainb(sh(292, 286), sh(250, 262), sh(1.15, 1.2), .07);
+      tagt(sh(292, 286), sh(216, 214), sh('the chest tubes', 'chest tubes'), wt, 'center', 12);
+      tagt(sh(292, 286), sh(392, 410), sh('30 mL an hour: nearly dry', '30 mL an hour'), g1, 'center', 12);
+      const bx = sh(392, 380), bw = sh(184, 206);
+      [['flow 6.7 L/min', .92, g1, 0], ['mean pressure 53', .34, rd, 1]].forEach(([lb, f, col, i]) => {
+        const by = sh(250, 262) + i * sh(96, 104);
+        c.fillStyle = 'rgba(255,255,255,.08)'; c.beginPath(); c.roundRect(bx, by, bw, 28, 5); c.fill();
+        c.fillStyle = G.rgba(col, .6); c.beginPath(); c.roundRect(bx, by, bw * f, 28, 5); c.fill();
+        c.strokeStyle = 'rgba(255,255,255,.35)'; c.lineWidth = 1.2;
+        c.beginPath(); c.roundRect(bx, by, bw, 28, 5); c.stroke();
+        tagt(bx + bw * .5, by - sh(8, 14), sh(lb, lb.replace('mean pressure', 'MAP')), col, 'center', 12); });
+      panel(PX, PB, PW, [[sh('a mean under 65 with an index over 2.2', 'low pressure, high flow'), rd],
+        [sh('low resistance, filling pressures normal', 'low resistance'), am],
+        [sh('cold shock after bypass is a different problem', 'not cold shock'), wt]],
+        sh('Warm shock', 'Warm shock'), rd);
+      rows = [['HR 106, 78/40 (MAP 53)', rd], ['CVP 6, wedge 9, CI 3.4, 6.7 L/min', am],
+        ['63 mL a beat, SVR 560, SvO2 78%', wt], ['Chest tubes 30 mL an hour, refill 1 second', g1]];
+    }
+
+    if (n === 5) {                                                                                 // what it is not
+      const W = sh(258, 260), H = sh(146, 152), X0 = sh(28, 16), Y0 = sh(148, 156),
+        GX = sh(272, 292), GY = sh(176, 186);
+      [['bleeding', 'CVP low, tubes filling', 0], ['tamponade', 'CVP high, pressures equal', 1],
+       ['a weak pump', 'index low, SvO2 low', 2], ['tension pneumo', 'one lung, trachea pushed', 3]].forEach(([t1, t2, kd], i) => {
+        const px = X0 + (i % 2) * GX, py = Y0 + Math.floor(i / 2) * GY;
+        mini(px, py, W, H, kd, since);
+        tagt(px + W / 2, py + H - sh(14, 16), t1, wt, 'center', 12);
+        if (!G.clean) G.text(px + W / 2, py + H + 16, t2, {al: 'center', fs: 11, col: '#9fb3c6', raw: 1}); });
+      panel(PX, PY, PW, [[sh('vasoplegia is what is left when these are out', 'rule these out first'), wt],
+        [sh('three of the four are the surgeon\'s to treat', 'three need the surgeon'), am],
+        [sh('his tubes are dry and his echo is hyperdynamic', 'his fit none of them'), g1]],
+        sh('What it is not', 'Not these four'), wt);
+      rows = [['CVP 6, wedge 9: not tamponade, not dry', g1], ['Chest tubes 30 mL an hour: not bleeding', g1],
+        ['CI 3.4, SvO2 78%: not a failing pump', g1], ['Breath sounds equal: no pneumothorax', g1]];
+    }
+
+    if (n === 6) {                                                                                 // more of the same drug
+      recep(sh(176, 166), sh(292, 300), sh(1.08, 1.12), 1, am, since, am);
+      tagt(sh(176, 150), sh(196, 192), sh('alpha-1, and deaf to it', 'alpha-1, deaf'), am, 'center', 12);
+      tagt(sh(176, 166), sh(404, 420), sh('the knock is louder, not heard', 'louder, not heard'), rd, 'center', 12);
+      dial(sh(440, 430), sh(250, 258), sh(58, 60), .3, 0, .6, am);
+      tagt(sh(440, 430), sh(168, 166), sh('0.3 mcg/kg/min', '0.3 mcg/kg/min'), am, 'center', 12);
+      tagt(sh(440, 430), sh(330, 344), sh('about 24 mcg a minute', '24 mcg a minute'), wt, 'center', 12);
+      ringv(sh(450, 440), sh(440, 462), sh(.62, .64), .86, since);
+      tagt(sh(450, 440), sh(530, 556), sh('still 78/40', 'still 78/40'), rd, 'center', 12);
+      panel(PX, PB, PW, [[sh('past this dose it buys little', 'it buys little now'), rd],
+        [sh('and it costs fingers, gut and kidney', 'it costs fingers and gut'), am],
+        [sh('when a door stops answering, use another', 'use another door'), g1]],
+        sh('More of the same', 'More of it'), rd);
+      rows = [['Still 78/40, a mean of 53', rd], ['SVR 560, SvO2 78%, lactate 3.1 mmol/L', rd],
+        ['Norepinephrine 0.3 mcg/kg/min', am], ['Climbing the dose starves the edges', wt]];
+    }
+
+    if (n === 7) {                                                                                 // a different door
+      const tight = ease(cl((since - .6) / 2.6));
+      recep(sh(168, 158), sh(300, 310), sh(1.08, 1.12), 0, vi, since, vi);
+      tagt(sh(168, 150), sh(202, 198), sh('vasopressin at the V1 lock', 'the V1 lock'), vi, 'center', 12);
+      tagt(sh(168, 160), sh(418, 434), sh('0.03 units a minute', '0.03 units/min'), wt, 'center', 12);
+      ringv(sh(440, 430), sh(316, 328), sh(1, 1.02), lp(.9, .34, tight), since);
+      tagt(sh(440, 430), sh(180, 178), sh('the same ring, tightening', 'the ring tightens'), g1, 'center', 12);
+      tagt(sh(440, 430), sh(462, 484), tight > .5 ? sh('94/52, SVR 790', '94/52, SVR 790') : sh('78/40, SVR 560', '78/40, SVR 560'),
+        tight > .5 ? g1 : rd, 'center', 12);
+      panel(PX, PB, PW, [[sh('V1 works where the catecholamine locks do not', 'V1 still answers'), g1],
+        [sh('it also lets the norepinephrine dose come down', 'the other dose comes down'), wt],
+        [sh('first-line vasopressin gave fewer complications', 'fewer complications'), am]],
+        sh('A different door', 'Another door'), g1);
+      hr = 98;
+      rows = [['94/52, a mean of 66', g1], ['CI 3.1, 6.1 L/min, SVR 790', g1],
+        ['SvO2 74%, HR 98', wt], ['Norepinephrine can now come down', am]];
+    }
+
+    if (n === 8) {                                                                                 // methylene blue
+      chain(sh(68, 60), sh(176, 182), sh(456, 468), since, 1);
+      const gx = sh(68, 60) + sh(456, 468) / 4;
+      c.fillStyle = G.rgba(BLU, .95); c.beginPath(); c.arc(gx, sh(176, 182) - 34, 15, 0, T); c.fill();
+      c.strokeStyle = '#dfe8ff'; c.lineWidth = 1.6; c.stroke();
+      arw(gx, sh(176, 182) - 20, gx, sh(176, 182) - 30, G.rgba(BLU, .9), 2.4);
+      tagt(gx, sh(130, 118), sh('methylene blue sits here', 'blue sits here'), BLU, 'center', 12);
+      ringv(sh(166, 158), sh(408, 424), sh(.96, 1), .3, since);
+      tagt(sh(166, 158), sh(530, 556), sh('the muscle holds again', 'it holds again'), g1, 'center', 12);
+      finger(sh(444, 438), sh(396, 412), sh(1.75, 1.8), 1, '91%');
+      tagt(sh(444, 388), sh(320, 296), sh('the dye, not the lungs', 'the dye, not the lungs'), BLU, 'center', 12);
+      panel(PX, PY, PW, [[sh('it blocks the enzyme nitric oxide works through', 'it blocks the enzyme'), BLU],
+        [sh('small trials only, so it is a later step', 'small trials only'), am],
+        [sh('check for SSRIs and for G6PD deficiency', 'check SSRIs, G6PD'), rd]],
+        sh('Methylene blue', 'Methylene blue'), BLU);
+      hr = 90;
+      rows = [['112/62, a mean of 79', g1], ['CI 2.8, 5.5 L/min, SVR 1,060', g1],
+        ['SpO2 reads 91% from the dye', BLU], ['The blood gas is normal', wt]];
+    }
+
+    if (n === 9) {                                                                                 // the next morning
+      trend(sh(56, 48), sh(196, 206), sh(230, 240), sh(130, 136), [1, .86, .62, .4, .24, .17], am, since);
+      tagt(sh(171, 150), sh(176, 176), sh('norepinephrine, hour by hour', 'the dose'), am, 'center', 12);
+      tagt(sh(171, 168), sh(376, 392), sh('0.3 down to 0.05 mcg/kg/min', '0.3 to 0.05'), am, 'center', 12);
+      trend(sh(332, 324), sh(196, 206), sh(230, 240), sh(130, 136), [1, .82, .6, .38, .22, .14], g1, since);
+      tagt(sh(447, 444), sh(176, 176), sh('lactate, the same hours', 'lactate too'), g1, 'center', 12);
+      tagt(sh(447, 444), sh(376, 392), sh('3.1 down to 1.4 mmol/L', '3.1 to 1.4'), g1, 'center', 12);
+      tagt(sh(404, 390), sh(492, 520), sh('the vasopressin is the last to stop', 'vasopressin stops last'), vi, 'center', 12);
+      panel(PX, PB, PW, [[sh('vasoplegia that answers tonight is over in a day or two', 'over in a day or two'), g1],
+        [sh('come off the drugs while the pressure holds', 'come off them slowly'), wt],
+        [sh('then look at the kidneys, which took the worst of it', 'then check the kidneys'), am]],
+        sh('The next morning', 'Next morning'), g1);
+      hr = 88;
+      rows = [['Lactate 3.1 falling to 1.4 mmol/L', g1], ['Norepinephrine 0.3 down to 0.05 mcg/kg/min', g1],
+        ['MAP holding above 65', wt], ['Urine 0.8 mL/kg/h', wt]];
+    }
+
+    const ttl = sh('Sinus ' + hr, 'Sinus ' + hr), per = 60 / hr, beats = [], Mi = Math.floor((G.t - D.at) / per);
+    for (let kk = 0; kk < 34; kk++) { const tt = D.at + (Mi - kk) * per; if (tt > 0) beats.push({t: tt}); }
+    G.ecg(620, 44, 356, 180, beats, ttl);
+    G.readout(620, 262, 356, G.clean ? rows.slice(0, 3) : rows, 15);
+  }
+});
+
 })();
