@@ -16349,4 +16349,540 @@ S.push({id: 'nightflood', sim: 'heart', lv: 'Organ', title: 'The night flood: th
   }
 });
 
+
+S.push({id: 'quietpressure', sim: 'heart', lv: 'Organ', title: 'The quiet pressure: nothing hurts, and the damage is already beginning',
+  zin: 'myo-ap', zout: 'organ',
+  kw: /hypertension|high blood pressure|cuff size|home readings|white coat|pressure natriuresis|chlorthalidone|amlodipine|benazepril|NSAID|ibuprofen/i,
+  src: [['The 2017 ACC/AHA guideline: how to measure it, what counts as high, what to do first', P('29146535')],
+    ['SPRINT: aiming below 120 instead of below 140 (NEJM 2015)', P('26551272')],
+    ['One million adults: every 20 mmHg above 115 doubles the risk of dying from a vessel (Lancet 2002)', P('12493255')],
+    ['The wrong cuff size changes the reading (JAMA Internal Medicine 2023)', P('37548984')],
+    ['The kidney sets the long-term pressure: salt leaves only against pressure (Science 1991)', P('2063193')],
+  ],
+  steps: [
+    {t: 'One of his own small arteries, cut across', d: '<b>What you see:</b> a healthy small artery beside one of his. The wall is the same thickness, but the ring of muscle in his is held tighter, so the opening is narrower and blood has to be pushed harder to get through.<br><b>Why it matters:</b> almost all of the resistance in the body sits in vessels this size. A small narrowing in millions of them at once is what a blood pressure of 154/96 actually is.<br><b>Numbers:</b> BP 154/96, a mean of 115. HR 78. Output 6.0 L/min, resistance about 1,460.'},
+    {t: 'His kidney sets the level', d: '<b>What you see:</b> the amount of salt the kidney lets go in a day, plotted against blood pressure. A healthy kidney clears the day\'s salt at about 100. His curve is shifted to the right: the same amount of salt only leaves at a higher pressure.<br><b>Why it matters:</b> this is why pressure settles where it does and stays there. Fluid builds up at any lower pressure until the pressure rises enough for the salt to leave again.<br><b>Numbers:</b> he eats about 4,500 mg of sodium a day, nearly three times the ideal. Creatinine 1.0 mg/dL, urine albumin-to-creatinine ratio 22 mg/g.'},
+    {t: 'The ibuprofen he takes for his back', d: '<b>What you see:</b> a filter in the kidney. The vessel bringing blood in is held open by prostaglandins the kidney makes itself. Ibuprofen blocks the enzyme that makes them, so the vessel narrows, less blood is filtered and less salt leaves.<br><b>Why it matters:</b> the curve shifts further right, and his pressure climbs a few more points. It also blunts the medicines he is about to start. Most days for months, for his back, is enough.<br><b>Numbers:</b> regular NSAIDs raise systolic pressure by roughly 3 to 5 mmHg, and more in people who already have hypertension.'},
+    {t: 'The reading itself can be wrong', d: '<b>What you see:</b> three ways the same arm is measured. On the left, done properly: back supported, feet flat, arm at heart level, a cuff that fits. In the middle, a cuff that is too small for his arm. On the right, the arm hanging by his side.<br><b>Why it matters:</b> a cuff that is too small squeezes unevenly and reads high, by a lot in a big arm. An unsupported arm below the heart adds more. Before calling anyone hypertensive, the measurement has to be right.<br><b>Numbers:</b> with a regular cuff on an arm needing a large one, readings ran about 5 mmHg high; on an arm needing an extra-large cuff, about 20 mmHg high.'},
+    {t: 'A week of readings at home', d: '<b>What you see:</b> every reading he took at home for a week, twice each morning and twice each evening, with the average as a line. The two office readings sit above it.<br><b>Why it matters:</b> the office is higher than home for almost everyone. Readings taken outside the office rule out white-coat hypertension and find masked hypertension, and they predict damage better. He is above the line either way, so the diagnosis holds.<br><b>Numbers:</b> home average 146/92, office 154/96. Stage 2 begins at 140 or 90 in the office, 135 or 85 at home.'},
+    {t: 'What the wall has already done', d: '<b>What you see:</b> his left ventricle cut across, beside the same ventricle at 30. Pushing against a higher pressure for years has added muscle: the wall has gone from about 9 mm to 12 mm. It still empties well.<br><b>Why it matters:</b> a thicker wall is stiffer, needs more blood for itself, and is the first organ damage that high pressure causes. It is also reversible: treated early, the wall thins again.<br><b>Numbers:</b> wall 12 mm (9 mm at 30), about 77 mL a beat, ejection fraction 62%. The EKG shows tall voltages.'},
+    {t: 'Four places it wears, and none of them hurt', d: '<b>What you see:</b> the small vessel at the back of the eye, slightly narrowed; a filter in the kidney starting to leak protein; a small deep artery in the brain with a thickened wall; and the thickened heart.<br><b>Why it matters:</b> he feels entirely well, and all four are already changing. This is the whole argument for treating a number in someone with no symptoms.<br><b>Numbers:</b> every 20 mmHg of systolic pressure above 115 roughly doubles the risk of dying from a stroke or a heart attack. Treatment cuts strokes by about a third.'},
+    {t: 'What he can change himself', d: '<b>What you see:</b> four changes, each with how many points it takes off the top number. None of them is large on its own, and together they are as strong as a drug.<br><b>Why it matters:</b> at stage 2 these go alongside the medicines, not instead of them. They also make the medicines work better and keep the dose low.<br><b>Numbers:</b> less sodium about 5 mmHg, the DASH eating pattern up to 11, 150 minutes of brisk walking a week about 5, and about 1 mmHg for every 2 lb lost. After a few months: 146/91, HR 74.'},
+    {t: 'One pill, two medicines', d: '<b>What you see:</b> amlodipine closing the calcium gates in the artery muscle, so the ring cannot hold itself tight; and benazepril stopping angiotensin II from being made, so the same muscle gets no order to squeeze and the kidney lets salt go more easily.<br><b>Why it matters:</b> two drugs from different classes at low doses lower pressure more than one at a high dose, with fewer side effects. Benazepril also reduces the ankle swelling amlodipine can cause. One combined pill is taken more reliably than two.<br><b>Numbers:</b> BP 132/82, HR 75. Output 6.2 L/min, resistance about 1,200. Check potassium and creatinine in 2 to 4 weeks.'},
+    {t: 'A year later', d: '<b>What you see:</b> chlorthalidone blocking the salt pump in the distal tubule, the third way in; the small artery open again; and the wall of his left ventricle thinner than it was.<br><b>Why it matters:</b> a thiazide-type diuretic first takes out salt and water, and then over weeks the vessel wall itself relaxes, which is where most of its effect comes from. Reaching goal is what turns the damage around.<br><b>Numbers:</b> BP 124/76, HR 75. Output 6.2 L/min, resistance about 1,110. Wall 11 mm after a year. Potassium 3.6 mEq/L: worth watching.'},
+  ],
+  draw(G) { const c = G.ctx, T = G.TAU, D = this.D = this.D || {step: -1, at: 0};
+    if (D.step !== G.step) { D.step = G.step; D.at = G.t; }
+    const since = G.t - D.at, n = G.step, sh = (a, b) => G.narrow ? b : a,
+      cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lp = (a, b, u) => a + (b - a) * u,
+      hs = i => { const v = Math.sin(i * 127.1 + 11.7) * 43758.5; return v - Math.floor(v); },
+      ease = u => { const x = cl(u); return x * x * (3 - 2 * x); };
+    G.bg('#101418', '#040607');
+    const wt = '#e8eef4', g1 = '#5fe08a', rd = '#ff7a6a', am = '#ffd9a0', bl = '#9fd8ff', vi = '#c9a1e8',
+      AR = '#c0303a', VN = '#3f6f9e', KID = '#a8525a', CAP = '#efe6d2', PLQ = '#e8d9a0', MUS = '#b4666e';
+    const F = v => G.clean && v < 20 ? Math.round(v * 1.9) : v;            // a phone shows the whole canvas, so small type needs to grow
+    const TS = G.ts || 1, FIT2 = (t, fs, w) => Math.max(9, Math.min(fs, (w - 16) / (String(t).length * .6 * TS)));
+    const panel = (x, y, w, lines, ttl, col) => { const cn = G.clean, L = cn ? lines.slice(0, 1) : lines,
+      lh = cn ? 34 : 22, h = (cn ? 16 : 22) + L.length * lh + (ttl ? (cn ? 30 : 16) : 0),
+      fsL = L.reduce((m, [s]) => Math.min(m, FIT2(s, cn ? 23 : 13, w - 12)), 99),
+      fsT = ttl ? FIT2(ttl, cn ? 26 : 12, w - 12) : 0;
+      c.fillStyle = 'rgba(8,10,18,.92)'; c.beginPath(); c.roundRect(x, y, w, h, 10); c.fill(); G.taken(x, y, w, h);
+      c.strokeStyle = G.rgba(col, .5); c.lineWidth = 1.5; c.stroke();
+      if (ttl) G.text(x + 12, y + (cn ? 34 : 22), ttl, {al: 'left', fs: fsT, col: col, raw: 1});
+      L.forEach(([s, cc], i) => G.text(x + 12, y + (ttl ? (cn ? 72 : 48) : (cn ? 38 : 26)) + i * lh, s,
+        {al: 'left', fs: fsL, col: cc || wt, raw: 1})); };
+    const tagt = (px, py, t, col, al, fs) => { const f = (fs || 12) * (G.clean ? 1.9 : 1),
+      bw = t.length * f * TS * .58 + 14, bh = f * TS * 1.2 + 8,
+      bx = al === 'right' ? px - bw + 7 : al === 'left' ? px - 7 : px - bw / 2;
+      c.fillStyle = 'rgba(6,8,16,.9)'; c.beginPath(); c.roundRect(bx, py - bh + 6, bw, bh, 6); c.fill();
+      G.text(px, py, t, {al: al, fs: f, col: col, raw: 1}); };
+    const arw = (x1, y1, x2, y2, col, w = 3) => { const a = Math.atan2(y2 - y1, x2 - x1), h = 7 + w;
+      c.strokeStyle = col; c.lineWidth = w; c.lineCap = 'round'; c.beginPath(); c.moveTo(x1, y1);
+      c.lineTo(x2 - Math.cos(a) * h * .6, y2 - Math.sin(a) * h * .6); c.stroke();
+      c.fillStyle = col; c.beginPath(); c.moveTo(x2, y2);
+      c.lineTo(x2 - Math.cos(a - .42) * h, y2 - Math.sin(a - .42) * h);
+      c.lineTo(x2 - Math.cos(a + .42) * h, y2 - Math.sin(a + .42) * h); c.closePath(); c.fill(); };
+
+    // ---- one small artery, cut across ------------------------------------------
+    const artx = (cx, cy, s, o) => { const k = s, R = 86 * k, tight = o.tight,
+      lum = lp(50, 15, tight) * k, wall = R - lum;
+      c.fillStyle = '#3a2a2e'; c.beginPath(); c.arc(cx, cy, R + 9 * k, 0, T); c.fill();        // the outer coat
+      c.strokeStyle = 'rgba(200,180,170,.3)'; c.lineWidth = 1.6; c.stroke();
+      for (let i = 0; i < 26; i++) { const a = i / 26 * T;                                      // collagen in the coat
+        c.strokeStyle = 'rgba(222,204,188,.22)'; c.lineWidth = 2;
+        c.beginPath(); c.arc(cx, cy, R + 4 * k + (i % 3) * 3 * k, a, a + .14); c.stroke(); }
+      c.fillStyle = MUS; c.beginPath(); c.arc(cx, cy, R, 0, T); c.fill();
+      c.strokeStyle = 'rgba(255,214,206,.5)'; c.lineWidth = 2.4; c.stroke();
+      c.save(); c.beginPath(); c.arc(cx, cy, R, 0, T); c.arc(cx, cy, lum + 3 * k, 0, T, true); c.clip();
+      const rows2 = 3, band = (wall - 8 * k) / rows2;                                           // rings of spindle muscle cells
+      for (let r = 0; r < rows2; r++) { const rr = lum + 8 * k + band * (r + .5), nn = Math.max(8, Math.round(rr / (9 * k)));
+        for (let i = 0; i < nn; i++) { const a = (i + (r % 2) * .5) / nn * T;
+          c.save(); c.translate(cx + Math.cos(a) * rr, cy + Math.sin(a) * rr); c.rotate(a + Math.PI / 2);
+          c.fillStyle = r % 2 ? '#c9868e' : '#9e555e'; c.beginPath();
+          c.ellipse(0, 0, band * .44, 3.6 * k, 0, 0, T); c.fill();
+          c.strokeStyle = 'rgba(70,30,38,.5)'; c.lineWidth = 1; c.stroke();
+          c.fillStyle = 'rgba(58,24,30,.9)'; c.beginPath(); c.ellipse(0, 0, band * .15, 2.2 * k, 0, 0, T); c.fill();
+          c.restore(); } }
+      c.restore();
+      c.strokeStyle = 'rgba(244,226,198,.75)'; c.lineWidth = 2.6; c.beginPath();                // the wavy elastic sheet
+      for (let i = 0; i <= 90; i++) { const a = i / 90 * T, rr = lum + 5 * k + Math.sin(a * 11) * 2.2 * k;
+        const px = cx + Math.cos(a) * rr, py = cy + Math.sin(a) * rr; i ? c.lineTo(px, py) : c.moveTo(px, py); }
+      c.closePath(); c.stroke();
+      c.fillStyle = '#5a141c'; c.beginPath(); c.arc(cx, cy, lum, 0, T); c.fill();
+      c.strokeStyle = '#f2dada'; c.lineWidth = 2.4; c.beginPath(); c.arc(cx, cy, lum, 0, T); c.stroke();
+      for (let i = 0; i < 9; i++) { const a = i / 9 * T + G.t * (o.tight > .5 ? 1.4 : .7);       // red cells
+        c.fillStyle = G.rgba('#ff9e9e', .9); c.beginPath();
+        c.ellipse(cx + Math.cos(a) * lum * .5, cy + Math.sin(a) * lum * .5, 5 * k, 3.4 * k, a, 0, T); c.fill(); }
+      c.strokeStyle = G.rgba(o.col, .95); c.lineWidth = 2.2;                                    // how wide the opening is
+      c.beginPath(); c.moveTo(cx - lum, cy); c.lineTo(cx + lum, cy); c.stroke();
+      for (const sg of [-1, 1]) { c.beginPath();
+        c.moveTo(cx + sg * lum, cy - 7); c.lineTo(cx + sg * lum, cy + 7); c.stroke(); }
+      if (o.ttl) tagt(cx, cy + R + sh(44, 56) * k, o.ttl, o.col, 'center', 12);
+      if (o.top) tagt(cx, cy - R - sh(28, 34) * k, o.top, o.col, 'center', 12); };
+
+    // ---- how much salt leaves, against pressure ---------------------------------
+    const curvP = (x, y, w, h, o) => { const X = v => x + (v - 70) / 110 * w, Y = v => y + h - v / 260 * h;
+      c.strokeStyle = 'rgba(160,184,206,.5)'; c.lineWidth = 2;                                   // the two axes
+      c.beginPath(); c.moveTo(x, y); c.lineTo(x, y + h); c.lineTo(x + w, y + h); c.stroke();
+      for (const v of (G.clean ? [80, 130, 180] : [80, 100, 120, 140, 160, 180])) { c.strokeStyle = 'rgba(160,184,206,.16)'; c.lineWidth = 1;
+        c.beginPath(); c.moveTo(X(v), y); c.lineTo(X(v), y + h); c.stroke();
+        G.text(X(v), y + h + sh(20, 30), v + '', {al: 'center', fs: F(11), col: '#7f93a6', raw: 1}); }
+      G.text(x + w / 2, y + h + sh(44, 62), sh('mean pressure in the arteries (mmHg)', 'mean pressure'),
+        {al: 'center', fs: F(12), col: '#9fb3c6', raw: 1});
+      c.save(); c.translate(x - sh(34, 24), y + h / 2); c.rotate(-Math.PI / 2);
+      G.text(0, 0, sh('salt leaving in a day', 'salt out a day'), {al: 'center', fs: F(12), col: '#9fb3c6', raw: 1}); c.restore();
+      const cv = (shift, col, wd) => { c.strokeStyle = col; c.lineWidth = wd; c.beginPath();
+        for (let i = 0; i <= 60; i++) { const v = 70 + i / 60 * 110, u = cl((v - shift) / 30);
+          const px = X(v), py = Y(Math.pow(u, 1.7) * 250); i ? c.lineTo(px, py) : c.moveTo(px, py); } c.stroke(); };
+      c.strokeStyle = 'rgba(95,224,138,.3)'; c.lineWidth = 2; c.setLineDash([5, 5]);             // what he eats in a day
+      c.beginPath(); c.moveTo(x, Y(100)); c.lineTo(x + w, Y(100)); c.stroke(); c.setLineDash([]);
+      if (!G.clean) G.text(x + w - 6, Y(100) - 10, 'the salt he eats in a day',
+        {al: 'right', fs: 11, col: '#7f93a6', raw: 1});
+      cv(85, G.rgba(g1, .9), 3);
+      const his = o.nsaid ? 126 : 114;
+      if (o.his) cv(his, rd, 3.4);
+      const mark = (shift, col, lab, dy) => { const v = shift + 30 * Math.pow(100 / 250, 1 / 1.7);
+        c.fillStyle = col; c.beginPath(); c.arc(X(v), Y(100), 8, 0, T); c.fill();
+        c.strokeStyle = '#101418'; c.lineWidth = 2; c.stroke();
+        c.strokeStyle = G.rgba(col, .6); c.lineWidth = 1.6; c.setLineDash([4, 4]);
+        c.beginPath(); c.moveTo(X(v), Y(100)); c.lineTo(X(v), Y(100) + dy * .6); c.stroke(); c.setLineDash([]);
+        tagt(X(v), Y(100) + dy, lab, col, 'center', 12); };
+      mark(85, g1, sh('a healthy kidney clears it at 93', 'healthy: 93'), sh(44, 62));
+      if (o.his) mark(his, rd, o.nsaid ? sh('with ibuprofen: 134', 'ibuprofen: 134') : sh('his kidney: 122', 'his: 122'), sh(-28, -36));
+      if (o.his && o.nsaid) { cv(114, 'rgba(255,122,106,.35)', 2.4);
+        arw(X(122), Y(170), X(134), Y(170), rd, 2.6); } };
+
+    // ---- one filter, and what holds its vessel open -----------------------------
+    const glom = (x, y, s, o) => { const k = s, shut = o.nsaid ? ease(cl((since - 1.2) / 2)) : 0,
+      aw = lp(22, 11, shut) * k;
+      c.fillStyle = 'rgba(26,34,44,.9)'; c.beginPath(); c.arc(x, y, 98 * k, 0, T); c.fill();     // the capsule
+      c.strokeStyle = 'rgba(205,220,238,.7)'; c.lineWidth = 3; c.stroke();
+      c.strokeStyle = 'rgba(205,220,238,.3)'; c.lineWidth = 1.6;
+      c.beginPath(); c.arc(x, y, 90 * k, 0, T); c.stroke();
+      c.strokeStyle = AR; c.lineWidth = aw; c.lineCap = 'round';                                 // blood in
+      c.beginPath(); c.moveTo(x - 226 * k, y - 54 * k); c.lineTo(x - 74 * k, y - 34 * k); c.stroke();
+      c.strokeStyle = '#64161d'; c.lineWidth = aw * .55;
+      c.beginPath(); c.moveTo(x - 226 * k, y - 54 * k); c.lineTo(x - 74 * k, y - 34 * k); c.stroke();
+      c.strokeStyle = AR; c.lineWidth = 13 * k;                                                  // blood out
+      c.beginPath(); c.moveTo(x - 74 * k, y + 38 * k); c.lineTo(x - 226 * k, y + 64 * k); c.stroke();
+      c.strokeStyle = '#64161d'; c.lineWidth = 7 * k;
+      c.beginPath(); c.moveTo(x - 74 * k, y + 38 * k); c.lineTo(x - 226 * k, y + 64 * k); c.stroke();
+      c.save(); c.beginPath(); c.arc(x, y, 88 * k, 0, T); c.clip();                              // the tuft of capillaries
+      for (let i = 0; i < 7; i++) { const a = i / 7 * T;
+        c.strokeStyle = AR; c.lineWidth = 15 * k; c.beginPath();
+        c.arc(x + Math.cos(a) * 34 * k, y + Math.sin(a) * 30 * k, 30 * k, 0, T); c.stroke();
+        c.strokeStyle = '#7b1d26'; c.lineWidth = 8 * k; c.beginPath();
+        c.arc(x + Math.cos(a) * 34 * k, y + Math.sin(a) * 30 * k, 30 * k, 0, T); c.stroke(); }
+      c.restore();
+      for (let i = 0; i < 9; i++) { const u = ((G.t * (.5 - shut * .32) + i / 9) % 1);           // filtrate, drop by drop
+        const a = i / 9 * T, rr = lp(62, 94, u) * k;
+        c.fillStyle = G.rgba(am, (1 - u) * (1 - shut * .62)); c.beginPath();
+        c.ellipse(x + Math.cos(a) * rr, y + Math.sin(a) * rr, 5 * k, 6.6 * k, 0, 0, T); c.fill(); }
+      c.strokeStyle = '#cbb9a0'; c.lineWidth = 26 * k; c.lineCap = 'round';                      // the tubule leaving
+      c.beginPath(); c.moveTo(x + 66 * k, y + 72 * k);
+      c.quadraticCurveTo(x + 168 * k, y + 116 * k, x + 226 * k, y + 54 * k); c.stroke();
+      c.strokeStyle = '#efe6d2'; c.lineWidth = 15 * k;
+      c.beginPath(); c.moveTo(x + 66 * k, y + 72 * k);
+      c.quadraticCurveTo(x + 168 * k, y + 116 * k, x + 226 * k, y + 54 * k); c.stroke();
+      for (let i = 0; i < 6; i++) { const u = ((G.t * .3 + i / 6) % 1), tt = 1 - u;               // salt going out
+        if (i % 3 === 0 && shut > .5) continue;
+        const px = lp(x + 70 * k, x + 222 * k, u), py = y + 72 * k + Math.sin(u * Math.PI) * 42 * k;
+        c.fillStyle = G.rgba(am, .9); c.beginPath(); c.arc(px, py, 5 * k, 0, T); c.fill(); }
+      tagt(x + sh(230, 150) * k, y + sh(16, 110) * k, sh('salt out', 'salt out'), am, 'left', 12);
+      const px0 = x - 160 * k, py0 = y - 44 * k;                                                  // the messengers on its wall
+      for (let i = 0; i < 6; i++) { const a = G.t * .8 + i, px = px0 + (i - 2.5) * 22 * k,
+        py = py0 + Math.sin(a) * 8 * k - 20 * k;
+        c.fillStyle = G.rgba(g1, (1 - shut) * .9); c.beginPath();
+        c.arc(px, py, 6 * k, 0, T); c.fill(); }
+      tagt(px0 + 30 * k, py0 - sh(52, 66) * k, shut > .5 ? sh('the messengers are gone', 'messengers gone')
+        : sh('prostaglandins hold it open', 'they hold it open'), shut > .5 ? rd : g1, 'center', 12);
+      if (o.nsaid) { const bx = x - 272 * k, by = y - 168 * k;                                    // the tablet
+        c.fillStyle = '#e8e2d2'; c.beginPath(); c.ellipse(bx, by, 30 * k, 20 * k, -.2, 0, T); c.fill();
+        c.strokeStyle = 'rgba(120,110,96,.9)'; c.lineWidth = 2; c.stroke();
+        c.beginPath(); c.moveTo(bx - 26 * k, by + 6 * k); c.lineTo(bx + 26 * k, by - 6 * k); c.stroke();
+        tagt(bx, by - sh(30, 40) * k, sh('ibuprofen', 'ibuprofen'), wt, 'center', 12);
+        arw(bx + 34 * k, by + 16 * k, px0 - 30 * k, py0 - 30 * k, G.rgba(rd, .85), 2.6);
+        if (shut > .25) { c.strokeStyle = rd; c.lineWidth = 4; const qx = px0, qy = py0 - 20 * k;
+          c.beginPath(); c.moveTo(qx - 72 * k, qy - 16 * k); c.lineTo(qx + 72 * k, qy + 16 * k); c.stroke(); } }
+      tagt(x - 96 * k, y + sh(36, 48) * k, shut > .5 ? sh('narrower: less is filtered', 'less is filtered')
+        : sh('blood in', 'blood in'), shut > .5 ? rd : '#ffc0b4', 'right', 12); };
+
+    // ---- the same arm, measured three ways --------------------------------------
+    const cuffs = (x, y, w, h) => { const one = (ox, kind, lab, high) => {
+        const ax = x + ox, ay = y + 40;
+        if (kind === 2) {                                                                         // the arm hanging down
+          c.strokeStyle = '#c79a86'; c.lineWidth = 46; c.lineCap = 'round';
+          c.beginPath(); c.moveTo(ax, ay); c.lineTo(ax + 6, ay + 142); c.stroke();
+          c.fillStyle = '#c79a86'; c.beginPath(); c.ellipse(ax + 7, ay + 168, 21, 27, .08, 0, T); c.fill();
+          c.strokeStyle = 'rgba(150,110,94,.9)'; c.lineWidth = 1.6; c.stroke();
+          c.fillStyle = '#6c7a8c'; c.beginPath(); c.roundRect(ax - 30, ay + 22, 62, 52, 7); c.fill();
+          c.strokeStyle = 'rgba(210,226,240,.6)'; c.lineWidth = 1.6; c.stroke();
+          c.strokeStyle = '#6c7a8c'; c.lineWidth = 6;
+          c.beginPath(); c.moveTo(ax + 32, ay + 48); c.lineTo(ax + 86, ay + 22); c.stroke();
+        } else {                                                                                  // the arm out on a table
+          c.fillStyle = 'rgba(44,52,64,.9)'; c.beginPath(); c.roundRect(ax - 58, ay + 54, 150, 12, 5); c.fill();
+          c.strokeStyle = '#c79a86'; c.lineWidth = 46; c.lineCap = 'round';
+          c.beginPath(); c.moveTo(ax - 42, ay + 26); c.lineTo(ax + 72, ay + 26); c.stroke();
+          c.fillStyle = '#c79a86'; c.beginPath(); c.ellipse(ax + 96, ay + 28, 26, 20, 0, 0, T); c.fill();
+          c.strokeStyle = 'rgba(150,110,94,.9)'; c.lineWidth = 1.6; c.stroke();
+          const cw = kind === 1 ? 40 : 72;
+          c.fillStyle = '#6c7a8c'; c.beginPath(); c.roundRect(ax - 34, ay, cw, 52, 7); c.fill();
+          c.strokeStyle = kind === 1 ? rd : 'rgba(210,226,240,.6)'; c.lineWidth = kind === 1 ? 2.6 : 1.6; c.stroke();
+          c.strokeStyle = '#6c7a8c'; c.lineWidth = 6;
+          c.beginPath(); c.moveTo(ax - 34, ay + 6); c.lineTo(ax - 76, ay - 26); c.stroke();
+          if (kind === 1) { c.strokeStyle = rd; c.lineWidth = 2.4; c.setLineDash([5, 4]);
+            c.beginPath(); c.moveTo(ax - 34 + cw, ay - 8); c.lineTo(ax + 56, ay - 8); c.stroke(); c.setLineDash([]); } }
+        const gx = ax + 16, gy = y + 256;                                                         // the dial, with no numbers
+        c.fillStyle = 'rgba(8,10,18,.92)'; c.beginPath(); c.arc(gx, gy, 46, 0, T); c.fill();
+        c.strokeStyle = G.rgba(high ? rd : g1, .8); c.lineWidth = 2.4; c.stroke();
+        for (let i = 0; i <= 10; i++) { const a = Math.PI * (1 + i / 10);
+          c.strokeStyle = 'rgba(200,218,236,.6)'; c.lineWidth = 1.8;
+          c.beginPath(); c.moveTo(gx + Math.cos(a) * 34, gy + Math.sin(a) * 34);
+          c.lineTo(gx + Math.cos(a) * 41, gy + Math.sin(a) * 41); c.stroke(); }
+        const aa = Math.PI * (1 + (high ? .74 : .44)) + Math.sin(G.t * 2 + ox) * .02;
+        c.strokeStyle = high ? rd : g1; c.lineWidth = 3.4; c.lineCap = 'round';
+        c.beginPath(); c.moveTo(gx, gy); c.lineTo(gx + Math.cos(aa) * 34, gy + Math.sin(aa) * 34); c.stroke();
+        c.fillStyle = high ? rd : g1; c.beginPath(); c.arc(gx, gy, 5, 0, T); c.fill();
+        tagt(gx, gy + 76, lab, high ? rd : g1, 'center', 12); };
+      one(sh(74, 58), 0, sh('the right cuff: as it is', 'right cuff'), 0);
+      one(sh(258, 258), 1, sh('a cuff too small: high', 'too small'), 1);
+      one(sh(450, 458), 2, sh('arm hanging down: high', 'hanging'), 1); };
+
+    // ---- a week of readings at home ---------------------------------------------
+    const dots = (x, y, w, h) => { const X = i => x + 26 + i / 27 * (w - 60), Y = v => y + h - (v - 118) / 52 * h;
+      c.strokeStyle = 'rgba(160,184,206,.5)'; c.lineWidth = 2;
+      c.beginPath(); c.moveTo(x + 14, y); c.lineTo(x + 14, y + h); c.lineTo(x + w - 10, y + h); c.stroke();
+      for (const v of (G.clean ? [140, 160] : [130, 140, 150, 160])) { c.strokeStyle = 'rgba(160,184,206,.14)'; c.lineWidth = 1;
+        c.beginPath(); c.moveTo(x + 14, Y(v)); c.lineTo(x + w - 10, Y(v)); c.stroke();
+        G.text(x + 8, Y(v) + 5, v + '', {al: 'right', fs: F(11), col: '#7f93a6', raw: 1}); }
+      const DY = [148, 150, 143, 146, 152, 144, 140, 149, 144, 147, 150, 142, 145, 148,
+        141, 150, 147, 143, 146, 152, 144, 148, 143, 149, 145, 147, 142, 150];
+      const lit = Math.min(28, Math.floor(since * 9));
+      DY.forEach((v, i) => { if (i >= lit) return;
+        c.fillStyle = G.rgba(i % 2 ? '#8fb6d8' : bl, .95); c.beginPath(); c.arc(X(i), Y(v), 6, 0, T); c.fill(); });
+      if (lit > 20) { c.strokeStyle = bl; c.lineWidth = 2.6; c.setLineDash([7, 5]);
+        c.beginPath(); c.moveTo(x + 14, Y(146)); c.lineTo(x + w - 10, Y(146)); c.stroke(); c.setLineDash([]);
+        tagt(x + sh(30, 60), Y(146) + sh(-16, 46), sh('home average 146/92', 'home 146/92'), bl, 'left', 12); }
+      for (const [v, t] of [[156, sh('office: 156/98', 'office 156/98')], [152, sh('and 152/94 two weeks later', 'and 152/94')]]) {
+        c.fillStyle = am; c.beginPath(); c.arc(x + w - 42, Y(v), 8, 0, T); c.fill();
+        c.strokeStyle = '#101418'; c.lineWidth = 2; c.stroke(); }
+      tagt(x + w - 56, Y(156) - sh(14, 40), sh('the two office readings', 'at the office'), am, 'right', 12);
+      c.strokeStyle = G.rgba(rd, .8); c.lineWidth = 2.4;
+      c.beginPath(); c.moveTo(x + 14, Y(135)); c.lineTo(x + w - 10, Y(135)); c.stroke();
+      tagt(x + 22, Y(135) + sh(26, 52), sh('high at home starts here: 135', 'high at home: 135'), rd, 'left', 12);
+      for (let d = 0; d < 7; d++) G.text(X(d * 4 + 1.5), y + h + sh(24, 34), sh('day ' + (d + 1), '' + (d + 1)),
+        {al: 'center', fs: F(11), col: '#7f93a6', raw: 1}); };
+
+    // ---- his left ventricle, cut across -----------------------------------------
+    const lvx2 = (cx, cy, s, o) => { const k = s, R = 86 * k, wall = o.wall * 2.9 * k, ri = R - wall;
+      c.strokeStyle = 'rgba(255,190,180,.4)'; c.lineWidth = 44 * k; c.lineCap = 'butt';
+      c.beginPath(); c.arc(cx, cy, R + 20 * k, 2.02, 4.26); c.stroke();
+      c.strokeStyle = '#7a2730'; c.lineWidth = 40 * k;
+      c.beginPath(); c.arc(cx, cy, R + 20 * k, 2.02, 4.26); c.stroke();
+      c.strokeStyle = '#4e1018'; c.lineWidth = 22 * k;
+      c.beginPath(); c.arc(cx, cy, R + 20 * k, 2.12, 4.16); c.stroke();
+      c.fillStyle = MUS; c.beginPath(); c.arc(cx, cy, R, 0, T); c.fill();
+      c.strokeStyle = 'rgba(255,214,206,.6)'; c.lineWidth = 2.6; c.stroke();
+      c.save(); c.beginPath(); c.arc(cx, cy, R, 0, T); c.clip();
+      c.strokeStyle = 'rgba(120,60,64,.5)'; c.lineWidth = 1.4;
+      for (let i = 0; i < 28; i++) { const a = i / 28 * T; c.beginPath();
+        c.moveTo(cx + Math.cos(a) * ri, cy + Math.sin(a) * ri);
+        c.lineTo(cx + Math.cos(a + .1) * R, cy + Math.sin(a + .1) * R); c.stroke(); }
+      c.restore();
+      const beat = .5 + .5 * Math.sin(G.t * 2.2), sq = 1 - .26 * beat;
+      c.fillStyle = '#5a141c'; c.beginPath(); c.arc(cx, cy, ri * sq, 0, T); c.fill();
+      c.strokeStyle = 'rgba(255,190,180,.35)'; c.lineWidth = 1.8; c.stroke();
+      c.strokeStyle = G.rgba(o.col, .95); c.lineWidth = 2.4; const a0 = -1.05;
+      c.beginPath(); c.moveTo(cx + Math.cos(a0) * ri, cy + Math.sin(a0) * ri);
+      c.lineTo(cx + Math.cos(a0) * R, cy + Math.sin(a0) * R); c.stroke();
+      for (const rr of [ri, R]) { c.beginPath();
+        c.moveTo(cx + Math.cos(a0) * rr - 6, cy + Math.sin(a0) * rr - 6);
+        c.lineTo(cx + Math.cos(a0) * rr + 6, cy + Math.sin(a0) * rr + 6); c.stroke(); }
+      tagt(cx + Math.cos(a0) * (R + 30), cy + Math.sin(a0) * (R + 26), o.wall + ' mm', o.col, 'left', 12);
+      tagt(cx, cy + R + sh(40, 52) * k, o.ttl, o.col, 'center', 12); };
+
+    // ---- four places pressure wears, and none of them hurt ----------------------
+    const four = (x, y, w, h) => { const bw = (w - 30) / 2, bh = (h - 26) / 2,
+      lit = cl(Math.floor((since - .4) / .8), 0, 9);
+      const box = (i, ttl, col, fn) => { if (i > lit) return;
+        const bx = x + (i % 2) * (bw + 30), by = y + Math.floor(i / 2) * (bh + 26);
+        c.fillStyle = 'rgba(14,18,26,.9)'; c.beginPath(); c.roundRect(bx, by, bw, bh, 12); c.fill();
+        c.strokeStyle = G.rgba(col, .55); c.lineWidth = 1.6; c.stroke();
+        c.save(); c.beginPath(); c.roundRect(bx, by, bw, bh, 12); c.clip(); fn(bx, by); c.restore();
+        c.fillStyle = 'rgba(6,8,14,.85)'; c.beginPath(); c.roundRect(bx, by + bh - sh(30, 42), bw, sh(30, 42), 0); c.fill();
+        G.text(bx + bw / 2, by + bh - sh(10, 14), ttl, {al: 'center', fs: FIT2(ttl, F(12), bw), col: col, raw: 1}); };
+      box(0, sh('the back of the eye', 'the eye'), am, (bx, by) => {                              // a vessel in the eye
+        c.fillStyle = '#b2604c'; c.fillRect(bx, by, bw, bh);
+        c.fillStyle = '#d8a03c'; c.beginPath(); c.ellipse(bx + bw * .3, by + bh * .4, 22, 20, 0, 0, T); c.fill();
+        for (let i = 0; i < 5; i++) { const a = -.8 + i * .45;
+          c.strokeStyle = '#8e2a2a'; c.lineWidth = 7 - i; c.beginPath();
+          c.moveTo(bx + bw * .3, by + bh * .4);
+          c.quadraticCurveTo(bx + bw * .6, by + bh * .4 + Math.sin(a) * 50, bx + bw * .95, by + bh * .4 + Math.sin(a) * 90);
+          c.stroke();
+          c.strokeStyle = '#e07a50'; c.lineWidth = 3.4 - i * .4; c.beginPath();
+          c.moveTo(bx + bw * .3, by + bh * .4);
+          c.quadraticCurveTo(bx + bw * .62, by + bh * .4 + Math.sin(a) * 36, bx + bw * .95, by + bh * .4 + Math.sin(a) * 70);
+          c.stroke(); }
+        c.strokeStyle = rd; c.lineWidth = 2; c.beginPath(); c.arc(bx + bw * .66, by + bh * .3, 13, 0, T); c.stroke(); });
+      box(1, sh('a filter in the kidney', 'the kidney'), bl, (bx, by) => {                         // protein starting to leak
+        c.fillStyle = '#2a3442'; c.fillRect(bx, by, bw, bh);
+        const gx2 = bx + bw * .42, gy2 = by + bh * .42;
+        for (let i = 0; i < 6; i++) { const a = i / 6 * T;
+          c.strokeStyle = AR; c.lineWidth = 11; c.beginPath();
+          c.arc(gx2 + Math.cos(a) * 22, gy2 + Math.sin(a) * 19, 20, 0, T); c.stroke(); }
+        c.strokeStyle = 'rgba(205,220,238,.7)'; c.lineWidth = 2.4;
+        c.beginPath(); c.arc(gx2, gy2, 58, 0, T); c.stroke();
+        for (let i = 0; i < 5; i++) { const u = ((G.t * .4 + i / 5) % 1);
+          c.fillStyle = G.rgba(vi, .9); c.beginPath();
+          c.arc(gx2 + 58 + u * 70, gy2 + 30 + u * 26, 6, 0, T); c.fill(); }
+        if (!G.clean) tagt(bx + bw - 10, by + 22, 'protein', vi, 'right', 11); });
+      box(2, sh('a small artery deep in the brain', 'the brain'), vi, (bx, by) => {                // a thick-walled deep artery
+        c.fillStyle = '#39323f'; c.fillRect(bx, by, bw, bh);
+        for (let i = 0; i < 40; i++) { c.fillStyle = 'rgba(190,176,198,.16)'; c.beginPath();
+          c.arc(bx + hs(i) * bw, by + hs(i + 7) * bh, 4 + hs(i + 3) * 7, 0, T); c.fill(); }
+        const vy = by + bh * .44;
+        c.strokeStyle = '#8e4d55'; c.lineWidth = 34; c.lineCap = 'round';
+        c.beginPath(); c.moveTo(bx + 24, vy); c.lineTo(bx + bw - 24, vy - 12); c.stroke();
+        c.strokeStyle = '#5a141c'; c.lineWidth = 9;
+        c.beginPath(); c.moveTo(bx + 24, vy); c.lineTo(bx + bw - 24, vy - 12); c.stroke();
+        if (!G.clean) tagt(bx + bw * .5, vy + 46, 'thick wall, thin opening', vi, 'center', 11); });
+      box(3, sh('the heart muscle itself', 'the heart'), rd, (bx, by) => {                         // the thick ventricle
+        c.fillStyle = '#241a1e'; c.fillRect(bx, by, bw, bh);
+        const hx = bx + bw * .48, hy = by + bh * .42;
+        c.fillStyle = MUS; c.beginPath(); c.arc(hx, hy, 52, 0, T); c.fill();
+        c.strokeStyle = 'rgba(255,214,206,.5)'; c.lineWidth = 2.2; c.stroke();
+        c.fillStyle = '#5a141c'; c.beginPath(); c.arc(hx, hy, 19, 0, T); c.fill();
+        c.strokeStyle = 'rgba(255,190,180,.3)'; c.lineWidth = 1.6; c.stroke();
+        for (let i = 0; i < 20; i++) { const a = i / 20 * T; c.strokeStyle = 'rgba(120,60,64,.5)'; c.lineWidth = 1.4;
+          c.beginPath(); c.moveTo(hx + Math.cos(a) * 20, hy + Math.sin(a) * 20);
+          c.lineTo(hx + Math.cos(a + .1) * 52, hy + Math.sin(a + .1) * 52); c.stroke(); } }); };
+
+    // ---- what he can change himself ---------------------------------------------
+    const bars = (x, y, w, h) => { const IT = [[sh('less sodium', 'salt'), 5, g1], [sh('the DASH eating pattern', 'DASH'), 11, g1],
+        [sh('brisk walking, 150 min a week', 'walking'), 5, bl], [sh('weight: 12 lb off', 'weight'), 6, bl]];
+      const bw = sh(96, 104), gap = sh(44, 40), x0 = x + sh(52, 26), base = y + h - sh(52, 72);
+      IT.forEach(([t, v, col], i) => { const u = ease(cl((since - .5 - i * .45) / 1.1)), bx = x0 + i * (bw + gap);
+        const bh = v / 12 * (h - sh(120, 150)) * u;
+        c.fillStyle = 'rgba(40,50,62,.8)'; c.beginPath();
+        c.roundRect(bx, base - (h - sh(120, 150)) * (12 / 12), bw, (h - sh(120, 150)), 7); c.fill();
+        c.fillStyle = G.rgba(col, .9); c.beginPath(); c.roundRect(bx, base - bh, bw, bh, 7); c.fill();
+        if (u > .4) G.text(bx + bw / 2, base - bh - sh(12, 18), '-' + v, {al: 'center', fs: F(14), col: col, raw: 1});
+        G.text(bx + bw / 2, base + sh(26, 38), t, {al: 'center', fs: FIT2(t, F(12), bw + gap - 6), col: '#9fb3c6', raw: 1}); });
+      if (!G.clean) G.text(x + 40, base - (h - 120) - 14, 'mmHg off the top number',
+        {al: 'left', fs: 12, col: '#7f93a6', raw: 1});
+      if (since > 3) tagt(x + w - sh(20, 14), y + sh(30, 42), sh('together, as strong as one medicine: 146/91', 'together: 146/91'), g1, 'right', 12); };
+
+    // ---- one pill, two medicines -------------------------------------------------
+    const pill = (x, y, s) => { const k = s, on1 = ease(cl((since - .8) / 1.4)), on2 = ease(cl((since - 2.2) / 1.4));
+      c.save(); c.translate(x, y - 164 * k); c.rotate(-.18);                                      // the capsule
+      c.fillStyle = '#e8e2d2'; c.beginPath(); c.roundRect(-74 * k, -24 * k, 74 * k, 48 * k, 24 * k); c.fill();
+      c.fillStyle = '#d86a64'; c.beginPath(); c.roundRect(0, -24 * k, 74 * k, 48 * k, 24 * k); c.fill();
+      c.strokeStyle = 'rgba(120,110,96,.8)'; c.lineWidth = 2;
+      c.beginPath(); c.roundRect(-74 * k, -24 * k, 148 * k, 48 * k, 24 * k); c.stroke(); c.restore();
+      tagt(x, y - 164 * k - sh(42, 52) * k, sh('one pill, two medicines', 'one pill, two drugs'), wt, 'center', 12);
+      const half = (hx, col, ttl, on, fn) => { c.fillStyle = 'rgba(14,18,26,.9)';
+        c.beginPath(); c.roundRect(hx - 140 * k, y - 78 * k, 280 * k, 214 * k, 12); c.fill();
+        c.strokeStyle = G.rgba(col, .55); c.lineWidth = 1.6; c.stroke();
+        G.taken(hx - 140 * k, y - 78 * k, 280 * k, 214 * k);
+        G.text(hx, y - 78 * k + sh(24, 34), ttl, {al: 'center', fs: FIT2(ttl, F(13), 280 * k), col: col, raw: 1});
+        c.save(); fn(hx, y + 44 * k, on); c.restore(); };
+      half(x - 152 * k, am, sh('amlodipine', 'amlodipine'), on1, (hx, hy, on) => {                 // the calcium gate
+        c.fillStyle = MUS; c.beginPath(); c.roundRect(hx - 104 * k, hy - 26 * k, 208 * k, 52 * k, 10); c.fill();
+        c.strokeStyle = 'rgba(255,214,206,.5)'; c.lineWidth = 2; c.stroke();
+        for (const gx of [-52, 0, 52]) { const px = hx + gx * k, gap2 = lp(13, 2, on) * k;
+          c.fillStyle = '#3d2a2e'; c.beginPath(); c.roundRect(px - 16 * k, hy - 26 * k, 32 * k, 52 * k, 5); c.fill();
+          c.fillStyle = G.rgba(am, .95);
+          c.beginPath(); c.roundRect(px - 15 * k, hy - 26 * k, 15 * k - gap2, 52 * k, 4); c.fill();
+          c.beginPath(); c.roundRect(px + gap2, hy - 26 * k, 15 * k - gap2, 52 * k, 4); c.fill(); }
+        for (let i = 0; i < 5; i++) { const u = ((G.t * .5 + i / 5) % 1);
+          c.fillStyle = G.rgba(bl, (1 - on) * .9); c.beginPath();
+          c.arc(hx - 52 * k + (i % 3) * 52 * k, hy - 52 * k + u * 52 * k, 6 * k, 0, T); c.fill(); }
+        tagt(hx, hy + sh(58, 78) * k, on > .5 ? sh('the gates shut, the ring lets go', 'gates shut')
+          : sh('calcium comes in', 'calcium in'), on > .5 ? g1 : bl, 'center', 12); });
+      half(x + 152 * k, vi, sh('benazepril', 'benazepril'), on2, (hx, hy, on) => {                 // angiotensin II stopped
+        c.fillStyle = 'rgba(40,50,62,.85)'; c.beginPath();
+        c.roundRect(hx - 44 * k, hy - 30 * k, 88 * k, 58 * k, 9); c.fill();
+        c.strokeStyle = G.rgba(on > .4 ? rd : g1, .8); c.lineWidth = 2; c.stroke();
+        G.text(hx, hy + 4 * k, 'ACE', {al: 'center', fs: F(13), col: on > .4 ? rd : g1, raw: 1});
+        for (let i = 0; i < 4; i++) { const u = ((G.t * .45 + i / 4) % 1);
+          c.fillStyle = G.rgba(am, .9); c.beginPath();
+          c.arc(hx - 118 * k + u * 74 * k, hy, 7 * k, 0, T); c.fill(); }
+        if (on < .5) for (let i = 0; i < 4; i++) { const u = ((G.t * .45 + i / 4) % 1);
+          c.fillStyle = G.rgba(rd, (1 - on) * .9); c.beginPath();
+          c.arc(hx + 46 * k + u * 74 * k, hy, 7 * k, 0, T); c.fill(); }
+        if (on > .25) { c.strokeStyle = rd; c.lineWidth = 4;
+          c.beginPath(); c.moveTo(hx - 40 * k, hy - 26 * k); c.lineTo(hx + 40 * k, hy + 24 * k); c.stroke();
+          c.beginPath(); c.moveTo(hx + 40 * k, hy - 26 * k); c.lineTo(hx - 40 * k, hy + 24 * k); c.stroke(); }
+        tagt(hx, hy + sh(58, 78) * k, on > .5 ? sh('no angiotensin II is made', 'no squeeze order')
+          : sh('angiotensin II: squeeze', 'the squeeze order'), on > .5 ? g1 : rd, 'center', 12); }); };
+
+    // ---- the third way in: the salt pump in the distal tubule --------------------
+    const tub = (x, y, w, h) => { const on = ease(cl((since - 1) / 1.8));
+      const PTS = [[x + 20, y + 16], [x + 150, y + 16], [x + 196, y + 56], [x + 200, y + 170],
+        [x + 232, y + 214], [x + 286, y + 170], [x + 290, y + 56], [x + 330, y + 18], [x + 430, y + 20],
+        [x + 470, y + 62], [x + 472, y + 210]];
+      c.strokeStyle = '#cbb9a0'; c.lineWidth = 46; c.lineJoin = 'round'; c.lineCap = 'round';
+      c.beginPath(); PTS.forEach(([px, py], i) => i ? c.lineTo(px, py) : c.moveTo(px, py)); c.stroke();
+      c.strokeStyle = '#efe6d2'; c.lineWidth = 30;
+      c.beginPath(); PTS.forEach(([px, py], i) => i ? c.lineTo(px, py) : c.moveTo(px, py)); c.stroke();
+      for (let i = 0; i < 5; i++) for (const sg of [-1, 1]) { const py = y + 76 + i * 28, px = x + 471 + sg * 24;
+        c.save(); c.translate(px, py); c.fillStyle = G.mix('#57d98a', '#d8584a', on);
+        c.strokeStyle = 'rgba(20,20,30,.6)'; c.lineWidth = 1.4;
+        for (const q of [-5, 5]) { c.beginPath(); c.ellipse(0, q, 11, 4.6, 0, 0, T); c.fill(); c.stroke(); } c.restore();
+        if (on > .4) { c.fillStyle = G.rgba(bl, .9); c.beginPath();
+          c.arc(px - sg * 15, py, 7, 0, T); c.fill(); }
+        else { c.fillStyle = am; c.beginPath();
+          c.arc(px + sg * (20 + (G.t * 40 + i * 13) % 40), py, 6, 0, T); c.fill(); } }
+      for (let i = 0; i < 8; i++) { const u = ((G.t * .2 + i / 8) % 1), f2 = u * (PTS.length - 1),
+        j = Math.min(PTS.length - 2, Math.floor(f2)), t2 = f2 - j;
+        const px = lp(PTS[j][0], PTS[j + 1][0], t2), py = lp(PTS[j][1], PTS[j + 1][1], t2);
+        c.fillStyle = G.rgba(am, .9); c.beginPath(); c.arc(px + (i % 3 - 1) * 7, py + (i % 3 - 1) * 5, 5, 0, T); c.fill(); }
+      tagt(x + sh(471, 420), y + sh(46, 34), sh('the salt pump here is blocked', 'pump blocked'), on > .4 ? g1 : am, 'center', 12);
+      tagt(x + 232, y + 252, sh('the loop of Henle: not this one', 'not the loop'), '#7f93a6', 'center', 12);
+      c.fillStyle = 'rgba(220,236,246,.16)'; c.strokeStyle = '#cfe4f2'; c.lineWidth = 2.6;        // the urine
+      c.beginPath(); c.roundRect(x + 512, y + 56, 62, 180, 12); c.fill();
+      c.save(); c.clip(); c.fillStyle = 'rgba(236,206,92,.85)';
+      c.fillRect(x + 512, y + 236 - (60 + 74 * on), 62, 200); c.restore(); c.stroke();
+      if (!G.clean) G.text(x + 543, y + 258, 'urine', {al: 'center', fs: 12, col: '#9fb3c6', raw: 1}); };
+
+    const PX = sh(8, 630), PW = sh(244, 344), PY = sh(16, 252), PB = sh(452, 252);
+    let rows = [], hr = 78, ttl = '', af = 0;
+
+    if (n === 0) { artx(150, 300, .92, {tight: .1, col: g1, top: sh('a healthy small artery', 'healthy'),
+        ttl: sh('wide open', 'wide open')});
+      artx(442, 300, .92, {tight: .92, col: rd, top: sh('one of his', 'one of his'),
+        ttl: sh('the ring is held tighter', 'held tighter')});
+      panel(PX, PY, PW, [[sh('the wall is the same', 'wall the same'), wt],
+        [sh('the opening is narrower', 'opening narrower'), rd],
+        [sh('millions of them at once', 'millions at once'), am]],
+        sh('Where the pressure is', 'The pressure'), rd);
+      hr = 78; ttl = sh('Sinus 78, tall R waves', 'Sinus 78, tall R');
+      rows = [['BP 154/96, a mean of 115', rd], ['Output 6.0 L/min', wt],
+        ['Resistance about 1,460', rd], ['HR 78, he feels entirely well', '#9fb3c6'],
+        ['He found out at his license physical', '#9fb3c6']]; }
+
+    if (n === 1) { curvP(112, 150, 428, 266, {his: 1});
+      panel(PX, PY, PW, [[sh('salt leaves only against pressure', 'only at pressure'), bl],
+        [sh('his curve sits to the right', 'his curve is right'), rd],
+        [sh('so the pressure settles high', 'so pressure settles high'), am]],
+        sh('His kidney sets it', 'The kidney'), bl);
+      hr = 78; ttl = sh('Sinus 78', 'Sinus 78');
+      rows = [['About 4,500 mg of sodium a day', rd], ['Ideal is under 1,500 mg', '#9fb3c6'],
+        ['Creatinine 1.0 mg/dL', wt], ['Urine albumin 22 mg/g: the low end of leaking', am],
+        ['Potassium 3.9 mEq/L', wt]]; }
+
+    if (n === 2) { glom(330, 300, .95, {nsaid: 1});
+      panel(PX, PB, PW, [[sh('the kidney makes its own opener', 'makes its opener'), g1],
+        [sh('ibuprofen stops it being made', 'ibuprofen stops it'), rd],
+        [sh('less blood in, less salt out', 'less in, less salt out'), am]],
+        sh('The ibuprofen', 'Ibuprofen'), rd);
+      hr = 78; ttl = sh('Sinus 78', 'Sinus 78');
+      rows = [['Ibuprofen most days, for his back', rd], ['Regular NSAIDs: about 3 to 5 mmHg more', rd],
+        ['They also blunt the medicines he will start', am], ['Creatinine 1.0 mg/dL', wt],
+        ['Worth stopping before anything else is added', '#9fb3c6']]; }
+
+    if (n === 3) { cuffs(16, 118, 568, 380);
+      panel(PX, PY, PW, [[sh('back supported, feet flat', 'sit properly'), g1],
+        [sh('arm at the level of the heart', 'arm at heart level'), g1],
+        [sh('a cuff that fits the arm', 'a cuff that fits'), g1]],
+        sh('Measure it properly', 'Measure it right'), g1);
+      hr = 78; ttl = sh('Sinus 78', 'Sinus 78');
+      rows = [['A regular cuff on a large arm: about 5 mmHg high', rd],
+        ['On an extra-large arm: about 20 mmHg high', rd],
+        ['His upper arm measures 36 cm: a large cuff', am],
+        ['Average at least two readings, on two visits', wt],
+        ['No talking, no coffee or smoking for 30 minutes', '#9fb3c6']]; }
+
+    if (n === 4) { dots(22, 96, 566, 286);
+      panel(PX, PB, PW, [[sh('the office is higher for most', 'office is higher'), am],
+        [sh('home readings predict damage', 'home predicts damage'), bl],
+        [sh('he is above the line either way', 'above the line either way'), rd]],
+        sh('A week at home', 'A week at home'), bl);
+      hr = 78; ttl = sh('Sinus 78', 'Sinus 78');
+      rows = [['Home average 146/92', rd], ['Office 156/98, then 152/94', rd],
+        ['High at home starts at 135 or 85', wt], ['Stage 2 in the office: 140 or 90', wt],
+        ['Not white-coat hypertension: the diagnosis holds', '#9fb3c6']]; }
+
+    if (n === 5) { lvx2(156, 300, .78, {wall: 9, col: g1, ttl: sh('his heart at 30', 'at 30')});
+      lvx2(440, 300, .95, {wall: 12, col: am, ttl: sh('now, at 46', 'now, at 46')});
+      panel(PX, PY, PW, [[sh('years of pushing add muscle', 'more muscle'), am],
+        [sh('thicker means stiffer', 'thicker is stiffer'), rd],
+        [sh('treated early, it thins again', 'treated early, it thins'), g1]],
+        sh('What the wall has done', 'The wall'), am);
+      hr = 78; ttl = sh('Sinus 78, tall voltages', 'Sinus 78, tall R');
+      rows = [['Wall 12 mm, 9 mm at 30', am], ['About 77 mL a beat, EF 62%', wt],
+        ['Chamber 48 mm: not stretched', wt], ['The first organ damage pressure causes', rd],
+        ['It goes back when the pressure comes down', g1]]; }
+
+    if (n === 6) { four(22, 58, 566, 458);
+      panel(PX, sh(16, 252), PW, [[sh('all four are already changing', 'all four change'), rd],
+        [sh('and nothing hurts', 'and nothing hurts'), am],
+        [sh('this is why a number is treated', 'why a number is treated'), g1]],
+        sh('Four quiet places', 'Four places'), rd);
+      hr = 78; ttl = sh('Sinus 78', 'Sinus 78');
+      rows = [['Every 20 mmHg above 115 doubles the risk', rd],
+        ['Treatment cuts strokes by about a third', g1],
+        ['Urine albumin 22 mg/g', am], ['Eye: mild arteriolar narrowing', am],
+        ['He has no symptoms at all', '#9fb3c6']]; }
+
+    if (n === 7) { bars(16, 58, 568, 420);
+      panel(PX, sh(16, 252), PW, [[sh('each one is a few points', 'few points each'), g1],
+        [sh('together, as strong as a drug', 'together, like a drug'), g1],
+        [sh('at stage 2, alongside the pills', 'alongside the pills'), am]],
+        sh('What he changes', 'His own part'), g1);
+      hr = 74; ttl = sh('Sinus 74', 'Sinus 74');
+      rows = [['BP 146/91, HR 74 after a few months', g1], ['Less sodium: about 5 mmHg', g1],
+        ['DASH eating pattern: up to 11 mmHg', g1], ['150 minutes of brisk walking: about 5 mmHg', g1],
+        ['About 1 mmHg for every 2 lb lost', g1]]; }
+
+    if (n === 8) { pill(300, 300, 1);
+      panel(PX, PB, PW, [[sh('two classes, both at a low dose', 'two low doses'), g1],
+        [sh('more together than one at full dose', 'more than one at full dose'), g1],
+        [sh('and one pill is actually taken', 'one pill is taken'), am]],
+        sh('One pill, two drugs', 'One pill'), am);
+      hr = 75; ttl = sh('Sinus 75', 'Sinus 75');
+      rows = [['BP 132/82, HR 75', g1], ['Output 6.2 L/min, resistance about 1,200', g1],
+        ['Benazepril also eases the ankle swelling', wt], ['Check potassium and creatinine in 2 to 4 weeks', am],
+        ['A creatinine rise up to 30% is acceptable', '#9fb3c6']]; }
+
+    if (n === 9) { tub(20, 118, 560, 280);
+      artx(122, sh(468, 500), .6, {tight: .16, col: g1, ttl: sh('open again', 'open again')});
+      lvx2(sh(424, 380), sh(462, 498), .56, {wall: 11, col: g1, ttl: sh('11 mm after a year', '11 mm now')});
+      panel(PX, PY, PW, [[sh('salt and water first', 'salt and water'), bl],
+        [sh('then the vessel wall relaxes', 'then the wall relaxes'), g1],
+        [sh('which is most of its effect', 'most of its effect'), am]],
+        sh('A year later', 'A year later'), g1);
+      hr = 75; ttl = sh('Sinus 75, less voltage', 'Sinus 75');
+      rows = [['BP 124/76, HR 75', g1], ['Output 6.2 L/min, resistance about 1,110', g1],
+        ['Wall 11 mm after a year', g1], ['Potassium 3.6 mEq/L: worth watching', am],
+        ['Still above goal on three drugs would be resistant', '#9fb3c6']]; }
+
+    const per = 60 / hr, beats = [], Mi = Math.floor((G.t - D.at) / per);
+    for (let kk = 0; kk < 30; kk++) { const tt = D.at + (Mi - kk) * per;
+      if (tt > 0) beats.push({t: tt, tall: n === 9 ? .6 : 1}); }
+    G.ecg(620, 44, 356, 180, beats, ttl, af);
+    G.readout(620, 262, 356, G.clean ? rows.slice(0, 3) : rows, 15);
+  }
+});
+
 })();
