@@ -2529,3 +2529,48 @@ trepolab26 | Treprostinil (Remodulin) injection, US label | https://dailymed.nlm
 epolab26 | Epoprostenol (Veletri) injection, US label | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=df502787-46ec-4dd1-a2c0-be90f6d95a5d
 bmprjp18 | Genes in pulmonary arterial hypertension, Japanese patients (Clin Genet 2018) | https://pubmed.ncbi.nlm.nih.gov/29023671/
 ecmolung13 | Artificial lung support as a bridge to transplant, 31 patients (2013) | https://pubmed.ncbi.nlm.nih.gov/23312979/
+prottype26 | The three types of protamine reaction, and right ventricular failure from the third (JACC Case Reports 2026) | https://pubmed.ncbi.nlm.nih.gov/42524791/
+protab13 | Antibodies to protamine and to heparin-protamine complexes after bypass surgery (Blood 2013) | https://pubmed.ncbi.nlm.nih.gov/23422751/
+protox93 | Heparin-protamine complexes, thromboxane and pulmonary hypertension in sheep (1993) | https://pubmed.ncbi.nlm.nih.gov/8226502/
+asnat16 | Aortic stenosis, how common and what happens once symptoms appear (Am Fam Physician 2016) | https://pubmed.ncbi.nlm.nih.gov/26926974/
+partner19 | PARTNER 3 trial, a new valve through the groin or by operation in 1,000 patients at low risk (N Engl J Med 2019) | https://pubmed.ncbi.nlm.nih.gov/30883058/
+lflgrev16 | Low-flow, low-gradient aortic stenosis, a review of how it is recognized and treated (Eur Heart J 2016) | https://pubmed.ncbi.nlm.nih.gov/27190103/
+avcalc23 | Calcium in the aortic valve on CT, and the thresholds that support severe narrowing (J Imaging 2023) | https://pubmed.ncbi.nlm.nih.gov/37998097/
+invictus22 | Warfarin against rivaroxaban in rheumatic heart disease with atrial fibrillation, the INVICTUS trial (N Engl J Med 2022) | https://pubmed.ncbi.nlm.nih.gov/36036525/
+goalrhd22 | Penicillin every four weeks in early rheumatic heart disease, the GOAL trial (N Engl J Med 2022) | https://pubmed.ncbi.nlm.nih.gov/34767321/
+aorta22 | 2022 ACC/AHA guideline on the diagnosis and management of aortic disease (J Am Coll Cardiol 2022) | https://pubmed.ncbi.nlm.nih.gov/36334952/
+vasoar05 | Vasodilator treatment in severe aortic regurgitation did not delay valve replacement, 95 people (N Engl J Med 2005) | https://pubmed.ncbi.nlm.nih.gov/16192479/
+duke23 | The 2023 Duke-ISCVID criteria for infective endocarditis, what changed since 1994 (Clin Infect Dis 2023) | https://pubmed.ncbi.nlm.nih.gov/37138445/
+ease12 | Early surgery against the usual approach in endocarditis with large vegetations, 76 people (N Engl J Med 2012) | https://pubmed.ncbi.nlm.nih.gov/22738096/
+vancmssa16 | Beta-lactam against vancomycin for a methicillin-sensitive Staphylococcus aureus in the blood, 255 people (Ann Clin Microbiol Antimicrob 2016) | https://pubmed.ncbi.nlm.nih.gov/27112143/
+mvpscd15 | Sudden death in young adults with mitral valve prolapse, a pathology registry of 650 (Circulation 2015) | https://pubmed.ncbi.nlm.nih.gov/26160859/
+dapto06 | Daptomycin against standard treatment for Staphylococcus aureus in the blood and on right-sided valves, 246 people (N Engl J Med 2006) | https://pubmed.ncbi.nlm.nih.gov/16914701/
+daptolabel25 | Daptomycin for injection, US label (DailyMed) | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=74176769-b22e-4e41-8c56-051e15ec5fea
+moudsiri24 | Medication for opioid use disorder after serious infections from injecting, 8,769 people (JAMA Netw Open 2024) | https://pubmed.ncbi.nlm.nih.gov/39046742/
+aspirate26 | Removing right-sided valve masses through a catheter, AHA science advisory (J Am Heart Assoc 2026) | https://pubmed.ncbi.nlm.nih.gov/42095279/
+troia13 | Five schedules of clot-dissolving treatment for a clotted artificial valve, 220 episodes, the TROIA study (JACC Cardiovasc Imaging 2013) | https://pubmed.ncbi.nlm.nih.gov/23489534/
+hattusha22 | Slow infusion or surgery for an obstructed mechanical valve, 158 people, the HATTUSHA study (J Am Coll Cardiol 2022) | https://pubmed.ncbi.nlm.nih.gov/35272803/
+realign13 | Dabigatran against warfarin in mechanical heart valves, stopped early, the RE-ALIGN trial (N Engl J Med 2013) | https://pubmed.ncbi.nlm.nih.gov/23991661/
+peguide26 | 2026 AHA/ACC and partners guideline on acute pulmonary embolism | https://pubmed.ncbi.nlm.nih.gov/41712677/
+altelab26 | Alteplase (Activase) for injection, US label | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c669f77c-fa48-478b-a14b-80b20a0139c2
+peitho14 | Tenecteplase for intermediate-risk pulmonary embolism, 1,005 people (N Engl J Med 2014) | https://pubmed.ncbi.nlm.nih.gov/24716681/
+potcast17 | A blood thinner after a lower-leg cast or knee arthroscopy, two trials (N Engl J Med 2017) | https://pubmed.ncbi.nlm.nih.gov/27959702/
+pelate19 | Incomplete recovery of the right ventricle at six months, 219 people (2019) | https://pubmed.ncbi.nlm.nih.gov/30564950/
+ekgpe15 | EKG signs that predict collapse, 8,209 people in 45 studies (2015) | https://pubmed.ncbi.nlm.nih.gov/26394330/
+peecho23 | Echo signs that separate a new from an old strain on the right ventricle (2023) | https://pubmed.ncbi.nlm.nih.gov/37499553/
+peflame23 | Thrombectomy in high-risk pulmonary embolism, 114 people (2023) | https://pubmed.ncbi.nlm.nih.gov/37847768/
+peerless25 | Thrombectomy compared with catheter thrombolysis, 550 people (Circulation 2025) | https://pubmed.ncbi.nlm.nih.gov/39470698/
+vteash20 | American Society of Hematology 2020 guideline on treating clots in veins and lungs | https://pubmed.ncbi.nlm.nih.gov/33007077/
+focus22 | Lasting impairment and chronic lung artery pressure after a clot in the lungs, 1,017 people, the FOCUS study (Eur Heart J 2022) | https://pubmed.ncbi.nlm.nih.gov/35484821/
+vaddopp19 | Doppler opening pressure against the pressure inside an artery, 154 patients (2019) | https://pubmed.ncbi.nlm.nih.gov/31099483/
+vadcpr17 | AHA statement on resuscitation in patients with a mechanical pump (Circulation 2017) | https://pubmed.ncbi.nlm.nih.gov/28533303/
+vwfshear15 | Shear stress cuts von Willebrand factor, and doxycycline protects it (2015) | https://pubmed.ncbi.nlm.nih.gov/26454844/
+momentum19 | A magnetically floated heart pump, final report of 1,028 patients (N Engl J Med 2019) | https://pubmed.ncbi.nlm.nih.gov/30883052/
+lvadgib18 | Bleeding from the gut with a heart pump, and octreotide (ASAIO J 2018) | https://pubmed.ncbi.nlm.nih.gov/29406356/
+vadthromb14 | Blood markers predict a clot in the pump better than the pump's own numbers (2014) | https://pubmed.ncbi.nlm.nih.gov/24995532/
+petie19 | PET/CT for diagnosing infective endocarditis, 13 studies with 537 patients (J Nucl Cardiol 2019) | https://pubmed.ncbi.nlm.nih.gov/29086386/
+rifgent25 | Added rifampin and gentamicin for a staphylococcus on an artificial valve, 373 veterans (Infection 2025) | https://pubmed.ncbi.nlm.nih.gov/39441462/
+rifpve21 | Rifampin for a staphylococcus on an artificial valve, 180 people in three centers (Clin Infect Dis 2021) | https://pubmed.ncbi.nlm.nih.gov/32706879/
+pvlirish19 | Closing leaks beside artificial valves by catheter, 21 patients and the size of the problem (Ir J Med Sci 2019) | https://pubmed.ncbi.nlm.nih.gov/30209725/
+pvlreg22 | What predicts success after catheter closure of a leak beside a valve, 216 patients in 24 centers (Circ Cardiovasc Interv 2022) | https://pubmed.ncbi.nlm.nih.gov/36256693/
+pvlmayo17 | Catheter or surgical treatment of a leak beside a mitral valve, 381 people (JACC Cardiovasc Interv 2017) | https://pubmed.ncbi.nlm.nih.gov/28982558/

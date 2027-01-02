@@ -5366,7 +5366,7 @@ row: Resistance of the arteries | 1,450 | 1,380 | 1,200 | 1,110 dyn·s/cm5
 
 num: 1.8 and 2.4 of 100 | had a bad event of heart or vessels each year with a goal below 120 and below 140 mmHg | 9,361 people at higher risk. With the lower goal fainting, low sodium or potassium and kidney trouble were more frequent | sprintfin21
 
-The goal for him is below 130/80 mmHg. The guideline says that below 120 is even better for people at higher risk, as long as they do not become dizzy [bpguide25]. With 124/76 he has arrived. The last thing to change is the muscle itself: the wall that measured 12 mm grows thinner again over the months, to 11 mm after a year, because the load it lifts with every beat is smaller. Across 80 trials the mass of the left ventricle fell by about 10 in 100 with an ACE inhibitor and 11 in 100 with a calcium blocker ([lvmass03]).
+The goal for him is below 130/80 mmHg. The guideline says that below 120 is even better for people at higher risk, as long as they do not become dizzy [bpguide25]. With 124/76 he has arrived. The last thing to change is the muscle itself: the wall that measured 12 mm grows thinner again over the months, to 11 mm after a year, because the load it lifts with every beat is smaller. Across 80 trials the mass of the left ventricle fell by about 10 in 100 with an ACE inhibitor and 11 in 100 with a calcium blocker [lvmass03].
 
 warn: Chlorthalidone can lower potassium and sodium and raise the uric acid, which can bring on gout. So his blood is tested again two to four weeks after this step too. Benazepril holds potassium back, and the two balance each other to some degree.
 
@@ -6558,14 +6558,14 @@ err: Somebody sees a hemoglobin of 18.4 and decides that he cannot be in shock |
 ## Heat tears the mesh | heart/waterleaves/0=Heat tears the mesh
 Skin is not a bag. Between its cells runs a mesh of collagen threads, and this mesh holds the fluid of the tissue in place, in a gentle balance with the blood in the small vessels. Heat breaks the threads. The torn mesh springs open like a squeezed sponge that is let go, and it sucks.
 
-This suction has been measured in burned skin within minutes, and it is strong: in animals the pressure in the tissue fell from about minus 1 to below minus 30 mmHg ([burnsuck89]). It is the first reason why water leaves the vessels, and it acts before any messenger of the body has been released.
+This suction has been measured in burned skin within minutes, and it is strong: in animals the pressure in the tissue fell from about minus 1 to below minus 30 mmHg [burnsuck89]. It is the first reason why water leaves the vessels, and it acts before any messenger of the body has been released.
 
 why: This is why a burn swells even where it is not infected, and why it keeps swelling for hours. The pull comes from the damaged tissue itself, and nothing can switch it off. Only time closes it again, over one to two days.
 
 ## The gaps open | heart/waterleaves/1=The gaps open
 Then comes the second reason. The wall of the smallest vessels is a single layer of cells, and in burned tissue these cells pull apart. Water goes through the gaps, and with it the proteins that normally keep water inside the blood. Once albumin is on the wrong side, it pulls water after it.
 
-A small burn does this only where it was burned. When the burn is large, substances from the wound travel in the blood, and vessels far away begin to leak as well ([burnperm79]). This is why a man with a 45% burn loses fluid from his whole body, and why the size of the burn, not its place, decides how much he needs.
+A small burn does this only where it was burned. When the burn is large, substances from the wound travel in the blood, and vessels far away begin to leak as well [burnperm79]. This is why a man with a 45% burn loses fluid from his whole body, and why the size of the burn, not its place, decides how much he needs.
 
 num: 20% | of the skin is the size from which fluid is given by a formula rather than by thirst and a drip | Below that, most adults can drink. Above it, the loss is too fast and too large for that. | burnaba24
 
@@ -6605,7 +6605,7 @@ row: Potassium | 5.9 mEq/L | High enough to disturb the rhythm of the heart
 row: Creatine kinase | 26,000 U/L | The measure of how much muscle has broken
 row: Myoglobin | colors the urine brown | It blocks the fine tubes of the kidney
 
-The myoglobin and the low flow work together against his kidneys, and this is why his creatinine is already 1.6. Fluid is the treatment for both: it carries the pigment through and it brings the flow back. When the urine is dark, many centers aim at the upper end of the urine goal until it is clear again ([burnaki24]).
+The myoglobin and the low flow work together against his kidneys, and this is why his creatinine is already 1.6. Fluid is the treatment for both: it carries the pigment through and it brings the flow back. When the urine is dark, many centers aim at the upper end of the urine goal until it is clear again [burnaki24].
 
 warn: Potassium rises early from dying cells and falls later, when the swelling runs back out and the urine flows. The level of the first hour does not tell you the level of tomorrow.
 
@@ -6641,7 +6641,7 @@ In him the chest, both arms and the left thigh are deeply burned, which comes to
 num: 48 + 45 = 93 | is his score when you add his age to the share of his skin that is burned | Smoke injury in the lungs counts as much as 17 more years, and he has none so far. Large scores mean a hard road, not a verdict. | burnbaux10
 
 ## What the first minutes were worth | g1p=What went wrong
-Before any of this, somebody at the fire did something that decides how deep his burn became: cooling it. Twenty minutes under cool running water within the first three hours lowers the chance that a burn needs a skin graft ([burncool22]). Cool, not cold, and never ice, which closes the vessels that the skin still needs.
+Before any of this, somebody at the fire did something that decides how deep his burn became: cooling it. Twenty minutes under cool running water within the first three hours lowers the chance that a burn needs a skin graft [burncool22]. Cool, not cold, and never ice, which closes the vessels that the skin still needs.
 
 err: Ice or an ice pack on a fresh burn | It narrows the vessels of skin that is still alive at the edge of the wound, and it can deepen the burn. | Cool running water for 20 minutes, then a clean dry cover and a warm blanket over the rest of him
 err: Cooling a large burn all over for a long time | An adult with 45% burned loses heat through the wound like an open window. Cooling all of it drops the body temperature, and a cold patient bleeds and clots badly. | Cool the wound, warm the patient: cover him, warm the room, warm the fluids
@@ -6650,7 +6650,7 @@ err: Cooling a large burn all over for a long time | An adult with 45% burned lo
 A fire in a closed space gives two poisons that a burn chart does not show. Carbon monoxide takes the place of oxygen on the red cells, and the finger clip cannot tell the difference, so his reading of 97% may be worth nothing. Cyanide, from burning plastics and foam, stops the cells from using oxygen at all.
 
 find: His carboxyhemoglobin | 4%, measured in a blood sample. | Below 3% is normal, and a smoker sits near 5 to 10%. His number is reassuring: the fire was outdoors.
-find: His lactate | 4.6 mmol/L, and his blood pressure is low. | In a patient from a house fire a lactate above 10 points hard at cyanide, and there is an antidote for it ([burncyan22]).
+find: His lactate | 4.6 mmol/L, and his blood pressure is low. | In a patient from a house fire a lactate above 10 points hard at cyanide, and there is an antidote for it [burncyan22].
 find: His mouth and voice | No soot, no singed hairs, no hoarseness. | These are the signs that make people put a breathing tube in early, before the swelling makes it impossible.
 
 tip: Smoke injury inside the lungs often looks like nothing on the first chest picture and declares itself after 24 to 48 hours. Somebody who watched the fire from inside a room is watched closely, even when the first pictures are clean.
@@ -6660,7 +6660,7 @@ dx: ! Bleeding from another injury | A jump, a fall or a blast as well as the fi
 dx: ! Carbon monoxide or cyanide | Fire in a closed room, a headache, confusion, a very high lactate, a normal-looking oxygen reading | Oxygen at the highest flow, and the cyanide antidote when the story and the lactate fit
 dx: ! Air trapped in the chest under pressure | One side silent, the neck veins full, the pressure falling fast | A needle between the ribs at once, before any picture
 dx: ! A belly under pressure | It happens while fluid runs in: a hard, swollen belly, no urine, hard to ventilate | Measure through the bladder; above 20 mmHg with a failing organ it must be relieved
-dx: A stiff ring of burned skin | A burn that goes all the way around a limb or the chest; cold fingers, no pulse by ultrasound, or a chest that cannot rise | The eschar is cut open along the limb ([burneschar26])
+dx: A stiff ring of burned skin | A burn that goes all the way around a limb or the chest; cold fingers, no pulse by ultrasound, or a chest that cannot rise | The eschar is cut open along the limb [burneschar26]
 dx: Infection | Only from about the third day, with a new fever, a new confusion and a new need for fluid | In the first 48 hours a fever belongs to the burn itself, not to a germ
 settle: In the first 24 hours shock in a burned patient is burn shock until proven otherwise, and the proof is that it does not answer to fluid given properly. A patient who needs far more than the formula, or who stays cold while the tank fills, is hiding a second problem.
 trap: The burn formula replaces what leaks out. It does not replace blood. Somebody who treats a bleeding spleen with the burn formula gives the right fluid for the wrong hole.
@@ -6682,13 +6682,13 @@ trap: The burn formula replaces what leaks out. It does not replace blood. Someb
 ## How much, and by when | heart/waterleaves/6=Catching up
 Now the arithmetic, and it is worth doing slowly, because every step of it can be repeated at any bedside. The fluid used is <b>lactated Ringer</b>, a salt solution whose make-up is close to that of the blood. It replaces what has leaked, it does not stay in the vessels for long, and that is why so much of it is needed.
 
-sum: His whole first day | 2 mL × 101 kg × 45% = 9,090 mL | The starting plan, not a promise ([burnaba24])
+sum: His whole first day | 2 mL × 101 kg × 45% = 9,090 mL | The starting plan, not a promise [burnaba24]
 sum: The first eight hours | 9,090 ÷ 2 = 4,545 mL | Because the leak is fastest then
 sum: What he should have had by hour six | 4,545 × 6 ÷ 8 = 3,409 mL | He has had 1,200
 
 So he is about 2.2 liters behind, and two hours of that first eight-hour block are left. The catch-up goes in over those two hours, and then the rate drops to what the second block needs, about 280 mL an hour, with the urine deciding everything after that.
 
-why: The guideline changed the starting point from 4 mL to 2 mL for each kilogram and each percent, because centers that started high ended up far above their own target and harmed people with the extra fluid ([burnaba24]). Two is a starting rate, not a ration: somebody who needs more, gets more.
+why: The guideline changed the starting point from 4 mL to 2 mL for each kilogram and each percent, because centers that started high ended up far above their own target and harmed people with the extra fluid [burnaba24]. Two is a starting rate, not a ration: somebody who needs more, gets more.
 
 ## The urine is the steering wheel | g5p=The veins fill again
 table: Measured every hour | His goal | What it means
@@ -6697,7 +6697,7 @@ row: Heart rate | falling below about 120 | The tank is filling
 row: Lactate | falling towards 2 | The cells are catching up
 row: Color of the urine | clearing from brown to yellow | The pigment is being carried through
 
-Burn centers that followed their own guideline gave on average 3.2 mL for each kilogram and percent, and those who did not gave 4.4. In that study the patients of the first group also died less often ([burnfollow23]). Neither too little nor too much is safe here, and the hourly urine is how you stay between them.
+Burn centers that followed their own guideline gave on average 3.2 mL for each kilogram and percent, and those who did not gave 4.4. In that study the patients of the first group also died less often [burnfollow23]. Neither too little nor too much is safe here, and the hourly urine is how you stay between them.
 
 how: Write the time of the burn, not the time of arrival, at the top of the chart ; Work out the whole 24-hour amount and the first eight-hour block once, and write both down ; Set the pump, then look at the urine every hour ; If the urine is under the goal, raise the rate by about a third; if it is well over, lower it by about a third ; Warm the fluid, because cold fluid in this amount cools him down
 
@@ -6709,7 +6709,7 @@ After about eight to twelve hours the gaps begin to close. From then on a protei
 
 num: 1.5 to 2.1 times | as much fluid was needed in the first two days by patients who were given Ringer alone instead of Ringer with albumin | In that trial 26 of 51 patients on Ringer alone had to be changed over to albumin, and none went the other way. | burnalb26
 
-A study of 379 patients in North America showed the same in daily practice: albumin was started in the people whose fluid demand was climbing, and after it the amount going in came back down while the urine rose ([burnalbuse23]).
+A study of 379 patients in North America showed the same in daily practice: albumin was started in the people whose fluid demand was climbing, and after it the amount going in came back down while the urine rose [burnalbuse23].
 
 warn: Albumin given in the first hours, while the gaps are still wide open, leaks out like everything else and pulls water into the tissue behind it. Timing is what makes it work.
 
@@ -6750,15 +6750,15 @@ row: Mixed venous oxygen (SvO2) | 66% | 48%
 
 The pressure looks almost the same, and everything behind it is worse. Squeezing an empty circulation moves the same small amount of blood through narrower pipes. The organs get less, and the burn wound gets least of all, because it sits at the end of vessels that are already damaged.
 
-warn: The guideline could not recommend for or against pressors during burn shock, because the studies are too few and too small ([burnaba24]). What is not in doubt is the order: fill first, and add a pressor only when a filled patient still has no pressure.
+warn: The guideline could not recommend for or against pressors during burn shock, because the studies are too few and too small [burnaba24]. What is not in doubt is the order: fill first, and add a pressor only when a filled patient still has no pressure.
 
 ## Too much water | heart/waterleaves/9=Too much water
 The opposite mistake has its own name in burn centers: <b>fluid creep</b>. Since the formulas were written, patients have received more and more, and what runs in has to go somewhere. It goes into every tissue of the body, including the ones inside a closed space.
 
-find: The belly | Tight, and the pressure through the bladder rises past 20 mmHg. | The swollen gut and the fluid around it press on the veins, the kidneys and the diaphragm ([burnbelly25]).
-find: A limb in a ring of burned skin | Fingers cold and numb, the pulse on ultrasound gone. | The burned skin is stiff and cannot stretch, so the swelling underneath squeezes the vessels. The eschar is cut open along the limb ([burneschar26]).
+find: The belly | Tight, and the pressure through the bladder rises past 20 mmHg. | The swollen gut and the fluid around it press on the veins, the kidneys and the diaphragm [burnbelly25].
+find: A limb in a ring of burned skin | Fingers cold and numb, the pulse on ultrasound gone. | The burned skin is stiff and cannot stretch, so the swelling underneath squeezes the vessels. The eschar is cut open along the limb [burneschar26].
 find: The chest | The chest hardly rises, and the ventilator needs ever higher pressures. | A burn that goes around the chest does the same thing to breathing, and is relieved the same way.
-find: The eyes | Tense and hard, with a pressure measured in the eyeball. | The guideline asks that this be looked for during large resuscitations ([burnaba24]), because the eye is a closed space too.
+find: The eyes | Tense and hard, with a pressure measured in the eyeball. | The guideline asks that this be looked for during large resuscitations [burnaba24], because the eye is a closed space too.
 find: The lungs | Wet, with low oxygen over the next day. | Some of it is the fluid, and some of it may be smoke injury declaring itself late.
 
 num: 250 mL for each kilogram | in 24 hours is the amount above which a large trial let its doctors change their plan for safety | For him that would be about 25 liters, far beyond the 9 liters of the plan. Nobody starts out aiming for this; it creeps up hour by hour. | burnalb26
@@ -6767,20 +6767,20 @@ num: 250 mL for each kilogram | in 24 hours is the amount above which a large tr
 Burn centers have tried many things to make this first day easier, and two of them are worth knowing about because they sound so reasonable.
 
 table: Tried | What the trial found
-row: High-dose vitamin C into the vein | 238 patients: no benefit, and more deaths at 28 days ([burnvitc26])
-row: Glutamine by the feeding tube | 1,200 patients: no shorter stay, no lower death rate ([burnglut22])
+row: High-dose vitamin C into the vein | 238 patients: no benefit, and more deaths at 28 days [burnvitc26]
+row: Glutamine by the feeding tube | 1,200 patients: no shorter stay, no lower death rate [burnglut22]
 
 Both were stopped or dropped on the strength of the numbers, not on opinion. It is a useful reminder for a bedside where something must be seen to be done: a treatment that has not been tested against nothing is not safer for being popular.
 
 ## The fire inside, after the fire | endocrine/cortisol-ex/0=Stress hormones (example)
-When the first day is over, the burn is not. The body switches to a setting that nobody else reaches: it burns far more fuel than normal, the heart rate stays up for weeks, and muscle is taken apart to build with ([burnmeta16]). Feeding through the gut starts early, with far more protein than usual, because a body that is not fed eats itself ([burnfeed13]). The picture on this page shows the daily rise and fall of cortisol in a healthy person, together with that person's own glucose and pressure, because after a burn that curve is pushed up and stays up for weeks instead of falling at night.
+When the first day is over, the burn is not. The body switches to a setting that nobody else reaches: it burns far more fuel than normal, the heart rate stays up for weeks, and muscle is taken apart to build with [burnmeta16]. Feeding through the gut starts early, with far more protein than usual, because a body that is not fed eats itself [burnfeed13]. The picture on this page shows the daily rise and fall of cortisol in a healthy person, together with that person's own glucose and pressure, because after a burn that curve is pushed up and stays up for weeks instead of falling at night.
 
 table: In the weeks that follow | Why
 row: Feeding through a tube, started early | The gut works, and food that reaches it keeps its lining alive
 row: 1.5 to 2 grams of protein for each kilogram a day | The wound and the muscles are being rebuilt at the same time
 row: A warm room | Every degree the body has to make costs fuel it needs elsewhere
-row: Removing the dead skin and grafting | It shortens the stay; whether it saves lives is still argued ([burnexc26])
-row: Propranolol in some centers | It brings the heart rate down and lowers the need for blood, without a proven effect on survival ([burnprop17])
+row: Removing the dead skin and grafting | It shortens the stay; whether it saves lives is still argued [burnexc26]
+row: Propranolol in some centers | It brings the heart rate down and lowers the need for blood, without a proven effect on survival [burnprop17]
 
 ? A 55-year-old man with a 40% burn has had 6 liters in six hours. His blood pressure is 86/50 mmHg, his central venous pressure (CVP) is 14 mmHg, his belly is tight and his urine is 8 mL an hour. What is the next step? | When more fluid is not the answer | g0@heart:normal=A healthy heart, to compare
 + Measure the pressure in his belly || A high filling pressure with a tight belly and no urine says that the problem is now the pressure around his kidneys and veins, not an empty tank. The bladder reading decides what happens next.
@@ -6839,7 +6839,7 @@ He left the operating room in good order, and for the first half hour the number
 
 What makes this different from most low pressures after heart surgery is what your hand feels. His fingers and toes are warm, and when you press a fingertip the color comes back within a second. A heart that is failing, or a chest filling with blood, gives you the opposite: cold, gray, slow skin. His body is not short of blood flow at all. The blood is running fast through pipes that have stopped holding their shape.
 
-why: The word for that state is <b>vasoplegia</b>, which means paralysed vessels. It is common after the heart and lung machine, reported in 5 to 44 out of 100 patients depending on how it is defined and who is operated on, and it carries a high risk of death, which is why the next hours matter ([vasowhy22]).
+why: The word for that state is <b>vasoplegia</b>, which means paralysed vessels. It is common after the heart and lung machine, reported in 5 to 44 out of 100 patients depending on how it is defined and who is operated on, and it carries a high risk of death, which is why the next hours matter [vasowhy22].
 
 ## His numbers | heart/openpipes/4=Warm shock at the bed
 table: Measured | In him | Usual
@@ -6904,40 +6904,40 @@ warn: A chest tube that suddenly stops draining in a patient whose pressure is f
 ## The machine, and the alarm it lights | heart/openpipes/0=Off the pump
 For 168 minutes his blood did not go through his heart and lungs but through a machine: plastic tubing, a pump and an oxygenator. Blood is built to touch the smooth lining of its own vessels and nothing else, so every meter of plastic reads to the body like a wound. White cells switch on, and the messengers they release, above all <b>interleukin-6</b>, travel everywhere in the blood.
 
-The operation itself adds to it. The chest is open for hours, the heart is stopped and started again, and while the lower body runs on a steady, non-pulsing flow the gut lining leaks a little of its own bacterial wall material into the blood. The longer the run on the machine, the stronger this answer, and the amount of nitric oxide released rises with the time on the pump ([vasowhy22]).
+The operation itself adds to it. The chest is open for hours, the heart is stopped and started again, and while the lower body runs on a steady, non-pulsing flow the gut lining leaks a little of its own bacterial wall material into the blood. The longer the run on the machine, the stronger this answer, and the amount of nitric oxide released rises with the time on the pump [vasowhy22].
 
 why: None of this is an infection. The body is running the program it uses against infection, with nothing to fight. That is why his white cell count and his temperature can look unremarkable while his vessels behave as if he had sepsis.
 
 ## An enzyme that does not stop | heart/openpipes/1=An enzyme that runs on
 A healthy vessel makes small amounts of <b>nitric oxide</b> all the time. The enzyme that makes it needs calcium, which means it works in short bursts and stops again, and those bursts keep the vessel in the middle: not clamped, not slack.
 
-Inflammation switches on a second version of the same enzyme, the inducible one, and that one needs no calcium at all. Once the cell has built it, it runs for hours and makes hundreds of times more nitric oxide than the first ([vasowhy22]). The vessel wall is now flooded with a signal whose whole meaning is let go.
+Inflammation switches on a second version of the same enzyme, the inducible one, and that one needs no calcium at all. Once the cell has built it, it runs for hours and makes hundreds of times more nitric oxide than the first [vasowhy22]. The vessel wall is now flooded with a signal whose whole meaning is let go.
 
 tip: Nitric oxide itself is useful, which is why the body keeps it. The same molecule, in the doses a nurse gives as nitroglycerin, is what opens the arteries of a patient with water in the lungs. The difference here is that nobody can turn the tap off.
 
 ## The ring lets go | heart/openpipes/2=The ring lets go
 Around every small artery lies a ring of smooth muscle, and it holds the vessel narrow all day long. To squeeze, that muscle needs calcium inside the cell, and the amount of calcium inside decides how tight the ring sits.
 
-Nitric oxide reaches the muscle cell and makes a messenger called <b>cGMP</b>. That messenger opens potassium gates in the cell wall, potassium leaves, and the inside of the cell becomes more negative. A more negative cell closes its own calcium gates, the calcium inside falls, and the ring goes slack. The same potassium gates are held open by low oxygen, by acid blood and by the very lack of vasopressin that is coming next, so several paths end at the same open gate ([vasowhy22]).
+Nitric oxide reaches the muscle cell and makes a messenger called <b>cGMP</b>. That messenger opens potassium gates in the cell wall, potassium leaves, and the inside of the cell becomes more negative. A more negative cell closes its own calcium gates, the calcium inside falls, and the ring goes slack. The same potassium gates are held open by low oxygen, by acid blood and by the very lack of vasopressin that is coming next, so several paths end at the same open gate [vasowhy22].
 
 warn: This is the reason a strong squeeze of the heart does not save him. Pressure is flow times resistance. His flow is already high, at 6.7 liters a minute, and the resistance has fallen to a third of normal, so the pressure has nowhere to come from.
 
 ## Why each dose works a little less | heart/openpipes/3=Two more reasons
 Two more things are happening at the same time, and both of them take the strength out of the medicine that is already running.
 
-The body's own store of <b>vasopressin</b>, a hormone kept in the back of the pituitary gland, is poured out in the first minutes of any collapse and then runs out. A low vasopressin level leaves the potassium gates open and takes away one of the two systems that still tighten vessels when the adrenaline system fails ([vasowhy22]).
+The body's own store of <b>vasopressin</b>, a hormone kept in the back of the pituitary gland, is poured out in the first minutes of any collapse and then runs out. A low vasopressin level leaves the potassium gates open and takes away one of the two systems that still tighten vessels when the adrenaline system fails [vasowhy22].
 
-The adrenaline receptors themselves go deaf. Hours of high catecholamine levels, his own and the ones in the drip, make the cell build fewer of these receptors and put a chemical tag on the ones it has, so the message arrives and is not heard ([vasowhy22]). That is exactly what the chart shows: the dose tripled while the pressure fell.
+The adrenaline receptors themselves go deaf. Hours of high catecholamine levels, his own and the ones in the drip, make the cell build fewer of these receptors and put a chemical tag on the ones it has, so the message arrives and is not heard [vasowhy22]. That is exactly what the chart shows: the dose tripled while the pressure fell.
 
 ## The tablet on the morning of the operation | x:mol/ace-3=The enzyme lisinopril blocks
 He takes lisinopril for his blood pressure, and he swallowed it with a sip of water on the morning of surgery, which is the one thing in his history that can be changed for the next patient. Lisinopril blocks the enzyme that makes <b>angiotensin II</b>, the strongest natural tightener of vessels that the body has. On an ordinary day that is the point of the tablet. Today it means that of the three systems which could still hold his vessels shut, one was switched off before the first cut.
 
 table: What raises the risk | Why it matters here
-row: An ACE inhibitor or an ARB taken close to surgery | One of the three tightening systems is blocked from the start ([vasoalgo26])
-row: A long run on the heart and lung machine | His was 168 minutes, and the inflammation grows with the minutes ([vasowhy22])
-row: A weak pump before the operation | His ejection fraction is 38%, and with a weak ventricle and a long run it has been reported in up to 74 of 100 patients ([vasowhy22])
-row: Previous heart surgery, many transfusions | Both add to the same inflammatory answer ([vasoalgo26])
-row: Medicines for the pressure already running before surgery | The receptors are worn down before the operation begins ([vasowhy22])
+row: An ACE inhibitor or an ARB taken close to surgery | One of the three tightening systems is blocked from the start [vasoalgo26]
+row: A long run on the heart and lung machine | His was 168 minutes, and the inflammation grows with the minutes [vasowhy22]
+row: A weak pump before the operation | His ejection fraction is 38%, and with a weak ventricle and a long run it has been reported in up to 74 of 100 patients [vasowhy22]
+row: Previous heart surgery, many transfusions | Both add to the same inflammatory answer [vasoalgo26]
+row: Medicines for the pressure already running before surgery | The receptors are worn down before the operation begins [vasowhy22]
 
 tip: For the next patient the useful sentence is short: hold the ACE inhibitor or the ARB on the morning of heart surgery, usually from the day before. It does not treat anything tonight, and it is the cheapest prevention on the list.
 
@@ -7000,7 +7000,7 @@ trap: Treating the monitor. Every item on this list can be pushed above a mean a
 # Raising the tone
 
 ## Norepinephrine, and why it is still first | heart/openpipes/6=The first medicine
-Norepinephrine is the first medicine in every pathway for this, and it stays first even here, where the receptors it speaks to have gone half deaf. It works on the alpha-1 receptor of the vessel wall, which orders the muscle ring to tighten, and it has a mild effect on the heart as well, so the output does not fall while the pressure rises. The US label gives a usual starting range of 8 to 12 micrograms a minute, and then the dose is set by the pressure and nothing else ([vasonorlab26]).
+Norepinephrine is the first medicine in every pathway for this, and it stays first even here, where the receptors it speaks to have gone half deaf. It works on the alpha-1 receptor of the vessel wall, which orders the muscle ring to tighten, and it has a mild effect on the heart as well, so the output does not fall while the pressure rises. The US label gives a usual starting range of 8 to 12 micrograms a minute, and then the dose is set by the pressure and nothing else [vasonorlab26].
 
 He is already at 0.3 micrograms for each kilogram a minute, which is about 24 micrograms a minute, and at that dose two things begin to matter. The first is that every extra step buys less than the one before. The second is that high doses close the small vessels of the fingers, the gut and the kidneys, so the number on the monitor improves while those beds do not.
 
@@ -7014,7 +7014,7 @@ Two facts make it fit this patient in particular. His own store of the hormone i
 num: 32 against 49 of 100 | died or had a severe complication within 30 days, with vasopressin and with norepinephrine as the first medicine | 300 patients with vasoplegic shock after heart surgery, decided by chance. Atrial fibrillation was also less common, 64 against 82 of 100, and injuries to fingers or gut were no more common | vancs17
 num: no clear difference in deaths | between these second-line medicines and the usual care, after heart surgery | 51 trials with 5,715 patients in all. In septic shock the same analysis found fewer deaths, in heart surgery the numbers were too small to tell | vasononad24
 
-The usual dose is 0.03 units a minute, fixed, not titrated, added to the norepinephrine rather than replacing it ([vasolab26]). Within twenty minutes his pressure reads 94/52 mmHg, a mean arterial pressure (MAP) of 66 mmHg, while the resistance of his arteries rises from 560 to 790 and his cardiac index (CI) settles at 3.1, an output of 6.1 liters a minute, because a tighter vessel is also a heavier load to push against.
+The usual dose is 0.03 units a minute, fixed, not titrated, added to the norepinephrine rather than replacing it [vasolab26]. Within twenty minutes his pressure reads 94/52 mmHg, a mean arterial pressure (MAP) of 66 mmHg, while the resistance of his arteries rises from 560 to 790 and his cardiac index (CI) settles at 3.1, an output of 6.1 liters a minute, because a tighter vessel is also a heavier load to push against.
 
 ## What a fluid bolus can still do | g9p=A small bolus, measured
 Fluid is not wrong here, it is simply nearly finished. A bolus is worth giving only while the stroke volume still answers it, and the honest way to find out is to give a small amount and measure, rather than to give a liter and hope.
@@ -7036,11 +7036,11 @@ Before reaching for the rare medicines, check the three conditions that make eve
 
 table: What to check | His value | Why it matters
 row: Ionized calcium | 4.4 mg/dL, just under the usual 4.5 to 5.3 | Calcium is the signal the muscle ring needs. The citrate in stored blood binds it, so it falls after transfusions
-row: pH | 7.33 | Acid blood holds the potassium gates open and blunts the answer to every vasopressor ([vasowhy22])
+row: pH | 7.33 | Acid blood holds the potassium gates open and blunts the answer to every vasopressor [vasowhy22]
 row: Temperature | Rewarmed to 36.5 °C (97.7 °F) after the machine | A cold patient shivers, uses oxygen and answers medicines less well
 row: Depth of sedation | Deep while he is ventilated | Sedatives lower the pressure themselves, so a patient kept deeper than he needs is being given an avoidable problem
 
-err: To raise the norepinephrine past 0.5 micrograms for each kilogram a minute before adding anything else | The receptor is already deaf, so the extra dose mostly reaches the fingers, the gut and the kidneys | Add vasopressin 0.03 units a minute early, which is what the pathway advises ([vasoalgo26])
+err: To raise the norepinephrine past 0.5 micrograms for each kilogram a minute before adding anything else | The receptor is already deaf, so the extra dose mostly reaches the fingers, the gut and the kidneys | Add vasopressin 0.03 units a minute early, which is what the pathway advises [vasoalgo26]
 err: To chase a mean arterial pressure (MAP) of 80 mmHg because the surgeon mentioned the grafts | Every side effect of these medicines grows with the dose, and a graft needs flow rather than a high number | Agree on one goal, usually 65 mmHg, and write it where the night staff can see it
 err: To give fluid until the filling pressures are high | A full vein does not tighten a slack artery, and the extra water ends in the gut wall and the lungs | Stop when two small boluses have changed nothing
 
@@ -7059,15 +7059,15 @@ err: To give fluid until the filling pressures are high | A full vein does not t
 # Still too low
 
 ## Methylene blue, and what it actually does | heart/openpipes/8=The messenger blocked
-If the pressure is still too low on norepinephrine and vasopressin, the next medicines do not push harder on a receptor. They go after the chemistry that is holding the vessel open. <b>Methylene blue</b> is a dye, used for a hundred years as the antidote for methemoglobinemia, and it blocks the enzyme that makes cGMP, the messenger that nitric oxide uses to relax the vessel. It also mops up nitric oxide itself and slows the enzyme that makes it ([vasowhy22]).
+If the pressure is still too low on norepinephrine and vasopressin, the next medicines do not push harder on a receptor. They go after the chemistry that is holding the vessel open. <b>Methylene blue</b> is a dye, used for a hundred years as the antidote for methemoglobinemia, and it blocks the enzyme that makes cGMP, the messenger that nitric oxide uses to relax the vessel. It also mops up nitric oxide itself and slows the enzyme that makes it [vasowhy22].
 
 num: 8.4 mmHg higher | mean arterial pressure (MAP) after methylene blue than without it, and 95 units higher resistance, with no change in cardiac output | 11 randomized trials in critically ill and operated patients. Fewer of them died, 0.60 times the risk, and they left intensive care about a day sooner, in studies that were small | vasoblue24
 
 The usual dose is 1.5 to 2 mg for each kilogram over 20 minutes or more, which is about 120 mg for him, and the pressure answers within that half hour. Three warnings travel with it, and his chart answers two of them before the question is asked.
 
-warn: The label forbids it in people who lack the enzyme glucose-6-phosphate dehydrogenase (G6PD), because their red cells burst, and it carries a boxed warning about serotonin syndrome together with SSRI or SNRI antidepressants, monoamine oxidase inhibitors and opioid-type medicines ([vasobluelab26]). His chart says no such antidepressant and no known G6PD deficiency, which is why this step is open for him.
+warn: The label forbids it in people who lack the enzyme glucose-6-phosphate dehydrogenase (G6PD), because their red cells burst, and it carries a boxed warning about serotonin syndrome together with SSRI or SNRI antidepressants, monoamine oxidase inhibitors and opioid-type medicines [vasobluelab26]. His chart says no such antidepressant and no known G6PD deficiency, which is why this step is open for him.
 
-watch: The dye makes the pulse oximeter read falsely low for a while, so the 91% on the screen after the infusion is the color of his blood and not the oxygen in it. The label says plainly to use another method than the oximeter to judge oxygen while it acts ([vasobluelab26]). A blood gas settles it in two minutes, and nobody should raise his oxygen or his ventilator settings on that number alone.
+watch: The dye makes the pulse oximeter read falsely low for a while, so the 91% on the screen after the infusion is the color of his blood and not the oxygen in it. The label says plainly to use another method than the oximeter to judge oxygen while it acts [vasobluelab26]. A blood gas settles it in two minutes, and nobody should raise his oxygen or his ventilator settings on that number alone.
 
 ## An hour after the methylene blue | g10p=After the dye
 table: Measured | Before | After
@@ -7085,12 +7085,12 @@ Every line in that table is the same event seen from a different angle. The vess
 Two more options exist, and the honest summary is that each of them raises the pressure and that none of them has been shown to save lives in this operation.
 
 table: Medicine | What it does | What is known
-row: Angiotensin II | Replaces the hormone that the ACE inhibitor blocked and that the lungs make less of after bypass | In 321 patients with vasodilatory shock of any cause it lifted the pressure in 70 of 100 against 23 of 100 on placebo, without fewer deaths ([vasoathos17])
-row: Angiotensin II after heart surgery | The same medicine in exactly this situation | 30 patients in one hospital: mean arterial pressure (MAP) up from 61 to 70 mmHg within three hours, norepinephrine halved, and 5 of 30 had a clot in a vein or an artery ([vasoangcs24])
-row: Hydroxocobalamin | A form of vitamin B12, in the dose used for cyanide poisoning, which binds nitric oxide and hydrogen sulfide | 229 matched pairs after heart surgery: the vasopressor dose fell by about 14 in 100 over the first day and not beyond it, with no difference in complications ([vasohydro25])
-row: Steroids | Calm the inflammation behind the whole picture | Part of the pathway as an adjunct in refractory cases, with weak evidence ([vasoalgo26])
+row: Angiotensin II | Replaces the hormone that the ACE inhibitor blocked and that the lungs make less of after bypass | In 321 patients with vasodilatory shock of any cause it lifted the pressure in 70 of 100 against 23 of 100 on placebo, without fewer deaths [vasoathos17]
+row: Angiotensin II after heart surgery | The same medicine in exactly this situation | 30 patients in one hospital: mean arterial pressure (MAP) up from 61 to 70 mmHg within three hours, norepinephrine halved, and 5 of 30 had a clot in a vein or an artery [vasoangcs24]
+row: Hydroxocobalamin | A form of vitamin B12, in the dose used for cyanide poisoning, which binds nitric oxide and hydrogen sulfide | 229 matched pairs after heart surgery: the vasopressor dose fell by about 14 in 100 over the first day and not beyond it, with no difference in complications [vasohydro25]
+row: Steroids | Calm the inflammation behind the whole picture | Part of the pathway as an adjunct in refractory cases, with weak evidence [vasoalgo26]
 
-why: It is worth saying out loud why the evidence stays thin. These patients are uncommon in any single hospital, the definitions differ from study to study, and the medicines are reached for when everything else has failed, which is the hardest setting in which to show a benefit. A meta-analysis of 51 trials found fewer deaths with these medicines in septic shock but could not show it after heart surgery ([vasononad24]).
+why: It is worth saying out loud why the evidence stays thin. These patients are uncommon in any single hospital, the definitions differ from study to study, and the medicines are reached for when everything else has failed, which is the hardest setting in which to show a benefit. A meta-analysis of 51 trials found fewer deaths with these medicines in septic shock but could not show it after heart surgery [vasononad24].
 
 tip: Hydroxocobalamin turns skin and urine deep red for days, which confuses color-based laboratory tests and sets off the blood leak alarm on a dialysis machine. Tell the laboratory and the dialysis team before it is given, not afterwards.
 
@@ -7149,7 +7149,7 @@ Two neighbors are worth a look while this is fresh. <a href="/institution/case.h
 ## The year before the jet bridge | heart/narrowlungroads/0=Narrow lung roads
 Nothing about her illness began this week. For a year the stairs to the aircraft door have been getting longer, and she has explained it to herself in the way most people do: a bad night, too little sport, too many shifts. Then she fainted on the bridge to the airplane, and fainting is the line between a chronic illness and an emergency, because it means that for a few seconds her brain received too little blood.
 
-Two things in her history point at the same place. She has had <b>systemic sclerosis</b> for ten years, a disease that makes the skin and the small vessels stiff, and the same stiffening can reach the small arteries of the lungs. In her twenties she took appetite suppressants, and in a study of 95 patients with a high lung artery pressure, taking such medicines for more than three months carried 23 times the odds of having it ([phdiet96]). A high pressure was already found in her lungs two years ago, and she did not come back.
+Two things in her history point at the same place. She has had <b>systemic sclerosis</b> for ten years, a disease that makes the skin and the small vessels stiff, and the same stiffening can reach the small arteries of the lungs. In her twenties she took appetite suppressants, and in a study of 95 patients with a high lung artery pressure, taking such medicines for more than three months carried 23 times the odds of having it [phdiet96]. A high pressure was already found in her lungs two years ago, and she did not come back.
 
 warn: Fainting in this illness is not a faint of the nervous kind. It says that the heart could not raise its output for a few seconds, which is the picture of a chamber that is already working at its ceiling.
 
@@ -7166,8 +7166,8 @@ row: Oxygen left in the returning blood (SvO2) | 52% | 65 to 75%
 
 The two pressures in the middle are the whole illness in two lines. The lung artery carries a mean of 50 mmHg, three and a half times what it should, while the pressure in the left atrium behind it, measured as the occlusion pressure, is a normal 10. The problem therefore lies between those two points, in the small arteries of her lungs, and not in a left heart that dams the blood back.
 
-sum: The mean pulmonary artery pressure in her | (78 + 2 × 36) ÷ 3 = 50 mmHg | Above a mean of 20 mmHg counts as pulmonary hypertension ([phguide22])
-sum: Her pulmonary vascular resistance (PVR) | (50 − 10) ÷ 3.2 = 12.5 Wood units | The pressure the lungs add, divided by the flow through them. Above 2 Wood units is abnormal ([phguide22])
+sum: The mean pulmonary artery pressure in her | (78 + 2 × 36) ÷ 3 = 50 mmHg | Above a mean of 20 mmHg counts as pulmonary hypertension [phguide22]
+sum: Her pulmonary vascular resistance (PVR) | (50 − 10) ÷ 3.2 = 12.5 Wood units | The pressure the lungs add, divided by the flow through them. Above 2 Wood units is abnormal [phguide22]
 sum: Blood with each beat | 3,200 mL ÷ 108 beats = 30 mL | Less than half a usual beat, which is why her pressure is low although her arteries are tight
 
 ## What you find | g0=At the bedside;g6=Her heart, 3D
@@ -7185,7 +7185,7 @@ table: What is measured | What it means | In her
 row: Mean lung artery pressure above 20 mmHg | Pulmonary hypertension of some kind | 50 mmHg
 row: Occlusion pressure 15 mmHg or less | The left heart is not damming the blood back | 10 mmHg
 row: Pulmonary vascular resistance above 2 Wood units | The small lung arteries themselves are narrowed | 12.5 Wood units
-row: All three together | Pre-capillary pulmonary hypertension, the group her treatment follows ([phguide22]) | Yes
+row: All three together | Pre-capillary pulmonary hypertension, the group her treatment follows [phguide22] | Yes
 
 why: If the occlusion pressure had been 25 mmHg, the pressure would have been coming from a stiff or failing left heart, and medicines that open the lung arteries would have pushed even more blood into a left side that cannot take it. That is the reason the number matters more than it looks.
 
@@ -7234,14 +7234,14 @@ row: Belly and legs | Water is pressed into the tissues | Water in the belly, sw
 row: Kidneys | Filter against a high back pressure | Creatinine 1.3 mg/dL
 row: Body water and salt | Hormones hold water, which dilutes the salt | Sodium 131 mEq/L
 
-A sodium of 131 mEq/L is worth pausing over, because it is not a salt problem at all. A body that senses too little forward flow holds water through vasopressin, and water without salt lowers the measured sodium. In this illness a low sodium marks patients who do worse ([phrvf16]).
+A sodium of 131 mEq/L is worth pausing over, because it is not a salt problem at all. A body that senses too little forward flow holds water through vasopressin, and water without salt lowers the measured sodium. In this illness a low sodium marks patients who do worse [phrvf16].
 
 ## The spiral that kills | heart/narrowlungroads/6=The spiral
 The right ventricle is supplied by the right coronary artery, and that artery runs from the aorta. So the pressure that feeds the failing chamber comes from the very output that the failing chamber produces.
 
 Follow one turn of that circle. The output falls, so the pressure in the aorta falls, so the right coronary artery delivers less, so the muscle of the right ventricle weakens, so the output falls further. In a healthy heart the right ventricle is supplied throughout the whole beat, but once its own pressure is high, supply happens only between beats, which is exactly when a fast heart rate leaves the least time.
 
-warn: This is why a low blood pressure in this illness is treated before almost anything else, and why medicines that widen the arteries of the body are dangerous here. The body's pressure is the supply line of the chamber that is failing ([phrvf16]).
+warn: This is why a low blood pressure in this illness is treated before almost anything else, and why medicines that widen the arteries of the body are dangerous here. The body's pressure is the supply line of the chamber that is failing [phrvf16].
 
 >> From the narrowed lung arteries to the swollen liver | The order of events | g2@heart:normal=A healthy heart, to compare
 
@@ -7269,9 +7269,9 @@ row: 3. Because of lung disease or low oxygen | Long-standing lung disease destr
 row: 4. Because of old clots | Clots that never dissolved block the arteries | A scan showing parts of lung with no blood flow, and surgery can cure it
 row: 5. Unclear or mixed causes | Several mechanisms together | A rare mixture, named when the others do not fit
 
-Her measurement puts her in group 1, and her own disease explains why: in systemic sclerosis the same process that stiffens the skin narrows the small lung arteries, which is why guidelines ask for a check of the lung pressure every year in these patients ([phscler24]).
+Her measurement puts her in group 1, and her own disease explains why: in systemic sclerosis the same process that stiffens the skin narrows the small lung arteries, which is why guidelines ask for a check of the lung pressure every year in these patients [phscler24].
 
-tip: Group 4 is the one never to miss, because it is the only one that an operation can cure. Everybody with an unexplained high lung pressure gets a scan that shows the blood flow of the lungs, not only a CT of the arteries ([phguide22]).
+tip: Group 4 is the one never to miss, because it is the only one that an operation can cure. Everybody with an unexplained high lung pressure gets a scan that shows the blood flow of the lungs, not only a CT of the arteries [phguide22].
 
 @alike Breathless, blue and swollen: what else could it be? | g5=Her heart, 3D
 dx: ! A large clot in the lungs | Breathlessness over hours or days, chest pain, a leg that is swollen, a normal heart on an older echo | The same strain on the same chamber, but new. Treatment is to dissolve or remove the clot, and hours count.
@@ -7288,10 +7288,10 @@ The catheter gives the pressures, and the rest of her tests say how far the illn
 
 table: Test | In her | What it means
 row: EKG | Right axis, tall early beats, a peaked P wave | The right ventricle and the right atrium are both thickened. An EKG that looks like this in a breathless patient is a reason to look at the right heart
-row: Echo, tricuspid ring movement (TAPSE) | 12 mm | Below 17 mm shows a right ventricle that is no longer keeping up ([phguide22])
+row: Echo, tricuspid ring movement (TAPSE) | 12 mm | Below 17 mm shows a right ventricle that is no longer keeping up [phguide22]
 row: Echo, shape of the septum | D-shaped in both phases of the beat | The right ventricle is loaded in both filling and emptying
 row: Echo, fluid around the heart | A small rim | In this illness a small effusion is a bad sign, because it comes from the high pressure in the veins of the heart itself
-row: NT-proBNP | 4,800 pg/mL | Above 1,100 pg/mL places a patient in the highest risk group ([phrisk22])
+row: NT-proBNP | 4,800 pg/mL | Above 1,100 pg/mL places a patient in the highest risk group [phrisk22]
 
 why: NT-proBNP is released by heart muscle that is being stretched. It does not say which chamber is stretched, which is why it is read together with the echo, but its height follows the load closely enough to guide treatment over months.
 
@@ -7319,12 +7319,12 @@ row: High pressure in the ventilator | Over-inflated air sacs squeeze the vessel
 row: Pain, fear, a full bladder | They raise the body's own adrenaline and the lung pressure with it | Treat them, and do it early
 row: Cold | Cold tightens vessels everywhere, including these | Keep her warm
 
-why: The one good thing about this list is that all of it can be changed. A patient in this state often improves by several points of pressure from oxygen, painkillers and a calmer ventilator before any special medicine is given ([phrvf16]).
+why: The one good thing about this list is that all of it can be changed. A patient in this state often improves by several points of pressure from oxygen, painkillers and a calmer ventilator before any special medicine is given [phrvf16].
 
 ## The most dangerous minute | g1=Her heart, 3D
 If she needs a breathing tube, the minute of putting it in is the most dangerous minute of her admission, and it is worth knowing why before anyone reaches for the medicines.
 
-Three things happen at once. The sedative lowers the blood pressure, which is the supply line of her right ventricle. The moment of apnea before the tube raises the carbon dioxide and tightens the lung arteries. And the first breaths from the machine raise the pressure inside the chest, which reduces the blood coming back. In reviews of operations in patients with a high lung pressure, death after non-urgent surgery runs between 2 and 18 in 100 and rises to between 15 and 50 in 100 for emergency operations, nearly always from the right ventricle giving way ([phsurg21]).
+Three things happen at once. The sedative lowers the blood pressure, which is the supply line of her right ventricle. The moment of apnea before the tube raises the carbon dioxide and tightens the lung arteries. And the first breaths from the machine raise the pressure inside the chest, which reduces the blood coming back. In reviews of operations in patients with a high lung pressure, death after non-urgent surgery runs between 2 and 18 in 100 and rises to between 15 and 50 in 100 for emergency operations, nearly always from the right ventricle giving way [phsurg21].
 
 warn: If intubation cannot be avoided, the pressure is raised first and kept up throughout, the sedative is chosen and dosed for a patient who cannot tolerate a fall, and somebody stands ready with a vasopressor in hand rather than in the cupboard.
 
@@ -7344,13 +7344,13 @@ row: Pulmonary vascular resistance (PVR) | 12.5 Wood units | about 6.4 Wood unit
 
 Read the first and last rows together. Her body pressure rose because the norepinephrine tightened the arteries of the body, and her lung resistance fell by half because the gas opened the arteries of the lungs. Those are opposite effects in two different circulations, and that combination is the point of the treatment.
 
-warn: The gas is never stopped abruptly. The label itself warns about it, because the lung vessels rebound shut and the pressure can shoot above where it started ([phnolab26]). It is reduced in steps, with another medicine already running.
+warn: The gas is never stopped abruptly. The label itself warns about it, because the lung vessels rebound shut and the pressure can shoot above where it started [phnolab26]. It is reduced in steps, with another medicine already running.
 
 ## Holding her blood pressure up | g8p=The treatment step
 It feels strange to give a medicine that tightens arteries to a woman whose lung arteries are already too tight. The reason is the supply line from the last chapter: her right ventricle is fed by the right coronary artery, which fills from the aorta, so a body pressure that is too low starves the very chamber that is failing.
 
 err: To start a medicine that widens the arteries of the body because the blood pressure is 90/60 | It lowers the pressure that supplies her right ventricle through its own coronary artery, and the spiral turns one step faster | Raise the pressure first, with norepinephrine, and open the lungs separately with the gas
-err: To give a liter of fluid for the low pressure | Her central venous pressure is already 18 mmHg. More volume pushes the shared wall into the left ventricle and swells the liver | Usually the opposite: careful removal of water once the pressure is safe ([phrvf16])
+err: To give a liter of fluid for the low pressure | Her central venous pressure is already 18 mmHg. More volume pushes the shared wall into the left ventricle and swells the liver | Usually the opposite: careful removal of water once the pressure is safe [phrvf16]
 err: To let the oxygen saturation sit at 88% because "she lives at 88%" | Low oxygen is itself one of the strongest tighteners of lung vessels, so it feeds the illness | Give oxygen and aim above 90%, while looking for what has changed
 err: To treat the fast heart rate of 108 with a beta blocker | Her output depends on rate, and slowing it removes one of the few things holding her circulation up | Treat the cause, and only treat a true fast abnormal rhythm, in a monitored place
 
@@ -7392,16 +7392,16 @@ row: Intermediate low | 300 to 649 pg/mL | 320 to 440 m | 98% and 79%
 row: Intermediate high | 650 to 1,100 pg/mL | 165 to 319 m | 91% and 50%
 row: High | above 1,100 pg/mL | under 165 m | 78% and 28%
 
-Her NT-proBNP of 4,800 pg/mL, her fainting and her inability to finish a shift put her in the high group, where about 1 in 5 patients dies within a year ([phrisk22]). That is the reason her plan will not begin with a single tablet: patients in this group are started on a prostacyclin through a line in addition to tablets, and a transplant center is asked to see her early ([phguide22]).
+Her NT-proBNP of 4,800 pg/mL, her fainting and her inability to finish a shift put her in the high group, where about 1 in 5 patients dies within a year [phrisk22]. That is the reason her plan will not begin with a single tablet: patients in this group are started on a prostacyclin through a line in addition to tablets, and a transplant center is asked to see her early [phguide22].
 
 tip: The same three numbers are repeated at every visit, because moving from one group to the next is what treatment is judged on. A patient who arrives high and is intermediate low six months later has a different future, and the medicines are adjusted until that move happens.
 
 ## Her own disease, and why it was missed | g10=Her heart, 3D
 Systemic sclerosis makes this illness more likely and more dangerous, and it also makes it easy to miss, because breathlessness in such a patient is usually put down to the lungs themselves or to being unfit.
 
-For that reason patients with this disease are checked for a high lung pressure every year with an echo and simple tests, and scores such as DETECT exist to decide who needs a catheter ([phscler24], [phscreen20]). Two years ago her high pressure was found and she did not return. The lesson in her chart is not about a medicine: it is that a diagnosis made and not followed up is worth very little.
+For that reason patients with this disease are checked for a high lung pressure every year with an echo and simple tests, and scores such as DETECT exist to decide who needs a catheter [phscler24] [phscreen20]. Two years ago her high pressure was found and she did not return. The lesson in her chart is not about a medicine: it is that a diagnosis made and not followed up is worth very little.
 
-warn: Pregnancy in this illness carries a very high risk of death and is advised against, and effective contraception is part of the first conversation. Some of the tablets used also harm an unborn child ([phguide22]).
+warn: Pregnancy in this illness carries a very high risk of death and is advised against, and effective contraception is part of the first conversation. Some of the tablets used also harm an unborn child [phguide22].
 
 ? A 36-year-old woman with systemic sclerosis walks 300 m in six minutes and has an NT-proBNP of 900 pg/mL on two tablets. Where does she stand? | Reading the risk table | g0@heart:normal=A healthy heart, to compare
 + In the intermediate high group || Both numbers sit in that band, and this is the group where treatment is usually stepped up rather than left alone.
@@ -7464,12 +7464,12 @@ warn: A patient on a prostacyclin pump who arrives unwell is a medicine emergenc
 How fast the trouble arrives depends on which prostacyclin the patient uses, and there is a wide range.
 
 table: Medicine | How it is given | How fast it leaves
-row: Epoprostenol | Into a vein, through a permanent line | A half-life of no more than six minutes, so minutes without it are dangerous ([epolab26])
-row: Treprostinil | Under the skin or into a vein, by pump | A terminal half-life of about four hours after a dose under the skin ([trepolab26])
+row: Epoprostenol | Into a vein, through a permanent line | A half-life of no more than six minutes, so minutes without it are dangerous [epolab26]
+row: Treprostinil | Under the skin or into a vein, by pump | A terminal half-life of about four hours after a dose under the skin [trepolab26]
 row: Inhaled treprostinil | Breathed in, four times a day | Short, and not a replacement for the pump in a crisis
 row: Selexipag | Tablets twice a day | Hours, and tablets cannot be given to somebody who is vomiting or collapsing
 
-Her medicine is the slower of the two, which is the only lucky part of the night: five hours without it gives a deterioration over hours rather than a collapse in minutes. The label says that a Remodulin infusion restarted within a few hours after an interruption can be restarted at the same rate, and that abrupt stopping is to be avoided altogether ([trepolab26]).
+Her medicine is the slower of the two, which is the only lucky part of the night: five hours without it gives a deterioration over hours rather than a collapse in minutes. The label says that a Remodulin infusion restarted within a few hours after an interruption can be restarted at the same rate, and that abrupt stopping is to be avoided altogether [trepolab26].
 
 tip: The same sentence runs through every prostacyclin label, and it is worth saying out loud on the ward: never flush such a line. The flush delivers hours of drug in one second, and the blood pressure falls through the floor.
 
@@ -7485,7 +7485,7 @@ The picture beside this page shows sildenafil, the short-acting member of the sa
 
 Only one of the three is an infusion, and that is exactly the one that stopped. The tablets she took the evening before are still working, which is part of why she reached the hospital at all rather than arresting at home.
 
-why: Her disease runs in the family: a change in the <b>BMPR2</b> gene, the commonest inherited cause, and an aunt who died of the same illness. The change makes the disease far more likely rather than certain, and it is found more often in affected women than in affected men ([bmprjp18]). It is the reason she was diagnosed at 33 instead of in her sixties, and the reason her brother was offered a test of his own.
+why: Her disease runs in the family: a change in the <b>BMPR2</b> gene, the commonest inherited cause, and an aunt who died of the same illness. The change makes the disease far more likely rather than certain, and it is found more often in affected women than in affected men [bmprjp18]. It is the reason she was diagnosed at 33 instead of in her sixties, and the reason her brother was offered a test of his own.
 
 ## Her numbers | heart/linecameapart/2=The lung vessels clamp
 table: Measured | In her | Usual
@@ -7500,7 +7500,7 @@ row: Oxygen in the returning blood (SvO2) | 38% | 65 to 75%
 
 Two of those lines do not belong together in any other illness. The pressure in her lung artery is higher than the pressure in her aorta: a mean of 64 mmHg in the lungs against a mean arterial pressure (MAP) of 58 mmHg in the body. The chamber built for a gentle job is now working against more pressure than the one built for the whole body.
 
-sum: Her pulmonary vascular resistance (PVR) | (64 − 9) ÷ 2.2 = 25 Wood units | The pressure the lungs add, divided by the flow. Above 2 is abnormal, and 25 is among the highest numbers you will ever read ([phguide22])
+sum: Her pulmonary vascular resistance (PVR) | (64 − 9) ÷ 2.2 = 25 Wood units | The pressure the lungs add, divided by the flow. Above 2 is abnormal, and 25 is among the highest numbers you will ever read [phguide22]
 sum: Blood with each beat | 2,200 mL ÷ 124 beats = 18 mL | A healthy beat is 60 to 100 mL. She is moving the contents of a shot glass
 sum: Oxygen taken out of each liter of blood | 100% − 38% of the oxygen returns unused | When the flow is this low the tissues strip almost everything out of it, which is why a returning value of 38% is an alarm in itself
 
@@ -7543,7 +7543,7 @@ The right ventricle is fed by the right coronary artery, which comes off the aor
 
 Look at her two numbers again. Her lung artery carries a mean of 64 mmHg and her aorta a mean of 58 mmHg. During the squeeze the pressure inside her right ventricle is now as high as the pressure in the artery feeding its wall, so blood can no longer enter the muscle while it is working. The chamber that is doing the hardest work of its life is being supplied only between beats, and her heart rate of 124 makes those gaps short.
 
-warn: That is the whole reason a vasopressor is given early here, and why medicines that lower the body's blood pressure are dangerous. Raising the aortic pressure is not cosmetic: it reopens the supply line of the failing muscle ([phrvf16]).
+warn: That is the whole reason a vasopressor is given early here, and why medicines that lower the body's blood pressure are dangerous. Raising the aortic pressure is not cosmetic: it reopens the supply line of the failing muscle [phrvf16].
 
 ## Why her oxygen is 84% | g2=Her heart, 3D
 Her lungs sound clear and her chest pictures show no water, and still her oxygen reads 84% on 6 liters. Three things explain it, and none of them is pneumonia.
@@ -7551,7 +7551,7 @@ Her lungs sound clear and her chest pictures show no water, and still her oxygen
 table: Reason | What happens
 row: Blood that returns almost empty of oxygen | Her tissues take so much out of a flow of 2.2 liters a minute that the blood arriving at the lungs holds only 38% of its oxygen, and lungs cannot fill what arrives that low
 row: Flow that does not match air | Whole groups of lung units get very little blood because their vessels are shut, while others take more than their share and pass blood on too fast to load it fully
-row: A hole that can open between the atria | About one adult in four has a flap between the atria that is closed only by pressure. When the right side is this high it can open, and blood crosses without passing the lungs at all. In 965 hearts examined after death the flap was still open in 27 of 100 ([pfo84])
+row: A hole that can open between the atria | About one adult in four has a flap between the atria that is closed only by pressure. When the right side is this high it can open, and blood crosses without passing the lungs at all. In 965 hearts examined after death the flap was still open in 27 of 100 [pfo84]
 
 tip: This is why the oxygen rises when the output rises, even before anything is done to her lungs. Treating the right ventricle is treating her oxygen.
 
@@ -7604,10 +7604,10 @@ trap: Calling it a chest infection because the oxygen is low and she is breathle
 ## What her tests add | g7p=What you find
 table: Test | In her | What it means
 row: EKG | Right axis, tall R wave in V1, T waves turned down from V1 to V4 | The right ventricle is thick from years of load and strained today. Those turned-down T waves are its strain pattern
-row: Echo, tricuspid ring movement (TAPSE) | 9 mm | Below 17 mm is poor, and 9 mm is a ventricle that has almost stopped moving ([phguide22])
+row: Echo, tricuspid ring movement (TAPSE) | 9 mm | Below 17 mm is poor, and 9 mm is a ventricle that has almost stopped moving [phguide22]
 row: Echo, septum | Flat, with a small left ventricle behind it | The right side is loaded in filling and in emptying, and the left side is being squeezed
 row: Chest CT | A wide lung artery, no clot | Takes away the one cause that would need a completely different treatment
-row: NT-proBNP | 11,800 pg/mL | Stretched heart muscle. Above 1,100 already marks the highest risk group ([phrisk22])
+row: NT-proBNP | 11,800 pg/mL | Stretched heart muscle. Above 1,100 already marks the highest risk group [phrisk22]
 
 tip: The pulmonary artery pulsatility index is a simple number from the same catheter: the difference between the top and bottom lung artery pressures divided by the venous pressure. Hers is (96 − 48) ÷ 22, which is 2.2. Low values mean a right ventricle that can no longer generate a pulse against its load, and they are used when deciding about mechanical support.
 
@@ -7639,10 +7639,10 @@ row: Oxygen in the returning blood (SvO2) | 38% | 50%
 
 The blood pressure rose more than the lung pressure fell, and that is the point of this step rather than a disappointment. A higher pressure in the aorta pushes blood into the right coronary artery again, so the muscle that has to generate every one of these numbers is finally being fed.
 
-why: Norepinephrine is usually chosen because it tightens the body's arteries and gives the heart a small amount of help at the same time. Vasopressin is the common second choice, because it raises the body's pressure with little effect on the lung vessels ([phrvf16]).
+why: Norepinephrine is usually chosen because it tightens the body's arteries and gives the heart a small amount of help at the same time. Vasopressin is the common second choice, because it raises the body's pressure with little effect on the lung vessels [phrvf16].
 
 ## Nitric oxide, to open the lungs | heart/linecameapart/8=The gas she breathes
-The second step acts on the other side of the circulation. Nitric oxide breathed in reaches only the vessels around air sacs that are being ventilated, opens them, and is bound by hemoglobin before it can reach the rest of the body, so it lowers the lung pressure without taking away the body pressure she has just gained. The label dose is 20 parts per million ([phnolab26]). That label is written for newborns with high lung pressure, so using the gas in an adult like her is outside it and rests on the experience of centers that treat this disease.
+The second step acts on the other side of the circulation. Nitric oxide breathed in reaches only the vessels around air sacs that are being ventilated, opens them, and is bound by hemoglobin before it can reach the rest of the body, so it lowers the lung pressure without taking away the body pressure she has just gained. The label dose is 20 parts per million [phnolab26]. That label is written for newborns with high lung pressure, so using the gas in an adult like her is outside it and rests on the experience of centers that treat this disease.
 
 table: Measured | Before the gas | With the gas
 row: Blood pressure | 96/60 mmHg | 102/62 mmHg
@@ -7670,7 +7670,7 @@ row: Lactate | 6.2 mmol/L | Falling
 num: a central venous pressure of about 8 to 12 mmHg | is the usual aim in this state, reached by removing water rather than by adding it | Higher than that and the chamber is stretched and the septum leans. Lower and the filling of a stiff right ventricle suffers | phrvf16
 
 err: To give a fluid bolus because the blood pressure is 78/48 | Her central venous pressure is 22 mmHg. More volume stretches the chamber further and pushes the septum into the left ventricle | Raise the pressure with norepinephrine, restart the drug, and take water off once the pressure holds
-err: To flush the prostacyclin line to check that it runs | The flush delivers hours of the medicine in one second, and the blood pressure collapses ([trepolab26]) | Change the site or the line, restart the pump at the same rate, and never flush it
+err: To flush the prostacyclin line to check that it runs | The flush delivers hours of the medicine in one second, and the blood pressure collapses [trepolab26] | Change the site or the line, restart the pump at the same rate, and never flush it
 err: To give a beta blocker for a heart rate of 124 | Her output depends on her rate, and her ventricle has no reserve to answer with a stronger beat | Treat the cause. Only a true abnormal fast rhythm is treated, and then by restoring sinus rhythm
 err: To use phenylephrine alone for the pressure | It tightens arteries without helping the muscle, and the reflex slowing of the heart rate costs output in a patient who needs every beat | Norepinephrine, or vasopressin added to it
 
@@ -7697,7 +7697,7 @@ row: A pump that sits across the right ventricle | Moves blood from the right at
 row: Opening a small hole between the atria | Lets blood cross to the left side, so the output rises and the oxygen falls a little | A rescue in specialist centers when the medicines have run out
 row: Listing for transplant | Replaces the lungs, and the right ventricle recovers once its load is gone | Decided by a lung transplant team, not at the bedside
 
-In a series of 31 patients with very high lung pressures who were supported on an artificial lung while they waited, 26 reached transplant and 93% of those were alive a year afterwards, which is why a machine that buys time is offered early in centers that do this work ([ecmolung13]).
+In a series of 31 patients with very high lung pressures who were supported on an artificial lung while they waited, 26 reached transplant and 93% of those were alive a year afterwards, which is why a machine that buys time is offered early in centers that do this work [ecmolung13].
 
 ## The days after | g11=Her heart, 3D
 She stayed on the drug she had before, at the rate she had before, and the questions that followed were about why the line came apart and how to make sure it cannot happen again: a different connector, a spare pump with a charged battery, a written plan for the night, and a telephone number that reaches a person rather than a message.
@@ -7734,22 +7734,811 @@ how: Say who has been called: her pulmonary hypertension center, because they ho
 
 ## The six things | g9=Her heart, 3D
 table: The point | Why it matters
-row: A pump that is off is a medicine emergency | Ask how long, and restart it before anything else. Treprostinil has a terminal half-life of about four hours; epoprostenol no more than six minutes ([trepolab26], [epolab26])
+row: A pump that is off is a medicine emergency | Ask how long, and restart it before anything else. Treprostinil has a terminal half-life of about four hours; epoprostenol no more than six minutes [trepolab26] [epolab26]
 row: Never flush such a line and never leave a gap | A flush gives hours of drug in a second, and a gap closes the lung vessels again
 row: A lung pressure above the body pressure starves the right ventricle | Her mean of 64 mmHg against a mean arterial pressure (MAP) of 58 mmHg is why the pressor goes up early
 row: Fluid makes this shock worse | A central venous pressure (CVP) of 22 mmHg means an overfull chamber leaning on the left one. Water comes off, it does not go in
-row: Nitric oxide opens the lungs and not the body | It works where there is air, and is bound before it reaches the rest of her, so the body pressure is kept ([phnolab26])
-row: Decide about a machine before the arrest | Artificial lung support bridges patients to transplant with good one-year survival when it is started in time ([ecmolung13])
+row: Nitric oxide opens the lungs and not the body | It works where there is air, and is bound before it reaches the rest of her, so the body pressure is kept [phnolab26]
+row: Decide about a machine before the arrest | Artificial lung support bridges patients to transplant with good one-year survival when it is started in time [ecmolung13]
 
 tip: Two numbers tell you quickly how a right ventricle is doing: the tricuspid ring movement on the echo, where under 17 mm is poor and hers was 9 mm, and the pulmonary artery pulsatility index from the catheter, which was 2.2 in her.
 
 ## Where to go next | g0=At the bedside
-The simulator runs this patient from the moment she arrives: [open the right heart crisis](/heart/?case=rvfcrisis) and work through the treatments in the order that suits your reasoning, or change the order and watch what it costs her.
+The simulator runs this patient from the moment she arrives: <a href="/heart/?case=rvfcrisis">open the right heart crisis</a> and work through the treatments in the order that suits your reasoning, or change the order and watch what it costs her.
 
-Two lessons sit beside this one. The case of a woman whose pulmonary arterial hypertension came on over a year, without an interruption of treatment, shows the same vessels in their slow form: [pulmonary arterial hypertension](/institution/case.html?guide=heart:pah). The case of a man whose right ventricle failed after his heart surgery shows a chamber that meets a new load without the years of thickening behind it.
+Two lessons sit beside this one. The case of a woman whose pulmonary arterial hypertension came on over a year, without an interruption of treatment, shows the same vessels in their slow form: <a href="/institution/case.html?guide=heart:pah">pulmonary arterial hypertension</a>. The case of a man whose right ventricle failed after his heart surgery shows a chamber that meets a new load without the years of thickening behind it.
 
 ? Her pump has been restarted and her pressure is held. Her central venous pressure (CVP) is 19 mmHg, her cardiac index (CI) 1.8 and her legs are swollen. Which change is most likely to raise her forward output? | Your patient | g0@heart:normal=A healthy heart, to compare
 + Removing water so the right ventricle is smaller || A chamber that is less stretched squeezes better and stops pressing the shared wall into the left ventricle, so forward flow rises.
 - A 500 mL bolus of normal saline || Her filling pressure is already far above normal, and this is the one shock in which filling lowers the output.
 - A beta blocker to slow her heart rate || Her output depends on the rate while each beat is small, so slowing her would lower it further.
 - Stopping the nitric oxide now that she is better || Stopping it suddenly lets the lung vessels rebound shut, which is how this night began.
+
+=== heart:pe | 45
+
+# Nine days in a boot
+@patient
+
+## A small break, and nine still days | heart/ninedaysstill/0=Nine days in a boot
+Nothing about his ankle was dangerous. The bone was cracked but not displaced, so he was given a walking boot instead of an operation, and he was told it would heal by itself. What healed the bone also held his leg still, and that is where this story begins.
+
+Blood in the deep veins of the calf is moved by the muscles around them. Each step squeezes the veins flat and pushes blood upward past one-way valves, and behind each valve there is a small pocket where blood can stand. When the leg stops working, the pockets stop emptying. Blood that stands still begins to clot, and over days the clot grows from the pocket up the vein.
+
+table: What he had | Why it counts
+row: Nine days of hardly walking | The calf muscles are the pump of the deep veins, and a boot takes that pump away
+row: A body mass index (BMI) of 31 | More weight presses on the veins of the pelvis and lowers the flow in them
+row: No blood thinner | He was given none, which is the usual practice after a simple lower-leg injury
+row: A calf 4 cm thicker than the other | A vein blocked by clot cannot carry the blood away, so the leg swells below the block
+
+why: Why was he given nothing to thin his blood? Two trials randomized 2,886 people to a low-molecular-weight heparin or to nothing after a knee arthroscopy or a lower-leg cast. After a cast, a clot appeared in 1.4 of 100 who were treated and in 1.8 of 100 who were not, a difference too small to be certain [potcast17]. Treating everybody prevents few clots and exposes everybody to bleeding, so it is not done. He is one of the small number in whom it happens anyway.
+
+## What travelled, and where it stopped | heart/ninedaysstill/1=Where it stopped
+One morning on crutches the clot broke loose. It travelled up the leg vein, through the belly, into the right atrium, through the right ventricle and into the lung artery, where it stopped at the fork and hung over both sides. A clot in that place is called a <b>saddle embolus</b>, and his CT scan shows it with clot in both main arteries.
+
+He did not feel the journey. What he felt was the moment the flow stopped: he could not breathe, and he fainted, because for a few seconds his heart could not push blood through the lungs and nothing reached his brain.
+
+tip: The fainting matters. A faint in somebody with a clot in the lungs is not a small thing. It means that the output fell far enough, even briefly, to starve the brain, and it belongs in the first sentence when you hand this patient over.
+
+## His numbers | heart/ninedaysstill/2=What a saddle blocks
+table: Measured | In him | Usual
+row: Heart rate (HR) | 126, sinus rhythm | 60 to 100
+row: Blood pressure | 84/58 mmHg, a mean arterial pressure (MAP) of 67 | 90/60 to 119/79 mmHg
+row: Oxygen (SpO2) | 86% on 15 liters | 95% or more
+row: Breaths a minute | 30 | 12 to 20
+row: Central venous pressure (CVP) | 18 mmHg | 2 to 8 mmHg
+row: Pressure in the lung artery | 48/22 mmHg, a mean of 31 | about 25/10 mmHg, a mean of about 15
+row: Pulmonary artery occlusion pressure (PAOP) | 8 mmHg | 6 to 12 mmHg
+row: Cardiac index (CI) | 1.6, an output of 3.7 liters a minute | a cardiac index of 2.5 to 4.0
+
+sum: His pulmonary vascular resistance (PVR) | (31 − 8) ÷ 3.7 = 6.2 Wood units | The lungs add 23 mmHg of pressure for every 3.7 liters that pass. Above 2 is abnormal
+sum: Blood with each beat | 3,700 mL ÷ 126 beats = 29 mL | A healthy beat of a man his size is 70 to 100 mL
+sum: Where the block is | A high filling pressure with a low wedge pressure | 18 mmHg behind the right ventricle and 8 mmHg behind the left: everything is dammed up before the lungs, not after them
+
+why: A man of 6 feet and 229 pounds has a body surface of about 2.3 square meters, which is why a cardiac index (CI) of 1.6 is an output of 3.7 liters a minute in him and would be 2.9 in a small woman. The index is used exactly so that the same number means the same thing in two different bodies.
+
+## What you find | g0=At the bedside;g7=His heart, 3D
+find: His neck | The veins stand up to the jaw while he sits. | The right ventricle cannot empty into a blocked lung artery, so the pressure behind it rises and the neck veins fill.
+find: His lungs | Clear, with no crackles and no dullness, while his oxygen is 86% on 15 liters. | The air sacs are normal. Blood cannot reach many of them, and no stethoscope can hear a vessel that is empty.
+find: His heart sounds | A loud second sound over the left upper chest, and a lift under your hand at the lower left edge of the breastbone. | The valve of the lung artery slams shut against a high pressure, and the thickening right ventricle pushes the chest wall with each beat.
+find: His right calf | Four centimeters thicker than the left, warm and tender along the inner side. | The source. Finding it takes a tape measure and changes nothing about tonight's treatment, and it explains everything.
+find: His chest pain | Sharp on the right, worse when he breathes in. | A clot that reaches the edge of the lung inflames the lining, and the two layers rub with every breath.
+find: His skin | Cold hands, wet forehead, a mind that is clear but frightened. | The body has clamped the skin to keep a mean arterial pressure (MAP) of 67 mmHg for the brain and the heart.
+
+? A 52-year-old woman with a clot in the lungs has a blood pressure of 112/70 mmHg, a heart rate of 96 and a central venous pressure (CVP) of 5 mmHg. Her colleague says she must be the same illness as the pilot. What is the difference that matters? | The same clot, another patient | g0@heart:normal=A healthy heart, to compare
++ Her right ventricle is still coping || The whole danger is what the clot does to the right ventricle, and a normal filling pressure with a normal blood pressure says it is keeping up.
+- Her clot must be smaller || Size on the scan follows the illness loosely, and people with large clots can be stable while people with small ones collapse.
+- She has had it for longer || Time cannot be read from these numbers, and it would not change what is measured here.
+- She needs the same treatment as he does || Medicine that dissolves clot is reserved for the ones whose circulation is failing, because it causes bleeding in everybody.
+
+? A 60-year-old man is in a below-knee cast after a broken ankle and asks whether he should be taking a blood thinner. What do the trials show? | The question everybody asks | g0@heart:normal=A healthy heart, to compare
++ It prevents few clots and is not routine || In 1,435 people with a lower-leg cast a clot appeared in 1.4 of 100 who were treated and 1.8 of 100 who were not, which is why it is not given to everybody.
+- Everybody in a cast should take one for six weeks || That was tested against no treatment and the difference was too small to be certain, while bleeding is a real risk.
+- Only people over 70 need one || Age alone was not what the trials tested, and the decision rests on the whole picture of the person.
+- Aspirin is the answer for this situation || Aspirin works on platelets in arteries, and the clots that form in still veins are built mostly of fibrin and red cells.
+
+# The pump gives way
+
+## A load that arrives in an hour | heart/ninedaysstill/3=A load in one hour
+The right ventricle is a thin bag, about 3 to 5 mm of muscle, built to push blood through a circuit that normally costs it almost nothing. It can raise its pressure when it has to, but only slowly, over months, by growing muscle.
+
+His lung artery now carries 48/22 mmHg, and it got there in an hour. A ventricle that has never trained cannot answer a load like that, so it does the only thing a thin bag can do: it stretches. A stretched chamber squeezes less well, its valve ring is pulled open so that blood leaks backwards, and the pressure behind it rises to the 18 mmHg you can see in his neck.
+
+why: This is why the same lung artery pressure means two different things. A woman whose lung pressure climbed over ten years can walk around with a mean of 50 mmHg. His mean of 31 mmHg, reached in an hour, has nearly stopped his circulation. The load matters less than the time the chamber had to prepare for it.
+
+## The septum leans | heart/ninedaysstill/4=The septum leans
+Both ventricles sit in one stiff bag and share one wall. When the right side fills to 18 mmHg and the left side to 8 mmHg, the wall between them bows toward the lower pressure, and his echo shows the left ventricle squashed into a D instead of a circle.
+
+So his left ventricle, which is perfectly healthy, is given less blood twice over: less arrives through the blocked lungs, and what does arrive enters a chamber that cannot open properly. Two healthy ventricles are producing 29 mL a beat between them.
+
+warn: This is the reason a large bag of fluid is dangerous here. Filling a right ventricle that is already overfull pushes the shared wall further into the left ventricle and lowers the output instead of raising it. Small amounts, 250 mL at a time, with a look at the effect after each one.
+
+## The muscle that starves | heart/ninedaysstill/5=The muscle starves
+His troponin T is 88 ng/L, which is raised, and his coronary arteries are normal. The right ventricle is fed by the right coronary artery during both halves of the beat, because the pressure inside the chamber is usually far below the pressure in the aorta.
+
+Tonight the pressure inside his right ventricle is high and the pressure in his aorta is low, a mean arterial pressure (MAP) of 67 mmHg, so the difference that drives blood into the muscle has shrunk at the very moment the muscle is working hardest. The cells that die release troponin. The cure for that troponin is not a catheter laboratory, it is getting the clot out of the way.
+
+## Why his oxygen is 86% | heart/ninedaysstill/6=Why his oxygen falls
+table: What happens | What it does to his gases
+row: Whole regions get no blood | Air goes in and comes out unchanged. That air is wasted, which is why he breathes 30 times a minute to hold his carbon dioxide at 29 mmHg
+row: The rest of the lung takes all the flow | Blood races past those air sacs too fast to load its oxygen fully
+row: The blood returning to the lungs is poor in oxygen | With an output of 3.7 liters a minute his tissues strip out more, so only 50% comes back, and lungs cannot make up for what arrives that low
+row: The clot releases chemicals | Serotonin and thromboxane tighten airways and vessels away from the clot itself
+
+His blood gas reads pH 7.46, carbon dioxide 29 mmHg and oxygen 52 mmHg. The low carbon dioxide is not a sign that his breathing is fine. It is the work of a frightened man moving a great deal of air through lungs where much of that air meets no blood.
+
+>> From the still calf to the low oxygen | The order of events | g2@heart:normal=A healthy heart, to compare
+
+? A 47-year-old man with a large clot in the lungs has a blood pressure of 86/54 mmHg and a central venous pressure (CVP) of 20 mmHg. A colleague asks for a liter of normal saline, quickly. What is the better answer? | The bag that makes it worse | g0@heart:normal=A healthy heart, to compare
++ 250 mL at a time, and watch what it does || His right ventricle is already overfull, so volume can push the shared wall into the left ventricle, and a small amount tells you which way this patient moves.
+- A liter is right, because his pressure is low || In this shock the chamber is full and the road is blocked, which is the one situation in which filling can lower the output.
+- No fluid at all under any circumstances || Some of these patients are dry as well, and a careful small amount is part of the treatment.
+- Fluid only after the clot is dissolved || The pressure has to be held during the two hours the medicine needs to work.
+
+? A 39-year-old woman with a clot in the lungs has a troponin T of 74 ng/L. Her angiogram the next day shows clean coronary arteries. What raised it? | Troponin without a blockage | g0@heart:normal=A healthy heart, to compare
++ A strained right ventricle || Muscle cells die when the pressure inside the chamber rises and the pressure feeding it falls, and that releases troponin without any narrowing in the artery.
+- A small heart attack that healed by itself || A heart attack leaves a mark that the pictures would show, and the clean arteries speak against it.
+- The blood test was wrong || Two findings that fit each other are usually both right, and this pattern is well described.
+- Her medicines raised it || No common medicine raises troponin this way, and the explanation in front of you is the simpler one.
+
+# Look-alikes
+
+## What the tests say | heart/ninedaysstill/7=What the tests show
+table: Test | In him | What it means
+row: EKG | Sinus at 126, S wave in lead I, Q wave and inverted T in lead III, T waves down from V1 to V4, new right bundle branch block | Six EKG findings, his among them, go with collapse and death within 30 days in a meta-analysis of 8,209 people [ekgpe15]
+row: Echo, right ventricle | Larger than the left, free wall moving poorly except at the tip | The tip that still moves while the middle does not is the McConnell sign, and it fits a new strain [peecho23]
+row: Echo, free wall thickness | 4 mm | Under 5 mm says the chamber has had no time to grow muscle, so this load is new, not years old [peecho23]
+row: Echo, septum | Flat, a D-shaped left ventricle | The right side is overfilled and is pressing on its neighbor
+row: CT scan | Clot at the fork of the lung artery and in both main branches | The diagnosis, and the reason his whole circulation is failing
+row: D-dimer | Over 20 mcg/mL | It tells you that clot is being broken down somewhere. It cannot tell you where, and a raised value on its own never proves a clot in the lungs
+
+tip: The EKG in this illness is not a single picture. Plain fast sinus rhythm is the commonest finding of all, so a normal-looking trace in a breathless patient takes nothing away. The S1Q3T3 pattern that everybody learns is seen in a minority.
+
+@alike Breathless, faint, a low pressure and full neck veins: what else could it be? | g5=His heart, 3D
+dx: ! A heart attack of the right ventricle | Chest pressure rather than sharp pain, ST elevation in the right-sided chest leads, a blocked right coronary artery on the angiogram | The same full neck veins and low pressure. The difference is written in the EKG and on the angiogram, and the treatment is a stent.
+dx: ! Fluid squeezing the heart | Filling pressures high and equal on both sides, a quiet small heart that swings in the fluid, the pressure falling on breathing in | Here the lung artery pressure would not be high, because the block is around the heart rather than beyond it.
+dx: ! A collapsed lung under pressure | One side silent and drum-like, the windpipe pushed away, the neck veins full | Air rather than clot. A stethoscope and a look at the chest separate them in seconds, and a needle treats it.
+dx: ! A tear in the aorta | Tearing pain through to the back, a difference between the arms, a widened shadow on the chest film | Also sudden, also a shocked patient, and the treatment is the opposite: dissolving clot here would be lethal.
+dx: Long-standing high pressure in the lung arteries | Years of breathlessness, a thick right ventricle wall over 5 mm, a bigger right atrium than left | The same chamber under the same kind of load, grown over years. The wall thickness is the quickest way to tell the two apart.
+dx: A faint from a simple cause | Warm skin, a pressure that comes back on lying down, normal oxygen and no fast breathing | The oxygen of 86% and the 30 breaths a minute are what take this away.
+settle: Three things sort it at the bedside: the neck veins, the oxygen, and an ultrasound of the heart. Full veins with a low oxygen, a big right ventricle and a thin free wall point at a new block beyond the heart, and the CT scan names it.
+trap: Taking the sharp chest pain and the clear lungs as a muscle strain in a man who has been on crutches. Pain that moves with the breath fits both, and the oxygen of 86% fits only one.
+
+? A 58-year-old man is breathless and faint, with full neck veins and a silent, drum-like right chest. His windpipe is pushed to the left. What is needed first? | Full veins, another cause | g0@heart:normal=A healthy heart, to compare
++ A needle into the chest, now || Air trapped under pressure squeezes the heart and the great veins, and letting it out takes seconds and reverses everything.
+- A CT scan to look for a clot || The scanner is down the corridor and he would arrest on the way, and the examination already names the cause.
+- Medicine to dissolve a clot || There is no clot here, and giving it would only add bleeding to a lung that needs a needle.
+- A large bag of fluid to lift the pressure || Fluid does not move trapped air, and the delay is what would kill him.
+
+? A 44-year-old woman with a clot in the lungs has a D-dimer of 9 mcg/mL. A student says the high value proves the clot is large. What is the answer? | What a D-dimer can say | g0@heart:normal=A healthy heart, to compare
++ It shows clot is being broken down somewhere || The test follows the breakdown of fibrin anywhere in the body, which is why infection, surgery, pregnancy and cancer raise it too.
+- The value follows the size of the clot closely || Values overlap far too much between small and large clots for the number to be read that way.
+- A value above 5 means the lungs are involved || No threshold names the organ, and the test cannot say where the clot sits.
+- It proves nothing at all || A normal value in somebody at low risk is genuinely useful, because it makes a clot very unlikely.
+
+# Dissolve it
+
+## Heparin while you decide | g8p=The clots on the camera
+The first medicine is not the one that dissolves the clot. It is unfractionated heparin into the vein, which stops the clot from growing while everything else is arranged. It is chosen over the injections under the skin in a patient like him because it stops working within hours if a procedure or a bleed follows [peguide26] [hepari26].
+
+At the same time the hospital's clot team is called. A group that can bring a lung specialist, a radiologist and a surgeon to the same telephone within minutes is recommended in the 2026 national guideline, because the decisions that follow are made once and cannot be taken back [peguide26].
+
+## Where he sits, and why it decides | g8=His heart, 3D
+The 2026 guideline sorts these patients into five categories, and the category decides the treatment far more than the size of the clot does.
+
+table: Category | What it means | What is advised
+row: A | Found by chance, no symptoms | Blood thinner alone
+row: B | Symptoms, a low severity score | Blood thinner alone, often at home
+row: C | Symptoms, a raised severity score | Blood thinner, watched closely in hospital
+row: D | The circulation is beginning to fail while the pressure still holds | Thinner, and medicine that dissolves clot may be considered
+row: E | The circulation has failed: shock or a cardiac arrest | Thinner, and medicine that dissolves clot is reasonable when the bleeding risk allows
+
+num: 84/58 mmHg with a cardiac index (CI) of 1.6 | is category E, the failing circulation | In the guideline's wording, systemic thrombolysis together with the blood thinner is reasonable here to lower death and a further clot, while in categories A to C1 it is marked as harmful | peguide26
+num: nothing in his history forbids it | no operation, no head injury, no stroke, no bleeding in the last three months | The label forbids the medicine after a recent stroke, after surgery inside the skull or spine in the last three months, in active bleeding, in a bleeding disorder and in severe uncontrolled high blood pressure | altelab26
+
+## Alteplase, 100 mg over two hours | heart/ninedaysstill/8=The medicine works
+table: Measured | Before | After the two hours
+row: Heart rate (HR) | 126 | 104
+row: Blood pressure | 84/58 mmHg | 108/68 mmHg
+row: Oxygen (SpO2) | 86% on 15 liters | 93%
+row: Breaths a minute | 30 | 22
+row: Central venous pressure (CVP) | 18 mmHg | 10 mmHg
+row: Lung artery pressure | 48/22 mmHg, a mean of 31 | 32/14 mmHg, a mean of 20
+row: Cardiac index (CI) | 1.6 | 2.4
+row: Oxygen in the returning blood (SvO2) | 50% | 64%
+
+sum: His output now | 2.4 × 2.3 m² = 5.5 liters a minute | It was 3.7
+sum: Blood with each beat | 5,500 mL ÷ 104 beats = 53 mL | It was 29, from the same two ventricles
+sum: His pulmonary vascular resistance (PVR) now | (20 − 10) ÷ 5.5 = 1.8 Wood units | It was 6.2. This single number is the clot, measured
+
+The dose is the label's dose for a massive clot in the lungs: 100 mg into a vein over two hours, with the blood thinner restarted at the end of the infusion once the clotting time has come back down [altelab26].
+
+## What it costs | g9p=The medicine that dissolves
+Nothing about this medicine is free, and the price is bleeding. The clearest numbers come from the trial in patients one step less ill than he is: 1,005 people with a normal blood pressure but a strained right ventricle were given tenecteplase or a dummy.
+
+table: In that trial | With the clot medicine | Without it
+row: Death or collapse within 7 days | 2.6 of 100 | 5.6 of 100
+row: Serious bleeding outside the skull | 6.3 of 100 | 1.2 of 100
+row: A stroke | 2.4 of 100, ten of the twelve from bleeding | 0.2 of 100
+row: Death within 30 days | 2.4 of 100 | 3.2 of 100
+
+why: Read those four rows together and you can see the whole argument. In patients whose pressure still holds, the medicine prevents collapse but buys it with strokes, which is why it is not given to them routinely. In a patient like him, whose circulation has already failed, the danger on the other side of the scale is much larger, and that is what moves the advice from "harmful" to "reasonable" [peitho14] [peguide26].
+
+## If the medicine cannot be given | g9=His heart, 3D
+Some patients cannot have it: a recent brain bleed, an operation last week, an active bleed. Others are given it and do not improve. For them the clot is taken out mechanically, through a catheter from the groin, or by a surgeon on a heart-lung machine.
+
+num: 1.9 of 100 against 29.5 of 100 | died in hospital in a study of 114 patients with a failing circulation: those treated with a large catheter that sucks the clot out, and those treated in the usual ways | The two groups were not randomly assigned, so the difference cannot be read as the effect of the catheter alone. It is the reason the question is now being asked properly | peflame23
+num: 550 patients | were randomly assigned to the large catheter or to clot medicine dripped into the artery through a thin catheter | Fewer deteriorated and far fewer needed a night in intensive care with the large catheter, while deaths, brain bleeds and serious bleeding did not differ | peerless25
+
+err: To give a large fluid bolus because the blood pressure is low | The right ventricle is overfull, and more volume pushes the shared wall into the left ventricle | 250 mL at a time, with norepinephrine early to hold the pressure that feeds the right ventricle
+err: To put him to sleep and intubate him because his oxygen is 86% | The medicines used to induce sleep drop the blood pressure and positive pressure in the chest lowers the blood returning to a chamber that depends on it. Arrests at intubation are described in exactly this situation | Oxygen by mask, and treat the block. If a tube is unavoidable, have the pressure supported and the team ready first
+err: To wait for the formal scan report before calling the team | The treatment that saves him takes two hours to work | The bedside ultrasound, the neck veins and the blood pressure are enough to call the team while the report is written
+err: To give the clot medicine as a quick push | The label's dose is an infusion over two hours, and a faster delivery adds bleeding without adding benefit | 100 mg over two hours, then the heparin back once the clotting time allows
+
+? A 49-year-old woman with a clot in the lungs is given alteplase. Two hours later she is better, and the nurse asks when the heparin restarts. What does the label say? | The handover between two medicines | g0@heart:normal=A healthy heart, to compare
++ At the end of the infusion || The label restarts the thinner near the end of or straight after the infusion, when the clotting time has fallen back to about twice normal or less.
+- Twenty-four hours later, to be safe || A whole day without a thinner lets new clot form on what is left of the old one.
+- Both together from the start || Running them together through the whole infusion adds bleeding without adding benefit.
+- Not at all, since the clot is dissolved || What dissolved is part of the clot. The vein in the leg that made it is still there.
+
+? A 66-year-old man with a failing circulation from a clot in the lungs had a brain operation three weeks ago. What is the path for him? | When the medicine is shut out | g0@heart:normal=A healthy heart, to compare
++ Take the clot out through a catheter or by surgery || Surgery inside the skull in the last three months is on the label's list of situations in which the medicine must not be given, so the clot has to be removed rather than dissolved.
+- Give half the usual dose of the clot medicine || A lower dose is studied to lessen bleeding, not to make a forbidden situation safe.
+- Blood thinner alone and hope || His circulation is failing, and a thinner stops the clot growing without removing what is already there.
+- Wait a week until the operation is a month old || He is in shock now, and the list speaks of three months, not of one.
+
+# Afterwards
+
+## The night after | g10p=What to watch
+The medicine goes on working after the infusion ends, and so does the risk it carries. The watching for the rest of the night is simple and it is specific.
+
+table: What is watched | Why
+row: The level of consciousness, every hour | A bleed inside the skull is the feared harm, and a change in how he answers you is its first sign
+row: Every puncture site, and the groin | These are where bleeding shows first, because the plugs that sealed them are being dissolved too
+row: Hemoglobin and platelets | A quiet bleed into the belly or the thigh shows up as a falling hemoglobin before anything hurts
+row: The blood pressure and the oxygen | If the clot has moved rather than dissolved, both fall again, and the team is called back
+row: The leg | The vein that made this clot is still there, and a leg that swells further needs its own ultrasound
+
+warn: No injections into muscle, no arterial sticks that can be avoided, no urinary catheter placed roughly, for the rest of the day. Every hole made now is a hole that cannot close.
+
+## Three months, and who needs longer | heart/ninedaysstill/9=Three months later
+His clot has a clear reason: a leg held still in a boot. That matters for the question everybody asks next, which is how long he has to take a blood thinner.
+
+table: The situation | What usually follows
+row: A clot with a clear, passing cause, as in him | Three months of treatment, then stop, because the cause has gone with the boot
+row: A clot with no cause at all | The risk of a second one stays high, so treatment is usually continued and reviewed every year
+row: A second clot without a cause | Treatment for good, which is one of the strongest recommendations in the hematology guideline [vteash20]
+row: A clot with cancer behind it | Continued while the cancer is treated, with the choice of medicine guided by where the cancer is
+
+num: 16 of 100 | had lasting impairment two years after a clot in the lungs, and in about 2 of 100 the high pressure in the lung arteries never went away | From 1,017 people followed at 17 centers. This is why an echo is repeated and why breathlessness months later is taken seriously instead of being called deconditioning | focus22
+num: tablets rather than injections | are preferred for the months after, in the form of the oral factor Xa blockers and the oral thrombin blocker | They need no routine blood tests, which matters for a man who has to be declared fit before he flies again | peguide26
+
+## Telling it to the next person | g10=His heart, 3D
+how: Name the cause in one sentence: a saddle clot in the lung arteries nine days after a lower-leg injury, with a faint at the start.
+how: Give the two numbers that show the circulation failed: a blood pressure of 84/58 mmHg with a central venous pressure (CVP) of 18 mmHg.
+how: Say what was given and when: heparin at 02:10 and alteplase 100 mg over two hours from 02:30.
+how: Say what changed: a lung artery mean of 31 mmHg down to 20, a cardiac index (CI) of 1.6 up to 2.4, oxygen of 86% up to 93%.
+how: Name the two things that must not happen tonight: no intramuscular injections, and no fluid bolus larger than 250 mL without looking at what it does.
+
+? A 55-year-old man had a clot in the lungs while he was recovering from a hip operation. Three months on, his blood thinner is due to stop. He asks whether he should keep taking it. What is the usual answer? | How long is long enough | g0@heart:normal=A healthy heart, to compare
++ Three months is usually enough || The risk of another clot is driven by whether the cause is still there, and an operation that is over and healed is a cause that has gone.
+- He should take it for the rest of his life || Lifelong treatment is for people whose clots come without a cause, and above all for a second one.
+- Six weeks would have been plenty || Shorter courses leave a higher risk of the clot returning, which is why three months is the usual length.
+- He should take aspirin instead from now on || Aspirin is much weaker than the anticoagulants for clots that form in veins.
+
+? A 44-year-old woman is still breathless climbing stairs six months after a clot in the lungs. Her lungs are clear. What should happen? | When breathlessness stays | g0@heart:normal=A healthy heart, to compare
++ An echo, because the right side may not have recovered || About one in six has a lasting impairment afterwards, and a few keep a high pressure in the lung arteries for good, and the echo is how it is found.
+- Reassure her that this is normal deconditioning || It may be, and the one diagnosis that must not be missed is a lung circulation that never reopened.
+- Restart the clot-dissolving medicine || That medicine treats an emergency, not a slow loss of capacity months later.
+- Repeat the CT scan every month || Repeated scans deliver radiation and rarely answer this question, while the echo is harmless.
+
+# Remember
+
+## The six things | g2=His heart, 3D
+table: The point | Why it matters
+row: A still leg makes clots | Nine days in a boot was his whole risk, and a blood thinner is not given routinely for that, because it prevents few clots [potcast17]
+row: The right ventricle decides everything | The same clot is survivable or deadly depending on whether a thin-walled chamber can meet the load it suddenly faces
+row: Full veins with clear lungs and a low oxygen | That combination puts the block beyond the heart, and an ultrasound names it in seconds
+row: The category, not the size of the clot | A failing circulation, category E, is what moves clot-dissolving medicine from harmful to reasonable [peguide26]
+row: Alteplase costs strokes | 2.4 of 100 against 0.2 of 100 in the trial one step below him, which is the reason it is not given to everybody [peitho14]
+row: Intubation can kill him | The sleep medicines and the pressure in the chest take away exactly what his right ventricle depends on
+
+tip: Two numbers tell the story of this night in one line: a pulmonary vascular resistance (PVR) of 6.2 Wood units at the start and 1.8 after the medicine, and a stroke volume that went from 29 to 53 mL without anything being done to the heart itself.
+
+## Where to go next | g0=At the bedside
+The simulator runs this patient from the moment he arrives: <a href="/heart/?case=pe">open the clot in the lungs</a> and watch what the pressure, the filling and the oxygen do when the medicine works.
+
+Two other lessons sit close to this one. A woman whose lung arteries were narrowed over years, not in an hour, shows what a right ventricle can do when it has time to prepare: <a href="/institution/case.html?guide=heart:pah">the slow form of the same load</a>. The lesson on the lining of the lung circulation after a pump is interrupted shows the same chamber failing from a different cause.
+
+? His blood pressure is 84/58 mmHg, his central venous pressure (CVP) is 18 mmHg and his cardiac index (CI) is 1.6. What has gone wrong with his circulation? | Your patient | g0@heart:normal=A healthy heart, to compare
++ The road out of his right ventricle is blocked || A high filling pressure on the right with a low wedge pressure and a low output says the block lies beyond the right ventricle and before the left one.
+- His left ventricle has stopped squeezing properly || His left ventricle is healthy and empty, and it cannot pump blood that never reaches it.
+- He has lost blood somewhere || A bleed empties the veins, so the filling pressure would be low rather than 18 mmHg.
+- His arteries have let go of their tone || That gives warm skin and a high output, and he is cold with an output of 3.7 liters a minute.
+
+=== heart:lvad | 45
+
+# A pump, no pulse
+@patient
+
+## The pump he has carried for 18 months | heart/pumpandbleed/0=The pump at the tip
+His own left ventricle gave up after a series of heart attacks, and no new heart was offered to him, so a pump was put in instead. It is not a temporary machine. It is how he lives, and he is expected to live this way for the rest of his life, which is what <b>destination therapy</b> means.
+
+The pump sits at the tip of his left ventricle. Blood is taken in there, spun by a rotor that floats in a magnetic field, and sent out through a tube that is sewn into his aorta. A cable, the <b>driveline</b>, leaves his belly through the skin and runs to a controller and two batteries on his belt, which his partner changes and charges.
+
+table: The part | What it does
+row: The inlet at the tip of the left ventricle | Takes blood out of the chamber that can no longer push it out itself
+row: The rotor | Spins at 5,400 turns a minute in his case, pushing blood forward without ever stopping
+row: The outflow tube into the aorta | Returns the blood above the aortic valve, so the valve hardly has to open at all
+row: The driveline and controller | Carries power and the numbers: speed, estimated flow, power and pulsatility index
+row: The batteries | Two of them, changed by hand. Running out of power is a true emergency
+
+## What the controller shows | g1=His heart, 3D
+Four numbers stand on the screen, and only one of them is measured directly. Knowing which is which changes how much you trust them.
+
+- <b>Speed</b>, in turns a minute. This one is set by the team and held by the controller. His is 5,400.
+- <b>Power</b>, in watts. This is measured: it is the electricity the rotor draws to hold that speed. It rises when something makes the rotor fight, such as a clot.
+- <b>Flow</b>, in liters a minute. This one is not measured at all. It is calculated from the speed and the power, so anything that raises the power falsely raises the flow.
+- <b>Pulsatility index</b>. A number built from how much the flow rises and falls with each of his own heartbeats. It is high when the left ventricle still fills and empties around the pump, and low when the chamber is empty or when his own heart has become very weak.
+
+why: Because flow is calculated rather than measured, a clot in the pump can show as a reassuring flow and a rising power at the same time. That is the single most useful thing to know about this screen, and it is why the laboratory and the patient come before the number.
+
+## Why you feel no pulse | heart/pumpandbleed/1=Why there is no pulse
+A healthy heart sends blood in pushes, and what you feel at the wrist is the difference between the pushes and the gaps. His pump never stops, so the difference is small and often there is nothing to feel at all. A pulse oximeter may read nothing for the same reason, and an automatic cuff often fails.
+
+So his blood pressure is measured with a Doppler probe and a cuff: the cuff is let down until the sound of flow first returns, and that single number is the <b>opening pressure</b>. In 1,933 paired readings from 154 patients it lay close to the mean arterial pressure (MAP) measured inside an artery, with an average error of 2.4 mmHg, while it was 8.4 mmHg away from the systolic pressure [vaddopp19].
+
+num: 72 mmHg | is his Doppler opening pressure tonight, which stands for a mean arterial pressure (MAP) of about 72 | The usual aim in these patients is a mean of 70 to 90 mmHg. Higher pressures make it harder for the pump to push blood out and raise the risk of a stroke | vaddopp19
+num: no pulse at his wrist, and he is awake | is normal for him, not an emergency | In a patient with one of these pumps, the absence of a pulse says nothing at all. What counts is whether he is awake, warm and making urine, and what the controller shows | vadcpr17
+
+warn: If such a patient is found unresponsive and looks badly perfused, chest compressions are started while a second person checks the pump, the alarms, the driveline and the batteries. The old fear that compressions would tear the outflow tube out has not been borne out, and the national statement now supports compressing when there is no other way to perfuse a brain [vadcpr17].
+
+## What he has tonight | heart/pumpandbleed/2=What he has tonight
+table: Measured | In him | What it means
+row: Hemoglobin | 6.9 g/dL, from 10.5 two months ago | He has lost over a third of his red cells through his gut
+row: Stools | Black and tarry for two days | Blood that has been in the stomach and gut for hours turns black
+row: Heart rate (HR) | 84 | His pump does not change speed when he bleeds, so a rising rate is one of the few signs his body can still give
+row: Doppler opening pressure | 72 mmHg, standing for a mean arterial pressure (MAP) of 72 | Still in the range that is aimed for, which is why the bleeding can be missed for days
+row: INR | 3.4 | Above his goal of 2 to 3, so his blood is thinner than intended
+row: LDH | 280 U/L, not raised | A normal value argues strongly against a clot in the pump
+row: Controller flow | 3.1 liters a minute, from 4.8 | The pump has less blood to move, and says so as a low-flow alarm
+row: Pulsatility index | Low | A measure of how much the left ventricle fills and empties around the pump. It falls when the chamber is empty
+
+sum: What the pump is moving | 3.1 liters a minute for a body surface of 2.35 m² | A cardiac index (CI) of about 1.3, where 2.5 to 4.0 is the usual range
+sum: What his blood carries | 6.9 g/dL instead of 13 to 17 | Each liter carries about half the oxygen it should, so even a normal flow would not be enough
+
+## What you find | g0=At the bedside;g6=His heart, 3D
+find: His wrist | No pulse to feel, and he is wide awake and talking to you. | The pump moves blood in a steady stream, so there is nothing to feel. In him this is normal and says nothing about how he is doing.
+find: Over his heart | A continuous hum, like a small motor, heard best at the tip of the heart. | The rotor. If that hum is gone, the pump has stopped, and everything else comes second.
+find: The inside of his eyelids | Pale, nearly white. | The quickest bedside sign of the hemoglobin of 6.9 g/dL, and it takes a flashlight and two seconds.
+find: His rectal examination | Black, tarry, strong-smelling stool. | Blood from the stomach or the upper gut. A bleed low down is red, which is a different list of causes.
+find: The driveline exit site | Clean and dry, with no redness and no discharge. | The other common trouble in these patients is an infection along that cable, and this takes it off the list tonight.
+find: His controller | Flow 3.1 liters a minute, speed 5,400 turns a minute, power steady, low-flow alarm. | Steady power with low flow points away from a clot in the pump and toward a chamber with too little blood in it.
+
+? A 64-year-old woman with one of these pumps is brought in confused and cold, with no pulse and no readable oxygen. The hum over her chest is absent. What is done first? | When the hum is gone | g0@heart:normal=A healthy heart, to compare
++ Start chest compressions || A silent pump in a badly perfused patient is a cardiac arrest, and the national statement supports compressions while a second person works through the alarms, the driveline and the batteries.
+- Wait for the coordinator who knows the device || She can be called at the same time, and a brain does not wait for her.
+- Check a blood pressure with the Doppler first || The sounds come from flow, and a stopped pump makes none, so nothing is learned while time is lost.
+- Give a liter of fluid and watch || Fluid does not restart a pump, and she has no circulation while you watch.
+
+? A 61-year-old man with one of these pumps has a Doppler opening pressure of 110 mmHg. Is that a problem? | Too high, not too low | g0@heart:normal=A healthy heart, to compare
++ Yes, it lowers the flow || A high pressure in the aorta is what the rotor has to push against, so flow falls, and these patients are aimed at a mean of 70 to 90 mmHg.
+- No, a higher pressure is safer with a pump || The pump does not benefit from a high pressure, and bleeding into the brain is the harm that is feared most.
+- It cannot be right, since he has no pulse || The opening pressure is read where flow first returns, and it works even when nothing can be felt.
+- Only if he has symptoms || The aim is held whether or not he feels anything, because the harm builds quietly.
+
+# Why he bleeds
+
+## Three reasons at once | heart/pumpandbleed/3=Three reasons at once
+People with these pumps bleed from the gut far more often than anybody else on a blood thinner, and it is not one cause but three, stacked on top of each other.
+
+table: The reason | What it does
+row: Warfarin, with an INR of 3.4 tonight | Slows the making of four clotting factors. His goal is 2 to 3, and he is above it
+row: Aspirin | Stops platelets from sticking to each other for the life of each platelet
+row: The pump itself | Destroys the largest von Willebrand molecules, which are the glue that holds platelets to a torn vessel wall
+row: Vessels that should not be there | Years of flow without a pulse let small tangled vessels grow in the wall of the stomach and gut, and they bleed easily
+
+why: The third reason is the one that is easy to miss, because it cannot be undone by stopping a tablet. His laboratory report says "low von Willebrand factor multimers", which means the long chains are gone while the short ones remain. The short ones cannot do the job.
+
+## How a rotor destroys a molecule | heart/pumpandbleed/4=A rotor cuts a chain
+Von Willebrand factor travels in the blood as long chains. When a vessel tears, the chains unroll on the wound and catch passing platelets, which is why they matter most in small vessels with fast flow.
+
+In the narrow gap between his rotor and its housing the blood is pulled apart at a speed no vessel ever produces. The chains unroll there too, with nothing to catch, and an enzyme called ADAMTS-13 cuts every chain that unrolls. In the laboratory, plasma pushed through that kind of shear shows exactly the pattern seen in these patients: the long chains disappear and the ability of the plasma to bind collagen falls [vwfshear15].
+
+tip: This is the same molecule, and the same loss, as in the narrowed aortic valve of an older person who bleeds from the gut. The cause is not the disease of the valve or the machine. It is the shear.
+
+## The vessels that grow | heart/pumpandbleed/5=The vessels that grow
+The second half of the explanation is in the wall of his stomach. Where blood flows steadily rather than in pulses, small arteries and veins in the wall of the gut open short connections to each other over months. They are thin, they sit just under the surface, and they are called <b>angiodysplasias</b>. His endoscopy later shows exactly that in the stomach.
+
+So the bleeding lesion is created by the pump, and the glue that would seal it has been cut by the same pump, and the two tablets he must take for the pump keep the wound open. That is why this is the commonest reason these patients come back to hospital.
+
+num: fewer bleeds with the newer pump | the magnetically floated rotor caused fewer strokes, less major bleeding and fewer gut bleeds for each patient-year than the older screw-type pump | In 1,028 patients, 76.9 of 100 with the new pump were alive without a disabling stroke or a pump replacement at two years, against 64.8 of 100 with the old one | momentum19
+num: 2.3 of 100 against 11.3 of 100 | needed the pump itself replaced within two years, new against old | This is why nearly every patient implanted now has the kind of pump he has, and why the older numbers in textbooks read worse than what you will see | momentum19
+
+## Why the stool turns black | g3=His heart, 3D
+Blood that leaves a vessel in the stomach meets acid at once, and acid turns the iron in hemoglobin dark. Bacteria further down the gut finish the work, so what arrives at the other end is black, sticky and strongly smelling. That is called <b>melena</b>, and it takes only about 50 to 100 mL of blood in the stomach to produce it.
+
+The color therefore tells you roughly where the bleeding is. Black means the blood has had hours in acid, so the source is the stomach or the first part of the small bowel. Fresh red blood means a source low down, or a bleed so fast that nothing had time to change.
+
+tip: He had two days of black stools before he came. That is the usual story in these patients, because the bleeding is slow, painless and easy to explain away as tiredness, and because a machine that keeps the blood moving hides a falling hemoglobin for longer than a heart would.
+
+>> From the rotor to the black stool | The order of events | g2@heart:normal=A healthy heart, to compare
+
+? A 72-year-old man with a narrowed aortic valve has repeated bleeding from the gut and no other cause is found. What links the two? | The same molecule, another place | g0@heart:normal=A healthy heart, to compare
++ The same glue is destroyed || Blood forced through a tight opening is pulled apart in the same way as in a pump, the long chains are cut, and the small vessels of the gut lose their glue.
+- The valve throws small clots into the gut || A clot would cause pain and dead bowel, not repeated small bleeds over months.
+- His heart failure congests the gut || Congestion makes a swollen wall, and it does not cut the molecule that holds platelets in place.
+- The two are unrelated in most patients || The link is well described, and the bleeding often stops once the valve is replaced.
+
+? A 58-year-old woman with one of these pumps has an INR of 1.4 and no bleeding. What is the danger on this side? | The other edge | g0@heart:normal=A healthy heart, to compare
++ Clot forming inside the pump || Below the goal the blood clots more easily, and a clot in the rotor is an emergency that shows as dark urine, a rising LDH and a pump working harder.
+- Nothing, since a lower value is safer || Safer against bleeding and more dangerous against clotting, and this pump depends on the blood staying thin.
+- Her pump will slow down by itself || The speed is set by the controller and does not change because of a laboratory value.
+- The driveline will become infected || Infection comes from the skin around the cable and has nothing to do with the INR.
+
+# The alarm
+
+## Four reasons for one alarm | heart/pumpandbleed/6=Four causes, one alarm
+The controller says "low flow". That sentence has four common causes, and they are treated in four different ways, so the alarm is the beginning of the thinking and not the end of it.
+
+table: Cause | What else is found | In him
+row: Too little blood in the chamber, from bleeding or dehydration | Low filling pressures, a low pulsatility index, steady power, a small left ventricle on the echo | This is his: hemoglobin 6.9 g/dL, black stools, central venous pressure (CVP) 8 mmHg at the low end
+row: A clot in the pump | Power rising, dark urine, a rising LDH, the pump working hard against a blocked path | Against it: his LDH is 280 U/L and his power is steady
+row: The right ventricle failing | High central venous pressure (CVP), full neck veins, a swollen liver. The pump can only send on what the right side delivers | Against it: his neck veins are not full
+row: Blood squeezing the heart from outside | Equal high filling pressures, a small quiet heart around the pump | Against it: his echo shows no fluid around the heart
+row: A fast abnormal rhythm | The pump keeps some flow going, so the patient can look calm with a rhythm that would floor anybody else | His rhythm is regular at 84
+
+warn: Never treat the number on the screen. Two of these four get worse with fluid and two get better, so the patient, the neck veins, the echo and the laboratory decide, not the alarm.
+
+## Why his power is the useful number | heart/pumpandbleed/7=Power and LDH
+Power is the electricity the rotor needs to keep its set speed. When a clot sits in the pump the rotor has to fight, so the power climbs while the flow reading, which is calculated from power and speed, becomes unreliable and often reads higher than the truth.
+
+That is why the laboratory matters more than the controller in this question. In patients admitted with a clot in the pump, the markers of destroyed red cells, the LDH and the free hemoglobin in the plasma, were raised, while the measurements from the pump and from the echo were not different from patients without a clot [vadthromb14].
+
+num: LDH 280 U/L | is not raised, and it is the single most useful number against a clot in his pump | A clot grinds red cells between the rotor and its housing, and the contents of those cells, including LDH, spill into the blood. A value that stays normal argues strongly against it | vadthromb14
+num: dark, tea-colored urine | is the bedside version of the same finding | Free hemoglobin passes into the urine when red cells are destroyed faster than the blood can mop them up. His urine is clear | vadthromb14
+
+@alike A low-flow alarm in a patient with one of these pumps | g6=His heart, 3D
+dx: ! A clot inside the pump | Power climbing, dark urine, LDH rising, the alarm persisting after fluid | The pump is being destroyed and so are the red cells. Treatment is urgent and is decided by the implanting center.
+dx: ! The right ventricle failing | A high central venous pressure (CVP), veins standing in the neck, a big liver, a small left ventricle that the pump cannot fill | The pump can never move more than the right side delivers. Fluid may help here, and so may support for the right ventricle.
+dx: ! Blood or fluid squeezing the heart | Filling pressures high and equal, a quiet heart, often in the weeks after the operation | The outside of the heart is the problem, and the treatment is drainage.
+dx: ! A loss of power or a broken cable | No hum at all, alarms about the controller, a patient who is suddenly gray | The simplest and the fastest to fix: batteries, connections, spare controller.
+dx: Too little blood, from bleeding or dehydration | Low filling pressures, pale eyelids or black stools, a dry tongue, a low pulsatility index with steady power | His. Fill the chamber and stop the loss.
+dx: A fast abnormal rhythm | Extra beats or a run of them on the monitor, often with few symptoms because the pump carries on | Easy to miss, because these patients can walk about in rhythms that would put anybody else on the floor.
+settle: Three things separate them: the central venous pressure, the power reading and the LDH. Low filling with steady power and a normal LDH is an empty chamber, a high filling pressure is the right ventricle or the sac around the heart, and a climbing power with a rising LDH is the pump itself.
+trap: Turning the speed up because the flow reads low. If the chamber is empty, a faster rotor pulls the wall of the ventricle against the inlet and the flow falls further.
+
+? A 55-year-old man with one of these pumps has a low-flow alarm, a central venous pressure (CVP) of 19 mmHg, full neck veins and a liver you can feel. What fits? | The same alarm, the other side | g0@heart:normal=A healthy heart, to compare
++ His right ventricle is failing || The pump can only move the blood the right side sends it, and a high filling pressure with a congested liver points there rather than at an empty chamber.
+- He is dehydrated and needs fluid || A central venous pressure of 19 mmHg is the opposite of an empty tank.
+- A clot has formed in his pump || That shows as rising power and a rising LDH rather than as congestion behind the right side.
+- The speed should be raised to push harder || A faster rotor takes more from a chamber that is not being filled, and it can make everything worse.
+
+? A 67-year-old woman with one of these pumps comes in with dark urine, an LDH of 1,450 U/L and a controller that shows rising power. What is happening? | Power up, urine dark | g0@heart:normal=A healthy heart, to compare
++ A clot is forming inside the pump || Red cells are being destroyed between the rotor and its housing, which raises the LDH and colors the urine, and the rotor needs more electricity to hold its speed.
+- She is bleeding into her gut || Bleeding lowers the hemoglobin and does not raise the LDH or darken the urine this way.
+- She is dehydrated from the summer heat || That gives a low-flow alarm with steady power and a normal LDH.
+- Her driveline is infected || Infection shows at the skin and with fever, and it does not destroy red cells.
+
+# Stopping it
+
+## The first hour | heart/pumpandbleed/8=The first hour
+Three things happen at once, and the order matters less than the fact that none of them waits for the others.
+
+table: What is done | Why
+row: Two units of red cells, slowly | A hemoglobin of 6.9 g/dL with an active bleed needs replacing, and slowly because his left ventricle is weak
+row: Warfarin stopped, and vitamin K given | His INR of 3.4 is above the goal of 2 to 3, and the bleeding will not stop while it stays there
+row: Aspirin stopped | It is the easiest of the three bleeding reasons to take away, and it is often not restarted afterward
+row: A proton pump blocker into the vein | Acid dissolves the young clot on a bleeding vessel in the stomach, and raising the pH in the stomach lets it hold
+row: The implanting center called | They decide how far the blood thinning may be reversed and for how long, because the other end of that decision is a clot in his pump
+
+warn: Do not reverse him completely without that conversation. Clotting factor concentrates and large amounts of vitamin K can tip a pump into clotting, and the team who put it in knows his pump, his speed and his history.
+
+## Finding the vessel | heart/pumpandbleed/5=The camera view
+A camera goes down into the stomach. In patients like him the picture is often a small red tangle a few millimeters across, flat against the wall, sometimes with a thin jet coming from it. That is the angiodysplasia.
+
+It is treated where it is found, usually by burning it closed with argon gas through the camera. The trouble is that it is rarely the only one. Others sit further down the small bowel where no ordinary camera reaches, which is why these patients can bleed again weeks later with a normal stomach on the report.
+
+num: a camera that is swallowed | is the next step when the stomach and the first part of the gut look normal and the bleeding goes on | A capsule the size of a large tablet takes pictures all the way down the small bowel, which is where the rest of these tangles usually are | lvadgib18
+num: octreotide | is given in some centers when the bleeding keeps coming back | It is a copy of a natural hormone. It helps platelets stick together, tightens the vessels of the gut and lowers the blood flow through them. It is supported by case series and small trials rather than by a large randomized one | lvadgib18
+
+## When he can be thinned again | g8p=What to watch
+The hardest question comes two days later, when he has stopped bleeding. Leave him unthinned and he may clot his pump. Thin him and he may bleed again from a vessel that was never found.
+
+table: What is usually done | The thinking
+row: Warfarin restarted after a day or two without bleeding | The pump needs it, and the longer he is without it the higher the risk of a clot inside it
+row: Sometimes a lower target, such as an INR of 2.0 to 2.5 | A compromise between the two harms, decided by the center rather than at the bedside
+row: Aspirin often left out for good | The newer pump was tested in a trial in which many patients took no aspirin, and leaving it out lowers bleeding without a clear cost
+row: Iron, by vein | Months of slow loss empty the iron stores, and tablets are poorly absorbed after a bleed
+row: A plan in writing | He goes home with the names and numbers: what to do at the first black stool, and whom to call
+
+err: To turn the pump speed up because the flow reads low | In a chamber that is empty, a faster rotor pulls the wall against the inlet, the flow drops further and runs of extra beats begin | Fill the chamber, stop the bleeding, and change the speed only with an echo running and the center on the telephone
+err: To reverse the INR all the way to 1.0 on your own | The same blood that is bleeding has to stay thin enough for a machine that clots | Reverse it toward the lower end of his goal, with the implanting center deciding how far
+err: To treat the low blood pressure with a large fluid bolus before the blood is given | What he has lost is blood, and salt water lowers the hemoglobin further | Red cells are the fluid of choice here, with small amounts of crystalloid while they are being prepared
+err: To take the absent pulse as a cardiac arrest | He is awake and talking, and he has never had a pulse to feel | Judge him by whether he is awake, warm and making urine, and by the hum and the controller
+
+? A 63-year-old man with one of these pumps stops bleeding after two units of blood and a camera. His INR is 1.2 and the nurse asks when the warfarin restarts. What is the usual answer? | The second danger | g0@heart:normal=A healthy heart, to compare
++ After a day or two without further bleeding || The pump clots when the blood is left thin for too long, so the thinner goes back as soon as the bleeding has clearly stopped, often at a lower target.
+- Not at all, since he has proved he bleeds || A pump without a blood thinner is a pump that will clot, and that is the more dangerous of the two harms.
+- Immediately, before he leaves the endoscopy room || The clot on the treated vessel is hours old and needs a little time.
+- Only after a capsule camera has seen the whole bowel || That can take days to arrange, and his pump cannot wait that long.
+
+# Living with it
+
+## What his partner does | g5=His heart, 3D
+She is part of the treatment, and she is the reason he is alive tonight. She changes two batteries a day, keeps a charged spare in the car, dresses the skin where the cable leaves his belly, and knows the alarms by their sound. She is also the person who noticed that he was pale and that the stools had changed color.
+
+table: Daily | Why it matters
+row: Two charged batteries, and a spare set | A pump without power stops, and a stopped pump is an arrest
+row: The driveline dressing, with clean hands | The cable passes through skin that never fully closes, and infection along it is the second common reason these patients come back
+row: The cable anchored to his belt | A pull on the cable at the skin opens the tunnel and lets bacteria in
+row: Weight and blood pressure written down | A rising weight and a rising pressure both make the pump work against more resistance
+row: No swimming, no baths | Water along the driveline is an infection waiting to happen
+
+## The valve that hardly opens | g7=His heart, 3D
+His echo says the aortic valve does not open. The pump sends blood into the aorta above it, so the pressure above the valve stays high all the time while the chamber below it is kept empty, and the valve has no reason to part.
+
+That has two consequences over months. Blood sits still in the pocket just above a valve that never moves, which is a place where clot can form, and the leaflets, never being worked, can fuse at their edges and then leak. A leaking aortic valve in such a patient is a circle: blood returns into the ventricle, the pump sends it up again, and very little of it ever reaches the body.
+
+tip: This is why the speed is not simply turned as high as it will go. The teams aim for a speed at which the valve still opens every few beats, and they check it with an echo while they change the setting.
+
+## The things that never change | heart/pumpandbleed/9=What never changes
+Three facts follow him everywhere, and they belong on the first line of any handover, in any department.
+
+- <b>He has no pulse and no readable oxygen saturation.</b> A machine that cannot find a pulse is not telling you that he is dying.
+- <b>His blood pressure is a single mean number</b>, measured with a Doppler probe, aimed at 70 to 90 mmHg.
+- <b>His blood must stay thin</b>, which means every procedure, every injection and every tooth extraction is planned with the center that implanted the pump.
+
+why: His implanted defibrillator is still there and still works. The pump keeps him alive through rhythms that would kill another person, so a shock from the device may be the first thing that tells anybody he was in a dangerous rhythm at all.
+
+## Telling it to the next person | g8=His heart, 3D
+how: Say what he has before you say what is wrong: a continuous-flow pump for 18 months, as his permanent treatment.
+how: Give the two numbers that matter tonight: a hemoglobin of 6.9 g/dL, down from 10.5, and an INR of 3.4 against a goal of 2 to 3.
+how: Say what argues against the dangerous alternative: an LDH of 280 U/L and steady power, so not a clot in the pump.
+how: Say what has been done: two units of red cells, warfarin and aspirin stopped, vitamin K given, acid blocker running, endoscopy booked.
+how: Say who has been called: the center that implanted the pump, because the decision about his blood thinner is theirs.
+
+? A 60-year-old man with one of these pumps is to have a tooth pulled next week. His dentist asks whether the warfarin can simply be stopped for five days. What is the answer? | A small procedure, a big decision | g0@heart:normal=A healthy heart, to compare
++ The center that implanted the pump decides || Five days without a thinner is a real risk of a clot in the rotor, and the plan, including any bridging, is made with the team who know his pump.
+- Yes, five days is standard before dental work || That rule comes from patients without a machine in their chest, where stopping is usually safe.
+- He should stop only the aspirin || The aspirin is often already gone, and the question asked was about the warfarin.
+- The tooth should simply be left alone || An infected tooth is its own danger for somebody with a device in the bloodstream.
+
+? A 57-year-old woman with one of these pumps has a shock from her implanted defibrillator while she is shopping, and she feels well afterward. Why could she walk about in a dangerous rhythm? | Why the rhythm did not floor her | g0@heart:normal=A healthy heart, to compare
++ The pump kept her blood moving || A continuous-flow pump goes on emptying the left ventricle even when the ventricle itself is fibrillating, so these patients can stay awake in rhythms that would be fatal otherwise.
+- The shock came before the rhythm did || A defibrillator fires in answer to a rhythm, not ahead of it.
+- Her rhythm was harmless in the first place || A device that fires has met a rhythm on its treatment list, and that list is not harmless.
+- The pump corrected the rhythm itself || The pump moves blood. It has no effect on the electricity of the heart.
+
+# Remember
+
+## The six things | g4=His heart, 3D
+table: The point | Why it matters
+row: No pulse is normal | Judge him by whether he is awake, warm and making urine, by the hum and by the controller, never by the wrist
+row: The blood pressure is one mean number | A Doppler opening pressure stands for the mean arterial pressure (MAP), with an aim of 70 to 90 mmHg [vaddopp19]
+row: Bleeding has three causes at once | Warfarin, aspirin, and a rotor that cuts the long von Willebrand chains and grows fragile vessels in the gut [vwfshear15]
+row: A low-flow alarm has four answers | An empty chamber, a failing right ventricle, fluid around the heart, or a clot in the pump, and two of them get worse with fluid
+row: LDH and power separate them | A normal LDH with steady power argues strongly against a clot in the rotor [vadthromb14]
+row: If he is unresponsive and badly perfused, compress | The national statement supports chest compressions while a second person checks pump, alarms, driveline and batteries [vadcpr17]
+
+tip: The one change that is tempting and wrong is turning the speed up when the flow reads low. If the chamber is empty, a faster rotor pulls the wall of the ventricle onto the inlet, and the flow falls further.
+
+## Where to go next | g0=At the bedside
+The simulator runs this patient as he arrives, with the controller numbers and the Doppler pressure: <a href="/heart/?case=lvad">open the pump patient</a>.
+
+The companion case takes the same machine and the other cause of the same alarm: a man who lost fluid through two days of vomiting, whose pump is pulling the wall of an empty chamber onto its inlet. Between them the two cover nearly every call you will get about one of these pumps.
+
+? His controller shows a flow of 3.1 liters a minute, steady power and a low pulsatility index, and his LDH is 280 U/L. What does this combination say? | Your patient | g0@heart:normal=A healthy heart, to compare
++ There is too little blood in the chamber || Steady power with a normal LDH argues against a clot, and a low pulsatility index with a low flow fits a chamber that is not being filled, which here is the bleeding.
+- A clot is forming in the pump || That raises the power and the LDH, and both of his are unremarkable.
+- The pump speed has dropped by itself || The speed is set and held by the controller, and his reads 5,400 turns a minute as it should.
+- His right ventricle has failed || That fills the neck veins and raises the central venous pressure (CVP), and neither is the case.
+
+=== heart:protamine | 45
+
+# Three minutes in
+@patient
+
+## The operation was over | g1p=What went wrong
+Her mitral valve was repaired, the clamp came off, she came off the heart and lung machine without trouble, and the surgeon had begun to think about closing. Protamine, the medicine that cancels heparin at the end of every bypass operation, was started three minutes ago.
+
+Then the anesthesiologist calls out two numbers: the pressure in the pulmonary artery is climbing and her blood pressure is 58 mmHg. Her chest is still open, so everyone in the room can see the cause directly: her right ventricle is tense, swollen and barely moving.
+
+why: Almost nothing else in heart surgery produces this exact combination in three minutes. The timing with the infusion, a right ventricle that fails in front of you and a left side that is empty and squeezing well together make a reaction to protamine the first thought rather than the last.
+
+## What the numbers say in the first minute | g7p=What you find
+table: Measured | In her | What it says
+row: Blood pressure | 58/34 mmHg, from a normal pressure minutes ago | Not enough blood is reaching her left ventricle to be pumped out
+row: Heart rate (HR) | 118 | The only compensation left to her
+row: Oxygen on the finger clip (SpO2) | 86% on 100% oxygen | Blood is struggling to cross her lungs
+row: Airway pressure | 38 cmH2O, from 22 | Her lungs have become stiff within minutes
+row: The right ventricle, seen directly | Tense, swollen, hardly moving | The chamber that has to push blood through the lungs has met a wall
+row: The left ventricle on the echo | Small, empty, squeezing strongly | It is not failing. It is receiving almost nothing to pump
+row: Activated clotting time | 168 seconds | The protamine has already done part of its job, which matters for what comes next
+
+sum: What her left ventricle is short of | An empty chamber with a strong squeeze, and a right ventricle that cannot deliver | The problem is not her pump. It is everything upstream of it, which is the lungs
+
+warn: An empty, vigorous left ventricle beside a swollen, still right ventricle is one of the most useful pictures in critical care. It says the obstruction lies between the two of them, in the lungs, and it changes the treatment completely.
+
+## What you find | g0=In the operating room;g7=Her heart, 3D
+find: Her right ventricle, seen directly in the open chest | Tense and swollen, moving very little, where it moved normally five minutes ago. | The chamber meeting the sudden resistance. Seeing it directly is a privilege of an open chest and it removes all doubt about which side has failed.
+find: The echo from the esophagus | A ballooned right ventricle, a septum pushed flat, an empty left ventricle that squeezes well, no air, and the repaired valve holding. | Four answers at once: right heart failing, left heart empty rather than weak, no air in the circulation, and the operation itself is not the problem.
+find: The ventilator | Airway pressure risen from 22 to 38 cmH2O. | Her lungs have become stiff and tight within minutes, which is part of the same reaction.
+find: Her skin, face and arms | No hives, no swelling, no flush. | The absence that matters. This is what separates what is happening from an allergic reaction, and it is looked for deliberately.
+find: The infusion running into her central line | Protamine, started three minutes ago, still running. | The cause, and the first treatment is to stop it.
+find: The blood gas | pH 7.24, carbon dioxide 49 mmHg, lactate 3.8 mmol/L. | The acid of a few minutes of poor output. It tells how long this has been going on rather than what it is.
+
+? A 58-year-old man becomes suddenly hypotensive four minutes after protamine at the end of bypass. His echo shows a ballooned right ventricle and a small, vigorous left ventricle. What does that pattern mean? | Where the obstruction lies | g0@heart:normal=A healthy heart, to compare
++ The lungs are obstructing the flow || A right ventricle that is swollen and a left ventricle that is empty but strong place the problem between them, in the vessels of the lungs.
+- His left ventricle has failed || A failing left ventricle is enlarged and weak, and his is small and squeezing hard.
+- He is bleeding into the chest || Bleeding empties both ventricles, and his right one is swollen rather than empty.
+- There is air in his coronary arteries || Air usually shows as a region of the heart that stops moving, and it would be seen on the same echo.
+
+? Her activated clotting time is 168 seconds three minutes into the protamine. Why is this number worth knowing in this emergency? | What comes next | g0@heart:normal=A healthy heart, to compare
++ It says how much heparin is left || Going back on the heart and lung machine needs full heparin again, so knowing how much has been undone decides what has to be given.
+- It predicts the severity of the reaction || The reaction comes from the complexes that form, not from the clotting time reached.
+- It shows whether she is bleeding || Bleeding is judged by what the surgeon sees in the chest, not by this number alone.
+- It decides the dose of epinephrine || That dose is decided by her blood pressure and her right ventricle.
+
+# Why the lungs clamp
+
+## What protamine is, and what it is for | g2p=Her heart as a pump
+Heparin works because it is a long, strongly negative molecule. Protamine is a short, strongly positive one, taken originally from the sperm of salmon, and it cancels heparin by binding to it: the two stick together by their opposite charges and neither can act any more.
+
+num: 1 mg of protamine | cancels at least 100 units of heparin, and it is given by very slow injection over ten minutes in doses not above 50 mg | The rate is in the label for the reason this whole case exists. Given quickly, the same dose is far more likely to produce a reaction | protam25
+
+why: Every heart operation that uses the bypass machine ends with this medicine, which is why a rare reaction to it is seen regularly by people who work in these rooms. It is not an exotic event; it is a known price of a routine step.
+
+## The complexes, not the medicine | g3p=Seconds to minutes
+The danger is not protamine by itself and not heparin by itself. It is the complexes they make when they meet, which the immune system reads as foreign particles.
+
+Those complexes switch on the complement cascade, and the small fragments it releases reach the cells that line the blood vessels of the lungs and the large scavenging cells sitting in them. Those cells release thromboxane, a messenger that clamps down the small arteries of the lungs. The whole lung circulation tightens within a minute or two.
+
+num: a rise in thromboxane with catastrophic pulmonary hypertension | followed the heparin-protamine complexes, while heparin on its own produced neither | The experiment was done in sheep, so the number belongs to the mechanism rather than to her. It shows why giving it slowly, so that fewer complexes form at once, matters | protox93
+
+## Three shapes of the same reaction | g4p=The right heart
+table: Type | What it looks like | What is behind it
+row: Type I | A drop in blood pressure during a fast injection, which recovers when the infusion is slowed or stopped | The speed of the injection itself, and it is the commonest by far
+row: Type II | Hives, swelling, wheeze and collapse, like any other severe allergic reaction | Antibodies, either true allergy or a release from mast cells without antibodies
+row: Type III | Sudden clamping of the lung vessels, a right ventricle that cannot empty, and collapse without any rash | Complement and thromboxane, and it is the one in this room
+
+sum: Which one is hers | Collapse three minutes in, pressure in the pulmonary artery climbing, a tense right ventricle, stiff lungs, no hives, tryptase 6 ng/mL | The third kind, the one that is most often mistaken for something else [prottype26]
+
+tip: The three types are not three illnesses so much as three doors into the same event. What matters at the bedside is that the third kind is treated through the lung vessels and the right ventricle, while the second is treated as an allergic reaction.
+
+## Why she, and not the patient before her | g5p=Most cases
+Her label lists the risk factors, and she has two of them written in her history.
+
+- <b>Thirty years of NPH insulin.</b> That insulin contains protamine, and people who inject it daily make antibodies against it. In one study of patients having bypass surgery, 29 of every 100 had developed antibodies to protamine and heparin complexes [protab13].
+- <b>A rash after eating shrimp.</b> Allergy to fish is listed as a possible risk factor, which is often explained by the fact that protamine comes from fish, although the connection is weaker than the insulin one [protam25].
+- Other risk factors on the same label: a large or repeated dose, rapid injection, protamine given before, a weak left ventricle, and abnormal pressures in the lungs before the operation.
+
+warn: None of these risk factors is a reason to withhold protamine, because the bleeding from unreversed heparin after an open-chest operation is its own emergency. They are a reason to give it slowly, to watch the pressure in the pulmonary artery while it runs, and to have the room ready.
+
+? A patient with type 1 diabetes who has used NPH insulin for twenty years is having a bypass operation. What does that history change? | A common medicine, an uncommon risk | g0@heart:normal=A healthy heart, to compare
++ The protamine is given more carefully and watched || That insulin contains protamine, daily injection leads to antibodies in many patients, and the label names it as a risk factor, so the medicine is run slowly with the pulmonary pressure watched.
+- Protamine must not be given at all || Leaving heparin unreversed after an open-chest operation creates a bleeding emergency of its own.
+- The heparin dose should be halved || A half dose of heparin risks clot in the circuit, which is a catastrophe of a different kind.
+- Nothing, because insulin and protamine are unrelated || NPH insulin contains protamine, which is precisely why it matters.
+
+? Why does giving protamine slowly reduce the chance of the severe reaction? | Rate and complexes | g0@heart:normal=A healthy heart, to compare
++ Fewer complexes form at any one moment || The reaction is driven by heparin-protamine complexes switching on complement, so spreading the dose over ten minutes keeps the amount present at any moment low.
+- It gives the kidneys time to clear it || Clearance over ten minutes is far too slow to explain the difference.
+- Slow injection reduces the dose given || The same total dose is given either way.
+- It allows the heparin to wear off first || Heparin is still fully present, which is the reason the medicine is being given at all.
+
+# Not an allergy
+
+## The three things that say it is not | g6p=How her body reacts
+It would be easy, and wrong, to call this an allergic reaction and treat it as one. Three findings in this room argue against that, and they are worth knowing because they take ten seconds to check.
+
+- <b>Her skin.</b> No hives, no swelling of the lips or face, no flush, at a moment when her pressure is 58/34 mmHg. A severe allergic reaction with collapse almost always marks the skin.
+- <b>Her tryptase.</b> 6 ng/mL, which is normal. Tryptase is released in large amounts when mast cells empty themselves, so a normal level taken near the event argues against that mechanism.
+- <b>The shape of the failure.</b> Her resistance has not collapsed. Her lung vessels have clamped, her right ventricle is tense and her left ventricle is empty, which is the opposite of the warm, wide-open vessels of an allergic collapse.
+
+why: The difference decides the treatment. If her vessels had opened wide, the answer would be to fill them and tighten them. Her vessels have closed, in the lungs, so the answer is to open those vessels and to support the chamber that is being asked to push through them.
+
+## What else collapses in this minute | g7p=What you find
+A collapse at the end of a heart operation has a short list of causes, and the team runs through all of them while the protamine is being stopped, because two of them need the opposite treatment. What narrows the list quickly in this room is how much can be seen directly: her chest is still open, an echo probe is already in her esophagus, and a catheter is measuring the pressure in her pulmonary artery.
+
+@alike Sudden collapse as the chest is closed | g0@heart:normal=A healthy heart, to compare
+dx: ! A type III protamine reaction | Starts within minutes of the infusion, the pressure in the pulmonary artery climbs, the right ventricle is tense, the left ventricle is empty and strong, and the skin is clear | Stop the infusion. The lung vessels and the right ventricle are the targets
+dx: ! A severe allergic reaction | Hives, swelling and wheeze with vessels that are wide open everywhere, and a tryptase that rises | Treated as an allergic collapse, and the tryptase drawn early is what settles it afterwards
+dx: ! Air in the coronary arteries | A region of the heart stops moving on the echo, often the part supplied by the right coronary artery, and the rhythm changes | Common after an open chamber, treated by raising the pressure and waiting, with the head down
+dx: ! Blood collecting around the heart | Both ventricles squeezed and small, the veins of the neck full, and the chest drains may be clotted | The chest is already open here, which is what makes it unlikely in this room
+dx: A failed valve repair | A loud leak on the echo, a left atrium under pressure, and a left ventricle that is full rather than empty | Back on the machine and repair it again
+dx: The right coronary artery kinked or occluded by the operation | The right ventricle fails, which looks similar, with changes in the lower leads of the EKG rather than a rise in lung pressure | An angiogram or a direct look by the surgeon
+settle: The timing with the infusion, the pressure in the pulmonary artery, an echo showing an empty left ventricle with a ballooned right one, and skin with no hives. Those four separate all six within a minute.
+trap: Treating it as an allergic collapse and giving large amounts of fluid. A right ventricle that cannot empty is made worse by volume, and the left ventricle stays empty whatever is poured in.
+
+## Why filling her would be wrong | g6p=How her body reacts
+Her left ventricle is empty, so the instinct is to give fluid. On this occasion the instinct is wrong, and the reason is worth holding on to.
+
+The blood is not missing. It is stuck behind a right ventricle that cannot push it through clamped lungs, and that ventricle is already stretched. Adding volume stretches it further, and a stretched right ventricle pushes the septum across into the left ventricle and empties it even more, which is exactly the flat septum her echo already shows.
+
+tip: When the left side is empty and the right side is swollen, treat the obstruction, not the volume. A small amount of fluid does no harm, and liters make the picture worse.
+
+? A patient collapses two minutes into protamine with hives on the chest and arms, a warm flush, and wide-open vessels on the echo with a full, vigorous left ventricle. How does this differ from her case? | Two reactions, two treatments | g0@heart:normal=A healthy heart, to compare
++ The vessels are open rather than clamped || The skin changes and the open vessels describe an allergic collapse, which is treated by filling and tightening the circulation rather than by opening the lung vessels.
+- It is the same reaction at a different stage || The two have different mechanisms and opposite circulations, so they are not stages of one event.
+- The difference only matters for the records || The treatments point in opposite directions, so the difference decides what is done in the next minute.
+- Hives are common in the lung-clamping reaction || The absence of skin changes is one of the findings that points away from an allergic mechanism.
+
+# Undo it
+
+## Stop it, then support the pressure | g8p=Stop and support
+The first move costs nothing and takes a second: the protamine is stopped. No more complexes form, and in the milder forms of this reaction that alone is enough.
+
+Her form is not mild, so the pressure is supported at the same time. Epinephrine 50 micrograms is given intravenously, a dose far smaller than the milligram used in a cardiac arrest, because the aim is to hold her coronary arteries supplied for the next two minutes rather than to restart a heart.
+
+num: consider fluids, epinephrine, dobutamine or dopamine | is what the label itself says for the patient who is hypotensive after protamine | The label also names catastrophic pulmonary vasoconstriction and pulmonary hypertension in its boxed warning, so this is a recognized emergency with a recognized response rather than an improvisation | protam25
+
+why: Epinephrine is chosen here for two effects at once. It raises the pressure in the aorta, which is what supplies the right ventricle's own muscle, and it makes that ventricle squeeze harder. Both matter, because a right ventricle that is failing against high pressure is also starving.
+
+## Open the lung vessels | g9=Her heart, 3D
+table: What is given | What it does | Why it suits this moment
+row: Inhaled nitric oxide | Relaxes the small arteries of the lungs, in the parts of the lung that are ventilated | It is breathed in, so it acts where the clamping is and is destroyed before it reaches the body's circulation, which means it does not lower her blood pressure
+row: Milrinone | Relaxes vessels and makes the heart muscle squeeze harder, by a different pathway from epinephrine | It helps the right ventricle in both of the ways it needs, and it can lower the blood pressure, so it is run beside a vasopressor
+row: 100% oxygen | Oxygen itself relaxes the lung vessels | Already running, and it is the reason her saturation of 86% is so striking
+
+num: no clear effect on death | was found when inhaled nitric oxide was reviewed across trials in patients with lung injury, although the oxygen in the blood improved | That is a different question from this one. Here it is used for minutes to hours against an acute clamping of the lung vessels, not for days in a lung illness | no16
+
+warn: Inhaled nitric oxide is not stopped abruptly once it has been running. The lung vessels rebound and tighten again, which in this patient would recreate the emergency.
+
+## If that is not enough | g10p=Back on the machine
+If the right ventricle still cannot deliver, the answer is to take the work away from it entirely, which means going back on the heart and lung machine.
+
+That requires full heparin again. Her activated clotting time of 168 seconds says that much of it has been cancelled, so a full dose is given before the cannulas go back in. The machine then supports her while the reaction passes, which in most patients takes ten to thirty minutes, and she comes off it a second time with the protamine given slowly afterwards or not at all.
+
+tip: The team stays close to the machine at this moment in every bypass operation, with the cannulas not yet removed. That is not superstition. It is because of exactly this event, and it is the reason a patient can be back on support within minutes.
+
+? A patient has a type III protamine reaction with a tense right ventricle and a mean arterial pressure (MAP) of 45 mmHg. Why is inhaled nitric oxide preferred over an intravenous vessel relaxant? | Where the medicine acts | g0@heart:normal=A healthy heart, to compare
++ It opens the lung vessels only || It is breathed into the ventilated lung and destroyed almost immediately in the blood, so it opens the clamped vessels where they are without widening the rest of the circulation.
+- It works faster than any intravenous medicine || Several intravenous vessel relaxants act within a minute too, which is not the reason.
+- It also treats the allergic part of the reaction || This reaction is not driven by allergy, and nitric oxide does nothing for allergy in any case.
+- It can be stopped instantly with no consequences || Stopping it suddenly causes the lung vessels to rebound, which is why it is weaned.
+
+? Her activated clotting time is 168 seconds and the team decides to go back on the heart and lung machine. What must happen first? | Undoing the reversal | g0@heart:normal=A healthy heart, to compare
++ Full heparin is given again || The circuit clots within minutes without it, so the reversal that has already happened has to be undone before any blood enters the machine.
+- The protamine must be allowed to wear off || Waiting for that is both slow and unnecessary, since heparin can simply be given again.
+- A platelet transfusion is given first || Platelets are not what keeps blood from clotting in the circuit, and they are not the issue here.
+- Her blood pressure must be normal first || The machine is what will restore her pressure, so waiting for a normal pressure defeats the purpose.
+
+# Next time
+
+## How it is given when the risk is known | g1p=What happened
+The lesson of this room is not that protamine is dangerous. It is that a medicine given at the end of every bypass operation deserves the same attention as the operation.
+
+how: Ask before the operation about protamine-containing insulin, about protamine given before, and about fish allergy, and say the answer out loud to the room.
+how: Give it by slow injection over ten minutes, which is what the label asks for, rather than pushing it to finish the case.
+how: Watch the pressure in the pulmonary artery while it runs, because in this reaction that number moves first, before the blood pressure falls.
+how: Keep the cannulas in place and the heart and lung machine primed until the full dose has been given and the patient has been stable for several minutes.
+how: If the pressure falls, stop the infusion first and look at the right ventricle on the echo before reaching for anything else.
+
+warn: A reaction does not mean the patient can never receive it again, and it does mean the next team has to know. It belongs in her record in plain words: which reaction, how it looked, and what was done.
+
+## The hours afterwards | g11p=What to watch
+Once the lung vessels open again and her right ventricle recovers, two things need watching for the rest of the day.
+
+- <b>Bleeding.</b> She has had heparin twice and protamine partly twice, she has been back on the machine, and her platelets have been through both. The chest drains are watched closely.
+- <b>Her right ventricle.</b> A ventricle that has been acutely stretched does not return to normal immediately, so the central venous pressure and the echo are followed before she is asked to manage without support.
+- <b>Her lungs.</b> Airway pressures that rose to 38 cmH2O and a reaction that can leave water in the lungs mean she may need the ventilator longer than a routine valve repair would.
+- <b>Her blood sugar.</b> Thirty years of type 1 diabetes, a long operation and a shock state together make her glucose unstable in both directions.
+
+## Tell it in one minute | g2=Her heart, 3D
+The handover in this case is short, and the order of the sentences is what makes it useful to the next person.
+
+how: Name the event and its timing: collapse three minutes into protamine after a mitral repair, with the pressure in the pulmonary artery rising and the right ventricle tense in an open chest.
+how: Say what it was not: no hives, tryptase 6 ng/mL, and a left ventricle that was empty and strong, so not an allergic collapse.
+how: Say the risk factors that were there all along: thirty years of NPH insulin, and a rash after shrimp.
+how: Say what was done in order: protamine stopped, epinephrine 50 micrograms, inhaled nitric oxide and milrinone, then heparin again and back on the machine.
+how: Say what the record must carry: a type III protamine reaction, described in plain words, so that nobody gives it quickly to her again.
+
+? A patient who had this reaction needs another heart operation in two years. What should the next team do? | Writing it down properly | g0@heart:normal=A healthy heart, to compare
++ Read the record and plan the reversal in advance || The value of writing down which reaction occurred is that the next team can decide deliberately how, how slowly, or whether to reverse the heparin.
+- Avoid heparin entirely for that operation || Heparin is what makes the bypass machine possible, and it was not the problem.
+- Give the protamine faster to get it over with || Speed is the risk factor that the label names first, so this is the opposite of what the record asks for.
+- Nothing, because these reactions do not happen twice || Previous exposure to protamine is itself on the label's list of risk factors.
+
+# Remember
+
+## The six things | g4=Her heart, 3D
+table: The point | Why it matters
+row: The timing names the cause | Collapse within minutes of the infusion, at the end of a bypass operation, is a protamine reaction until proven otherwise
+row: It is the complexes that do it | Heparin and protamine bound together switch on complement, which releases thromboxane and clamps the lung vessels [protox93]
+row: Empty left, swollen right | A small vigorous left ventricle beside a tense right one places the obstruction in the lungs and rules out most other causes
+row: Clear skin and a normal tryptase | Point away from an allergic collapse and toward the lung-clamping form, which is treated in the opposite direction [prottype26]
+row: Her history predicted it | Thirty years of NPH insulin, which contains protamine, and a fish allergy, both named on the label [protam25]
+row: The order of treatment | Stop it, support the pressure, open the lung vessels, and go back on the machine if the right ventricle still cannot deliver
+
+tip: Two sentences are worth carrying out of this case. Give protamine slowly, over ten minutes, in every patient. And when the left ventricle is empty while the right one is swollen, do not reach for fluid.
+
+## Where to go next | g0=In the operating room
+Her case runs in the simulator with the open chest, the tense right ventricle and the three treatments in order: <a href="/heart/?case=protamine">open her case</a>.
+
+The right ventricle in crisis from a different cause, in a woman whose lung pressure has been high for years, is the nearest relative of this case: <a href="/heart/?case=rvfcrisis">the right heart crisis</a>. For warm, open vessels after bypass, which is the opposite circulation with the same surgery behind it, see <a href="/heart/?case=vasoplegia">open vessels after bypass</a>.
+
+? In the middle of this reaction, someone suggests a liter of fluid because the left ventricle looks empty. What is the best reply? | The instinct to fill | g0@heart:normal=A healthy heart, to compare
++ The volume is stuck behind her right ventricle || Fluid stretches a ventricle that already cannot empty, and the septum it pushes across makes the left ventricle smaller still.
+- Fluid is correct, since the left side is empty || An empty left ventricle caused by obstruction upstream is not the same as an empty circulation.
+- Fluid is safe as long as it is warmed || Temperature is not what makes the volume harmful here.
+- Give blood instead of clear fluid || Any volume loads the same stretched ventricle, whatever it is made of.
