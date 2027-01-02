@@ -15359,4 +15359,461 @@ S.push({id: 'drownedfilter', sim: 'heart', lv: 'Organ', title: 'The drowned filt
   }
 });
 
+
+S.push({id: 'manynuclei', sim: 'heart', lv: 'Cell', title: 'Many nuclei in one cell: ten days from a stone wall to a pump',
+  zin: 'myo-ap', zout: 'organ',
+  kw: /giant cell|multinucleated|eosinophil|antithymocyte|cyclosporine|bioptome|biopsy|VA-ECMO|ICD|ulcerative colitis/i,
+  src: [['Giant cell myocarditis: what happens without treatment, and with it (NEJM 1997)', P('9197214')],
+    ['What a biopsy of the right ventricle finds, and how often (J Card Fail 2002)', P('12016630')],
+    ['Carrying the circulation through to a transplant (JACC Case Reports 2022)', P('35257100')],
+    ['Recognising fulminant myocarditis and holding the flow up (AHA 2020)', P('31902242')],
+  ],
+  steps: [
+    {t: 'Ten days ago, building a wall', d: '<b>What you see:</b> healthy heart muscle with a small vessel running through it. One T cell, which should be patrolling his bowel, pushes between the cells of the vessel wall and into the muscle. It has mistaken something in the heart for something it was trained to attack.<br><b>Why it matters:</b> there is no virus in this story. His ulcerative colitis is the clue: the same kind of misdirected immune attack turns up in the heart in a small number of people.<br><b>Numbers:</b> ten days from building a stone wall to shock. Virus tests negative, mild eosinophilia.'},
+    {t: 'It calls for help', d: '<b>What you see:</b> the T cell releasing interferon gamma, and macrophages arriving through the same vessel. Each one that answers calls more.<br><b>Why it matters:</b> the damage from here on is done by the cells that answered the call, not by anything infectious. That is why the treatment is aimed at the T cell and not at a germ.<br><b>Numbers:</b> troponin I 24 ng/mL, NT-proBNP 19,400 pg/mL.'},
+    {t: 'They fuse into one cell', d: '<b>What you see:</b> several macrophages running together into a single large cell that keeps all of their nuclei, arranged in a ring around the edge. This is the giant cell the disease is named after.<br><b>Why it matters:</b> a pathologist looking down a microscope can name this disease in minutes, and the name changes everything that is done next. Ordinary heart failure treatment will not touch it.<br><b>Numbers:</b> a biopsy is the only way to find it; nothing in the blood says giant cell.'},
+    {t: 'What they eat, and what it looks like', d: '<b>What you see:</b> the muscle disappearing in ragged patches with living fibers left between them, and eosinophils scattered through. Beside it, for comparison, the neat round nodules that sarcoidosis builds. This is not that.<br><b>Why it matters:</b> sarcoidosis of the heart is the disease most easily confused with this one, and it is treated far more gently. The shape of the damage under the microscope is what separates them.<br><b>Numbers:</b> widespread dead muscle, T cells, eosinophils, and multinucleated giant cells without neat nodules.'},
+    {t: 'Current running in a circle', d: '<b>What you see:</b> a slice through his left ventricle. Around a patch of dead muscle the current cannot go straight, so it runs around the edge and comes back to where it started, over and over. That is the ventricular tachycardia on the monitor.<br><b>Why it matters:</b> three antiarrhythmic drugs did nothing, because the problem is the shape of the damage, not the chemistry of the cell.<br><b>Numbers:</b> VT at 158, BP 76/52, 18 mL a beat from a chamber of about 100 mL, 2.8 L/min.'},
+    {t: 'A shock timed to the beat', d: '<b>What you see:</b> 100 joules delivered on the R wave, not between beats, and the circle breaks. Underneath is a heart that is still badly damaged: the beats run slowly through it, so the PR is long and the QRS is wide.<br><b>Why it matters:</b> the shock buys time. It treats nothing.<br><b>Numbers:</b> sinus 118, PR 0.24 s, wide QRS, BP 82/56, 27 mL a beat from about 150 mL, 3.2 L/min.'},
+    {t: 'Crumbs from the septum', d: '<b>What you see:</b> a bioptome going down the neck vein into the right ventricle and taking small pieces from the septum. The damage is patchy, so one visit can miss it.<br><b>Why it matters:</b> this is the one test that changes the treatment, and it has to be done early. Waiting for the heart to "declare itself" wastes the days that matter.<br><b>Numbers:</b> giant cells found in about 68 of 100 first biopsies, and in about 93 of 100 when the biopsy is repeated.'},
+    {t: 'Borrowing a circulation', d: '<b>What you see:</b> blood taken from the femoral vein, through a pump and an oxygenator, and returned to the femoral artery; and a small pump inside the left ventricle so that the chamber is not left straining against the returning blood.<br><b>Why it matters:</b> both ventricles are failing here, so a device that helps only the left one may not be enough. This carries him while the medicines are given, and to a transplant if they do not work.<br><b>Numbers:</b> BP 84/72, 5.4 L/min, wedge 13, CVP 8.'},
+    {t: 'Three medicines, three places', d: '<b>What you see:</b> one T cell with the three drugs acting at three different points: antithymocyte globulin marks it for removal, cyclosporine blocks the switch inside it that turns the attack on, and a steroid quiets the macrophages that answered.<br><b>Why it matters:</b> steroids alone do not work in this disease. The combination built around cyclosporine is what changed it from an illness measured in months to one that people survive.<br><b>Numbers:</b> without combined treatment, survival from the first symptom averaged about 3 months.'},
+    {t: 'Months later, and a defibrillator', d: '<b>What you see:</b> the same slice of his ventricle with the giant cells gone and islands of scar left behind, and a defibrillator with its lead in the right ventricle.<br><b>Why it matters:</b> the scar stays, and so does the risk of the current running in a circle around it. The device is for that risk, not for the pumping.<br><b>Numbers:</b> sinus 86, BP 108/64, 58 mL a beat from about 140 mL (ejection fraction 41%), 5.0 L/min.'},
+  ],
+  draw(G) { const c = G.ctx, T = G.TAU, D = this.D = this.D || {step: -1, at: 0};
+    if (D.step !== G.step) { D.step = G.step; D.at = G.t; }
+    const since = G.t - D.at, n = G.step, sh = (a, b) => G.narrow ? b : a,
+      cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lp = (a, b, u) => a + (b - a) * u,
+      hs = i => { const v = Math.sin(i * 127.1 + 11.7) * 43758.5; return v - Math.floor(v); },
+      ease = u => { const x = cl(u); return x * x * (3 - 2 * x); };
+    G.bg('#101418', '#040607');
+    const wt = '#e8eef4', g1 = '#5fe08a', rd = '#ff7a6a', am = '#ffd9a0', bl = '#9fd8ff', vi = '#c9a1e8',
+      MAC = '#9fd8ff', TC = '#c9a1e8', EOS = '#ff9a5a', SCAR = '#e3d7c4', MUS = '#b4666e';
+    const panel = (x, y, w, lines, ttl, col) => { const h = 22 + lines.length * 22 + (ttl ? 16 : 0);
+      c.fillStyle = 'rgba(8,10,18,.92)'; c.beginPath(); c.roundRect(x, y, w, h, 10); c.fill(); G.taken(x, y, w, h);
+      c.strokeStyle = G.rgba(col, .5); c.lineWidth = 1.5; c.stroke();
+      if (ttl) G.text(x + 12, y + 22, ttl, {al: 'left', fs: 12, col: col, raw: 1});
+      lines.forEach(([s, cc], i) => G.text(x + 12, y + (ttl ? 48 : 26) + i * 22, s, {al: 'left', fs: 13, col: cc || wt, raw: 1})); };
+    const tagt = (px, py, t, col, al, fs) => { const f = fs || 12,
+      bw = t.length * f * (G.clean ? .76 : .56) + 14, bh = f * (G.clean ? 1.5 : 1.25) + 8,
+      bx = al === 'right' ? px - bw + 7 : al === 'left' ? px - 7 : px - bw / 2;
+      c.fillStyle = 'rgba(6,8,16,.9)'; c.beginPath(); c.roundRect(bx, py - bh + 6, bw, bh, 6); c.fill();
+      G.text(px, py, t, {al: al, fs: f, col: col, raw: 1}); };
+    const arw = (x1, y1, x2, y2, col, w = 3) => { const a = Math.atan2(y2 - y1, x2 - x1), h = 7 + w;
+      c.strokeStyle = col; c.lineWidth = w; c.lineCap = 'round'; c.beginPath(); c.moveTo(x1, y1);
+      c.lineTo(x2 - Math.cos(a) * h * .6, y2 - Math.sin(a) * h * .6); c.stroke();
+      c.fillStyle = col; c.beginPath(); c.moveTo(x2, y2);
+      c.lineTo(x2 - Math.cos(a - .42) * h, y2 - Math.sin(a - .42) * h);
+      c.lineTo(x2 - Math.cos(a + .42) * h, y2 - Math.sin(a + .42) * h); c.closePath(); c.fill(); };
+    const lymph = (px, py, r, a = 1) => { c.fillStyle = G.rgba(TC, .8 * a);               // a T cell
+      c.beginPath(); c.arc(px, py, r, 0, T); c.fill();
+      c.fillStyle = G.rgba('#45206a', .85 * a); c.beginPath(); c.arc(px, py, r * .72, 0, T); c.fill(); };
+    const macro = (px, py, r, a = 1, seed = 0) => { c.fillStyle = G.rgba(MAC, .5 * a);    // a macrophage
+      const N = 16, PTS = [];
+      for (let q = 0; q < N; q++) { const an = q / N * T, rr = r * (.86 + .3 * hs(q + seed));
+        PTS.push([px + Math.cos(an) * rr * 1.1, py + Math.sin(an) * rr * .9]); }
+      c.beginPath(); c.moveTo((PTS[0][0] + PTS[N - 1][0]) / 2, (PTS[0][1] + PTS[N - 1][1]) / 2);
+      for (let q = 0; q < N; q++) { const A = PTS[q], B = PTS[(q + 1) % N];
+        c.quadraticCurveTo(A[0], A[1], (A[0] + B[0]) / 2, (A[1] + B[1]) / 2); }
+      c.closePath(); c.fill();
+      c.fillStyle = G.rgba('#24425c', .8 * a); c.beginPath();
+      c.ellipse(px, py, r * .36, r * .28, .4, 0, T); c.fill(); };
+    const eos = (px, py, r) => { c.fillStyle = G.rgba(EOS, .55);                          // an eosinophil
+      c.beginPath(); c.arc(px, py, r, 0, T); c.fill();
+      c.fillStyle = G.rgba('#8a3a10', .85);
+      c.beginPath(); c.ellipse(px - r * .34, py, r * .34, r * .42, 0, 0, T); c.fill();
+      c.beginPath(); c.ellipse(px + r * .34, py, r * .34, r * .42, 0, 0, T); c.fill();
+      c.fillStyle = G.rgba('#ffb070', .9);
+      for (let q = 0; q < 6; q++) c.fillRect(px - r * .6 + hs(q + r) * r * 1.2, py - r * .6 + hs(q + 2) * r * 1.2, 2, 2); };
+
+    // ---- a field of heart muscle, and what is happening in it -------------------
+    const fibres = (x, y, w, h, o) => {
+      c.fillStyle = '#6d1b24'; c.beginPath(); c.roundRect(x, y, w, h, 18); c.fill();
+      c.strokeStyle = '#e0a0a0'; c.lineWidth = 3.4; c.stroke(); G.taken(x, y, w, h);
+      c.save(); c.beginPath(); c.roundRect(x, y, w, h, 18); c.clip();
+      const NF = 6, gap = (h - 46) / (NF - 1);
+      for (let i = 0; i < NF; i++) { const fy = y + 23 + i * gap;                          // the fibres
+        c.strokeStyle = MUS; c.lineWidth = gap * .62; c.lineCap = 'round';
+        c.beginPath(); c.moveTo(x + 18, fy); c.lineTo(x + w - 18, fy); c.stroke();
+        c.strokeStyle = 'rgba(240,226,226,.42)'; c.lineWidth = 1.6;                        // its cross bands
+        for (let q = 0; q < 26; q++) { const px = x + 30 + q * (w - 60) / 25;
+          c.beginPath(); c.moveTo(px, fy - gap * .26); c.lineTo(px, fy + gap * .26); c.stroke(); }
+        c.fillStyle = 'rgba(70,36,80,.8)'; c.beginPath();                                  // one nucleus each
+        c.ellipse(x + 70 + (i % 3) * (w - 160) / 2, fy, 11, 6, 0, 0, T); c.fill(); }
+      if (o.patch) { const pu = ease(cl((since - .3) / 2.6));                              // ragged, map-like damage
+        [[.22, .3, 1], [.52, .62, 1.25], [.76, .26, .9], [.38, .78, .8]].forEach(([ux, uy, sc], pi) => {
+          const px = x + ux * w, py = y + uy * h, R = 56 * sc * pu;
+          c.fillStyle = 'rgba(226,214,196,.5)'; c.beginPath();
+          for (let q = 0; q <= 16; q++) { const an = q / 16 * T,
+            rr = R * (.62 + .5 * hs(q + pi * 7)); c.lineTo(px + Math.cos(an) * rr * 1.25, py + Math.sin(an) * rr * .78); }
+          c.closePath(); c.fill();
+          c.strokeStyle = 'rgba(120,60,60,.5)'; c.lineWidth = 1.6; c.stroke(); });
+        for (let i = 0; i < 9; i++) eos(x + 40 + hs(i) * (w - 80), y + 30 + hs(i + 5) * (h - 60), 9);
+        for (let i = 0; i < 5; i++) lymph(x + 60 + hs(i + 9) * (w - 120), y + 40 + hs(i + 2) * (h - 80), 9); }
+      if (o.vessel) { const vy = y + h * .5;                                                // a small vessel through it
+        c.strokeStyle = 'rgba(200,60,60,.55)'; c.lineWidth = 34; c.lineCap = 'round';
+        c.beginPath(); c.moveTo(x - 10, y + h * .82);
+        c.quadraticCurveTo(x + w * .4, y + h * .34, x + w + 10, y + h * .2); c.stroke();
+        c.strokeStyle = 'rgba(255,214,206,.6)'; c.lineWidth = 2.2;
+        c.beginPath(); c.moveTo(x - 10, y + h * .82 - 18);
+        c.quadraticCurveTo(x + w * .4, y + h * .34 - 18, x + w + 10, y + h * .2 - 18); c.stroke();
+        c.beginPath(); c.moveTo(x - 10, y + h * .82 + 18);
+        c.quadraticCurveTo(x + w * .4, y + h * .34 + 18, x + w + 10, y + h * .2 + 18); c.stroke();
+        for (let i = 0; i < 5; i++) { const u = ((G.t * .16 + i / 5) % 1);
+          G.rbc(lp(x - 10, x + w + 10, u), lp(y + h * .82, y + h * .2, u) + Math.sin(u * 2) * 14, 10, i, '#c0303a'); }
+        const cross = ease(cl((since - .8) / 2.6)), cx2 = x + w * .42, cy2 = y + h * .36;   // one T cell pushing through
+        lymph(cx2 + cross * 18, cy2 + 30 + cross * 56, 15);
+        c.strokeStyle = G.rgba(TC, .45); c.lineWidth = 2; c.setLineDash([4, 4]);
+        c.beginPath(); c.arc(cx2, cy2 + 18, 17, 0, T); c.stroke(); c.setLineDash([]);
+        if (o.vesslab) { arw(cx2 + 4, cy2 + 130, cx2 + 14, cy2 + 104, G.rgba(TC, .8), 2.4);
+          tagt(cx2 + 8, cy2 + 152, sh('one T cell pushes out of the vessel', 'a T cell leaves the vessel'), TC, 'center', 12);
+          tagt(x + w - 24, y + 36, sh('a small vessel through the muscle', 'a small vessel'), '#ffb0b0', 'right', 12); } }
+      if (o.ifn) { const gx = x + w * .3, gy2 = y + h * .62;                                 // the call for help
+        lymph(gx, gy2, 15);
+        for (let i = 0; i < 9; i++) { const u = ((G.t * .3 + i / 9) % 1), an = i / 9 * T,
+          sx2 = gx + Math.cos(an) * u * 104, sy2 = gy2 + Math.sin(an) * u * 76;
+          c.fillStyle = G.rgba(am, .9 * (1 - u)); c.beginPath();                              // the signal going out
+          c.moveTo(sx2, sy2 - 7); c.lineTo(sx2 + 6, sy2); c.lineTo(sx2, sy2 + 7); c.lineTo(sx2 - 6, sy2);
+          c.closePath(); c.fill(); }
+        tagt(gx - 4, gy2 + 54, sh('interferon gamma', 'interferon gamma'), am, 'center', 12);
+        for (let i = 0; i < 4; i++) { const u = ease(cl((since - .5 - i * .5) / 2.2));
+          macro(lp(x + w - 30, gx + 62 + (i % 2) * 34, u), lp(y + 24 + i * 26, gy2 - 40 + i * 30, u), 21, 1, i * 3); } }
+      if (o.fuse) { const u = ease(cl((since - .6) / 3)), cx2 = x + w * .46, cy2 = y + h * .5;
+        for (let i = 0; i < 6; i++) { const an = i / 6 * T;                                  // five cells running together
+          macro(lp(cx2 + Math.cos(an) * 128, cx2 + Math.cos(an) * 22, u),
+            lp(cy2 + Math.sin(an) * 92, cy2 + Math.sin(an) * 14, u), lp(22, 14, u), 1 - u * .6, i * 3); }
+        if (u > .2) { c.fillStyle = G.rgba(MAC, .55 * u); c.beginPath();                     // into one giant cell
+          for (let q = 0; q <= 22; q++) { const an = q / 22 * T, rr = (64 + 14 * hs(q)) * u;
+            c.lineTo(cx2 + Math.cos(an) * rr * 1.2, cy2 + Math.sin(an) * rr * .9); }
+          c.closePath(); c.fill();
+          c.strokeStyle = G.rgba('#cfe8ff', .6 * u); c.lineWidth = 2; c.stroke();
+          for (let i = 0; i < 13; i++) { const an = i / 13 * T;                              // with a ring of nuclei
+            c.fillStyle = G.rgba('#24425c', .9 * u); c.beginPath();
+            c.ellipse(cx2 + Math.cos(an) * 56 * u * 1.16, cy2 + Math.sin(an) * 42 * u * 1.06,
+              10 * u, 7.4 * u, an, 0, T); c.fill(); }
+          tagt(cx2, cy2 + 96, sh('one cell, many nuclei in a ring', 'one cell, many nuclei'), MAC, 'center', 12); } }
+      c.restore(); };
+
+    // ---- a slice across the left ventricle -------------------------------------
+    const vslice = (cx, cy, s, o) => { const k = s, R = 96 * k, ri = R * (o.wide ? .56 : .46);
+      c.fillStyle = '#7a2730'; c.beginPath();                                              // the right ventricle, a crescent
+      c.arc(cx - 20 * k, cy, R * 1.04, 1.9, 4.4); c.arc(cx, cy, R * .99, 4.0, 2.2, true);
+      c.closePath(); c.fill();
+      c.strokeStyle = 'rgba(255,190,180,.35)'; c.lineWidth = 2; c.stroke();
+      c.fillStyle = MUS; c.beginPath(); c.arc(cx, cy, R, 0, T); c.fill();                  // the left ventricle wall
+      c.strokeStyle = 'rgba(255,214,206,.55)'; c.lineWidth = 2.6; c.stroke();
+      c.save(); c.beginPath(); c.arc(cx, cy, R, 0, T); c.clip();
+      c.strokeStyle = 'rgba(240,226,226,.2)'; c.lineWidth = 2;                              // fibres, wrapping round
+      for (let i = 0; i < 7; i++) { c.beginPath(); c.arc(cx, cy, ri + (R - ri) * (i + .5) / 7, 0, T); c.stroke(); }
+      const PT = [[-.5, 1.06], [1.6, .98], [3.0, 1.02]];                                    // patches where muscle died
+      if (o.dead) PT.forEach(([a, rr], i) => { const px = cx + Math.cos(a) * (ri + R) * .5 * rr,
+        py = cy + Math.sin(a) * (ri + R) * .5 * rr;
+        c.fillStyle = G.rgba(o.scarcol || 'rgba(226,214,196,1)', o.scarcol ? .8 : .55); c.beginPath();
+        for (let q = 0; q <= 14; q++) { const an = q / 14 * T, r2 = (o.scarcol ? 20 : 26) * (.6 + .6 * hs(q + i * 5));
+          c.lineTo(px + Math.cos(an) * r2, py + Math.sin(an) * r2 * .8); }
+        c.closePath(); c.fill(); });
+      c.restore();
+      const fill = o.fill === undefined ? 1 : o.fill;
+      c.fillStyle = '#5a141c'; c.beginPath(); c.arc(cx, cy, ri * fill, 0, T); c.fill();     // the chamber
+      c.strokeStyle = 'rgba(255,190,180,.3)'; c.lineWidth = 1.6; c.stroke();
+      if (o.vt) { const px = cx + Math.cos(-.5) * (ri + R) * .53, py = cy + Math.sin(-.5) * (ri + R) * .53;
+        const u = (G.t * .55) % 1;                                                          // the current, going round and round
+        for (let q = 0; q < 26; q++) { const a2 = -u * T + q / 26 * T * .8;
+          c.fillStyle = G.rgba('#ffe08a', .9 - q / 26 * .8); c.beginPath();
+          c.arc(px + Math.cos(a2) * 40, py + Math.sin(a2) * 34, 4.6, 0, T); c.fill(); }
+        const ah = -u * T + .9;
+        arw(px + Math.cos(ah - .2) * 40, py + Math.sin(ah - .2) * 34,
+          px + Math.cos(ah) * 40, py + Math.sin(ah) * 34, '#ffe08a', 3);
+        c.strokeStyle = G.rgba(SCAR, .7); c.lineWidth = 2; c.setLineDash([5, 4]);
+        c.beginPath(); c.ellipse(px, py, 22, 18, 0, 0, T); c.stroke(); c.setLineDash([]);
+        tagt(604, py - 86, sh('it cannot cross the dead patch, so it goes round', 'it goes round the dead patch'), am, 'right', 12); }
+      if (o.icd) { c.strokeStyle = '#d8e0e8'; c.lineWidth = 4; c.lineCap = 'round';          // the lead, in the right ventricle
+        c.beginPath(); c.moveTo(cx - R * 1.5, cy - R * .9);
+        c.quadraticCurveTo(cx - R * .9, cy - R * .3, cx - R * .62, cy + R * .26); c.stroke();
+        c.strokeStyle = '#8fd0ff'; c.lineWidth = 6;
+        c.beginPath(); c.moveTo(cx - R * .78, cy + R * .06); c.lineTo(cx - R * .62, cy + R * .26); c.stroke();
+        tagt(cx - R * 1.5, cy - R * 1.0, sh('the defibrillator lead', 'the ICD lead'), bl, 'center', 12); }
+      tagt(cx, cy + R + 30, o.ttl, o.col || wt, 'center', 12);
+      return {R: R, ri: ri}; };
+
+    // ---- the shock, timed to the beat ------------------------------------------
+    const strip100 = (x, y, w, h) => {
+      c.fillStyle = 'rgba(6,14,10,.92)'; c.beginPath(); c.roundRect(x, y, w, h, 10); c.fill();
+      c.strokeStyle = 'rgba(120,200,150,.3)'; c.lineWidth = 1.4; c.stroke(); G.taken(x, y, w, h);
+      const mid = y + h * .56, shock = cl((since - 1.8) / .25), done = since > 2.05;
+      c.strokeStyle = '#5fe08a'; c.lineWidth = 2.4; c.lineJoin = 'round';
+      c.beginPath();
+      for (let i = 0; i <= 300; i++) { const u = i / 300, px = x + 12 + u * (w - 24);
+        let v;
+        if (u < .52) { const p = (u / .08) % 1; v = Math.sin(p * Math.PI * 2) * .46; }       // the circle running
+        else if (u < .56) v = 0;
+        else { const p = ((u - .56) / .14) % 1;                                              // and a proper beat after it
+          v = p < .06 ? Math.sin(p / .06 * Math.PI) * .12 : p < .14 ? 0 :
+            p < .2 ? -(p - .14) / .06 * .18 : p < .26 ? ((p - .2) / .06) * 1.05 - .18 :
+            p < .32 ? .87 - ((p - .26) / .06) * 1.0 : p < .44 ? -.13 + ((p - .32) / .12) * .13 :
+            p < .62 ? Math.sin((p - .44) / .18 * Math.PI) * .2 : 0; }
+        if (u > .52 && !done) v = u < .52 ? v : Math.sin(((u - .52) / .08) % 1 * Math.PI * 2) * .46;
+        c.lineTo(px, mid - v * h * .36); }
+      c.stroke();
+      for (let i = 0; i < 6; i++) { const px = x + 12 + (.04 + i * .08) * (w - 24);          // the sync marks on each R
+        c.fillStyle = G.rgba('#ffe08a', .9); c.beginPath();
+        c.moveTo(px, y + 14); c.lineTo(px - 5, y + 24); c.lineTo(px + 5, y + 24); c.closePath(); c.fill(); }
+      if (shock > 0) { const px = x + 12 + .53 * (w - 24);
+        c.strokeStyle = G.rgba('#fff0a0', 1 - shock * .3); c.lineWidth = 3 + 6 * (1 - shock);
+        c.beginPath(); c.moveTo(px, y + 10); c.lineTo(px, y + h - 10); c.stroke();
+        tagt(px, y + h - 12, sh('100 J, on the R wave', '100 J on the R'), am, 'center', 12); }
+      G.text(x + 14, y + 22, sh('sync markers on every R wave', 'sync on every R'), {al: 'left', fs: 11, col: am, raw: 1});
+      G.text(x + w - 14, y + 22, done ? sh('sinus 118, long PR, wide QRS', 'sinus 118') : sh('VT 158', 'VT 158'),
+        {al: 'right', fs: 11, col: done ? g1 : rd, raw: 1}); };
+
+    // ---- the bioptome, down the neck vein --------------------------------------
+    const biopt = (x, y, s) => { const k = s, P2 = (a, b) => [x + a * k, y + b * k];
+      c.fillStyle = 'rgba(40,48,62,.26)'; c.beginPath();                                    // the chest
+      c.roundRect(x - 152 * k, y - 152 * k, 304 * k, 300 * k, 26 * k); c.fill();
+      c.strokeStyle = 'rgba(180,200,220,.16)'; c.lineWidth = 2; c.stroke();
+      c.strokeStyle = '#3f6f9e'; c.lineWidth = 19 * k; c.lineCap = 'round';                 // the vein from the neck
+      c.beginPath(); c.moveTo(x - 100 * k, y - 160 * k);
+      c.quadraticCurveTo(x - 74 * k, y - 104 * k, x - 48 * k, y - 62 * k); c.stroke();
+      c.fillStyle = '#8e3740'; c.beginPath();                                               // the left ventricle, behind
+      c.ellipse(x + 86 * k, y + 22 * k, 54 * k, 68 * k, .12, 0, T); c.fill();
+      c.strokeStyle = 'rgba(255,190,180,.3)'; c.lineWidth = 2; c.stroke();
+      c.fillStyle = '#5a141c'; c.beginPath();
+      c.ellipse(x + 92 * k, y + 22 * k, 28 * k, 44 * k, .12, 0, T); c.fill();
+      c.fillStyle = '#9d2f38'; c.beginPath();                                               // the right heart
+      c.moveTo(x - 76 * k, y - 66 * k);
+      c.bezierCurveTo(x - 6 * k, y - 86 * k, x + 48 * k, y - 62 * k, x + 44 * k, y - 16 * k);
+      c.bezierCurveTo(x + 40 * k, y + 34 * k, x + 14 * k, y + 104 * k, x - 16 * k, y + 106 * k);
+      c.bezierCurveTo(x - 58 * k, y + 108 * k, x - 84 * k, y + 20 * k, x - 76 * k, y - 66 * k);
+      c.closePath(); c.fill();
+      c.strokeStyle = 'rgba(255,190,180,.4)'; c.lineWidth = 2; c.stroke();
+      c.fillStyle = '#5a141c'; c.beginPath();                                               // the atrium
+      c.ellipse(x - 30 * k, y - 42 * k, 40 * k, 30 * k, -.12, 0, T); c.fill();
+      c.beginPath();                                                                        // and the ventricle below it
+      c.moveTo(x - 58 * k, y - 4 * k);
+      c.quadraticCurveTo(x + 24 * k, y - 10 * k, x + 22 * k, y + 22 * k);
+      c.quadraticCurveTo(x + 14 * k, y + 72 * k, x - 18 * k, y + 82 * k);
+      c.quadraticCurveTo(x - 54 * k, y + 54 * k, x - 58 * k, y - 4 * k); c.closePath(); c.fill();
+      c.fillStyle = '#efe0d0'; c.beginPath();                                               // the valve between them
+      c.moveTo(x - 50 * k, y - 14 * k); c.lineTo(x - 30 * k, y + 16 * k); c.lineTo(x - 22 * k, y - 12 * k);
+      c.closePath(); c.fill();
+      c.fillStyle = '#efe0d0'; c.beginPath();
+      c.moveTo(x + 4 * k, y - 16 * k); c.lineTo(x - 6 * k, y + 14 * k); c.lineTo(x + 18 * k, y - 10 * k);
+      c.closePath(); c.fill();
+      c.fillStyle = MUS; c.beginPath();                                                     // the septum it samples
+      c.moveTo(x + 22 * k, y - 14 * k);
+      c.quadraticCurveTo(x + 46 * k, y + 22 * k, x + 20 * k, y + 76 * k);
+      c.quadraticCurveTo(x + 50 * k, y + 70 * k, x + 62 * k, y + 16 * k);
+      c.quadraticCurveTo(x + 56 * k, y - 16 * k, x + 22 * k, y - 14 * k); c.closePath(); c.fill();
+      c.strokeStyle = 'rgba(255,214,206,.55)'; c.lineWidth = 2; c.stroke();
+      const reach = ease(cl((since - .5) / 2.2)), bite = ((G.t * .7) % 1) > .6 && reach > .95;
+      const P = u => { const pts = [[x - 100 * k, y - 160 * k], [x - 66 * k, y - 96 * k], [x - 36 * k, y - 44 * k],
+        [x - 20 * k, y + 16 * k], [x + 18 * k, y + 34 * k]];
+        const p = cl(u) * (pts.length - 1), i2 = Math.min(pts.length - 2, Math.floor(p)), f = p - i2;
+        return [lp(pts[i2][0], pts[i2 + 1][0], f), lp(pts[i2][1], pts[i2 + 1][1], f)]; };
+      c.strokeStyle = '#d8e0e8'; c.lineWidth = 4.4 * k; c.lineCap = 'round';                // the bioptome going in
+      c.beginPath(); for (let i2 = 0; i2 <= 30; i2++) { const p = P(i2 / 30 * reach); c.lineTo(p[0], p[1]); } c.stroke();
+      const tip = P(reach);
+      c.strokeStyle = '#eef4fa'; c.lineWidth = 3.4 * k;                                     // its little jaws
+      c.beginPath(); c.moveTo(tip[0], tip[1]);
+      c.lineTo(tip[0] + 13 * k, tip[1] - (bite ? 2 : 9) * k); c.stroke();
+      c.beginPath(); c.moveTo(tip[0], tip[1]);
+      c.lineTo(tip[0] + 13 * k, tip[1] + (bite ? 2 : 9) * k); c.stroke();
+      tagt(x - 106 * k, y - 166 * k, sh('in through the neck vein', 'in by the neck vein'), bl, 'center', 12);
+      G.text(x - 30 * k, y - 42 * k, sh('right atrium', 'atrium'), {al: 'center', fs: 11, col: '#ffc8c8', raw: 1});
+      G.text(x - 26 * k, y + 50 * k, sh('right ventricle', 'ventricle'), {al: 'center', fs: 11, col: '#ffc8c8', raw: 1});
+      tagt(x + 74 * k, y + 96 * k, sh('small pieces from the septum', 'pieces from the septum'), wt, 'center', 12);
+      if (reach > .95) for (let i2 = 0; i2 < 4; i2++) { const u = ((G.t * .3 + i2 / 4) % 1);  // the crumbs it takes
+        c.fillStyle = G.rgba(MUS, .9 * (1 - u * .4)); c.beginPath();
+        c.arc(tip[0] - u * 74 * k, tip[1] - 10 * k - u * 34 * k, 5 * k, 0, T); c.fill(); }
+      return {tip: tip}; };
+    const yieldbar = (x, y, w) => {
+      [[sh('one biopsy', '1 biopsy'), .68, am], [sh('repeated biopsies', 'repeated'), .93, g1]].forEach(([t, v, col], i) => {
+        const by = y + i * 46, u = ease(cl((since - 1 - i * .5) / 1.4));
+        G.text(x, by, t, {al: 'left', fs: 12, col: '#9fb0c4', raw: 1});
+        c.fillStyle = 'rgba(40,48,62,.6)'; c.beginPath(); c.roundRect(x, by + 8, w, 16, 8); c.fill();
+        c.fillStyle = G.rgba(col, .85); c.beginPath(); c.roundRect(x, by + 8, w * v * u, 16, 8); c.fill();
+        G.text(x + w + 8, by + 22, Math.round(v * 100 * u) + sh(' of 100', ''), {al: 'left', fs: 12, col: col, raw: 1}); }); };
+
+    // ---- a borrowed circulation ------------------------------------------------
+    const ecmo = (x, y, s) => { const k = s;
+      c.fillStyle = 'rgba(40,48,62,.3)'; c.beginPath();                                      // the body
+      c.moveTo(x - 96 * k, y - 150 * k);
+      c.bezierCurveTo(x - 116 * k, y - 80 * k, x - 104 * k, y + 40 * k, x - 92 * k, y + 130 * k);
+      c.quadraticCurveTo(x - 86 * k, y + 164 * k, x - 48 * k, y + 166 * k);
+      c.lineTo(x + 48 * k, y + 166 * k);
+      c.quadraticCurveTo(x + 86 * k, y + 164 * k, x + 92 * k, y + 130 * k);
+      c.bezierCurveTo(x + 104 * k, y + 40 * k, x + 116 * k, y - 80 * k, x + 96 * k, y - 150 * k);
+      c.closePath(); c.fill();
+      c.strokeStyle = 'rgba(180,200,220,.18)'; c.lineWidth = 2; c.stroke();
+      const hx = x - 16 * k, hy = y - 96 * k;                                                // the heart, resting
+      c.fillStyle = '#9d2f38'; c.beginPath();
+      c.moveTo(hx - 40 * k, hy - 26 * k);
+      c.bezierCurveTo(hx + 8 * k, hy - 48 * k, hx + 48 * k, hy - 18 * k, hx + 38 * k, hy + 16 * k);
+      c.bezierCurveTo(hx + 28 * k, hy + 48 * k, hx - 10 * k, hy + 56 * k, hx - 26 * k, hy + 26 * k);
+      c.bezierCurveTo(hx - 44 * k, hy, hx - 52 * k, hy - 16 * k, hx - 40 * k, hy - 26 * k);
+      c.closePath(); c.fill();
+      c.strokeStyle = 'rgba(255,190,180,.45)'; c.lineWidth = 2; c.stroke();
+      c.fillStyle = '#5a141c'; c.beginPath(); c.ellipse(hx + 2 * k, hy + 6 * k, 19 * k, 24 * k, .2, 0, T); c.fill();
+      c.strokeStyle = '#d8e0e8'; c.lineWidth = 3.4 * k; c.lineCap = 'round';                 // the small pump in it
+      c.beginPath(); c.moveTo(x + 36 * k, y + 150 * k);
+      c.quadraticCurveTo(x + 20 * k, y + 10 * k, hx + 4 * k, hy + 14 * k); c.stroke();
+      c.fillStyle = '#eef4fa'; c.beginPath();
+      c.ellipse(hx + 8 * k, hy + 22 * k, 6 * k, 11 * k, -.3, 0, T); c.fill();
+      tagt(hx - 48 * k, hy - 36 * k, sh('a small pump empties the left ventricle', 'a pump empties the left side'), wt, 'center', 12);
+      const VX = x - 40 * k, AX = x + 4 * k, fy = y + 150 * k;                                // the two big cannulas
+      c.strokeStyle = '#3f6f9e'; c.lineWidth = 11 * k;
+      c.beginPath(); c.moveTo(VX, fy); c.lineTo(VX, y - 30 * k); c.stroke();
+      c.strokeStyle = '#3f6f9e'; c.lineWidth = 9 * k;
+      c.beginPath(); c.moveTo(VX, fy); c.lineTo(x - 150 * k, fy + 16 * k); c.stroke();
+      c.strokeStyle = '#c0303a'; c.lineWidth = 9 * k;
+      c.beginPath(); c.moveTo(AX, fy + 10 * k); c.lineTo(x - 150 * k, fy + 58 * k); c.stroke();
+      c.strokeStyle = '#c0303a'; c.lineWidth = 8 * k;
+      c.beginPath(); c.moveTo(AX, fy + 10 * k); c.quadraticCurveTo(x + 30 * k, y + 60 * k, x + 22 * k, y - 20 * k); c.stroke();
+      const px2 = x - 178 * k, py2 = fy + 16 * k;                                             // the pump
+      c.fillStyle = '#2a3442'; c.beginPath(); c.arc(px2, py2, 26 * k, 0, T); c.fill();
+      c.strokeStyle = '#8fb8e8'; c.lineWidth = 2.4; c.stroke();
+      c.save(); c.translate(px2, py2); c.rotate(G.t * 3);
+      c.strokeStyle = '#cfe8ff'; c.lineWidth = 3;
+      for (let i = 0; i < 3; i++) { const a = i / 3 * T; c.beginPath();
+        c.moveTo(0, 0); c.quadraticCurveTo(Math.cos(a + .5) * 14 * k, Math.sin(a + .5) * 14 * k,
+          Math.cos(a) * 20 * k, Math.sin(a) * 20 * k); c.stroke(); }
+      c.restore();
+      const ox = x - 178 * k, oy = fy + 58 * k;                                               // the oxygenator
+      c.fillStyle = '#23333f'; c.beginPath(); c.roundRect(ox - 34 * k, oy - 16 * k, 68 * k, 34 * k, 6); c.fill();
+      c.strokeStyle = '#8fb8e8'; c.lineWidth = 2; c.stroke();
+      c.strokeStyle = 'rgba(200,230,255,.5)'; c.lineWidth = 1.4;
+      for (let i = 0; i < 7; i++) { c.beginPath();
+        c.moveTo(ox - 28 * k + i * 9 * k, oy - 12 * k); c.lineTo(ox - 28 * k + i * 9 * k, oy + 12 * k); c.stroke(); }
+      c.strokeStyle = '#3f6f9e'; c.lineWidth = 8 * k;
+      c.beginPath(); c.moveTo(px2, py2 + 24 * k); c.lineTo(ox, oy - 18 * k); c.stroke();
+      tagt(px2, py2 - 34 * k, sh('pump', 'pump'), bl, 'center', 11);
+      tagt(ox - 40 * k, oy + 36 * k, sh('oxygenator', 'oxygenator'), g1, 'left', 11);
+      const PATH = [[VX, y - 30 * k], [VX, fy], [x - 150 * k, fy + 16 * k], [px2, py2],
+        [px2, py2 + 24 * k], [ox, oy], [x - 150 * k, fy + 58 * k], [AX, fy + 10 * k],
+        [x + 30 * k, y + 60 * k], [x + 22 * k, y - 20 * k]];
+      for (let i = 0; i < 12; i++) { const u = ((G.t * .16 + i / 12) % 1);                    // blood going round
+        const p = u * (PATH.length - 1), i2 = Math.min(PATH.length - 2, Math.floor(p)), f = p - i2;
+        c.fillStyle = i2 < 5 ? '#4a7fb5' : '#e0545e'; c.beginPath();
+        c.arc(lp(PATH[i2][0], PATH[i2 + 1][0], f), lp(PATH[i2][1], PATH[i2 + 1][1], f), 5 * k, 0, T); c.fill(); }
+      tagt(x - 150 * k, fy + 86 * k, sh('in at the groin, back in at the groin', 'in and back at the groin'), bl, 'left', 12); };
+
+    // ---- one T cell, three medicines -------------------------------------------
+    const tcell3 = (x, y, s) => { const k = s;
+      lymph(x, y, 62 * k);
+      c.strokeStyle = G.rgba('#45206a', .9); c.lineWidth = 2; c.stroke();
+      G.text(x, y + 6 * k, sh('T cell', 'T cell'), {al: 'center', fs: 13, col: '#efe0ff', raw: 1});
+      const on1 = since > .6, on2 = since > 1.8, on3 = since > 3;
+      if (on1) { for (let i = 0; i < 7; i++) { const a = -2.5 + i * .34, r = 62 * k + 10;     // antibodies marking it
+          c.strokeStyle = '#ffe08a'; c.lineWidth = 3; c.lineCap = 'round';
+          const bx2 = x + Math.cos(a) * r, by2 = y + Math.sin(a) * r;
+          c.beginPath(); c.moveTo(bx2, by2);
+          c.lineTo(bx2 + Math.cos(a) * 13, by2 + Math.sin(a) * 13); c.stroke();
+          c.beginPath(); c.moveTo(bx2 + Math.cos(a) * 13, by2 + Math.sin(a) * 13);
+          c.lineTo(bx2 + Math.cos(a - .5) * 24, by2 + Math.sin(a - .5) * 24); c.stroke();
+          c.beginPath(); c.moveTo(bx2 + Math.cos(a) * 13, by2 + Math.sin(a) * 13);
+          c.lineTo(bx2 + Math.cos(a + .5) * 24, by2 + Math.sin(a + .5) * 24); c.stroke(); }
+        macro(x - 146 * k, y - 26 * k, 30 * k, 1, 4);
+        arw(x - 112 * k, y - 20 * k, x - 76 * k, y - 10 * k, G.rgba(am, .85), 2.4);
+        tagt(x - 190 * k, y - 86 * k, sh('antithymocyte globulin marks it, and it is taken away', 'antithymocyte globulin marks it'), am, 'left', 12); }
+      if (on2) { const lx = x + 4 * k, ly = y + 34 * k;                                        // the switch inside it
+        c.fillStyle = '#2a3442'; c.beginPath(); c.roundRect(lx - 34 * k, ly - 13 * k, 68 * k, 26 * k, 6); c.fill();
+        c.strokeStyle = '#6fd0c0'; c.lineWidth = 1.8; c.stroke();
+        G.text(lx, ly + 5 * k, sh('calcineurin', 'calcineurin'), {al: 'center', fs: 11, col: '#bff0e6', raw: 1});
+        c.strokeStyle = rd; c.lineWidth = 3.4; c.lineCap = 'round';
+        c.beginPath(); c.moveTo(lx - 22 * k, ly - 10 * k); c.lineTo(lx + 22 * k, ly + 10 * k); c.stroke();
+        c.beginPath(); c.moveTo(lx + 22 * k, ly - 10 * k); c.lineTo(lx - 22 * k, ly + 10 * k); c.stroke();
+        tagt(x + 6 * k, y + 124 * k, sh('cyclosporine blocks the switch that turns the attack on', 'cyclosporine blocks the switch'), g1, 'center', 12); }
+      if (on3) { const mx = x + 126 * k, my = y - 58 * k, dim = cl((since - 3) / 1.6);          // and the steroid quiets the rest
+        macro(mx, my, 32 * k, 1 - dim * .6, 9);
+        macro(mx + 52 * k, my + 44 * k, 26 * k, 1 - dim * .6, 2);
+        tagt(mx + 20 * k, my - 52 * k, sh('the steroid quiets the cells that answered', 'the steroid quiets the rest'), bl, 'center', 12); } };
+
+    const PX = sh(8, 630), PW = sh(244, 344), PY = sh(16, 252);
+    if (n === 0) {                                                        // ten days ago
+      fibres(26, sh(150, 134), 560, sh(390, 410), {vessel: 1, vesslab: 1});
+      panel(PX, PY, PW, [[sh('One T cell leaves the vessel', 'One T cell leaves the vessel'), vi],
+        [sh('It belongs in his bowel, not here', 'It belongs in his bowel'), am],
+        [sh('No virus anywhere in this story', 'No virus in this story'), wt]], sh('Ten days ago, building a wall', 'Ten days ago'), vi);
+    } else if (n === 1) {                                                 // it calls for help
+      fibres(26, sh(150, 134), 560, sh(390, 410), {vessel: 1, ifn: 1});
+      panel(PX, PY, PW, [[sh('Interferon gamma calls macrophages', 'It calls macrophages'), am],
+        [sh('Each one that answers calls more', 'Each one calls more'), bl],
+        [sh('Troponin I 24 ng/mL', 'Troponin I 24'), rd]], sh('The call that brings the damage', 'The call for help'), am);
+    } else if (n === 2) {                                                 // they fuse
+      fibres(26, sh(150, 134), 560, sh(390, 410), {fuse: 1});
+      panel(PX, PY, PW, [[sh('Several macrophages run together', 'They run together'), bl],
+        [sh('One cell that keeps all their nuclei', 'One cell, all their nuclei'), MAC],
+        [sh('A pathologist names it in minutes', 'Named in minutes'), g1]], sh('The cell the disease is named for', 'The giant cell'), MAC);
+    } else if (n === 3) {                                                 // what it looks like
+      fibres(26, sh(140, 126), 560, sh(300, 320), {patch: 1});
+      const bx = sh(180, 160), by2 = sh(462, 462), bw = sh(250, 300), bh = sh(118, 126);
+      c.fillStyle = 'rgba(8,10,18,.92)'; c.beginPath(); c.roundRect(bx, by2, bw, bh, 10); c.fill();
+      c.strokeStyle = 'rgba(160,180,200,.4)'; c.lineWidth = 1.5; c.stroke(); G.taken(bx, by2, bw, bh);
+      G.text(bx + bw / 2, by2 + 20, sh('sarcoidosis, for comparison', 'sarcoidosis'), {al: 'center', fs: 11, col: '#9fb0c4', raw: 1});
+      for (let i = 0; i < 3; i++) { const nx = bx + bw * (.24 + i * .26), ny = by2 + bh * .62;  // neat round nodules
+        c.fillStyle = 'rgba(226,214,196,.5)'; c.beginPath(); c.arc(nx, ny, 22, 0, T); c.fill();
+        c.strokeStyle = 'rgba(180,200,220,.7)'; c.lineWidth = 2; c.stroke();
+        c.fillStyle = 'rgba(120,150,180,.6)';
+        for (let q = 0; q < 6; q++) { const a = q / 6 * T; c.beginPath();
+          c.arc(nx + Math.cos(a) * 12, ny + Math.sin(a) * 12, 4, 0, T); c.fill(); } }
+      G.text(bx + bw - 10, by2 + bh - 8, sh('neat and round: not this', 'not this'), {al: 'right', fs: 11, col: g1, raw: 1});
+      panel(PX, PY, PW, [[sh('Ragged patches, living fibers between', 'Ragged patches'), SCAR],
+        [sh('Eosinophils scattered through', 'Eosinophils through it'), EOS],
+        [sh('Sarcoidosis is the look-alike', 'Sarcoidosis is the look-alike'), bl]], sh('What separates it from sarcoidosis', 'Not sarcoidosis'), SCAR);
+    } else if (n === 4) {                                                 // current in a circle
+      vslice(sh(270, 280), sh(316, 310), sh(1.5, 1.42), {dead: 1, vt: 1, fill: .88, ttl: sh('his left ventricle, in VT', 'in VT'), col: rd});
+      panel(PX, PY, PW, [[sh('VT at 158, BP 76/52', 'VT 158, 76/52'), rd],
+        [sh('18 mL a beat from about 100 mL', '18 mL a beat of 100'), rd],
+        [sh('Three drugs did nothing', 'Three drugs did nothing'), am]], sh('The shape of the damage, not the chemistry', 'The shape, not the chemistry'), rd);
+    } else if (n === 5) {                                                 // the shock
+      strip100(26, sh(140, 126), 560, sh(166, 176));
+      vslice(sh(290, 296), sh(420, 414), sh(1.04, 1.0), {dead: 1, fill: 1, ttl: sh('beating again, and still damaged', 'beating, still damaged'), col: am});
+      panel(PX, PY, PW, [[sh('Sinus 118, PR 0.24 s, wide QRS', 'Sinus 118, long PR'), am],
+        [sh('BP 82/56, 27 mL a beat of about 150', '82/56, 27 mL of 150'), am],
+        [sh('The shock buys time; it treats nothing', 'It buys time, treats nothing'), wt]], sh('A shock timed to the R wave', 'Timed to the R wave'), am);
+    } else if (n === 6) {                                                 // the biopsy
+      biopt(sh(232, 240), sh(340, 334), sh(1.1, 1.06));
+      yieldbar(sh(414, 402), sh(476, 478), sh(110, 132));
+      panel(PX, PY, PW, [[sh('The one test that changes the treatment', 'It changes the treatment'), g1],
+        [sh('The damage is patchy, so one visit can miss', 'Patchy, so one visit can miss'), am],
+        [sh('Do it early, not after a week of waiting', 'Do it early'), rd]], sh('Crumbs from the septum', 'Crumbs from the septum'), g1);
+    } else if (n === 7) {                                                 // borrowed circulation
+      ecmo(sh(318, 320), sh(330, 324), sh(1.12, 1.06));
+      panel(PX, PY, PW, [[sh('BP 84/72, 5.4 L/min, wedge 13', '84/72, 5.4 L/min'), g1],
+        [sh('Both ventricles are failing here', 'Both ventricles failing'), am],
+        [sh('It carries him while the medicines work', 'It carries him'), wt]], sh('A circulation from outside', 'A borrowed circulation'), g1);
+    } else if (n === 8) {                                                 // three medicines
+      tcell3(sh(290, 292), sh(312, 306), sh(1.08, 1.02));
+      panel(PX, PY, PW, [[sh('Steroids alone do not work here', 'Steroids alone fail'), rd],
+        [sh('The combination is built on cyclosporine', 'Built on cyclosporine'), g1],
+        [sh('Untreated, about 3 months', 'Untreated: about 3 months'), rd]], sh('Three medicines, three places', 'Three places at once'), g1);
+    } else {                                                              // months later
+      vslice(sh(268, 278), sh(320, 312), sh(1.46, 1.4), {dead: 1, scarcol: SCAR, icd: 1, fill: 1, ttl: sh('months later: islands of scar', 'islands of scar'), col: g1});
+      panel(PX, PY, PW, [[sh('Sinus 86, BP 108/64', 'Sinus 86, 108/64'), g1],
+        [sh('58 mL a beat of about 140 (EF 41%)', '58 mL of 140, EF 41%'), g1],
+        [sh('The device is for the rhythm, not the pump', 'The device is for the rhythm'), bl]], sh('What is left behind', 'What is left'), g1);
+    }
+    const per = [.682, .682, .682, .682, .38, .508, .577, .577, .577, .698][n], beats = [],
+      Mi = Math.floor((G.t - D.at) / per);
+    for (let kk = 0; kk < 34; kk++) { const tt = D.at + (Mi - kk) * per;
+      if (tt > 0) beats.push({t: tt, p: n === 4 ? 0 : 1, wide: n >= 4, tall: n === 4 ? 1 : 0}); }
+    G.ecg(620, 44, 356, 180, beats, [sh('Sinus 88, in those ten days', 'Sinus 88, then'), sh('Sinus 88, in those ten days', 'Sinus 88, then'),
+      sh('Sinus 88, in those ten days', 'Sinus 88, then'), sh('Sinus 88, in those ten days', 'Sinus 88, then'),
+      sh('VT at 158', 'VT 158'), sh('Sinus 118, long PR, wide QRS', 'Sinus 118, wide'),
+      sh('Sinus 104, wide QRS', 'Sinus 104'), sh('Sinus 104 on the pump', 'Sinus 104'),
+      sh('Sinus 104, wide QRS', 'Sinus 104'), sh('Sinus 86, months later', 'Sinus 86')][n]);
+    const R = [[['A 43-year-old landscaper', wt], ['Well two weeks ago', wt], ['Ulcerative colitis, quiet', vi], ['Virus tests negative', g1], ['One T cell in the wrong place', vi]],
+      [['Interferon gamma', am], ['Macrophages answer the call', bl], ['Troponin I 24 ng/mL', rd], ['NT-proBNP 19,400 pg/mL', rd], ['Mild eosinophilia', EOS]],
+      [['Macrophages fuse into one cell', bl], ['Many nuclei, in a ring', MAC], ['This is what names the disease', g1], ['Nothing in the blood says giant cell', am], ['Only a biopsy finds it', wt]],
+      [['Ragged patches of dead muscle', SCAR], ['Living fibers left between them', MUS], ['T cells and eosinophils', EOS], ['No neat round nodules', g1], ['Sarcoidosis is treated far more gently', bl]],
+      [['VT at 158', rd], ['BP 76/52', rd], ['18 mL a beat, chamber about 100 mL', rd], ['2.8 L/min, CVP 17', rd], ['Three drugs did not stop it', am]],
+      [['Synchronized 100 J', am], ['Sinus 118, PR 0.24 s', am], ['Wide QRS', am], ['BP 82/56, 27 mL a beat', am], ['3.2 L/min', wt]],
+      [['Bioptome down the neck vein', bl], ['Pieces from the septum', wt], ['Found in about 68 of 100 first tries', am], ['About 93 of 100 when repeated', g1], ['The damage is patchy', wt]],
+      [['VA-ECMO with a pump in the left side', g1], ['BP 84/72', g1], ['5.4 L/min, wedge 13, CVP 8', g1], ['Both ventricles are failing', am], ['A bridge to the medicines, or a transplant', wt]],
+      [['Antithymocyte globulin', am], ['Cyclosporine', g1], ['A steroid', bl], ['Steroids alone do not work', rd], ['Untreated: about 3 months', rd]],
+      [['Sinus 86, BP 108/64', g1], ['58 mL a beat of about 140 mL', g1], ['Ejection fraction 41%', g1], ['5.0 L/min', g1], ['A defibrillator for the scar', bl]]][n];
+    G.readout(620, 262, 356, G.clean ? R.slice(0, 3) : R, 15);
+  }
+});
+
 })();
