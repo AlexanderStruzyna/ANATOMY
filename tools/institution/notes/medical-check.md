@@ -1200,3 +1200,157 @@ No clinician has reviewed these pages. Points without a source that was read:
 - "About one adult in four" with a flap between the atria: 27 of 100 in 965 hearts examined after death (1984). The lesson does not claim that this patient has one.
 - Her three home medicines (treprostinil, ambrisentan, tadalafil) are in the simulator's data. The table of the three roads is the usual teaching.
 - Inhaled nitric oxide at 20 parts per million: the US label, which is written for newborns. Its use in adults with this crisis is off-label, and the lesson does not say so. Please check whether it should.
+
+## heart:protamine (66-year-old woman, diner owner, type III protamine reaction after mitral repair), PR 791, 2027-01-02
+- The whole lesson treats her collapse as a type III reaction: clamped lung vessels, a tense right ventricle and an empty left one, with clear skin and a tryptase of 6 ng/mL. The case data support that reading; a clinician should confirm that the lesson is right to exclude an allergic mechanism on those findings alone.
+- The three-type classification, and the statement that complement, mast cell release and thromboxane drive the third type, are from a 2026 case report (PubMed 42524791). It is a case report with a short review, not a guideline.
+- The mechanism detail, complexes switching on complement with thromboxane release and catastrophic pulmonary hypertension, is from a sheep experiment (PubMed 8226502), and the lesson says so on the page.
+- The 29 of 100 antibody figure is from 500 patients having bypass surgery (PubMed 23422751). The lesson uses it to explain why daily protamine-containing insulin matters, which is an inference rather than a measured risk of reaction.
+- The risk factors, the rate of injection (over ten minutes, not above 50 mg, 1 mg for at least 100 units of heparin) and the suggestion of fluids, epinephrine, dobutamine or dopamine for hypotension are all quoted from the US label (DailyMed setid c76876da-b9a8-45d0-9278-7df3288d3a06).
+- Epinephrine 50 micrograms is the simulator's own treatment. The lesson explains the choice rather than recommending a dose of its own.
+- Inhaled nitric oxide is cited with a Cochrane review that found no effect on death in lung injury (PubMed 27347773), and the lesson says plainly that this is a different question from acute pulmonary vasoconstriction. No trial of nitric oxide in protamine reaction was found.
+- "Ten to thirty minutes for the reaction to pass" is ours and has no citation. So is the statement that the pressure in the pulmonary artery moves before the blood pressure falls, although it matches the case.
+- Pictures: until its own animation is drawn, this lesson uses the simulator's step pictures of the case.
+
+## heart:as (83-year-old woman, retired seamstress, severe aortic stenosis treated through the groin), PR 791, 2027-01-02
+- Her size (5 ft 2 in, 121 lb, 55 kg, body mass index 22) is ours: the case gave none. It was added to heart/patients.js and to her introduction because every introduction now carries an exact size.
+- The severity thresholds (peak speed 4.0 m/s or more, mean gradient 40 mmHg or more, valve area 1.0 cm² or less) are from the 2020 ACC/AHA valve guideline, which is still the current US guideline; no 2026 replacement was found.
+- The arithmetic from speed to gradient (four times the speed squared, about 85 mmHg at the peak, averaging to her reported 52) is ours and is the simplified Bernoulli relation. A clinician should confirm the lesson explains the difference between peak and mean clearly enough.
+- "Survival close to normal while silent, falling quickly once symptoms appear" and "3 of every 100 people older than 65" come from a 2016 review (PubMed 26926974). The classic figures of five, three and two years for angina, syncope and heart failure are deliberately not given, because no source we could read states them.
+- PARTNER 3 (PubMed 30883058) is quoted as 8.5 against 15.1 of 100 at one year in 1,000 patients at low surgical risk, mean age 73. The lesson says plainly that those patients were younger and healthier than her, so the trial supports the route rather than her own outcome.
+- The statement that a valve stretched with a balloon narrows again within months has no citation in the lesson and is textbook knowledge.
+- The advice about her blood pressure medicines after the procedure, and the warning against lowering 104/84 mmHg further, are ours from the physiology rather than from a cited recommendation.
+- Her BNP of 640 pg/mL is described as supporting the picture rather than making the diagnosis, which follows the guideline's use of it.
+- Pictures: until its own animation is drawn, this lesson uses the simulator's step pictures of the case.
+
+## heart:lflgas (79-year-old man, retired pharmacist, low-flow low-gradient severe aortic stenosis with a weak ventricle), PR 791, 2027-01-02
+- His body surface (about 1.82 m² from 5 ft 7 in and 154 lb) is ours, used to turn a stroke volume index of 22 mL/m² into about 40 mL a beat and about 3.4 L/min at a heart rate of 84. The case gives the index but not the volume.
+- The comparison table of two patients with the same 0.7 cm² valve, one with a gradient of about 50 mmHg and one with 24, is ours as an illustration. The 50 mmHg figure is a plausible value rather than a measured one.
+- The thresholds (stroke volume index 35 mL/m² or less, mean gradient below 40 mmHg, valve area 1.0 cm² or less) are from a 2016 European Heart Journal review (PubMed 27190103), which is a review rather than the US guideline, although the US guideline uses the same cut-offs.
+- The calcium thresholds quoted as the US ones, 2,000 or more in a man and 1,300 or more in a woman, come from a 2023 review of calcium scoring (PubMed 37998097) that attributes them to the AHA guideline. European thresholds are higher, which the lesson says. A clinician should confirm the US numbers against the guideline itself.
+- The statement that patients whose muscle answers dobutamine do better after a new valve, and that its absence is not a reason to withhold the valve, is from the same 2016 review.
+- "Many patients see the ejection fraction rise over months" and the description of pseudo-severe stenosis as treated with medicines rather than a valve are from that review and from general practice; no trial is cited.
+- The advice to reduce the water tablet and review the heart failure medicines after the valve is ours from the physiology, and it is not a cited recommendation.
+- Pictures: until its own animation is drawn, this lesson uses the simulator's step pictures of the case.
+
+## heart:ms, rheumatic mitral stenosis (PR 791)
+Patient: 41-year-old cleaner from Guatemala, rheumatic fever at 11, breathless in her last pregnancy 15 years ago, two days of atrial fibrillation at 118, pink froth tonight. Valve area 0.9 cm², mean gradient 14 mmHg at a heart rate of 118, left atrium 5.6 cm, peak lung artery pressure 58 mmHg, NT-proBNP 2,300 pg/mL, blood pressure 102/68 mmHg, SpO2 93%, left ventricle of normal size and normal squeeze.
+Open points for a clinician:
+- The filling-time arithmetic used on the page "Why her heart rate is the emergency" (a beat of 0.86 s at 70 against 0.43 s at 140, and what is left for diastole after systole) is worked out rather than taken from a study. Please check the numbers as they are written.
+- The mean gradient of 14 mmHg is stated as a rate-dependent number and not as a severity grade. Check that the wording does not read as "moderate" when the area of 0.9 cm² is severe.
+- "No shock tonight" after two days of fibrillation without anticoagulation, with rate control and an ultrasound through the esophagus first: check this against what the unit would actually do for a patient who is not in shock.
+- The balloon result quoted on the last page (0.9 to 1.9 cm², gradient 14 to 5 mmHg) is a plausible good result, invented for the story, not a measured series.
+- Secondary prevention: four-weekly benzathine penicillin is recommended as prevention of further attacks. The GOAL trial (34767321) studied early, latent disease in children, and the page says the injections protect what she has rather than reopen the valve. Check that this distinction is drawn clearly enough.
+- Anticoagulation: warfarin rather than a direct oral anticoagulant, from INVICTUS (36036525). Check the target range is not needed on the page.
+- The pregnancy page says the valve question is settled before a pregnancy rather than during one, and that warfarin is most dangerous in the first three months. No threshold of valve area for pregnancy risk is given. Check whether one should be.
+- Pictures: until its own animation is drawn, this lesson uses the simulator's step pictures of the case.
+
+## heart:ar, chronic severe aortic regurgitation on a bicuspid valve (PR 791)
+Patient: 47-year-old history teacher, bicuspid valve found at 20, three yearly echoes missed, untreated hypertension. Blood pressure 168/42 mmHg, heart rate 72, narrowest jet width 7 mm, holodiastolic reversal in the abdominal aorta, left ventricle 52 mm at end systole (26 mm/m², body surface area 2.0), ejection fraction 52%, ascending aorta 4.6 cm, BNP 180 pg/mL. Size added by me to heart/patients.js and the introduction: 5 feet 11 inches (180 cm), 176 pounds (80 kg).
+Open points for a clinician:
+- Two echo numbers on the page "Where the blood goes between beats" are invented to be consistent with the severe leak the case data describes: jet width 70% of the outflow and a regurgitant fraction of 54%. The case data gives only the 7 mm jet and the flow reversal. Please confirm they are plausible together or replace them.
+- The indexed end-systolic dimension of 26 mm/m² follows from the height and weight I added. If his size should be different, that number changes and it is one of the triggers quoted for surgery.
+- Surgery triggers are taken from the 2020 valve guideline: symptoms at any ejection fraction, ejection fraction 55% or less, end-systolic dimension over 50 mm or over 25 mm/m². He meets symptoms and both size criteria, which the lesson presents as "two of three". Check the wording.
+- The aorta is replaced at the same operation at 4.6 cm, from the 2022 aortic disease guideline recommendation for a bicuspid valve at 4.5 cm or more, by experienced surgeons in an aortic team. The 5.5 cm threshold for an isolated aneurysm is quoted beside it. Check that the lesson does not read as though 4.5 cm alone is an indication to operate.
+- The relative risks of dissection (89-fold at 4.0 to 4.4 cm, 6,000-fold at 4.5 cm or more, against 3.4 cm or less) are quoted from the same guideline with a sentence saying they are relative and not absolute. Check that this caveat is strong enough for a student.
+- Beta blockers are presented as avoided because a longer diastole increases the regurgitant volume. This is the simulator's own "avoid" list and standard teaching; there is trial evidence on both sides in dilated aortas. Check whether the lesson should say that a beta blocker may still be used when the aorta itself is the main problem.
+- The outcome after surgery (ejection fraction 58% at six weeks, blood pressure 128/72 mmHg from the simulator) is invented for the story.
+- Pictures: until its own animation is drawn, this lesson uses the simulator's step pictures of the case.
+
+## heart:aoendo, acute aortic regurgitation from infective endocarditis (PR 791)
+Patient: 36-year-old home health aide, six years of injecting opioids, ten days of fever, then acute pulmonary edema and two small left-sided brain infarcts. Temperature 102.4 °F (39.1 °C), heart rate 124, blood pressure 92/40 mmHg, respiratory rate 30, SpO2 89% on 6 L/min, white cells 18,900/mm³, CRP 210 mg/L, hemoglobin 9.8 g/dL, creatinine 1.6 mg/dL, 3 of 3 cultures methicillin-sensitive Staphylococcus aureus, 1.4 cm vegetation with a perforated right coronary cusp, early mitral closure, possible root abscess, new PR prolongation. Size added by me to heart/patients.js and the introduction: 5 feet 5 inches (165 cm), 128 pounds (58 kg), and a loss of about 10 pounds.
+Open points for a clinician:
+- The five indications for early surgery are quoted from the 2020 valve guideline, and the lesson states that she meets three of them. Check that "suspected root abscess" is presented as suspicion rather than as a proven indication.
+- Antibiotics: the lesson says to narrow from vancomycin to a beta-lactam once the organism is known, sourced from a 255-patient comparative study of time to clearance (27112143). No total duration is given anywhere in the lesson, deliberately, because I could not read a guideline text that states it. Please add the duration if the lesson should carry it.
+- The supportive medicines are described as "a medicine that lowers the resistance the ventricle pushes against" and "one that helps it squeeze", following the simulator's own treatment (nitroprusside and dobutamine) without naming doses. Check whether naming them would be better for a student.
+- Anticoagulation: the lesson says not to start one because of the embolic strokes, and to decide with the neurologists about an anticoagulant she was already taking. She takes none. Check the wording against what the unit would do.
+- The mean arterial pressure of 57 mmHg on the numbers page is calculated from 92/40, not given in the case data.
+- The outcome (operation the next morning, a root cavity found and patched, PR interval normal within a week, buprenorphine started on the ward) is invented for the story.
+- The care plan for opioid use disorder (buprenorphine or methadone started as an inpatient, adequate pain control after sternotomy, addiction specialist on the day of admission, hepatitis C treatment arranged) is written as good practice without a citation. Check it.
+- Pictures: until its own animation is drawn, this lesson uses the simulator's step pictures of the case.
+
+## heart:mvp, mitral valve prolapse with a mild leak (PR 791)
+- Invented for the story: the sister with the same click, the echo booked in three years, one cup of coffee, fewer thumps after a month. The case data give none of these.
+- The case's only treatment is "Mitral valve repair", but her leak is mild. The lesson presents repair as what is done if the leak becomes severe years later. A clinician should say whether the simulator's treatment should be changed.
+- "Five warning signs" table (both leaflets, inferior T wave inversion, frequent or grouped extra beats, fainting, family sudden death): the first three come from the pathology registry (PubMed 26160859), fainting and family history are general teaching and were not taken from a read source.
+- Beta blocker for troublesome palpitations: general teaching, no source read. No dose is given.
+- Bedside maneuvers (standing, straining, squatting, hand grip): general teaching, no source read.
+- Chest pain "does not predict anything": general teaching, no source read.
+- No antibiotics before dental work, repair preferred, LVEF 60% or less and LVESD 40 mm or more, echo every 3 to 5 years for a mild leak: 2020 valve guideline slide set (read).
+- Pictures: until its own animation is drawn, this lesson uses the simulator's step pictures of the case.
+
+## heart:endocarditis, tricuspid valve infection in a man who injects (PR 791)
+- Height and weight added by me: 5 feet 10 inches, 150 pounds (68 kg), body mass index 21.5.
+- Invented for the story: the normal fingers, eyes and neurological examination; vancomycin as the first medicine; cultures negative from day four; day ten values other than the simulator's (heart rate 88, 112/64, SpO2 95% are the simulator's); platelets 168,000; mass 1.8 cm on the repeat echo; buprenorphine since the first night.
+- No read source, general teaching: three sets of blood cultures before antibiotics; treatment days counted from the first negative culture; repeat cultures every 24 to 48 hours; fever usually falls within a week; no anticoagulant for the mass; reference ranges for SVR (800 to 1,200) and cardiac index (2.5 to 4.0); lung pressure about a sixth of body pressure; a vessel-tightening medicine if the mean arterial pressure stays under 65 mmHg.
+- Length of treatment: only the daptomycin label's "2 to 6 weeks" is cited. The 2015 AHA statement on endocarditis treatment and the 2022 AHA statement on people who inject drugs (PubMed 36043414) could not be read in full, so no fixed number of weeks is stated. A clinician should add the recommended duration.
+- Vancomycin: no dose and no target level is given, because the 2020 dosing guideline (PubMed 32191793) could not be read.
+- Daptomycin in a patient with septic lung emboli: the lesson only quotes the label (not for pneumonia). Whether it is a good choice for him is left open.
+- Reasons to remove the mass (persistent bacteremia, over 20 mm, recurrent lung emboli, right heart failure) and the registry numbers come from the 2026 AHA science advisory (PubMed 42095279, full text read).
+- Pictures: until its own animation is drawn, this lesson uses the simulator's step pictures of the case.
+
+## heart:pvt, clot on a mechanical mitral valve (PR 791)
+- Height and weight added by me: 5 feet 3 inches, 158 pounds (72 kg), body mass index 28.
+- Invented for the story: the click she noticed a week ago, no loose clot in the left atrium, no contraindication to a clot-dissolving medicine, gradient 18 to 11 mmHg after the first infusion, two infusions in all, INR 2.8 and discharge on day six, the anticoagulation clinic in three days.
+- The case data call it "one tilting disc leaflet"; the lesson describes a valve with two leaflets of which one is stuck.
+- Her guideline table (2020 valve guideline, Table 23) points partly to surgery (breathless at rest, probably a large clot). The lesson says so and has the heart team choose the infusion, as the simulator does. A clinician should confirm this is a defensible choice.
+- Heparin "at once" follows the case data. Whether heparin runs during the alteplase infusion is not stated in the lesson; the study abstracts do not say.
+- HATTUSHA (PubMed 35272803) was observational; the lesson says the groups were not assigned by chance.
+- General teaching without a read source: warfarin lowers four clotting proteins, overlap with heparin for several days, fluid enters the air spaces above about 25 mmHg, normal ranges (PAOP 8 to 12, cardiac index 2.5 to 4.0, SvO2 65 to 75%), hourly neurological checks, no unnecessary punctures.
+- Pictures: until its own animation is drawn, this lesson uses the simulator's step pictures of the case.
+
+## heart:pe (44-year-old airline pilot, saddle clot nine days after an ankle break), PR 791, 2027-01-02
+- His body surface of about 2.3 m² (6 ft, 229 lb) is ours. The output of 3.7 L/min, the stroke volumes of 29 and 53 mL and the pulmonary vascular resistance of 6.2 and 1.8 Wood units follow from it with the simulator's cardiac index. The engine's own output and resistance were corrected with the animations thread.
+- The five clinical categories A to E and the wording that systemic thrombolysis "is reasonable" in category E while it is marked as harmful in categories A to C1: the 2026 national guideline. Only its abstract and the summary of its recommendation tables were read, not the full text. Please check the category wording.
+- Alteplase 100 mg over two hours, the restart of heparin at the end of the infusion, and the list of situations in which it must not be given: the US label.
+- Unfractionated heparin rather than an injection under the skin while thrombolysis is being considered: the guideline's wording as the simulator gives it, plus the heparin label. No trial is cited for that choice.
+- The numbers against the clot medicine (2.6 against 5.6 of 100 for death or collapse, 6.3 against 1.2 for serious bleeding, 2.4 against 0.2 for stroke) come from the 2014 trial in patients one step less ill than he is. The lesson says so, because no trial of this size exists in patients already in shock.
+- The catheter numbers are from a single-arm study with a matched comparison group (114 patients) and from a randomized comparison of two catheter treatments (550 patients). Neither tested a catheter against clot medicine in shock, and the lesson says so.
+- "Arrests at intubation are described in exactly this situation": the simulator's own warning and general teaching. No number is given.
+- Three months of treatment for a clot with a passing cause, and treatment for good after a second clot without a cause: the hematology guideline of 2020. Please check against the 2026 guideline, whose anticoagulation section was not read.
+- 16 of 100 with lasting impairment two years later and about 2 of 100 with lasting high pressure in the lung arteries: the FOCUS study of 1,017 patients (PubMed 35484821), which followed clots of every severity, not only those with shock. The animation uses the same figure.
+- "The S1Q3T3 pattern is seen in a minority" and the six EKG findings that predict collapse: the 2015 meta-analysis of 8,209 patients.
+- Free wall thickness under 5 mm as a sign that the strain is new: the 2023 review of echo findings.
+- No clinician has reviewed the text or the questions.
+
+## heart:lvad (59-year-old football coach, bleeding from the gut 18 months after a heart pump), PR 791, 2027-01-02
+- His height, weight and body mass index (5 ft 10 in, 246 lb, BMI 35) are ours, added to the simulator's patient data because the record said only "obesity". The diabetes for twelve years is ours too, built on the simulator's own line that he was not offered a transplant because of obesity and diabetes.
+- The body surface of 2.35 m² and the cardiac index of about 1.3 that follows from the controller's 3.1 L/min are ours. The simulator's own cardiac index of 2.5 does not fit its controller reading, and a correction was asked for.
+- Doppler opening pressure standing for the mean arterial pressure, with an average error of 2.4 mmHg: a study of 154 patients with two older pumps, not with his. Please check whether you want that said in the lesson.
+- The aim of a mean pressure of 70 to 90 mmHg: the usual teaching and the simulator's own text. No trial is cited.
+- Chest compressions in a patient with a pump who is unresponsive and badly perfused: the AHA statement of 2017.
+- Warfarin with a goal of 2 to 3 and aspirin: the simulator's patient data. The lesson says that aspirin is often left out for good, which follows the trial of the newer pump, where many patients took none. Please check.
+- "Restart the warfarin after a day or two without bleeding", "sometimes a lower target of 2.0 to 2.5" and "the implanting center decides how far to reverse": common practice, no source cited. Please check.
+- Argon treatment of the bleeding vessel, a swallowed capsule camera for the small bowel, and octreotide: the 2018 review, which says octreotide rests on case series and small trials.
+- LDH and free hemoglobin as the best early markers of a clot in the pump: a study of patients admitted with pump thrombosis in 2014, with an older pump.
+- The numbers from the trial of the magnetically floated pump (76.9 against 64.8 of 100, and 2.3 against 11.3 of 100) are about the device, not about this patient's bleeding.
+- The aortic valve that stays shut, the clot above it and the leak that can follow: standard teaching, no source cited.
+- No clinician has reviewed the text or the questions.
+
+## heart:pve, infected artificial aortic valve with a root abscess (PR 791)
+- Height and weight added by me: 5 feet 7 inches, 163 pounds (74 kg), body mass index 25.6.
+- Invented for the story: six good weeks before the fever, the three separate needle sticks, operation on the fourth day, the ring loose over a third of its circumference, the removed tissue growing the same bacterium, PR interval 0.20 seconds six weeks later, the wallet card. Heart rate 88 and 118/68 after treatment are the simulator's.
+- "Probably not the dental cleaning": our reasoning from the bacterium (a skin staphylococcus, typical of early infection). The case data blame no source. Please check the wording.
+- Vancomycin, rifampin and gentamicin: the case data and the usual recommendation; the 2015 AHA statement and the 2023 European guideline could not be read in full, so no doses and no durations other than "six weeks" (case data) and "first two weeks" for gentamicin (general teaching, no read source) are given. Two cohort studies that found no clear benefit are quoted (PubMed 39441462 and 32706879).
+- PET scan "less reliable in the first three months after surgery": general teaching, no read source. Sensitivity 80.5% and specificity 73.1% come from a 2019 meta-analysis (PubMed 29086386).
+- Early surgery for abscess or heart block (class 1), no antibiotics before cultures (class 3, harm), antibiotic before dental procedures with an artificial valve: 2020 valve guideline slide set (read).
+- Contaminant rule (one bottle against all bottles, foreign material): general teaching; the guideline's table only says that a single positive culture for coagulase-negative staphylococci does not count.
+- Pictures: until its own animation is drawn, this lesson uses the simulator's step pictures of the case.
+
+## heart:pvl, leak beside a mechanical mitral valve with red cell destruction (PR 791)
+- Invented for the story: plug on the third day, LDH 900 U/L at three weeks and 420 at three months, hemoglobin 11.8 g/dL, clear urine for six weeks, back at work, the LDH of 1,600 in a question. The values after each treatment (heart rate, pressures, PAOP, cardiac index) are the simulator's.
+- "Cardiac index 1.9, PAOP 32, SvO2 46%" if untreated: the simulator's projection, labeled as such.
+- General teaching without a read source: the order of the laboratory findings in hemolysis, iron loss in the urine, "a small gap can destroy more cells than a large one" (also in the case data), hemolysis settling over one to three months after a plug (case data say "weeks"), jet speed of several meters a second (case data: 5 to 6 m/s).
+- "1 to 3 of 100" with a significant leak after valve replacement: quoted from the introduction of a small Irish series (PubMed 30209725), not from a primary study.
+- Plug or surgery: 2020 valve guideline (surgery class 1 unless high risk, catheter closure class 2a at high risk with suitable anatomy). The lesson has the team choose the plug because of the calcified ring and a second operation; a clinician should confirm that this patient would count as high surgical risk.
+- Registry numbers: PubMed 36256693 (85.0% technical success for mitral, 70.3% clinical success at one month) and 28982558 (one center, 1995 to 2015).
+- Pictures: until its own animation is drawn, this lesson uses the simulator's step pictures of the case.
+
+## heart:bav, two-leaflet aortic valve with a 5.1 cm ascending aorta (PR 791)
+- Height and weight added by me: 6 feet (183 cm), 198 pounds (90 kg), body mass index 26.9. The area-to-height figure (20.4 cm2 / 1.83 m = 11.2 cm2/m) depends on this invented height. Please check that it is acceptable to show him meeting that criterion.
+- Invented for the story: the examiner's question, a brother two years younger, a son of 9 and a daughter of 6 (the data give only "two children, 6 and 9"), operation after eight weeks with his own valve kept, the daughter's two-leaflet valve, the brother's 4.3 cm aorta, back on duty after three months.
+- "Several times the usual pace": his 0.2 cm a year against 0.03 to 0.06 cm a year in the 2022 aortic guideline. His growth is below the 0.3 cm a year that the case data name as a risk factor, so the lesson uses only the family history as his risk factor.
+- Risk factors for the 5.0 to 5.4 cm recommendation: the guideline's own table was not captured in the text we could read; "a relative with a tear" comes from the case data and the guideline's wording elsewhere.
+- General teaching without a read source: about 1 in 100 people (case data), failure 10 to 20 years earlier (case data), wall tension about one and a half times at 5 cm against 3.5 cm (our arithmetic from the law of Laplace), normal ascending aorta about 3.5 cm or less, goal below 130/80 mmHg (case data), the description of the root operation, tissue valve lasting into his fifties or sixties.
+- Fluoroquinolones: the guideline says "recent evidence suggests" an association; the lesson says "has been linked".
+- Pictures: until its own animation is drawn, this lesson uses the simulator's step pictures of the case.
