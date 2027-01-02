@@ -1043,3 +1043,15 @@ No clinician has reviewed these pages. Points without a source that was read:
 - Carvedilol, sacubitril with valsartan or an ACE inhibitor after recovery; nobody has tested how long. The 44 of 100 come from another illness (TRED-HF).
 - "He may pass the virus on for several weeks" and hand washing for 20 seconds: CDC page, read in search results.
 - Vaccines "stay on his list, date with his heart doctor": please check the wording.
+
+## heart:cardiorenal (71-year-old woman, congested kidneys in heart failure), PR 772, 2027-01-01
+- Furosemide 40 mg twice a day for three days is in the story, the way it was given is not; the lesson says "suppose it was a tablet". Dose 160 mg follows the simulator.
+- Sacubitril with valsartan: lower or pause at 102/64 with a creatinine of 2.4, metoprolol kept, dapagliflozin kept below 25 mL a minute (label), apixaban 5 mg twice a day. Right for you?
+- Urine sodium of 95 mEq/L after the dose, creatinine 2.6 on day three and 1.6 on the day she goes home, six days for 24 pounds: ours.
+- The ACC pathway of 2024 was read in search results, not in full (1 to 2.5 times the home dose; urine sodium below 50 mEq/L after two hours is a poor answer). The target above 50 to 70 mEq/L is from an expert agreement of 2026.
+- Limits named without a source of our own: potassium 4.0 or higher, magnesium 2.0 or higher, change of plan at a sodium below 125, call at a systolic pressure below 90, call at a potassium below 3.5, 1.5 to 2 quarts to drink a day, two pounds in a day or five in a week.
+- Chlorothiazide 500 mg through the vein, half an hour before furosemide: the time is common teaching.
+- Dapagliflozin is not started below 25 mL a minute (US label). Spironolactone above 30 mL a minute and potassium below 5.0 (guideline 2022).
+- VExUS grade 3 with its risk comes from people after heart surgery.
+- "Each such episode leaves a small scar" and "the tubes are pressed flat by the veins": teaching pictures, the second from animal work and reviews.
+- Dobutamine is shown as the step she does not need, although the simulator offers it as the third treatment.
