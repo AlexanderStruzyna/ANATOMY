@@ -2525,3 +2525,7 @@ phscreen20 | Screening for it in systemic sclerosis, systematic review (2020) | 
 phrvf16 | Acute right heart failure, statement of the Heart Failure Association (2016) | https://pubmed.ncbi.nlm.nih.gov/26995592/
 phsurg21 | Operations in patients with pulmonary hypertension, review (Br J Anaesth 2021) | https://pubmed.ncbi.nlm.nih.gov/33612249/
 phnolab26 | Nitric oxide for breathing in (INOmax), US label | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=762b51be-1893-4cd1-9511-e645fc420d3a
+trepolab26 | Treprostinil (Remodulin) injection, US label | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6c80bb38-e8db-4138-9f0d-dbbf9c673185
+epolab26 | Epoprostenol (Veletri) injection, US label | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=df502787-46ec-4dd1-a2c0-be90f6d95a5d
+bmprjp18 | Genes in pulmonary arterial hypertension, Japanese patients (Clin Genet 2018) | https://pubmed.ncbi.nlm.nih.gov/29023671/
+ecmolung13 | Artificial lung support as a bridge to transplant, 31 patients (2013) | https://pubmed.ncbi.nlm.nih.gov/23312979/
