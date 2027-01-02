@@ -3949,6 +3949,407 @@ You have followed a virus from a door handle to the joints of a heart muscle, an
 
 Two other lessons show an inflamed heart from another side: <a href="case.html?guide=heart:icimyo" target="_blank" rel="noopener">an immune system that lost its brake</a> during a cancer treatment, and <a href="case.html?guide=heart:dressler" target="_blank" rel="noopener">the sac around the heart</a> that becomes sore weeks after a heart attack.
 
+=== heart:gcm | 47
+# Ten days
+@patient
+
+## From the stone wall to the stretcher | g0=His heart, 3D
+Most weak hearts take their time. It is a matter of months until somebody needs a second pillow, and of years until the first stay in the hospital. This man lifted stones ten days ago, and today his blood pressure is 76/52 mmHg. The speed is the first clue, and it is louder than any blood test.
+
+Three things together point to one rare enemy:
+
+- <b>It is fast.</b> A heart that was healthy two weeks ago is failing.
+- <b>The electricity is ill too.</b> He fainted twice, and now his heart races and does not stop.
+- <b>The usual care does nothing.</b> Three medicines against the racing have run into his vein.
+
+The enemy is called <b>giant cell myocarditis</b>. His own white blood cells attack the heart muscle, and they do it more brutally than after a virus. It is so rare that most emergency teams never meet it, and it is one of the few illnesses in which the right idea on the first day decides between life and death.
+
+num: 3 months | was the average time that people lived without medicines against the immune system | 63 people from many countries, collected in 1997. With such medicines it was about 12 months, and today it is much longer | myogiant97
+
+## His numbers | g7p=His strip and numbers
+He is 5 feet 10 inches tall (178 cm) and weighs 176 pounds (80 kg). His body mass index is 25, and his body surface is 1.98 square meters.
+
+table: Measured | In him | Usual
+row: Heart rate (HR) | 158 | 60 to 100
+row: Blood pressure | 76/52 mmHg | about 120/80
+row: Mean arterial pressure (MAP) | 60 mmHg | 70 to 100
+row: Breaths in a minute | 30 | 12 to 20
+row: Oxygen saturation (SpO2) | 92%, with 6 liters of oxygen | 95 or more, with plain air
+row: Central venous pressure (CVP) | 17 mmHg | 2 to 8
+row: Pressure in the lung artery | 44/28 mmHg | about 25/10
+row: Pulmonary artery occlusion pressure (PAOP) | 27 mmHg | 6 to 12
+row: Cardiac index | 1.4 | 2.5 to 4.0
+
+The thin tube that gives the last four numbers was put in only after his rhythm had been treated. The simulator shows them from the start.
+
+sum: Blood in one minute | 1.4 × 1.98 = 2.8 liters | A man of his size needs 5 or more at rest
+sum: Blood with one beat | 2,800 mL ÷ 158 = 18 mL | Little more than one tablespoon
+sum: Time for one beat | 60 ÷ 158 = 0.38 seconds | Only about half of it is left for filling
+
+## What you find | g7=His heart;g1=Cut open
+find: His color | Gray, and his skin is cool up to the knees. | The border moves up as less blood flows. Cool feet are a warning, cool knees are an emergency.
+find: His neck | The veins are swollen. | Watch them for a while. In this rhythm the atria and the ventricles no longer work together, so sometimes an atrium squeezes against a closed valve, and one big wave shoots up into the neck.
+find: His lungs | Crackles reach halfway up on both sides. | The left ventricle does not take the blood that arrives, so water is pressed into the air sacs.
+find: His heart | Fast, with a third sound. | The blood falls into a ventricle that is already full. The first sound may change from beat to beat, because the valves stand in a different position each time the racing ventricle squeezes.
+find: His bowel | His colitis is quiet with mesalamine. | So it is not the bowel that has made him ill today, but the same immune system may have found a second target.
+
+## What his blood tells | g5=His heart, 3D
+table: Test | In him | Usual | What it says
+row: Troponin I | 24 ng/mL | below 0.04 | Muscle is dying in large pieces
+row: NT-proBNP | 19,400 pg/mL | below 125 | The walls are stretched to their limit
+row: Lactate | 5.8 mmol/L | below 2 | His organs are short of oxygen
+row: ALT | 890 U/L | below 45 | The liver holds too much old blood and receives too little fresh blood
+row: Creatinine | 1.9 mg/dL | 0.7 to 1.3 | His kidneys have begun to fail, and this will limit his medicines
+row: Virus tests | Negative | Negative | No virus explains it
+row: Eosinophils | A little high | Up to about 5 of 100 white cells | These white cells like to come when the immune system is misled
+
+In his illness the troponin is more than a yes or no.
+
+num: 4.6 times the risk | of death or a new heart had people whose troponin T lay above 85 ng/L on the first day | 38 people in Finland. The more muscle had already died, the less the medicines could save | giantfar16
+
+So each hour counts twice. It costs muscle now, and it costs the chance that the treatment still finds something to save.
+
+? A 38-year-old woman was healthy until nine days ago. Since then she has become breathless, and a heart failure team has given her furosemide and two heart medicines. Today her pulse is 40, because no signal passes from the atria to the ventricles. What should worry the team most? | A weak heart that is fast | g1@heart:normal=A healthy heart, to compare
++ That a rare, aggressive inflammation is eating the muscle and its wiring || A healthy heart that fails within days, loses its signal and does not answer to the usual care fits giant cells. This has to be proven by a biopsy at once, because it hardly ever stops by itself.
+- That the furosemide has lowered her potassium too much || Low potassium causes extra beats and fast rhythms. It does not block the way from the atria to the ventricles, and it does not explain nine days of decline.
+- That she has not taken her new tablets regularly || The heart medicines need weeks to help. A missed tablet does not turn a healthy heart into a failing one within nine days.
+- That she has had a weak heart for years without noticing it || This happens, but then the chamber is wide, the walls are thin, and the course is slow. A block that appears within days speaks for something new.
+
+? A 60-year-old man has a fast, wide rhythm of 160 a minute. He is pale, his pressure is 72/48 mmHg, and he answers slowly. A student draws up a third medicine against the racing. What is the better plan? | Racing and shock | g2@heart:normal=A healthy heart, to compare
++ A shock that is timed to the QRS, after a little medicine for sleep || A rhythm that has taken away his pressure and his clear mind is ended by electricity within a second. Each further medicine would need minutes and would weaken the heart even more.
+- The third medicine, but at half of the dose || Medicines against racing weaken the squeeze and open the vessels. In a man with this pressure even a half dose can be too much, and it may not work.
+- Two liters of fluid, and then measure again || The heart has no time to fill at 160 beats a minute. More fluid in front of it does not give it time.
+- Pressing on his neck and asking him to bear down || This can end a fast rhythm that runs through the AV node. A rhythm from the ventricles does not listen to it, and he has no time for attempts.
+
+# Merging cells
+## Guards who mistake their own house | heart/manynuclei/0=One misled T cell
+Every day new T cells leave the thymus, the small school of the immune system behind the breastbone. Each one carries a receptor for one single shape. Those that would attack the own body are sorted out, and for the few that slip through there are peacekeepers, called <b>regulatory T cells</b>, which hold them back.
+
+In him this peace has broken. T cells that know a piece of heart muscle, probably a part of myosin, have been let loose. What gave the signal is unknown. In animals it is enough to take away the peacekeepers, or to show the immune system heart myosin at the wrong moment [giantrev26].
+
+It is hardly chance that he has a colitis. There, the same immune system attacks the wall of the bowel.
+
+num: 1 in 5 | people with giant cells in the heart have a second disease in which the body attacks itself | Counted in several registries | giantrev26
+num: 2.8 times the risk | of a severe inflammation of the heart muscle have people with ulcerative colitis, compared with other people | More than 83,000 people with a bowel disease in Sweden. It stays rare: one extra inflamed heart, mild or severe, among 735 of them in 20 years | giantbowel24
+
+## One cell calls the crowd | heart/manynuclei/1=It calls the crowd
+A single T cell can hardly harm a muscle fiber. Its weapon is its voice. When it has found its shape, it sends out messengers, above all <b>interferon gamma</b>. They tell the small vessels to open their doors and call <b>macrophages</b>, the big eaters among the white blood cells.
+
+The macrophages arrive in hundreds. They show the T cells more pieces of muscle, the T cells call louder, and the circle turns faster. In an infection this is what saves a life, because the enemy is soon eaten up and the noise ends. Here the enemy is the heart itself, and it does not run out until it is destroyed.
+
+## Many become one | heart/manynuclei/2=Many become one
+When macrophages are pushed hard by interferon gamma, something strange happens. They press against each other, their skins melt together, and one huge cell is born with all their nuclei in it, sometimes twenty or more. This is the <b>giant cell</b> that gives the illness its name.
+
+The body knows this trick from elsewhere. The cells that break down old bone are merged macrophages as well, and so are those that wall off a splinter under the skin [giantfuse00]. Merging makes sense when something is too large for one cell to swallow.
+
+In his heart these giants lie at the edge of the dying muscle. They do not come first, and they are perhaps not the worst of the attackers. But they are easy to see under the microscope, so they are the signature of the whole gang.
+
+## A map of dead muscle | heart/manynuclei/3=Fields of dead muscle
+After a virus single cells die here and there. In him whole fields are gone, with winding borders like the lakes on a map. In the left ventricle, in the right one and in the wall between them nothing is spared, and the cables run right through it.
+
+This explains what you saw: the weak squeeze on both sides, the troponin of 24, and the signal that stumbles. It also explains the hurry. A swollen cell can recover, but a lake stays a lake. It fills with scar.
+
+## The current runs in circles | heart/manynuclei/4=The current in a circle
+Dead fields do not conduct. The current has to flow around them through narrow bridges of sick muscle, and there it crawls. By the time it has gone around, the muscle behind it is awake again, and the circle starts anew. This is a <b>ventricular tachycardia (VT)</b>, and in him it turns 158 times a minute.
+
+It takes away the last thing that his heart had. At a calm pulse his chamber would fill with about 150 mL. In the racing only about 100 mL find time to enter, and of these a weak muscle throws out 18.
+
+>> Put the events in his heart in the order in which they happened. | The course of his illness | g3@heart:normal=A healthy heart, to compare
+
+## Is it the tablet for his bowel? | g3=His heart, 3D
+He takes mesalamine for his colitis, and this is not a harmless detail. In rare cases the heart becomes inflamed by this medicine, usually as an allergic reaction in the first weeks.
+
+num: 29 of 43 | inflamed hearts in people with a bowel disease were caused by mesalamine or a relative of it | Collected from ten years of case reports. Most people became well after the tablet had been stopped | giantmesal25
+
+Does it fit him? He has taken it for some time without trouble, and such a reaction rarely brings a racing from the ventricles or whole fields of dead muscle. Nobody can be sure on the first day, so the tablet is stopped. It costs nothing, his bowel is quiet, and the medicines that he is about to receive calm the bowel as well.
+
+tip: Read the list of medicines of every person with an inflamed heart. Mesalamine, some antibiotics, clozapine and the newer cancer medicines that loosen the brakes of the immune system can all do it.
+
+? A 29-year-old woman began to take mesalamine three weeks ago. Now she has a fever, chest pain and a raised troponin. Her pressure is 118/74 mmHg, and her rhythm is calm. What comes first? | A new medicine | g4@heart:normal=A healthy heart, to compare
++ Stop the mesalamine, watch her heart, and look whether she improves within days || Three weeks after the start is the typical time for an allergic reaction of the heart to this tablet. When it is stopped, most people become well quickly, and this confirms the suspicion.
+- Put her on the list for a new heart today || A transplant is for a heart that cannot be saved. Hers pumps well, and she has a cause that can be taken away.
+- Double the mesalamine, because the bowel disease has reached the heart || If the tablet is the cause, a double dose would pour oil on the fire.
+- Give ibuprofen and see her again in three months || Chest pain with a raised troponin needs a watch over the heart now. And the possible cause would go on entering her body every day.
+
+? Two people have giant cells in their heart muscle. In the first the cells lie in neat round nodules with scar around them, and she has had a slow pulse for a year. In the second they lie loose among fields of dead muscle and eosinophils, and he has been ill for two weeks. What is the right reading? | Two kinds of giant cells | g5@heart:normal=A healthy heart, to compare
++ The first fits sarcoidosis, the second fits giant cell myocarditis || Sarcoidosis builds tidy nodules and likes to block the signal slowly. Loose giant cells with fresh dead muscle and a course of days are the far more dangerous illness.
+- Both have the same illness, one early and the other late || They share one kind of cell, but they are two illnesses. Sarcoidosis does not turn into the other one, and the treatment and the outlook differ.
+- The first has an infection with a virus, the second has an infarct || A virus brings lymphocytes and no nodules. An infarct leaves one dead area behind a closed artery, without giant cells in it.
+- Nobody can tell, because giant cells look the same everywhere || The cell alone does not tell. Its neighborhood does, and this is why the pathologist looks for nodules, scar, eosinophils and dead fibers.
+
+# Shock, then search
+## A new rhythm, the old shock | heart/manynuclei/5=Before and after 100 joules
+Before anybody looks for a cause, the racing has to end. His pressure is 76/52, so there is no time for a fourth medicine. He receives a little of a medicine for sleep, the device waits for the next QRS complex, and it gives <b>100 joules</b> at exactly that moment. How this is done step by step stands in <a href="case.html?guide=heart:vtpulse" target="_blank" rel="noopener">the lesson on VT with a pulse</a>.
+
+table: Measured | Before the shock | After it
+row: Rhythm | Ventricular tachycardia, 158 | Sinus rhythm, 118
+row: Blood pressure | 76/52 mmHg | 82/56 mmHg
+row: Mean arterial pressure (MAP) | 60 mmHg | 65 mmHg
+row: Pulmonary artery occlusion pressure (PAOP) | 27 mmHg | 26 mmHg
+row: Blood in one minute | 2.8 liters | 3.2 liters
+row: Blood with one beat | 18 mL | 27 mL
+
+The strip on the monitor looks healed, and the room breathes out. Then look at the other lines. In somebody whose only problem is the rhythm the pressure would jump back to normal within a minute. In him hardly anything has changed. <b>The racing was a symptom. The muscle is the illness.</b>
+
+warn: This is the moment in which time is lost most often. "He is in sinus rhythm now" is no reason to send the team home. It is the reason to call the heart center.
+
+## The cables are hit | x:leads/gcm~after-II-V1=His 12 leads, after the shock
+Now that the racing has stopped, his EKG tells where the inflammation sits.
+
+table: What you see | His number | Usual | What it means
+row: From the P wave to the QRS (PR interval) | 0.24 seconds | 0.12 to 0.20 | The signal waits too long at the gate between atria and ventricles
+row: The width of the QRS | More than 0.12 seconds | below 0.12 | One of the two cables in the ventricles no longer carries it
+row: The pulse | 118 | 60 to 100 | His heart is calling for help, so leave it alone
+
+Gate and cables lie in the upper part of the septum. If both are slow on the same day, the fields of dead muscle have reached this place. The next step would be that no signal passes at all, and then only a pacemaker helps.
+
+how: Keep the shock pads on his chest, since they can also pace ; Write a new EKG every few hours and compare the PR interval and the width of the QRS ; Have a wire for pacing ready in the room before you need it
+
+## Open arteries, a tired pump | g1=His heart, 3D
+The ultrasound shows a heart that is not wide, with walls that are a little too thick from swelling, and an ejection fraction of 18%. Both ventricles move badly.
+
+The angiogram shows open arteries. This matters, because fields of dead muscle with a high troponin look at first like a huge heart attack. It is not one: nothing is blocked, and the damage does not follow the region of any artery.
+
+num: 38 of 100 | people with giant cells had a dangerous racing from the ventricles when they came to the hospital | A block between atria and ventricles was seen in up to 31 of 100 | giantrev26
+
+So remember the combination. Weak muscle alone has a hundred causes. Weak muscle with open arteries and a racing from the ventricles, or with a block, and all of it within weeks, has only a handful.
+
+## Take a crumb today | heart/manynuclei/6=Crumbs from the septum
+Everything now hangs on one piece of tissue. Forceps, as thin as a wire, go through a vein of his neck into the right ventricle and take five or six crumbs from the septum, each no larger than the head of a pin.
+
+num: 70 and 49 of 100 | were alive with their own heart when the biopsy was taken within two days, and when it was taken later | 419 people with a fulminant inflammation in intensive care units of many countries | giantearly23
+num: 68 and 93 of 100 | had their giant cells found in the first biopsy, and after up to two more | 28 people in Finland | giantfin13
+
+Read the second line twice. In one of three people the first try finds nothing, although the giant cells are there. The forceps may have picked a spot between two lakes. <b>A biopsy without giant cells does not clear him.</b> If the picture at the bed still fits, the doctor takes more crumbs, perhaps also from the left ventricle.
+
+## What the microscope says | g2=His heart, 3D
+The pathologist has a first answer within hours when somebody calls and says what it is about. So call.
+
+table: | Giant cell myocarditis | Sarcoidosis of the heart
+row: Giant cells | Loose, at the edge of dead muscle | In neat round nodules (granulomas)
+row: Dead muscle | Wide fields | Little
+row: Eosinophils | Many | Hardly any
+row: Scar | Little at first | Much, and old
+row: Typical start | A failing heart within weeks | A block, or faints, over months
+row: Alive with their own heart after five years, older numbers | 22 of 100 | 70 of 100 [giantsarc03]
+
+His crumbs show giant cells with many nuclei, eosinophils and wide areas of dead muscle, and no nodules. The search is over after one day.
+
+## Start before the answer? | x:mol/cn-1~waiting=The switch in a T cell
+Suppose that the biopsy has to wait until tomorrow. Do you let the attack go on for a night? European experts say no: when the suspicion is high, the treatment begins at once, and the biopsy follows as quickly as possible [giantrev26].
+
+The first medicine is <b>methylprednisolone</b>, 1,000 mg through a vein, once a day for three days. It calms the macrophages within hours. Given for a short time, it does not hide the giant cells from the pathologist.
+
+Alone it is not enough, and this is perhaps the most important sentence of this lesson. In the old registry people who received only steroids did not live longer than people without any treatment. The voice of the T cells has to be cut, and the next chapter shows how.
+
+err: "We give steroids and see how he does in a week" | It sounds careful. It is the plan for a mild inflammation, and in him a week costs the heart | Steroids at once, and the medicines against the T cells as soon as the giant cells are seen, or even before in a man who is as ill as he is
+
+@alike A healthy person fails within days: who did it? | g6=His heart, 3D
+dx: ! Giant cell myocarditis | A racing from the ventricles or a block, no answer to the usual care, often a second immune disease | Needs a biopsy and strong medicines on the same day
+dx: ! Fulminant inflammation after a virus | A fever or a cold one to two weeks before, and a steady fast sinus rhythm | It heals by itself if the circulation is held, so the immune system is left alone
+dx: Sarcoidosis of the heart | Months of faints or a slow pulse, swollen lymph nodes in the chest | Steroids alone often help, and the course is slower
+dx: Eosinophilic myocarditis | A rash or asthma, a new medicine, many eosinophils in the blood | The medicine must be stopped, and steroids work well
+dx: ! A heart attack of several walls | Pain first, and a closed artery in the angiogram | The artery has to be opened within the hour
+dx: A racing that has tired out the heart | Weeks of a fast pulse before the weakness, and a low troponin | The heart recovers when the rhythm is calm
+settle: The angiogram rules out the closed artery, and the biopsy tells the rest apart. Blood tests alone cannot do it.
+trap: After the shock his strip looks normal. Whoever stops here has treated the noise and not the fire.
+
+? A 46-year-old man has been in shock for two days with open arteries, runs of ventricular tachycardia and a negative search for viruses. His first biopsy shows swollen muscle and some lymphocytes, but no giant cells. He becomes worse. What is the best conclusion? | One negative biopsy | x:leads/normal-II-V1=Twelve healthy leads, to compare
++ Giant cells are still possible, so take more crumbs and begin treatment || The first try misses them in about one of three people, because the forceps meet only a few spots. His course fits so well that waiting would be more dangerous than treating.
+- Giant cells are ruled out, so the medicines against the immune system can be stopped || A clean crumb says only that this crumb was clean. To stop the treatment on this basis could cost his life.
+- The pathologist must have made a mistake, so send the same glass slides to another city || A second look can be useful, but the crumbs may simply not contain the cells. New tissue answers the question, and the mail does not.
+- He has a virus that the tests do not know, so wait for two weeks || Nothing in his course looks like an inflammation that heals by itself. In two weeks there may be no muscle left to save.
+
+? After a timed shock a 55-year-old woman is in sinus rhythm with a pulse of 112. Her pressure is still 80/54 mmHg, her hands are cold, and her lactate is rising. What does this tell you? | After the shock | g1@heart:normal=A healthy heart, to compare
++ Her rhythm was not the only problem, and the muscle itself is failing || When a healthy heart leaves a racing, the pressure returns within a minute or two. If it does not, the pump is weak, and the team has to look for the reason and to support the circulation.
+- The shock was too weak and should be repeated with more energy || The shock has done its work, because the sinus node leads again. A second one would hurt her and change nothing.
+- This is normal, and her pressure will return by tomorrow || A stunned heart can need some minutes. A rising lactate with cold hands means that her organs are suffering now.
+- Her pulse of 112 is the reason and should be slowed with metoprolol || A pulse of 112 leaves enough time for filling. It is the answer to the weak beats, and slowing it would take away what is left.
+
+# Machine and medicine
+## Why one pump is not enough | g3p=Both sides are ill
+His medicines will need days. His organs have hours. Something has to carry his blood in between, and the choice follows from one question: which side of his heart is ill?
+
+sum: The strength of his right side | (44 − 28) ÷ 17 = 0.9 | The pressure that the right ventricle builds, divided by the pressure in front of it. Below about 1.0 it is too weak
+
+Both sides are ill. A small pump in the left ventricle would run dry, because the right one cannot deliver what it needs. And if the racing comes back, or the signal stops altogether, such a pump alone would stand in an empty house.
+
+So he needs a machine that does not ask his heart for anything. <b>Venoarterial ECMO</b> takes dark blood from a large vein in his groin, fills it with oxygen and presses it into the artery. Even if his heart stood still, his brain would receive blood.
+
+num: 13 | people with giant cells were on such machines in eight French hospitals | Four died. The other nine received a new heart, and all nine were alive a year later. None of the 13 kept the own heart, and only five had been diagnosed in time for the right medicines | giantpump18
+
+That last number is the reason for the hurry with the biopsy. The machine holds the door open, but it does not put out the fire.
+
+## The pump beside the machine | heart/manynuclei/7=Two machines
+ECMO has a dark side. It presses blood into the aorta from below, against the direction in which his weak ventricle works. The valve above this ventricle then hardly opens. Blood stands still in it, it can clot, and the pressure climbs back into his lungs.
+
+Therefore the small pump comes into the left ventricle after all, now as a helper. It empties the chamber with every turn, so that the wall can rest.
+
+table: Measured | After the shock | With both machines
+row: Heart rate (HR) | 118 | 104
+row: Blood pressure | 82/56 mmHg | 84/72 mmHg
+row: Mean arterial pressure (MAP) | 65 mmHg | 76 mmHg
+row: Central venous pressure (CVP) | 16 mmHg | 8 mmHg
+row: Pulmonary artery occlusion pressure (PAOP) | 26 mmHg | 13 mmHg
+row: Oxygen left in the returning blood (SvO2) | 44% | 69%
+
+Look at the blood pressure. The two numbers lie only 12 apart, because the machines push in a steady stream and his own heart adds only a small wave. So nobody waits for a strong pulse at his wrist. What counts now are the mean arterial pressure (MAP), the lactate and the urine.
+
+num: 14% less | was the risk of dying with a pump beside the ECMO machine, compared with ECMO alone | Five studies with 972 people, but nobody drew lots. More blood cells were crushed, and more people needed a dialysis | giantduo21
+
+## Three brakes for one T cell | heart/manynuclei/8=Three brakes
+Now to the fire itself. Three medicines hold the attack at three places.
+
+table: Medicine | Where it brakes | For him
+row: Antithymocyte globulin | Antibodies made in rabbits. They stick to his T cells, and the body clears these away | 1 mg × 80 kg = 80 mg once, over at least six hours [giantrev26]
+row: Cyclosporine | Closes the switch calcineurin inside the T cell, so that it cannot multiply or call | Twice a day, until the blood level is 150 to 250 ng/mL [giantrev26]
+row: Methylprednisolone, later prednisone | Turns down the genes for the alarm in all white blood cells | 1,000 mg a day for three days, then 80 mg a day
+
+num: 69 and 52 of 100 | were alive with their own heart after one year and after five years | 26 people in Finland who received two to four such medicines together. In the older registry only about 1 in 10 had come through | giantfin13
+
+Nobody has ever drawn lots between these plans, because the illness is too rare. The numbers come from people who were treated one after the other. They are convincing because the difference is so large.
+
+## What the brakes cost | x:mol/cn-2~heart=The switch is closed
+An immune system that leaves his heart alone also leaves germs alone. This is the price, and the team plans for it on the first day.
+
+- <b>Infections.</b> They were the main complication on the machines, in 80 of 100 people [giantpump18]. He receives tablets against a fungus of the lung (Pneumocystis) and against viruses that sleep in him, and every tube is removed as early as possible.
+- <b>Kidneys.</b> Cyclosporine narrows their small vessels. His creatinine is 1.9 already, so the rabbit antibodies come first, and cyclosporine follows when his kidneys make urine again. In a series of six people none lost kidney function on the antibodies, but five lost platelets [giantatg15].
+- <b>Platelets.</b> The antibodies take some of them away, while the machines need a blood thinner. Below 75,000 the dose is halved, and below 50,000 it is stopped [atglab26].
+- <b>Fever during the infusion.</b> Dying T cells pour out their messengers. Acetaminophen, an antihistamine and the steroid are given before it starts.
+
+err: To take a fever on the third day for a harmless reaction to the medicine | It may be one. But a man without working T cells on two machines can die of an infection within a day | Blood cultures and antibiotics first, and then the discussion
+
+## A place on the list | g9=His heart, 3D
+While the medicines work, a second team prepares for the case that they fail. Doctors put him on the list for a <b>new heart</b> in the first week, not in the last one. People on ECMO stand at the top of this list in the United States. If his own heart wakes up, he is simply taken off it.
+
+num: 91 and 80 of 100 | adults were alive one year and five years after a transplant | All patients in the United States who received a heart between 2017 and 2019 | htsrtr26
+num: 9 of 34 | new hearts were attacked by giant cells again | It was seen in the routine biopsies, and with more medicine it could usually be held. One person died of it | myogiant97
+
+Is it wrong to hope for his own heart and to plan for another one on the same day? It feels so to families. Explain it like a spare tire: nobody wants to use it, and nobody drives into the desert without it.
+
+? A 50-year-old man with giant cells is on an ECMO machine. His pulse wave has become flat, the ultrasound shows a left ventricle that is wide and hardly moves, and pink foam rises in his breathing tube. What is the problem? | The machine and the ventricle | g2@heart:normal=A healthy heart, to compare
++ The machine presses against his weak ventricle, and it needs to be emptied || Blood that is pushed into the aorta keeps the valve closed. The ventricle swells, and the pressure climbs into the lungs. A small pump in the chamber, or another way to drain it, takes the load away.
+- The machine gives too little blood, and its flow should be doubled || A higher flow would press even harder against the closed valve. It would make the water in his lungs worse.
+- He has pneumonia and only needs a different antibiotic || Foam that comes together with a wide, still ventricle is water that was pressed out of the vessels. An infection does not stretch the chamber.
+- His own heart has recovered, so the machine can be removed || A heart that recovers makes the pulse wave larger and the chamber smaller. Here both go in the wrong direction.
+
+? A 44-year-old woman with proven giant cells has received 1,000 mg of methylprednisolone for three days. A colleague says: "She is a little better. Let us stay with the steroid and spare her kidneys." What is the best answer? | One medicine or several | g3@heart:normal=A healthy heart, to compare
++ "She also needs a brake on her T cells, and she needs it now" || The attack is led by T cells, and a steroid only quiets it for a while. Kidneys can be spared by the order and the dose of the other medicines, but not by leaving them out.
+- "I agree. If she becomes worse, we can still add something next month" || The next relapse may leave no muscle to save. In this illness the medicines are started together, and they are reduced later.
+- "We should stop the steroid as well, because she is better" || A little better after three days means that the fire has been covered. It burns on underneath.
+- "Let us give ibuprofen instead, because it is kinder to the immune system" || It does not reach the T cells at all. It would also harm the kidneys that the colleague wants to protect.
+
+# Kept on a leash
+## Months later | heart/manynuclei/9=Months later
+After four weeks the crumbs from a new biopsy look different. The giants have gone, the eosinophils as well, and scar grows into the lakes. His heart does not have all its muscle back, but what is left is no longer under attack.
+
+table: Measured | On arrival | Months later
+row: Rhythm | Ventricular tachycardia, 158 | Sinus rhythm, 86
+row: Blood pressure | 76/52 mmHg | 108/64 mmHg
+row: Central venous pressure (CVP) | 17 mmHg | 8 mmHg
+row: Pulmonary artery occlusion pressure (PAOP) | 27 mmHg | 13 mmHg
+row: Blood in one minute | 2.8 liters | 5.0 liters
+row: Ejection fraction (EF) | 18% | 41%
+
+sum: Blood with one beat | 5,000 ÷ 86 = 58 mL | It was 18, and after the shock 27
+sum: The part that leaves the chamber | 58 ÷ 140 = 41% | Usual: 55 to 70%
+
+Forty-one percent is enough to climb stairs and to work. It is also a weak heart, so he takes the same tablets as other people with a weak heart, in small steps and for the years to come.
+
+## A watchman under the skin | g5=His heart, 3D
+Scar islands and bridges stay, and with them the danger that the current runs in circles again.
+
+num: 22 and 26 of 100 | had a sudden cardiac death within one year and within five years, or were just brought back from it | 51 people with giant cells | giantbeat16
+num: 55 of 100 | had a sudden death or a racing that needed treatment within five years | The same people. So it is more the rule than the exception | giantbeat16
+
+He had such a racing on the first day. A defibrillator under the skin is therefore meant for him, unless he receives a new heart. It is not put in during the first stormy week, because a wire in the heart and a blocked immune system go badly together. Until then he lies under a monitor, and afterward a vest with electrodes can bridge the time.
+
+how: Explain before the operation what a shock feels like, namely like a kick in the chest ; One shock and he feels well: call the clinic on the same day ; Two shocks in a row, or one shock and he feels ill: call 911 ; Nobody who touches him during a shock is harmed
+
+## Never stop on your own | g6=His heart, 3D
+After a year he will feel well. He will look at the box with the tablets and ask what they are for. This is the most dangerous moment after the first week.
+
+num: 1 of 20 | people in a careful study finished the year of treatment, stopped the medicines and then died | The giant cells had come back | giantstop08
+num: 3 of 26 | people had giant cells again between one and a half and eight years after the first time | All of them had lived through the first year well | giantback15
+
+So the treatment is long. After about a year the steroid is lowered in small steps and often ended. One medicine against the T cells stays for at least two years, and in many people for life. And every new breathlessness, every faint and every shock raises the same question: is it back? The answer is again a biopsy.
+
+## Living with cyclosporine | g8=His heart, 3D
+Cyclosporine is a strong medicine with a narrow path. A little too little, and the T cells wake up. A little too much, and the kidneys pay.
+
+table: What he watches | Why
+row: The blood level, taken in the morning before the tablet | Aim: 150 to 250 ng/mL at the start, and less later
+row: Blood pressure and creatinine | The medicine narrows the vessels, above all those of the kidneys
+row: No grapefruit and no St. John's wort | The first raises the level, the second lowers it, so that the heart may be attacked again [neorlab26]
+row: No ibuprofen or naproxen | Together with cyclosporine they harm the kidneys
+row: Hat, long sleeves, sunscreen | Skin cancer is more frequent when T cells sleep, and he works outdoors [neorlab26]
+row: No live vaccines, but every other one | A living virus could make him ill. The others are safe, although they may work less well [neorlab26]
+
+Every new medicine is checked against it, even an antibiotic for a week. A pharmacist who knows him is worth more than an app.
+
+## Back to the stones | g4=His heart, 3D
+He builds walls, and he wants to know when he can go back. Three things decide.
+
+- <b>His heart.</b> An exercise test shows what it carries. Heavy stones come last, because holding the breath and pressing raises the load at once. Planning, planting and driving come first.
+- <b>His defibrillator.</b> For about six weeks the arm on that side stays below the shoulder. Later he keeps running engines and strong magnets at a distance, and he asks the maker of the device about welding [toolbsc00].
+- <b>His immune system.</b> Soil, compost and hay are full of fungi and bacteria that healthy lungs cough away. One patient, whose giant cells had come back in a new heart and who received stronger medicines, fell ill with Nocardia, a germ of the soil that spread to the lungs and the brain [giantsoil22]. So he wears gloves and a mask that fits tightly, somebody else turns the compost, and each cut is washed at once.
+
+Nothing here is a ban on his trade. It is a new way of doing it, and it takes half a year to learn.
+
+## And his bowel? | g7=His heart, 3D
+His colitis has had a quiet year, because the medicines that protect his heart also protect his bowel. But he should not forget it.
+
+If a flare comes one day, his bowel doctor will think of <b>infliximab</b>. In a weak heart it needs care: above 5 mg for each kilogram it must not be used when heart failure is moderate or severe [inflilab26]. So the two doctors talk to each other before, not after, the first infusion. Mesalamine is taken again only if the heart team agrees.
+
+He also needs his colonoscopies on time. A colitis that lasts for many years can turn into cancer, and dampened T cells watch less closely.
+
+## When to call | g1=His heart, 3D
+Put these into the phones of everybody who works with him.
+
+- <b>Call 911:</b> he faints, his heart races and he feels ill, he receives two shocks, or he cannot breathe lying down.
+- <b>Call the heart team on the same day:</b> a fever of 100.4 °F (38 °C) or more, one shock, two pounds more in a day or five in a week, a day of vomiting on which the tablets did not stay down.
+- <b>Ask before you take it:</b> every new tablet, also those without a prescription.
+
+? A 48-year-old woman had giant cells in her heart two years ago. She takes cyclosporine in a low dose and feels well. For a week she has been breathless on the stairs, and her defibrillator has recorded two runs of ventricular tachycardia. What should be done? | Is it back? | g4@heart:normal=A healthy heart, to compare
++ Admit her, measure troponin and the blood level of her medicine, and plan a biopsy || Giant cells can return years later. New breathlessness together with a new racing is exactly the pattern, and only tissue shows whether her medicines have to be increased.
+- Tell her that two runs are normal with such a scar, and see her in three months || Runs can come from an old scar. But the breathlessness is new, and three months are longer than many hearts survive a return.
+- Stop the cyclosporine, because it may have harmed her heart || It is what has held the attack back. Without it the next days could be the last ones of this heart.
+- Raise her water tablet and wait for the next planned visit || This may ease her breath for a while and would hide the signal. The cause would go on.
+
+? A 52-year-old man takes cyclosporine after giant cell myocarditis. He has a cough, and a doctor who does not know him prescribes clarithromycin, an antibiotic that slows the breakdown of many medicines in the liver. What should you think of? | A new tablet | g5@heart:normal=A healthy heart, to compare
++ Cyclosporine may climb and harm his kidneys, so ask for another one || The liver clears cyclosporine with the same enzyme that this antibiotic blocks. A different one avoids the problem, and if it must be used, the level has to be measured and the dose lowered.
+- The antibiotic will not work, because all of his T cells are asleep at the moment || Antibiotics kill bacteria by themselves. People with a dampened immune system need them even more often.
+- He should stop cyclosporine until the cough is over || A week without it can be enough for the T cells to wake up. The safe way is a fitting antibiotic.
+- No problem, since an antibiotic for the lungs does not reach the kidneys || The antibiotic itself is not the danger. What matters is what it does to the level of his other medicine.
+
+# Remember
+## Tell it in one minute | g9p=The machines at work
+"This is a 43-year-old landscaper with giant cell myocarditis, proven by biopsy. He was healthy ten days ago. He came with a ventricular tachycardia of 158 and 76/52, and after a timed shock with 100 joules he stayed in shock. His ejection fraction is 18%, both ventricles are weak, his arteries are open. He is on VA-ECMO with a small pump in the left ventricle. He has had methylprednisolone and 80 mg of antithymocyte globulin, and cyclosporine starts when his kidneys allow it. He is on the list for a new heart. Watch for a block, a new racing, bleeding and fever. His mesalamine has been stopped."
+
+Each half of this matters. The first half tells what he has, and the second tells what can kill him tonight.
+
+## Seven things to keep | g2=His heart, 3D
+- A healthy heart that fails within days, together with a racing or a block, is giant cells until the microscope says no.
+- After the shock look at the pressure and the lactate, and not only at the strip.
+- Take the biopsy within two days. If it is negative and he looks the same, take it again.
+- Giant cells in neat nodules are sarcoidosis. Loose ones among dead muscle are the dangerous kind.
+- A steroid alone is not enough. The T cells have to be held as well.
+- Both ventricles are ill, so think of ECMO, a pump to empty the left side, and the list for a new heart early.
+- It can come back after years. Nobody stops the tablets on their own.
+
+? A 37-year-old man was healthy two weeks ago. Now he is in shock with an ejection fraction of 15%, a PR interval that grows longer by the hour, and open arteries. It is Friday evening. The small hospital has no biopsy service, and the heart center is 90 minutes away. What is the best plan? | Friday evening | g1@heart:normal=A healthy heart, to compare
++ Give methylprednisolone, place the pads for pacing, and send him to the center tonight || His course fits giant cells so well that the first medicine should not wait. The growing PR interval warns of a full block on the road. And only the center can do the biopsy and hold his circulation.
+- Keep him until Monday, when the doctor for biopsies is back || Three days are a large part of the time that such a heart has. Later biopsies go together with more deaths.
+- Send him by car with his wife, because he can still walk || He could lose his signal or go into a deadly rhythm on the way. He needs a team with a monitor, a pacing device and infusions.
+- Start with a tablet for heart failure and repeat the ultrasound in two weeks || Such tablets lower a pressure that is already too low. And in two weeks there might be no patient to examine.
+
+## Where to go from here | g3=His heart, 3D
+You have seen how one misled cell can bring down a heart in ten days, and how three medicines and two machines can hold it.
+
+<a href="/heart/?case=gcm" target="_blank" rel="noopener">Open him in the heart simulator</a>. Give him only the shock first, and look at what does not change.
+
+Two relatives are worth a visit: <a href="case.html?guide=heart:sarcoid" target="_blank" rel="noopener">the giant cells in neat nodules</a>, and <a href="case.html?guide=heart:icimyo" target="_blank" rel="noopener">T cells without a brake</a> during a cancer treatment.
+
 === heart:cardiorenal | 45
 
 # A word on the board
