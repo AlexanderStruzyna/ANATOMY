@@ -179,7 +179,7 @@
       if (md === 'fluid') G.flow(14, 7, u => [330 + u * 70, 96 + u * 130], .4, (x, y) => G.dot(x, y, 6, '#9fd8ff', 6));
       if (s > .6) for (let i = 0; i < 3; i++) spark(G, 372, 440 + i * 22, 7 + 3 * Math.sin(G.t * 12 + i), .7);
       lbl(G, L, 330, s > .5 ? 'Septum sucked over the inlet' : 'Septum back in the middle', 130, 200, G.k(2, 3)); lbl(G, 400, 470, 'Pump inlet', 150, 480, 1);
-      G.readout(720, 110, 262, [['Pump flow ' + (4.9 - 2.6 * s).toFixed(1) + ' L/min', s > .5 ? '#ff8a7a' : '#7fe8a0'], ['Pulsatility index ' + (4.2 - 2.4 * s).toFixed(1), s > .5 ? '#ff8a7a' : '#7fe8a0'], [md === 'speed' ? 'Speed ' + Math.round(5800 - 400 * f) + ' rpm' : 'Speed 5800 rpm', '#cfe0ec'], [s > .5 ? 'Alarm: LOW FLOW' : 'No alarm', s > .5 ? '#ffd34a' : '#cfe0ec']], 17);
+      G.readout(720, 110, 262, [['Pump flow ' + (4.9 - 2.3 * s).toFixed(1) + ' L/min', s > .5 ? '#ff8a7a' : '#7fe8a0'], ['Pulsatility index ' + (4.2 - 2.6 * s).toFixed(1), s > .5 ? '#ff8a7a' : '#7fe8a0'], [md === 'speed' ? 'Speed ' + Math.round(5800 - 400 * f) + ' rpm' : 'Speed 5800 rpm', '#cfe0ec'], [s > .5 ? 'Alarm: LOW FLOW' : 'No alarm', s > .5 ? '#ffd34a' : '#cfe0ec']], 17);
       G.title(p.title || {open: 'The pump empties the ventricle faster than it fills: the wall is sucked over the inlet', fluid: 'Fluid refills the left ventricle and pushes the septum off the inlet', speed: 'A slower pump leaves more blood in the ventricle, so the wall lets go'}[md]);
     };
     // ---------------------------------------------------------------- outflow obstruction, long-axis cut
