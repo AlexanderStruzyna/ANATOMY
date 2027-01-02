@@ -83,7 +83,7 @@ export const SCEN = [
  find:['Low CVP and PAOP, low CO, high SVR, low SvO₂', 'Narrow pulse pressure, tachycardia', 'Small, nearly empty ventricles on echo ("kissing walls")'],
  mgmt:['Stop the bleeding', 'Balanced blood products (massive transfusion protocol) rather than large crystalloid volumes', 'Permissive hypotension in trauma until hemorrhage control, unless TBI'],
  watch:['Hypothermia, acidosis and coagulopathy; hypocalcemia with massive transfusion'],
- tx:[{label:'Transfuse blood products', set:{rhythm:'nsr', hr:96, vit:{spo2:98, rr:18, hr:96, sbp:108, dbp:66, cvp:6, pas:22, pad:9, paop:9, ci:2.6, svr:1250, svo2:68}, vis:{dil:[0,0,0,0]}}, note:'Filling pressures and output recover.'}]},
+ tx:[{label:'Transfuse blood products', set:{rhythm:'nsr', hr:96, vit:{spo2:98, rr:18, hr:96, sbp:108, dbp:66, cvp:6, pas:22, pad:9, paop:9, ci:2.6, co:4.9, svr:1210, svo2:68}, vis:{dil:[0,0,0,0]}}, note:'Filling pressures and output recover.'}]},
 
 {id:'septic', g:'Shock and hemodynamics', title:'Septic (distributive) shock', rhythm:'stach', hr:124,
  vit:V({hr:124, sbp:84, dbp:38, spo2:93, cvp:4, pas:22, pad:8, paop:7, co:8.2, ci:4.3, svr:520, svo2:80, rr:26}),

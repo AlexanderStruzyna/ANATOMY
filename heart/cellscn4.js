@@ -17474,4 +17474,524 @@ S.push({id: 'adrenalstorm', sim: 'heart', lv: 'Organ', title: 'The adrenal storm
   }
 });
 
+S.push({id: 'emptytank', sim: 'heart', lv: 'Organ', title: 'The empty tank: a torn spleen, and a body that hides the loss until it cannot',
+  zin: 'myo-ap', zout: 'organ',
+  kw: /hemorrhagic shock|hypovolemic|splenic|spleen|transfusion|tranexamic|massive transfusion|embolization|lethal triad|hemoglobin/i,
+  src: [['The ATLS classes of blood loss, checked against a trauma registry (Resuscitation 2013)', P('22835498')],
+    ['PROPPR: plasma, platelets and red cells 1:1:1 against 1:1:2 (JAMA 2015)', P('25647203')],
+    ['CRASH-2: tranexamic acid in bleeding trauma patients (Lancet 2010)', P('20554319')],
+    ['What goes wrong with clotting in massive transfusion, and what to do about it', P('33267678')],
+    ['Splenic artery embolization against surgery for a high-grade splenic injury', P('43259195')],
+    ['Immune function and vaccination after splenic artery embolization: the spleen keeps working', P('34565618')],
+  ],
+  steps: [
+    {t: 'The belt, and what is torn behind the ribs', d: '<b>What you see:</b> the seat belt has held her in the car and left its mark across her belly. Behind the lower left ribs the spleen is split deeply, a grade IV tear, and blood is running free into the abdomen. Blood under the left side of the diaphragm irritates the nerve that also serves the shoulder, which is why her left shoulder hurts.<br><b>Why it matters:</b> the spleen is an organ full of blood at any moment, and it has no skin of muscle to clamp the tear shut. The belt saved her life and still caused this: the classic pattern after a rollover.<br><b>Numbers:</b> a grade IV tear involves more than a quarter of the blood supply of the organ. Extricated after 40 minutes. Abdominal and left shoulder pain.'},
+    {t: 'Her blood, as a tank', d: '<b>What you see:</b> how much blood she has and how much is now in her belly. A healthy woman of her size carries about 4.7 L. She has lost about 1.7 L, a little over a third, and about 3.0 L is still in the circulation.<br><b>Why it matters:</b> the shape of the tank explains the whole picture. There is not enough blood coming back to fill the heart, so the heart cannot pump out what it has not received, whatever it does.<br><b>Numbers:</b> about 65 to 70 mL of blood per kilogram in an adult: 73 kg gives roughly 4.7 to 5.1 L. Losing 30 to 40% is a class III bleed.'},
+    {t: 'The first 750 mL, which you cannot see', d: '<b>What you see:</b> the veins, which hold about two thirds of all the blood, being squeezed by nerves. That squeeze pushes stored blood back to the heart and keeps the filling, and the blood pressure, looking normal.<br><b>Why it matters:</b> this is why an early bleed is missed. Blood pressure is a late sign in a young person. The pulse, the pulse pressure and the worry on the face come first. Checked against real trauma patients, the neat ATLS table is generous: most people do not move class by class so cleanly.<br><b>Numbers:</b> up to about 15%, roughly 750 mL, can go with a normal blood pressure. Her narrow pulse pressure, 82/60, is the early sign.'},
+    {t: 'Her heart today: pumping an empty chamber', d: '<b>What you see:</b> her left ventricle, squeezing hard and fast on almost nothing. The walls nearly touch at the end of each beat, which on ultrasound is called kissing walls, and the big vein coming back to the heart is flat.<br><b>Why it matters:</b> the muscle is healthy. The problem is upstream of it. Drugs that whip the heart faster, or that squeeze the arteries, do not add a drop of volume; they only raise the price of every beat.<br><b>Numbers:</b> HR 132, BP 82/60, a mean of 67. CVP 1 mmHg, wedge 3. 21 mL a beat, 2.8 L/min, CI 1.5. SvO2 52%.'},
+    {t: 'Who still gets blood, and who is cut off', d: '<b>What you see:</b> the order the body chooses. The brain and the heart keep their share; the skin, the gut, the muscle and the kidneys are clamped down to hand their blood over. Her skin is cold and white, and a pressed fingertip takes 4 seconds to fill again.<br><b>Why it matters:</b> she looks awake and talks to you because the brain is being protected at the cost of everything else. The lactate is the bill for that: the cut-off organs are burning fuel without enough oxygen.<br><b>Numbers:</b> capillary refill 4 seconds, lactate 4.8 mmol/L, urine 10 mL in the first hour, SVR about 1,900.'},
+    {t: 'Why the hemoglobin lies at first', d: '<b>What you see:</b> the blood she is losing has exactly the strength of the blood that stays. Early on, what leaves the vessel is whole blood, so the count in a sample barely moves. Over hours, water is pulled in from the tissue to fill the gap, and only then does the number fall.<br><b>Why it matters:</b> a normal hemoglobin in the first minutes of a bleed means nothing at all. Treat what you can see: the pulse, the pressure, the skin and where the blood is going.<br><b>Numbers:</b> her hemoglobin is 10.1 g/dL now, hours after the crash, on the way down. The first one drawn in the field was 13.8.'},
+    {t: 'Four things that keep the bleeding going', d: '<b>What you see:</b> the four that feed each other. Cold slows every clotting enzyme. Acid does the same. The clotting proteins are being used up and washed out. And calcium, which every step of clotting needs, is bound by the citrate in stored blood.<br><b>Why it matters:</b> each one alone is survivable, together they make a bleed that will not stop whatever the surgeon does. All four are preventable at the bedside: warm her, warm the blood, give the products early, and give calcium.<br><b>Numbers:</b> temperature 34.8 C, pH 7.21, INR 1.4, fibrinogen 140 mg/dL, ionized calcium 0.92 mmol/L.'},
+    {t: 'Warm bags, in equal numbers', d: '<b>What you see:</b> red cells, plasma and platelets going in together in roughly equal numbers, through a warmer, with calcium, and tranexamic acid early.<br><b>Why it matters:</b> replacing blood with salt water dilutes what is left of the clotting proteins and makes the bleeding worse. Giving the parts together comes closest to replacing what is on the floor. Tranexamic acid works only if it is given early.<br><b>Numbers:</b> in the PROPPR trial, 1:1:1 against 1:1:2 gave no difference in death at 30 days, but more patients stopped bleeding. Tranexamic acid within 3 hours reduced deaths from bleeding; later it did not help.'},
+    {t: 'Steady enough for the scanner, and for coils', d: '<b>What you see:</b> she answers to the blood and stays steady, so the CT is done: a deep tear of the spleen with a bright jet of contrast leaking out. Through a small puncture in the groin a thin catheter is steered up the aorta into the splenic artery, and tiny metal coils are dropped in to close it. The pressure behind the tear falls and the clot holds, while smaller arteries keep the spleen alive.<br><b>Why it matters:</b> an unstable patient goes to the operating room, not to the scanner. A patient who answers to blood can keep her spleen.<br><b>Numbers:</b> HR 96, BP 108/66, a mean of 80. CVP 6, 51 mL a beat, 4.9 L/min. Grade IV tear, contrast blush on CT.'},
+    {t: 'What the spleen she kept is for', d: '<b>What you see:</b> why it was worth keeping. A pneumococcus wears a slippery capsule that scavenger cells elsewhere cannot get hold of. In the spleen, blood is pushed slowly through narrow gaps lined with waiting cells, so the bug is held long enough to be caught. The smaller picture shows the same capsule coated with antibody from a vaccine, which gives every other scavenger cell in the body a handle.<br><b>Why it matters:</b> this is the argument for saving the organ. After embolization the spleen goes on working in most people, which is not true of an empty left upper quadrant.<br><b>Numbers:</b> vaccines against pneumococcus, meningococcus and Haemophilus influenzae type b are given to anyone whose spleen is gone or not working.'}],
+  draw(G) { const c = G.ctx, T = G.TAU, D = this.D = this.D || {step: -1, at: 0};
+    if (D.step !== G.step) { D.step = G.step; D.at = G.t; }
+    const since = G.t - D.at, n = G.step, sh = (a, b) => G.narrow ? b : a,
+      cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lp = (a, b, u) => a + (b - a) * u,
+      hs = i => { const v = Math.sin(i * 127.1 + 11.7) * 43758.5; return v - Math.floor(v); },
+      ease = u => { const x = cl(u); return x * x * (3 - 2 * x); };
+    G.bg('#11141a', '#040607');
+    const wt = '#e8eef4', g1 = '#5fe08a', rd = '#ff7a6a', am = '#ffd9a0', bl = '#9fd8ff', vi = '#c9a1e8',
+      BLD = '#a81e28', SPL = '#8e3a4a', SKN = '#d9b49a', MUS = '#b4666e', VN = '#3f6f9e';
+    const F = v => G.clean && v < 20 ? Math.round(v * 1.9) : v;
+    const TS = G.ts || 1, FIT2 = (t, fs, w) => Math.max(9, Math.min(fs, (w - 16) / (String(t).length * .6 * TS)));
+    const panel = (x, y, w, lines, ttl, col) => { const cn = G.clean, L = cn ? lines.slice(0, 1) : lines,
+      lh = cn ? 34 : 22, h = (cn ? 16 : 22) + L.length * lh + (ttl ? (cn ? 30 : 16) : 0),
+      fsL = L.reduce((m, [s]) => Math.min(m, FIT2(s, cn ? 23 : 13, w - 12)), 99),
+      fsT = ttl ? FIT2(ttl, cn ? 26 : 12, w - 12) : 0;
+      c.fillStyle = 'rgba(8,10,18,.92)'; c.beginPath(); c.roundRect(x, y, w, h, 10); c.fill(); G.taken(x, y, w, h);
+      c.strokeStyle = G.rgba(col, .5); c.lineWidth = 1.5; c.stroke();
+      if (ttl) G.text(x + 12, y + (cn ? 34 : 22), ttl, {al: 'left', fs: fsT, col: col, raw: 1});
+      L.forEach(([s, cc], i) => G.text(x + 12, y + (ttl ? (cn ? 72 : 48) : (cn ? 38 : 26)) + i * lh, s,
+        {al: 'left', fs: fsL, col: cc || wt, raw: 1})); };
+    const tagt = (px, py, t, col, al, fs) => { const f = (fs || 12) * (G.clean ? 1.9 : 1),
+      bw = t.length * f * TS * .58 + 14, bh = f * TS * 1.2 + 8,
+      bx = al === 'right' ? px - bw + 7 : al === 'left' ? px - 7 : px - bw / 2;
+      c.fillStyle = 'rgba(6,8,16,.9)'; c.beginPath(); c.roundRect(bx, py - bh + 6, bw, bh, 6); c.fill();
+      G.text(px, py, t, {al: al, fs: f, col: col, raw: 1}); };
+    const arw = (x1, y1, x2, y2, col, w = 3) => { const a = Math.atan2(y2 - y1, x2 - x1), h = 7 + w;
+      c.strokeStyle = col; c.lineWidth = w; c.lineCap = 'round'; c.beginPath(); c.moveTo(x1, y1);
+      c.lineTo(x2 - Math.cos(a) * h * .6, y2 - Math.sin(a) * h * .6); c.stroke();
+      c.fillStyle = col; c.beginPath(); c.moveTo(x2, y2);
+      c.lineTo(x2 - Math.cos(a - .42) * h, y2 - Math.sin(a - .42) * h);
+      c.lineTo(x2 - Math.cos(a + .42) * h, y2 - Math.sin(a + .42) * h); c.closePath(); c.fill(); };
+    const rbc = (px, py, r, a, col) => { c.fillStyle = col || '#ff9e9e'; c.beginPath();
+      c.ellipse(px, py, r, r * .66, a || 0, 0, T); c.fill();
+      c.fillStyle = 'rgba(150,36,46,.45)'; c.beginPath(); c.ellipse(px, py, r * .45, r * .3, a || 0, 0, T); c.fill(); };
+
+    // ---- the belly, the belt, and the spleen behind the ribs -------------------
+    const belly = (x, y, s, o) => { const k = s;
+      const path = () => { c.beginPath();                                                  // the trunk
+        c.moveTo(x - 104 * k, y - 148 * k);
+        c.bezierCurveTo(x - 126 * k, y - 60 * k, x - 118 * k, y + 40 * k, x - 92 * k, y + 148 * k);
+        c.quadraticCurveTo(x, y + 176 * k, x + 92 * k, y + 148 * k);
+        c.bezierCurveTo(x + 118 * k, y + 40 * k, x + 126 * k, y - 60 * k, x + 104 * k, y - 148 * k);
+        c.quadraticCurveTo(x, y - 172 * k, x - 104 * k, y - 148 * k); c.closePath(); };
+      c.fillStyle = SKN; path(); c.fill();
+      c.strokeStyle = 'rgba(120,80,60,.5)'; c.lineWidth = 2; c.stroke();
+      c.save(); path(); c.clip();
+      c.fillStyle = 'rgba(160,110,86,.22)'; c.beginPath();                                   // a little shading
+      c.ellipse(x, y + 40 * k, 96 * k, 130 * k, 0, 0, T); c.fill();
+      c.strokeStyle = 'rgba(234,222,206,.45)'; c.lineWidth = 7 * k; c.lineCap = 'round';      // the lower ribs
+      for (let i = 0; i < 4; i++) { [-1, 1].forEach(sd => { c.beginPath();
+        c.moveTo(x + sd * 12 * k, y - 142 * k + i * 26 * k);
+        c.quadraticCurveTo(x + sd * 80 * k, y - 134 * k + i * 28 * k, x + sd * 98 * k, y - 74 * k + i * 26 * k); c.stroke(); }); }
+      c.strokeStyle = 'rgba(234,222,206,.5)'; c.lineWidth = 12 * k;                           // the breastbone
+      c.beginPath(); c.moveTo(x, y - 150 * k); c.lineTo(x, y - 74 * k); c.stroke();
+      const bl2 = ease(cl((since - .6) / 1.8));
+      c.fillStyle = G.rgba(BLD, .42 + bl2 * .2); c.beginPath();                               // blood in the belly
+      c.moveTo(x - 104 * k, y - 40 * k);
+      c.quadraticCurveTo(x - 40 * k, y + (10 + bl2 * 40) * k, x + 30 * k, y + (30 + bl2 * 60) * k);
+      c.quadraticCurveTo(x + 90 * k, y + 80 * k, x + 96 * k, y + 170 * k);
+      c.lineTo(x - 96 * k, y + 170 * k); c.closePath(); c.fill();
+      c.fillStyle = SPL; c.beginPath();                                                      // the spleen
+      c.moveTo(x - 102 * k, y - 116 * k);
+      c.bezierCurveTo(x - 46 * k, y - 112 * k, x - 26 * k, y - 62 * k, x - 44 * k, y - 26 * k);
+      c.bezierCurveTo(x - 62 * k, y + 6 * k, x - 104 * k, y - 4 * k, x - 112 * k, y - 54 * k);
+      c.closePath(); c.fill();
+      c.strokeStyle = '#d88a96'; c.lineWidth = 2; c.stroke();
+      c.strokeStyle = '#4a0c14'; c.lineWidth = 7 * k; c.lineCap = 'round';                   // the tears
+      [[-94, -104, -52, -54], [-78, -96, -46, -34], [-102, -74, -58, -40]].forEach(([ax, ay, bx2, by2], i) => {
+        c.beginPath(); c.moveTo(x + ax * k, y + ay * k);
+        c.quadraticCurveTo(x + (ax + bx2) / 2 * k + 6 * k, y + (ay + by2) / 2 * k, x + bx2 * k, y + by2 * k); c.stroke(); });
+      for (let i = 0; i < 10; i++) { const u = ((G.t * .4 + i / 10) % 1);                     // blood leaving the tear
+        c.fillStyle = G.rgba('#d43040', .8 * (1 - u * .5)); c.beginPath();
+        c.arc(x + (-52 + u * 30) * k, y + (-36 + u * 90) * k + Math.sin(i) * 6 * k, (5 + hs(i) * 4) * k, 0, T); c.fill(); }
+      c.strokeStyle = 'rgba(70,86,104,.92)'; c.lineWidth = 22 * k;                            // the seat belt
+      c.beginPath(); c.moveTo(x - 126 * k, y - 130 * k); c.lineTo(x + 116 * k, y + 56 * k); c.stroke();
+      c.strokeStyle = 'rgba(30,38,48,.8)'; c.lineWidth = 2;
+      c.beginPath(); c.moveTo(x - 126 * k, y - 130 * k); c.lineTo(x + 116 * k, y + 56 * k); c.stroke();
+      c.strokeStyle = 'rgba(140,60,70,.5)'; c.lineWidth = 30 * k;                             // the bruise under it
+      c.beginPath(); c.moveTo(x - 120 * k, y - 112 * k); c.lineTo(x + 100 * k, y + 56 * k); c.stroke();
+      c.restore(); };
+
+    // ---- a tank of blood with a level -----------------------------------------
+    const tank = (x, y, w, h, frac, col, ttl, sub) => {
+      c.fillStyle = 'rgba(12,16,22,.85)'; c.beginPath(); c.roundRect(x, y, w, h, 10); c.fill();
+      c.save(); c.beginPath(); c.roundRect(x, y, w, h, 10); c.clip();
+      const lvl = y + h - h * frac;
+      c.fillStyle = G.rgba(col, .85); c.fillRect(x, lvl, w, h);
+      for (let i = 0; i < 16; i++) { const u = hs(i), v = hs(i + 5);                           // cells in the blood
+        rbc(x + 8 + u * (w - 16), lvl + 10 + v * (h * frac - 16), 6, u * 3, '#ff9e9e'); }
+      c.strokeStyle = G.rgba('#ffd8d8', .9); c.lineWidth = 2.5;
+      c.beginPath(); c.moveTo(x, lvl); c.lineTo(x + w, lvl); c.stroke();
+      c.restore();
+      c.strokeStyle = 'rgba(190,212,232,.6)'; c.lineWidth = 2; c.beginPath(); c.roundRect(x, y, w, h, 10); c.stroke();
+      for (let i = 1; i < 5; i++) { c.strokeStyle = 'rgba(190,212,232,.25)'; c.lineWidth = 1;
+        c.beginPath(); c.moveTo(x, y + h * i / 5); c.lineTo(x + 12, y + h * i / 5); c.stroke(); }
+      if (ttl) tagt(x + w / 2, y + h + sh(26, 42), ttl, col, 'center', 13);
+      if (sub && !G.clean) G.text(x + w / 2, y + h + 46, sub, {al: 'center', fs: 12, col: '#9fb3c6', raw: 1}); };
+
+    // ---- a vein squeezed by its nerves ----------------------------------------
+    const venx = (x, y, w, h, sq) => { const g = lp(h * .42, h * .2, sq);
+      c.fillStyle = '#2b3c50'; c.beginPath(); c.roundRect(x, y - h / 2, w, h, 14); c.fill();
+      c.strokeStyle = '#8fb4d8'; c.lineWidth = 2; c.stroke();
+      c.save(); c.beginPath(); c.roundRect(x, y - h / 2, w, h, 14); c.clip();
+      c.fillStyle = '#3d1d26'; c.fillRect(x, y - g, w, g * 2);
+      for (let i = 0; i < 14; i++) { const u = ((G.t * (.12 + sq * .3) + i / 14) % 1);
+        rbc(x + u * w, y + Math.sin(i * 2.1) * g * .5, 8, 0); }
+      c.restore();
+      c.strokeStyle = G.rgba(am, .5 + sq * .5); c.lineWidth = 2.4; c.lineCap = 'round';       // the nerves on it
+      for (let i = 0; i < 7; i++) { const px = x + 20 + i * (w - 40) / 6;
+        c.beginPath(); c.moveTo(px, y - h / 2 - 16); c.quadraticCurveTo(px + 6, y - h / 2 - 4, px, y - h / 2 + 3); c.stroke();
+        c.beginPath(); c.moveTo(px, y + h / 2 + 16); c.quadraticCurveTo(px + 6, y + h / 2 + 4, px, y + h / 2 - 3); c.stroke();
+        c.fillStyle = G.rgba(am, .3 + sq * .6); c.beginPath(); c.arc(px, y - h / 2 - 18, 4, 0, T); c.fill();
+        c.beginPath(); c.arc(px, y + h / 2 + 18, 4, 0, T); c.fill(); } };
+
+    // ---- her left ventricle, nearly empty -------------------------------------
+    const lvx = (x, y, s, o) => { const k = s, R = 84 * k, wall = 13 * k;
+      const r0 = Math.max(2 * k, (R - wall) * (1 - .44 - o.sq * (o.empty ? .56 : .42)) + (o.empty ? 0 : 0));
+      c.strokeStyle = '#8d3f49'; c.lineWidth = 26 * k; c.lineCap = 'round';
+      c.beginPath(); c.arc(x, y, R + 9 * k, 2.2, 4.1); c.stroke();
+      c.fillStyle = '#7e3740'; c.beginPath(); c.arc(x, y, R, 0, T); c.fill();
+      c.strokeStyle = 'rgba(255,214,206,.45)'; c.lineWidth = 2; c.stroke();
+      c.save(); c.beginPath(); c.arc(x, y, R, 0, T); c.arc(x, y, r0, 0, T, true); c.clip();
+      for (let i = 0; i < 54; i++) { const a = i / 54 * T;
+        c.strokeStyle = i % 2 ? 'rgba(210,130,136,.4)' : 'rgba(96,36,44,.4)'; c.lineWidth = 3;
+        c.beginPath(); c.arc(x, y, r0 + (i % 5) * wall * .22 + wall * .1, a, a + .1); c.stroke(); }
+      c.restore();
+      c.fillStyle = '#4a0f18'; c.beginPath(); c.arc(x, y, r0, 0, T); c.fill();
+      c.strokeStyle = '#f2dada'; c.lineWidth = 2.2; c.beginPath(); c.arc(x, y, r0, 0, T); c.stroke();
+      for (let i = 0; i < (o.empty ? 4 : 10); i++) { const a = hs(i) * T + G.t * .4, rr = .2 + hs(i + 5) * .55;
+        if (r0 > 10 * k) rbc(x + Math.cos(a) * r0 * rr, y + Math.sin(a) * r0 * rr, 6 * k, a); }
+      if (o.ttl) tagt(x, y + R + sh(34, 54), o.ttl, o.col || wt, 'center', 12); };
+
+    // ---- who still gets blood --------------------------------------------------
+    const share = (x, y, s) => { const k = s, open = ease(cl((since - .8) / 2));
+      c.fillStyle = 'rgba(70,86,104,.3)'; c.beginPath();                                      // a body
+      c.ellipse(x, y - 116 * k, 34 * k, 40 * k, 0, 0, T); c.fill();
+      c.beginPath(); c.roundRect(x - 52 * k, y - 72 * k, 104 * k, 150 * k, 26 * k); c.fill();
+      c.beginPath(); c.roundRect(x - 40 * k, y + 74 * k, 30 * k, 110 * k, 14 * k); c.fill();
+      c.beginPath(); c.roundRect(x + 10 * k, y + 74 * k, 30 * k, 110 * k, 14 * k); c.fill();
+      c.beginPath(); c.roundRect(x - 84 * k, y - 62 * k, 26 * k, 124 * k, 12 * k); c.fill();
+      c.beginPath(); c.roundRect(x + 58 * k, y - 62 * k, 26 * k, 124 * k, 12 * k); c.fill();
+      const mark = (px, py, col, on, lab, side) => {
+        c.fillStyle = G.rgba(col, on ? .85 : .3); c.beginPath(); c.arc(px, py, 13 * k, 0, T); c.fill();
+        c.strokeStyle = G.rgba(col, .9); c.lineWidth = 2; c.stroke();
+        if (!on) { c.strokeStyle = rd; c.lineWidth = 3; c.beginPath();
+          c.moveTo(px - 9 * k, py - 9 * k); c.lineTo(px + 9 * k, py + 9 * k); c.stroke(); }
+        if (lab && !G.clean) G.text(px + (side === 'l' ? -22 * k : 22 * k), py + 5, lab,
+          {al: side === 'l' ? 'right' : 'left', fs: 12, col: on ? g1 : '#9fb3c6', raw: 1}); };
+      mark(x, y - 116 * k, g1, 1, 'the brain keeps its share', 'r');
+      mark(x - 14 * k, y - 36 * k, g1, 1, 'the heart keeps its share', 'l');
+      mark(x + 22 * k, y + 6 * k, rd, 0, 'the gut', 'r');
+      mark(x - 26 * k, y + 22 * k, rd, 0, 'the kidneys', 'l');
+      mark(x + 70 * k, y + 30 * k, rd, 0, 'the skin', 'r');
+      for (let i = 0; i < 9; i++) { const u = ((G.t * .5 + i / 9) % 1);                        // blood moving inward
+        c.fillStyle = G.rgba('#ff9e9e', .7 * open * (1 - u * .4)); c.beginPath();
+        c.arc(x + lp(70 * k, 0, u) * (i % 2 ? 1 : -1), y + lp(30 * k, -100 * k, u), 4.4 * k, 0, T); c.fill(); } };
+
+    // ---- a fingertip that fills slowly ----------------------------------------
+    const nail = (x, y, s) => { const k = s, ph = ((G.t - D.at) % 6) / 6, fill = cl((ph - .15) / .62);
+      c.fillStyle = SKN; c.beginPath(); c.ellipse(x, y, 30 * k, 42 * k, 0, 0, T); c.fill();
+      c.strokeStyle = 'rgba(120,80,60,.5)'; c.lineWidth = 2; c.stroke();
+      c.fillStyle = G.mix ? G.mix('#f0dcd2', '#e08a90', fill) : '#e08a90';
+      c.beginPath(); c.ellipse(x, y - 6 * k, 17 * k, 22 * k, 0, 0, T); c.fill();
+      c.strokeStyle = 'rgba(160,110,90,.6)'; c.lineWidth = 1.6; c.stroke();
+      if (!G.clean) G.text(x, y + 62 * k, ph < .15 ? 'pressed' : (fill * 4).toFixed(1) + ' s',
+        {al: 'center', fs: 13, col: fill > .9 ? rd : am, raw: 1}); };
+
+    // ---- blood that keeps its strength until water comes in -------------------
+    const strength = (x, y, w, h, dil) => {
+      c.fillStyle = '#3d1d26'; c.beginPath(); c.roundRect(x, y - h / 2, w, h, 16); c.fill();
+      c.strokeStyle = '#e8b8b8'; c.lineWidth = 2.4; c.stroke();
+      c.save(); c.beginPath(); c.roundRect(x, y - h / 2, w, h, 16); c.clip();
+      if (dil > .05) { c.fillStyle = G.rgba('#9fd8ff', .16 * dil); c.fillRect(x, y - h / 2, w, h); }
+      const N = Math.round(22 - dil * 9);
+      for (let i = 0; i < N; i++) { const u = ((G.t * .1 + hs(i)) % 1);
+        rbc(x + u * w, y + (hs(i + 3) - .5) * h * .66, 9, hs(i + 9) * 3); }
+      c.restore();
+      if (dil > .1) for (let i = 0; i < 6; i++) { const u = ((G.t * .6 + i / 6) % 1);           // water moving in
+        arw(x + 30 + i * (w - 60) / 5, y + h / 2 + 34, x + 30 + i * (w - 60) / 5, y + h / 2 + 8 - u * 6,
+          G.rgba(bl, .8 * dil * (1 - u * .4)), 2.4); } };
+
+    // ---- the four that keep it bleeding ---------------------------------------
+    const four4 = (x, y, w, h) => { const bw = (w - 30) / 4, on = ease(cl((since - .8) / 2));
+      const box = (i, ttl, sub, col, fn) => { const bx = x + i * (bw + 10);
+        c.fillStyle = 'rgba(10,14,20,.7)'; c.beginPath(); c.roundRect(bx, y, bw, h, 10); c.fill();
+        c.strokeStyle = G.rgba(col, .5); c.lineWidth = 1.5; c.stroke();
+        G.text(bx + bw / 2, y + sh(26, 34), ttl, {al: 'center', fs: FIT2(ttl, F(13), bw), col: col, raw: 1});
+        c.save(); c.beginPath(); c.rect(bx, y + 34, bw, h - 34); c.clip(); fn(bx + bw / 2, y + h * .56, bw); c.restore();
+        if (!G.clean) G.text(bx + bw / 2, y + h - 12, sub, {al: 'center', fs: FIT2(sub, 12, bw), col: '#9fb3c6', raw: 1}); };
+      box(0, sh('cold', 'cold'), '34.8 C', bl, (px, py) => {                                    // a thermometer
+        c.fillStyle = '#23303c'; c.beginPath(); c.roundRect(px - 9, py - 44, 18, 72, 9); c.fill();
+        c.strokeStyle = '#cfe0ee'; c.lineWidth = 2; c.stroke();
+        c.fillStyle = bl; c.beginPath(); c.arc(px, py + 22, 13, 0, T); c.fill();
+        c.fillRect(px - 5, py - 10, 10, 34);
+        for (let i = 0; i < 5; i++) { c.strokeStyle = 'rgba(200,220,235,.5)'; c.lineWidth = 1.4;
+          c.beginPath(); c.moveTo(px + 9, py - 36 + i * 12); c.lineTo(px + 15, py - 36 + i * 12); c.stroke(); }
+        for (let i = 0; i < 4; i++) { const u = ((G.t * .5 + i / 4) % 1);                        // slow enzymes
+          c.fillStyle = G.rgba(bl, .5 * (1 - u)); c.beginPath();
+          c.arc(px - 26 + i * 4, py - 40 - u * 16, 3.4, 0, T); c.fill(); } });
+      box(1, sh('acid', 'acid'), 'pH 7.21', am, (px, py) => {                                    // acid
+        c.fillStyle = 'rgba(236,206,92,.2)'; c.beginPath(); c.roundRect(px - 26, py - 36, 52, 70, 10); c.fill();
+        c.strokeStyle = am; c.lineWidth = 2; c.stroke();
+        for (let i = 0; i < 9; i++) { const u = ((G.t * .35 + hs(i)) % 1);
+          c.fillStyle = G.rgba(am, .75); c.beginPath();
+          c.arc(px - 18 + hs(i + 2) * 36, py + 28 - u * 58, 4 + hs(i + 7) * 3, 0, T); c.fill(); }
+        G.text(px, py + 4, 'H+', {al: 'center', fs: F(14), col: am, raw: 1}); });
+      box(2, sh('proteins used up', 'proteins'), 'INR 1.4, fibrinogen 140', vi, (px, py) => {    // thin mesh
+        c.strokeStyle = G.rgba(vi, .8); c.lineWidth = 2;
+        for (let i = 0; i < 5; i++) { c.beginPath();
+          c.moveTo(px - 34 + i * 17, py - 34); c.lineTo(px - 20 + i * 17, py + 34); c.stroke(); }
+        for (let i = 0; i < 2; i++) { c.beginPath();
+          c.moveTo(px - 36, py - 16 + i * 30); c.lineTo(px + 36, py - 22 + i * 30); c.stroke(); }
+        c.strokeStyle = G.rgba(rd, on); c.lineWidth = 3; c.setLineDash([5, 6]);
+        c.beginPath(); c.moveTo(px - 30, py + 10); c.lineTo(px + 30, py - 6); c.stroke(); c.setLineDash([]); });
+      box(3, sh('calcium bound', 'calcium'), 'ionized 0.92', g1, (px, py) => {                   // citrate grabs calcium
+        for (let i = 0; i < 5; i++) { const a = i / 5 * T + G.t * .3, held = on > .5 && i < 4;
+          const cx2 = px + Math.cos(a) * 26, cy2 = py + Math.sin(a) * 26;
+          c.fillStyle = held ? 'rgba(160,184,206,.5)' : G.rgba(g1, .9); c.beginPath();
+          c.arc(cx2, cy2, 8, 0, T); c.fill();
+          if (held) { c.strokeStyle = 'rgba(200,220,235,.7)'; c.lineWidth = 2;
+            c.beginPath(); c.arc(cx2, cy2, 13, a - 2.2, a + 2.2); c.stroke(); } }
+        G.text(px, py + 4, 'Ca', {al: 'center', fs: F(13), col: g1, raw: 1}); }); };
+
+    // ---- the bags, warm, in equal numbers -------------------------------------
+    const bags = (x, y, s) => { const k = s, run = ease(cl((since - 1) / 2.4));
+      const bag = (bx, by, col, lab, dy) => {
+        c.fillStyle = G.rgba(col, .8); c.beginPath(); c.roundRect(bx - 27 * k, by - 40 * k, 54 * k, 80 * k, 10 * k); c.fill();
+        c.strokeStyle = 'rgba(240,248,255,.6)'; c.lineWidth = 2; c.stroke();
+        c.fillStyle = 'rgba(240,248,255,.25)'; c.beginPath();
+        c.roundRect(bx - 27 * k, by - 40 * k, 54 * k, 14 * k, 6 * k); c.fill();
+        c.strokeStyle = 'rgba(200,220,235,.7)'; c.lineWidth = 2;                                 // the line down
+        c.beginPath(); c.moveTo(bx, by + 40 * k); c.lineTo(bx, by + 74 * k); c.stroke();
+        for (let i = 0; i < 3; i++) { const u = ((G.t * .8 + i / 3) % 1);
+          c.fillStyle = G.rgba(col, run); c.beginPath();
+          c.arc(bx, by + 42 * k + u * 32 * k, 4.4 * k, 0, T); c.fill(); }
+        tagt(bx, by + sh(106, 126) * k + (dy || 0), lab, col, 'center', 12); };
+      bag(x, y, rd, sh('red cells', 'red cells'), 0);
+      bag(x + 108 * k, y, am, sh('plasma', 'plasma'), sh(0, 48));
+      bag(x + 216 * k, y, '#f2ecd2', sh('platelets', 'platelets'), 0);
+      c.strokeStyle = G.rgba(rd, .8); c.lineWidth = 3;                                            // the warmer
+      c.beginPath(); c.roundRect(x - 34 * k, y + 116 * k, 286 * k, 34 * k, 10 * k); c.stroke();
+      c.fillStyle = 'rgba(255,122,106,.12)'; c.fill();
+      for (let i = 0; i < 6; i++) { const u = ((G.t * .7 + i / 6) % 1);
+        c.strokeStyle = G.rgba(rd, .5); c.lineWidth = 2; c.beginPath();
+        c.moveTo(x - 16 * k + i * 48 * k, y + 146 * k);
+        c.quadraticCurveTo(x - 10 * k + i * 48 * k, y + 136 * k - u * 8 * k, x - 16 * k + i * 48 * k, y + 124 * k); c.stroke(); }
+      if (!G.clean) G.text(x + 108 * k, y + 138 * k, 'warmed on the way in', {al: 'center', fs: 12, col: rd, raw: 1}); };
+
+    // ---- the CT slice, and the coils in the splenic artery --------------------
+    const ct = (x, y, s) => { const k = s, R = 116 * k;
+      c.fillStyle = '#0a0d12'; c.beginPath(); c.ellipse(x, y, R * 1.24, R, 0, 0, T); c.fill();
+      c.strokeStyle = 'rgba(200,220,235,.5)'; c.lineWidth = 2.4; c.stroke();
+      c.fillStyle = 'rgba(120,134,150,.45)'; c.beginPath(); c.ellipse(x, y, R * 1.18, R * .94, 0, 0, T); c.fill();
+      c.fillStyle = 'rgba(70,82,96,.6)'; c.beginPath();                                          // the liver
+      c.ellipse(x - R * .52, y - 6 * k, R * .52, R * .6, -.2, 0, T); c.fill();
+      c.fillStyle = 'rgba(96,108,124,.75)'; c.beginPath();                                       // the spleen
+      c.ellipse(x + R * .62, y - 10 * k, R * .34, R * .46, .3, 0, T); c.fill();
+      c.fillStyle = 'rgba(24,28,36,.75)'; c.beginPath();                                         // blood around it
+      c.ellipse(x + R * .66, y - 8 * k, R * .44, R * .56, .3, 0, T); c.fill();
+      c.fillStyle = 'rgba(96,108,124,.75)'; c.beginPath();
+      c.ellipse(x + R * .62, y - 10 * k, R * .34, R * .46, .3, 0, T); c.fill();
+      c.strokeStyle = 'rgba(20,24,30,.9)'; c.lineWidth = 5 * k; c.lineCap = 'round';              // the tears in it
+      [[.52, -.34, .76, -.02], [.46, -.12, .72, .18]].forEach(([ax, ay, bx2, by2]) => { c.beginPath();
+        c.moveTo(x + R * ax, y + R * ay); c.lineTo(x + R * bx2, y + R * by2); c.stroke(); });
+      const bl2 = .55 + Math.sin(G.t * 3) * .45;
+      c.fillStyle = G.rgba('#ffffff', .65 + bl2 * .35); c.beginPath();                            // the contrast jet
+      c.ellipse(x + R * .56, y - R * .1, 11 * k * (1 + bl2 * .25), 8 * k * (1 + bl2 * .25), .4, 0, T); c.fill();
+      c.fillStyle = 'rgba(26,30,38,.9)'; c.beginPath();                                          // gas in the stomach
+      c.ellipse(x - R * .16, y - R * .52, R * .18, R * .14, 0, 0, T); c.fill();
+      c.fillStyle = 'rgba(210,222,236,.9)'; c.beginPath();                                        // the spine, at the back
+      c.ellipse(x, y + R * .62, R * .15, R * .12, 0, 0, T); c.fill();
+      c.fillStyle = 'rgba(40,46,56,.9)'; c.beginPath();
+      c.ellipse(x, y + R * .6, R * .06, R * .05, 0, 0, T); c.fill();
+      c.fillStyle = 'rgba(226,234,246,.8)'; c.beginPath();                                        // the aorta in front of it
+      c.arc(x - R * .08, y + R * .42, R * .07, 0, T); c.fill();
+      c.fillStyle = 'rgba(150,170,196,.7)'; c.beginPath();
+      c.arc(x + R * .08, y + R * .44, R * .06, 0, T); c.fill();
+      for (let i = 0; i < 26; i++) { const a = i / 26 * T;                                        // the body wall
+        c.strokeStyle = 'rgba(180,196,212,.25)'; c.lineWidth = 2;
+        c.beginPath(); c.arc(x, y, R * 1.12, a, a + .1); c.stroke(); } };
+
+    const coils = (x, y, s) => { const k = s, put = ease(cl((since - 1.4) / 2));
+      c.fillStyle = SPL; c.beginPath();                                                           // the spleen
+      c.ellipse(x + 96 * k, y + 10 * k, 62 * k, 84 * k, -.25, 0, T); c.fill();
+      c.strokeStyle = '#d88a96'; c.lineWidth = 2; c.stroke();
+      c.strokeStyle = '#4a0c14'; c.lineWidth = 6 * k;
+      c.beginPath(); c.moveTo(x + 110 * k, y - 56 * k); c.quadraticCurveTo(x + 88 * k, y - 10 * k, x + 104 * k, y + 34 * k); c.stroke();
+      c.strokeStyle = '#c0303a'; c.lineWidth = 13 * k; c.lineCap = 'round';                        // the splenic artery
+      c.beginPath(); c.moveTo(x - 106 * k, y + 78 * k); c.lineTo(x - 60 * k, y + 10 * k);
+      c.quadraticCurveTo(x - 10 * k, y - 48 * k, x + 44 * k, y - 22 * k); c.stroke();
+      c.strokeStyle = '#c0303a'; c.lineWidth = 6 * k;                                              // the small arteries that stay
+      [[-8, 40], [10, 56], [28, 64]].forEach(([dx, dy]) => { c.beginPath();
+        c.moveTo(x + 20 * k, y - 26 * k); c.quadraticCurveTo(x + (20 + dx) * k, y + dy * .5 * k, x + (44 + dx) * k, y + dy * k); c.stroke(); });
+      for (let i = 0; i < 4; i++) { const on = put > i * .22;                                      // the coils
+        c.strokeStyle = on ? '#dfe8f2' : 'rgba(200,220,235,.2)'; c.lineWidth = 3 * k;
+        c.beginPath(); c.arc(x + (18 + i * 9) * k, y - (26 - i * 2) * k, 8 * k, 0, T); c.stroke(); }
+      c.strokeStyle = '#8fb4d8'; c.lineWidth = 3.4 * k;                                            // the catheter
+      c.beginPath(); c.moveTo(x - 126 * k, y + 104 * k); c.lineTo(x - 62 * k, y + 14 * k);
+      c.quadraticCurveTo(x - 14 * k, y - 44 * k, x + lp(-20, 14, put) * k, y - 24 * k); c.stroke();
+      for (let i = 0; i < 6; i++) { const u = ((G.t * .5 + i / 6) % 1), stop = put > .7 ? .42 : 1;
+        if (u > stop) continue;
+        c.fillStyle = G.rgba('#ff9e9e', .85); c.beginPath();
+        c.arc(lp(x - 106 * k, x + 44 * k, u), lp(y + 78 * k, y - 22 * k, u), 5 * k, 0, T); c.fill(); } };
+
+    // ---- the spleen, filtering slowly -----------------------------------------
+    const pulp = (x, y, s) => { const k = s, caught = ease(cl((since - 1.6) / 2));
+      c.fillStyle = SPL; c.beginPath(); c.ellipse(x, y, 126 * k, 96 * k, 0, 0, T); c.fill();
+      c.strokeStyle = '#d88a96'; c.lineWidth = 2.4; c.stroke();
+      c.save(); c.beginPath(); c.ellipse(x, y, 126 * k, 96 * k, 0, 0, T); c.clip();
+      for (let i = 0; i < 5; i++) { c.fillStyle = 'rgba(190,210,240,.3)'; c.beginPath();           // white pulp
+        c.arc(x - 90 * k + i * 46 * k, y - 62 * k + (i % 2) * 120 * k, 20 * k, 0, T); c.fill(); }
+      c.strokeStyle = 'rgba(60,18,26,.8)'; c.lineWidth = 7 * k;                                    // the narrow gaps
+      for (let i = 0; i < 7; i++) { c.beginPath();
+        c.moveTo(x - 120 * k, y - 66 * k + i * 22 * k);
+        c.bezierCurveTo(x - 40 * k, y - 60 * k + i * 22 * k, x + 40 * k, y - 72 * k + i * 22 * k, x + 120 * k, y - 66 * k + i * 22 * k);
+        c.stroke(); }
+      for (let i = 0; i < 16; i++) { const u = ((G.t * .1 + hs(i)) % 1), ln = Math.floor(hs(i + 3) * 7);
+        rbc(x - 120 * k + u * 240 * k, y - 66 * k + ln * 22 * k, 7 * k, 0); }
+      for (let i = 0; i < 9; i++) { const a = hs(i) * T;                                           // the waiting cells
+        c.fillStyle = 'rgba(150,188,150,.6)'; c.beginPath();
+        c.arc(x - 100 * k + hs(i + 2) * 200 * k, y - 60 * k + hs(i + 8) * 124 * k, 11 * k, 0, T); c.fill();
+        c.strokeStyle = 'rgba(200,236,200,.6)'; c.lineWidth = 1.6; c.stroke(); }
+      c.restore(); };
+
+    const bug = (x, y, s, o) => { const k = s;
+      c.fillStyle = 'rgba(200,226,255,.3)'; c.beginPath(); c.arc(x, y, 26 * k, 0, T); c.fill();     // the slippery capsule
+      c.strokeStyle = 'rgba(200,226,255,.6)'; c.lineWidth = 2; c.stroke();
+      c.fillStyle = '#7f63c0'; c.beginPath(); c.arc(x - 8 * k, y, 14 * k, 0, T); c.fill();
+      c.beginPath(); c.arc(x + 8 * k, y, 14 * k, 0, T); c.fill();
+      c.strokeStyle = 'rgba(230,214,255,.7)'; c.lineWidth = 1.6; c.stroke();
+      if (o && o.ab) for (let i = 0; i < 6; i++) { const a = i / 6 * T + .3;                        // antibody on the capsule
+        c.save(); c.translate(x + Math.cos(a) * 26 * k, y + Math.sin(a) * 26 * k); c.rotate(a + Math.PI / 2);
+        c.strokeStyle = am; c.lineWidth = 2.6 * k; c.lineCap = 'round';
+        c.beginPath(); c.moveTo(0, 0); c.lineTo(0, -10 * k);
+        c.moveTo(0, -10 * k); c.lineTo(-7 * k, -18 * k); c.moveTo(0, -10 * k); c.lineTo(7 * k, -18 * k); c.stroke();
+        c.restore(); }
+      if (o && o.held) { c.strokeStyle = g1; c.lineWidth = 3 * k; c.setLineDash([4, 4]);
+        c.beginPath(); c.arc(x, y, 34 * k, 0, T); c.stroke(); c.setLineDash([]); } };
+
+    const PX = sh(8, 630), PW = sh(244, 344), PY = sh(16, 252), PB = sh(452, 252);
+    let rows = [], hr = 132, ttl = '', af = 0;
+    const beat = (h2) => { const per2 = 60 / h2, ph = ((G.t - D.at) / per2) % 1;
+      return ph < .35 ? Math.sin(ph / .35 * Math.PI) : 0; };
+
+    if (n === 0) { belly(sh(246, 236), sh(322, 316), .95, {});
+      arw(sh(140, 130), sh(200, 192), sh(96, 86), sh(150, 140), G.rgba(am, .7), 2.6);
+      tagt(sh(126, 160), sh(138, 120), sh('pain in the left shoulder', 'shoulder pain'), am, 'center', 12);
+      tagt(sh(132, 124), sh(244, 232), sh('the spleen, split open', 'the spleen'), rd, 'center', 12);
+      tagt(sh(330, 320), sh(430, 438), sh('blood into the belly', 'into the belly'), rd, 'center', 12);
+      if (!G.clean) tagt(420, 242, 'the seat belt', '#9fb3c6', 'center', 12);
+      panel(PX, PY, PW, [[sh('blood runs into the belly', 'into the belly'), rd],
+        [sh('a grade IV tear', 'a grade IV tear'), rd],
+        [sh('the belt saved her, and did this', 'the belt did this'), wt]],
+        sh('The torn spleen', 'The spleen'), rd);
+      rows = [['HR 132, BP 82/60, RR 26', rd], ['A grade IV tear of the spleen', rd],
+        ['Left shoulder pain: blood under the diaphragm', am], ['Seat-belt bruise across the belly', '#9fb3c6']]; }
+
+    if (n === 1) { const fall = ease(cl((since - .8) / 2.2));
+      tank(sh(56, 44), sh(120, 112), sh(118, 122), sh(300, 312), 1, '#8e2630', sh('healthy: 4.7 L', '4.7 L'));
+      tank(sh(246, 236), sh(120, 112), sh(118, 122), sh(300, 312), lp(1, .64, fall), rd, sh('she has left: 3.0 L', 'left 3.0'));
+      tank(sh(436, 430), sh(120, 112), sh(118, 122), sh(300, 312), lp(0, .36, fall), '#5c1018', sh('in her belly: 1.7 L', 'lost 1.7'));
+      arw(sh(372, 366), sh(180, 172), sh(430, 424), sh(180, 172), G.rgba(rd, .8), 3);
+      panel(PX, sh(452, 252), PW, [[sh('about a third of her blood', 'a third gone'), rd],
+        [sh('the heart cannot pump what it never gets', 'nothing comes back'), wt],
+        [sh('65 to 70 mL for every kilogram', '70 mL per kg'), '#9fb3c6']],
+        sh('How much is gone', 'The tank'), rd);
+      rows = [['About 4.7 L to start with', wt], ['About 1.7 L lost: a little over a third', rd],
+        ['About 3.0 L left in the circulation', am], ['Losing 30 to 40% is a class III bleed', '#9fb3c6']]; }
+
+    if (n === 2) { const sq = ease(cl((since - .8) / 2));
+      venx(sh(34, 26), sh(214, 206), sh(446, 462), 96, sq);
+      tagt(sh(258, 250), sh(136, 124), sh('the veins hand their blood back', 'the veins squeeze'), am, 'center', 12);
+      { const gx = sh(40, 30), gy = sh(336, 340), gw = sh(250, 258), gh = sh(148, 150);          // two traces
+        [[gx, 'blood pressure', bl, u => .5], [gx + gw + sh(30, 36), 'pulse', rd, u => .78 - u * .56]].forEach(([bx, lab, col, fn], i) => {
+          c.fillStyle = 'rgba(8,10,16,.55)'; c.beginPath(); c.roundRect(bx, gy, gw, gh, 10); c.fill();
+          c.strokeStyle = 'rgba(160,184,206,.22)'; c.lineWidth = 1; c.stroke();
+          c.strokeStyle = col; c.lineWidth = 3; c.beginPath();
+          for (let j = 0; j <= 60; j++) { const u = j / 60, px = bx + 14 + u * (gw - 28);
+            const py = gy + 30 + fn(u * cl(sq + .25)) * (gh - 52); j ? c.lineTo(px, py) : c.moveTo(px, py); } c.stroke();
+          tagt(bx + gw / 2, gy + gh + sh(26, 42), i ? sh('the pulse climbs', 'pulse climbs') : sh('pressure unchanged', 'pressure holds'),
+            col, 'center', 12); }); }
+      panel(PX, PY, PW, [[sh('the veins hand blood back', 'veins squeeze'), am],
+        [sh('up to 750 mL can hide', 'up to 750 mL hides'), rd],
+        [sh('the pulse moves before the pressure', 'pulse moves first'), wt]],
+        sh('The hidden loss', 'Hidden loss'), am);
+      rows = [['Up to about 15% goes with a normal pressure', am], ['Her narrow pulse pressure: 82/60', rd],
+        ['The veins hold about two thirds of all the blood', wt],
+        ['In real patients the neat ATLS table does not hold', '#9fb3c6']]; }
+
+    if (n === 3) { const sq = beat(132);
+      lvx(sh(172, 160), sh(300, 296), 1.05, {sq: sq, empty: 1, col: rd, ttl: sh('21 mL a beat', '21 mL a beat')});
+      { const vx = sh(428, 420), vy = sh(300, 296), w2 = lp(34, 9, .82 + Math.sin(G.t * 1.4) * .12);
+        c.fillStyle = '#2b3c50'; c.beginPath(); c.roundRect(vx - w2 / 2, vy - 130, w2, 260, w2 / 2); c.fill();
+        c.strokeStyle = '#8fb4d8'; c.lineWidth = 2.4; c.stroke();
+        for (let i = 0; i < 5; i++) { const u = ((G.t * .2 + i / 5) % 1);
+          rbc(vx, vy - 120 + u * 240, Math.min(7, w2 * .38), 1.57); }
+        tagt(vx, vy + sh(158, 178), sh('the big vein is flat: CVP 1', 'CVP 1: flat'), bl, 'center', 12); }
+      panel(PX, PY, PW, [[sh('the walls nearly touch', 'walls touch'), rd],
+        [sh('the muscle is healthy', 'the muscle is fine'), g1],
+        [sh('the problem is upstream of it', 'upstream of it'), wt]],
+        sh('Nothing to pump', 'Nothing in it'), rd);
+      rows = [['HR 132, BP 82/60 (mean 67)', rd], ['CVP 1 mmHg, wedge 3', rd],
+        ['21 mL a beat, 2.8 L/min, CI 1.5', rd], ['SvO2 52%', am]]; }
+
+    if (n === 4) { share(sh(180, 170), sh(300, 296), 1);
+      nail(sh(470, 462), sh(258, 250), 1);
+      tagt(sh(470, 462), sh(366, 368), sh('refill 4 seconds', 'refill 4 s'), rd, 'center', 12);
+      tagt(sh(470, 462), sh(420, 430), sh('lactate 4.8', 'lactate 4.8'), rd, 'center', 12);
+      panel(PX, sh(452, 252), PW, [[sh('brain and heart keep their share', 'brain first'), g1],
+        [sh('skin, gut and kidneys are clamped', 'the rest clamped'), rd],
+        [sh('she talks, and is still in shock', 'she still talks'), wt]],
+        sh('Who still gets blood', 'Who gets it'), g1);
+      rows = [['Capillary refill 4 seconds', rd], ['Lactate 4.8 mmol/L', rd],
+        ['Urine 10 mL in the first hour', am], ['Resistance about 1,900', am]]; }
+
+    if (n === 5) { const dil = ease(cl((since - 1.4) / 2.2));
+      strength(sh(30, 22), sh(182, 172), sh(520, 540), 86, 0);
+      strength(sh(30, 22), sh(392, 396), sh(520, 540), 86, dil);
+      tagt(sh(290, 282), sh(126, 112), sh('at the moment of the bleed: the same strength', 'same strength'), wt, 'center', 12);
+      tagt(sh(290, 282), sh(330, 326), sh('hours later, water moves in', 'water moves in'), bl, 'center', 12);
+      tagt(sh(550, 562), sh(474, 494), sh('13.8, then 10.1', '13.8 to 10.1'), am, 'right', 12);
+      panel(PX, sh(16, 252), PW, [[sh('the same strength, less of it', 'less, not weaker'), wt],
+        [sh('the count falls only later', 'it falls later'), am],
+        [sh('treat what you can see', 'treat what you see'), g1]],
+        sh('The number lies', 'Count lies'), am);
+      rows = [['Hemoglobin 10.1 g/dL now', am], ['13.8 in the field, an hour earlier', wt],
+        ['What leaves the vessel is whole blood', g1], ['A normal count early means nothing', '#9fb3c6']]; }
+
+    if (n === 6) { four4(sh(16, 12), sh(132, 116), sh(578, 590), sh(300, 320));
+      tagt(sh(304, 300), sh(96, 80), sh('each one makes the others worse', 'they feed each other'), rd, 'center', 12);
+      panel(PX, sh(462, 252), PW, [[sh('each makes the others worse', 'all four feed'), rd],
+        [sh('all four can be prevented', 'all preventable'), g1],
+        [sh('warm her, and warm the blood', 'warm the blood'), am]],
+        sh('Four things', 'Four things'), rd);
+      rows = [['Temperature 34.8 C, pH 7.21', rd], ['INR 1.4, fibrinogen 140 mg/dL', rd],
+        ['Ionized calcium 0.92 mmol/L', rd], ['Salt water dilutes what clotting is left', '#9fb3c6']]; }
+
+    if (n === 7) { bags(sh(112, 100), sh(162, 150), 1);
+      { const sy = sh(430, 452);                                                                  // two syringes
+        [[sh(96, 86), g1, sh('calcium', 'calcium')], [sh(330, 330), am, sh('tranexamic acid, early', 'TXA early')]]
+          .forEach(([sx, col, lab]) => {
+            c.fillStyle = 'rgba(200,220,235,.18)'; c.beginPath(); c.roundRect(sx, sy - 14, 112, 28, 8); c.fill();
+            c.strokeStyle = 'rgba(200,220,235,.7)'; c.lineWidth = 2; c.stroke();
+            c.fillStyle = G.rgba(col, .75); c.fillRect(sx + 4, sy - 10, 74, 20);
+            c.strokeStyle = 'rgba(200,220,235,.7)'; c.lineWidth = 3; c.beginPath();
+            c.moveTo(sx + 112, sy); c.lineTo(sx + 142, sy); c.stroke();
+            tagt(sx + 56, sy + sh(44, 54), lab, col, 'center', 12); }); }
+      panel(PX, PY, PW, [[sh('in equal numbers', 'equal numbers'), g1],
+        [sh('salt water only dilutes', 'not salt water'), rd],
+        [sh('early, or not at all', 'early, or not at all'), am]],
+        sh('Blood, not salt water', 'Blood, warm'), g1);
+      rows = [['Red cells, plasma and platelets together', g1], ['Calcium with the transfusion', g1],
+        ['Tranexamic acid within 3 hours', g1], ['1:1:1 stopped the bleeding in more patients', '#9fb3c6']]; }
+
+    if (n === 8) { ct(sh(148, 140), sh(284, 276), .88);
+      coils(sh(424, 420), sh(306, 300), .92);
+      tagt(sh(148, 176), sh(142, 120), sh('a jet of contrast on the CT', 'contrast leaking'), wt, 'center', 12);
+      tagt(sh(424, 420), sh(446, 456), sh('coils close the artery', 'coils go in'), g1, 'center', 12);
+      if (!G.clean) tagt(486, 196, 'the small arteries keep it alive', g1, 'center', 11);
+      hr = 96;
+      panel(PX, sh(16, 252), PW, [[sh('she keeps her spleen', 'she keeps it'), g1],
+        [sh('steady enough for the scanner', 'steady enough'), wt],
+        [sh('unstable would mean the operating room', 'or the OR'), am]],
+        sh('Coils, not a knife', 'Coils'), g1);
+      rows = [['HR 96, BP 108/66 (mean 80)', g1], ['CVP 6, 51 mL a beat, 4.9 L/min', g1],
+        ['A grade IV tear with a contrast blush', am], ['Coils in the splenic artery', g1]]; }
+
+    if (n === 9) { const caught = ease(cl((since - 1.6) / 2));
+      { const ex = sh(112, 104), ey = sh(148, 130);                                                // elsewhere: it slips past
+        c.fillStyle = 'rgba(150,188,150,.45)'; c.beginPath(); c.arc(ex, ey, 40, 0, T); c.fill();
+        c.strokeStyle = 'rgba(200,236,200,.6)'; c.lineWidth = 2; c.stroke();
+        bug(ex + 86, ey + 14, .8, {});
+        arw(ex + 46, ey + 6, ex + 152, ey + 26, 'rgba(160,184,206,.6)', 2.4);
+        tagt(ex + sh(60, 70), ey + sh(74, 92), sh('elsewhere it slips past', 'it slips past'), '#9fb3c6', 'center', 12); }
+      pulp(sh(306, 300), sh(366, 378), .92);
+      bug(sh(306, 300) + 10, sh(366, 378) - 14, .9, {held: caught > .5});
+      tagt(sh(382, 330), sh(496, 522), sh('the blood moves slowly here', 'here it is caught'), g1, 'center', 12);
+      { const ax = sh(520, 498), ay = sh(146, 128);                                                // after the vaccine
+        c.fillStyle = 'rgba(8,10,16,.6)'; c.beginPath(); c.roundRect(ax - 72, ay - 62, 144, 124, 10); c.fill();
+        c.strokeStyle = G.rgba(am, .45); c.lineWidth = 1.4; c.stroke();
+        bug(ax, ay, .82, {ab: 1});
+        tagt(ax, ay + sh(84, 96), sh('after a vaccine: a handle', 'the vaccine'), am, 'center', 12); }
+      hr = 96;
+      panel(PX, sh(452, 252), PW, [[sh('the spleen filters slowly', 'it filters slow'), g1],
+        [sh('the capsule has nothing to grip', 'nothing to grip'), wt],
+        [sh('the vaccine gives a handle', 'a handle'), am]],
+        sh('Why it was worth keeping', 'Worth keeping'), g1);
+      rows = [['The spleen goes on working after coils', g1], ['Vaccines when a spleen is gone or poor', am],
+        ['Pneumococcus, meningococcus, Hib', wt], ['This is the argument for saving the organ', '#9fb3c6']]; }
+
+    ttl = hr === 132 ? sh('Sinus tach 132', 'Sinus 132') : sh('Sinus 96', 'Sinus 96');
+    const per = 60 / hr, beats = [], Mi = Math.floor((G.t - D.at) / per);
+    for (let kk = 0; kk < 34; kk++) { const tt = D.at + (Mi - kk) * per;
+      if (tt > 0) beats.push(hr === 132 ? {t: tt, sm: .82} : {t: tt}); }
+    G.ecg(620, 44, 356, 180, beats, ttl, af);
+    G.readout(620, 262, 356, G.clean ? rows.slice(0, 3) : rows, 15);
+  }
+});
+
 })();
