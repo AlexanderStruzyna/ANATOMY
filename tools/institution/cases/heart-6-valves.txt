@@ -2673,3 +2673,1326 @@ Two neighbors show where each half of his problem leads. <a href="/institution/c
 - An operation on the aorta now || He is far below the threshold.
 - Nothing, since the valve works well || The aorta is followed independently of the valve.
 - A medicine to shrink the aorta || None exists.
+
+=== heart:tr | 45
+
+# All swelling
+@patient
+
+## Eight months, and not breathless | g0=At the bedside
+Her complaint is not the one people expect from a heart. She walks slowly because her legs are heavy, she eats little because her belly is tight, and she has been in the hospital three times this year for "fluid". What she does not have is the breathlessness at night that sends most patients with heart failure to the emergency room. She sleeps flat, on one pillow.
+
+That combination is the first clue, and it is easy to walk past. Swelling of the belly and legs with quiet lungs means blood is being held back before it reaches the lungs, on the right side of the heart. In her the reason is a valve that has stopped closing, the tricuspid valve, which sits between the right atrium and the right ventricle.
+
+why: Each of her three hospital stays treated the fluid and sent her home on a higher dose of a water tablet. Nobody was wrong, and nobody asked why a woman whose left ventricle pumps normally keeps filling with fluid. This lesson is that question.
+
+## What the examination says | g6p=What you find
+find: The veins of her neck | Full up to the ear while she sits, with a large wave that rises with every beat of the pulse. | Normally these veins empty while the ventricle squeezes. In her the ventricle squeezes part of its blood backward through the open valve, and the wave you see is that blood arriving in the neck.
+find: Her liver | Its edge is felt 4 cm below the ribs, and it pushes against the hand with each beat. | The same backward wave reaches the liver, which lies directly below the right atrium with no valve in between.
+find: Her belly and legs | A belly tight with fluid, and swelling that pits under the thumb up to the thighs. | A high pressure in the veins pushes water out of the smallest vessels into the tissues, first where gravity helps, then everywhere below the heart.
+find: The murmur | Soft, through the whole squeeze, at the lower left edge of the breastbone, and louder when she breathes in deeply. | Breathing in draws more blood into the right side of the heart, so more leaks. A murmur that grows on breathing in comes from the right side.
+find: Her lungs | Nearly clear. | The pressure behind the left side of her heart is almost normal. The fluid is stopped one chamber earlier.
+find: Her pulse | Irregular, 86 a minute. | Atrial fibrillation, which she has had for 14 years, and which turns out to be the cause and not a bystander.
+
+## Her numbers | g6=Her heart, 3D
+table: Measured | In her | What it says
+row: Heart rate (HR) | 86, atrial fibrillation | Controlled, and irregular
+row: Blood pressure | 108/66 mmHg, a mean arterial pressure (MAP) of 80 mmHg | Adequate, and not the problem
+row: Central venous pressure (CVP) | 19 mmHg, where 2 to 8 is usual | The number that explains every finding above
+row: Pulmonary artery pressure | 42/18 mmHg | Only mildly raised, so the lungs are not forcing the valve open
+row: Pulmonary artery occlusion pressure (PAOP) | 14 mmHg | Close to normal, which is why her lungs are clear
+row: Cardiac index (CI) | 1.9 L/min/m2, where 2.5 to 4.0 is usual | Low. Blood that goes backward does not go forward
+row: Mixed venous oxygen saturation (SvO2) | 55%, where 65 to 75% is usual | Her tissues are drawing more oxygen from a smaller flow
+row: Bilirubin and alkaline phosphatase | 2.4 mg/dL and 188 U/L | A congested liver
+row: Creatinine and sodium | 1.6 mg/dL and 131 mEq/L | Congested kidneys, and water held back with the salt
+row: NT-proBNP | 3,400 pg/mL | Stretched heart chambers
+
+sum: The pattern | A venous pressure of 19 mmHg with a lung pressure that is nearly normal and a left ventricle that ejects 58% | Failure of the right side alone, from its own valve
+
+? A 70-year-old man has a tight belly full of fluid and swollen legs. Which single bedside finding best separates a heart cause from a liver cause? | Look at the neck | g0@heart:normal=A healthy heart, to compare
++ The veins of his neck || They are full when the pressure in the right atrium is high and flat when the liver alone is the cause.
+- The size of his belly || Both causes fill the belly.
+- Yellow eyes || A congested liver and a scarred liver both raise bilirubin.
+- The depth of the pitting at his ankles || Both causes swell the legs.
+
+? Her murmur grows louder each time she breathes in deeply. What does that tell you? | Right or left | g0@heart:normal=A healthy heart, to compare
++ It comes from the right side || Breathing in lowers the pressure in the chest and draws more blood into the right side, so right-sided murmurs grow.
+- It comes from the aortic valve on the left side || Left-sided murmurs stay the same or soften on breathing in.
+- She has fluid around her lungs || That changes breath sounds, not the timing of a murmur.
+- It is harmless || A murmur with full neck veins and a pulsating liver is not.
+
+# A stretched ring
+
+## Leaflets with nothing wrong | g1=Her valve, 3D
+On her echo the three leaflets of the tricuspid valve look normal. They are thin, they move freely, and nothing is growing on them. They simply do not reach each other. A gap stays open in the middle through the whole squeeze, and blood pours back through it.
+
+The fault is in what the leaflets hang from. They are attached around their edge to a ring of tissue, and her ring measures 48 mm across, where up to about 40 mm is normal. Leaflets made for a normal opening cannot cover one of 48 mm, in the way that two curtains cut for a window cannot close over a doorway.
+
+## Fourteen years of fibrillation | g1p=What went wrong
+The ring is not a rigid hoop. Most of it is the wall of the right atrium and the right ventricle where they meet, so it grows when they grow.
+
+Her atria have not beaten in an orderly way for 14 years. An atrium that only quivers does not empty properly, stays full, and slowly stretches, and the ring stretches with it. This is now recognized as the commonest way for a tricuspid valve to fail in an older person with no other heart disease: normal leaflets, a wide ring, long-standing atrial fibrillation.
+
+num: 4.0 cm | is the width of the ring from which the national guideline on valve disease calls it dilated | Hers is 4.8 cm. The same guideline describes her pattern by name: a leak linked to atrial fibrillation, with leaflets that look normal, a lung artery pressure under 50 mmHg and no disease of the left-sided valves | valve20
+
+why: This matters for what comes later. If the cause were a high pressure in the lungs, closing the valve would trap a struggling ventricle behind it. Her lung pressure is 42/18 mmHg, so her valve is the problem itself and not a safety outlet.
+
+## A leak that makes itself worse | g3p=Years
+Once the valve leaks, the right ventricle has to handle two volumes with every beat: the blood that arrives from the body, and the blood that came back through the valve a moment ago. It copes the only way a thin-walled chamber can, by widening.
+
+A wider ventricle pulls the ring further apart and drags the small muscles that hold the leaflets away from the center. The gap grows, more blood returns, and the ventricle widens again. Nothing outside the heart is needed to keep this going, which is why her three hospital stays came closer together.
+
+sum: What severe means on an echo | A jet at least 0.7 cm wide at its narrowest, at least 45 mL returning with each beat, and blood flowing backward in the liver veins during the squeeze | She has a wide central jet and reversed flow in the liver veins
+
+? A 79-year-old woman with atrial fibrillation for many years has a severe tricuspid leak. Her leaflets look normal and her lung artery pressure is normal. What is the most likely cause? | Normal leaflets | g0@heart:normal=A healthy heart, to compare
++ A ring stretched by a large atrium || Years of fibrillation enlarge the atrium and widen the ring until normal leaflets no longer meet.
+- An infection of the valve || Infection leaves lumps or holes on the leaflets.
+- High pressure in the lungs || Her lung pressure is normal.
+- A defect she was born with and never noticed || That would show abnormal leaflets and would have been found earlier.
+
+? Why does a tricuspid leak from a stretched ring tend to grow over time without any new illness? | The circle | g0@heart:normal=A healthy heart, to compare
++ The extra volume widens the ring || A ventricle that handles returned blood enlarges, which pulls the leaflets further apart and lets more return.
+- The leaflets dissolve || They stay intact.
+- Blood pressure rises with age and forces it open || The tricuspid valve faces the lung circulation, not the body's pressure.
+- The atrial fibrillation speeds up || Her rate is controlled, and the leak still grows.
+
+# Blood goes back
+
+## One tall wave | g2p=Her heart as a pump
+The pressure tracing from her right atrium shows what the eye sees in her neck. A healthy tracing has two small waves and two dips with each beat, and the deepest dip comes while the ventricle squeezes, because the closed valve is pulled downward and the atrium has room.
+
+Her tracing has lost that dip. In its place stands one tall wave, because while her ventricle squeezes, blood is entering the atrium from both ends: from the veins as always, and from the ventricle through the open valve. Her central venous pressure (CVP) averages 19 mmHg, and the peak of the wave is higher still.
+
+tip: Watch her neck while you feel the pulse at her wrist. A wave in the neck that rises at the same moment as the pulse is this wave. The normal flicker of the neck veins comes just before the pulse and falls away as the pulse arrives.
+
+## Organs downstream of a vein | g4=Her heart, 3D
+Every organ below the heart drains into veins that now carry 19 mmHg where they should carry 5. Three of hers show it.
+
+table: Organ | What the pressure does | What she shows
+row: Liver | Blood cannot leave it, the cells next to the draining veins swell, and bile is squeezed in its channels | Bilirubin 2.4 mg/dL, alkaline phosphatase 188 U/L, albumin 3.0 g/dL
+row: Kidneys | Blood flows through a kidney only as fast as the difference between the pressure going in and the pressure coming out allows | Creatinine 1.6 mg/dL, sodium 131 mEq/L
+row: Gut | Its wall swells with water, so she feels full after a few bites and absorbs tablets poorly | Early fullness, 19 pounds gained, water tablets that "stopped working"
+
+sum: The pressure that drives blood through her kidneys | Mean arterial pressure (MAP) 80 mmHg minus central venous pressure (CVP) 19 mmHg | About 61 mmHg, where a healthy person has about 85. The kidneys are short of flow although her blood pressure looks fine
+
+why: Her creatinine is the number most often misread. It looks like a reason to give less water tablet, on the idea that her kidneys are "dry". They are the opposite. They are congested, and in patients like her the creatinine often falls as the venous pressure comes down.
+
+## Why her lungs stay dry | g2=Her heart, 3D
+Fluid enters the air spaces of the lungs when the pressure in the lung veins rises, and that pressure is set by the left side of the heart. Hers, measured as the pulmonary artery occlusion pressure (PAOP), is 14 mmHg.
+
+It is low for an uncomfortable reason. Her right ventricle sends part of every beat backward, so less blood crosses the lungs and reaches the left side. The left ventricle is healthy and underfilled. That is why she has a cardiac index (CI) of 1.9 L/min/m2 and a mixed venous oxygen saturation (SvO2) of 55% with an ejection fraction of 58%, and why her main symptom besides swelling is tiredness.
+
+warn: In her, a cardiac output measured by injecting cold fluid through a catheter is unreliable, because the cold fluid swings back and forth across the open valve before it moves on. The output is calculated from her oxygen values instead.
+
+@alike A swollen belly and legs with clear lungs | g0@heart:normal=A healthy heart, to compare
+dx: ! A tricuspid valve that no longer closes | A tall wave in the neck in time with the pulse, a liver that pulsates, a murmur that grows on breathing in | An echo shows the ring and the gap. Empty the veins, then close the leak
+dx: ! A stiff, scarred sac around the heart | Neck veins that fill further on breathing in, a sharp extra sound after the second heart sound, no tall wave, a heart of normal size | Imaging of the sac and pressures measured on both sides at once. Treated by removing the sac
+dx: ! High pressure in the lungs with a failing right ventricle | Breathless on effort, a loud second heart sound, a lung artery pressure far above hers | The lung pressure is treated. Closing the valve would remove the ventricle's only outlet
+dx: Scarring of the liver | Fluid in the belly and swollen legs with flat neck veins, and skin signs of liver disease | The neck veins separate the two at the bedside
+dx: Protein lost through the kidneys | Swelling that includes the face in the morning, frothy urine, a very low albumin, flat neck veins | A urine test for protein
+dx: Failure of the left ventricle that has reached the right | Breathless lying flat, crackles in the lungs, a high occlusion pressure | The left side is treated first
+dx: A pacemaker wire holding a leaflet open | The same picture in a person with a device in the chest | An echo shows the wire against the leaflet. She has no pacemaker
+settle: A wave in the neck in time with the pulse, a pulsating liver, and an echo with a 48 mm ring, leaflets that do not meet, a lung artery pressure of 42/18 mmHg and a left ventricle that ejects 58%.
+trap: Calling it liver disease because the belly is full and the liver tests are abnormal. Her liver is a victim. The neck veins, which take five seconds to look at, say so.
+
+? Her blood pressure is 108/66 mmHg and her creatinine has risen to 1.6 mg/dL. Why are her kidneys short of blood? | In minus out | g0@heart:normal=A healthy heart, to compare
++ The pressure in their veins is 19 mmHg || Flow through a kidney depends on the difference between arterial and venous pressure, and her venous pressure has taken a quarter of it away.
+- Her arterial pressure is too low || A mean of 80 mmHg is adequate.
+- She has been given too much water tablet || She is 19 pounds heavier with fluid.
+- Her kidneys are scarred from age || Nothing suggests that, and this cause is reversible.
+
+? A 68-year-old man with a severe tricuspid leak has clear lungs and a pulmonary artery occlusion pressure (PAOP) of 12 mmHg. Does that mean his heart failure is mild? | Dry lungs | g0@heart:normal=A healthy heart, to compare
++ No, blood is held back before the lungs || Right-sided failure shows in the veins, liver, kidneys and legs, and a low occlusion pressure can mean an underfilled left side.
+- Yes, clear lungs exclude serious heart failure || They exclude failure of the left side only.
+- Yes, provided his blood pressure is normal || Blood pressure says little about venous congestion.
+- No, it means the measurement is wrong || The number is real, and it fits.
+
+# Drying out
+
+## Why into a vein | g7p=Emptying the veins
+She has been taking furosemide tablets at home, in rising doses, and gaining weight anyway. The tablets did not fail because the medicine stopped working. A swollen gut wall absorbs a tablet slowly and incompletely, so less of each dose reached her blood, and what did arrive came too slowly to reach the level at which the kidney responds.
+
+In the hospital the same medicine is run into a vein as a steady infusion. Every milligram arrives, and the level in her blood stays above that threshold for the whole day. The national guideline on valve disease supports diuretics for a patient like her, and it is candid about the evidence: the recommendation rests on expert opinion, since nobody has compared them with a dummy in this illness.
+
+An aldosterone blocker is added for the fluid in her belly. A congested liver clears less aldosterone, the hormone that makes the kidney hold salt, so her body is working against the furosemide, and the second medicine blocks that.
+
+## What the next days show | g7p=Emptying the veins
+sum: Central venous pressure (CVP) | 12 mmHg, from 19 | The neck veins fall, the liver softens, the legs begin to empty
+sum: Pulmonary artery pressure and occlusion pressure (PAOP) | 36/15 mmHg and 11 mmHg, from 42/18 and 14 | A little lower, and never the problem
+sum: Cardiac index (CI) and mixed venous oxygen saturation (SvO2) | 2.1 L/min/m2 and 60%, from 1.9 and 55% | Forward flow rises although fluid was removed
+
+The last line surprises people. Removing volume usually lowers the output of a heart. Hers rises because a smaller right ventricle pulls the ring less far apart, the gap narrows, and more of each beat goes forward. The water tablet is treating the valve.
+
+## Slower, and not slow | g8p=The rate
+Her heart rate of 86 is brought down toward 70 with a beta-blocker, which gives the ventricles a longer time to fill between beats. The simulator shows the gain as a cardiac index that holds at 2.1 L/min/m2 with fewer beats.
+
+There is a floor. A right ventricle that ejects part of each beat backward keeps its forward output up by beating often, so a rate in the fifties would cost her more than it gives. The same guideline also supports trying to restore a normal rhythm, since fibrillation is what stretched the ring. After 14 years the chance of keeping her in a normal rhythm is small, and that is why her team controls the rate and does not promise more.
+
+## Three ways to harm her here | g0=At the bedside
+Each of the three looks reasonable at the moment it is done, which is why all three are common.
+
+err: To hold the water tablet because her creatinine is 1.6 mg/dL | Her kidneys are congested, and stopping leaves the cause in place | Continue, measure the creatinine daily, and expect it to fall as the venous pressure falls
+err: To judge progress by her lungs | They were clear on arrival and will stay clear | Weigh her every morning, and look at her neck veins and the size of her belly
+err: To send her home when the legs look better | Three admissions this year show where that leads | Refer her to the valve team during this stay, while she is as well as medicines can make her
+
+>> From the infusion to the referral | What is done, in order, for a congested patient with a tricuspid leak | g0@heart:normal=A healthy heart, to compare
+
+? Furosemide tablets at home did nothing, and the same medicine through a vein works within hours. Why? | The swollen gut | g0@heart:normal=A healthy heart, to compare
++ Her swollen gut absorbed the tablets poorly || Congestion of the gut wall slows and reduces absorption, so too little medicine reached her kidneys at one time.
+- The tablets were a weaker medicine || It is the same medicine.
+- Her kidneys respond only to cold fluid || Temperature has nothing to do with it.
+- She was probably not taking them regularly at home || Nothing suggests that, and the explanation is not needed.
+
+? After three days of the infusion her cardiac index has risen from 1.9 to 2.1 L/min/m2, although liters of fluid were removed. How? | Less is more | g0@heart:normal=A healthy heart, to compare
++ A smaller ventricle lets the leaflets meet better || As the right ventricle shrinks the ring narrows, the leak falls, and more of each beat goes forward.
+- The furosemide strengthens the heart muscle directly || It acts on the kidney.
+- Her blood became thicker || Thicker blood does not raise flow.
+- The measurement must be wrong || It is what this valve does when it is unloaded.
+
+# Closing the gap
+
+## Why medicines are not the end | g5p=Late
+Dry, slower and feeling better, she still has a 48 mm ring and leaflets that do not meet. Medicines have lowered the volume that the ventricle handles, and the circle described earlier will start again the first week she eats salty food or misses her tablets. Three admissions this year say that it already has.
+
+There is a second reason not to wait, and it is the one most often missed. The organs that suffer from this valve are the same ones that decide whether she survives having it fixed. A year from now, with a weaker right ventricle, a stiffer liver and worse kidneys, the same procedure carries a much higher risk.
+
+num: 8.8 of 100 | patients died in the hospital after an operation on the tricuspid valve alone | All 5,005 such operations recorded in a national sample of US hospitals over ten years. The figure did not improve during that decade, and replacing the valve carried higher odds of death than repairing it. Late referral, with organs already failing, is the usual explanation | isotvs17
+
+## The operation | g10p=A ring sewn in
+The surgical repair is simple to describe. The chest is opened, the heart is stopped on a heart and lung machine, and a rigid ring of the right size is sewn onto her stretched one, which draws the leaflets back together. Her own leaflets stay.
+
+The guideline calls this operation, done for the tricuspid valve alone, beneficial in a patient like her: right-sided failure, a leak from a stretched ring, no high lung pressure, and a poor response to medicines. For a woman of 74 with a bilirubin of 2.4 mg/dL and a creatinine of 1.6 mg/dL, her surgeons judge the risk of an open operation to be high.
+
+warn: The electrical connection between the atria and the ventricles runs in the wall right beside this valve. Every procedure on it, by stitch or by catheter, can injure that connection, so the heart rhythm is watched afterwards and some patients need a pacemaker.
+
+## The clip | g9p=The clip
+The alternative goes through a vein in the groin. A catheter is advanced to the right atrium, and under the guidance of an echo probe in the esophagus a small clip is opened beneath two leaflets, pulled up until both lie in its arms, and closed. The two leaflets are now joined at that point, edge to edge, and the gap between them is gone. A second clip is often added. The heart beats throughout.
+
+num: 87 against 5 of 100 | patients had a leak that was no more than moderate after 30 days, with the clip and with medicines alone | From 350 patients with a severe leak, average age 78, assigned by chance. A quality-of-life score rose by 12 points with the clip and by less than 1 without it, and 98 of 100 had no major complication in the first month. Deaths and hospital stays for heart failure did not differ after a year, so what the clip is known to buy is how patients feel | triluminate23
+
+The trial's patients were much like her: old, swollen, repeatedly admitted, and considered poor candidates for an operation. Its honest summary is that the clip reliably reduces the leak and makes people feel better, and that nobody has yet shown it makes them live longer.
+
+## A whole new valve, through the same vein | g9=Her heart, 3D
+When the gap is too wide for a clip to bridge, a complete valve mounted on a frame can be delivered through the same vein and anchored inside the old one.
+
+num: 15 against 5, and 17 against 2, of 100 | patients had severe bleeding, and needed a new pacemaker, with a valve placed by catheter and with medicines alone | From 400 patients. The valve removed the leak and improved symptoms more completely than a clip does, and these two numbers are its price. The pacemakers follow from the frame pressing on the electrical connection beside the valve | triscend25
+
+sum: After her clip, in the simulator | Central venous pressure (CVP) 9 mmHg, cardiac index (CI) 2.5 L/min/m2, mixed venous oxygen saturation (SvO2) 66%, blood pressure 116/70 mmHg, heart rate 74 | The venous pressure has halved from 19 mmHg and the forward flow is back in the normal range
+
+? A 76-year-old man with a severe tricuspid leak and repeated admissions asks whether a clip will make him live longer. What is the accurate answer? | What was shown | g0@heart:normal=A healthy heart, to compare
++ It is shown to improve how he feels || In the trial the leak and quality of life improved clearly, and deaths and heart failure admissions did not differ at one year.
+- Yes, it halves the risk of death || No such result exists.
+- No, it has no proven benefit at all || The benefit for symptoms and for the leak is clear.
+- It only works in patients who are under 60 years old || The trial's average age was 78.
+
+? After a valve is placed by catheter in the tricuspid position, her heart rate falls to 38 with atria and ventricles beating independently. Why is this a known risk? | What lies beside the valve | g0@heart:normal=A healthy heart, to compare
++ The conduction path runs beside the valve || A frame or a stitch in that wall can press on or injure the connection between atria and ventricles.
+- The new valve releases a medicine || It does not.
+- Her atrial fibrillation has been cured || Fibrillation does not produce this picture.
+- The anesthetic is still acting || That would not separate atria from ventricles.
+
+# Remember
+
+## Three months later | g11=Her heart, 3D
+She had two clips placed a week after the infusion was stopped. Her leak is now moderate. She weighs 21 pounds less than on the day she came in, she buttons her pants, and she eats a full meal. Her creatinine is 1.2 mg/dL and her bilirubin 1.1 mg/dL, and the wave in her neck is small.
+
+She still has atrial fibrillation and still takes apixaban, a small dose of furosemide as a tablet, which she now absorbs, and the aldosterone blocker. She weighs herself each morning and calls if she gains three pounds in two days.
+
+## Tell it in one minute | g0=At the bedside
+sum: Who and what | 74-year-old retired florist, atrial fibrillation for 14 years, eight months of swelling with 19 pounds gained, three admissions this year, sleeps flat | Swelling without breathlessness points to the right side of the heart
+sum: What was found | A tall wave in the neck veins, a pulsating liver, central venous pressure (CVP) 19 mmHg, lung artery pressure 42/18 mmHg, cardiac index (CI) 1.9 L/min/m2, creatinine 1.6 mg/dL, bilirubin 2.4 mg/dL, a 48 mm ring with normal leaflets that do not meet | A leak from a stretched ring, with congested organs
+sum: What was done | Furosemide into a vein with an aldosterone blocker, heart rate to about 70, referral to the valve team in the same stay, two clips through a vein | CVP 19 to 9 mmHg, cardiac index 1.9 to 2.5 L/min/m2
+sum: What continues | Daily weight, an anticoagulant, an echo of the clips and the right ventricle | The ring is still wide, and the clips hold the leaflets, not the ring
+
+## Six things to keep | g0=At the bedside
+- Swelling of the belly and legs with clear lungs and full neck veins is right-sided heart failure until shown otherwise.
+- A wave in the neck in time with the pulse and a pulsating liver mean the tricuspid valve is open during the squeeze.
+- In an older person with long-standing atrial fibrillation, the usual cause is a stretched ring with normal leaflets.
+- A rising creatinine with a high venous pressure means congested kidneys, and it is a reason to remove fluid.
+- Tablets of furosemide are absorbed poorly by a swollen gut, so the first days of treatment go into a vein.
+- Refer before the right ventricle, the liver and the kidneys have failed, because they decide the risk of every repair.
+
+## Where to go from here | g2=Her heart, 3D
+Open her case in the four-chamber view with the blood flow switched on, and watch the jet return to the right atrium during each squeeze: <a href="/heart/?case=tr">her case in the heart simulator</a>.
+
+Two neighbors are worth a visit. <a href="/institution/case.html?guide=heart:endocarditis">An infected tricuspid valve</a> leaks as badly in a young man who tolerates it, because his right ventricle is healthy and the leak is new. <a href="/institution/case.html?guide=heart:pah">High pressure in the lungs</a> shows the other reason a right ventricle fails, in which the valve is a bystander.
+
+? A 72-year-old woman with a severe tricuspid leak has been admitted for swelling four times in a year. Her bilirubin and creatinine are rising. Her doctor plans to refer her "if she gets worse". What is wrong with the plan? | Timing | g0@heart:normal=A healthy heart, to compare
++ Failing organs raise the risk of repair || Waiting until the right ventricle, liver and kidneys have failed turns a repair that could help into one she may not survive.
+- Nothing, since medicines are working || Four admissions in a year show that they are not.
+- She should first have a liver biopsy to find the cause || Her liver is congested by the valve.
+- She is too old for any procedure || Trials of catheter repair enrolled patients whose average age was 78.
+
+=== heart:arf | 45
+
+# Pain that moves
+@patient
+
+## A knee, then an ankle, then a wrist | g0=At the bedside
+Five days ago her right knee hurt so much that she could not bear the weight of a sheet on it. Two days later the knee was fine and her left ankle was swollen. Today the ankle is better than it was, and it is her right wrist.
+
+An injured joint does not do that, and neither does an infected one. A joint that is infected stays infected and gets worse. Pain that settles in one large joint, leaves it within days and appears in another is the signature of one illness, and the cause lies three weeks back, in a sore throat that lasted four days and was treated with honey and rest.
+
+why: Her parents did nothing unusual. Most sore throats are viral and need nothing. A small share are caused by a streptococcus, and a small share of those, when no antibiotic is given, are followed weeks later by an illness in which the child's own immune system attacks her joints and her heart. The joints recover completely. The heart is the reason this illness has a lesson.
+
+## What the examination says | g6p=What you find
+find: Her joints | The left ankle and the right wrist are warm, swollen and very tender. The right knee, which started it, is normal again. | Inflammation that moves on and leaves no damage behind. The pain is usually far greater than the swelling suggests.
+find: Her heart rate | 112 a minute, and still 112 when she is asleep. | Fever raises the heart rate, and sleep should lower it again. A rate that stays high in sleep points to the heart itself.
+find: The murmur | A blowing sound through the whole squeeze at the tip of the heart, carrying toward the armpit, that nobody had heard before. | Blood going backward through the mitral valve. A new leak in a child with migrating joint pain is the finding that matters most.
+find: Her temperature | 101.7 °F (38.7 °C). | Part of the same inflammation.
+find: Her skin | No rash, and no small lumps over the elbows, knuckles or spine. | Both are rare signs of this illness. Their absence changes nothing.
+find: Her movements | Still and purposeful, with no jerks of the hands or face. | Jerky, restless movements are another sign of the same illness, and they can appear months after the rest.
+
+## Her numbers | g2=Her heart, 3D
+table: Measured | In her | What it says
+row: Weight and height | 75 pounds (34 kg), 4 feet 9 inches (145 cm) | Average for eleven. Doses in this lesson depend on the weight
+row: Erythrocyte sedimentation rate (ESR) | 88 mm/h | Strong inflammation somewhere in the body
+row: C-reactive protein (CRP) | 94 mg/L, which is 9.4 mg/dL | The same, measured another way
+row: White cells | 13,400 per mm3 | Mildly raised
+row: Antistreptolysin O (ASO) | 850, which is high | Her immune system met a streptococcus in recent weeks
+row: Throat culture | Negative | Expected. The bacterium is usually gone by the time this illness begins
+row: Troponin | Normal | Heart muscle cells are not dying
+row: PR interval on the EKG | 0.24 seconds, long for her age | The signal from the atria is slowed on its way to the ventricles
+row: Echo | A moderate leak of the mitral valve with thickened leaflet tips, a mild leak of the aortic valve, a normal squeeze | Two valves inflamed, and a muscle that still pumps well
+
+sum: What these add up to | Proof of a recent streptococcus, inflammation, joints that take turns, and a new leak of two heart valves | Acute rheumatic fever with involvement of the heart
+
+? A 9-year-old boy has had a swollen, painful left knee for six days. It has grown steadily worse, he will not let anyone move it, and no other joint has hurt. Why does this not fit rheumatic fever? | One joint that stays | g0@heart:normal=A healthy heart, to compare
++ The pain never moved || Rheumatic joint pain moves on within days, and a single joint that keeps worsening must be treated as infected until shown otherwise.
+- He is too young to have rheumatic fever || It is most common between 5 and 15.
+- The knee is never involved in it || Large joints such as the knee are the usual ones.
+- He has a fever as well as the pain || Fever occurs in both.
+
+? Her heart rate is 112 while she sleeps. Why is that more worrying than 112 while she is awake with a fever? | The sleeping pulse | g0@heart:normal=A healthy heart, to compare
++ Sleep should have slowed it || A rate that stays high without pain, anxiety or activity suggests the heart is inflamed.
+- Children's hearts beat slowly at night || They do, which is the point, but the answer must say why it matters.
+- It means the fever is gone || Her temperature is still raised.
+- It shows she is dehydrated || Nothing else suggests that.
+
+# Mistaken identity
+
+## Three quiet weeks | g3=Her heart, 3D
+The oddest feature of this illness is its timing. The sore throat ended, she went back to school, and for more than two weeks she was well. The trouble began after the bacterium had gone.
+
+That gap is the time an immune response takes to mature. In those weeks her body produced antibodies and trained white cells against the streptococcus, and in particular against a protein on its surface. By the time they were ready in large numbers, the throat infection was over. What they did next is the illness.
+
+## Why her own tissue is attacked | g1p=What went wrong
+Parts of that streptococcal protein resemble proteins in human tissue: in the lining and the valves of the heart, in the joints, in the skin, and in a deep part of the brain that steers movement. Antibodies and white cells raised against the bacterium bind to those tissues as well, as a key cut for one lock sometimes opens a similar one.
+
+This explains three things at once. It explains why her throat culture is negative and antibiotics will not end the attack: there is no infection left to treat. It explains the choice of organs, since those are the tissues that carry the look-alike proteins. And it explains why a second streptococcal throat is so dangerous for her. The next time, the trained cells are already there and respond within days.
+
+tip: Her heart is inflamed and is not infected. Nothing grows on her valves and nothing would grow from her blood. That distinction separates this illness from an infection of a heart valve, which also gives fever and a new murmur and is treated in a completely different way.
+
+## The edge of a leaflet | g4p=Her valves
+All layers of her heart are inflamed to some degree, and the part that decides her future is the valves. Along the line where the two leaflets of the mitral valve meet, the tissue swells and thickens, and a row of tiny warty lumps forms. The ring around the valve stretches a little and the fine strings that hold the leaflets lengthen.
+
+A swollen, lumpy edge does not seal, so blood goes back into the left atrium with every beat. Her echo shows exactly this: thickened leaflet tips, a moderate mitral leak, and a mild leak of the aortic valve, which is the second most often affected.
+
+Her troponin is normal, and that surprises people who think of an inflamed heart as damaged muscle. In this illness the injury is to the valves. The muscle still contracts well, and the heart struggles only when the leak is large.
+
+## What the pump shows | g2p=Her heart as a pump
+sum: Pulmonary artery occlusion pressure (PAOP) | 15 mmHg, where 8 to 12 is usual | Blood returning through the mitral valve raises the pressure in the left atrium and the lungs
+sum: Cardiac index (CI) | 3.2 L/min/m2, where 2.5 to 4.0 is usual | Forward flow is preserved, with a fast rate doing part of the work
+sum: Blood pressure and breathing | 102/58 mmHg and 24 breaths a minute | A pressure that holds, and breathing a little fast from lungs that are slightly congested
+
+## Leak now, narrowing later | g5p=10 to 30 years
+One attack that heals may leave a valve that works for life. What ruins a valve is repetition. Each new streptococcal throat sets off the same attack on the same leaflets, each attack heals with scar, and scar shortens and stiffens.
+
+Over ten to thirty years the two leaflets fuse along their edges and the opening becomes a slit. The valve that leaked in a child of eleven is too narrow in a woman of forty. That adult illness has its own lesson: <a href="/institution/case.html?guide=heart:ms">a mitral valve fused by rheumatic fever</a>.
+
+num: 33 million | people were living with heart valves damaged by rheumatic fever in 2015, and about 319,000 died of it that year | An estimate for the whole world. Nearly all of them live where strep throats go untreated and the injections described later are hard to obtain. It is rare in the United States, and it has not disappeared | rhdburden17
+
+? An 8-year-old boy with rheumatic fever has a negative throat culture. His mother asks why he is ill if the bacterium is gone. What is the answer? | After the infection | g0@heart:normal=A healthy heart, to compare
++ His own immune system is attacking him || Antibodies and white cells raised against the streptococcus also bind to look-alike proteins in joints and heart.
+- The culture must be wrong and should be repeated || A negative culture is expected by this stage.
+- The bacterium is hiding inside his heart || Nothing is growing there.
+- A virus has taken its place || No second infection is involved.
+
+? Her troponin is normal although her heart is inflamed. How do the two fit together? | Valve, not muscle | g0@heart:normal=A healthy heart, to compare
++ The injury is mainly to the valves || Troponin leaks from dying muscle cells, and in this illness the muscle keeps contracting while the leaflets swell.
+- The test was taken too early || Five days of illness is not early.
+- Children do not release troponin || They do.
+- Her heart is not involved after all || A new leak of two valves says it is.
+
+# Proving it
+
+## No single test | g6=Her heart, 3D
+No blood test says "rheumatic fever". The diagnosis is built from a checklist that a physician named Jones published in 1944 and that the American Heart Association last revised in 2015 [jonesrev15]. It asks for two things: proof that a streptococcus was there in recent weeks, and a certain number of typical findings, which are sorted into major and minor ones.
+
+The rule is short. With proof of the streptococcus, two major findings are enough, and so is one major finding together with two minor ones.
+
+table: Major finding | What it is | In her
+row: Carditis | Inflammation of the heart, in practice a new valve leak | Yes, a leak of two valves
+row: Arthritis | Swollen, painful large joints, one after another | Yes, knee, ankle and wrist
+row: Chorea | Jerky movements that she cannot control | No
+row: Erythema marginatum | Pink rings on the trunk that come and go | No
+row: Nodules under the skin | Small painless lumps over bones and tendons | No
+
+## The minor findings, and two sets of limits | g6=Her heart, 3D
+The 2015 revision did something new. It set different limits depending on where the child comes from, because a checklist strict enough for a country where the illness is rare misses children where it is common [jonesrev15].
+
+table: Minor finding | Where the illness is rare | Everywhere else | In her
+row: Fever | 101.3 °F (38.5 °C) or more | 100.4 °F (38.0 °C) or more | 101.7 °F (38.7 °C)
+row: Erythrocyte sedimentation rate (ESR) | 60 mm/h or more | 30 mm/h or more | 88 mm/h
+row: C-reactive protein (CRP) | 3.0 mg/dL or more | 3.0 mg/dL or more | 9.4 mg/dL
+row: Joint pain without swelling | In several joints | In one joint | Not counted, because her swollen joints are already a major finding
+row: A long PR interval for the age | Counts | Counts | Not counted, because her heart is already a major finding
+
+A child who is not clearly from a low-risk group is judged by the wider limits. She spent her first nine years in a country where rheumatic fever is common, so the wider limits apply to her. In her case it changes nothing, as the next page shows.
+
+## Counting hers | x:leads/arf-II=Her EKG, lead II
+sum: Proof of a streptococcus | Antistreptolysin O 850 and a high anti-DNase B | Two antibodies against the bacterium, which stay raised for weeks after the culture has turned negative
+sum: Major findings | Carditis and arthritis | Two, which is enough on its own under either set of limits
+sum: Minor findings | Fever, a high ESR and a high CRP | Not needed for the diagnosis, and they will be used to follow her recovery
+
+Her PR interval deserves a word although it is not counted. It measures the time the signal needs to travel from the atria to the ventricles, and at 0.24 seconds hers is long for a child of eleven. Inflammation slows the junction that the signal has to pass. It is common in this illness, it does no harm, and it usually returns to normal as the inflammation settles. The delay itself has a lesson of its own: <a href="/institution/case.html?case=ekg-avb1">a long PR interval</a>.
+
+why: A finding is never counted twice. A long PR interval is a sign of an affected heart, and her heart has already been counted through the valve leak. Painful joints have already been counted as arthritis. The checklist is built so that one organ cannot prove the illness alone.
+
+## Why every child has an echo | g4p=Her valves
+Her murmur was easy to hear. In many children the leak is too small or the heart too fast for a stethoscope, and the heart is affected all the same. Since 2015 a leak with the typical appearance on echo counts as carditis even when nothing can be heard, and an echo with Doppler is recommended for every child in whom rheumatic fever is confirmed or suspected [jonesrev15].
+
+That matters for two reasons. A child with joint pain alone and a silent leak fulfills the checklist only because of the echo. And the length of her protection in the years ahead depends on whether the heart was involved and whether the valve heals, which only an echo can show.
+
+tip: An echo also protects against the opposite mistake. A soft murmur in a feverish child is very often the normal sound of fast blood flow. Two thickened, leaking valves are something else.
+
+## Fever and sore joints in a child | g0=At the bedside
+A feverish child who will not walk is a common sight in an emergency department, and rheumatic fever is one of the rarer reasons. Two of the others cannot wait.
+
+@alike Fever, sore joints and a murmur | g0@heart:normal=A healthy heart, to compare
+dx: ! Acute rheumatic fever | Pain that moves between large joints, a new valve leak, proof of a recent streptococcus | Penicillin, an anti-inflammatory medicine, and injections for years
+dx: ! A joint infected by bacteria | One joint that stays hot, will not be moved at all and worsens by the day | Fluid is taken from the joint the same day. Waiting destroys the cartilage
+dx: ! Bacteria growing on a heart valve | Fever, a new murmur, positive blood cultures, a mass on the valve on echo | Weeks of antibiotics through a vein. Her blood would grow nothing
+dx: Arthritis after a streptococcus, without the heart | Joint pain within about ten days of the throat, staying in the same joints, responding poorly to anti-inflammatory medicine | Watched for a heart leak for months, since some of these children turn out to have rheumatic fever
+dx: Juvenile idiopathic arthritis | Joints that stay swollen for six weeks or more, morning stiffness, no proof of a streptococcus | Managed by a rheumatologist over years
+dx: Lyme arthritis | A very swollen knee with surprisingly little pain, after time in a tick area | A blood test for Lyme disease, then an antibiotic by mouth
+dx: Leukemia | Bone pain at night, pallor, bruises, abnormal blood counts | A blood count and a smear. Pain in the bones, not the joints, is the clue
+settle: Joints that took turns and recovered, a new leak of two valves on echo, an antistreptolysin O of 850, and blood cultures that stay negative.
+trap: Giving naproxen in the first hour, before anyone has written down which joints hurt and when. Within a day or two the pain is gone, the moving pattern can no longer be observed, and the diagnosis rests on a story nobody recorded.
+
+? An 8-year-old boy from a region where rheumatic fever is common has a painful left knee without swelling, a temperature of 100.6 °F (38.1 °C), an ESR of 42 mm/h, proof of a recent streptococcus, and a leak of the mitral valve seen only on echo. Does he fulfill the checklist? | One major, two minor | g0@heart:normal=A healthy heart, to compare
++ Yes, with one major and two minor findings || The silent leak is carditis, and for a child from a high-risk region this fever and this ESR both count.
+- No, because no murmur can be heard with a stethoscope || A typical leak on echo counts since 2015.
+- No, because his ESR is below 60 mm/h || That limit applies only where the illness is rare.
+- Yes, on the joint pain alone || Joint pain in one joint is a minor finding for him.
+
+? Her long PR interval is not counted as a minor finding. Why? | Never counted twice | g0@heart:normal=A healthy heart, to compare
++ Her heart has already been counted || A long PR interval is another sign of the same organ, and the checklist does not count one organ twice.
+- It is too short to matter at her age || At 0.24 seconds it is long for her age.
+- It was measured while she had a fever || Fever shortens the interval, if anything.
+- Only adults can have a long PR interval || Children can, and in this illness they often do.
+
+# Three medicines
+
+## First, one injection of penicillin | g7p=Penicillin, once
+Her throat looks healthy and her culture is negative, and she is given penicillin all the same. A few streptococci can survive deep in the tonsils where a swab does not reach, and as long as any remain, her immune system keeps being shown the protein it has learned to attack. One injection of benzathine penicillin G into the muscle removes them [rfprevent09].
+
+The dose goes by weight: 600,000 units for a child of 27 kg (60 pounds) or less, and 1.2 million units above that. At 34 kg (75 pounds) she is given 1.2 million units.
+
+Her heart rate afterward is 108 and her joints hurt as before. That is expected. The penicillin removes the trigger, and it does nothing to the inflammation that is already under way.
+
+err: To skip the penicillin because the culture is negative | The culture is negative in most children by the time rheumatic fever begins, and the source may still be there | Give the injection to every child with this diagnosis
+err: To expect the fever to fall after the injection | There is no infection in the joints or the heart for it to treat | Tell the family beforehand that the next medicine is the one she will feel
+
+## Then naproxen, and a quiet week | g8p=Naproxen and rest
+Naproxen blocks the production of the substances that make an inflamed joint hot, swollen and painful. In rheumatic fever the effect is so prompt that it is almost a test: within one to three days her fever is gone and she walks on the ankle that she would not let anyone touch.
+
+In the simulator her heart rate falls to 92, her breathing to 19 a minute, her blood pressure is 104/62 mmHg, and the PR interval on her EKG is normal again.
+
+Aspirin was the traditional choice and still works. In a child it has one particular danger: taken during influenza or chickenpox it can set off a rare and severe illness of the liver and brain, which is one reason naproxen is now usually preferred.
+
+err: To keep giving naproxen when nothing has improved after three days | Rheumatic joints respond quickly, and joints that do not respond probably have another cause | Go back to the list of look-alikes, starting with an infected joint
+err: To let her run about once the joints feel normal | Her valves are still inflamed although nothing hurts, and her heart is working against a leak | Keep her activity light until the blood tests for inflammation have settled and the cardiologist agrees
+
+## For the heart, less to push against | g9p=Less to push against
+Her left ventricle has two exits with every beat: forward through the aortic valve, and backward through the mitral valve that does not seal. How the blood divides depends on the resistance on each path. An ACE inhibitor widens her arteries, which lowers the resistance on the forward path, so more of each beat goes where it should. A diuretic removes the extra fluid that the raised pressure in her lungs has collected.
+
+sum: Pulmonary artery occlusion pressure (PAOP) | 10 mmHg, from 15 | The pressure behind the leaking valve is back in the normal range
+sum: Pulmonary artery pressure | 24/11 mmHg, from 30/15 | The lungs are no longer congested
+sum: Heart rate and breathing | 86 and 18 a minute, with an oxygen saturation of 98% | A heart that no longer has to hurry
+sum: Blood pressure | 98/60 mmHg | Lower by intent, and adequate for a girl of eleven who feels well
+
+Steroids are often added when the heart is severely affected, with a ventricle that is failing. Hers is not, so she does not need them, and the evidence that they protect the valves in the long run is weak.
+
+err: To judge her heart by how her joints feel | The joints recover in days and the valves take months | Follow the heart with examination and echo, on its own schedule
+err: To send her for valve surgery because the leak is moderate | An inflamed valve holds stitches badly, and many leaks shrink as the inflammation settles | Treat with medicines and repeat the echo. Surgery during the attack is kept for a heart that fails despite everything
+
+>> From the first injection to the heart | What is given, in order, to a child with acute rheumatic fever | g0@heart:normal=A healthy heart, to compare
+
+? A 10-year-old girl with rheumatic fever still has a fever and sore joints the day after her penicillin injection. What does that mean? | What penicillin does | g0@heart:normal=A healthy heart, to compare
++ That is expected after penicillin || Penicillin removes the remaining bacteria and has no effect on inflammation that is already running.
+- The bacterium must be resistant || Resistance of this bacterium to penicillin has not been documented.
+- She needs a second injection today || The next one is due in four weeks.
+- The diagnosis was wrong and must be reviewed || Her joints were never expected to respond to an antibiotic.
+
+? How does a medicine that widens her arteries reduce the leak through her mitral valve? | Two exits | g0@heart:normal=A healthy heart, to compare
++ More of each beat takes the easier forward path || Blood leaving the ventricle divides according to resistance, and lowering it in the arteries leaves less to go backward.
+- It tightens the valve ring directly || It has no action on the valve.
+- It slows the attack on the leaflets || It does not act on the immune system.
+- It thickens the blood, so that less of it can pass backward through the gap || It does not change the blood.
+
+# Every four weeks
+
+## The attack she must not have | g10=Her heart, 3D
+When she goes home, her joints are normal and her fever is gone, and the most important part of her treatment has not started. A person who has had rheumatic fever is at very high risk of a new attack with the next streptococcal throat [rfprevent09]. Her immune system now holds trained cells that respond within days, and each new attack lands on valves that are already scarred.
+
+Treating each sore throat as it comes would not protect her. A streptococcus in the throat often causes so little trouble that nobody notices, and a throat that nobody notices can set off an attack as well as a painful one. She needs penicillin in her body at all times, so that no streptococcus can settle in her throat at all.
+
+## A depot in the muscle | g10p=Every 4 weeks, for years
+Benzathine penicillin G is penicillin in a form that dissolves very slowly. Injected deep into a muscle, it forms a depot that releases a little penicillin into the blood every day for weeks. One injection of 1.2 million units every 4 weeks is the regimen recommended in the United States, and it is rated more strongly than tablets [rfprevent09].
+
+Tablets of penicillin taken twice a day would work if she took every one of them. That means about 7,300 tablets in ten years, through the years from eleven to twenty-one, and a missed week leaves her unprotected without anyone knowing. An injection is either given or not given, and a clinic can see which.
+
+A child who keeps having attacks although she receives every injection, or who lives where the risk is very high, can be given the injection every 3 weeks. For a person who is allergic to penicillin there are other antibiotics by mouth. She has no allergy.
+
+tip: The injection is thick and it hurts. What helps is a calm, practiced routine: the syringe warmed to room temperature, a slow injection into a large muscle, and the same familiar person giving it. Children who dread the injection are the ones who stop coming.
+
+## How long, for her | g5p=What this prevents
+The length depends on what the attack did to the heart, which is the second reason she needed an echo [rfprevent09].
+
+table: After the attack | Injections continue for
+row: The heart was not involved | 5 years, or until age 21, whichever is longer
+row: The heart was involved and the valves have healed | 10 years, or until age 21, whichever is longer
+row: The heart was involved and a valve stays damaged | 10 years, or until age 40, whichever is longer, and sometimes for life
+
+Her heart was involved, so the first row does not apply to her. Which of the other two applies is not yet known. Her leak has already become smaller with treatment, and the echo in the coming months and years will show whether it disappears.
+
+sum: One year | 13 injections | One every 4 weeks
+sum: If her valves heal | About 130 injections, until she is 21 | Ten years and age 21 are the same date for her
+sum: If a leak remains | About 377 injections, until she is 40 | Twenty-nine years, and the decision to stop is then made with a cardiologist
+
+## The years in which it fails | g0=At the bedside
+Hardly anyone stops at eleven, when a parent brings her. Injections are missed at sixteen, when she feels entirely well and has forgotten the knee, and at eighteen, when she moves away and no clinic in the new town knows her. Those are the same years in which she sits in crowded classrooms and shared apartments, where streptococci spread.
+
+err: To tell the family that she is cured when the joints are normal | It is true of the joints, and they will hear it about the whole illness | Say from the first day that the joints heal and the heart needs protection for at least ten years
+err: To hand her over to adult care with a letter alone | The gap between the children's clinic and the adult clinic is where injections stop | Book the first adult appointment before the last pediatric one, and tell her herself why she receives them
+err: To stop the injections because the echo has become normal | The duration goes by what the attack did, and a healed valve can be damaged by the next attack | Keep to the ten years, or age 21
+
+## Her brothers, and the next sore throat | g0=At the bedside
+She shares a bedroom with two brothers, and the three of them share their streptococci. Rheumatic fever is not contagious. The throat infection that sets it off is, and a tendency to respond this way runs in families.
+
+A sore throat in either brother should be tested with a swab and treated with penicillin if a streptococcus is found. This is the step that would have prevented her illness, and there is more time for it than most people think.
+
+num: 9 days | after the start of a streptococcal throat, penicillin still prevents rheumatic fever | A family does not need an antibiotic on the first evening, and waiting a day or two for the result of a throat culture costs nothing. What cannot be done is to wait until the sore throat has passed and forget it | rfprevent09
+
+## What may still come | g11p=Over the coming weeks
+Two things are followed after she leaves. The first is her heart: an examination and an echo at intervals, to see whether the leaks shrink. In the simulator her heart rate settles at 80 and her breathing at 17 a minute as the mitral leak becomes mild.
+
+The second is her movements. Weeks or months after the joints have healed, when every blood test is normal again, some children begin to drop things, write badly, pull faces and cry easily. This is chorea, the effect of the same antibodies on the part of the brain that steers movement. It passes, it is often taken for misbehavior at school, and it is enough on its own to make the diagnosis of rheumatic fever in a child who never had sore joints.
+
+warn: Her parents should know the signs that must not wait for the next appointment: breathlessness when lying flat, a new fever, joints that hurt again, or movements she cannot control.
+
+? At 16 she feels entirely well, her last echo was normal, and she asks to stop the injections. What is the best answer? | Five more years | g0@heart:normal=A healthy heart, to compare
++ They continue until 21, because her heart was involved || The duration goes by what the first attack did, and a second attack could damage the valves that have healed.
+- She can stop, since the echo is normal || A normal echo is the result of protection and no reason to end it.
+- She can switch to taking penicillin when her throat hurts || Many streptococcal throats are never noticed.
+- She must continue for life || That is considered only when a valve stays damaged.
+
+? Her 8-year-old brother has had a sore throat and fever for two days. What should be done? | The step that was missed | g0@heart:normal=A healthy heart, to compare
++ A throat swab, then penicillin if positive || Treating a streptococcal throat within about nine days prevents rheumatic fever, so there is time to test first.
+- Nothing, because most sore throats are viral || Most are, and in this household one was not.
+- Monthly penicillin injections for him as well || Those are for a person who has already had rheumatic fever.
+- An echo of his heart within the week || His heart is not the question yet.
+
+# Remember
+
+## One year later | g11=Her heart, 3D
+She is twelve and plays volleyball. Her echo shows a trace of a mitral leak and an aortic valve that closes completely. She has had thirteen injections and has missed none, and the school nurse has the dates. She tells new friends that she had "something with her heart", which is close enough.
+
+Nothing about her looks ill, which makes her protection easy to forget. She has roughly 117 injections still ahead of her.
+
+## Tell it in one minute | g0=At the bedside
+sum: Who and what | 11-year-old girl, 75 pounds (34 kg), who grew up in the Philippines. An untreated sore throat three weeks ago, then five days of fever with pain moving from knee to ankle to wrist | Moving joint pain after a sore throat
+sum: What was found | Heart rate 112 asleep, a new murmur at the tip of the heart, ESR 88 mm/h, CRP 9.4 mg/dL, antistreptolysin O 850, PR interval 0.24 seconds, a moderate mitral and a mild aortic leak on echo, normal troponin, negative culture | Proof of a streptococcus with two major findings
+sum: What was done | Benzathine penicillin G 1.2 million units once, naproxen and light activity, a diuretic and an ACE inhibitor | Heart rate 112 to 80, pulmonary artery occlusion pressure (PAOP) 15 to 10 mmHg, a leak that is becoming mild
+sum: What continues | Penicillin into the muscle every 4 weeks for at least ten years, echo at intervals, throat swabs for her brothers, a watch for chorea | The next attack is the danger
+
+## Six things to keep | g0=At the bedside
+- Joint pain that moves from one large joint to another, weeks after a sore throat, is rheumatic fever until shown otherwise.
+- The illness is an attack by the child's own immune system, which is why the culture is negative and antibiotics do not end it.
+- The diagnosis needs proof of a streptococcus and two major findings, or one major and two minor ones.
+- Every child has an echo, since a leak that cannot be heard counts and decides how long protection lasts.
+- Penicillin removes the trigger, an anti-inflammatory medicine ends the pain, and neither protects the valves from the next attack.
+- Penicillin every 4 weeks for years is the treatment that decides whether she has a narrowed valve at forty.
+
+## Where to go from here | g2=Her heart, 3D
+Open her case in the four-chamber view with the blood flow switched on, and look for the jet that returns to the left atrium: <a href="/heart/?case=arf">her case in the heart simulator</a>.
+
+Two other lessons show what this one prevents and what it must not be confused with. <a href="/institution/case.html?guide=heart:ms">A mitral valve fused by rheumatic fever</a> is the same illness thirty years on, in a woman who stopped her injections. <a href="/institution/case.html?guide=heart:endocarditis">An infected heart valve</a> also brings fever and a new murmur, and there the bacteria are on the valve itself.
+
+? A 13-year-old boy had rheumatic fever two years ago without involvement of the heart. He receives penicillin every 4 weeks. How long should it continue? | Whichever is longer | g0@heart:normal=A healthy heart, to compare
++ Until he is 21 || Without carditis the rule is 5 years or until 21, whichever is longer, and for him that is 21.
+- For three more years || Five years would end at 16, and the longer of the two applies.
+- Until he is 40 || That applies when a valve stays damaged.
+- He can stop now || Two years is too short under any rule.
+
+=== heart:myxoma | 45
+
+# Tying her shoes
+@patient
+
+## A faint that needed a position | g0=At the bedside
+For seven months she has been told that she has a virus. She is tired in a way that sleep does not mend, her temperature runs a little high in the evenings, her wrists and knees ache, and her clothes have become loose: she has lost 12 pounds and now weighs 132 pounds (60 kg) at 5 feet 4 inches (163 cm). A test for lupus came back normal.
+
+Two weeks ago she bent forward to tie her shoes and woke up on the floor of her bakery. Nothing like it had happened before. She did not faint while standing for hours at the ovens, or climbing stairs, or getting out of bed.
+
+A faint that happens only in one position of the body is a mechanical clue. Blood pressure, heart rhythm and blood sugar do not care whether a person leans forward. Something inside her that can move does.
+
+## What the examination says | g3p=What you find
+find: The sound after the second heart sound | A soft, low thud early in the filling phase, which is louder on some beats than on others. | Something solid is arriving at the mitral valve as the ventricle fills. It has the name tumor plop, and it is heard in only a minority of patients.
+find: The rumble | A low murmur during filling at the tip of the heart. It is louder when she leans forward and almost gone when she lies on her right side. | Blood is squeezing past a narrowed mitral opening. A murmur from a scarred valve sounds the same in every position, so one that changes with position means the narrowing moves.
+find: Her fingertips | Wide and rounded, with nails that curve over the ends. | Clubbing, a slow change seen in several long illnesses of the heart and lungs. It means this has been going on for months.
+find: Her lungs | Fine crackles at both bases, and she uses three pillows. | The pressure behind the blocked valve reaches back into the lungs.
+find: Her temperature and joints | 100.2 °F (37.9 °C). Her wrists and knees ache and are not swollen. | An illness of the whole body, which is what sent every doctor in the wrong direction.
+
+## Her numbers | g3=Her heart, 3D
+table: Measured | In her | What it says
+row: Heart rate and blood pressure | 98 a minute, 108/68 mmHg, a mean arterial pressure (MAP) of 81 mmHg | A fast heart holding an adequate pressure
+row: Pulmonary artery pressure | 46/24 mmHg, where about 25/10 is usual | The pressure in her lungs is nearly doubled
+row: Pulmonary artery occlusion pressure (PAOP) | 24 mmHg, where 8 to 12 is usual | The pressure in the left atrium, which is where the problem sits
+row: Cardiac index (CI) | 2.4 L/min/m2, where 2.5 to 4.0 is usual | Just under normal at rest, with no reserve
+row: Pressure difference across the mitral valve | 9 mmHg on average, where almost none is usual | The opening behaves like a clearly narrowed valve
+row: Erythrocyte sedimentation rate (ESR) and C-reactive protein (CRP) | 88 mm/h and 64 mg/L | Strong inflammation
+row: Hemoglobin | 10.2 g/dL | Anemia of the kind that long inflammation causes
+row: Blood cultures and antinuclear antibody | Negative | No bacteria in the blood, and no lupus
+
+sum: A blocked mitral opening | PAOP 24 mmHg, a 9 mmHg difference across the valve, wet lungs | The findings of a narrowed mitral valve
+sum: An inflamed body | Fever, weight loss, aching joints, ESR 88 mm/h, hemoglobin 10.2 g/dL | The findings of an infection or an immune illness, with every test for those negative
+sum: Together | One cause for both, which moves | A tumor in the left atrium
+
+? A 52-year-old man faints only when he rolls onto his left side in bed. His EKG, blood pressure and blood sugar are normal. What does the pattern suggest? | One position | g0@heart:normal=A healthy heart, to compare
++ A movable mass blocks the flow || Rhythm and pressure do not depend on posture in this way, and a mass that shifts with gravity does.
+- A seizure during sleep || Seizures are not tied to one position of the body.
+- Low blood sugar during the night || Sugar does not change with turning over.
+- Anxiety about falling asleep || It would not cause a loss of consciousness.
+
+? Her murmur almost disappears when she lies on her right side. Why does that argue against a scarred mitral valve? | A murmur that moves | g0@heart:normal=A healthy heart, to compare
++ A scarred valve is narrow in every position || Fused leaflets do not open wider when a person turns, so a narrowing that comes and goes must be caused by something mobile.
+- Scarred valves make no murmur || They make a very similar one.
+- Lying on the right side slows the heart || It does not change the rate in this way.
+- The stethoscope is farther from the heart || The distance hardly changes.
+
+# A ball on a stalk
+
+## What grows in her atrium | g1p=What went wrong
+Her echo shows a mass 5 cm across inside the left atrium, about the size of a small egg, in a chamber that is normally about 4 cm across. It is attached to the wall between the two atria by a narrow stalk, at the thin oval spot in the middle of that wall, and it swings on the stalk with every beat.
+
+This is a myxoma. It is a true tumor that grows from primitive cells under the inner lining of the heart, and it is benign, which means that it does not invade the wall and does not spread to other organs. It is soft, like firm jelly, and its surface can be smooth or covered in fragile fronds.
+
+Tumors that begin in the heart are rare, and this is the commonest of them. In a large review the average age at diagnosis was 50, about 7 of 10 patients were women, and the typical site was exactly hers [cardiactumor20].
+
+why: Benign describes how the cells behave. It says nothing about the danger. A soft ball on a stalk in the left atrium is dangerous because of where it is, as the next pages show.
+
+## Into the valve, once every beat | g2=Her heart, 3D
+The mitral valve lies in the floor of the left atrium. When the ventricle relaxes, the valve opens and blood pours down through it, and the stream carries the ball along. It drops into the opening like a stopper into a drain, the stalk pulls tight, and for the rest of the filling phase the blood has to squeeze past it.
+
+That arrival is the soft thud heard after the second heart sound. The squeezing past is the rumble. When the ventricle contracts, the valve closes, the ball is pushed back up into the atrium, and the cycle starts again about a hundred times a minute.
+
+The pressure difference of 9 mmHg across her valve is the price of this. To push a normal amount of blood through the narrowed gap, the pressure in the atrium has to rise to 24 mmHg, and that pressure is passed straight back into the veins of her lungs.
+
+## Why the shoes | g1=Her heart, 3D
+How deeply the ball sits in the valve depends on where gravity pulls it. Upright, the valve lies below and in front of the tumor, and the ball hangs partly into it. Lying on her right side, the ball falls away from the opening toward the wall it grows from, which is why the murmur fades there.
+
+Bending forward with her chest toward her knees tipped the valve straight under the ball. For a few beats it plugged the opening almost completely, her left ventricle had nothing to fill with, her blood pressure fell to nothing, and she lost consciousness. Falling to the floor changed her position, the ball dropped back, and she woke up.
+
+warn: The same plug can stay in place. A tumor of this size that wedges in the valve and does not fall back is one of the ways this illness kills suddenly, and it is one reason the operation is not put off.
+
+## A narrowed valve that is not narrow | g2=Her heart, 3D
+sum: Left atrium | Enlarged, with a pressure of 24 mmHg | It pushes against a blocked exit
+sum: Lungs | Pulmonary artery pressure 46/24 mmHg, crackles, three pillows | Congested from behind
+sum: Left ventricle | Normal muscle, poorly filled, cardiac index (CI) 2.4 L/min/m2 | A healthy pump that is short of blood
+sum: The valve itself | Thin, mobile leaflets | Nothing is wrong with it
+
+Every one of these lines could describe a mitral valve scarred by rheumatic fever, and the lungs cannot tell the difference. That illness is described in <a href="/institution/case.html?guide=heart:ms">a mitral valve fused by rheumatic fever</a>. The difference is the last line. Her valve is healthy, and when the ball is gone the obstruction will be gone with it, on the same day.
+
+? Why is the thud heard early in the filling phase and not during the squeeze? | Timing of the plop | g0@heart:normal=A healthy heart, to compare
++ The ball drops into the valve when it opens || The mitral valve opens as the ventricle relaxes, and the inflowing blood carries the tumor down into it.
+- The aortic valve closes then || That closure is the second heart sound itself.
+- The atrium contracts then || The atrium contracts at the end of filling.
+- The tumor hits the wall of the ventricle as it squeezes || During the squeeze it is pushed back into the atrium.
+
+? Her left ventricle has normal muscle, and her cardiac index is low. How do the two fit together? | A pump without supply | g0@heart:normal=A healthy heart, to compare
++ Too little blood reaches it || A ventricle can only eject what it has received, and the tumor limits its filling.
+- The tumor has grown into the muscle || A myxoma does not invade.
+- The fever weakens the muscle || Fever raises the output of a healthy heart.
+- Her anemia lowers the output || Anemia raises it.
+
+# Three faces
+
+## One tumor, three illnesses | g0=At the bedside
+A myxoma reaches a doctor in one of three disguises, and many patients wear two at once. A French hospital described 112 patients seen over forty years, 72 of them women [myxseries01].
+
+num: 67 of 100 | had signs of a blocked mitral valve: breathlessness, heart failure, faints | This is the face she finally showed. The larger the tumor, the more likely it is | myxseries01
+num: 34 of 100 | had fever, weight loss or complaints that looked like an immune illness | This is the face she showed for seven months, and it led to a test for lupus | myxseries01
+num: 29 of 100 | had a piece of tumor lodge in an artery, most often in the brain | She has been spared this so far. Men and patients with a fragile tumor surface were at greater risk | myxseries01
+
+The sound that gave her away is far from reliable. In the same series the heart sounded abnormal in 64 of 100 patients, usually like a narrowed mitral valve, and the thud was heard in only 15 of 100.
+
+## A tumor that makes a fever | g1p=What went wrong
+Her fever, her weight loss, her aching joints and her anemia have a single source. The cells of a myxoma release interleukin-6, a signal protein that the immune system normally uses to announce an infection.
+
+Interleukin-6 travels in the blood and each organ responds as if the alarm were real. The temperature center in the brain raises its set point. The liver switches to making the proteins of inflammation, which is why her CRP is 64 mg/L and her red cells settle at 88 mm/h. The liver also releases a hormone that locks iron away from the bone marrow, and her hemoglobin has fallen to 10.2 g/dL. Muscle is broken down and appetite fades.
+
+Her immune system is responding correctly to a false alarm. That is why the search for an infection or an immune illness found nothing, and why all of this will stop within weeks of the operation.
+
+tip: Fever, weight loss, a high ESR and negative cultures in a patient with a heart murmur is a combination that should lead to an echo. It can be an infected valve in which the bacteria did not grow, and it can be this.
+
+## Pieces that travel | g3=Her heart, 3D
+The third face is the one she has not shown. A myxoma is soft, and it is thrown against a valve a hundred thousand times a day. In about a third of patients its surface is fragile and frond-like, and those are the tumors from which pieces break off.
+
+A piece that leaves the left atrium goes through the ventricle into the aorta and on to wherever the stream takes it: most often the brain, where it causes a stroke, and sometimes a leg, a kidney or a coronary artery. Clot that forms on the tumor's surface can travel the same way.
+
+This has a practical consequence far from the heart. When a surgeon removes a plug from the leg artery of a person with no reason to have one, the plug is sent to the pathologist. Now and then the answer is tumor tissue, and it is the first sign that there is a myxoma.
+
+err: To reassure her that the tumor is benign and can wait for a convenient date | It can block the valve for good or send a piece to her brain on any day | Treat the time until the operation as days
+err: To treat her for an immune illness with steroids because the ANA might be falsely negative | The inflammation has a removable cause, and steroids would only hide it | Remove the tumor and watch the ESR fall
+
+? A 44-year-old woman with no risk factors has a stroke. Her heart rhythm is normal and her neck arteries are clean. Which examination looks for the cause this lesson is about? | Stroke without a reason | g0@heart:normal=A healthy heart, to compare
++ An echo of the heart || A stroke in a young person without the usual causes can come from a mass in the left atrium, and an echo shows it.
+- A repeat CT of the brain || It shows the stroke again and not its source.
+- A test of her cholesterol || Her arteries are clean.
+- An EEG || It records seizures and does not find the source of a stroke.
+
+? Her hemoglobin is 10.2 g/dL, and she has not bled. What explains it? | Anemia from a signal | g0@heart:normal=A healthy heart, to compare
++ Interleukin-6 keeps iron from her bone marrow || The signal from the tumor makes the liver lock iron away, so fewer red cells are made.
+- The tumor destroys red cells || Red cells pass it without harm.
+- She eats too little iron || Her diet did not change before her appetite fell.
+- Blood collects inside the tumor and is lost there || A myxoma holds very little blood.
+
+# Look-alikes
+
+## A mass in the left atrium | g2=Her heart, 3D
+An echo that shows something in the left atrium has not yet said what it is. Three things are found there with any frequency, and they are told apart by where they sit and how they are attached.
+
+A myxoma hangs from the wall between the atria on a stalk and moves freely. A clot lies flat against the back wall or inside the small side pouch of the atrium, has no stalk, and is found in people who have a reason for sluggish flow, above all atrial fibrillation or a narrowed mitral valve. A growth of bacteria sits on a valve leaflet and is accompanied by damage to that valve.
+
+She is in a normal rhythm, her valve is healthy, her mass has a stalk and it arises from the typical spot. An echo through the esophagus shows the stalk and its attachment more clearly, which the surgeon needs, and magnetic resonance imaging can add what the mass is made of when doubt remains [cardiactumor20].
+
+## Seven months of other names | g0=At the bedside
+She was given three diagnoses before the right one, and each was reasonable for the part of her illness that the doctor could see.
+
+@alike Fever, weight loss and a heart murmur | g0@heart:normal=A healthy heart, to compare
+dx: ! A myxoma of the left atrium | A murmur that changes with position, a thud after the second heart sound, a faint in one posture, a mass on a stalk | Removed by operation within days
+dx: ! Bacteria growing on a heart valve | Fever, a new murmur of a leaking valve, positive blood cultures, a mass on a leaflet | Weeks of antibiotics. Her three sets of cultures grew nothing and her valve is intact
+dx: ! A clot in the left atrium | Atrial fibrillation or a narrowed mitral valve, a mass without a stalk on the back wall or in the side pouch | An anticoagulant. She has neither reason for a clot
+dx: A mitral valve narrowed by rheumatic fever | The same rumble in every position, a sharp snap in place of the thud, thick leaflets on echo | A balloon or an operation on the valve
+dx: Lupus or another immune illness | Aching joints, fever, a high ESR, often a low white count, a positive antinuclear antibody | Medicines that quiet the immune system. Her antibody is negative
+dx: A lymphoma or another hidden cancer | Fever, night sweats, weight loss, enlarged lymph nodes | Imaging and a biopsy. It does not explain the murmur
+dx: A lingering viral illness | Tiredness after an infection, with normal blood tests | Time. An ESR of 88 mm/h does not fit
+settle: An echo showing a 5 cm mobile mass on a stalk from the wall between the atria, dropping into a healthy mitral valve during filling, with negative blood cultures.
+trap: Listening to her heart once, lying down, and hearing little. The murmur of a myxoma depends on position, so a patient with unexplained fever and weight loss is examined sitting, leaning forward and lying on each side.
+
+## What the first three doctors lacked | g1=Her heart, 3D
+None of them made a mistake in reasoning. Each saw a tired woman with a slight fever and normal basic tests, and a viral illness is by far the most likely explanation of that. What changed the picture was time and one new fact. A viral illness that has lasted seven months is no longer a viral illness, and a faint on bending forward belongs to none of the earlier diagnoses.
+
+The lesson is about when to look again. Two signs in her story should have prompted an echo earlier: inflammation in the blood that no test could explain, and breathlessness in a woman of 46 who had never smoked.
+
+? An echo in a 71-year-old man with atrial fibrillation shows a mass in the left atrium. It lies in the side pouch of the atrium, has no stalk and does not swing. What is it most likely to be? | Where it sits | g0@heart:normal=A healthy heart, to compare
++ A clot || Sluggish flow in a fibrillating atrium forms clot in the side pouch, and a myxoma hangs from the dividing wall on a stalk.
+- A myxoma || The site and the missing stalk argue against it.
+- A growth of bacteria || Those sit on valve leaflets.
+- A tumor that has spread from the lung, which is common at his age || Possible, and far less likely than clot in this setting.
+
+? Which finding separates her illness from an infected heart valve most reliably? | Cultures and the valve | g0@heart:normal=A healthy heart, to compare
++ Negative cultures with an intact valve || Bacteria on a valve usually grow from the blood and damage the leaflet, and her mass hangs from the wall.
+- Her fever in the evenings || Both cause fever.
+- Her high ESR and her anemia || Both raise it.
+- Her weight loss over several months || It occurs in both.
+
+# Taking it out
+
+## The days before the operation | g2=Her heart, 3D
+No medicine shrinks a myxoma, and no catheter can remove one. The treatment is an operation, and it is planned for the same week, because the two dangers of waiting, a valve that is plugged for good and a piece in an artery of the brain, give no warning.
+
+Until then she stays in the hospital on a monitor. She is told plainly why she must not bend forward, and she sleeps in the position in which she breathes most easily. Her lungs are treated gently with a small dose of a diuretic. A large dose would be a mistake: her left ventricle is already short of blood, and emptying her veins would leave it with less.
+
+err: To give a large dose of diuretic because her lungs crackle | The ventricle behind the obstruction depends on a high filling pressure to receive any blood at all | Give just enough to let her lie comfortably, and watch her blood pressure
+err: To let her go home over the weekend because she feels well lying down | She fainted at home two weeks ago from the same cause | Keep her monitored until the operation
+
+## Out, with its root | g4p=Surgical removal
+Her chest is opened and her circulation is taken over by a heart-lung machine, so that the heart can be stopped and opened while it is empty. Until the machine is running, the heart is handled as little as possible, because squeezing an atrium that holds a soft tumor is how pieces are knocked off.
+
+The surgeon opens the atrium and finds the ball and its stalk. The decisive step is what is removed with it. The tumor grows from a small patch of the dividing wall, and cells left in that patch can grow a second tumor, so the stalk is cut out together with a full-thickness button of the wall around its base. The hole that remains is closed with a patch.
+
+All four chambers are then inspected and rinsed for loose fragments and for a second tumor, the mitral valve is tested, and the heart is closed.
+
+## The same day | g4p=After the operation
+sum: Pulmonary artery occlusion pressure (PAOP) | 12 mmHg, from 24 | The atrium empties freely through a valve that was never diseased
+sum: Pulmonary artery pressure | 28/12 mmHg, from 46/24 | The lungs decongest within hours
+sum: Mixed venous oxygen saturation (SvO2) and cardiac index (CI) | 70% and 2.9 L/min/m2, from 62% and 2.4 | The ventricle finally receives what it can pump
+sum: Heart rate, breathing, blood pressure | 76 and 16 a minute, 118/72 mmHg | A circulation that no longer has to compensate
+
+Few operations on the heart change the numbers this completely, since nothing was wrong with the heart itself. The rumble and the thud are gone. The fever, the aching joints and the high ESR fade over the following weeks as the interleukin-6 is cleared, and her hemoglobin recovers without iron tablets.
+
+## An echo every year | g4=Her heart, 3D
+Removal cures most patients, and the outlook is excellent. In the French series only 4 of 112 patients died over a median of three years, and the tumor came back in 5 of 100 [myxseries01]. A large review puts the figure somewhat higher, at 10 to 15 of 100, usually at the original site, and recommends an echo every year for at least four years [cardiactumor20].
+
+A tumor that returns, appears in several places at once, or is found in a young person raises a further question. In about 7 of 100 patients the myxoma is part of an inherited condition called Carney complex [cardiactumor20]. Its signs are small dark spots on the lips, the eyelids and the skin, myxomas of the skin or the breast, and overactive hormone glands, and half of the children of an affected parent inherit it [carneycx11].
+
+She is 46, her tumor was single, and it grew at the typical site, all of which make an inherited cause unlikely. Her surgeon still looks at her skin and asks about tumors and sudden deaths in her family, because a positive answer would mean an echo for her brother and her children.
+
+>> From the ward to the yearly echo | What is done, in order, for a patient with a myxoma in the left atrium | g0@heart:normal=A healthy heart, to compare
+
+? Why does the surgeon remove a button of the wall between the atria and not just cut the stalk? | The root | g0@heart:normal=A healthy heart, to compare
++ Cells at the base can grow a new tumor || The tumor arises from the wall at the foot of the stalk, so that patch is taken out with it.
+- To reach the other atrium || The operation does not need a way into it.
+- The stalk is too tough to cut || It is soft.
+- To lower the pressure in the left atrium permanently || The pressure falls once the tumor is gone.
+
+? A 24-year-old man has a myxoma in the right atrium and a second one in the left ventricle. He has many small dark spots on his lips. What does that change? | More than one | g0@heart:normal=A healthy heart, to compare
++ An inherited cause is likely, so his relatives need an echo || Several tumors at unusual sites in a young person with such spots point to Carney complex.
+- Nothing, since each tumor is benign || The pattern changes his follow-up and his family's.
+- He needs chemotherapy || These tumors are removed by operation.
+- The spots on his lips should be removed by a dermatologist first || They are a sign and need no treatment.
+
+# Remember
+
+## Six weeks later | g5p=The weeks after
+She is back in her bakery for half days. Her temperature has been normal since the second week, her ESR is 18 mm/h, her hemoglobin 12.4 g/dL, and she has regained five pounds. The pathologist confirmed a myxoma with a smooth surface, removed completely. She ties her shoes without thinking about it, which she mentions at every visit.
+
+## Tell it in one minute | g0=At the bedside
+sum: Who and what | 46-year-old bakery owner, 132 pounds (60 kg). Seven months of tiredness, slight fever, aching joints and 12 pounds lost, then a faint on bending forward and breathlessness lying flat | An illness of the whole body with a mechanical clue
+sum: What was found | A thud after the second heart sound and a rumble that changes with position, clubbing, crackles, pulmonary artery occlusion pressure (PAOP) 24 mmHg, ESR 88 mm/h, hemoglobin 10.2 g/dL, negative cultures and antinuclear antibody, a 5 cm mass on a stalk dropping into the mitral valve | A myxoma of the left atrium
+sum: What was done | Monitored in the hospital, a small dose of diuretic, no bending forward, operation within the week with removal of the tumor and its base | PAOP 24 to 12 mmHg, cardiac index (CI) 2.4 to 2.9 L/min/m2
+sum: What continues | An echo every year for at least four years, a look at her skin and her family history | It can come back, and rarely it is inherited
+
+## Six things to keep | g0=At the bedside
+- A faint or breathlessness that depends on the position of the body means that something movable is in the way.
+- A murmur of a narrowed mitral valve that changes when the patient turns is a tumor until shown otherwise.
+- A myxoma shows three faces: a blocked valve, pieces in the arteries, and an inflamed body with fever and weight loss.
+- The inflammation comes from interleukin-6 made by the tumor, and it ends when the tumor is out.
+- Benign describes the cells and not the danger, so the operation is done within days.
+- The base of the stalk is removed with the tumor, and an echo is repeated every year.
+
+## Where to go from here | g3=Her heart, 3D
+Open her case in the four-chamber view and watch the ball drop into the mitral valve with each filling: <a href="/heart/?case=myxoma">her case in the heart simulator</a>.
+
+Two neighbors complete the picture. <a href="/institution/case.html?guide=heart:ms">A mitral valve fused by rheumatic fever</a> gives the same lungs from a valve that really is narrow. <a href="/institution/case.html?guide=heart:endocarditis">An infected heart valve</a> is the other reason for fever with a mass inside the heart, and there the blood cultures are positive.
+
+? A 39-year-old woman has had fever, weight loss and an ESR of 95 mm/h for four months. Six sets of blood cultures are negative and her antinuclear antibody is negative. She has a soft rumble at the tip of the heart when she leans forward. What is the next step? | Look inside | g0@heart:normal=A healthy heart, to compare
++ An echo of the heart || Unexplained inflammation with a murmur that depends on position calls for a look into the left atrium.
+- A course of steroids || That would hide a cause that can be removed.
+- A further six sets of blood cultures || Six negative sets have answered that question.
+- Reassurance and a review in three months || Four months of fever with this ESR has a cause.
+
+=== heart:pericarditis | 45
+
+# A pain that shifts
+@patient
+
+## He cannot lie down | g0=At the bedside
+For two nights he has slept sitting at the kitchen table with his arms folded on a pillow. Lying flat brings a sharp pain behind his breastbone within seconds, a deep breath sharpens it, and it runs up to the top of his left shoulder. Sitting up and leaning forward takes most of it away.
+
+He is 31, works twelve-hour shifts as a line cook, and at 5 feet 10 inches (178 cm) and 172 pounds (78 kg) he has never had a reason to think about his heart. Two weeks ago he had a cold with a runny nose and a sore throat, worked through it, and forgot it.
+
+Chest pain from a blocked coronary artery does not care how a person sits. A pain that can be switched on and off by changing position comes from something that is being pressed or stretched, and in the middle of the chest that is most often the sac around the heart.
+
+## What the examination says | g6=His heart, 3D
+find: The sound over his heart | A scratching, like two pieces of leather rubbed together, heard at the lower left edge of the breastbone. It has three parts with each beat and is loudest when he sits forward and breathes out. | Two rough surfaces are sliding over each other. The three parts are the three moments in which the heart moves most inside its sac: when the atria contract, when the ventricles squeeze, and when they fill again.
+find: His temperature | 100.2 °F (37.9 °C). | A mild fever fits an inflammation set off by a virus. A fever above 100.4 °F (38.0 °C) would be one of the warning signs described later.
+find: His heart rate | 104 a minute, regular. | Pain and fever explain it. His blood pressure of 126/78 mmHg says that his heart is filling and pumping normally.
+find: The veins of his neck | Flat when he sits at 45 degrees. | No fluid is pressing on the heart. Full neck veins would mean that the sac is filling.
+find: His pulse while he breathes | The same strength breathing in and breathing out. | A pulse that fades with every breath in is the bedside sign of a heart compressed by fluid, and he does not have it.
+find: His lungs | Clear on both sides. | Pain on breathing with clear lungs points away from pneumonia.
+
+## His numbers | g6p=What you find
+table: Measured | In him | What it says
+row: C-reactive protein (CRP) | 48 mg/L, where less than 5 is usual | Inflammation, and the number that will later say when it is over
+row: Erythrocyte sedimentation rate (ESR) | 42 mm/h | The same, measured more slowly
+row: White cells | 11,800 per mm3 | Slightly raised
+row: Troponin | Normal | The heart muscle under the sac is not being damaged
+row: Antinuclear antibody | Negative | No sign of lupus or a related illness
+row: Echo | A trace of fluid in the sac, walls that all move normally | A little fluid supports the diagnosis, and normal movement argues against a heart attack
+row: Chest X-ray | Normal | No pneumonia, no collapsed lung, a heart of normal size
+
+sum: The pain | Sharp, worse lying flat and breathing in, better leaning forward | Typical for the sac
+sum: The sound | A three-part scratching rub | Heard in no other illness
+sum: The blood | Inflammation with a normal troponin | The sac, without the muscle
+
+? A 58-year-old man has a heavy pressure in his chest that is the same whether he sits, lies or walks about, and he is sweating. Why does that pattern point away from the sac around the heart? | Position | g0@heart:normal=A healthy heart, to compare
++ Pain from the sac changes with position || The inflamed layers are pressed and stretched differently when the body moves, and heart muscle short of blood hurts the same in every posture.
+- He is too old for an inflamed sac || It occurs at every age.
+- Sweating rules it out || Sweating is merely more typical of a blocked artery.
+- Pain from the sac is never felt in the middle of the chest || It is usually felt exactly there.
+
+? His rub is loudest when he leans forward. Why? | Leather on leather | g0@heart:normal=A healthy heart, to compare
++ Leaning forward brings the heart closer to the chest wall || The rubbing surfaces lie nearer the stethoscope, and breathing out moves the lung out of the way.
+- The heart beats harder in that position || The force of the beat does not change.
+- More fluid collects at the front of the sac when he sits || Fluid would muffle the sound.
+- His pain is less, so he holds still || He can hold still in any position.
+
+# Rough layers
+
+## From a cold to the sac | g3p=The first days
+The heart sits in a sac of two thin layers with a spoonful or two of fluid between them, so that it can twist and slide with every beat without friction. In him those layers are inflamed: swollen, coated with a sticky protein from the blood, and rough.
+
+Nobody will ever prove which virus did it, and nobody needs to. Viruses that cause colds reach the sac through the blood or the lymph, and the immune response that clears them is what inflames it, which is why the pain begins a week or two after the cold and not during it. When no cause is found, which is the rule, the illness is called idiopathic and is assumed to be viral.
+
+A search for something rarer pays off only in a minority. Among 453 patients followed in one center, a specific cause was found in about 17 of 100: an immune illness in 7, a cancer in 5, tuberculosis in 4 and bacteria in fewer than 1 [poorprog07]. The art lies in recognizing that minority, which is the subject of a later chapter.
+
+## Why it hurts the way it does | g1p=What went wrong
+The inner layer of the sac, which covers the heart itself, has almost no pain fibers. The outer layer has many, and it is attached below to the diaphragm and in front to the breastbone.
+
+Lying flat, the heart falls back and the full weight of it stretches the inflamed outer layer. Breathing in pulls the diaphragm down and tugs on the sac from below. Sitting forward lets the heart hang away from the back of the sac and slackens it. Each of his three observations is the same mechanism.
+
+The shoulder has its own explanation. The lower part of the sac shares its nerve with the diaphragm, and that nerve leaves the spinal cord in the neck beside the nerves from the skin over the shoulder. The brain cannot tell the two sources apart, so pain from the sac is felt along the ridge of muscle between neck and shoulder. Heart attacks send their pain to the arm and jaw, and hardly ever to that ridge.
+
+## Does the muscle join in? | g1=His heart, 3D
+Directly under the inflamed sac lies the heart muscle, and the outermost layer of it is always slightly involved. That thin involved layer is what changes the EKG, as the next chapter shows. The question is whether the inflammation goes deeper.
+
+The test is troponin, a protein that leaks from injured muscle cells. His is normal. When it is raised, the illness is called myopericarditis, the patient is admitted and monitored, and sport is forbidden for longer.
+
+A raised troponin frightens people because of what it means in a heart attack. Here it means something milder. Among 486 patients with an inflamed sac, with or without involvement of the muscle, none died over a median of three years, the pumping function returned to normal in more than 9 of 10 of those whose muscle had been involved, and a raised troponin did not predict complications [myoperi13].
+
+## What the pump shows | g2p=His heart as a pump
+sum: Filling | Normal neck veins, a steady pulse through the breath | The trace of fluid takes up no room
+sum: Squeeze | All walls move normally on echo | The muscle is working
+sum: Rate | 104 a minute | Driven by fever and pain, and it will fall with them
+
+His heart is working normally inside an inflamed wrapping. That is the usual state of affairs in this illness, and it is the reason most patients can be treated at home.
+
+? A 27-year-old woman has typical pain from the sac and a troponin three times the upper limit. Her echo shows normal movement of all walls. What does the troponin change? | Muscle involved | g0@heart:normal=A healthy heart, to compare
++ She is admitted and monitored || A raised troponin means that the muscle is involved, which calls for observation and a longer rest, although the outlook is usually good.
+- Nothing at all about her care || It changes where she is treated and for how long she rests.
+- She needs a stent today || Her arteries are not the cause.
+- Her outlook is now poor || In a large study a raised troponin did not predict complications.
+
+? Why does his pain begin two weeks after the cold and not during it? | The delay | g0@heart:normal=A healthy heart, to compare
++ The immune response causes the inflammation || It takes days to weeks to build, so the sac becomes inflamed when the cold is already over.
+- The virus needs two weeks to grow || Cold viruses multiply within days.
+- He ignored the pain at first || It was not there.
+- A second infection has started in his chest since then || Nothing suggests one.
+
+# Four stages
+
+## Every lead at once | x:leads/pericarditis-II-V5-aVR=His 12 leads
+His EKG shows what sends many young men with this illness to the catheter laboratory by mistake: the ST segment, the line between the spike and the T wave, is raised. A raised ST segment is the signature of a heart attack, and three features of his tracing say that this is something else.
+
+The first is how widespread it is. A blocked artery injures the wall that it supplies, so the ST segment rises in the few leads that look at that wall. His rises in almost every lead, since the sac wraps the whole heart. The second is its shape. His ST segment sags in the middle like a saddle before it climbs into the T wave, and in a heart attack it is usually humped upward. The third is the mirror. In a heart attack the leads on the opposite side of the heart show the ST segment pushed down, and his show no such thing.
+
+There is one exception, and it confirms the rule. Lead aVR looks at the heart from the right shoulder, straight into the cavity, and sees everything upside down, so in him its ST segment is lowered.
+
+## The short line before the spike | g6=His heart, 3D
+A fourth sign is quieter and more specific than the other three. Between the P wave and the spike lies a short flat line, the PR segment. In him it sits a little below the baseline in most leads, and above it in aVR.
+
+The thin walls of the atria lie directly under the sac and are inflamed along with it. Injured atrial muscle shifts the PR segment exactly as injured ventricular muscle shifts the ST segment. A heart attack has no reason to injure the atria, so a lowered PR segment in many leads speaks strongly for the sac.
+
+tip: The order in which to read the tracing of a young person with chest pain: is the ST segment raised in one territory or everywhere, is it humped or saddle-shaped, is there a mirror image apart from aVR, and is the PR segment lowered.
+
+## What the tracing does over the weeks | g4p=The later stages
+The changes pass through four stages, and knowing them prevents a second false alarm.
+
+table: Stage | When | What the tracing shows
+row: 1 | The first days | ST segment raised in most leads, PR segment lowered
+row: 2 | The end of the first week | Both return to the baseline, and the tracing looks normal
+row: 3 | Weeks two and three | The T waves turn downward in many leads
+row: 4 | Weeks to months | The T waves stand upright again
+
+Stage 3 is the trap. A man who had chest pain three weeks ago, feels well, and now has inverted T waves across his chest leads looks on paper like a patient whose coronary artery is about to close. The history and the earlier tracing settle it. Treatment can shorten the sequence, and many patients never show every stage.
+
+## How the diagnosis is made | g2=His heart, 3D
+The American College of Cardiology published its first guidance on this illness in 2025. It asks for the typical chest pain together with at least one further finding: the rub, the typical changes on the EKG, or new fluid in the sac on echo. Raised markers of inflammation and imaging support the diagnosis [pericacc25].
+
+He has the pain and all three further findings, a CRP of 48 mg/L on top, and an alternative explanation for none of it. The diagnosis is as firm as it gets.
+
+## Sharp chest pain in a young man | g0=At the bedside
+Most sharp chest pain at 31 is harmless. Four causes are not, and each of them can be mistaken for an inflamed sac in the first half hour.
+
+@alike Sharp chest pain that is worse on breathing in | g0@heart:normal=A healthy heart, to compare
+dx: ! An inflamed sac around the heart | Worse lying flat, better leaning forward, a rub, ST segments raised in most leads with a lowered PR segment | An anti-inflammatory medicine and colchicine
+dx: ! A heart attack | Pressure that ignores position, ST segments raised in one territory with a mirror image, a wall that does not move on echo | The artery is opened at once
+dx: ! A clot in the lung | Sudden breathlessness, a fast pulse, low oxygen, a swollen calf or a recent long journey | A CT of the lung arteries and an anticoagulant
+dx: ! A tear in the aorta | Sudden tearing pain through to the back, unequal pulses, a wide shadow on the X-ray | A CT of the aorta. Anticoagulants and clot-dissolving medicines would be disastrous
+dx: ! A collapsed lung | Sudden one-sided pain in a tall young person who smokes or vapes, breath sounds missing on one side | An X-ray. His is normal
+dx: Inflammation of the lining of the lung | Pain on breathing in that does not change on leaning forward, a rub that stops when the breath is held | The cause is treated, often an infection
+dx: Pain from the chest wall | A spot that hurts when pressed, pain on twisting, a normal EKG and CRP | Reassurance and a simple pain medicine
+settle: A three-part rub that continues while he holds his breath, ST segments raised in most leads with a lowered PR segment, a trace of fluid, and a normal X-ray, troponin and wall movement.
+trap: Seeing raised ST segments and activating the catheter laboratory without looking at which leads, what shape, and whether there is a mirror image. The reverse trap is worse: calling a real heart attack "just the sac" in a young person because of age.
+
+? An EKG shows the ST segment raised in leads II, III and aVF and lowered in I and aVL. The patient is 34. What does the pattern say? | One territory | g0@heart:normal=A healthy heart, to compare
++ A heart attack of the lower wall || Three neighboring leads with a mirror image on the opposite side mark one artery's territory, whatever the age.
+- An inflamed sac || That would raise the ST segment in most leads without a mirror image.
+- A normal variant of youth || A normal variant has no mirror image either.
+- Nothing, since he is only 34 and has no risk factors || Age does not explain this tracing.
+
+? Three weeks after his illness, a 29-year-old man who feels well has inverted T waves in many leads. His tracing in the first week showed raised ST segments everywhere. What is the most likely explanation? | Stage 3 | g0@heart:normal=A healthy heart, to compare
++ The expected third stage || After the ST segments settle, the T waves often turn down for some weeks before they recover.
+- A new heart attack || He has no pain, and the change is spread over many leads.
+- The medicine has damaged his heart || Neither medicine does this.
+- The sac is filling with fluid || Fluid makes the spikes small and does not turn the T waves.
+
+# Home or ward?
+
+## Most go home | g5=His heart, 3D
+An inflamed sac after a cold is an illness that usually heals, and for most patients a hospital bed adds nothing. A center in Italy tested that systematically. Of 300 patients in a row, 254 had no warning sign and were sent home with an anti-inflammatory medicine, which worked in 87 of 100 of them, and none of those treated at home developed a dangerous collection of fluid over three years [peritriage04].
+
+The safety of that approach rests entirely on the warning signs, so they have to be looked for in every patient.
+
+table: Warning sign | Why it matters | In him
+row: Fever above 100.4 °F (38.0 °C) | Points to bacteria, tuberculosis or an immune illness | 100.2 °F (37.9 °C)
+row: An illness that crept up over weeks | The same suspicion, and cancer | Two days, after a cold
+row: A large collection of fluid, or signs that it compresses the heart | Needs drainage, and a cause | A trace, flat neck veins, a steady pulse
+row: No improvement after a week of treatment | The diagnosis or the cause is wrong | Not yet known
+row: A raised troponin | The muscle is involved | Normal
+row: A weakened immune system, an anticoagulant, or an injury to the chest | Unusual causes, and bleeding into the sac | None
+
+## What the warning signs predicted | g5p=What can follow
+In the larger series of 453 patients, four of these signs were tied to the two outcomes that matter [poorprog07].
+
+num: about 4 times | the risk of a specific cause in patients whose illness had crept up, and about 3.5 times with a fever above 100.4 °F (38.0 °C) | These are the patients in whom a search for tuberculosis, cancer or an immune illness is worth the effort | poorprog07
+num: 5.5 times | the risk of complications in patients who did not respond to an anti-inflammatory medicine | Failure of treatment is information. It is the reason for the visit after one week | poorprog07
+num: 21 of 100 | had a complication over about two and a half years: the illness returned in 18, fluid compressed the heart in 3, and the sac scarred and stiffened in fewer than 2 | Recurrence is the common problem, and the second medicine in the next chapter is aimed at it | poorprog07
+
+## His decision | g0=At the bedside
+He has none of the warning signs. He goes home the same afternoon with two medicines, clear instructions, and an appointment in one week at which his pain, his CRP and his EKG are checked.
+
+What he is told matters as much as what he is given. He returns at once if he becomes breathless, if he feels faint on standing, if the fever climbs, or if the pain changes its character to a pressure that no longer cares how he sits. The first two would mean fluid, the third an infection, and the fourth a different diagnosis.
+
+warn: Tests for individual viruses are not ordered. They are slow, they rarely find anything, and no result would change his treatment.
+
+? A 44-year-old woman has had chest pain that changes with position for five weeks, a temperature of 101.5 °F (38.6 °C), and night sweats. Her echo shows a moderate collection of fluid. Where is she treated? | Two warning signs | g0@heart:normal=A healthy heart, to compare
++ In the hospital, with a search for the cause || A slow onset with a high fever makes tuberculosis, cancer or an immune illness likely enough to look for them.
+- At home, like most patients || She has two of the warning signs.
+- At home, with an antibiotic by mouth for one week || Treating blindly would delay the diagnosis.
+- In the hospital, for an urgent stent || Her arteries are not the problem.
+
+? Why is the visit after one week the most important appointment? | Failure is information | g0@heart:normal=A healthy heart, to compare
++ No improvement by then signals a specific cause || Patients who do not respond to the first medicine are the ones with complications and rarer causes.
+- The tablets run out after a week || The prescription lasts longer.
+- The EKG is normal by then in everyone || It often is not.
+- He needs a new echo every week for three months || One is repeated only if something changes.
+
+# Two medicines
+
+## Ibuprofen, at a dose that treats | g7p=Two medicines
+He has taken ibuprofen before, one tablet of 200 mg now and then for his back. That dose dulls pain. To quiet an inflamed sac the dose has to be several times higher and regular: 600 to 800 mg three times a day, every day, whether it hurts or not [pericacc25].
+
+Ibuprofen blocks the enzyme that makes prostaglandins, the substances that widen the vessels of an inflamed tissue, make it swell and make its nerves fire. The stomach uses the same substances to protect its lining, so at this dose he takes each tablet with food and a stomach-protecting medicine beside it.
+
+The full dose continues until the pain has gone and the CRP is normal again, which usually takes one to two weeks, and is then reduced step by step every week. Stopping abruptly on the first good day is the commonest reason the pain returns within the month.
+
+err: To take it only when the chest hurts | The inflammation continues between the painful hours, and a low, irregular level does not suppress it | Three fixed doses a day, with meals
+err: To stop when the pain has gone | Pain leaves before the inflammation does | Continue until the CRP is normal, then step down week by week
+
+## Colchicine, for three months | g7=His heart, 3D
+The second medicine does nothing for today's pain that he would notice, and it is the one that shapes the next year. Colchicine stops white cells from moving into inflamed tissue. It does so by blocking the inner scaffolding that a cell needs in order to crawl.
+
+It was tested as an addition to the usual treatment in 120 patients with a first attack [copetrial05].
+
+num: 11 and 32 of 100 | had a second attack within 18 months, with colchicine and without it | Five patients have to take it for one of them to be spared a recurrence. Few treatments in cardiology do as much for so little | copetrial05
+num: 12 and 37 of 100 | still had symptoms after three days, with colchicine and without it | It also shortens the first attack | copetrial05
+num: 8 of 100 | stopped it because of diarrhea | That is its one common side effect. It is a reason to call and adjust the dose, and no reason to stop without saying so | copetrial05
+
+The dose goes by weight: 0.6 mg twice a day from 70 kg (154 pounds) upward, and once a day below that or when the kidneys or liver work poorly [pericacc25]. At 78 kg he takes it twice a day, and he takes it for the full three months although he will feel well after one week.
+
+## Rest that is meant | g8=His heart, 3D
+The third part of his treatment is the one he likes least. Until his pain has gone and his CRP is normal, and for at least a month, he avoids any effort that takes his heart rate above 100 a minute [pericacc25]. That rules out the gym, and it rules out a twelve-hour shift at a hot stove.
+
+A faster, harder-beating heart slides further and more often against the inflamed layers, and patients who return to exertion early are the ones whose illness flares. He is given a note for his employer for lighter duties.
+
+## The shortcut that backfires | g8p=The weeks after
+Prednisone would take his pain away faster than either of his tablets, often within a day, and that is exactly why it is tempting. In the colchicine trial, patients who had been given a steroid had more than four times the odds of a recurrence [copetrial05]. Steroids are kept for patients who cannot take the other medicines and for the minority whose illness is caused by an immune disease.
+
+err: To prescribe prednisone because he wants to be back at work by the weekend | The pain goes, and the illness is more likely to come back, sometimes for years | Ibuprofen at a full dose, colchicine, and a note for his employer
+err: To omit colchicine because ibuprofen alone made him feel well | Feeling well after a week says nothing about the next 18 months | Three months of colchicine for every first attack without a reason against it
+
+>> From the first tablet to the third month | What he takes and does, in order | g0@heart:normal=A healthy heart, to compare
+
+? A 36-year-old woman with an inflamed sac takes ibuprofen 400 mg "when the pain is bad", about once a day. After five days she is no better. What is the first thing to change? | A dose that treats | g0@heart:normal=A healthy heart, to compare
++ The dose and the schedule || Treating the inflammation takes 600 to 800 mg three times a day, taken regularly.
+- The diagnosis || It may need review, though she has not yet had real treatment.
+- Nothing, since she needs more time || More time at this dose will not help.
+- Add prednisone || That raises the risk of a recurrence.
+
+? He feels completely well after ten days and asks whether he can stop the colchicine. What is the answer? | Three months | g0@heart:normal=A healthy heart, to compare
++ No, it is taken for three months || Its benefit is fewer recurrences over the following year and a half, and that needs the full course.
+- Yes, since the pain has gone || The pain was never what it was for.
+- Yes, if he keeps taking the ibuprofen at the full dose || The ibuprofen is the one that is reduced.
+- No, it is taken for life || Three months is the course for a first attack.
+
+# Remember
+
+## One week, and three months | g7p=After one week
+At the visit after one week he has slept in his bed for four nights. His heart rate is 82, his blood pressure 122/76 mmHg, he breathes 16 times a minute, and the rub is gone. His CRP has fallen from 48 to 9 mg/L, and the ST segments on his EKG are back on the baseline.
+
+The ibuprofen is reduced in steps over the following three weeks. At three months he takes his last colchicine, his CRP has been normal for ten weeks, and he is back at the stove. He has been told that about one patient in ten has a second attack despite everything, that it feels the same, and that it is treated the same way.
+
+## Tell it in one minute | g0=At the bedside
+sum: Who and what | 31-year-old line cook, 172 pounds (78 kg), two days of sharp central chest pain that is worse lying flat and breathing in and better leaning forward, two weeks after a cold | Pain from the sac around the heart
+sum: What was found | Temperature 100.2 °F (37.9 °C), heart rate 104, a three-part rub, ST segments raised in most leads with a lowered PR segment, CRP 48 mg/L, normal troponin, a trace of fluid, flat neck veins | An inflamed sac with no warning sign
+sum: What was done | Home with ibuprofen three times a day, colchicine 0.6 mg twice a day for three months, a stomach-protecting medicine, no exertion | Heart rate 104 to 82, CRP 48 to 9 mg/L in a week
+sum: What continues | Ibuprofen reduced week by week once the CRP is normal, colchicine to the end, a return at once for breathlessness, faintness or a higher fever | Recurrence is the usual complication
+
+## Six things to keep | g0=At the bedside
+- Chest pain that is worse lying flat and better leaning forward comes from the sac around the heart.
+- A three-part scratching rub is heard in no other illness, and it can come and go within hours.
+- ST segments raised in most leads, saddle-shaped, without a mirror image and with a lowered PR segment, separate it from a heart attack.
+- Patients without a warning sign are treated at home, and the visit after one week decides whether that was right.
+- The anti-inflammatory medicine is taken at a full, regular dose and reduced slowly, and colchicine for three months cuts recurrences to a third.
+- Steroids end the pain fastest and bring the illness back most often.
+
+## Where to go from here | g3=His heart, 3D
+Open his case with the sac switched on, and watch the two layers and the thin film of fluid between them: <a href="/heart/?case=pericarditis">his case in the heart simulator</a>.
+
+The same sac becomes inflamed for other reasons, and each changes the treatment. <a href="/institution/case.html?guide=heart:dressler">An inflamed sac weeks after a heart attack</a> is treated with aspirin, because ibuprofen is avoided after an infarct. <a href="/institution/case.html?guide=heart:myocarditis">An inflamed heart muscle</a> shows what happens when the inflammation goes deeper than the sac.
+
+? A 25-year-old man has typical pain from the sac, a rub, and raised ST segments in most leads. His temperature is 99.5 °F (37.5 °C), his troponin is normal, and his echo shows no fluid. He asks whether he has to stay. What is the best answer? | No warning sign | g0@heart:normal=A healthy heart, to compare
++ He can go home with two medicines || Without a warning sign, treatment at home is safe, and the early visit catches the few who do not respond.
+- He stays for monitoring for three days || Nothing about him calls for it.
+- He can go home and needs no medicine || Untreated, the illness lasts longer and returns more often.
+- He needs an angiogram first || His tracing, troponin and echo do not suggest a blocked artery.
+
+=== heart:uremicperi | 45
+
+# A missed week
+@patient
+
+## Eighty miles, and no ride | g0=At the bedside
+He drives a school bus on country roads, and three afternoons a week someone else drives him: eighty miles to the dialysis center, four hours on the machine, eighty miles back. Nine days ago the neighbor who takes him had a stroke. He missed Monday, then Wednesday, then Friday, and told nobody, since he felt no different at first.
+
+By the weekend he was itching everywhere, food disgusted him, and he had hiccups that would not stop. Yesterday a sharp discomfort began in the middle of his chest. He is 5 feet 9 inches (175 cm) and weighs 198 pounds (90 kg) today, which is 11 pounds more than the 187 pounds (85 kg) that his dialysis team calls his dry weight.
+
+Three missed sessions mean that for nine days nothing has removed what his kidneys no longer remove: the waste products of protein, the potassium and acid from his food, and every glass of water he drank.
+
+## What the examination says | g3p=What you find
+find: The sound over his heart | A scratching rub with each beat, heard best when he leans forward. | The two layers of the sac around his heart are inflamed and rough.
+find: His hands | When he holds his arms out with the wrists bent back, his hands drop and jerk back up, again and again. | Asterixis. Waste products disturb the part of the brain that holds a posture steady, and it is a sign of severe poisoning by them.
+find: His forehead | A fine white powder along the hairline. | Uremic frost: urea so concentrated in his sweat that it crystallizes as the sweat dries. It is seen only at very high levels.
+find: His left forearm | A buzzing under the fingers over the join between artery and vein. | His access for dialysis is working, so treatment can start today.
+find: His legs and his breathing | Ankles that keep a dent, 22 breaths a minute, clear lungs. | Retained water, and fast breathing that blows off carbon dioxide to make up for the acid in his blood.
+find: His pulse while he breathes | The same strength breathing in and out, with a blood pressure of 142/84 mmHg. | The fluid around his heart is not compressing it. That can change, and it is checked again every few hours.
+
+## His numbers | g3=His heart, 3D
+table: Measured | In him | Usual
+row: Blood urea nitrogen (BUN) | 135 mg/dL | 7 to 20, and 40 to 60 before a regular session
+row: Creatinine | 14.2 mg/dL | 0.7 to 1.3
+row: Potassium | 5.9 mEq/L | 3.5 to 5.0
+row: Bicarbonate | 16 mEq/L | 22 to 28
+row: Phosphate and calcium | 8.4 and 7.8 mg/dL | 2.5 to 4.5 and 8.5 to 10.2
+row: Hemoglobin | 8.6 g/dL | 10 to 11.5 is the aim on dialysis
+row: Central venous pressure (CVP) | 12 mmHg | 2 to 8
+row: Echo | A small to moderate collection of fluid all around the heart, chambers that fill normally | Only a thin film of fluid
+
+sum: Waste | BUN 135 mg/dL, frost, flapping hands, hiccups, itching | Severe uremia
+sum: Water | 11 pounds above dry weight, CVP 12 mmHg, swollen ankles | About five liters too much
+sum: The heart's sac | A rub and fluid on echo | Inflamed by the waste, and not yet under pressure
+
+? A 63-year-old woman on dialysis has missed two sessions. She has chest discomfort and a scratching sound over her heart. Which piece of her history explains the finding best? | What was missed | g0@heart:normal=A healthy heart, to compare
++ The missed sessions || Retained waste inflames the sac around the heart, and a rub in a patient short of dialysis is that until shown otherwise.
+- Her age || Age alone does not inflame the sac.
+- A cold two weeks ago, if she had one || A virus is possible, and far less likely here.
+- Her blood pressure tablets, which she also missed that week || They do not cause a rub.
+
+? His breathing rate is 22 a minute and his lungs are clear. What is the most likely reason for the fast breathing? | Acid | g0@heart:normal=A healthy heart, to compare
++ He is blowing off acid || With a bicarbonate of 16 mEq/L his body lowers carbon dioxide by breathing faster, to bring the acid level back toward normal.
+- Pneumonia || His lungs are clear and he has no fever.
+- Anxiety about the missed sessions || It would not explain the laboratory values.
+- Fluid in his lungs || Crackles would be expected.
+
+# Waste on the sac
+
+## What the machine had been doing | g1=His heart, 3D
+Healthy kidneys filter the blood around the clock. A dialysis machine does a compressed version of that work in twelve hours a week, which is enough to keep a person well and leaves no margin. His blood urea had been swinging between about 25 mg/dL after a session and 60 before the next. After nine days without one it is 135.
+
+Urea itself is only the marker that laboratories measure. With it rise dozens of other substances that the kidneys normally clear, and some of them irritate the smooth membranes that line the body's cavities. The sac around the heart is the membrane that reacts most often. Its two layers swell, become coated with a sticky protein, and rub.
+
+Exactly which substance does this is not known, and the physicians who reviewed the subject say so plainly, adding that most of the studies are decades old [uremrev16]. What is known is the practical part: it appears when waste is high, and it recedes when waste is removed.
+
+## Two names for one problem | g1=His heart, 3D
+Textbooks separate two forms. Uremic pericarditis is the form seen in a person whose kidneys are failing and who has not started dialysis, or has started within the last eight weeks. Dialysis-associated pericarditis is the form seen in a person who has been on dialysis for longer, and it means that the dialysis is not doing enough: sessions missed or cut short, an access that delivers too little flow, or an illness that raises the production of waste.
+
+The dividing line of eight weeks is arbitrary, and whether the two are really different illnesses is uncertain [uremrev16]. He belongs to the second group by the calendar and to the first by mechanism, and the treatment is the same.
+
+## Why the fluid is dangerous in him | g2=His heart, 3D
+An inflamed sac weeps fluid. In a young man after a cold that amounts to a trace. In him there is more, for two reasons: he is carrying five liters of extra water, which seeps into every cavity, and the small vessels of an inflamed membrane leak more when the blood is full of waste.
+
+The fluid is also often bloody. Platelets do not stick properly in uremia, the new vessels in the inflamed sac are fragile, and a patient on dialysis is given heparin three times a week to keep the circuit from clotting. Blood collects faster than clear fluid, and a sac that fills quickly compresses the heart at a much smaller volume than one that fills slowly.
+
+warn: The most dangerous medicine for him in the next days is the routine heparin of a dialysis session. The order for heparin-free dialysis has to be written before the first session starts.
+
+## What the pump shows | g2=His heart, 3D
+sum: Filling | Central venous pressure (CVP) 12 mmHg, a steady pulse through the breath | High from extra water, with no sign of compression
+sum: Output | Mixed venous oxygen saturation (SvO2) 66%, warm hands | Enough blood is reaching his tissues, in spite of a hemoglobin of 8.6 g/dL
+sum: Pressure | 142/84 mmHg, heart rate 96 | Raised by the extra volume
+
+His heart is strong and overfilled. The high venous pressure is useful to remember, because it is hiding something: as long as his veins are full, the heart fills well even with fluid around it. The next chapters return to what happens when the machine takes that water away.
+
+? Why is the fluid around the heart of a dialysis patient more likely to be bloody than that of a young man after a cold? | Bloody fluid | g0@heart:normal=A healthy heart, to compare
++ Platelets work poorly, and heparin is given || Uremia weakens clotting at the vessel wall, and the routine anticoagulant of dialysis adds to it.
+- The inflammation is stronger || It is often milder.
+- Dialysis needles injure the sac || They are placed in the arm.
+- High blood pressure bursts the small vessels of the sac || Pressure is not the mechanism.
+
+? A 49-year-old man started dialysis three weeks ago and now has a rub. A 70-year-old woman has been on dialysis for six years and has one too. What does the difference in timing mean for treatment? | Two names | g0@heart:normal=A healthy heart, to compare
++ Very little, since both need more dialysis || The two forms are named by timing, and both are treated by removing more waste.
+- He needs antibiotics and she does not || Neither form is an infection.
+- She needs steroids || Steroids are not the treatment of either.
+- Only his will respond to dialysis || Both respond in about two of three patients.
+
+# A quiet EKG
+
+## What his tracing does not show | x:leads/uremicperi-II-V5=His 12 leads
+Anyone who has learned the inflamed sac from a young patient after a cold expects one thing from the EKG: the ST segment raised in almost every lead. His tracing does not show it, and that is typical for this form.
+
+The raised ST segment of the viral illness comes from the thin outer layer of heart muscle directly under the sac, which is inflamed along with it. In the illness caused by retained waste, the inflammation usually stays in the sac and spares the muscle. A normal ST segment therefore does not argue against the diagnosis in a dialysis patient, and someone who waits for the classic tracing will wait in vain.
+
+The other expected signs are muted as well. Fever is often absent, and chest pain is milder or missing, so that the first sign may be a rub that someone happens to hear, or a blood pressure that falls during dialysis [uremrev16].
+
+## What it shows instead | x:leads/uremicperi-V2-V3-V4=His chest leads
+His tracing has a message of its own, and it is more urgent than the sac. The T waves in his chest leads are tall, narrow and pointed, like a tent. That is the first change of a high potassium, and his is 5.9 mEq/L.
+
+The amount of potassium outside a heart cell decides how that cell rests between two beats. As it climbs further, the P waves flatten, the spikes widen, and the rhythm can stop without much warning. The pain comes from his sac, and the danger to his life in the next hours lies in this number. Both have the same cause and the same treatment, which is why the order of the next chapter begins with potassium.
+
+tip: In a dialysis patient with chest pain, read the EKG for three things in this order: potassium (the T waves and the width of the spikes), a heart attack (the ST segment in one territory), and only then the sac.
+
+## The same sac, two illnesses | g1=His heart, 3D
+table: Feature | After a cold | From retained waste
+row: Pain | Sharp, clearly tied to position | Often mild, sometimes absent
+row: Fever | Usual | Often absent
+row: EKG | ST segment raised in most leads | Often unchanged
+row: Fluid | A trace, clear | More, often bloody
+row: Treatment | An anti-inflammatory medicine and colchicine | Dialysis, every day
+row: Medicine to avoid | Steroids | Heparin, and anti-inflammatory medicines
+
+The young man's illness has a lesson of its own: <a href="/institution/case.html?guide=heart:pericarditis">an inflamed sac after a cold</a>. Reading the two side by side shows how little the name of an illness says about its treatment.
+
+## Chest discomfort after missed dialysis | g0=At the bedside
+A dialysis patient with diabetes has more than one reason for chest discomfort, and several can be present together.
+
+@alike Chest discomfort in a patient who missed dialysis | g0@heart:normal=A healthy heart, to compare
+dx: ! An inflamed sac from retained waste | A rub, fluid on echo, a very high urea, often no change of the ST segment | Daily dialysis without heparin
+dx: ! A dangerously high potassium | Tall pointed T waves, then wide spikes, weakness, often no symptoms at all | Treated at once, before anything else
+dx: ! A heart attack | Pressure that ignores position, ST changes in one territory, a rising troponin. Diabetes can make it painless | The artery is opened. A dialysis patient's troponin is often slightly raised all the time, so the change over hours counts
+dx: ! Fluid compressing the heart | Low blood pressure, full neck veins, a pulse that fades on breathing in, often first seen during dialysis | Drainage with a needle or by a surgeon
+dx: Water in the lungs | Breathlessness lying flat, crackles, a weight far above dry weight | Fluid is removed by the machine
+dx: An infected dialysis access | Fever, chills during dialysis, redness over the access or a catheter | Blood cultures and antibiotics. His access is a clean fistula
+settle: A rub, a small to moderate collection of fluid with chambers that fill normally, a urea of 135 mg/dL after three missed sessions, and a troponin that does not rise over six hours.
+trap: Calling it indigestion because the pain is mild, the EKG shows no raised ST segment, and he is nauseated anyway. All three are what this illness looks like.
+
+? A 66-year-old man on dialysis has a rub and fluid on echo. His EKG shows no raised ST segments. A student concludes that his sac cannot be inflamed. What is wrong with that? | A quiet tracing | g0@heart:normal=A healthy heart, to compare
++ This form often leaves the EKG unchanged || The inflammation from retained waste usually spares the muscle under the sac, which is what would raise the ST segment.
+- Nothing, the student is right || A rub and fluid make the diagnosis.
+- The EKG was recorded wrongly || There is no reason to think so.
+- Raised ST segments appear only after a week || They are not expected at any time.
+
+? His EKG shows tall pointed T waves and his potassium is 5.9 mEq/L. Why does this come before the sac in the order of treatment? | What can kill today | g0@heart:normal=A healthy heart, to compare
++ A rising potassium can stop the heart within hours || The sac causes pain and may fill over days, and potassium changes the rhythm without warning.
+- It is easier to treat || Ease is no reason for the order.
+- Potassium is the cause of the rub || Both come from the missed sessions, and neither causes the other.
+- The sac needs no treatment until the potassium is normal || It is treated by the same sessions.
+
+# Dialysis, daily
+
+## The first session, today | g3=His heart, 3D
+He goes onto the machine within hours of arriving, and that one treatment addresses every line of his laboratory sheet at once: it removes potassium, buffers acid, clears urea and takes off water. While the machine is being prepared, his heart is monitored and his potassium is treated with the usual medicines, which are described with <a href="/heart/?case=hyperk">the high potassium case in the heart simulator</a>.
+
+The first session is deliberately gentle and short. Blood that has carried a urea of 135 mg/dL for days is in balance with the brain, and if the blood is cleaned too fast, water moves into the brain cells, causing headache, confusion or a seizure. The waste is brought down over several days.
+
+## Every day, and without heparin | g4p=Daily dialysis
+From then on he is dialyzed every day for about a week in place of three times a week. The treatment of his sac is the removal of whatever inflames it, and daily sessions do that fastest.
+
+In the largest study of this approach, 97 patients with this illness were treated with daily intensive dialysis [dialysispred84].
+
+num: 67 of 97 | improved with daily dialysis alone | About two of three, whether the illness had appeared before dialysis was ever started or during years of regular treatment | dialysispred84
+num: 22 of 97 | needed an operation to drain the sac, and 8 died | The patients in whom dialysis failed could largely be recognized on the first day: a temperature above 102 °F, a systolic pressure (the upper number) below 100 mmHg, full neck veins, a white cell count above 15,000 per mm3, or a large collection of fluid | dialysispred84
+
+He has none of those signs, which puts him among the patients most likely to recover with dialysis alone.
+
+Every session is run without heparin, with the circuit rinsed with saline to keep it from clotting. A session that clots and has to be restarted is a nuisance, and bleeding into an inflamed sac is an emergency.
+
+## Water, taken off slowly | g4p=Daily dialysis
+He is five liters over his dry weight, and the temptation is to remove it all in two sessions. His heart is the reason to go slowly. As long as his veins are full, the chambers fill easily against the fluid around them. Each liter removed lowers that filling pressure, and at some point the pressure of the fluid in the sac may become the higher of the two.
+
+A blood pressure that falls during dialysis, in a patient with fluid around the heart, is therefore treated as compression of the heart until an echo has shown otherwise. It is the most common way in which the complication of the next chapter first shows itself.
+
+## What does not help | g3=His heart, 3D
+The medicines that treat the viral illness have little place here. Anti-inflammatory medicines were tested directly: 24 dialysis patients with an inflamed sac received indomethacin or a dummy for three weeks. Fever fell faster with indomethacin. The duration of pain and of the rub, the amount of fluid, and the number who needed drainage were no better [indoperi83]. These medicines also worsen bleeding from the stomach, which uremia already favors.
+
+err: To give ibuprofen because that is what an inflamed sac is treated with | In this form it did not shorten the illness, and it adds a risk of bleeding | Dialysis is the treatment, and simple pain relief is given beside it
+err: To run the session with the usual heparin because the circuit clotted last time | Bleeding into the sac can compress the heart within hours | Heparin-free sessions until the fluid has gone
+err: To remove five liters in the first two sessions | A falling filling pressure can unmask compression of the heart | Smaller volumes each day, with the blood pressure watched throughout
+
+>> From the first session to the last liter | What is done, in order, for an inflamed sac from missed dialysis | g0@heart:normal=A healthy heart, to compare
+
+? During his third session his blood pressure falls from 136/82 to 88/60 mmHg after 1.5 liters have been removed. What is the first concern? | A falling pressure | g0@heart:normal=A healthy heart, to compare
++ The fluid around his heart is now compressing it || Removing water lowered his filling pressure, and an echo at the bedside has to show whether the sac is the reason.
+- Too little water has been removed || The fall followed removal.
+- He is anxious || Anxiety raises the blood pressure.
+- The machine is measuring his blood pressure on the wrong arm || That would not produce a sudden fall.
+
+? Why is his first session shorter and gentler than a regular one, although he needs dialysis more than ever? | Not too fast | g0@heart:normal=A healthy heart, to compare
++ Cleaning the blood too fast makes the brain swell || After days of very high urea, a rapid fall in the blood draws water into brain cells.
+- The machine cannot run longer || It can.
+- His access is too new || He has used it for years.
+- A long session would take off too much of his potassium || The concern is the brain.
+
+# If fluid wins
+
+## The signs that the sac is full | g2=His heart, 3D
+Most patients never reach this point. Those who do announce it in the same few ways, and everyone who looks after him in the coming week should be able to list them: a blood pressure that falls, during dialysis or at rest; neck veins that stand full although water has been removed; a pulse at the wrist that weakens or vanishes each time he breathes in; and a heart rate that climbs while he looks worse.
+
+The test is an echo at the bedside, repeated without hesitation. It shows how much fluid there is and, more important, whether the right-sided chambers are being pushed in as they try to fill.
+
+## Draining it | g4=His heart, 3D
+When the heart is compressed, the fluid is drained the same hour. A needle is passed under ultrasound guidance into the sac, a thin tube is left in place, and the tube stays until it has stopped draining. When the fluid is thick, clotted or comes back, a surgeon opens a small window in the sac so that it drains into the chest or the belly, where it is absorbed.
+
+Drainage is also considered without compression when a large collection has not shrunk after one to two weeks of daily dialysis. The fluid is sent to the laboratory, since a dialysis patient can also have tuberculosis, a bacterial infection or a cancer in the sac, and those do not get better with dialysis.
+
+A collection that needs this is uncommon. Among 2,820 people with kidney failure who had an echo before a planned transplant, 54, about 2 of 100, had a moderate or large collection, and 7 of them showed signs of compression [effkidney20].
+
+## The next days, in him | g5p=The days after
+sum: After a week of daily sessions | Heart rate 82, 16 breaths a minute, 132/80 mmHg, central venous pressure (CVP) 8 mmHg | Water and acid are back where they belong
+sum: The sac | The rub has gone and the fluid is shrinking on echo | The inflammation recedes as the waste falls
+sum: His blood | Urea back in his usual range, potassium 4.6 mEq/L | He returns to three sessions a week
+
+## The real cause was a car | g0=At the bedside
+Nothing in his body caused this illness. He did not refuse treatment, and his access did not fail. A neighbor had a stroke, and a man who drives children to school for a living had no way of getting to a building eighty miles away.
+
+Sending him home with the same arrangement guarantees that it happens again. Before he leaves, a social worker and his dialysis team go through what can change: transport that insurance pays for and that does not depend on one person, a place at a unit closer to home if one exists, and whether he is a candidate for dialysis at home, through the belly at night or on a small machine, which would end the drive altogether.
+
+He is also told what he did not know nine days ago: one missed session is a reason to call the unit the same day, and a missed week is a reason to come to a hospital before symptoms start.
+
+err: To discharge him with a lecture about attendance | He attended for years, and the obstacle was transport | Solve the ride before he leaves
+err: To assume that he will call if the ride fails again | He did not call this time, because he felt well for the first days | Give him one number to call, and ask the unit to call him when he does not arrive
+
+? On the fifth day his neck veins are full although he has lost eight pounds of water, and his pulse at the wrist fades each time he breathes in. What is done next? | Full veins, less water | g0@heart:normal=A healthy heart, to compare
++ An echo at the bedside now || Full veins after fluid removal together with a pulse that fades on breathing in mean that the heart may be compressed.
+- Another two liters are removed || Removing more would lower his filling pressure further.
+- Heparin is restarted || That would add bleeding.
+- Nothing until tomorrow's session, when he is seen again || The signs call for an answer within the hour.
+
+? Why does his team spend part of the last day on transport and not on medicines? | The car | g0@heart:normal=A healthy heart, to compare
++ The missed sessions caused the illness || No medicine prevents a recurrence if he cannot reach the machine.
+- He has no medicines to discuss || He takes several.
+- Transport is easier to arrange than a transplant || The reason is cause, and ease has nothing to do with it.
+- Insurance demands it || It is a medical decision.
+
+# Remember
+
+## Three months later | g5=His heart, 3D
+He has not missed a session since. A van for medical transport collects him, and his name is on the list for training in dialysis at home. His echo shows a sac without fluid. He is back on the morning bus route, which ends in time for the van.
+
+## Tell it in one minute | g0=At the bedside
+sum: Who and what | 58-year-old school bus driver on dialysis for kidney failure from diabetes, 198 pounds (90 kg), 11 pounds over dry weight. Three missed sessions for lack of a ride, then itching, nausea, hiccups and chest discomfort | A week without dialysis
+sum: What was found | A rub, flapping hands, frost on the forehead, 142/84 mmHg, blood urea nitrogen (BUN) 135 mg/dL, potassium 5.9 mEq/L with tall T waves, bicarbonate 16 mEq/L, hemoglobin 8.6 g/dL, a small to moderate collection of fluid without compression, no raised ST segments | An inflamed sac from retained waste, and a high potassium
+sum: What was done | Potassium treated first, a gentle first session, then daily dialysis without heparin, water removed slowly with the blood pressure watched | Heart rate 96 to 82, central venous pressure (CVP) 12 to 8 mmHg, the rub gone
+sum: What continues | Echo until the fluid has gone, three sessions a week, transport that does not depend on one person | The cause was the ride
+
+## Six things to keep | g0=At the bedside
+- A rub in a patient who is short of dialysis is an inflamed sac from retained waste until shown otherwise.
+- This form is often quiet: little pain, no fever, and no raised ST segments on the EKG.
+- The treatment is dialysis every day, and about two of three patients need nothing else.
+- Heparin is left out, since the fluid is often bloody and a sac that fills fast compresses the heart.
+- A blood pressure that falls during dialysis means compression of the heart until an echo says otherwise.
+- The illness is prevented by a ride, a phone number and a plan, and by no medicine.
+
+## Where to go from here | g1=His heart, 3D
+Open his case with the sac switched on and look at the fluid around the heart and the tall T waves on his monitor: <a href="/heart/?case=uremicperi">his case in the heart simulator</a>.
+
+The same sac, inflamed for another reason and treated in a completely different way, is described in <a href="/institution/case.html?guide=heart:pericarditis">an inflamed sac after a cold</a>. What his kidneys no longer do, and how the machine replaces it, is shown in <a href="/renal/">the kidney simulator</a>.
+
+? A 71-year-old woman on dialysis for four years has felt vaguely unwell for a week. She has no chest pain and no fever. Her nurse hears a scratching sound over the heart before a session, and her urea before sessions has crept up over two months. What should happen? | Heard by chance | g0@heart:normal=A healthy heart, to compare
++ An echo, and more dialysis without heparin || A rub with rising urea means her dialysis has become too little, and this illness is often painless.
+- Nothing, since she has no pain || Pain is often absent in this form.
+- Ibuprofen for a week || It did not help in a trial, and it adds a risk of bleeding.
+- Her usual session with the usual heparin, and an echo next month || Heparin is the medicine to leave out.
