@@ -1354,3 +1354,93 @@ Open points for a clinician:
 - General teaching without a read source: about 1 in 100 people (case data), failure 10 to 20 years earlier (case data), wall tension about one and a half times at 5 cm against 3.5 cm (our arithmetic from the law of Laplace), normal ascending aorta about 3.5 cm or less, goal below 130/80 mmHg (case data), the description of the root operation, tissue valve lasting into his fifties or sixties.
 - Fluoroquinolones: the guideline says "recent evidence suggests" an association; the lesson says "has been linked".
 - Pictures: until its own animation is drawn, this lesson uses the simulator's step pictures of the case.
+
+## heart:lvadsuction (58-year-old carpenter, low-flow alarm after a stomach bug), PR 793, 2027-01-02
+- His body surface of 2.08 m² (6 ft, 187 lb) is ours. The cardiac index of about 1.25 that follows from the controller's 2.6 L/min is ours too. The simulator's own cardiac index of 1.7 does not fit its controller reading, and a correction was asked for.
+- The treatment numbers after 500 mL and after the speed change are the simulator's own.
+- A suction event as the wall of the chamber drawn onto the inlet, and the controller answering by dropping the speed: the 2019 emergency review and the usual teaching.
+- "41 suction events in 24 hours" is the simulator's own figure.
+- Extra beats that follow suction and stop when the chamber is filled: standard teaching. No trial is cited, and the incidence of ventricular rhythms (20 to 60 of 100 patients, 39 of 100 of them new) comes from a review of published series in 2022.
+- The aim of a septum in the middle with an aortic valve that opens every few beats, and the ramp study: the 2015 echo review. The speed steps themselves are not given in the lesson, because they differ between devices.
+- The blood urea nitrogen to creatinine ratio above 20 to 1 as a sign of a kidney short of blood: standard teaching, no source cited.
+- "An empty stomach makes warfarin stronger" and the advice to hold a dose or two rather than reverse an INR of 3.8: common practice, no source cited. Please check.
+- Balanced salt solution rather than normal saline: general practice, no trial in patients with a pump.
+- The sick-day rules on the last page are ours, built from the simulator's own management list.
+- No clinician has reviewed the text or the questions.
+
+## heart:harlequin (36-year-old woman, postal worker, differential hypoxemia four days into venoarterial support), PR 793, 2027-01-02
+- Her body surface (1.82 m² from 5 ft 5 in and 158 lb) is ours, worked out so that a machine flow of 3.0 L/min can be read as a cardiac index of 1.6 from the circuit alone. The case gives the flow and the size but no index.
+- The oxygen content arithmetic (1.34 × 9.1 g/dL × 0.79, about 9.6 mL in every 100 mL, against about 18.4 in a healthy adult) is ours, from her own hemoglobin and saturation. A clinician should say whether the lesson is right to raise transfusion as a deliberate decision at a saturation of 79%.
+- The statement that the coronary arteries receive the worst blood, because they leave the aorta at its root, is ours from the anatomy. It is not stated in the cited guideline.
+- The 0.11 against 0.5 liters a minute to the brachiocephalic artery is a computational flow model, not a measurement in patients (PubMed 36459331). The lesson says so on the page.
+- The look-alike differential venous drainage is from a case series of five patients (PubMed 40130555). It is described as a look-alike rather than as something common.
+- The three-cannula conversion is supported by a single case report (PubMed 37272740) beside the ELSO guideline's own recommendation to consider venoarterial-venous support for differential oxygenation.
+- Her treatments follow the simulator's own three steps: oxygen and positive end-expiratory pressure 12 cmH2O, flow raised from 3.0 to 4.5 L/min, then conversion. The lesson adds the order and the reasoning.
+
+## heart:ecpr (52-year-old man, middle-school teacher, refractory ventricular fibrillation taken onto the machine during compressions), PR 793, 2027-01-02
+- His body surface (2.13 m² from 5 ft 11 in and 201 lb) is ours, used only to turn a flow target of about 3 L/min for each square meter into about 6 L/min. The case gives his size but no flow.
+- The selection list (witnessed arrest, early compressions, a shockable rhythm, age and health, signs of life, time to flow) is assembled by us from the entry criteria of the cited trials. It is not copied from one guideline, and it is presented as what most programs use rather than as a rule.
+- "Fifteen to twenty minutes from decision to flow for a practiced team" is ours, from the descriptions in those trials rather than from a stated figure. A clinician should say whether that range is fair.
+- ARREST (PubMed 33197396): 6 of 14 against 1 of 15 surviving to discharge, stopped early for benefit. PRAGUE (35191923): 31.5 against 22.0 of 100 at 180 days, not significant, 30.6 against 18.2 at 30 days, bleeding 31 against 15 of 100. INCEPTION (36720132): 20 against 16 of 100 at 30 days, odds 1.4, range 0.5 to 3.5. All three checked in the abstracts.
+- DOSE VF (36342151): two shocks together 30.4 against 13.3 of 100, pads front to back 21.7 against 13.3, good brain function 2.21 times as likely with two shocks. Checked in the abstract.
+- The end-tidal carbon dioxide numbers (survivors 32.8, others 4.4 mmHg, threshold 10 mmHg at twenty minutes) are from a 1997 study of 150 patients (PubMed 9233867). The lesson says that one number never ends a resuscitation by itself.
+- The blood pressure and oxygen targets after the arrest come from the BOX trial (36027564, 36027567), which studied patients after arrest and not patients on this machine. The lesson applies them to him without saying so; a clinician should judge that.
+- The statement that compressions deliver about a quarter to a third of normal brain blood flow is a textbook figure and has no citation in the lesson.
+- The order "open the artery, then shock" follows the simulator's own treatment order and the protocol of the ARREST trial, where every patient went to the catheter laboratory.
+
+## heart:ecmo (38-year-old woman, dialysis nurse, fulminant myocarditis on venoarterial support), PR 793, 2027-01-02
+- Her size (5 ft 6 in, 168 cm, 150 lb, 68 kg, BMI 24, body surface about 1.76 m²) is ours: the case gave none. It was added to the introduction and to heart/patients.js so that a flow of 4.2 L/min can be read as a cardiac index of 2.4.
+- The case used to carry an infarct in the left anterior descending artery while its patient had myocarditis. The animations thread removed the infarct and changed the angiogram step to clean arteries (PR 784), which is what the lesson now teaches.
+- Her pulmonary artery occlusion pressure of 18 mmHg sits on the boundary between the mild and moderate columns of the ELSO unloading table. The lesson says she is not an emergency this minute and is on her way to one. A clinician should say whether unloading on that day is what they would do.
+- The assessment table (arterial pulsatility, aortic valve opening, left ventricle and left atrium distension, smoke, central venous pressure, wedge pressure, oxygen in the returning blood) is copied from Figure 7 of the ELSO interim guideline for venoarterial support. The chest X-ray row of that figure was left out because its columns read oddly.
+- The unloading odds ratio of 0.54 in 3,930 patients is a network meta-analysis of studies that were not randomized (PubMed 32057479). The lesson says so on the page and again in the summary.
+- The bleeding and vascular numbers (23.4 against 9.6 of 100, 11.0 against 3.8 of 100) are from ECLS-SHOCK, which studied shock after a heart attack and not myocarditis. The lesson makes that difference the point of its last question.
+- The leg ischemia figures (25.4 of 100 falling to 9.7 with a distal perfusion catheter), the brain complication rate of 15.1 of 100 and the oxygenator clotting rate of more than 10 of 100 are quoted in the ELSO guideline from its own references.
+- Survival: the lesson gives 42 of 100 leaving the hospital alive in the 3,846 patients of the score study (PubMed 26033984) and the area under the curve of 0.68, and deliberately does not give her a predicted survival, because the class figures are not in any source we could read.
+- The statement that carbon dioxide must be lowered in steps is from the guideline's warning against hypocapnia and hyperoxemia after every change of settings. The mechanism sentence about brain vessels narrowing is ours.
+
+## heart:tr, severe tricuspid regurgitation from a stretched ring (PR 793, 2027-01-02)
+- Changed by me in the case data: her job (retired florist, because the aortic stenosis patient is already a retired seamstress) and her size, 5 feet 2 inches (157 cm), 163 pounds (74 kg), chosen so that the body surface is 1.8 m2 as the simulator assumes.
+- Invented for the story: "a week after the infusion" for the clips, two clips, the result three months later (21 pounds lost, creatinine 1.2 mg/dL, bilirubin 1.1 mg/dL, a moderate leak), "after three days of the infusion", "call if she gains three pounds in two days", and the surgeons' judgment that an open operation is high risk for her.
+- The numbers after furosemide, rate control and the clip are the simulator's (CVP 12 then 9 mmHg, CI 2.1 then 2.5, SvO2 60 then 66%, 116/70 mmHg).
+- From the 2020 valve guideline slide set, read in full: ring over 4.0 cm counts as dilated (the guideline gives this in the context of left-sided surgery), the definition of isolated tricuspid regurgitation with atrial fibrillation, the echo criteria for severe, diuretics and treatment of the cause including rhythm control as class 2a on expert opinion, isolated surgery as class 2a for her pattern. A newer valve guideline was not found. Catheter repair is not in the 2020 guideline at all, so the lesson gives only trial results for it.
+- General teaching without a read source: poor absorption of furosemide tablets with a swollen gut, less clearance of aldosterone by a congested liver, kidney flow depending on arterial minus venous pressure (80 - 19 = 61 mmHg, our arithmetic), creatinine often falling with decongestion (the simulator's note), cold-fluid output measurements being unreliable (the simulator's note), the shape of the atrial pressure wave, the look-alike list.
+- "After 14 years the chance of keeping her in a normal rhythm is small": general teaching, no number given.
+- The 2023 clip trial: only its abstract was read (350 patients, mean age 78, 87.0 against 4.8 of 100 with a leak no more than moderate at 30 days, score +12.3 against +0.6 points, 98.3 of 100 free of major adverse events). The 2025 valve trial: abstract only (400 patients, severe bleeding 15.4 against 5.3 of 100, new pacemaker 17.4 against 2.3 of 100).
+- Pictures: until its own animation is drawn, this lesson uses the simulator's step pictures of the case.
+
+## heart:arf, acute rheumatic fever in an 11-year-old girl (PR 793, 2027-01-02)
+- Added by me, not in the case data: her height of 4 feet 9 inches (145 cm) beside the 34 kg the simulator already had; the outcome "one year later" (volleyball, a trace of mitral leak, thirteen injections).
+- The limits of the 2015 Jones criteria (fever 38.5 or 38.0 °C, sedimentation rate 60 or 30 mm/h, C-reactive protein 3.0 mg/dL, joint findings by risk group, the long PR interval not counted beside carditis, echo for every confirmed or suspected case) were read in summaries of the statement found by web search (CDC, PubMed Central reviews), not in the full text of the statement itself.
+- The durations of penicillin (5 years or age 21; 10 years or age 21; 10 years or age 40) and the dose by weight (600,000 units up to 27 kg, 1.2 million above) are from summaries of the 2009 statement and from the simulator's own case data. The same holds for "9 days".
+- Without a source of their own: naproxen "now usually preferred" to aspirin and the warning about aspirin with influenza or chickenpox; improvement of the joints within one to three days (simulator note); steroids for severe carditis with weak evidence; "many leaks shrink" (the simulator says about half of mild leaks disappear, and the lesson gives no number); arthritis after a streptococcus "within about ten days"; the look-alike rows (juvenile arthritis six weeks, Lyme, leukemia).
+- The counts of injections (13 a year, about 130 to age 21, about 377 to age 40, about 7,300 tablets in ten years) are my arithmetic.
+- She is judged by the limits for moderate and high risk because she grew up in the Philippines. Whether a child two years in the United States still belongs to that group is a judgment; the lesson says it changes nothing for her.
+- "Published in 1944" for the first Jones criteria is from my memory.
+
+## heart:myxoma, left atrial myxoma in a 46-year-old bakery owner (PR 793, 2027-01-02)
+- Added by me, not in the case data: height and weight (5 feet 4 inches, 163 cm, 132 pounds, 60 kg), "seven months" (the data say months), a temperature of 100.2 °F, three pillows, a murmur that is louder leaning forward and fades on the right side (the data say only that it changes with position), three sets of blood cultures, no smoking, the outcome at six weeks (ESR 18 mm/h, hemoglobin 12.4 g/dL, five pounds regained, smooth surface), a brother and children.
+- The mechanics of the faint (the ball plugging the valve when she bends forward) and of the positions are my explanation of the case story, not taken from a source.
+- Interleukin-6 and its effects (fever, liver proteins, iron locked away, loss of appetite): the series names interleukin-6 as the cause of the general symptoms; the organ-by-organ description is general physiology without a source of its own. Clubbing as a sign is from the case data.
+- "Within the same week" for the operation, the small dose of diuretic, and the rule not to bend forward are my reading of "prompt surgical excision" in the case data. No guideline gives a time.
+- The operation (button of the septum, patch, inspection of all chambers, minimal handling before the machine runs) is standard surgical teaching without a read source.
+- Recurrence: 5 of 100 in the series of 112 patients, 10 to 15 of 100 in the review; both are given. Carney complex in 7 of 100 is from the review, "half of the children" is my wording of dominant inheritance.
+- "About a third" of tumors with a fragile surface is 35% in the series. "A hundred thousand times a day" is arithmetic from a heart rate near 98.
+- Pictures: the case has only five simulator steps, so until its own animation is drawn many pages show 3D views.
+
+## heart:pericarditis, acute pericarditis after a cold in a 31-year-old line cook (PR 793, 2027-01-02)
+- Added by me, not in the case data: height and weight (5 feet 10 inches, 178 cm, 172 pounds, 78 kg), sleeping at the kitchen table, twelve-hour shifts, pain to the left shoulder ridge (the simulator's own explanation names the shoulder), the outcome (CRP 9 mg/L after a week, ibuprofen reduced over three weeks, back at work at three months), a note for his employer.
+- The 2025 guidance of the American College of Cardiology was not read in full text: the diagnostic rule (typical pain plus at least one further finding), ibuprofen 600 to 800 mg three times a day, colchicine 0.6 mg twice a day from 70 kg for three months, and the heart rate limit of 100 for at least a month come from the College's own summary pages found by web search. The summaries differ on whether one further finding makes the diagnosis "probable" or "definite"; the lesson says "at least one further finding".
+- The four EKG stages and their timing, the saddle shape, the PR segment, and lead aVR are classic teaching without a read source. So are the mechanisms of the pain (position, breathing, shoulder).
+- "A stomach-protecting medicine" with ibuprofen and "one to two weeks" to a normal CRP are general practice, not taken from a source that was read.
+- Numbers from abstracts only: 453 patients (specific cause 16.8%, hazard ratios 3.97, 3.56, 5.50, complications 21.0%), 300 patients treated by triage (254 low-risk, 87% success at home, no tamponade), 486 patients with and without muscle involvement, COPE with 120 patients (recurrence 10.7% against 32.3%, symptoms at 72 hours 11.7% against 36.7%, odds ratio 4.30 with steroids, 8.3% stopped for diarrhea).
+- "About one patient in ten has a second attack despite everything" is the 10.7% of the colchicine group.
+- Light duties for a month for a cook are my reading of the exercise limit; the guidance speaks of exercise, not of work.
+
+## heart:uremicperi, pericarditis after a missed week of dialysis in a 58-year-old bus driver (PR 793, 2027-01-02)
+- Added by me, not in the case data: height and weight (5 feet 9 inches, 175 cm, 198 pounds, 90 kg) and a dry weight of 187 pounds (85 kg), so "about five liters"; the neighbor's stroke; three missed sessions in nine days (the data say a week); his usual urea values (25 after, 60 before a session); clear lungs; a troponin that does not rise; the outcome (potassium 4.6 mEq/L, medical transport, home dialysis training).
+- Sources are old and read as abstracts only: the 1984 series of 97 patients, the 1983 indomethacin trial with 24 patients, a 2016 review that itself calls the evidence old and poor. The 2,820 transplant candidates (2020) describe effusions, not pericarditis.
+- Without a read source: the gentle first session because of brain swelling (disequilibrium), heparin-free dialysis and the reasons for bloody fluid (from the case data and general teaching), drainage when a large effusion has not shrunk after one to two weeks, the window operation, "about a week" of daily sessions, the usual laboratory ranges, the hemoglobin aim of 10 to 11.5 g/dL on dialysis.
+- The statement that the EKG often shows no ST elevation because the muscle is spared comes from the case data; the review's abstract says only that symptoms and signs differ in kidney failure.
+- The predictors of failure (temperature above 102 °F, systolic pressure below 100, full neck veins, white cells above 15,000, large effusion) were significant only at p below 0.10 in a univariate analysis; the lesson presents them as signs recognized on the first day.
+- Potassium treatment is not described; the lesson points to the high potassium case in the simulator.
