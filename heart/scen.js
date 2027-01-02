@@ -389,7 +389,7 @@ export const SCEN = [
  tx:[{label:'Graft spasm (LIMA)', set:{st:'lad', hr:108, rhythm:'stach', vit:{hr:108, sbp:92, dbp:56, ci:2.0, co:3.8, paop:16, svo2:58}, vis:{inf:{lad:0.4}, kin:{lad:0.5}}}, note:'New anterior ST elevation after CABG: graft spasm or occlusion. Treatment: nitroglycerin or a calcium channel blocker for spasm, urgent angiography if it persists.'},
      {label:'Post-op AF', set:{rhythm:'af', hr:128, vit:{hr:128, sbp:98, dbp:60, ci:2.2, co:4.2}, vis:{qa:1}}, note:'Common on day 2 to 3. Rate control (beta blocker, amiodarone), anticoagulate if over 48 h; cardiovert if unstable.'},
      {label:'Slow junctional rhythm: epicardial DDD pacing', set:{rhythm:'ddd', hr:90, vit:{hr:90, sbp:114, dbp:64, ci:2.7, co:5.1}}, note:'The external box paces the atrium then the ventricle through the epicardial wires: AV-sequential pacing keeps the atrial kick, which the stiff post-bypass heart depends on. Watch the wire tips on the RA and RV flash.'}]},
-// ---- added in the completeness audit (2026-12-02): asystole, toxic, anaphylaxis, flash oedema, myocarditis, Wenckebach, low K, free wall rupture, TCA
+// ---- added in the completeness audit (2026-12-02): asystole, toxic, anaphylaxis, flash edema, myocarditis, Wenckebach, low K, free wall rupture, TCA
 {id:'asystole', g:'Cardiac arrest', title:'Asystole', rhythm:'asys', hr:0, vit:V({hr:0, sbp:0, dbp:0, spo2:60, cvp:12, ci:0, svo2:25, rr:0}), lead:'II',
  vis:{qa:0}, view:'front',
  sum:'No electrical activity and no output. Usually the end stage of a prolonged arrest, hypoxia or severe metabolic disturbance; survival is low unless a reversible cause is found fast.',

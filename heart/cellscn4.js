@@ -879,7 +879,7 @@ S.push({id: 'lymenode', sim: 'heart', lv: 'Tissue', title: 'From the tick to the
     ['Suspicious Index in Lyme Carditis (SILC score), 2018', P('30350436')]],
   steps: [
     {t: 'A tick on his thigh, feeding', d: '<b>What you see:</b> a tick with its mouthparts held in the skin. The barbed shaft it drives in is not a needle; it is an anchor, and it sits there for days. Inside the tick, coiled spiral bacteria (<i>Borrelia burgdorferi</i>) leave the gut, travel to the salivary glands and go down into the skin with the saliva.<br><b>Why time matters:</b> the spirals have to wake up, change their coat and move through the tick before they can be passed on. The longer a tick feeds the greater the risk, and most infections follow more than a day of attachment. A short time is not a safe time: in animals it has happened faster, and the shortest time that can infect a person has never been pinned down.<br><b>What it looks like to him:</b> nothing. A feeding nymph is the size of a poppy seed and its saliva numbs the skin, which is why he never saw it.<br><b>In the skin:</b> the spirals do not swim in blood like most bacteria. They corkscrew through the thick gel between the collagen fibers of the skin, which is what they are built for.'},
-    {t: 'The ring on the skin', d: '<b>What you see:</b> the same patch of skin from above, days later. The spirals crawl outward from the bite in every direction. Where they arrive, white cells follow and the skin turns red; in the middle, where they have already gone, the skin calms down. A red ring spreads outward with a paler centre: <b>erythema migrans</b>.<br><b>How fast:</b> the edge moves a few centimeters a day, and the rash is often bigger than a hand before anyone notices. It is usually flat and barely itchy, which is why it is so easy to ignore.<br><b>What happened to his:</b> it faded on its own after a few weeks. The rash going away does not mean the infection has gone; it means the spirals have left the skin and are travelling.<br><b>The trap:</b> the blood test can still be negative while the rash is there. A typical ring in a place where the tick lives is enough on its own to treat.'},
+    {t: 'The ring on the skin', d: '<b>What you see:</b> the same patch of skin from above, days later. The spirals crawl outward from the bite in every direction. Where they arrive, white cells follow and the skin turns red; in the middle, where they have already gone, the skin calms down. A red ring spreads outward with a paler center: <b>erythema migrans</b>.<br><b>How fast:</b> the edge moves a few centimeters a day, and the rash is often bigger than a hand before anyone notices. It is usually flat and barely itchy, which is why it is so easy to ignore.<br><b>What happened to his:</b> it faded on its own after a few weeks. The rash going away does not mean the infection has gone; it means the spirals have left the skin and are travelling.<br><b>The trap:</b> the blood test can still be negative while the rash is there. A typical ring in a place where the tick lives is enough on its own to treat.'},
     {t: 'Out of a small vessel, beside the node', d: '<b>What you see:</b> a small vessel cut open lengthwise. A few spirals travel in the blood, but they do not float along: they catch on the inner wall with sticky surface proteins, let go, catch again, and so drag themselves slowly along against the flow.<br><b>Getting out:</b> where one finds a join between two lining cells it pushes its head in and screws its way through the wall into the tissue outside, which takes it only a minute or two. Very few spirals are ever in the blood at one time; it is this slow crawling and crossing that gets them everywhere.<br><b>Where they settle:</b> in the tissue they hold on to collagen fibers, exactly as they did in the skin, and move along them. Collagen is thick around the heart valves and through the little triangle of tissue that holds the AV node, which is one reason the node is hit so often.<br><b>What the EKG shows at this moment:</b> nothing at all. The spirals are there for days before anything changes.'},
     {t: 'The node pushed apart', d: '<b>What you see:</b> the AV node itself. Its small pale cells normally lie woven together so that a wave can hand itself on from cell to cell. Here white cells (lymphocytes and plasma cells) have pushed in between them and fluid has widened every gap.<br><b>The important part:</b> the node cells are not dead. Nothing is burnt, nothing is scarred. The wave simply has further to jump and arrives late, and sometimes does not arrive at all.<br><b>His numbers:</b> P waves 69 a minute; the wait stretches 0.32, then 0.38, then 0.42 s, and then one wave is lost altogether. His pulse is 52 and the beats stay narrow, because the block is in the node and the wiring below it is healthy.<br><b>The frightening part:</b> for half an hour on the monitor nothing got through at all, and then it went back to a long wait. Lyme block changes level by the hour, which is why he is watched on telemetry and not sent home.<br><b>Why no pacemaker:</b> a box and a lead would be permanent; this block is not. Block at the node also answers to atropine, and a temporary wire covers the worst hours.'},
     {t: 'Ceftriaxone, and the node opens again', d: '<b>What you see:</b> the antibiotic arrives in the same small vessel and spreads into the tissue. Ceftriaxone blocks the tool the spiral uses to stitch its own wall together, so the wall fails as the bacterium grows and the spiral falls apart. White cells stop being called in, the fluid drains away and the gaps between the node cells close.<br><b>What the strip does:</b> the wait shortens day by day until every P wave has its beat again: <b>72 a minute, 118/70</b>. Most people are back to normal conduction within a week, and high-grade block usually settles within days.<br><b>How long and with what:</b> IV ceftriaxone while the block is high-grade or the PR is over 0.30 s, then tablets (doxycycline) to finish two to three weeks in all.<br><b>The one that matters:</b> a young person with new heart block and no other reason is the picture of Lyme carditis. The SILC score, with the COSTAR mnemonic (constitutional symptoms, outdoor activity, sex male, tick bite, age under 50, rash), is the reminder to test before anyone implants a pacemaker they will never need.'}],
@@ -4755,7 +4755,7 @@ S.push({id: 'septumhole', sim: 'heart', lv: 'Organ', title: 'The wall between th
   steps: [{t: 'The wall on day five', d: '<b>What you see:</b> a cut through the wall between the two lower chambers, near the tip. The muscle there died five days ago and is being cleared away: white cells are carrying the dead fibers off piece by piece, and only a few thin threads of new scar have been laid down so far.<br><b>Why day five:</b> the dead muscle is gone before the scar is strong. Days three to five are when the wall is at its weakest, and that is when it tears.<br><b>What is pushing on it:</b> <b>84 mmHg</b> on the left side against <b>48</b> on the right. That difference is across a wall that is now crumbs and a few threads.<br><b>Why her:</b> this was her first infarct, so she had no older vessels grown around the blockage to keep the edges alive, and it was opened too late. She came in on day two thinking it was the flu.'},
     {t: 'It tears', d: '<b>What you see:</b> a ragged opening about <b>1.3 cm</b> across near the tip, with torn edges rather than a clean hole. With each beat a jet of blood crosses from the left side into the right.<br><b>What she felt:</b> she was suddenly breathless and grey five days in. Her heart is running at <b>118 a minute</b> and her blood pressure is <b>84/54</b>.<br><b>What you feel on her chest:</b> a new harsh sound through the whole of the beat at the lower left edge of the breastbone, with a buzz under the fingers. The buzz is this jet.<br><b>What the jet does not do:</b> none of the blood that crosses reaches her body. It has already been through the lungs once, and it is about to go again.'},
     {t: 'The short way around', d: '<b>What you see:</b> the circuit she is now running. Blood leaves the left lower chamber, but part of it turns through the hole into the right lower chamber, goes out to the lungs, comes back to the left upper chamber, and starts again. The same blood keeps going round the lungs without ever reaching her.<br><b>The two numbers:</b> about <b>3.4 L a minute</b> is all that goes out to her body, while about <b>8.0 L a minute</b> is going through her lungs. Nearly two and a half times as much.<br><b>What that feels like:</b> the lungs are being flooded, so she is breathless with crackles, and the right side is overfilled, so her neck veins stand up and her liver is swollen and tender.<br><b>The trap in the numbers:</b> the cardiac output measured through a lung artery catheter is measuring the lung circuit, not her body. It reads high while she is in shock.'},
-    {t: 'Follow the oxygen', d: '<b>What you see:</b> a catheter threaded from a vein through the right side of the heart, taking a blood sample at each stop, and one sample from an artery.<br><b>The samples:</b> right upper chamber <b>52%</b> full of oxygen, which is what a body in shock sends back. Lung artery <b>81%</b>, far higher than it should be. Artery <b>92%</b>.<br><b>What the jump means:</b> between those two stops, something has added oxygen-rich blood to the right side. That is the hole. The step up in oxygen between the right upper chamber and the lung artery is the measurement that proves it, and the colour change behind the wall is what you are watching.<br><b>Turning it into a ratio:</b> (92 − 52) divided by (98 − 81) gives about <b>2.4</b>: for every liter reaching her body, two and a half liters go round her lungs.'},
+    {t: 'Follow the oxygen', d: '<b>What you see:</b> a catheter threaded from a vein through the right side of the heart, taking a blood sample at each stop, and one sample from an artery.<br><b>The samples:</b> right upper chamber <b>52%</b> full of oxygen, which is what a body in shock sends back. Lung artery <b>81%</b>, far higher than it should be. Artery <b>92%</b>.<br><b>What the jump means:</b> between those two stops, something has added oxygen-rich blood to the right side. That is the hole. The step up in oxygen between the right upper chamber and the lung artery is the measurement that proves it, and the color change behind the wall is what you are watching.<br><b>Turning it into a ratio:</b> (92 − 52) divided by (98 − 81) gives about <b>2.4</b>: for every liter reaching her body, two and a half liters go round her lungs.'},
     {t: 'A balloon in the aorta', d: '<b>What you see:</b> a long balloon sitting in the aorta below the arch. It fills as soon as the valve shuts, which pushes blood back up into the heart\'s own arteries, and it empties <b>just before</b> the next beat.<br><b>Why emptying matters most here:</b> that sudden emptying leaves a space for the next beat to go into. The left side meets less resistance on the way out, so more of each beat goes forward into the aorta and less of it crosses through the hole. The jet gets smaller without anything touching the hole itself.<br><b>Where she is on it:</b> <b>110 a minute</b>, <b>88/46</b>, with an index of 2.2. Better, but this is a bridge and not a repair.<br><b>What it cannot do:</b> it cannot close the hole, and the hole is what is killing her. It buys the hours needed to get her to an operating room.'},
     {t: 'The patch', d: '<b>What you see:</b> the repair, done from the left side. The surgeon opens the left lower chamber through the dead area, lays a large patch <b>over</b> the hole and the dead muscle around it, and sews the edge of the patch into healthy muscle well beyond the dead edge.<br><b>Why so large, and why on the left:</b> dead muscle will not hold stitches, and stitches placed in it tear out in the days after. Putting the patch on the high-pressure side means each beat presses it against the wall instead of pulling at the stitches. A patch sewn to the crumbling edge is how a repair comes apart.<br><b>Afterward:</b> <b>96 a minute</b>, <b>106/64</b>, and the pressure in her lung artery down from 48/22 to <b>32/14</b> now that the extra flow is gone.<br><b>What it does not undo:</b> the front wall and the tip are still dead, so her pumping strength stays low and she goes home on heart failure treatment.'}],
   draw(G) { const c = G.ctx, T = G.TAU, D = this.D = this.D || {step: -1, at: 0};
@@ -10032,7 +10032,7 @@ S.push({id: 'emptypump', sim: 'heart', lv: 'Organ', title: 'The empty pump: a da
     {t: 'The circle he is in', d: '<b>What you see:</b> the loop that makes this illness kill. Less blood leaves the pump, so the pressure in the aorta falls. The arteries of the heart are filled <b>between</b> beats, by that very pressure, so the muscle that is still alive gets less. It weakens, so even less leaves the pump.<br><b>Why it matters:</b> every hour in the loop costs muscle that was still alive at the start of the hour.<br><b>What to do:</b> hold the pressure up and take the load off the ventricle, and open the artery.'},
     {t: 'Two sides of the same problem', d: '<b>What you see:</b> on one side, blood waiting in front of the left heart: the pressure behind it is <b>28 mmHg</b>, and above about 18 the water is pushed out of the capillaries into the air sacs. That is why he is breathless and his oxygen is 89%.<br><b>On the other side:</b> skin, kidneys and liver are pale because their vessels have closed down to hold his pressure up. Cold and wet, in one patient.<br><b>What to do:</b> the wet side needs the ventricle unloaded, not more fluid. Fluid here makes the lungs worse and the output no better.'},
     {t: 'A pump inside the ventricle', d: '<b>What you see:</b> a catheter pump sitting across the aortic valve. Its inlet is in the ventricle and its outlet above the valve, so it draws blood out of the chamber and pushes it into the aorta continuously.<br><b>What changes:</b> the chamber is smaller between beats, the pressure behind it falls from 28 to <b>16</b>, and the pressure in his arteries rises to <b>94/70</b> with an output of <b>4.5 L/min</b>. With the chamber smaller, the muscle needs less oxygen.<br><b>What to do:</b> watch the leg it went in through, the blood count for hemolysis, and keep the pressure up while the artery is opened.'},
-    {t: 'The artery is opened', d: '<b>What you see:</b> a stent in the left front artery. Blood runs past the old clot again. The centre of the dead area stays pale and will stay pale, but the rim around it, which was alive and starving, starts to move again over the following days.<br><b>Where he is now:</b> pulse <b>104</b>, pressure <b>98/66</b>, output <b>4.3 L/min</b>, mixed venous oxygen back to 62%.<br><b>What to do:</b> the pump is weaned as the muscle recovers. What he keeps is decided by how much of that rim wakes up.'},
+    {t: 'The artery is opened', d: '<b>What you see:</b> a stent in the left front artery. Blood runs past the old clot again. The center of the dead area stays pale and will stay pale, but the rim around it, which was alive and starving, starts to move again over the following days.<br><b>Where he is now:</b> pulse <b>104</b>, pressure <b>98/66</b>, output <b>4.3 L/min</b>, mixed venous oxygen back to 62%.<br><b>What to do:</b> the pump is weaned as the muscle recovers. What he keeps is decided by how much of that rim wakes up.'},
   ],
   draw(G) { const c = G.ctx, T = G.TAU, D = this.D = this.D || {step: -1, at: 0};
     if (D.step !== G.step) { D.step = G.step; D.at = G.t; }
@@ -13224,12 +13224,12 @@ S.push({id: 'emptyfist', sim: 'heart', lv: 'Organ', title: 'The empty fist: a bl
     ['Drain the blocked bile duct: the Tokyo Guidelines 2018 bundles', P('29090868')],
   ],
   steps: [{t: 'Years of pressure', d: '<b>What you see:</b> her heart before any of this began. Twenty-five years of high blood pressure have made the walls evenly thick, and at the base, just under the aortic valve, the <b>septum</b> bulges into the way out. The room inside is small for her size. She has never had a symptom from it.<br><b>Why it matters:</b> this is the ground the whole thing is built on, and it is common in women in their seventies. The bulge does nothing at all until something makes the ventricle small and fierce.<br><b>Numbers:</b> the septum at the base is thicker than the rest of the wall; the chamber holds less than it should.'},
-    {t: 'Slack and leaking', d: '<b>What you see:</b> what sepsis does to her blood vessels. A blocked, infected bile duct has filled her blood with the signals of infection. The small arteries let go and open wide, the capillaries leak fluid out into the tissues, and the veins, which normally hold most of the blood and hand it back, go slack and keep it.<br><b>Why it matters:</b> her pressure is low for three separate reasons at once, and only one of them is the heart. Filling the veins is what the first litre of fluid is for.<br><b>Numbers:</b> on arrival 72/44, pulse 132, central venous pressure 4 mmHg.'},
+    {t: 'Slack and leaking', d: '<b>What you see:</b> what sepsis does to her blood vessels. A blocked, infected bile duct has filled her blood with the signals of infection. The small arteries let go and open wide, the capillaries leak fluid out into the tissues, and the veins, which normally hold most of the blood and hand it back, go slack and keep it.<br><b>Why it matters:</b> her pressure is low for three separate reasons at once, and only one of them is the heart. Filling the veins is what the first liter of fluid is for.<br><b>Numbers:</b> on arrival 72/44, pulse 132, central venous pressure 4 mmHg.'},
     {t: 'An almost empty fist', d: '<b>What you see:</b> the ventricle with little coming back into it. It fills badly, so at the end of each squeeze the walls come close to touching. The thick septum and the front <b>mitral leaflet</b>, which sit on opposite sides of the way out, are now only a few millimetres apart.<br><b>Why it matters:</b> an empty ventricle is the setting for everything that follows. The same heart, filled, has no blockage at all.<br><b>Numbers:</b> wedge pressure 17 mmHg but the ventricle still small; 21 mL leaves with each beat.'},
     {t: 'One step up on the epinephrine', d: '<b>What you see:</b> the drug reaching the <b>beta-1</b> receptors on the muscle cells. Calcium floods in, the walls squeeze harder and faster, and the chamber empties further and sooner. Everything the drug does is exactly what it is supposed to do.<br><b>Why it matters:</b> in almost every other shock this helps. Here it is the last thing the heart needs, and the team watching the monitor sees the pressure go the wrong way each time the rate goes up.<br><b>Numbers:</b> the rate climbs to 132 and the pressure falls.'},
     {t: 'The gate swings shut', d: '<b>What you see:</b> the middle of a beat. Blood leaves fast through the narrow gap, and that stream catches the front mitral leaflet and <b>pushes</b> it across against the septum. The way out is blocked from the middle of the beat onwards, and because the leaflet has left its partner, blood also goes backwards into the collecting chamber.<br><b>Why it matters:</b> the old teaching was that the fast stream sucks the leaflet in. It does not: the movement starts at a low speed, too low for suction, and what moves the leaflet is the push of the stream on its wide surface.<br><b>Numbers:</b> gap 84 mmHg, pulse 132, 72/44, 21 mL a beat, output 2.8 L/min, CVP 4, wedge 17.'},
     {t: 'A dagger, not a dome', d: '<b>What you see:</b> the Doppler trace from the way out, beside the trace of a genuinely narrow aortic valve. Hers peaks <b>late</b> and comes to a point, like a dagger, because the blockage is not there at the start of the beat and builds as the chamber empties. A narrow valve gives a round dome: the obstruction is fixed and there from the first moment.<br><b>Why it matters:</b> one look at the shape of the trace tells you whether to give fluid and slow the heart, or to do the opposite.<br><b>Numbers:</b> the peak is in the last third of the beat.'},
-    {t: 'Epinephrine off, a litre in', d: '<b>What you see:</b> the drug stopped and 1,000 mL of fluid running in. The ventricle fills, the walls move apart, and the gap between the septum and the leaflet widens. The leaflet is still caught at the end of each beat, but much less.<br><b>Why it matters:</b> this is the first move and it costs nothing. A ventricle that is given something to hold stops squeezing itself shut.<br><b>Numbers:</b> pulse 114, 90/54, 33 mL a beat, output 3.8 L/min, gap down to 40 mmHg.'},
+    {t: 'Epinephrine off, a liter in', d: '<b>What you see:</b> the drug stopped and 1,000 mL of fluid running in. The ventricle fills, the walls move apart, and the gap between the septum and the leaflet widens. The leaflet is still caught at the end of each beat, but much less.<br><b>Why it matters:</b> this is the first move and it costs nothing. A ventricle that is given something to hold stops squeezing itself shut.<br><b>Numbers:</b> pulse 114, 90/54, 33 mL a beat, output 3.8 L/min, gap down to 40 mmHg.'},
     {t: 'Tighter arteries, no push on the heart', d: '<b>What you see:</b> <b>vasopressin</b> working on V1 receptors and <b>phenylephrine</b> on alpha-1, both on the vessel wall and neither on the heart muscle. The arteries tighten, so the pressure in the aorta rises, and that higher pressure on the far side of the way out holds it open from the outside.<br><b>Why it matters:</b> norepinephrine remains the first drug for septic shock in general. Here, where the heart is already squeezing too hard, a pressor that adds nothing to the squeeze is the right tool.<br><b>Numbers:</b> pulse 102, 108/66, 42 mL a beat, gap about 30 mmHg.'},
     {t: 'Slower, and gentler', d: '<b>What you see:</b> a small dose of <b>esmolol</b> once she is filled. Each beat takes longer, so the ventricle has more time to fill, and each squeeze is gentler, so the stream that catches the leaflet is weaker. The leaflet stays with its partner and the way out is clear.<br><b>Why it matters:</b> a beta blocker in septic shock sounds wrong, which is why the echo has to be repeated after every change. It is given only once the ventricle is full, and it is short-acting, so it can be stopped within minutes.<br><b>Numbers:</b> pulse 84, 116/66, 56 mL a beat, output 4.7 L/min, gap about 10 mmHg.'},
     {t: 'And the cause, at last', d: '<b>What you see:</b> where all of it started. An endoscope is passed to the opening of the bile duct, a stent is placed through the blockage, and the infected bile under pressure drains away. Over the next day the signals of infection fall and her own arteries tighten again, so the pressors come down.<br><b>Why it matters:</b> none of the heart treatment fixes anything. The source has to be drained, and in a blocked infected bile duct that is urgent, within hours, not the next morning.<br><b>Numbers:</b> antibiotics and drainage together; the pressure she needs from drugs falls as the drainage works.'},
@@ -13523,7 +13523,7 @@ S.push({id: 'emptyfist', sim: 'heart', lv: 'Organ', title: 'The empty fist: a bl
       panel(PX, sh(446, 252), PW, [[sh('Dagger: give fluid, slow the heart', 'Dagger: fill and slow'), am],
         [sh('Dome: a valve to open, never fluid alone', 'Dome: open the valve'), bl],
         [sh('The height of the peak tells you neither', 'Height tells you neither'), wt]], sh('The shape decides the treatment', 'Shape decides'), wt);
-    } else if (n === 6) {                                                 // epinephrine off, a litre in
+    } else if (n === 6) {                                                 // epinephrine off, a liter in
       const H = lax(374, 338, 1.45, {ef: .76, fill: .82, sam: .4, sept: 24, free: 13});
       vial(sh(66, 86), sh(180, 500), .9, 'epinephrine', am, 1);
       const bx = sh(66, 520), by = sh(372, 500);                          // a litre of fluid
@@ -13569,7 +13569,7 @@ S.push({id: 'emptyfist', sim: 'heart', lv: 'Organ', title: 'The empty fist: a bl
       [sh('Sinus 76, big voltage with strain', 'Sinus 76, big voltage'), sh('Sinus tachycardia at 132', '132 a minute'),
         sh('Sinus tachycardia at 132', '132 a minute'), sh('132 on epinephrine', '132 on the drug'),
         sh('132, and the pressure falls', '132, pressure falls'), sh('Still 132 while the Doppler runs', 'Still 132'),
-        sh('114 after a litre', '114 after fluid'), sh('102 on vasopressin', '102 now'),
+        sh('114 after a liter', '114 after fluid'), sh('102 on vasopressin', '102 now'),
         sh('Sinus 84 on esmolol', 'Sinus 84'), sh('Sinus 84, the duct drained', 'Sinus 84, drained')][n]);
     const R = [[['Blood pressure at home 148/84', wt], ['Pulse 76', wt], ['Wall 14 mm, septum 17 mm', am], ['Ejection fraction 65%', g1], ['No symptoms from it', bl]],
       [['72/44, MAP 53 mmHg', rd], ['Pulse 132', rd], ['CVP 4 mmHg', am], ['Lactate 4.8 mmol/L', rd], ['Warm hands, low pressure', bl]],
@@ -14397,7 +14397,7 @@ S.push({id: 'virusheart', sim: 'heart', lv: 'Cell', title: 'The virus heart: ten
   steps: [{t: 'Day one: an ordinary stomach bug', d: '<b>What you see:</b> the lining of his bowel. <b>Coxsackievirus B</b> is swallowed, survives the stomach, and multiplies in the cells of the gut wall. For two days he has cramps and loose stools, the illness everybody has had. Then the virus crosses into the blood.<br><b>Why it matters:</b> nothing about the first days points at the heart, which is why the story is almost always a minor illness a week or two before.<br><b>Numbers:</b> a swimmer of 19, fit, on no medicines.'},
     {t: 'The door it uses', d: '<b>What you see:</b> where two heart muscle cells are joined end to end. That joint holds a protein the virus uses as its door, the <b>coxsackie-adenovirus receptor</b>. The particle docks there, the cell takes it in, and a strand of viral RNA is released inside.<br><b>Why it matters:</b> the door is not there for the virus. It is part of the joint that holds one cell to the next and carries the beat across, which is why this virus ends up in the heart and not somewhere harmless.<br><b>Numbers:</b> one strand of RNA is enough to start.'},
     {t: 'The copy factory, and the scissors', d: '<b>What you see:</b> the cell\'s own machinery reading the viral RNA and printing virus parts. One of the first pieces made is a pair of scissors, <b>protease 2A</b>. It cuts the cell\'s own <b>dystrophin</b>, the rope that ties the inside of the cell to its outer wall. Without it the wall tears under the strain of each beat, and <b>troponin</b> leaks out.<br><b>Why it matters:</b> this is why the blood test looks like a heart attack with clean arteries. The troponin is real; the blockage is not there.<br><b>Numbers:</b> troponin high and climbing, arteries clean on the angiogram.'},
-    {t: 'Days seven to ten: the immune system arrives', d: '<b>What you see:</b> lymphocytes and macrophages pushing in between the muscle fibers. They are here to clear the virus, and they do. On the way they kill infected cells and some of their neighbours, and that is the part that takes the pump down.<br><b>Why it matters:</b> by the time he is ill enough for hospital, most of the damage is being done by his own defence rather than by the virus. It is also why the heart usually recovers once they leave.<br><b>Numbers:</b> this is the picture a biopsy would show.'},
+    {t: 'Days seven to ten: the immune system arrives', d: '<b>What you see:</b> lymphocytes and macrophages pushing in between the muscle fibers. They are here to clear the virus, and they do. On the way they kill infected cells and some of their neighbors, and that is the part that takes the pump down.<br><b>Why it matters:</b> by the time he is ill enough for hospital, most of the damage is being done by his own defense rather than by the virus. It is also why the heart usually recovers once they leave.<br><b>Numbers:</b> this is the picture a biopsy would show.'},
     {t: 'A wall full of water', d: '<b>What you see:</b> a cut through his heart wall beside a healthy one. His is thick, but not with muscle: it is swollen with fluid between the fibers, soft and heavy, and the room inside has not had time to stretch.<br><b>Why it matters:</b> the combination is the giveaway. A heart that has been failing for months is wide and thin; this one is thick and soft with a chamber that is nearly normal in size, which says days, not months.<br><b>Numbers:</b> on MRI the swelling and the damage sit in the outer layer of the wall, not in the area one artery feeds.'},
     {t: 'What the pump can still do', d: '<b>What you see:</b> his left ventricle on arrival. The walls barely move, the pressure behind them is high, and very little leaves with each beat.<br><b>Why it matters:</b> he walked into the emergency department. A young heart can hold its blood pressure up almost to the end, and that is what hides how bad this is.<br><b>Numbers:</b> pulse 128, 80/56, CVP 14, wedge 24, ejection fraction 18%, 25 mL a beat from a chamber of 137 mL.'},
     {t: 'Why his blood pressure lied', d: '<b>What you see:</b> the trace of the afternoon. His arteries clamp down hard, and the pressure holds, and holds, and then falls off a cliff. Meanwhile the lactate climbs and the liver swells, because the flow behind the good-looking number was never enough.<br><b>Why it matters:</b> in a 19-year-old the usual warning, a falling blood pressure, comes last. The early signs are the lactate, the cold legs and the tender liver.<br><b>Numbers:</b> lactate 5.8 mmol/L, liver edge 3 cm below the ribs.'},
@@ -14773,9 +14773,9 @@ S.push({id: 'virusheart', sim: 'heart', lv: 'Cell', title: 'The virus heart: ten
         [sh('Troponin up, and the arteries are clean', 'Troponin up, arteries clean'), am]], sh('A heart attack that is not one', 'Troponin, no blockage'), rd);
     } else if (n === 3) {                                                 // the immune system arrives
       infil(26, sh(150, 134), 560, sh(380, 410), {});
-      LB(300, sh(180, 160), sh('Infected cells and their neighbours die', 'Neighbours die too'), 440, 96, {fs: 14, col: rd});
+      LB(300, sh(180, 160), sh('Infected cells and their neighbors die', 'Neighbors die too'), 440, 96, {fs: 14, col: rd});
       panel(PX, PY, PW, [[sh('They come to clear the virus, and they do', 'They do clear the virus'), g1],
-        [sh('Most of the damage now is his own defence', 'The damage is his defence'), rd],
+        [sh('Most of the damage now is his own defense', 'The damage is his defense'), rd],
         [sh('Which is why it usually recovers', 'Why it usually recovers'), g1]], sh('Days seven to ten', 'Days 7 to 10'), vi);
     } else if (n === 4) {                                                 // a wall full of water
       wallx(30, sh(150, 140), 262, sh(260, 240), {}, sh('a healthy wall', 'healthy'));
@@ -14848,13 +14848,513 @@ S.push({id: 'virusheart', sim: 'heart', lv: 'Cell', title: 'The virus heart: ten
     const R = [[['Coxsackievirus B, swallowed', VIR], ['Two days of cramps', wt], ['Then into the blood', am], ['A swimmer of 19, on no medicines', wt], ['Nothing points at the heart yet', wt]],
       [['It docks at the joint between cells', bl], ['Coxsackie-adenovirus receptor', bl], ['One strand of RNA is enough', am], ['The joint carries the beat across', wt], ['Not a door meant for a virus', wt]],
       [['The cell prints virus parts', vi], ['Protease 2A cuts dystrophin', '#ff9ec4'], ['The cell wall tears each beat', rd], ['Troponin high and climbing', rd], ['Arteries clean on the angiogram', wt]],
-      [['Lymphocytes and macrophages in', vi], ['They do clear the virus', g1], ['Infected cells and neighbours die', rd], ['This is what a biopsy shows', wt], ['And why it usually recovers', g1]],
+      [['Lymphocytes and macrophages in', vi], ['They do clear the virus', g1], ['Infected cells and neighbors die', rd], ['This is what a biopsy shows', wt], ['And why it usually recovers', g1]],
       [['His wall 16 mm, soft', am], ['Healthy 9 mm', g1], ['Swollen with fluid, not muscle', am], ['Chamber 137 mL, not wide', wt], ['Swelling in the outer layer on MRI', wt]],
       [['Pulse 128, 80/56', rd], ['Ejection fraction 18%', rd], ['25 mL a beat, chamber 137 mL', rd], ['CVP 14, wedge 24', am], ['He walked in on his own', wt]],
       [['Lactate 5.8 mmol/L', rd], ['Liver 3 cm below the ribs', rd], ['Cold legs, slow refill', bl], ['Pressure holds, then falls', rd], ['The young hold it up the longest', wt]],
       [['Pump flow 4.8 L/min', g1], ['Pulse 104, 96/62', g1], ['Wedge 24 down to 16', g1], ['The chamber empties, the wall rests', g1], ['It treats no virus', wt]],
       [['The lymphocytes have gone', g1], ['The fluid has drained', g1], ['Wall 16 mm down to 11 mm', g1], ['A streak of scar, outer layer', SCAR], ['Scanned again before he swims', wt]],
       [['Sinus 76, 112/68', g1], ['Ejection fraction 55%', g1], ['78 mL a beat, chamber 142 mL', g1], ['CVP 5, wedge 10', g1], ['No competitive sport 3 to 6 months', am]]][n];
+    G.readout(620, 262, 356, G.clean ? R.slice(0, 3) : R, 15);
+  }
+});
+
+
+S.push({id: 'drownedfilter', sim: 'heart', lv: 'Organ', title: 'The drowned filter: why her creatinine rose while she was still full of water',
+  zin: 'myo-ap', zout: 'organ',
+  kw: /cardiorenal|congestion|venous pressure|CVP|furosemide|diuretic resistance|urine sodium|chlorothiazide|metolazone|VExUS/i,
+  src: [['Venous congestion, not a low output, is what tracks with the failing kidney (JACC 2009)', P('19215833')],
+    ['The DOSE trial: the size of the dose is what matters (NEJM 2011)', P('21366472')],
+    ['CLOROTIC: a thiazide added to the loop diuretic (JACC Heart Failure 2024)', P('38934966')],
+    ['Urine sodium after a measured dose is the early test of the answer (EJHF 2026)', P('42836704')],
+  ],
+  steps: [
+    {t: 'The pressure that backs up', d: '<b>What you see:</b> her circulation from the side. The left ventricle is weak, so blood waits behind it: in the lungs, in the right heart, and then in the great vein that drains the lower half of the body. Her central venous pressure is 21 mmHg and the vein itself is 2.7 cm wide and does not narrow when she breathes in.<br><b>Why it matters:</b> the kidney has no way out except that vein. Everything in this case follows from the pressure in it.<br><b>Numbers:</b> CVP 21 mmHg, inferior vena cava 2.7 cm without collapse, pulsing flow in the kidney veins.'},
+    {t: 'A kidney in a tight bag', d: '<b>What you see:</b> her right kidney cut in half. The veins inside it are fat and dark, the tissue is swollen, and the small tubes running through it are squashed flat. The kidney is wrapped in a tough capsule that will not stretch, so swelling has nowhere to go but inwards.<br><b>Why it matters:</b> this is a drowned kidney, not a dry one. On the ward round it is easy to read a rising creatinine as "too much diuretic" and stop the drug, which makes this picture worse.<br><b>Numbers:</b> creatinine 2.4 mg/dL, up from 1.3 at home. BUN 68 mg/dL. Sodium 129 mEq/L.'},
+    {t: 'What is left to push blood through', d: '<b>What you see:</b> one filter of hers beside a healthy one. Blood is pushed in at the mean arterial pressure and has to come back out through the vein. What drives flow through the kidney is the difference between the two.<br><b>Why it matters:</b> her blood pressure is not dramatic, 102/64, a mean of 77. But the vein she has to push into sits at 21, so only 56 mmHg is left. A healthy filter works on about 86. She has lost a third of her driving pressure without her blood pressure ever looking alarming.<br><b>Numbers:</b> hers 77 − 21 = 56 mmHg. Healthy 90 − 4 = 86 mmHg.'},
+    {t: 'The kidney decides she is dry', d: '<b>What you see:</b> the sensing cells where the tubule brushes past its own artery. They taste very little sodium going by, so the granular cells beside them release renin, and the chain of angiotensin II and aldosterone follows.<br><b>Why it matters:</b> her kidney is drowning and still acts as though she were bleeding. It holds salt and water back, tightens the vessels, and the congestion deepens. The spot urine sodium of 28 mEq/L is that decision written down.<br><b>Numbers:</b> urine sodium 28 mEq/L two hours after a dose. The goal is above 50 to 70.'},
+    {t: 'The tablet that never arrives', d: '<b>What you see:</b> the wall of her bowel, swollen with the same water as the rest of her. A furosemide tablet is breaking up in the gut, but the wall it has to cross is thick and waterlogged, and only part of the drug gets into the blood.<br><b>Why it matters:</b> furosemide taken by mouth is unreliable in exactly the patient who needs it most. Three days of 40 mg twice a day have changed her weight by nothing at all.<br><b>Numbers:</b> absorption of oral furosemide falls and slows when the gut wall is congested; the first dose in hospital should go into a vein.'},
+    {t: 'How the drug gets into the urine', d: '<b>What you see:</b> a cell of the first part of the tubule. Furosemide travels in the blood stuck to albumin, so it is not filtered: it has to be carried across this cell and dropped into the urine by a pump on the blood side. Waste acids that build up in kidney failure use the very same pump and get in the way.<br><b>Why it matters:</b> the drug only works from inside the urine. If not enough of it is carried across, nothing happens at all, whatever the blood level says.<br><b>Numbers:</b> BUN 68 mg/dL. A low albumin and a high load of waste acids both cut how much drug reaches the urine.'},
+    {t: 'A dose that crosses the line', d: '<b>What you see:</b> the same tubule further along, in the thick part of the loop. The pump there pulls sodium, potassium and chloride out of the urine and back into the body. Furosemide plugs it, so the sodium stays in the urine and takes the water with it. Below a certain dose nothing at all comes out; above it, the response is steep.<br><b>Why it matters:</b> this is why half a dose is not half an answer. Her 160 mg into a vein crosses the line where 40 mg by mouth did not.<br><b>Numbers:</b> urine sodium 28 to 95 mEq/L, urine 180 mL/h, CVP 21 down to 15, BP 104/64.'},
+    {t: 'The door further down the tube', d: '<b>What you see:</b> the next stretch of tubule. After weeks of a loop diuretic the cells here have grown bigger and taken on more pumps, and they grab back much of the sodium the loop let go. Chlorothiazide closes that door.<br><b>Why it matters:</b> this is why a second drug is added rather than the first one pushed higher and higher. Two doors shut take out far more than one, and the potassium falls fast when they are.<br><b>Numbers:</b> CVP 15 down to 10, BP 106/66. Potassium and magnesium every 6 to 12 hours.'},
+    {t: 'The kidney comes back up for air', d: '<b>What you see:</b> the same cut through her kidney, days later. The veins inside it are thin again, the tubes are open, and the great vein now narrows when she breathes in. Twenty-four pounds of water have gone.<br><b>Why it matters:</b> nothing was done to the kidney itself. The pressure it had to push against came down, and the filter started working again.<br><b>Numbers:</b> CVP 10, BP 106/66, mean 79, so 79 − 10 = 69 mmHg of driving pressure, up from 56.'},
+    {t: 'The creatinine that rose and did not matter', d: '<b>What you see:</b> her creatinine drawn against her weight. It climbed while the water was coming off, peaked at 2.6, and then fell below where it started once she was dry.<br><b>Why it matters:</b> a creatinine that rises while a patient is getting drier and visibly better is the ordinary course, not a reason to stop. The danger sign is a creatinine that rises while the congestion stays.<br><b>Numbers:</b> creatinine 1.3 at home, 2.4 on admission, 2.6 at the worst, 1.6 at discharge; 24 lb of water gone.'},
+  ],
+  draw(G) { const c = G.ctx, T = G.TAU, D = this.D = this.D || {step: -1, at: 0};
+    if (D.step !== G.step) { D.step = G.step; D.at = G.t; }
+    const since = G.t - D.at, n = G.step, sh = (a, b) => G.narrow ? b : a,
+      cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lp = (a, b, u) => a + (b - a) * u,
+      hs = i => { const v = Math.sin(i * 127.1 + 11.7) * 43758.5; return v - Math.floor(v); },
+      ease = u => { const x = cl(u); return x * x * (3 - 2 * x); };
+    G.bg('#101418', '#040607');
+    const LB = (x, y, t, lx, ly, o = {}) => G.label(x, y, t, lx, ly, G.clean ? Object.assign({}, o, {fs: (o.fs || 15) * 1.32}) : o);
+    const wt = '#e8eef4', g1 = '#5fe08a', rd = '#ff7a6a', am = '#ffd9a0', bl = '#9fd8ff', vi = '#c9a1e8',
+      VN = '#3f6f9e', VND = '#2a4e73', AR = '#c0303a', KID = '#a8525a', URN = '#f0e0a8', CAP = '#efe6d2';
+    const panel = (x, y, w, lines, ttl, col) => { const h = 22 + lines.length * 22 + (ttl ? 16 : 0);
+      c.fillStyle = 'rgba(8,10,18,.92)'; c.beginPath(); c.roundRect(x, y, w, h, 10); c.fill(); G.taken(x, y, w, h);
+      c.strokeStyle = G.rgba(col, .5); c.lineWidth = 1.5; c.stroke();
+      if (ttl) G.text(x + 12, y + 22, ttl, {al: 'left', fs: 12, col: col, raw: 1});
+      lines.forEach(([s, cc], i) => G.text(x + 12, y + (ttl ? 48 : 26) + i * 22, s, {al: 'left', fs: 13, col: cc || wt, raw: 1})); };
+    const tagt = (px, py, t, col, al, fs) => { const f = fs || 12,
+      bw = t.length * f * (G.clean ? .76 : .56) + 14, bh = f * (G.clean ? 1.5 : 1.25) + 8,
+      bx = al === 'right' ? px - bw + 7 : al === 'left' ? px - 7 : px - bw / 2;
+      c.fillStyle = 'rgba(6,8,16,.9)'; c.beginPath(); c.roundRect(bx, py - bh + 6, bw, bh, 6); c.fill();
+      G.text(px, py, t, {al: al, fs: f, col: col, raw: 1}); };
+    const arw = (x1, y1, x2, y2, col, w = 3) => { const a = Math.atan2(y2 - y1, x2 - x1), h = 7 + w;
+      c.strokeStyle = col; c.lineWidth = w; c.lineCap = 'round'; c.beginPath(); c.moveTo(x1, y1);
+      c.lineTo(x2 - Math.cos(a) * h * .6, y2 - Math.sin(a) * h * .6); c.stroke();
+      c.fillStyle = col; c.beginPath(); c.moveTo(x2, y2);
+      c.lineTo(x2 - Math.cos(a - .42) * h, y2 - Math.sin(a - .42) * h);
+      c.lineTo(x2 - Math.cos(a + .42) * h, y2 - Math.sin(a + .42) * h); c.closePath(); c.fill(); };
+
+    // ---- the outline of a kidney, hilum to the left when f is 1 ----------------
+    const bean = (cx, cy, s, f) => { const F = v => cx + v * s * f, Y = v => cy + v * s;
+      c.beginPath(); c.moveTo(F(-12), Y(-62));
+      c.bezierCurveTo(F(30), Y(-66), F(72), Y(-38), F(72), Y(2));
+      c.bezierCurveTo(F(72), Y(44), F(34), Y(70), F(-6), Y(66));
+      c.bezierCurveTo(F(-40), Y(62), F(-58), Y(44), F(-56), Y(22));
+      c.bezierCurveTo(F(-54), Y(6), F(-26), Y(6), F(-26), Y(-8));
+      c.bezierCurveTo(F(-26), Y(-26), F(-52), Y(-28), F(-48), Y(-44));
+      c.bezierCurveTo(F(-44), Y(-58), F(-30), Y(-60), F(-12), Y(-62)); c.closePath(); };
+
+    // ---- the pressure that backs up, drawn down the body -----------------------
+    const torso = (x, y, s) => { const k = s;
+      c.fillStyle = 'rgba(40,48,62,.3)'; c.beginPath();                                // the trunk behind it all
+      c.moveTo(x - 120 * k, y - 196 * k);
+      c.bezierCurveTo(x - 142 * k, y - 110 * k, x - 126 * k, y + 50 * k, x - 112 * k, y + 170 * k);
+      c.quadraticCurveTo(x - 104 * k, y + 212 * k, x - 58 * k, y + 214 * k);
+      c.lineTo(x + 58 * k, y + 214 * k);
+      c.quadraticCurveTo(x + 104 * k, y + 212 * k, x + 112 * k, y + 170 * k);
+      c.bezierCurveTo(x + 126 * k, y + 50 * k, x + 142 * k, y - 110 * k, x + 120 * k, y - 196 * k);
+      c.closePath(); c.fill();
+      c.strokeStyle = 'rgba(180,200,220,.18)'; c.lineWidth = 2; c.stroke();
+      c.strokeStyle = 'rgba(200,220,240,.2)'; c.lineWidth = 3;                          // the diaphragm
+      c.beginPath(); c.moveTo(x - 104 * k, y - 84 * k);
+      c.quadraticCurveTo(x, y - 126 * k, x + 104 * k, y - 84 * k); c.stroke();
+      const wide = n === 8 ? 1 : 1.55, vw = 13 * k * wide;                              // the great vein
+      c.fillStyle = VND; c.beginPath();
+      c.roundRect(x + 22 * k - vw / 2, y - 120 * k, vw, 300 * k, 7); c.fill();
+      c.strokeStyle = 'rgba(150,190,230,.35)'; c.lineWidth = 1.6; c.stroke();
+      c.fillStyle = AR; c.beginPath();                                                  // the aorta beside it
+      c.roundRect(x - 20 * k, y - 120 * k, 10 * k, 292 * k, 5); c.fill();
+      for (let i = 0; i < 2; i++) { const side = i ? 1 : -1, kx = x + side * 74 * k, ky = y + 36 * k;
+        c.strokeStyle = VND; c.lineWidth = 8 * k * wide; c.lineCap = 'round';           // the kidney vein
+        c.beginPath(); c.moveTo(kx + (side > 0 ? -1 : 1) * 22 * k, ky - 2 * k);
+        c.quadraticCurveTo(x + side * 48 * k, ky - 10 * k, x + 22 * k, y + 6 * k); c.stroke();
+        c.strokeStyle = AR; c.lineWidth = 4 * k;                                        // and its artery
+        c.beginPath(); c.moveTo(kx + (side > 0 ? -1 : 1) * 20 * k, ky + 12 * k);
+        c.quadraticCurveTo(x + side * 42 * k, ky + 14 * k, x - 15 * k, y + 24 * k); c.stroke();
+        c.fillStyle = KID; bean(kx, ky, .56 * k, side > 0 ? -1 : 1); c.fill();
+        c.strokeStyle = CAP; c.lineWidth = 2; c.stroke(); }
+      c.fillStyle = '#8a3f3a'; c.beginPath();                                           // the liver over the vein
+      c.moveTo(x + 6 * k, y - 74 * k);
+      c.bezierCurveTo(x + 44 * k, y - 96 * k, x + 104 * k, y - 86 * k, x + 110 * k, y - 50 * k);
+      c.bezierCurveTo(x + 116 * k, y - 16 * k, x + 70 * k, y + 8 * k, x + 20 * k, y - 6 * k);
+      c.bezierCurveTo(x - 2 * k, y - 14 * k, x - 4 * k, y - 54 * k, x + 6 * k, y - 74 * k);
+      c.closePath(); c.fill();
+      c.strokeStyle = 'rgba(36,14,12,.8)'; c.lineWidth = 2; c.stroke();
+      const hx = x - 20 * k, hy = y - 148 * k, beat = .5 + .5 * Math.sin(G.t * 3.1);    // the weak heart
+      c.fillStyle = '#9d2f38'; c.beginPath();
+      c.moveTo(hx - 48 * k, hy - 30 * k);
+      c.bezierCurveTo(hx + 10 * k, hy - 56 * k, hx + 56 * k, hy - 22 * k, hx + 46 * k, hy + 18 * k);
+      c.bezierCurveTo(hx + 34 * k, hy + 56 * k, hx - 12 * k, hy + 66 * k, hx - 32 * k, hy + 32 * k);
+      c.bezierCurveTo(hx - 54 * k, hy, hx - 62 * k, hy - 18 * k, hx - 48 * k, hy - 30 * k);
+      c.closePath(); c.fill();
+      c.strokeStyle = 'rgba(255,190,180,.45)'; c.lineWidth = 2.2; c.stroke();
+      c.fillStyle = '#5a141c'; c.beginPath();                                           // a cavity that hardly changes
+      c.ellipse(hx + 4 * k, hy + 6 * k, (25 - 2 * beat) * k, (30 - 2 * beat) * k, .2, 0, T); c.fill();
+      c.strokeStyle = 'rgba(255,190,180,.3)'; c.lineWidth = 1.6; c.stroke();
+      c.fillStyle = '#7a2730'; c.beginPath();                                           // the right heart, waiting
+      c.ellipse(hx + 34 * k, hy + 4 * k, 17 * k, 26 * k, .25, 0, T); c.fill();
+      G.text(x + 86 * k, y - 48 * k, sh('liver', 'liver'), {al: 'center', fs: 11, col: '#ffc0b4', raw: 1});
+      G.text(x - 74 * k, y + 62 * k, sh('kidney', 'kidney'), {al: 'center', fs: 11, col: '#ffd6da', raw: 1});
+      for (let i = 0; i < 8; i++) { const u = ((G.t * (n === 8 ? .18 : .07) + i / 8) % 1);  // blood waiting in the vein
+        c.fillStyle = G.rgba('#7fb4e0', .85);
+        c.beginPath(); c.arc(x + 22 * k + (hs(i) - .5) * vw * .4, y + 172 * k - u * 284 * k, 4.4 * k, 0, T); c.fill(); }
+      return {vx: x + 22 * k, kl: [x - 74 * k, y + 36 * k], kr: [x + 74 * k, y + 36 * k], hx: hx, hy: hy,
+        liver: [x + 62 * k, y - 46 * k]}; };
+
+    // ---- her kidney, cut in half -----------------------------------------------
+    const kidcut = (x, y, s, o) => { const k = s, cong = !o.open,
+      sw = cong ? 1 : 1 - ease(cl((since - .5) / 2.2));
+      c.fillStyle = CAP; bean(x, y, 1.07 * k, 1); c.fill();                             // the capsule: a bag that will not stretch
+      c.strokeStyle = cong ? '#fff3e0' : '#ddd2bc'; c.lineWidth = cong ? 4 : 2.4; c.stroke();
+      c.fillStyle = cong ? '#bb5b63' : '#ae5760'; bean(x, y, 1 * k, 1); c.fill();       // the cortex
+      c.save(); bean(x, y, 1 * k, 1); c.clip();
+      const px0 = x - 22 * k;                                                           // everything points at the hilum
+      for (let i = 0; i < 6; i++) { const a = -1.12 + i * .448;                         // the pyramids of the medulla
+        const bx = x + Math.cos(a) * 54 * k, by = y + Math.sin(a) * 52 * k,
+          ax2 = px0 + Math.cos(a) * 12 * k, ay2 = y + Math.sin(a) * 22 * k,
+          nx = Math.cos(a + 1.57), ny = Math.sin(a + 1.57) * .92;
+        c.fillStyle = cong ? '#6e3039' : '#662b34'; c.beginPath();
+        c.moveTo(bx + nx * 26 * k, by + ny * 26 * k);
+        c.quadraticCurveTo(x + Math.cos(a) * 72 * k, y + Math.sin(a) * 68 * k, bx - nx * 26 * k, by - ny * 26 * k);
+        c.quadraticCurveTo(lp(bx, ax2, .5) - nx * 7 * k, lp(by, ay2, .5) - ny * 7 * k, ax2, ay2);
+        c.quadraticCurveTo(lp(bx, ax2, .5) + nx * 7 * k, lp(by, ay2, .5) + ny * 7 * k, bx + nx * 26 * k, by + ny * 26 * k);
+        c.closePath(); c.fill();
+        c.strokeStyle = 'rgba(40,16,20,.45)'; c.lineWidth = 1.3; c.stroke();
+        c.strokeStyle = 'rgba(236,220,200,.26)'; c.lineWidth = 1.2;                     // the tubes running down it
+        for (let q = -2; q <= 2; q++) { c.beginPath();
+          c.moveTo(bx + nx * q * 8 * k, by + ny * q * 8 * k);
+          c.lineTo(ax2 + nx * q * 2 * k, ay2 + ny * q * 2 * k); c.stroke(); } }
+      c.fillStyle = '#ecdda8'; c.beginPath();                                           // the pelvis, and the way out
+      c.moveTo(px0 + 4 * k, y - 24 * k);
+      c.quadraticCurveTo(px0 - 22 * k, y - 9 * k, px0 - 30 * k, y + 2 * k);
+      c.quadraticCurveTo(px0 - 22 * k, y + 13 * k, px0 + 4 * k, y + 26 * k);
+      c.quadraticCurveTo(px0 - 6 * k, y, px0 + 4 * k, y - 24 * k); c.closePath(); c.fill();
+      for (let i = 0; i < 5; i++) { const a = -.9 + i * .45;                            // the veins between the pyramids
+        c.strokeStyle = VND; c.lineWidth = (2.8 + 5.6 * sw) * k; c.lineCap = 'round';
+        c.beginPath(); c.moveTo(px0 - 4 * k, y + 2 * k);
+        c.quadraticCurveTo(x + Math.cos(a) * 30 * k, y + Math.sin(a) * 34 * k,
+          x + Math.cos(a) * 66 * k, y + Math.sin(a) * 62 * k); c.stroke();
+        c.strokeStyle = AR; c.lineWidth = 2.2 * k;                                      // and the arteries, unchanged
+        c.beginPath(); c.moveTo(px0 - 2 * k, y + 12 * k);
+        c.quadraticCurveTo(x + Math.cos(a) * 34 * k, y + Math.sin(a) * 30 * k + 6 * k,
+          x + Math.cos(a) * 64 * k, y + Math.sin(a) * 58 * k + 4 * k); c.stroke(); }
+      c.strokeStyle = G.rgba('#e8b0b8', .5); c.lineWidth = 2.2;                         // the arc of vessels under the cortex
+      c.beginPath(); c.arc(x, y, 62 * k, -1.4, 1.4); c.stroke();
+      if (cong) { c.fillStyle = G.rgba('#9fd8ff', .16);                                 // water in the tissue
+        for (let i = 0; i < 24; i++) { c.beginPath();
+          c.arc(x - 30 * k + hs(i) * 96 * k, y - 56 * k + hs(i + 3) * 112 * k, 4 + 4 * hs(i + 7), 0, T); c.fill(); } }
+      c.restore();
+      c.strokeStyle = VND; c.lineWidth = (6 + 8 * sw) * k; c.lineCap = 'round';         // the vein leaving for the body
+      c.beginPath(); c.moveTo(px0 - 22 * k, y - 4 * k); c.lineTo(x - 128 * k, y - 22 * k); c.stroke();
+      c.strokeStyle = AR; c.lineWidth = 4.4 * k;
+      c.beginPath(); c.moveTo(px0 - 20 * k, y + 12 * k); c.lineTo(x - 128 * k, y + 14 * k); c.stroke();
+      c.strokeStyle = '#ecdda8'; c.lineWidth = 5.5 * k;
+      c.beginPath(); c.moveTo(px0 - 16 * k, y + 28 * k); c.lineTo(x - 110 * k, y + 56 * k); c.stroke();
+      tagt(x - 122 * k, y - 28 * k, sh('the vein out', 'vein out'), bl, 'right', 11);
+      tagt(x - 122 * k, y + 10 * k, sh('the artery in', 'artery in'), rd, 'right', 11);
+      const ix = x + 78 * k, iy = y - 84 * k, iw = sh(138, 150), ih = sh(118, 126);     // a close look at the small tubes
+      c.fillStyle = 'rgba(8,10,18,.93)'; c.beginPath(); c.roundRect(ix, iy, iw, ih, 8); c.fill();
+      c.strokeStyle = G.rgba(cong ? am : g1, .7); c.lineWidth = 1.6; c.stroke(); G.taken(ix, iy, iw, ih);
+      G.text(ix + iw / 2, iy + 18, sh('inside the tissue', 'inside'), {al: 'center', fs: 11, col: '#9fb0c4', raw: 1});
+      for (let i = 0; i < 3; i++) { const cy2 = iy + 42 + i * 26, sq = cong ? .32 : 1;
+        c.fillStyle = 'rgba(236,222,200,.2)'; c.beginPath();
+        c.ellipse(ix + 40, cy2, 24, 14 * sq + 3, 0, 0, T); c.fill();
+        c.strokeStyle = CAP; c.lineWidth = 2; c.stroke();
+        c.fillStyle = G.rgba(URN, .55); c.beginPath();
+        c.ellipse(ix + 40, cy2, 15, 8 * sq, 0, 0, T); c.fill();
+        c.fillStyle = VND; c.beginPath();                                               // the vein pressing on it
+        c.ellipse(ix + iw - 36, cy2, cong ? 19 : 9, cong ? 13 : 7, 0, 0, T); c.fill();
+        if (cong) arw(ix + iw - 54, cy2, ix + 62, cy2, G.rgba(bl, .8), 2); }
+      G.text(ix + iw / 2, iy + ih - 10, cong ? sh('tubes pressed flat', 'pressed flat') : sh('tubes open again', 'open again'),
+        {al: 'center', fs: 11, col: cong ? am : g1, raw: 1});
+      tagt(x + 10 * k, y + 94 * k, cong ? sh('swollen, in a bag that will not stretch', 'swollen in a tight bag') : sh('soft again, and draining', 'soft again'),
+        cong ? am : g1, 'center', 12); };
+
+    // ---- one filter, and what is left to drive it ------------------------------
+    const filt = (x, y, s, o) => { const k = s, bw = 232 * k, bh = 216 * k;
+      c.fillStyle = 'rgba(14,18,26,.82)'; c.beginPath(); c.roundRect(x - bw / 2, y - bh / 2, bw, bh, 12); c.fill();
+      c.strokeStyle = G.rgba(o.col, .55); c.lineWidth = 1.8; c.stroke();
+      G.taken(x - bw / 2, y - bh / 2, bw, bh);
+      G.text(x, y - bh / 2 + 20, o.ttl, {al: 'center', fs: 13, col: o.col, raw: 1});
+      const gy = y - 22 * k;
+      c.fillStyle = 'rgba(240,232,214,.12)'; c.beginPath(); c.arc(x, gy, 46 * k, 0, T); c.fill();
+      c.strokeStyle = CAP; c.lineWidth = 2.4; c.stroke();                                // the capsule around the tuft
+      c.strokeStyle = AR; c.lineWidth = 11 * k; c.lineCap = 'round';                     // in, by the artery
+      c.beginPath(); c.moveTo(x - 102 * k, gy - 26 * k); c.lineTo(x - 36 * k, gy - 14 * k); c.stroke();
+      c.strokeStyle = '#ab2a34'; c.lineWidth = 7 * k;                                    // out, by the other artery
+      c.beginPath(); c.moveTo(x + 36 * k, gy - 16 * k); c.lineTo(x + 74 * k, gy - 26 * k); c.stroke();
+      c.strokeStyle = '#d6444e'; c.lineWidth = 6.5 * k;                                  // the knot of loops
+      for (let i = 0; i < 6; i++) { const a = i / 6 * T; c.beginPath();
+        c.arc(x + Math.cos(a) * 15 * k, gy + Math.sin(a) * 13 * k, 14 * k, a - 1.9, a + 1.9); c.stroke(); }
+      c.strokeStyle = CAP; c.lineWidth = 2.6;                                            // the tubule leaving below
+      c.beginPath(); c.moveTo(x - 18 * k, gy + 42 * k);
+      c.bezierCurveTo(x - 46 * k, gy + 66 * k, x + 22 * k, gy + 72 * k, x - 6 * k, gy + 96 * k); c.stroke();
+      c.strokeStyle = VND; c.lineWidth = (o.fat ? 16 : 7) * k;                           // the vein it all has to leave by
+      c.beginPath(); c.moveTo(x + 74 * k, gy - 26 * k);
+      c.quadraticCurveTo(x + 88 * k, gy + 30 * k, x + 92 * k, gy + 96 * k); c.stroke();
+      for (let i = 0; i < 5; i++) { const u = ((G.t * (o.fat ? .09 : .3) + i / 5) % 1);
+        c.fillStyle = G.rgba('#7fb4e0', .85);
+        c.beginPath(); c.arc(x + 76 * k + u * 16 * k, gy - 18 * k + u * 112 * k, 4 * k, 0, T); c.fill(); }
+      tagt(x - 62 * k, gy - 38 * k, o.inp + sh(' mmHg in', ' in'), rd, 'center', 11);
+      tagt(x + 72 * k, gy - 44 * k, o.outp + sh(' mmHg back', ' back'), bl, 'center', 11);
+      G.text(x, y + bh / 2 - 14, (o.inp - o.outp) + sh(' mmHg to push with', ' mmHg left'),
+        {al: 'center', fs: 14, col: o.col, raw: 1}); };
+
+    // ---- the cells that decide she is dry --------------------------------------
+    const jgx = (x, y, s) => { const k = s;
+      const tx0 = x - 168 * k, tx1 = x + 128 * k, ty = y + 92 * k, th = 54 * k;         // the tubule brushing past
+      c.fillStyle = 'rgba(232,217,160,.16)'; c.beginPath();
+      c.moveTo(tx0, ty + 14 * k);
+      c.quadraticCurveTo(x - 20 * k, ty - 34 * k, tx1, ty + 6 * k);
+      c.lineTo(tx1, ty + 6 * k + th);
+      c.quadraticCurveTo(x - 20 * k, ty - 34 * k + th, tx0, ty + 14 * k + th);
+      c.closePath(); c.fill();
+      c.strokeStyle = CAP; c.lineWidth = 2.4; c.stroke();
+      G.text(tx0 + 12 * k, ty + 74 * k, sh('the tubule', 'tubule'), {al: 'left', fs: 11, col: '#d8cdb8', raw: 1});
+      for (let i = 0; i < 4; i++) { const u = ((G.t * .2 + i / 4) % 1);                 // very little salt going by
+        c.fillStyle = G.rgba('#9fd8ff', .9); c.beginPath();
+        c.arc(lp(tx0 + 16 * k, tx1 - 16 * k, u), ty + 30 * k - Math.sin(u * 3.1) * 22 * k, 5 * k, 0, T); c.fill(); }
+      c.strokeStyle = AR; c.lineWidth = 30 * k; c.lineCap = 'round';                     // the artery going in
+      c.beginPath(); c.moveTo(x - 160 * k, y - 4 * k);
+      c.quadraticCurveTo(x - 78 * k, y + 34 * k, x - 30 * k, y + 2 * k); c.stroke();
+      c.fillStyle = '#6e1c24'; c.beginPath(); c.arc(x + 14 * k, y - 16 * k, 40 * k, 0, T); c.fill();
+      c.strokeStyle = CAP; c.lineWidth = 2.4; c.stroke();
+      c.strokeStyle = '#d6444e'; c.lineWidth = 5.5 * k;
+      for (let i = 0; i < 5; i++) { const a = i / 5 * T; c.beginPath();
+        c.arc(x + 14 * k + Math.cos(a) * 13 * k, y - 16 * k + Math.sin(a) * 12 * k, 13 * k, a - 1.9, a + 1.9); c.stroke(); }
+      G.text(x + 14 * k, y - 64 * k, sh('the filter', 'the filter'), {al: 'center', fs: 12, col: wt, raw: 1});
+      const mdx = x - 54 * k, mdy = ty + 6 * k;                                          // the cells that taste the salt
+      for (let i = 0; i < 5; i++) { c.fillStyle = '#cfa0d8'; c.beginPath();
+        c.roundRect(mdx - 44 * k + i * 19 * k, mdy + 2 * k, 16 * k, 22 * k, 4); c.fill();
+        c.strokeStyle = 'rgba(50,20,60,.6)'; c.lineWidth = 1.4; c.stroke();
+        c.fillStyle = 'rgba(60,24,70,.7)'; c.beginPath();
+        c.arc(mdx - 36 * k + i * 19 * k, mdy + 14 * k, 3.6 * k, 0, T); c.fill(); }
+      tagt(mdx - 52 * k, mdy + 54 * k, sh('cells that taste the salt', 'they taste the salt'), vi, 'center', 12);
+      const pulse = .5 + .5 * Math.sin(G.t * 2.2);                                       // and the granular cells beside them
+      c.fillStyle = '#e2b05a'; c.beginPath(); c.ellipse(mdx + 2 * k, y + 34 * k, 28 * k, 18 * k, -.35, 0, T); c.fill();
+      c.strokeStyle = 'rgba(70,40,10,.6)'; c.lineWidth = 1.6; c.stroke();
+      c.fillStyle = G.rgba('#fff0c0', .45 + .45 * pulse);
+      for (let i = 0; i < 7; i++) { c.beginPath();
+        c.arc(mdx - 14 * k + hs(i) * 32 * k, y + 26 * k + hs(i + 2) * 16 * k, 3.6 * k, 0, T); c.fill(); }
+      arw(mdx + 6 * k, y + 18 * k, mdx + 22 * k, y - 4 * k, G.rgba(am, .8), 2);
+      const ch = [[sh('renin', 'renin'), am], [sh('angiotensin II', 'angiotensin II'), rd],
+        [sh('aldosterone', 'aldosterone'), vi], [sh('salt and water held back', 'salt held back'), bl]];
+      ch.forEach(([t, col], i) => { const cy2 = y - 106 * k + i * 32 * k, on = since > .5 + i * .7;
+        if (!on) return;
+        tagt(x + 132 * k, cy2, t, col, 'center', 12);
+        if (i) arw(x + 132 * k, cy2 - 26 * k, x + 132 * k, cy2 - 10 * k, 'rgba(180,200,220,.6)', 2); });
+      if (since > 3.4) { for (let i = 0; i < 5; i++) { const u = ((G.t * .3 + i / 5) % 1);
+        c.fillStyle = G.rgba('#9fd8ff', .85 * (1 - u * .5)); c.beginPath();              // sodium going back to the blood
+        c.arc(lp(x + 60 * k, x + 96 * k, u), lp(ty + 30 * k, y + 54 * k, u), 5 * k, 0, T); c.fill(); }
+        tagt(x + 104 * k, ty + 48 * k, sh('sodium back to the blood', 'sodium back'), bl, 'center', 12); } };
+
+    // ---- the swollen gut wall the tablet has to cross ---------------------------
+    const gutw = (x, y, w, h) => {
+      c.fillStyle = '#1d1712'; c.beginPath(); c.roundRect(x, y, w, h, 12); c.fill();
+      c.strokeStyle = 'rgba(200,170,140,.3)'; c.lineWidth = 1.6; c.stroke(); G.taken(x, y, w, h);
+      G.text(x + 14, y + 22, sh('inside the bowel', 'the bowel'), {al: 'left', fs: 12, col: '#d9c0a4', raw: 1});
+      const base = y + h * .5;
+      for (let v = 0; v < 5; v++) { const vx = x + 76 + v * 102, vw = 54, vh2 = 118;    // short, swollen villi
+        c.fillStyle = '#9a6a4e'; c.beginPath();
+        c.moveTo(vx - vw / 2, base); c.quadraticCurveTo(vx - vw / 2 - 5, base - vh2, vx, base - vh2 - 10);
+        c.quadraticCurveTo(vx + vw / 2 + 5, base - vh2, vx + vw / 2, base); c.closePath(); c.fill();
+        c.strokeStyle = '#e3bb94'; c.lineWidth = 2.4; c.stroke();
+        c.strokeStyle = 'rgba(200,60,60,.75)'; c.lineWidth = 5;                          // its capillary
+        c.beginPath(); c.moveTo(vx - 8, base); c.quadraticCurveTo(vx - 4, base - vh2 * .7, vx, base - vh2 * .78);
+        c.quadraticCurveTo(vx + 4, base - vh2 * .7, vx + 8, base); c.stroke();
+        c.fillStyle = G.rgba('#9fd8ff', .3);                                             // water inside it
+        for (let q = 0; q < 5; q++) { c.beginPath();
+          c.ellipse(vx + (hs(q + v * 5) - .5) * 30, base - 20 - hs(q + 2) * 76, 8, 5, 0, 0, T); c.fill(); } }
+      c.fillStyle = '#7d5440'; c.fillRect(x + 1, base, w - 2, 84);                       // the thick wall
+      c.fillStyle = G.rgba('#9fd8ff', .24);
+      for (let i = 0; i < 30; i++) { c.beginPath();
+        c.ellipse(x + 20 + hs(i) * (w - 40), base + 12 + hs(i + 4) * 60, 9 + 5 * hs(i + 8), 5, 0, 0, T); c.fill(); }
+      tagt(x + w - 18, base - 10, sh('a wall thick with the same water as her legs', 'swollen wall'), bl, 'right', 12);
+      c.fillStyle = 'rgba(120,20,30,.55)'; c.fillRect(x + 1, base + 84, w - 2, y + h - base - 85);
+      G.text(x + 14, y + h - 12, sh('blood', 'blood'), {al: 'left', fs: 12, col: '#ff9e9e', raw: 1});
+      for (let i = 0; i < 6; i++) G.rbc(x + 44 + ((G.t * .14 + i / 6) % 1) * (w - 88), y + h - 30, 10, i, '#c0303a');
+      const melt = cl((since - .6) / 3);                                                // the tablet breaking up
+      c.fillStyle = G.rgba('#e8eef4', 1 - melt * .6); c.beginPath();
+      c.ellipse(x + 372, base - 150, 26 - melt * 6, 13 - melt * 4, -.2, 0, T); c.fill();
+      c.strokeStyle = 'rgba(120,140,160,.8)'; c.lineWidth = 1.6; c.stroke();
+      tagt(x + 372, base - 172, sh('furosemide 40 mg by mouth', '40 mg by mouth'), wt, 'center', 12);
+      for (let i = 0; i < 18; i++) { const u = ((G.t * .2 + i / 18) % 1), got = hs(i) > .76; // most of it stays
+        const ey = got ? lp(base - 134, y + h - 34, u) : lp(base - 134, base + 44, u * .9);
+        c.fillStyle = G.rgba(got ? g1 : 'rgba(200,210,220,1)', (got ? .95 : .5) * (1 - u * .3));
+        c.beginPath(); c.arc(x + 348 + hs(i + 2) * 62 + u * 18, ey, 5.5, 0, T); c.fill(); }
+      tagt(x + 36, y + h - 52, sh('only part of it reaches the blood', 'little reaches the blood'), am, 'left', 12); };
+
+    // ---- one stretch of the tubule, cut open ------------------------------------
+    const tubcell = (x, y, w, h, o) => {
+      c.fillStyle = 'rgba(14,18,26,.72)'; c.beginPath(); c.roundRect(x, y, w, h, 12); c.fill();
+      c.strokeStyle = 'rgba(160,180,200,.25)'; c.lineWidth = 1.4; c.stroke(); G.taken(x, y, w, h);
+      G.text(x + 14, y + 20, o.ttl, {al: 'left', fs: 13, col: o.col || wt, raw: 1});
+      const lum = y + 32, lh = 56, cy0 = lum + lh, ch = h - lh - 124, by = cy0 + ch;
+      c.fillStyle = G.rgba(URN, .15); c.fillRect(x + 1, lum, w - 2, lh);                 // the urine running past
+      G.text(x + w - 14, lum + 16, sh('the urine, running this way', 'the urine'), {al: 'right', fs: 11, col: URN, raw: 1});
+      for (let i = 0; i < 7; i++) { const u = ((G.t * .2 + i / 7) % 1);
+        c.fillStyle = G.rgba(URN, .45); c.beginPath();
+        c.arc(x + 20 + u * (w - 40), lum + 40 + hs(i) * 10, 4, 0, T); c.fill(); }
+      const NC = 3, cw = (w - 40) / NC;
+      for (let i = 0; i < NC; i++) { const cx0 = x + 20 + i * cw;                         // the cells of the wall
+        if (o.grow) { c.strokeStyle = 'rgba(255,220,210,.35)'; c.lineWidth = 1.4;         // the size they used to be
+          c.setLineDash([5, 4]); c.beginPath();
+          c.roundRect(cx0 + 16, cy0 + ch * .3, cw - 32, ch * .7, 5); c.stroke(); c.setLineDash([]); }
+        c.fillStyle = o.grow ? '#c4646e' : '#b4666e'; c.beginPath();
+        c.roundRect(cx0 + 3, cy0, cw - 6, ch, 6); c.fill();
+        c.strokeStyle = 'rgba(255,220,210,.4)'; c.lineWidth = 1.8; c.stroke();
+        c.fillStyle = 'rgba(90,50,100,.75)'; c.beginPath();                               // a nucleus
+        c.ellipse(cx0 + cw * .5, cy0 + ch * .64, 15, 11, 0, 0, T); c.fill();
+        const NM = o.grow ? 8 : 3;
+        for (let q = 0; q < NM; q++) { c.fillStyle = 'rgba(232,160,90,.8)'; c.beginPath(); // mitochondria for the pumping
+          c.ellipse(cx0 + 22 + (q % 4) * (cw - 48) / 3, cy0 + 20 + Math.floor(q / 4) * 22, 9, 5, .3, 0, T); c.fill(); }
+        if (o.brush) { c.strokeStyle = 'rgba(240,226,200,.65)'; c.lineWidth = 2;           // the brush border
+          for (let q = 0; q < 16; q++) { c.beginPath();
+            c.moveTo(cx0 + 8 + q * (cw - 16) / 15, cy0); c.lineTo(cx0 + 8 + q * (cw - 16) / 15, cy0 - 10); c.stroke(); } } }
+      if (o.grow) tagt(x + 30, cy0 + ch * .3 - 4, sh('the size they used to be', 'their old size'), '#ffd0c8', 'left', 11);
+      c.fillStyle = 'rgba(120,20,30,.5)'; c.fillRect(x + 1, by, w - 2, y + h - by - 1);   // the blood below
+      G.text(x + w - 14, y + h - 12, sh('the blood', 'blood'), {al: 'right', fs: 11, col: '#ff9e9e', raw: 1});
+      for (let i = 0; i < 5; i++) G.rbc(x + 40 + ((G.t * .12 + i / 5) % 1) * (w - 80), by + 22, 9, i, '#c0303a');
+      if (o.apical) { const px = x + 20 + cw * 1.5, blocked = o.block && since > 1.6;     // the pump on the urine side
+        c.fillStyle = blocked ? '#7a6a6a' : '#6fd0c0'; c.beginPath();
+        c.roundRect(px - 28, cy0 - 14, 56, 36, 7); c.fill();
+        c.strokeStyle = 'rgba(255,255,255,.5)'; c.lineWidth = 1.6; c.stroke();
+        G.text(px, cy0 + 11, o.apical, {al: 'center', fs: 11, col: '#07221e', raw: 1});
+        if (!blocked) for (let i = 0; i < 4; i++) { const u = ((G.t * .45 + i / 4) % 1);   // salt pulled out of the urine
+          c.fillStyle = G.rgba('#9fd8ff', .9 * (1 - u * .4)); c.beginPath();
+          c.arc(px + (hs(i) - .5) * 26, lp(lum + 36, by + 12, u), 5.5, 0, T); c.fill(); }
+        if (blocked) { c.fillStyle = '#ffe08a'; c.beginPath();                             // the drug plugging it
+          c.ellipse(px, cy0 - 26, 18, 11, 0, 0, T); c.fill();
+          c.strokeStyle = 'rgba(90,70,10,.7)'; c.lineWidth = 1.6; c.stroke();
+          tagt(px + 30, cy0 - 30, o.block, am, 'left', 12);
+          for (let i = 0; i < 5; i++) { const u = ((G.t * .25 + i / 5) % 1);               // so the salt stays in the urine
+            c.fillStyle = G.rgba('#9fd8ff', .9); c.beginPath();
+            c.arc(x + 30 + u * (w - 60), lum + 24 + hs(i + 3) * 16, 5.5, 0, T); c.fill(); }
+          tagt(x + 16, y + h - 14, sh('the salt stays in the urine, and the water follows', 'the salt stays in the urine'), bl, 'left', 12); }
+        else tagt(px + 52, by + 18, sh('salt pulled back into the body', 'salt pulled back'), bl, 'left', 12); }
+      if (o.baso) { const px = x + 20 + cw * .5, yy = by - 18;                             // the pump on the blood side
+        c.fillStyle = '#8fb8e8'; c.beginPath(); c.roundRect(px - 30, yy - 16, 60, 32, 7); c.fill();
+        c.strokeStyle = 'rgba(255,255,255,.5)'; c.lineWidth = 1.6; c.stroke();
+        G.text(px, yy + 5, o.baso, {al: 'center', fs: 11, col: '#07182a', raw: 1});
+        for (let i = 0; i < 4; i++) { const u = ((G.t * .3 + i / 4) % 1);                  // furosemide riding on albumin
+          const ax = lp(x + w - 80, px, cl(u * 1.4)), ay = lp(by + 34, yy + 20, cl(u * 1.4));
+          c.fillStyle = G.rgba('#cdbde8', .85); c.beginPath(); c.ellipse(ax, ay, 15, 10, .2, 0, T); c.fill();
+          c.fillStyle = '#ffe08a'; c.beginPath(); c.arc(ax + 9, ay - 5, 6, 0, T); c.fill();
+          if (u > .6) { const v = (u - .6) / .4;                                           // and dropped into the urine
+            c.fillStyle = G.rgba('#ffe08a', 1 - v * .2); c.beginPath();
+            c.arc(px + (hs(i) - .5) * 16, lp(yy - 16, lum + 40, v), 6, 0, T); c.fill(); } }
+        tagt(x + w - 16, y + h - 14, sh('furosemide rides on albumin, so it is not filtered', 'it rides on albumin'), vi, 'right', 12);
+        for (let i = 0; i < 6; i++) { const u = ((G.t * .2 + .5 + i / 6) % 1);             // waste acids crowding the same pump
+          c.fillStyle = G.rgba('#b0a08a', .85); c.beginPath();
+          c.arc(lp(x + 54, px - 28, u), lp(by + 40, yy, u), 5, 0, T); c.fill(); }
+        tagt(x + 16, y + h - 14 - (G.clean ? 26 : 22), sh('waste acids use the same pump', 'waste acids, same pump'), '#c8b89c', 'left', 12); } };
+    // ---- how much comes out for how big a dose ---------------------------------
+    const dosec = (x, y, w, h, mark) => {
+      c.fillStyle = 'rgba(8,10,18,.9)'; c.beginPath(); c.roundRect(x, y, w, h, 10); c.fill();
+      c.strokeStyle = 'rgba(160,180,200,.3)'; c.lineWidth = 1.4; c.stroke(); G.taken(x, y, w, h);
+      const x0 = x + 34, y0 = y + h - 30, ww = w - 52, hh = h - 56;
+      c.strokeStyle = 'rgba(150,180,210,.45)'; c.lineWidth = 1.6;
+      c.beginPath(); c.moveTo(x0, y + 16); c.lineTo(x0, y0); c.lineTo(x0 + ww, y0); c.stroke();
+      const f = u => 1 / (1 + Math.exp(-(u - .46) * 13));
+      G.wave(x0, y0, ww, hh, u => f(u) * .92, '#6fd0c0', 3);
+      c.strokeStyle = G.rgba(am, .6); c.lineWidth = 1.6; c.setLineDash([5, 4]);
+      c.beginPath(); c.moveTo(x0 + ww * .46, y + 16); c.lineTo(x0 + ww * .46, y0); c.stroke(); c.setLineDash([]);
+      G.text(x0 + ww * .46 - 6, y + 28, sh('the line', 'line'), {al: 'right', fs: 11, col: am, raw: 1});
+      [[.22, sh('40 mg by mouth', '40 mg'), rd], [.72, sh('160 mg in a vein', '160 mg'), g1]].forEach(([u, t, col], i) => {
+        const on = mark > i; if (!on) return;
+        const px = x0 + ww * u, py = y0 - f(u) * .92 * hh;
+        c.fillStyle = col; c.beginPath(); c.arc(px, py, 6, 0, T); c.fill();
+        tagt(px, py - 14, t, col, 'center', 11); });
+      G.text(x + w / 2, y + h - 8, sh('dose that reaches the urine', 'dose in the urine'), {al: 'center', fs: 11, col: '#9fb0c4', raw: 1});
+      c.save(); c.translate(x + 14, y + h / 2); c.rotate(-Math.PI / 2);
+      G.text(0, 0, sh('salt out', 'salt out'), {al: 'center', fs: 11, col: '#9fb0c4', raw: 1}); c.restore(); };
+
+    // ---- the creatinine against the weight -------------------------------------
+    const curv2 = (x, y, w, h) => {
+      c.fillStyle = 'rgba(8,10,18,.9)'; c.beginPath(); c.roundRect(x, y, w, h, 10); c.fill();
+      c.strokeStyle = 'rgba(160,180,200,.3)'; c.lineWidth = 1.4; c.stroke(); G.taken(x, y, w, h);
+      const x0 = x + 40, y0 = y + h - 40, ww = w - 72, hh = h - 72, prog = cl(since / 4.5);
+      c.strokeStyle = 'rgba(150,180,210,.2)'; c.lineWidth = 1;
+      for (let i = 1; i < 4; i++) { c.beginPath(); c.moveTo(x0 + ww * i / 4, y + 16); c.lineTo(x0 + ww * i / 4, y0); c.stroke(); }
+      c.strokeStyle = 'rgba(150,180,210,.45)'; c.lineWidth = 1.6;
+      c.beginPath(); c.moveTo(x0, y + 16); c.lineTo(x0, y0); c.lineTo(x0 + ww, y0); c.stroke();
+      const CR = [1.3, 2.4, 2.6, 2.1, 1.6], WT = [1, .97, .88, .78, .72];
+      const at = (A, u) => { const p = cl(u) * (A.length - 1), i = Math.min(A.length - 2, Math.floor(p));
+        return lp(A[i], A[i + 1], p - i); };
+      G.wave(x0, y0, ww * prog, hh, u => (at(WT, u * prog) - .66) / .42 * .8, bl, 3);
+      G.wave(x0, y0, ww * prog, hh, u => (at(CR, u * prog) - 1) / 2 * .8, am, 3);
+      const px = x0 + ww * prog;
+      c.fillStyle = am; c.beginPath(); c.arc(px, y0 - (at(CR, prog) - 1) / 2 * .8 * hh, 5, 0, T); c.fill();
+      c.fillStyle = bl; c.beginPath(); c.arc(px, y0 - (at(WT, prog) - .66) / .42 * .8 * hh, 5, 0, T); c.fill();
+      tagt(x0 + 10, y + 36, sh('creatinine, mg/dL', 'creatinine'), am, 'left', 12);
+      tagt(x0 + 10, y0 - 16, sh('her weight', 'weight'), bl, 'left', 12);
+      [[0, '1.3'], [.25, '2.4'], [.5, '2.6'], [1, '1.6']].forEach(([u, t]) => {
+        if (prog < u - .02) return;
+        tagt(x0 + ww * u, y0 - (at(CR, u) - 1) / 2 * .8 * hh - 12, t, am, 'center', 11); });
+      ['home', 'day 1', 'day 3', 'day 5', 'out'].forEach((t, i) =>
+        G.text(x0 + ww * i / 4, y + h - 14, t, {al: 'center', fs: 11, col: '#9fb0c4', raw: 1})); };
+
+    const PX = sh(8, 630), PW = sh(244, 344), PY = sh(16, 252);
+    if (n === 0) {                                                        // the pressure that backs up
+      const H = torso(330, 352, 1.0);
+      tagt(H.vx + 22, 236, sh('2.7 cm, and it does not narrow', '2.7 cm, no narrowing'), am, 'left', 12);
+      tagt(H.vx + 22, 414, sh('CVP 21 mmHg', 'CVP 21'), rd, 'left', 13);
+      tagt(H.kl[0] - 26, H.kl[1] + 56, sh('the kidney vein, fat and slow', 'the kidney vein'), bl, 'center', 12);
+      tagt(H.hx - 52, H.hy - 46, sh('the left ventricle, weak', 'weak ventricle'), rd, 'center', 12);
+      panel(PX, PY, PW, [[sh('The weak ventricle leaves blood waiting', 'Blood waits behind it'), rd],
+        [sh('It backs up into the great vein', 'Back into the great vein'), am],
+        [sh('And the kidney has no other way out', 'The kidney has no way out'), bl]], sh('Where the trouble starts', 'Where it starts'), rd);
+    } else if (n === 1) {                                                 // a kidney in a tight bag
+      kidcut(250, 336, 1.5, {});
+      panel(PX, PY, PW, [[sh('Creatinine 1.3 at home, 2.4 today', '1.3 at home, 2.4 today'), am],
+        [sh('The ward round reads that as too dry', 'Read as too dry'), rd],
+        [sh('She is 24 lb over her dry weight', '24 lb over dry weight'), bl]], sh('A drowned kidney, not a dry one', 'Drowned, not dry'), am);
+    } else if (n === 2) {                                                 // what is left to push with
+      filt(152, 334, 1.06, {inp: 90, outp: 4, ttl: sh('a healthy filter', 'healthy'), col: g1});
+      filt(452, 334, 1.06, {inp: 77, outp: 21, fat: 1, ttl: sh('hers today', 'hers'), col: rd});
+      panel(PX, PY, PW, [[sh('Her pressure is 102/64, a mean of 77', '102/64, mean 77'), wt],
+        [sh('The vein she pushes into sits at 21', 'The vein sits at 21'), am],
+        [sh('A third of the driving pressure, gone', 'A third of it, gone'), rd]], sh('Nothing here looks alarming', 'Nothing looks alarming'), rd);
+    } else if (n === 3) {                                                 // the kidney decides she is dry
+      jgx(286, 326, 1.08);
+      panel(PX, PY, PW, [[sh('Very little salt goes past the sensor', 'Little salt goes past'), bl],
+        [sh('So it calls for renin, as if she were bleeding', 'So it calls for renin'), am],
+        [sh('Urine sodium 28 mEq/L; the goal is over 50', 'Urine sodium 28, goal 50'), rd]], sh('Drowning, and still holding salt', 'Still holding salt'), am);
+    } else if (n === 4) {                                                 // the tablet that never arrives
+      gutw(26, sh(150, 134), 560, sh(400, 420));
+      panel(PX, PY, PW, [[sh('The wall it crosses is thick with water', 'A thick, wet wall'), bl],
+        [sh('Three days of 40 mg twice a day', '3 days of 40 mg twice a day'), wt],
+        [sh('Her weight has not moved at all', 'Her weight has not moved'), rd]], sh('Why the pills did nothing', 'Why the pills failed'), rd);
+    } else if (n === 5) {                                                 // how the drug gets into the urine
+      tubcell(26, sh(128, 116), 560, sh(296, 300), {brush: 1, baso: 'OAT', ttl: sh('the first part of the tubule', 'the first tubule'), col: vi});
+      dosec(sh(168, 150), sh(440, 432), sh(284, 310), sh(146, 160), 1);
+      panel(PX, PY, PW, [[sh('It only works from inside the urine', 'It works from the urine'), vi],
+        [sh('One pump has to carry it across', 'One pump carries it across'), bl],
+        [sh('BUN 68: the waste acids compete', 'BUN 68, acids compete'), am]], sh('Not filtered, carried', 'Carried, not filtered'), vi);
+    } else if (n === 6) {                                                 // a dose that crosses the line
+      tubcell(26, sh(128, 116), 560, sh(296, 300), {apical: 'Na K 2Cl', block: 'furosemide', ttl: sh('the thick part of the loop', 'the loop'), col: g1});
+      dosec(sh(168, 150), sh(440, 432), sh(284, 310), sh(146, 160), 2);
+      panel(PX, PY, PW, [[sh('160 mg into a vein, not 40 by mouth', '160 mg in a vein'), g1],
+        [sh('Urine sodium 28 to 95 mEq/L', 'Urine sodium 28 to 95'), g1],
+        [sh('CVP 21 down to 15, BP 104/64', 'CVP 21 to 15'), g1]], sh('Half a dose is not half an answer', 'Half a dose does nothing'), g1);
+    } else if (n === 7) {                                                 // the door further down
+      tubcell(26, sh(140, 126), 560, sh(316, 326), {apical: 'Na Cl', grow: 1, block: 'chlorothiazide', ttl: sh('further down the tube', 'further down'), col: g1});
+      tagt(sh(300, 300), sh(492, 486), sh('weeks of a loop diuretic made these cells bigger', 'the loop drug made them bigger'), am, 'center', 12);
+      panel(PX, PY, PW, [[sh('They grab back the salt the loop let go', 'They grab the salt back'), am],
+        [sh('A second door shut, not a bigger first dose', 'A second door, not more'), g1],
+        [sh('Potassium and magnesium every 6 to 12 hours', 'Potassium every 6 to 12 h'), bl]], sh('Why a second drug', 'Why a second drug'), g1);
+    } else if (n === 8) {                                                 // the kidney comes up for air
+      kidcut(264, sh(320, 314), 1.22, {open: 1});
+      const bx = sh(416, 400), by2 = sh(412, 406), bw = sh(180, 200), bh = sh(156, 166);
+      c.fillStyle = 'rgba(8,10,18,.9)'; c.beginPath(); c.roundRect(bx, by2, bw, bh, 10); c.fill();
+      c.strokeStyle = G.rgba(g1, .6); c.lineWidth = 1.5; c.stroke(); G.taken(bx, by2, bw, bh);
+      const br = .5 + .5 * Math.sin(G.t * 1.5), vw2 = lp(30, 9, br);                    // the great vein, on a breath
+      c.fillStyle = VND; c.beginPath();
+      c.roundRect(bx + bw / 2 - vw2 / 2, by2 + 30, vw2, bh - 62, 6); c.fill();
+      c.strokeStyle = 'rgba(150,190,230,.4)'; c.lineWidth = 1.5; c.stroke();
+      G.text(bx + bw / 2, by2 + 22, sh('the great vein', 'the great vein'), {al: 'center', fs: 11, col: bl, raw: 1});
+      G.text(bx + bw / 2, by2 + bh - 12, br > .5 ? sh('breathing in: it narrows', 'it narrows') : sh('breathing out', 'out'),
+        {al: 'center', fs: 11, col: g1, raw: 1});
+      panel(PX, PY, PW, [[sh('CVP 10, BP 106/66, a mean of 79', 'CVP 10, 106/66'), g1],
+        [sh('79 − 10 = 69 mmHg, up from 56', '79 − 10 = 69, up from 56'), g1],
+        [sh('24 lb of water gone', '24 lb gone'), g1]], sh('Nothing was done to the kidney', 'Nothing done to the kidney'), g1);
+    } else {                                                              // the creatinine that did not matter
+      curv2(26, sh(160, 140), 560, sh(380, 400));
+      panel(PX, PY, PW, [[sh('It rose while she was getting better', 'It rose as she got better'), am],
+        [sh('Peak 2.6, then 1.6 on the way out', 'Peak 2.6, then 1.6'), g1],
+        [sh('A rise with the swelling still there is the worry', 'Worse: a rise while still wet'), rd]], sh('The bump that does no harm', 'The harmless bump'), g1);
+    }
+    const per = [.652, .652, .652, .652, .652, .652, .682, .714, .714, .714][n], beats = [],
+      Mi = Math.floor((G.t - D.at) / per);
+    for (let kk = 0; kk < 30; kk++) { const tt = D.at + (Mi - kk) * per + (hs(kk) - .5) * per * .34;
+      if (tt > 0) beats.push({t: tt, p: 0, sm: .72}); }
+    G.ecg(620, 44, 356, 180, beats, [sh('Atrial fibrillation 92, small complexes', 'AF 92'), sh('AF 92, small complexes', 'AF 92'),
+      sh('AF 92, small complexes', 'AF 92'), sh('AF 92, small complexes', 'AF 92'), sh('AF 92, small complexes', 'AF 92'),
+      sh('AF 92, small complexes', 'AF 92'), sh('AF 88 after the first dose', 'AF 88'), sh('AF 84 on two diuretics', 'AF 84'),
+      sh('AF 84, days later', 'AF 84'), sh('AF 84 at discharge', 'AF 84')][n], 1);
+    const R = [[['CVP 21 mmHg', rd], ['Great vein 2.7 cm, no collapse', rd], ['Pulsing flow in the kidney veins', am], ['BP 102/64, a mean of 77', wt], ['Ejection fraction 30%, AF', wt]],
+      [['Creatinine 2.4 mg/dL (1.3 at home)', rd], ['BUN 68 mg/dL', am], ['Sodium 129 mEq/L', am], ['NT-proBNP 14,200 pg/mL', rd], ['24 lb over her dry weight', bl]],
+      [['Healthy: 90 − 4 = 86 mmHg', g1], ['Hers: 77 − 21 = 56 mmHg', rd], ['A third of it, gone', rd], ['Her pressure alone looks fine', wt], ['The vein is the number that matters', am]],
+      [['Urine sodium 28 mEq/L', rd], ['The goal is over 50 to 70', g1], ['Renin, angiotensin II, aldosterone', am], ['Salt and water held back', bl], ['Measured 2 hours after a dose', wt]],
+      [['Furosemide 40 mg twice a day', wt], ['Three days, no weight lost', rd], ['A swollen gut absorbs it poorly', bl], ['The first dose belongs in a vein', g1], ['Neck veins to the jaw at 60 degrees', am]],
+      [['Furosemide travels on albumin', vi], ['Carried across, not filtered', bl], ['Waste acids crowd the same pump', am], ['BUN 68 mg/dL', am], ['Below the line, nothing happens', rd]],
+      [['Furosemide 160 mg into a vein', g1], ['Urine sodium 28 to 95 mEq/L', g1], ['Urine 180 mL/h', g1], ['CVP 21 down to 15', g1], ['BP 104/64', wt]],
+      [['Chlorothiazide 500 mg added', g1], ['The cells here have grown bigger', am], ['CVP 15 down to 10', g1], ['BP 106/66', wt], ['Potassium every 6 to 12 hours', bl]],
+      [['CVP 10 mmHg', g1], ['Mean 79 − 10 = 69 mmHg', g1], ['The great vein narrows on a breath', g1], ['24 lb of water gone', g1], ['Nothing was done to the kidney', wt]],
+      [['Creatinine 1.3 at home', wt], ['2.4 on admission, 2.6 at the worst', am], ['1.6 on the way out', g1], ['A rise while drying out is usual', g1], ['A rise while still wet is not', rd]]][n];
     G.readout(620, 262, 356, G.clean ? R.slice(0, 3) : R, 15);
   }
 });
