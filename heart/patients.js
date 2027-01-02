@@ -699,7 +699,7 @@ last:{who:'67-year-old woman, 55 kg, retired tailor, having a rotator cuff repai
  ex:'Unresponsive after the seizure, breathing shallowly. Pulse 44 and weak, BP 68/36. Clear chest. No rash or swelling. No bleeding at the block site.',
  labs:'pH 7.21, PaCO2 56 mmHg, lactate 5.4 mmol/L, potassium 4.4 mEq/L, glucose 118 mg/dL (low glucose excluded).',
  img:'EKG: sinus bradycardia 44, PR 0.24 s, QRS 0.16 s. Bedside echo: both ventricles squeezing weakly, no effusion.'},
-vasoplegia:{who:'66-year-old man, school bus driver, 3 hours after triple bypass',
+vasoplegia:{who:'66-year-old man, 5\'8" (172 cm), 179 lb (81 kg), school bus driver, 3 hours after triple bypass',
  story:'Came to the ICU stable after a 168-minute bypass run. Over 2 hours the MAP drifted from 74 to 53 while the norepinephrine dose tripled. Hands and feet are warm. Chest tube output is 30 mL an hour.',
  hx:'Type 2 diabetes, hypertension, ejection fraction 38%. Took his lisinopril on the morning of surgery by mistake. No SSRI, no known G6PD deficiency.',
  ex:'Sedated and ventilated. HR 106, BP 78/40 (MAP 53). Warm skin, capillary refill 1 second. Clear breath sounds both sides. Chest tubes swinging and draining a little thin blood. No rash.',

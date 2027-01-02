@@ -1085,3 +1085,16 @@ No clinician has reviewed these pages. Points without a source that was read:
 - ACE inhibitor: rise of creatinine of up to 30% accepted, no source cited in the lesson.
 - "180/120" table for home: after the guideline of 2025 in plain words.
 - Kidney function from creatinine by CKD-EPI 2021: 28 and 37 mL a minute.
+
+## heart:htnnew (46-year-old man, city bus driver, newly found stage 2 high blood pressure), PR 778, 2027-01-02
+- Cardiac output of 6.0 L/min, stroke of 77 mL and resistance of 1,450 follow from the cardiac index of 2.8 and his size (2.15 m²).
+- Wall of the left ventricle: 9 mm at thirty and 12 mm now are our numbers. The simulator says "thicker", the EKG is borderline.
+- Goal below 130/80, two medicines in stage 2, sodium below 2,300 (ideal 1,500) mg: guideline of 2025 (read as the official slide set).
+- Test for aldosterone once for everybody: Endocrine Society 2025 ("suggest"). The American heart guideline is narrower. Both are named.
+- Start with 2.5/10 mg: starting dose of the label. The label wants a single medicine tried first, the guideline does not. Said in the lesson.
+- "Half of a 25 mg tablet" of chlorthalidone as a start: common practice, not in the label. Please check.
+- Potassium and creatinine after two to four weeks: from the simulator's text.
+- Salt substitute with potassium together with benazepril: "tell us first".
+- Rules for drivers: handbook of the US Department of Transportation 2024, read through a web search. Applies to interstate traffic; states and cities can have their own rules.
+- "Without it the old values return within weeks": general experience, no source cited.
+- NOT used: the study of clinic and 24-hour pressures in the N Engl J Med 2018 (Banegas), because it has been retracted.
