@@ -105,13 +105,13 @@ export const SCEN = [
    note:'Removing even 50 to 100 mL can sharply improve pressure because the pericardial pressure-volume curve is steep.'}]},
 
 {id:'pe', g:'Shock and hemodynamics', title:'Massive pulmonary embolism', rhythm:'stach', hr:126,
- vit:V({hr:126, sbp:84, dbp:58, spo2:86, cvp:18, pas:48, pad:22, paop:8, co:3.0, ci:1.6, svr:1700, svo2:50, rr:30}), lead:'III',
+ vit:V({hr:126, sbp:84, dbp:58, spo2:86, cvp:18, pas:48, pad:22, paop:8, co:3.7, ci:1.6, svr:1050, svo2:50, rr:30}), lead:'III',
  mods:{s1q3t3:true, invTV:true, rbbb:true}, vis:{pe:1, rvd:1, dil:[0.08, 0.16, 0, -0.05]}, view:'peview', see:true, hide:['FMA3736','FMA3768','FMA3932nsn','FMA4058','FMA4694','FMA3941','FMA3953'], layers:{pulm:true},
  sum:'A saddle clot blocks the pulmonary arteries. The right ventricle balloons against the high pressure and squashes the LV (D-shaped septum).',
  find:['Sinus tachycardia (most common), S1Q3T3, T inversion V1 to V4, new RBBB', 'Hypoxemia, raised CVP, high PA systolic with normal or low PAOP', 'Echo: dilated RV, McConnell sign, flattened septum'],
  mgmt:['Anticoagulate (unfractionated heparin when thrombolysis or a procedure may follow; low-molecular-weight heparin for most others) and call the PE response team', 'Shock (AHA/ACC 2026 category E): systemic thrombolysis such as alteplase 100 mg over 2 h if the bleeding risk is acceptable. Check for surgery or major trauma in the last 3 weeks, stroke, past brain bleed and active bleeding first', 'Catheter-directed therapy or surgical embolectomy, especially if lysis fails or is contraindicated', 'Norepinephrine; small fluid boluses only (an overfilled RV worsens LV filling)'],
  watch:['Intubation can cause arrest: induction and positive pressure drop RV preload'],
- tx:[{label:'Systemic thrombolysis', set:{rhythm:'stach', hr:104, mods:{}, vit:{rr:22, hr:104, sbp:108, dbp:68, spo2:93, cvp:10, pas:32, pad:14, ci:2.4, svo2:64}, vis:{pe:0.3, rvd:0.3, dil:[0.02,0.05,0,0]}}, note:'The clot shrinks, PA pressure falls and the RV starts to recover.'}]},
+ tx:[{label:'Systemic thrombolysis', set:{rhythm:'stach', hr:104, mods:{}, vit:{rr:22, hr:104, sbp:108, dbp:68, spo2:93, cvp:10, pas:32, pad:14, ci:2.4, co:5.5, svr:1040, svo2:64}, vis:{pe:0.3, rvd:0.3, dil:[0.02,0.05,0,0]}}, note:'The clot shrinks, PA pressure falls and the RV starts to recover.'}]},
 
 {id:'hfref', g:'Pericardium, valves and muscle', title:'Decompensated heart failure (dilated cardiomyopathy)', rhythm:'stach', hr:108,
  vit:V({hr:108, sbp:96, dbp:68, spo2:89, cvp:15, pas:52, pad:28, paop:28, co:3.4, ci:1.8, svo2:52, rr:28}), lead:'V5',
