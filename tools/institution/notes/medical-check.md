@@ -1098,3 +1098,17 @@ No clinician has reviewed these pages. Points without a source that was read:
 - Rules for drivers: handbook of the US Department of Transportation 2024, read through a web search. Applies to interstate traffic; states and cities can have their own rules.
 - "Without it the old values return within weeks": general experience, no source cited.
 - NOT used: the study of clinic and 24-hour pressures in the N Engl J Med 2018 (Banegas), because it has been retracted.
+
+## heart:pheo (39-year-old man, high school math teacher, adrenal tumor crisis after metoprolol), PR 780, 2027-01-02
+- Body size 5 ft 10 in, 154 lb (70 kg), BMI 22, body surface 1.86 m²: ours. Cardiac output of 3.7 and 5.2 L/min, strokes of 26 and 54 mL and the resistances follow from it.
+- Fast fall of the pressure: below 140 systolic in the first hour, guideline of 2025. In the simulator it falls by 40%.
+- Phentolamine 5 mg into the vein, half-life 19 minutes: US label. "Repeat after five to ten minutes if above 160": common practice, please check.
+- Label warning for phentolamine in people with narrow heart arteries: named.
+- Labetalol closes the beta locks about seven times more than the alpha locks (into a vein): US label.
+- Medicines instead of phentolamine: nicardipine, clevidipine, nitroprusside, doxazosin. Lancet Diabetes Endocrinol 2023 (abstract only).
+- Preparation: 10 to 14 days of alpha blocker, salt and fluid from day two or three, then a beta blocker; goals below 130/80 sitting and above 90 standing, pulse 60 to 70 sitting: from the Endocrine Society guideline of 2014. Only its abstract was read; the numbers are the usual ones. Please check.
+- Two months until the operation after a stunned heart: median of 37 people (2022).
+- Result after the operation (118/74, ejection fraction 60%, no tablets): agreed with the animations, not in the simulator's data.
+- MEN2: thyroid operation only after the adrenal operation; yearly metanephrines and calcium: general rule, no source cited for the intervals.
+- His calcitonin is raised in the simulator. The lesson does not say that he has a thyroid cancer.
+- The resistance is written as 3,440 in the lesson (the simulator's own value) and drawn as "about 3,430" in the close-up, because the drawing uses the exact mean pressure of 166.7 mmHg. Both are the same measurement rounded differently.
