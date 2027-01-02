@@ -1185,3 +1185,18 @@ No clinician has reviewed these pages. Points without a source that was read:
 - The last question about flying rests on the mechanism that low oxygen tightens lung vessels. No study on air travel in this illness was read, and no number is given.
 - The course after the crisis (off the gas in two days, tablets plus a prostacyclin, falling NT-proBNP) is ours, not simulator data.
 - Annual screening in systemic sclerosis and the DETECT score: from the 2024 review and the 2020 systematic review.
+
+## heart:rvfcrisis (39-year-old woman, pulmonary arterial hypertension with a BMPR2 gene change, pump off for five hours), PR 788, 2027-01-02
+- Her size (5 ft 3 in, 121 lb, 55 kg) is in the simulator's own data. Body surface about 1.56 m², so the cardiac index of 1.4 gives an output of 2.2 L/min, a stroke of 18 mL and a pulmonary vascular resistance of 25 Wood units. The engine's own value was corrected with the animations thread.
+- "A terminal half-life of about four hours" for treprostinil under the skin and "no more than six minutes" for epoprostenol: the US labels. The advice to restart at the same rate after an interruption of a few hours is the Remodulin label. Longer gaps are not covered by a number in the label; the lesson says the dose may have to be built up again, which is common practice. Please check.
+- The order of treatment (restart the drug and a vasopressor first, then inhaled nitric oxide, then water off with a little dobutamine) follows the simulator's three treatments and the 2016 review of right ventricular failure. No randomized trial supports this order.
+- "Norepinephrine first, vasopressin as the usual second" and "avoid phenylephrine": from the same review, not from a trial in this disease.
+- Aim of a central venous pressure of about 8 to 12 mmHg: ours, from that review's text. Please check.
+- A right coronary artery that no longer fills during the squeeze when the lung pressure reaches the aortic pressure: the standard explanation. No measurement in this patient.
+- Tricuspid ring movement under 17 mm as poor, NT-proBNP above 1,100 pg/mL and a six-minute walk under 165 meters as the high-risk group: the 2022 European guideline and its risk table, which is what the US centers use as well. Please check whether you want a US source instead.
+- Pulmonary artery pulsatility index of 2.2 = (96 − 48) ÷ 22. The cut-offs used for mechanical support are not given in the lesson, because they differ between centers.
+- The BMPR2 gene as the commonest inherited cause and a higher proportion of carriers among affected women: a Japanese series of 2018. The lesson gives no penetrance number.
+- Artificial lung support as a bridge: 31 patients, 26 transplanted, 93% alive at one year (2013, single center). Small and old; used only to say that the road exists.
+- "About one adult in four" with a flap between the atria: 27 of 100 in 965 hearts examined after death (1984). The lesson does not claim that this patient has one.
+- Her three home medicines (treprostinil, ambrisentan, tadalafil) are in the simulator's data. The table of the three roads is the usual teaching.
+- Inhaled nitric oxide at 20 parts per million: the US label, which is written for newborns. Its use in adults with this crisis is off-label, and the lesson does not say so. Please check whether it should.

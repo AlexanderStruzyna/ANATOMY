@@ -7447,3 +7447,309 @@ Two neighbors make the picture complete. <a href="/institution/case.html?guide=h
 - Flying is forbidden in this illness || Many patients fly, with oxygen where it is needed, and a flat rule is not what the measurement supports.
 - She can return at once if her walk distance is normal || A normal walk distance at ground level says nothing yet about a cabin at altitude.
 - Only her rheumatologist can answer that || Her skin disease matters, and the question here is about the lungs and the right heart.
+
+=== heart:rvfcrisis | 45
+
+# Five hours off
+@patient
+
+## A wet sheet at five in the morning | heart/linecameapart/0=The line came apart
+Her illness did not change overnight. What changed is that a plastic connector came apart while she slept, so a medicine she needs every minute ran into the bedsheet instead of into her, and when she woke at five she was breathless and faint.
+
+She has lived with pulmonary arterial hypertension for six years and carries a small pump on her belt that pushes <b>treprostinil</b> under her skin, day and night, at a rate measured in nanograms for each kilogram a minute. The drug keeps the small arteries of her lungs wider than her disease wants them. Without it they close back down over hours, and with them closes the only road her right ventricle has.
+
+warn: A patient on a prostacyclin pump who arrives unwell is a medicine emergency until proven otherwise. The first question is not which antibiotic or which scan, but how long the pump has been off and how fast it can be running again.
+
+## Two half-lives | heart/linecameapart/1=Two half-lives
+How fast the trouble arrives depends on which prostacyclin the patient uses, and there is a wide range.
+
+table: Medicine | How it is given | How fast it leaves
+row: Epoprostenol | Into a vein, through a permanent line | A half-life of no more than six minutes, so minutes without it are dangerous ([epolab26])
+row: Treprostinil | Under the skin or into a vein, by pump | A terminal half-life of about four hours after a dose under the skin ([trepolab26])
+row: Inhaled treprostinil | Breathed in, four times a day | Short, and not a replacement for the pump in a crisis
+row: Selexipag | Tablets twice a day | Hours, and tablets cannot be given to somebody who is vomiting or collapsing
+
+Her medicine is the slower of the two, which is the only lucky part of the night: five hours without it gives a deterioration over hours rather than a collapse in minutes. The label says that a Remodulin infusion restarted within a few hours after an interruption can be restarted at the same rate, and that abrupt stopping is to be avoided altogether ([trepolab26]).
+
+tip: The same sentence runs through every prostacyclin label, and it is worth saying out loud on the ward: never flush such a line. The flush delivers hours of drug in one second, and the blood pressure falls through the floor.
+
+## Six years, three medicines | x:mol/pde5-3=Sildenafil at work, 3D
+Her illness is treated along three separate roads, and she is on all three, which is usual for somebody of her age with a gene change behind the disease. Each road is a different signal in the wall of the small lung arteries.
+
+table: The road | Her medicine | What it does in the vessel wall
+row: Prostacyclin | Treprostinil, by pump under the skin | Replaces a signal the diseased lining no longer makes, which tells the muscle of the vessel to let go
+row: Endothelin | Ambrisentan, a tablet each day | Blocks the strongest tightening signal the lining produces
+row: Nitric oxide and cGMP | Tadalafil, a tablet each day | Keeps the messenger cGMP from being broken down, so the relaxing signal lasts
+
+The picture beside this page shows sildenafil, the short-acting member of the same family, sitting in the protein that breaks cGMP down. Her tadalafil blocks the same protein and lasts about a day, which is why she takes it once in the morning.
+
+Only one of the three is an infusion, and that is exactly the one that stopped. The tablets she took the evening before are still working, which is part of why she reached the hospital at all rather than arresting at home.
+
+why: Her disease runs in the family: a change in the <b>BMPR2</b> gene, the commonest inherited cause, and an aunt who died of the same illness. The change makes the disease far more likely rather than certain, and it is found more often in affected women than in affected men ([bmprjp18]). It is the reason she was diagnosed at 33 instead of in her sixties, and the reason her brother was offered a test of his own.
+
+## Her numbers | heart/linecameapart/2=The lung vessels clamp
+table: Measured | In her | Usual
+row: Heart rate (HR) | 124, sinus rhythm | 60 to 100
+row: Blood pressure | 78/48 mmHg, a mean arterial pressure (MAP) of 58 | 90/60 to 119/79 mmHg
+row: Oxygen (SpO2) | 84% on 6 liters | 95% or more
+row: Central venous pressure (CVP) | 22 mmHg | 2 to 8 mmHg
+row: Pressure in the lung artery | 96/48 mmHg, a mean of 64 | a mean of 14 or less
+row: Pulmonary artery occlusion pressure (PAOP) | 9 mmHg | 6 to 12 mmHg
+row: Cardiac index (CI) | 1.4, an output of 2.2 liters a minute | a cardiac index of 2.5 to 4.0
+row: Oxygen in the returning blood (SvO2) | 38% | 65 to 75%
+
+Two of those lines do not belong together in any other illness. The pressure in her lung artery is higher than the pressure in her aorta: a mean of 64 mmHg in the lungs against a mean arterial pressure (MAP) of 58 mmHg in the body. The chamber built for a gentle job is now working against more pressure than the one built for the whole body.
+
+sum: Her pulmonary vascular resistance (PVR) | (64 − 9) ÷ 2.2 = 25 Wood units | The pressure the lungs add, divided by the flow. Above 2 is abnormal, and 25 is among the highest numbers you will ever read ([phguide22])
+sum: Blood with each beat | 2,200 mL ÷ 124 beats = 18 mL | A healthy beat is 60 to 100 mL. She is moving the contents of a shot glass
+sum: Oxygen taken out of each liter of blood | 100% − 38% of the oxygen returns unused | When the flow is this low the tissues strip almost everything out of it, which is why a returning value of 38% is an alarm in itself
+
+## What you find | g0=At the bedside;g7=Her heart, 3D
+find: Her neck | Veins filled to the ear, with a wave you can see from the end of the bed. | The right ventricle is leaking backwards through a stretched tricuspid valve, so each beat sends a wave up the neck.
+find: Her liver | The edge stands three fingers below the ribs and is tender. | The liver fills from behind within hours when the right side cannot move blood forward, and the stretching of its capsule is what hurts.
+find: Her knees and hands | Cold and mottled, with slow color return. | The body closes the skin to protect the brain and the heart. Cold skin with a high filling pressure is the picture of a pump that cannot move what it holds.
+find: Her lungs | Clear, no crackles, while her oxygen is 84% on 6 liters. | The problem is not water in the lungs. Blood passes lung units that get no flow, so the oxygen falls without a sound to hear.
+find: Her heart sounds | A loud second sound and a blowing murmur that grows when she breathes in. | A murmur that grows with the breath comes from the right side, because breathing in pulls more blood into it.
+find: Her belt | The pump is running, and the tubing is disconnected above the needle site. | Finding the cause takes five seconds and is the most useful examination of the night.
+
+? A 44-year-old man with pulmonary arterial hypertension on an epoprostenol line arrives after his line was accidentally cut 20 minutes ago. He is conscious but gray and his pressure is 70/44 mmHg. What is the first action? | When minutes are the unit | g0@heart:normal=A healthy heart, to compare
++ Restart the medicine at once || Its half-life is no more than six minutes, so the level is already near zero and everything else that is done will work better once the drug is running again.
+- Give 500 mL of fluid and reassess || His right ventricle is overfull rather than empty, and fluid pushes the shared wall into the left ventricle.
+- Intubate him, since his oxygen is falling || Sedation and positive pressure in this state often cause an arrest, and the cause here can be fixed without a tube.
+- Take blood cultures and start antibiotics || Line infection matters in these patients, and it is not what happened twenty minutes ago.
+
+? A 36-year-old woman's treprostinil pump has been off for three hours. She feels unwell but her pressure is 104/66 mmHg. What does the label advise about restarting? | Restarting after a gap | g0@heart:normal=A healthy heart, to compare
++ Restart at the same rate || The label says an infusion restarted within a few hours after an interruption can be run at the same rate, and longer gaps may need the dose to be built up again.
+- Start at a quarter of the rate and build up over days || That is the path for somebody beginning the medicine, not for a short interruption in an established patient.
+- Give a bolus through the line to catch up || Never. A bolus of a prostacyclin delivers hours of drug in seconds and drops the blood pressure.
+- Wait until a specialist can be reached || The specialist is called, and the drug is restarted while waiting, because the gap is what is hurting her.
+
+# The squeeze fails
+
+## A load that doubles in hours | heart/linecameapart/3=The chamber gives way
+Her lung arteries were already narrowed by the disease. The medicine held a part of them open, and when it stopped, that part closed. The pressure her right ventricle has to beat against rose from what she lives with to a mean of 64 mmHg, and it rose over hours rather than years.
+
+This is the difference between her and a patient whose pressure has climbed slowly. A right ventricle that has years grows muscle and copes. A right ventricle that meets a new load in one night has nothing to answer with, which is why the same pressure can be lived with for a decade and can kill in a night.
+
+## The chamber gives way | heart/linecameapart/4=The septum flattens
+Once the chamber cannot empty, it stretches, and stretching is not a harmless change. The ring of the tricuspid valve is pulled apart, so the valve leaks, and a part of every beat now travels backwards into the veins instead of forwards into the lungs. Her central venous pressure (CVP) of 22 mmHg and the waves in her neck are that leak, measured and visible.
+
+The stretched chamber also pushes on its neighbor. The two ventricles share a wall and one stiff bag, so a right ventricle that fills too much flattens the wall into the left ventricle, which then cannot fill. Her echo shows exactly that: a huge right ventricle, a flat septum, a small left ventricle, and a tricuspid ring that moves 9 mm instead of the 17 mm or more of a ventricle that is keeping up.
+
+why: This is the reason her cardiac index (CI) of 1.4 is not a left heart problem. Her left ventricle is healthy and empty. It cannot pump blood that never reaches it.
+
+## The supply line fails too | heart/linecameapart/5=Its own supply fails
+The right ventricle is fed by the right coronary artery, which comes off the aorta. In a healthy person that artery fills the muscle during the squeeze and during the rest, because the pressure inside the right ventricle is always far lower than the pressure in the aorta.
+
+Look at her two numbers again. Her lung artery carries a mean of 64 mmHg and her aorta a mean of 58 mmHg. During the squeeze the pressure inside her right ventricle is now as high as the pressure in the artery feeding its wall, so blood can no longer enter the muscle while it is working. The chamber that is doing the hardest work of its life is being supplied only between beats, and her heart rate of 124 makes those gaps short.
+
+warn: That is the whole reason a vasopressor is given early here, and why medicines that lower the body's blood pressure are dangerous. Raising the aortic pressure is not cosmetic: it reopens the supply line of the failing muscle ([phrvf16]).
+
+## Why her oxygen is 84% | g2=Her heart, 3D
+Her lungs sound clear and her chest pictures show no water, and still her oxygen reads 84% on 6 liters. Three things explain it, and none of them is pneumonia.
+
+table: Reason | What happens
+row: Blood that returns almost empty of oxygen | Her tissues take so much out of a flow of 2.2 liters a minute that the blood arriving at the lungs holds only 38% of its oxygen, and lungs cannot fill what arrives that low
+row: Flow that does not match air | Whole groups of lung units get very little blood because their vessels are shut, while others take more than their share and pass blood on too fast to load it fully
+row: A hole that can open between the atria | About one adult in four has a flap between the atria that is closed only by pressure. When the right side is this high it can open, and blood crosses without passing the lungs at all. In 965 hearts examined after death the flap was still open in 27 of 100 ([pfo84])
+
+tip: This is why the oxygen rises when the output rises, even before anything is done to her lungs. Treating the right ventricle is treating her oxygen.
+
+## What it costs downstream | heart/linecameapart/6=What it costs downstream
+table: Measured | In her | What it says
+row: Lactate | 6.2 mmol/L | The tissues are running without enough oxygen
+row: Oxygen in the returning blood (SvO2) | 38% | The flow is so low that the cells strip almost all the oxygen out of it
+row: ALT (a liver enzyme) | 640 U/L | Liver cells are dying from the back pressure and the low flow, which is called a shock liver
+row: Creatinine | 1.8 mg/dL | The kidneys filter against a venous pressure of 22 mmHg, which alone is enough to stop them
+row: pH | 7.29 | Acid from the lactate, and acid tightens lung vessels further
+
+Each line in that table feeds back into the illness. The acid tightens her lung arteries, the low output lowers the supply to her right ventricle, and the swollen liver and kidneys hold water that makes the chamber larger still. This is why these patients turn so quickly: nothing in the circle pushes the other way.
+
+>> From the open tubing to the shock liver | The order of events | g2@heart:normal=A healthy heart, to compare
+
+? A 41-year-old woman with this picture has a mean lung artery pressure of 60 mmHg and a mean arterial pressure (MAP) of 55 mmHg. Why does her right ventricle become ischemic? | Why the muscle starves | g0@heart:normal=A healthy heart, to compare
++ Its own pressure now equals the pressure feeding it || The right coronary artery fills from the aorta, and when the pressure inside the chamber reaches that level, blood can no longer enter the wall during the squeeze.
+- Her coronary arteries are blocked by plaque || Nothing here is a narrowing in the artery. The problem is the pressure difference that drives flow into the muscle.
+- The oxygen in her blood is too low to supply it || Low oxygen makes everything worse, and a muscle with no flow cannot be rescued by the oxygen in blood that does not reach it.
+- A fast heart rate uses more oxygen || True and secondary. The supply side is what has collapsed.
+
+? A 47-year-old man with acute right heart failure has a central venous pressure (CVP) of 24 mmHg and a creatinine that has risen from 1.0 to 2.1 mg/dL in a day. What explains the kidney? | The kidney from behind | g0@heart:normal=A healthy heart, to compare
++ The pressure in his veins blocks the filter || A kidney filters on the difference between the pressure going in and the pressure coming out, and a venous pressure of 24 mmHg removes most of that difference.
+- He is dehydrated || His filling pressure is very high, which is the opposite of an empty tank, and fluid would make his ventricle worse.
+- The contrast from his scan damaged it || Possible in general, and here the rise fits the pressure in his veins and the low output exactly.
+- His blood pressure medicines are to blame || Worth reviewing, and it does not explain a rise of this speed with a venous pressure this high.
+
+# What else?
+
+## The same picture, five other causes | g5=Her heart, 3D
+Her open tubing makes the cause obvious, and it is worth knowing what the same bedside picture means when no pump is involved, because the treatments differ completely.
+
+table: Cause | What it would show | In her
+row: A clot in the lungs | A sudden start in a patient without known lung pressure, often a swollen leg, a scan that shows the clot | Her CT shows a wide lung artery and no clot
+row: Infection of her line or elsewhere | Fever, warm skin, a high output rather than a low one, the line site red | Her skin is cold and her output is very low, and that combination does not fit an infection alone
+row: Blood or fluid squeezing the heart | Filling pressures high and equal, a small quiet heart, the lung artery pressure normal | Her lung artery pressure is far above normal, which places the block in the lungs
+row: A new fast rhythm | An irregular or very fast trace, a pressure that fell when the rhythm started | She is in sinus rhythm at 124
+row: The illness itself getting worse | The same numbers with no interruption of treatment, and weeks of slow decline before it | Her pump was off for five hours, and she was well the evening before
+
+@alike Breathless, cold and faint with a very high lung pressure: what else could it be? | g6=Her heart, 3D
+dx: ! A large clot in the lungs | Sudden onset in someone without a known lung illness, chest pain, a swollen leg, clot on the scan | New pressure on a chamber that has had no time to prepare. Here the treatment is to dissolve or remove the clot.
+dx: ! Infection through the permanent line | Fever, shaking, warm skin and a high output, redness at the site | A line into the chest is a road for bacteria, and these patients carry one for years. Cultures from the line and from a vein, then antibiotics.
+dx: ! Squeezing of the heart by fluid in its sac | Equal filling pressures, a quiet small heart, a pressure that drops on breathing in | The numbers in the neck look identical. The ultrasound separates them in seconds.
+dx: ! A new atrial rhythm | An irregular trace or a regular one at about 150, a pressure that fell when it began | These patients depend on the atrial push and on filling time, so a new rhythm alone can bring them to shock.
+dx: Water that has built up over weeks | Weight gain, a bigger belly and legs over weeks, no interruption of treatment | The same chamber, the same direction, but over weeks. Taking water off is the treatment rather than a drip.
+dx: Bleeding somewhere | Falling hemoglobin, low filling pressures, cold skin | The one with a low rather than a high venous pressure, which is why that number is measured early.
+settle: Three things sort nearly all of it: the venous pressure, the lung artery pressure and an ultrasound of the heart. A high venous pressure with a high lung artery pressure puts the block in the lungs, and from there the question is only what closed them.
+trap: Calling it a chest infection because the oxygen is low and she is breathless. Her lungs are clear, and no infection raises the lung artery pressure to a mean of 64 mmHg overnight.
+
+## What her tests add | g7p=What you find
+table: Test | In her | What it means
+row: EKG | Right axis, tall R wave in V1, T waves turned down from V1 to V4 | The right ventricle is thick from years of load and strained today. Those turned-down T waves are its strain pattern
+row: Echo, tricuspid ring movement (TAPSE) | 9 mm | Below 17 mm is poor, and 9 mm is a ventricle that has almost stopped moving ([phguide22])
+row: Echo, septum | Flat, with a small left ventricle behind it | The right side is loaded in filling and in emptying, and the left side is being squeezed
+row: Chest CT | A wide lung artery, no clot | Takes away the one cause that would need a completely different treatment
+row: NT-proBNP | 11,800 pg/mL | Stretched heart muscle. Above 1,100 already marks the highest risk group ([phrisk22])
+
+tip: The pulmonary artery pulsatility index is a simple number from the same catheter: the difference between the top and bottom lung artery pressures divided by the venous pressure. Hers is (96 − 48) ÷ 22, which is 2.2. Low values mean a right ventricle that can no longer generate a pulse against its load, and they are used when deciding about mechanical support.
+
+? A 38-year-old woman with pulmonary arterial hypertension on an intravenous line arrives with a fever of 102 °F, warm hands, a blood pressure of 86/44 mmHg and a cardiac index (CI) of 4.1. What fits? | Warm and fast, not cold and slow | g0@heart:normal=A healthy heart, to compare
++ Infection through her permanent line || Warm skin with a high output is the opposite of a failing right ventricle, and a line that has been in place for years is the first place to look.
+- Her right ventricle has failed acutely || That gives cold skin and a low output, and her numbers are the other way around.
+- Her pump has been interrupted || An interruption closes lung vessels and lowers the output, and does not cause fever with a high output.
+- A clot in her lungs || A clot lowers the output and does not warm the skin or raise the temperature to this level.
+
+? A 45-year-old man with known pulmonary arterial hypertension arrives in shock. His central venous pressure (CVP) is 6 mmHg and his hemoglobin has fallen from 13 to 8 g/dL. What does the low venous pressure tell you? | One number that redirects everything | g0@heart:normal=A healthy heart, to compare
++ He is losing blood rather than failing on the right || A failing right ventricle fills the veins, so a low venous pressure in a shocked patient with this illness points away from the ventricle and toward a loss of volume.
+- His right ventricle has failed completely || A ventricle that has given way shows a high venous pressure, not a low one.
+- The measurement must be wrong || It fits his falling hemoglobin exactly, and two findings that agree are usually both right.
+- He needs a medicine that opens the lung arteries || That would lower his blood pressure further while he is bleeding.
+
+# Restart it now
+
+## The medicine first | heart/linecameapart/7=Drug back, pressure up
+Everything else in this chapter works better once the drug is back, so the first order is the simplest one: restart the treprostinil at the rate she was on, through a new site under the skin or through any intravenous line if that is faster. At the same time a vasopressor goes up, because her aortic pressure is the supply line of the muscle that is failing.
+
+table: Measured | At arrival | After restarting the drug and norepinephrine
+row: Heart rate (HR) | 124 | 116
+row: Blood pressure | 78/48 mmHg | 96/60 mmHg
+row: Oxygen (SpO2) | 84% | 88%
+row: Central venous pressure (CVP) | 22 mmHg | 19 mmHg
+row: Lung artery pressure | 96/48 mmHg | 88/42 mmHg
+row: Cardiac index (CI) | 1.4 | 1.8
+row: Oxygen in the returning blood (SvO2) | 38% | 50%
+
+The blood pressure rose more than the lung pressure fell, and that is the point of this step rather than a disappointment. A higher pressure in the aorta pushes blood into the right coronary artery again, so the muscle that has to generate every one of these numbers is finally being fed.
+
+why: Norepinephrine is usually chosen because it tightens the body's arteries and gives the heart a small amount of help at the same time. Vasopressin is the common second choice, because it raises the body's pressure with little effect on the lung vessels ([phrvf16]).
+
+## Nitric oxide, to open the lungs | heart/linecameapart/8=The gas she breathes
+The second step acts on the other side of the circulation. Nitric oxide breathed in reaches only the vessels around air sacs that are being ventilated, opens them, and is bound by hemoglobin before it can reach the rest of the body, so it lowers the lung pressure without taking away the body pressure she has just gained. The label dose is 20 parts per million ([phnolab26]). That label is written for newborns with high lung pressure, so using the gas in an adult like her is outside it and rests on the experience of centers that treat this disease.
+
+table: Measured | Before the gas | With the gas
+row: Blood pressure | 96/60 mmHg | 102/62 mmHg
+row: Oxygen (SpO2) | 88% | 93%
+row: Central venous pressure (CVP) | 19 mmHg | 15 mmHg
+row: Lung artery pressure | 88/42 mmHg, a mean of 57 | 70/32 mmHg, a mean of 45
+row: Cardiac index (CI) | 1.8 | 2.2
+row: Oxygen in the returning blood (SvO2) | 50% | 58%
+
+Her oxygen rises for two reasons at once. More blood now reaches lung units that are open, and the output that carries it has risen, so less oxygen is stripped out on the way round.
+
+warn: The gas is reduced in steps and never switched off, because the vessels rebound shut and the crisis returns. The same is true of her pump: this whole night began with a prostacyclin that stopped suddenly.
+
+## Taking water off | heart/linecameapart/9=Water off
+The third step feels wrong and is the one that changes her most. Her right ventricle is overfull, and an overfull ventricle squeezes badly and leans on the left one. Furosemide takes water away, the chamber becomes smaller, the septum moves back where it belongs, and the left ventricle gets its room again. A low dose of dobutamine helps the muscle while that happens.
+
+table: Measured | At arrival | At the end
+row: Central venous pressure (CVP) | 22 mmHg | 10 mmHg
+row: Lung artery pressure | 96/48 mmHg | 64/28 mmHg
+row: Cardiac index (CI) | 1.4 | 2.6
+row: Oxygen in the returning blood (SvO2) | 38% | 65%
+row: Breaths a minute | 32 | 18
+row: Lactate | 6.2 mmol/L | Falling
+
+num: a central venous pressure of about 8 to 12 mmHg | is the usual aim in this state, reached by removing water rather than by adding it | Higher than that and the chamber is stretched and the septum leans. Lower and the filling of a stiff right ventricle suffers | phrvf16
+
+err: To give a fluid bolus because the blood pressure is 78/48 | Her central venous pressure is 22 mmHg. More volume stretches the chamber further and pushes the septum into the left ventricle | Raise the pressure with norepinephrine, restart the drug, and take water off once the pressure holds
+err: To flush the prostacyclin line to check that it runs | The flush delivers hours of the medicine in one second, and the blood pressure collapses ([trepolab26]) | Change the site or the line, restart the pump at the same rate, and never flush it
+err: To give a beta blocker for a heart rate of 124 | Her output depends on her rate, and her ventricle has no reserve to answer with a stronger beat | Treat the cause. Only a true abnormal fast rhythm is treated, and then by restoring sinus rhythm
+err: To use phenylephrine alone for the pressure | It tightens arteries without helping the muscle, and the reflex slowing of the heart rate costs output in a patient who needs every beat | Norepinephrine, or vasopressin added to it
+
+? A 42-year-old woman with this picture is improving on norepinephrine and inhaled nitric oxide. Her central venous pressure (CVP) is 21 mmHg, her cardiac index (CI) is 2.0 and her legs are swollen. What usually helps her output next? | The step that feels backwards | g0@heart:normal=A healthy heart, to compare
++ Taking water off with furosemide || A smaller right ventricle squeezes better and stops leaning on the left one, so removing water raises the forward output instead of lowering it.
+- Another 500 mL of fluid to fill her better || Her venous pressure says the chamber is already overfull, and this is the shock in which filling makes things worse.
+- Raising the nitric oxide above 20 parts per million || The label does not recommend doses above 20, and the limiting problem now is the volume in the chamber.
+- Adding a second medicine to tighten her arteries || Her pressure is being held. The gain left on the table is the size of the right ventricle.
+
+? A 50-year-old man on a treprostinil pump has a site that looks infected and the pump alarms. A nurse asks whether to stop the pump until a new site is ready. What is the answer? | Never a gap | g0@heart:normal=A healthy heart, to compare
++ Never let the drug stop || A gap is what brings the crisis, so the new site or a temporary intravenous route is made ready first and the drug moves across without an interval.
+- Stop it for the twenty minutes it takes || Twenty minutes is usually survivable and is still a gap, and with the intravenous form it is dangerous.
+- Stop it and give a tablet instead || Tablets cannot replace an infusion in a patient who depends on it, and swallowing is unreliable in somebody becoming unwell.
+- Halve the rate while the site is changed || Halving the dose of a prostacyclin is a small version of the same mistake, and it has no advantage over moving the same dose to a new site.
+
+# Off the edge
+
+## When it does not turn | g11p=What to watch
+Not every patient answers the three steps. When the lactate keeps climbing and the output stays under a cardiac index (CI) of about 1.8 despite the drug, the pressor and the gas, the next decision is not another infusion but a machine, and it is made early rather than at an arrest.
+
+table: Option | What it does | When it is considered
+row: Artificial lung support through the neck and groin vessels | Takes blood before the failing right ventricle, adds oxygen, returns it under pressure | A crisis that does not answer, or a patient waiting for a lung transplant
+row: A pump that sits across the right ventricle | Moves blood from the right atrium into the lung artery | Right heart failure after an operation or a heart attack more often than in this disease
+row: Opening a small hole between the atria | Lets blood cross to the left side, so the output rises and the oxygen falls a little | A rescue in specialist centers when the medicines have run out
+row: Listing for transplant | Replaces the lungs, and the right ventricle recovers once its load is gone | Decided by a lung transplant team, not at the bedside
+
+In a series of 31 patients with very high lung pressures who were supported on an artificial lung while they waited, 26 reached transplant and 93% of those were alive a year afterwards, which is why a machine that buys time is offered early in centers that do this work ([ecmolung13]).
+
+## The days after | g11=Her heart, 3D
+She stayed on the drug she had before, at the rate she had before, and the questions that followed were about why the line came apart and how to make sure it cannot happen again: a different connector, a spare pump with a charged battery, a written plan for the night, and a telephone number that reaches a person rather than a message.
+
+table: Day | What changed
+row: Day 1 | Nitric oxide reduced in steps, norepinephrine coming down, lactate normal
+row: Day 2 | Off the pressor, 1.6 liters of water removed, the liver enzymes falling
+row: Day 4 | Central venous pressure (CVP) 8 mmHg, walking to the door of her room, creatinine 1.1 mg/dL
+row: Week 2 | Her own pump, her own rate, a new connector, and a clinic review of her risk score
+
+num: a walk of about 400 meters in six minutes | is her target in clinic, and below 165 meters marks the highest risk group | The walk is one of the small number of measurements that decide whether her treatment is enough, together with the NT-proBNP and how she feels day to day | phrisk22
+num: a NT-proBNP under 300 pg/mL | is the low-risk level in the same table, while hers was 11,800 pg/mL on the night | The number follows the stretch on her right ventricle, so it falls over weeks when the treatment is working | phrisk22
+
+## Telling it to the next person | g7=Her heart, 3D
+how: Say the cause first, in one sentence: a prostacyclin pump that was off for five hours.
+how: Give the two pressures together, because the relation between them is the illness: a lung artery mean of 64 mmHg against a mean arterial pressure (MAP) of 58 mmHg.
+how: Say what has been done in the order it was done: drug restarted at her own rate, norepinephrine, nitric oxide at 20 parts per million, then furosemide with low-dose dobutamine.
+how: Name the two things that must not happen: no fluid bolus while the central venous pressure (CVP) is high, and no gap in the infusion for any reason.
+how: Say who has been called: her pulmonary hypertension center, because they hold her dose history and her transplant status.
+
+? A 39-year-old woman with a prostacyclin crisis is not answering treatment. Her cardiac index (CI) is 1.5, her lactate has risen from 5 to 8 mmol/L and she is on full support. What belongs in the next conversation? | When medicines run out | g0@heart:normal=A healthy heart, to compare
++ Artificial lung support || A machine that takes over the failing circulation is what exists beyond the medicines, and the decision has to be made before an arrest rather than after one.
+- More fluid, since her output is low || Volume is not the missing part, and her right ventricle is already overfull.
+- Intubation so that she can rest || Sedation and positive pressure often collapse these patients, and they do nothing about the load on the right ventricle.
+- A higher dose of the gas she is breathing || Above 20 parts per million the label gives no benefit, and nothing in her problem is dose-limited at this point.
+
+? A 44-year-old man with pulmonary arterial hypertension is to be intubated for an unrelated operation. Why is this dangerous? | The most dangerous ten minutes | g0@heart:normal=A healthy heart, to compare
++ Sedation and positive pressure hurt him || His right ventricle depends on a pressure in the aorta high enough to feed it and on the blood that returns to it, and intubation takes both away in the same minute.
+- The tube itself raises the pressure in his lungs || The tube is not the problem. What is given to place it, and the pressure afterwards, are the problem.
+- He cannot be given oxygen safely || Oxygen is helpful in this illness, because low oxygen tightens the lung vessels.
+- His lungs are too stiff to ventilate || His air sacs are usually normal. The illness is in the vessels between them.
+
+# Remember
+
+## The six things | g9=Her heart, 3D
+table: The point | Why it matters
+row: A pump that is off is a medicine emergency | Ask how long, and restart it before anything else. Treprostinil has a terminal half-life of about four hours; epoprostenol no more than six minutes ([trepolab26], [epolab26])
+row: Never flush such a line and never leave a gap | A flush gives hours of drug in a second, and a gap closes the lung vessels again
+row: A lung pressure above the body pressure starves the right ventricle | Her mean of 64 mmHg against a mean arterial pressure (MAP) of 58 mmHg is why the pressor goes up early
+row: Fluid makes this shock worse | A central venous pressure (CVP) of 22 mmHg means an overfull chamber leaning on the left one. Water comes off, it does not go in
+row: Nitric oxide opens the lungs and not the body | It works where there is air, and is bound before it reaches the rest of her, so the body pressure is kept ([phnolab26])
+row: Decide about a machine before the arrest | Artificial lung support bridges patients to transplant with good one-year survival when it is started in time ([ecmolung13])
+
+tip: Two numbers tell you quickly how a right ventricle is doing: the tricuspid ring movement on the echo, where under 17 mm is poor and hers was 9 mm, and the pulmonary artery pulsatility index from the catheter, which was 2.2 in her.
+
+## Where to go next | g0=At the bedside
+The simulator runs this patient from the moment she arrives: [open the right heart crisis](/heart/?case=rvfcrisis) and work through the treatments in the order that suits your reasoning, or change the order and watch what it costs her.
+
+Two lessons sit beside this one. The case of a woman whose pulmonary arterial hypertension came on over a year, without an interruption of treatment, shows the same vessels in their slow form: [pulmonary arterial hypertension](/institution/case.html?guide=heart:pah). The case of a man whose right ventricle failed after his heart surgery shows a chamber that meets a new load without the years of thickening behind it.
+
+? Her pump has been restarted and her pressure is held. Her central venous pressure (CVP) is 19 mmHg, her cardiac index (CI) 1.8 and her legs are swollen. Which change is most likely to raise her forward output? | Your patient | g0@heart:normal=A healthy heart, to compare
++ Removing water so the right ventricle is smaller || A chamber that is less stretched squeezes better and stops pressing the shared wall into the left ventricle, so forward flow rises.
+- A 500 mL bolus of normal saline || Her filling pressure is already far above normal, and this is the one shock in which filling lowers the output.
+- A beta blocker to slow her heart rate || Her output depends on the rate while each beat is small, so slowing her would lower it further.
+- Stopping the nitric oxide now that she is better || Stopping it suddenly lets the lung vessels rebound shut, which is how this night began.
