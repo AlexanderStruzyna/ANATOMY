@@ -634,6 +634,9 @@ like: tazo | sulbactam | clavulanate => Some bacteria carry scissors that cut th
 like: nitrofurantoin => <b>Nitrofurantoin</b> breaks into sharp pieces inside the germ and damages everything there. It reaches a useful level only in the urine.
 like: ^(?!.*open fracture).*(septic shock|sepsis|overwhelming|within 1 h|within the hour) => In sepsis the bacteria multiply while everybody is still looking for them. So the first dose covers many kinds of germs, and it becomes narrower as soon as the cultures show the right one.
 
+= kpc-2~urine | Scissors against an antibiotic | Some bacteria carry scissors that cut even meropenem (blue) into useless pieces (gray).
+see: Each antibiotic of this family has a small ring, like a loaded spring, and with it the medicine breaks the wall of a bacterium. Some germs carry a protein that cuts this ring open. It is called KPC. The blue balls that go in are whole medicine, and the gray ones that come out are broken. One such protein can cut thousands of them in a second. It is rare, but it travels from germ to germ in hospitals and nursing homes, and this is why the team asks for the cultures of the last months.
+
 = kpc-3 | The scissors of resistant germs, blocked | Avibactam blocks the scissors with which a germ cuts the antibiotic.
 see: Some bacteria carry a protein that cuts even the strongest antibiotics (the pale balls). In the picture, avibactam sits between its blades. The antibiotic that is given together with it stays whole and can do its work.
 on: avibactam | vaborbactam | carbapenem-resistant

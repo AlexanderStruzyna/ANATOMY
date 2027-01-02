@@ -1112,3 +1112,76 @@ No clinician has reviewed these pages. Points without a source that was read:
 - MEN2: thyroid operation only after the adrenal operation; yearly metanephrines and calcium: general rule, no source cited for the intervals.
 - His calcitonin is raised in the simulator. The lesson does not say that he has a thyroid cancer.
 - The resistance is written as 3,440 in the lesson (the simulator's own value) and drawn as "about 3,430" in the close-up, because the drawing uses the exact mean pressure of 166.7 mmHg. Both are the same measurement rounded differently.
+
+## heart:hypovol (27-year-old woman, torn spleen after a crash), PR 787, 2027-01-02
+- Blood volume of 4.7 L: 65 mL for each kg (common for women). The source gives 70 mL for adults. A loss of about 1.7 L (36%) is ours, from the usual values of class III.
+- Cardiac output 2.8 and 4.9 L/min, strokes of 21 and 51 mL, resistance 1,900: worked out for her size together with the animations.
+- Goal of about 90 systolic instead of a lower one, because her Glasgow Coma Scale is 14: ours. Please check.
+- Coils into the artery of the spleen after she has answered to blood: follows the CT in her record ("after stabilization"). The US trauma guideline sends people who stay unstable to the operating room.
+- Newest full texts on bleeding and on the spleen are European and from the World Society of Emergency Surgery. They are used beside the two US (EAST) guidelines.
+- Tranexamic acid although she takes a birth control pill: the US label advises against the pair. The lesson gives it, and pauses the pill while she lies in bed. Please check.
+- Calcium kept at 1.1 to 1.3 mmol/L; hemoglobin every six hours, "every hour at first", call when it falls by 2 g/dL: ours.
+- Vaccines after coils: not settled in the sources. The lesson says so.
+- "The pressure fell in about 7 of 10 after the start of anesthesia": 107 of 151 injured people in one study.
+
+## heart:septic (81-year-old retired machinist, septic shock from a blocked kidney), PR 787, 2027-01-02
+- His height, weight and the stroke volumes worked out from the simulator's cardiac index and his body surface are ours, not from a source.
+- Systemic vascular resistance 480 at the start and 775 after the treatments: worked out from the simulator's own pressures and flow.
+- Meropenem as the first antibiotic and its dose for a creatinine clearance of 26 mL a minute (Cockcroft and Gault): ours, from the label. A center with little resistance may well start narrower.
+- Norepinephrine started at 8 mcg a minute: from the US label, not from a guideline.
+- Vasopressin 0.03 units a minute added and hydrocortisone 200 mg a day: from the 2021 Surviving Sepsis guideline.
+- Fluid in 500 mL steps with a leg raise between them: ours, from the guideline's advice to give fluid in steps and measure the answer.
+- The call limits in the lesson (a fever above 103 F, urine under 35 to 40 mL an hour) are ours, meant as teaching, not a standard.
+- Blood sugar held at 144 to 180 mg/dL: from the Surviving Sepsis guideline, checked against the 2021 text.
+- A nephrostomy tube rather than a stent for an infected blocked kidney: ours, from usual practice in an unstable patient. Please check.
+- Platelets above 50,000 before the tube: from a 2019 radiology society guideline found through a search, not read in full.
+- The creatinine of 1.6 after three days and 1.2 after three weeks, and the scope three weeks later: ours, a plausible course, not from a source.
+- "He perhaps missed his levodopa" is a supposition of the lesson, not given in the case.
+- Tamsulosin and metformin held: usual practice in shock, no source cited.
+
+## heart:burnshock (48-year-old man, warehouse supervisor, 45% flame burn), PR 787, 2027-01-02
+- His weight: the introduction and heart/patients.js say 222 lb (101 kg, BMI 31), while heart/scen4.js said 85 kg. The lesson follows 101 kg, so the first day comes to 9,090 mL instead of 7,650. The animations thread was asked to correct the simulator text.
+- Cardiac output 4.3 and 6.7 L/min, strokes of 33 and 60 mL, resistance 1,240 and 870: worked out from the cardiac index of the simulator and his body surface (2.25 m2).
+- "About 2.2 liters behind at hour six" and the catch-up over the two hours that are left: ours, from the guideline's eight-hour block.
+- Urine goal 50 mL an hour (0.5 mL per kg). The 2023 American Burn Association guideline names 2 mL per kg and percent as the starting rate; the urine goal in the lesson comes from the older guideline and from daily practice. Please check.
+- "Raise or lower the rate by about a third" when the urine misses its goal: common practice, no number from a guideline.
+- Albumin after 8 to 12 hours: the guideline says to consider albumin, above all in large burns, but leaves the hour open. The lesson follows the two trials (ABRUPT, ABRUPT2).
+- Rule of nines and "the palm is about 1%": standard teaching, no study cited.
+- Revised Baux score 93 (48 years + 45%): from the 2010 paper. The lesson gives no death rate from it on purpose.
+- Carboxyhemoglobin "below 3% normal, 5 to 10% in a smoker": usual reference values, not from a cited source.
+- "A lactate above 10 points at cyanide": from a study of 1,252 suspected cyanide cases in the United Kingdom, which found a lactate above 11 in fatal cases.
+- Belly pressure above 20 mmHg with a failing organ as the limit to act: from the 2025 review.
+- Potassium 5.9 explained by dying cells and broken muscle: fits the case data. No treatment of the potassium is given in the lesson.
+- Propranolol "in some centers": the meta-analysis found a lower heart rate and less blood needed, no effect on death.
+- The numbers after the treatments (112/66, CVP 8, 6.7 L/min) are the simulator's own.
+
+## heart:vasoplegia (66-year-old man, school bus driver, warm shock after triple bypass), PR 787, 2027-01-02
+- His size (5 ft 8 in, 172 cm, 179 lb, 81 kg, BMI 27) is ours: the case gave none. It was added to the introduction and to heart/patients.js so that the doses in micrograms for each kilogram have something to stand on.
+- Cardiac output 6.7 L/min, stroke volume 63 mL and systemic vascular resistance 560: worked out from the simulator's cardiac index and a body surface of 1.97 m². The animations thread was asked to set co 6.7 and svr 560 in heart/scen5.js so that the chips agree.
+- Norepinephrine 0.3 mcg/kg/min described as about 24 mcg a minute: arithmetic from his weight. The starting range of 8 to 12 mcg a minute is from the US label.
+- A mean arterial pressure goal of 65 mmHg: usual practice and the goal in the pathway, not a number proven for this group.
+- "Vasopressin 0.03 units a minute, fixed, added rather than replacing": from the label and the expert pathway. In the VANCS trial vasopressin was the first medicine, not an addition, so the lesson's order follows practice and the pathway rather than that trial exactly. Please check.
+- The incidence "5 to 44 in 100" and "up to 74 in 100 with a weak ventricle and a long run": from the 2022 review, which quotes older series.
+- Methylene blue 1.5 to 2 mg/kg over 20 minutes, about 120 mg for him: dose from the trials quoted in the 2022 review, not from the label, which covers methemoglobinemia only.
+- The contraindications (G6PD deficiency, serotonergic medicines) and the warning that the oximeter reads falsely low are from the US label of ProvayBlue.
+- Ionized calcium 4.4 mg/dL called "just under usual 4.5 to 5.3": reference range from usual laboratory values, not cited.
+- "Rewarmed to 36.5 C (97.7 F)" and the sedation line: ours, not in the case data.
+- The next morning (norepinephrine 0.08 mcg/kg/min, lactate 1.4, urine 60 mL an hour) is a plausible course written by us, not simulator data.
+- Holding the ACE inhibitor before surgery and keeping it stopped until the vasopressors are off: from the pathway and usual practice.
+- Angiotensin II and hydroxocobalamin numbers are from the cited studies. Neither has been shown to lower death after heart surgery.
+- Vasopressin 94/52 with CI 3.1 (6.1 L/min) gives SVR 790, the 250 mL bolus 82/42 with CI 3.5 (6.9 L/min) gives 550, and methylene blue 112/62 with CI 2.8 (5.5 L/min) gives 1,060. The close-up and the case engine carry the same figures.
+
+## heart:pah (42-year-old woman, flight attendant, pulmonary arterial hypertension with systemic sclerosis), PR 787, 2027-01-02
+- Her size (5 ft 7 in, 170 cm, 168 lb, 76 kg, BMI 26) is ours: the case gave none. It was chosen so that the body surface of 1.89 m² fits the simulator's cardiac index of 1.7 with an output of 3.2 L/min, and it was added to the introduction and to heart/patients.js.
+- Pulmonary vascular resistance 12.5 Wood units before and about 6.4 after the treatment: worked out from the simulator's own pressures and flow, not given in the case.
+- Stroke volume 30 mL: 3,200 mL divided by 108 beats.
+- The definition (mean pulmonary artery pressure above 20 mmHg, occlusion pressure 15 mmHg or less, resistance above 2 Wood units) and the five groups are from the 2022 European guideline.
+- Risk table and survival figures are from COMPERA 2.0 (1,655 patients). The lesson says "about 1 in 5 die within a year" in the high group, which follows the 78% one-year survival in that study.
+- Wall thickness "3 to 5 mm" for the right ventricle and "9 to 11 mm" for the left: usual reference values, not cited.
+- "A right ventricle uses about a fifth of the energy of the left for the same blood": textbook physiology, no source cited. Please check.
+- Inhaled nitric oxide at 20 parts per million: from the US label, which covers newborns only. The lesson says plainly that the use in an adult is outside the label.
+- Holding the blood pressure up with norepinephrine for coronary perfusion of the right ventricle, no fluid, careful ventilation: from the 2016 Heart Failure Association statement.
+- Mortality of operations in these patients (2 to 18 in 100 elective, 15 to 50 in 100 emergency): from the 2021 anaesthesia review.
+- The last question about flying rests on the mechanism that low oxygen tightens lung vessels. No study on air travel in this illness was read, and no number is given.
+- The course after the crisis (off the gas in two days, tablets plus a prostacyclin, falling NT-proBNP) is ours, not simulator data.
+- Annual screening in systemic sclerosis and the DETECT score: from the 2024 review and the 2020 systematic review.
