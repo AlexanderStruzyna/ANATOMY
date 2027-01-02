@@ -1055,3 +1055,17 @@ No clinician has reviewed these pages. Points without a source that was read:
 - VExUS grade 3 with its risk comes from people after heart surgery.
 - "Each such episode leaves a small scar" and "the tubes are pressed flat by the veins": teaching pictures, the second from animal work and reviews.
 - Dobutamine is shown as the step she does not need, although the simulator offers it as the third treatment.
+
+## heart:gcm (43-year-old man, landscaper, giant cell myocarditis), PR 774, 2027-01-01
+- Doses follow one European review of 2026 (PubMed 42624936): methylprednisolone 1,000 mg a day for three days, then prednisone 1 mg per kg (80 mg), antithymocyte globulin 1 mg per kg once, cyclosporine level 150 to 250 ng/mL. US centers may use other plans. The US label of antithymocyte globulin gives 1.5 mg per kg and day for kidney transplants.
+- No controlled comparison of these medicines exists. The lesson says so.
+- "Methylprednisolone calms the macrophages within hours and does not hide the giant cells from the pathologist when it is given for a short time": usual teaching, no source of our own.
+- "An answer from the pathologist within hours when somebody calls": depends on the hospital.
+- Whether mesalamine was the cause is left open; it was stopped. "Mesalamine is taken again only if the heart team agrees" is our wording.
+- Pulmonary artery pulsatility index 0.9 as "too weak" for the right heart: the limit differs between studies.
+- The course after the machines (months later 86, 108/64, 5.0 L, ejection fraction 41%) follows the last step of the simulator; the chamber of 140 mL is ours.
+- Defibrillator after the first stormy weeks, a vest until then: no guideline number for giant cell myocarditis. Arm below the shoulder for about six weeks.
+- Infliximab above 5 mg per kg in heart failure: from the US label.
+- Preventive tablets against Pneumocystis and viruses: general practice under such medicines, no dose named.
+- Fever of 100.4 °F (38 °C), two pounds in a day or five in a week as limits for a call.
+- "People on ECMO stand at the top of the list in the United States": status 1 for venoarterial ECMO, may be reviewed after seven days.

@@ -2357,3 +2357,21 @@ acetkid23 | Acetazolamide and the kidneys, ADVOR trial (Eur Heart J 2023) | http
 creatrise23 | How to read a rising creatinine while water leaves (2023) | https://pubmed.ncbi.nlm.nih.gov/36684603/
 chlorolab26 | Chlorothiazide for injection, US label, 2026 | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5b5d8a97-1428-4047-8e6c-b778429a26e4
 metolalab26 | Metolazone tablets, US label, 2026 | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=89201e19-d0e8-4192-b2a1-150e9d2c104d
+giantrev26 | Giant cell myocarditis, a review of everything known (Heart Fail Rev 2026) | https://pubmed.ncbi.nlm.nih.gov/42624936/
+giantfin13 | Giant-cell myocarditis in Finland, 32 people (Circ Heart Fail 2013) | https://pubmed.ncbi.nlm.nih.gov/23149495/
+giantfar16 | Five years with giant-cell myocarditis, 46 people (Eur J Heart Fail 2016) | https://pubmed.ncbi.nlm.nih.gov/27407025/
+giantstop08 | What happens when the medicines are stopped (Am J Cardiol 2008) | https://pubmed.ncbi.nlm.nih.gov/19026310/
+giantback15 | Giant cells that came back after years, 26 people (Am J Cardiol 2015) | https://pubmed.ncbi.nlm.nih.gov/25882774/
+giantbeat16 | Dangerous rhythms in giant-cell myocarditis, 51 people (2016) | https://pubmed.ncbi.nlm.nih.gov/27913400/
+giantpump18 | Giant-cell myocarditis on machines, France (Int J Cardiol 2018) | https://pubmed.ncbi.nlm.nih.gov/29306448/
+giantatg15 | Antithymocyte globulin in giant-cell myocarditis (Am J Cardiol 2015) | https://pubmed.ncbi.nlm.nih.gov/26048854/
+giantsarc03 | Giant cells or sarcoidosis? 115 people compared (J Am Coll Cardiol 2003) | https://pubmed.ncbi.nlm.nih.gov/12535829/
+giantearly23 | Early biopsy in fulminant myocarditis, 419 people (Eur Heart J 2023) | https://pubmed.ncbi.nlm.nih.gov/37941449/
+giantfuse00 | How giant cells are made (Curr Opin Hematol 2000) | https://pubmed.ncbi.nlm.nih.gov/10608503/
+giantbowel24 | Bowel disease and inflamed hearts, Sweden (Am J Gastroenterol 2024) | https://pubmed.ncbi.nlm.nih.gov/38315442/
+giantmesal25 | Inflamed hearts from mesalamine, 43 people (2025) | https://pubmed.ncbi.nlm.nih.gov/40027008/
+giantduo21 | A small pump beside ECMO, 972 people (2021) | https://pubmed.ncbi.nlm.nih.gov/34957789/
+atglab26 | Thymoglobulin (antithymocyte globulin), US label 2026 | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=bbd8ab99-552e-4b81-aca4-6b0c7af8b9ae
+neorlab26 | Neoral (cyclosporine), US label 2026 | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=94461af3-11f1-4670-95d4-2965b9538ae3
+inflilab26 | Infliximab, US label 2026 | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=dbf738c4-3fac-4422-a9d8-51d9c83a8789
+giantsoil22 | Giant cells again in a new heart, and an infection from the soil (2022) | https://pubmed.ncbi.nlm.nih.gov/36157972/

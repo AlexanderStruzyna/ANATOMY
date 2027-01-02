@@ -587,6 +587,9 @@ see: When the body breaks down old cells, the last step makes uric acid. This gr
 on: allopurinol | febuxostat
 like: lysis | leukemia | lymphoma => When a tumor breaks down quickly, a flood of uric acid can plug the kidneys. So allopurinol starts before the chemotherapy, together with much fluid.
 
+= cn-2~heart | A blocked switch | Tacrolimus, a relative of cyclosporine, lies between the parts. The T cell cannot multiply or call.
+see: The picture shows tacrolimus, which blocks the same switch as cyclosporine, only with another helper protein. Calcineurin is still there, but its partner can no longer reach it. So the T cell that knows the heart muscle stays silent. The same switch also works in the small vessels of the kidneys, and this is why the blood level is measured so often.
+
 = cn-2 | Tacrolimus at work | Tacrolimus (between the parts) blocks the switch that wakes the immune cells.
 see: T cells, the attackers of the immune system, need this protein (blue and green) as a switch to wake up. Tacrolimus first binds to a small helper protein (orange), and the two together cover the switch. Cyclosporine does the same with another helper. The T cells stay asleep and leave the new organ, or the patient's own tissue, in peace. The vessels of the kidney suffer from both medicines, so the level in the blood is measured regularly.
 on: tacrolimus | cyclosporine
@@ -911,6 +914,9 @@ but: mccune
 see: Near the end of pregnancy the muscle of the womb fills up with this <b>receptor</b>. In the picture oxytocin arrives from above and lies down in it. The part on the inside (orange and green) starts the signal, calcium rises, and the muscle squeezes. After the birth this closes the open vessels where the placenta was. If too much is given for too long, the cells pull these receptors in, and the womb stops answering. Then a medicine that works in another way is needed.
 on: oxytocin | uterotonics?
 not: stop oxytocin | second-line
+
+= cn-1~waiting | The switch inside a T cell | Calcineurin with an empty groove. When calcium rises, it tells the T cell to multiply and to call others.
+see: This protein sits inside each T cell. When the cell has found its shape, calcium streams in, and calcineurin wakes the genes for the messengers and for dividing. In his heart this happens all day long, and nothing lies in the groove that could hold it back. A steroid works at another place, later in the chain. This is why it quiets the attack for a while but does not end it.
 
 = cn-1~free | The switch is free | Calcineurin (the switch) with nothing in its groove: the T cell can be told to multiply.
 see: This is <b>calcineurin</b>, a protein inside his T cells. Think of it as a switch. When a T cell has met a foreign cell, calcium turns the switch on, and the order "multiply" goes to the nucleus. Tacrolimus normally lies in front of it, so the order is not passed on. With a level of 3.1 many switches are free, and nobody notices anything for days.
