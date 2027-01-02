@@ -2416,3 +2416,18 @@ acetabp22 | Acetaminophen every day and blood pressure, 110 people (Circulation 
 bphf96 | From high blood pressure to heart failure, 5,143 people (JAMA 1996) | https://pubmed.ncbi.nlm.nih.gov/8622246/
 bpmillion02 | Blood pressure and death, one million adults (Lancet 2002) | https://pubmed.ncbi.nlm.nih.gov/12493255/
 lvmass03 | Treatment and the mass of the left ventricle, 80 trials (Am J Med 2003) | https://pubmed.ncbi.nlm.nih.gov/12867233/
+pheoguide14 | Endocrine Society, guideline on pheochromocytoma (2014) | https://pubmed.ncbi.nlm.nih.gov/24893135/
+pheocrisis23 | National Institutes of Health, crises from catecholamines, 2,600 patients (Lancet Diabetes Endocrinol 2023) | https://pubmed.ncbi.nlm.nih.gov/37944546/
+pheotest02 | Which blood or urine test is best? (JAMA 2002) | https://pubmed.ncbi.nlm.nih.gov/11903030/
+pheoheart23 | The heart muscle in pheochromocytoma (Front Endocrinol 2023) | https://pubmed.ncbi.nlm.nih.gov/37522121/
+pheopump25 | Heart pumps in the worst crises, 45 patients (J Clin Med 2025) | https://pubmed.ncbi.nlm.nih.gov/40142715/
+pheotime24 | 270 people tell of their way to the diagnosis (Endocr Relat Cancer 2024) | https://pubmed.ncbi.nlm.nih.gov/38657661/
+pheotriad09 | 201 people with pheochromocytoma in Germany (Eur J Endocrinol 2009) | https://pubmed.ncbi.nlm.nih.gov/19497985/
+pheoalpha20 | PRESCRIPT trial, two alpha blockers, 134 people (J Clin Endocrinol Metab 2020) | https://pubmed.ncbi.nlm.nih.gov/31714582/
+pheowait22 | Operation after a stunned heart, 37 people (Surgery 2022) | https://pubmed.ncbi.nlm.nih.gov/35589436/
+pheocost22 | Doxazosin or phenoxybenzamine, effect and price (Endocr Pract 2022) | https://pubmed.ncbi.nlm.nih.gov/35809774/
+pheometo18 | A crisis after metoclopramide (Am J Emerg Med 2018) | https://pubmed.ncbi.nlm.nih.gov/29534916/
+mentwo22 | Multiple endocrine neoplasia type 2, a review (Semin Cancer Biol 2022) | https://pubmed.ncbi.nlm.nih.gov/33812987/
+phentolab24 | Phentolamine for injection, US label, 2024 | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ed6c506c-5535-4b7c-ae1a-d63f09d796c9
+phenoxylab26 | Phenoxybenzamine capsules, US label, 2026 | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1d2108fa-4352-4f3f-9314-732ed8b6394c
+labetinj26 | Labetalol for injection, US label, 2026 | https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=abfc6b75-1ed5-41f1-0484-4597488237bc
