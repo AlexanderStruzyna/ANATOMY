@@ -8313,6 +8313,1026 @@ The companion case takes the same machine and the other cause of the same alarm:
 - The pump speed has dropped by itself || The speed is set and held by the controller, and his reads 5,400 turns a minute as it should.
 - His right ventricle has failed || That fills the neck veins and raises the central venous pressure (CVP), and neither is the case.
 
+=== heart:lvadsuction | 45
+
+# A stomach bug
+@patient
+
+## Two days that emptied him | g0=At the bedside
+His grandchild brought home a stomach bug, and he caught it. Two days of vomiting and diarrhea would make anybody weak. In a man whose left ventricle is emptied by a machine, the same two days do something more specific, because the machine takes out of the chamber exactly what it is set to take, whether or not there is enough in it.
+
+He also did what most people do: he kept taking his tablets. One of them is torsemide 40 mg, a strong water tablet, which goes on ordering his kidneys to pour out salt and water while his gut is already losing it at the other end.
+
+table: What he lost | Where it went
+row: Water and salt, through vomiting | The stomach contents carry sodium, potassium and chloride out with them
+row: Water and salt, through diarrhea | The gut normally reclaims several liters a day, and a bug turns that around
+row: Water and salt, through his kidneys | His water tablet, taken as usual every morning, on top of the other two
+row: Almost nothing taken in | Two days of nausea, a dry tongue and sips that came straight back
+
+warn: The tablet list is part of the examination in these patients. A water tablet and a stomach bug in the same week are a common way to arrive at this alarm, and the fix begins with stopping the tablet.
+
+## What the numbers show | g7p=What you find
+table: Measured | In him | Usual
+row: Heart rate (HR) | 104, with runs of extra beats | 60 to 100
+row: Mean arterial pressure (MAP) by Doppler | 60 mmHg | 70 to 90 mmHg is the aim with these pumps
+row: Central venous pressure (CVP) | 3 mmHg | 2 to 8 mmHg, and low for somebody with a weak heart
+row: Pulmonary artery occlusion pressure (PAOP) | 5 mmHg | 6 to 12 mmHg
+row: Controller flow | 2.6 liters a minute | His usual is between 4 and 5
+row: Pulsatility index | 1.6, fallen | Falls when the chamber is not filling around the pump
+row: Power | Normal and steady | It would climb if a clot were making the rotor fight
+row: LDH | 240 U/L, normal | It rises when red cells are ground up in a clotted pump
+
+sum: What the pump is moving | 2.6 liters a minute for a body surface of 2.08 m² | A cardiac index (CI) of about 1.25, where 2.5 to 4.0 is usual
+sum: What his kidneys show | Creatinine 1.9 mg/dL against his usual 1.1, with a blood urea nitrogen (BUN) of 48 | The ratio of the two, well over 20 to 1, is the pattern of a kidney that is short of blood rather than damaged
+sum: What he is short of | Potassium 3.1 mEq/L, sodium 132 mEq/L | Lost through the gut and through the water tablet, and low potassium is itself a reason for extra beats
+
+## What you find | g0=At the bedside;g7=His heart, 3D
+find: His tongue and the inside of his cheeks | Dry, with skin that tents when you pinch it. | The simplest evidence that the tank is empty, and in a patient with a pump it is worth more than any single number on the controller.
+find: The veins of his neck | Flat, even lying down. | The right side has little coming back to it. A full neck here would point at the right ventricle or at fluid around the heart instead, and the treatment would be different.
+find: Over his heart | The hum is there, and it changes pitch now and then as the controller drops the speed. | The sound of the pump answering its own alarm. A silent hum would be an emergency of another order.
+find: His monitor | Runs of wide extra beats, coming in bursts rather than steadily. | Each burst follows a moment when the wall of the chamber touched the inlet. The rhythm is a symptom here, not the disease.
+find: His controller | Low flow, pulsatility index 1.6, power normal, 41 suction events in 24 hours. | The number of events is the diagnosis written down. The controller has been recording what the chamber could not give it.
+find: His driveline exit site | Clean, dry, well anchored to his belt. | Takes infection along the cable off tonight's list.
+
+? A 62-year-old man with one of these pumps has a low-flow alarm. He is dry-mouthed with flat neck veins, a central venous pressure (CVP) of 2 mmHg and steady power. What comes first? | Empty, and it shows | g0@heart:normal=A healthy heart, to compare
++ Fluid, 250 to 500 mL at a time || The chamber is not being filled, and steady power with flat veins says there is no clot and no failing right ventricle, so volume is what the pump is missing.
+- Raise the pump speed to restore the flow || A faster rotor takes even more from an empty chamber and pulls its wall onto the inlet.
+- Start a medicine to tighten the arteries || That raises the pressure the pump has to push against and does nothing about the missing volume.
+- Arrange an urgent pump exchange || The power and the laboratory argue against a clot, and nothing here points at the device itself.
+
+? A 59-year-old woman with one of these pumps has been vomiting for a day. Her family asks whether she should take her usual water tablet this morning. What is the answer? | The tablet on a sick day | g0@heart:normal=A healthy heart, to compare
++ Hold it and call the team || A water tablet during a bug empties the tank from a third side, and these patients depend on a full chamber more than most people do.
+- Take it as usual, since heart failure needs it || It is needed on ordinary days. On a day of vomiting it adds to the loss rather than treating congestion.
+- Take half the dose to be safe || Half of the wrong direction is still the wrong direction while she is losing fluid.
+- Take it with extra salt and water || Drinking is exactly what she cannot do, which is why she is at risk.
+
+# The inlet bites
+
+## What the pump takes, and what it is given | g2p=His heart as a pump
+The rotor spins at the speed it has been set to, and it will take whatever the chamber offers. On a normal day his left ventricle fills between beats and the pump draws from a chamber with blood to spare. Tonight the chamber is nearly empty before the pump even starts to pull.
+
+When the chamber is emptied faster than it fills, the pressure inside it falls below the pressure outside, and the soft wall moves the only way it can: toward the lowest pressure, which is the mouth of the inlet. On his echo the left ventricle measures 3.4 cm across and the septum is bowed toward the cannula.
+
+why: This is the one failure that belongs to the machine rather than to the heart, and it has a name of its own. A <b>suction event</b> is the moment the wall reaches the inlet and covers it. The flow collapses, and the controller answers by dropping the speed for a few seconds until the wall falls away again.
+
+## Forty-one times in a day | g4p=Suction
+His controller has recorded 41 of these events in 24 hours. Each one is a small collision between a rotating inlet and living muscle, and the muscle answers the way irritated muscle always does, with extra beats.
+
+That is why his monitor shows runs of wide beats that come in bursts rather than steadily. They are not a primary rhythm problem and they will not be fixed by a rhythm medicine. They follow the suction, and they stop when the chamber is filled again.
+
+tip: Low potassium makes those beats more likely, and his is 3.1 mEq/L after two days of vomiting and a water tablet. Correcting the potassium and the magnesium is part of the treatment, not an afterthought.
+
+## The rhythm that hides | g5p=If it is ignored
+Something about these patients catches people out, and it is worth saying plainly. A continuous-flow pump goes on emptying the left ventricle even when that ventricle is fibrillating, so a patient can sit up, talk and look unremarkable in a rhythm that would put anybody else on the floor.
+
+Ventricular rhythms are common after one of these pumps is implanted: across the published series, between 20 and 60 of 100 patients have them, and 39 of 100 of those affected had never had such a rhythm before the operation [vadva22].
+
+warn: Look at the monitor with every low-flow alarm, whatever the patient looks like. The calm conversation in front of you is being held up by a machine, and the right ventricle, which has no pump, is being fed by a heart in that rhythm.
+
+## The chamber behind the chamber | g3=His heart, 3D
+One thing is easy to forget with a pump on the left: the blood it draws has to arrive through the right side first. The right ventricle has no machine. It pushes blood through the lungs on its own, and whatever it manages is what the left chamber has to offer the rotor.
+
+So dehydration hits him twice. Less blood returns to the right ventricle, and the right ventricle therefore sends less through the lungs, and the pump finds an empty chamber at the end of that chain. His pulmonary artery pressure of 18/8 mmHg and his wedge pressure of 5 mmHg are the measurements of that emptiness, taken one after the other along the road.
+
+why: It also explains why a failing right ventricle gives the same low-flow alarm as dehydration does. In both the left chamber is underfilled. The difference is the pressure behind the right ventricle, which is low when the tank is empty and high when the right ventricle itself is the problem, and that is why the neck veins decide the treatment.
+
+## What it has cost him | g6p=How his body reacts
+table: Measured | In him | What it says
+row: Creatinine | 1.9 mg/dL, usually 1.1 | The kidneys are being given 2.6 liters a minute instead of 4 to 5
+row: Blood urea nitrogen (BUN) | 48 mg/dL | A ratio to the creatinine well above 20 to 1 is the mark of a kidney short of blood rather than a damaged one
+row: Potassium | 3.1 mEq/L | Lost through vomiting, diarrhea and his water tablet, and a cause of extra beats in its own right
+row: Sodium | 132 mEq/L | He has been drinking small amounts of water while losing salt
+row: INR | 3.8, against a goal of 2 to 3 | Eating almost nothing for two days lowers the vitamin K coming in, so warfarin bites harder
+row: Hemoglobin | 14.9 g/dL | Normal, and a useful piece of information: he is dry, not bleeding
+
+sum: What the pump is short of | A pulmonary artery occlusion pressure (PAOP) of 5 mmHg and a central venous pressure (CVP) of 3 mmHg | Both low. The chamber the pump draws from is being offered very little
+sum: What the rest of him gets | a mean arterial pressure (MAP) by Doppler of 60 mmHg instead of 70 to 90 | Low enough to explain the kidneys, and measured as a single mean because he has no pulse
+
+>> From the stomach bug to the extra beats | The order of events | g2@heart:normal=A healthy heart, to compare
+
+? A 61-year-old man with one of these pumps is talking to you calmly while his monitor shows a broad, fast rhythm at 180. What should you do? | Calm, and in a bad rhythm | g0@heart:normal=A healthy heart, to compare
++ Treat the rhythm, even though he looks well || The pump keeps blood moving so he stays awake, while his right ventricle, which has no pump, is working in that rhythm and will fail if it goes on.
+- Ignore it, because he is stable || What you are seeing is a machine covering for a rhythm that nobody tolerates for long.
+- Disconnect the pump to see the true picture || Never. Stopping the pump takes away the only thing keeping him awake.
+- Ask him to cough and wait || That is for a slow heart in somebody without a pump, and his problem is a fast one that needs treating.
+
+? A 57-year-old woman with one of these pumps has bursts of wide beats and 33 suction events recorded overnight. Her potassium is 3.0 mEq/L. What is the first treatment? | Where the beats come from | g0@heart:normal=A healthy heart, to compare
++ Fluid and potassium || The beats follow the inlet touching the wall of an empty chamber, so filling it and correcting the potassium removes the cause rather than suppressing the symptom.
+- Amiodarone into the vein || Treating the rhythm leaves the chamber empty and the inlet still biting with every cycle.
+- An urgent pump exchange || Nothing here says the device is broken, and the events are about the volume inside the chamber.
+- A shock, because the beats are wide || She has a pulse generated by the pump and a cause that can be removed in minutes.
+
+# Empty or full?
+
+## One alarm, two opposite answers | g1=His heart, 3D
+Every low-flow alarm comes down to one question that has to be answered before anything is given: is there too little blood in the chamber, or too much pressure behind it? The treatments point in opposite directions, and the examination answers it in under a minute.
+
+table: What you see | Too little blood (his) | Too much pressure behind
+row: Neck veins | Flat | Standing up to the jaw
+row: Central venous pressure (CVP) | 3 mmHg | Often above 15 mmHg
+row: Liver edge | Not felt | Enlarged and tender
+row: Echo | A small left ventricle, septum bowed toward the inlet | A big right ventricle, or fluid around the heart
+row: What helps | Fluid, and stopping the water tablet | Support for the right ventricle, or drainage of the sac
+row: What harms | Raising the speed | Fluid
+
+warn: The two can look identical on the controller screen. Both give a low flow, a low pulsatility index and normal power. Only the patient and the ultrasound separate them, which is why nobody should treat the number alone.
+
+## And the third answer | g10p=What to watch
+The third cause is the pump itself, and it is separated by two things that have nothing to do with volume: the power the rotor draws and the laboratory evidence of destroyed red cells.
+
+table: Finding | Empty chamber, as in him | A clot in the pump
+row: Power | Normal and steady | Climbing, often over days
+row: Flow reading | Low, and honest | Can read falsely high, because flow is calculated from power
+row: LDH | Normal. His is 240 U/L | Rising, often several times the usual value
+row: Urine | Clear | Dark, like tea, from free hemoglobin
+row: Answer to fluid | Flow rises and the alarm settles | No lasting change
+
+num: the markers in the blood, not the numbers on the pump | were what changed in patients admitted with a clot in the rotor | Measurements from the pump and from the echo did not differ between those with and without a clot, while the LDH and the free hemoglobin did | vadthromb14
+num: a ramp study | is how a center answers the question properly | The speed is raised in steps with an echo running, and the size of the left ventricle and the opening of the aortic valve are watched at each step. It is used both to look for a clot and to set the best speed | vadecho15
+
+@alike Why this pump is calling for help | g6=His heart, 3D
+dx: ! A clot in the rotor | Power climbing, dark urine, a rising LDH, no answer to fluid | The pump is destroying red cells and may stop. The decision belongs to the implanting center, tonight.
+dx: ! The right ventricle failing | A high central venous pressure (CVP), full neck veins, a tender liver, a small left ventricle that cannot be filled | The pump cannot move what the right side does not deliver, and fluid alone will not fix it.
+dx: ! Blood or fluid around the heart | Filling pressures high and equal, a quiet heart, most often in the weeks after the operation | Drainage, not volume. The outside of the heart is the problem.
+dx: ! A broken cable or a flat battery | No hum, controller alarms, a patient who becomes gray within minutes | The fastest to find and the fastest to fix. Check power before anything else.
+dx: Too little blood in the chamber | Flat neck veins, a dry tongue, a low central venous pressure (CVP), steady power, suction events recorded | His. Fluid, stop the water tablet, correct the potassium, and lower the speed if it keeps happening.
+dx: A fast abnormal rhythm | Wide beats on the monitor in somebody who looks comfortable | Common after these pumps, and easy to walk past because the machine hides it.
+settle: Flat neck veins with steady power and a normal LDH means an empty chamber. Full neck veins mean the right side or the sac around the heart. Climbing power with a rising LDH means the pump.
+trap: Reading the flow number as a measurement. It is calculated from speed and power, so a clot that makes the rotor work harder can push the displayed flow up while the patient gets worse.
+
+? A 54-year-old man with one of these pumps has a low-flow alarm. His neck veins are full, his central venous pressure (CVP) is 18 mmHg and his liver is enlarged. The flow does not change after 500 mL of fluid. What fits? | Full, not empty | g0@heart:normal=A healthy heart, to compare
++ His right ventricle is failing || The pump can only pass on what the right side delivers, and congestion behind the right heart with no answer to fluid points there.
+- He is dry and needs more fluid || A central venous pressure of 18 mmHg and a big liver are the opposite of dry.
+- The controller is faulty || Two findings that agree with each other are rarely both artifacts.
+- His speed is set too low || A higher speed cannot help a chamber that is not being filled from behind.
+
+? A 66-year-old woman with one of these pumps has a flow reading that has risen over three days while she feels worse, her urine is dark and her LDH is 900 U/L. What does the rising flow mean? | A number that reads high | g0@heart:normal=A healthy heart, to compare
++ A struggling rotor inflates it || Flow is worked out from speed and power, so a clot that makes the rotor draw more power can push the displayed flow up while the real flow falls.
+- She is doing better than she feels || Her dark urine and her LDH say red cells are being destroyed, which is not improvement.
+- The pump has been turned up by mistake || A speed change is recorded, and it would not darken her urine.
+- She has become dehydrated || That lowers the flow reading rather than raising it, and it does not raise the LDH.
+
+# Fill and slow
+
+## Five hundred milliliters | g8p=The fluid
+The first treatment is the simplest one in this lesson: 500 mL of a balanced salt solution into a vein, over perhaps twenty minutes, and then a fresh look at him and at the controller.
+
+table: Measured | Before | After the 500 mL
+row: Heart rate (HR) | 104, with runs of wide beats | 92, sinus rhythm, the runs gone
+row: Blood pressure | 66/56 mmHg, a Doppler mean of 60 | 78/66 mmHg, a mean of 70
+row: Central venous pressure (CVP) | 3 mmHg | 6 mmHg
+row: Pulmonary artery occlusion pressure (PAOP) | 5 mmHg | 9 mmHg
+row: Cardiac index (CI) | 1.25 | 2.2
+row: Oxygen in the returning blood (SvO2) | 50% | 60%
+row: The septum on the echo | Bowed toward the inlet | Back toward the middle
+
+The extra beats stopped on their own. Nothing was given for them, and that is the proof of where they came from: the wall of the chamber is no longer being pulled onto the inlet forty times a day.
+
+why: Balanced salt solutions are used rather than normal saline because large amounts of saline load the body with chloride and push the blood toward acid. In a man who has already lost acid through vomiting the difference is small, and the habit is worth keeping anyway.
+
+## How much is enough | g8=His heart, 3D
+Fluid in a man with a weak heart is given in small amounts with a question after each one, because the same treatment that saves him here will drown him two liters later.
+
+- <b>The suction events stop.</b> The controller counts them, so this is a number you can watch rather than a feeling.
+- <b>The septum returns to the middle</b> on the echo, which is the picture of a chamber that is being filled again.
+- <b>The flow and the pulsatility index rise</b> and stay up between the boluses.
+- <b>The urine comes back</b>, which says the kidneys are being offered blood again.
+- <b>The neck veins begin to fill.</b> This is the point to stop, because anything beyond it is loading a right ventricle that cannot be helped by a pump on the left.
+
+warn: Two liters in and nothing improving is not a reason for a third. It is a reason to look again for the other causes: a failing right ventricle, fluid around the heart, a clot in the rotor or a rhythm nobody has looked for.
+
+## Then slow the rotor | g9p=The speed change
+Filling him helped, and it did not settle the question of why a man who lives with this pump could be tipped over by two days of a stomach bug. His speed may simply be set a little high for the size of his ventricle.
+
+So the second step is done with an echo running: the speed is lowered in small steps while somebody watches the septum and the aortic valve. The aim is a septum that sits in the middle and a valve that opens every few beats [vadecho15].
+
+table: Measured | After the fluid | After the speed change
+row: Heart rate (HR) | 92 | 86
+row: Blood pressure | 78/66 mmHg, a mean of 70 | 86/72 mmHg, a mean of 77
+row: Central venous pressure (CVP) | 6 mmHg | 7 mmHg
+row: Pulmonary artery occlusion pressure (PAOP) | 9 mmHg | 11 mmHg
+row: Cardiac index (CI) | 2.2 | 2.5
+row: Oxygen in the returning blood (SvO2) | 60% | 66%
+
+num: a septum in the middle | is the target of the speed setting, not the highest flow the machine can show | Too fast pulls the septum toward the inlet and empties the chamber; too slow lets blood stand in a ventricle that then clots and lets the left side congest | vadecho15
+num: an aortic valve that opens every few beats | is the other half of the same setting | A valve that never opens can clot above it and can fuse and then leak over months, so the teams deliberately leave the heart a little work to do | vadecho15
+
+err: To raise the speed when the flow reads low | In an empty chamber a faster rotor pulls the wall onto the inlet, the flow falls further and the extra beats multiply | Fill the chamber first, and change the speed only with an echo running and the center on the telephone
+err: To give amiodarone for the runs of wide beats | The beats are made by the inlet touching muscle. The medicine lowers the blood pressure and leaves the cause untouched | Fluid, potassium and magnesium, then look again at the monitor
+err: To send him home on his usual water tablet after the fluid | The tablet is what turned a stomach bug into a low-flow alarm | Hold it, write down when it restarts, and give him a rule for the next sick day
+err: To correct his INR of 3.8 with a large dose of vitamin K | He is not bleeding, and a pump that is thinned too little clots | Hold a dose or two of warfarin, find out why it rose, and recheck. The implanting center decides anything more
+
+? A 63-year-old man with one of these pumps has a low-flow alarm with flat neck veins. After 500 mL his flow rises and his extra beats stop, but the alarm returns each time he stands up. What is the next step? | When filling is not enough | g0@heart:normal=A healthy heart, to compare
++ Lower the speed with an echo running || A rotor set a little fast for his ventricle will keep pulling the wall onto the inlet whenever his filling dips, and the setting is adjusted while the septum is watched.
+- Give another two liters of fluid quickly || He has already answered to fluid, and more volume in a weak heart buys congestion rather than flow.
+- Start a medicine to tighten the arteries || That raises what the pump must push against and does nothing about the inlet.
+- Admit him for an urgent pump exchange || Nothing points at the device, and the setting is the thing that has not yet been changed.
+
+# Sick days
+
+## The rules he goes home with | g10p=What to watch
+He will have another stomach bug one day, and the difference between a telephone call and an ambulance is a short written plan that he and his family keep on the refrigerator.
+
+table: If this happens | Do this
+row: Vomiting or diarrhea for more than a few hours | Hold the water tablet and call the coordinator. Do not wait for the alarm
+row: The low-flow alarm sounds | Sit or lie down, drink if he can, and call. Standing up makes the filling worse
+row: Dizziness when standing | The same. It is often the first sign that the chamber is running dry
+row: Black stools or blood | An emergency: the other common trouble with these pumps is bleeding from the gut
+row: Dark, tea-colored urine | An emergency of a different kind: red cells being destroyed, which can mean a clot in the pump
+row: Any alarm he cannot silence within a minute | Spare controller, spare batteries, and the hospital
+
+tip: He carries a card with the pump model, the speed it is set to, his coordinator's number and his warfarin goal. In an emergency department that has never seen one of these pumps, that card is worth more than an hour of telephone calls.
+
+## Why his blood was too thin | g9=His heart, 3D
+His INR was 3.8 against a goal of 2 to 3, and it had not been changed by anybody. Two days of eating nothing is enough on its own: warfarin works by blocking the use of vitamin K, and vitamin K comes almost entirely from food, above all from green vegetables.
+
+So an empty stomach makes warfarin stronger, and a week of salads makes it weaker. The same is true of many medicines started for the illness of the week, above all some antibiotics, which is why these patients are told to report every new prescription before they take it.
+
+warn: The answer tonight is not a big dose of vitamin K. He is not bleeding, his pump needs thin blood, and a heavy-handed reversal can end in a clotted rotor. One or two doses of warfarin are held and the value is checked again.
+
+## Telling it to the next person | g8=His heart, 3D
+how: Name the machine and the cause in one sentence: a continuous-flow pump for 14 months, dry after two days of vomiting and diarrhea with his water tablet still running.
+how: Give the two numbers that prove it: a central venous pressure (CVP) of 3 mmHg with a wedge pressure of 5 mmHg, and 41 suction events recorded in 24 hours.
+how: Say what argues against the dangerous alternatives: steady power, an LDH of 240 U/L, flat neck veins and a normal right ventricle on the echo.
+how: Say what was done and what it did: 500 mL of balanced fluid, the extra beats stopped, then the speed lowered under echo with the septum back in the middle.
+how: Say what has changed for home: the water tablet is held, potassium replaced, the INR rechecked, and a sick-day plan written down.
+
+? A 59-year-old woman with one of these pumps has an INR of 4.2 after a week of antibiotics for a chest infection. She is not bleeding. What is usually done? | Thin blood, no bleeding | g0@heart:normal=A healthy heart, to compare
++ Hold a dose or two and recheck || The pump needs her blood thin, so the value is brought back gently while the reason, here the antibiotic, is dealt with.
+- Give 10 mg of vitamin K into the vein || That reversal is for serious bleeding, and in a patient with a pump it risks a clot in the rotor.
+- Stop the warfarin for a week || A week without it is how a rotor clots, and nobody stops it for a value alone.
+- Change her to a direct oral anticoagulant || Those have been tried in these patients and are not the standard choice, and such a change is never made in an emergency department.
+
+# Remember
+
+## The six things | g4=His heart, 3D
+table: The point | Why it matters
+row: The pump takes what the chamber offers | Two days of vomiting with a water tablet still running is enough to empty it
+row: A suction event is the wall on the inlet | The flow collapses, the controller drops the speed, and the muscle answers with extra beats
+row: The extra beats are a symptom | They stop when the chamber is filled, and a rhythm medicine treats the wrong thing
+row: Flat veins or full veins decides everything | Flat means fill him, full means the right ventricle or the sac around the heart, and the two treatments are opposites
+row: Power and LDH rule out the pump | Steady power with an LDH of 240 U/L argues strongly against a clot in the rotor [vadthromb14]
+row: Speed is set with an echo, not by the flow number | The aim is a septum in the middle and an aortic valve that opens every few beats [vadecho15]
+
+tip: A patient with one of these pumps can hold a normal conversation in a ventricular rhythm, because the machine keeps moving blood. Look at the monitor with every alarm, however well he looks [vadva22].
+
+## Where to go next | g0=At the bedside
+The simulator runs him from the moment the alarm sounds, with the controller numbers, the echo and both treatments in order: <a href="/heart/?case=lvadsuction">open the low-flow alarm</a>.
+
+The companion case has the same machine and the other common reason for the same call: a man who is bleeding from the stomach, where the pump itself has destroyed the glue that holds platelets in place. Reading the two together gives you nearly every pump call you will take.
+
+? His controller shows 41 suction events, a flow of 2.6 liters a minute and normal power, his neck veins are flat and his LDH is 240 U/L. What does he need? | Your patient | g0@heart:normal=A healthy heart, to compare
++ Fluid, and his water tablet held || Flat veins with steady power and a normal LDH put the problem in the volume he has lost, so filling the chamber is what stops the suction.
+- A higher pump speed || A faster rotor pulls the wall of an empty chamber onto the inlet and makes the flow worse.
+- An urgent operation to change the pump || Nothing points at the device: its power is steady and the laboratory shows no destroyed red cells.
+- A medicine for the wide beats on his monitor || The beats follow the suction, and they stop when the chamber is filled.
+
+=== heart:ecmo | 45
+
+# After the flu
+@patient
+
+## A week that changed everything | heart/twoflowsmeet/0=The flu in her muscle
+A week ago she had influenza B and did what most people do: she carried on, felt terrible, and expected to be better in a few days. Instead the virus reached her heart muscle, and her immune system followed it there.
+
+What damages the heart in this illness is only partly the virus. The immune response that clears it also attacks the muscle cells among which it is hiding, the muscle swells, and the cells that survive cannot contract properly. When that happens quickly and severely it is called <b>fulminant myocarditis</b>, and the word fulminant is the important one: this is the form that arrives in hours and that can kill a healthy young person in a day.
+
+why: The cruel part of this illness is also the hopeful part. Inflamed muscle is not dead muscle. If the rest of the body can be carried through the first days, a heart that is managing 10% of its work today can be close to normal in two weeks, which is exactly why a machine outside the body is worth its risks in a woman of 38 [myoaha20].
+
+## The night before the machine | g2p=The pump gives up
+Nothing about her collapse was slow. Over one day her blood pressure fell while her heart rate climbed, her skin turned cold and her lactate rose. The team did what comes before a machine, in order, and the order is worth knowing because each step buys a little and costs a little.
+
+table: What was tried | What it was meant to do | Why it was not enough
+row: Dobutamine | Make the weak muscle squeeze harder | An inflamed cell that is asked to work harder burns more oxygen and fires more easily. It bought hours
+row: Norepinephrine | Hold the blood pressure up so the heart and brain stay supplied | It raises the pressure her failing ventricle has to push against, and it cannot make muscle contract
+row: A balloon pump in the aorta | Lower the load in the moment the ventricle opens its valve | It helps a little at the margins and it cannot replace a pump that is managing 10%
+row: Twice, a dangerous rhythm | Treated each time | An inflamed, stretched ventricle fires by itself, and each episode took her further down
+
+warn: This is the point at which the decision has to be made, not later. A machine started after the kidneys and the liver have failed has a far worse outcome, and every team that does this work says the same thing: the commonest mistake is to wait.
+
+## Why she still went to the catheter laboratory | g8p=Her angiogram
+She is 38 years old with no risk factors, and yet she was taken for an angiogram before the machine was started. That is not a contradiction: the one illness that must not be missed in a collapsing heart is a blocked coronary artery, because that one has a treatment of its own and the clock is running on it.
+
+Her arteries were clean. There was no narrowing and no clot, and her left ventricle was weak everywhere rather than in the territory of one artery. Those two findings together say that this is not an infarct, and with her story, her influenza swab and her EKG they point firmly at inflamed muscle.
+
+tip: Weak everywhere against weak in one place is one of the most useful distinctions you can make at a bedside. One artery supplies one region, so muscle that has lost its artery fails in that region while the rest carries on. Inflammation is spread through the whole muscle, so the whole ventricle moves poorly.
+
+## What you find | g0=At the bedside;g7=Her heart, 3D
+find: Her arterial line | A nearly flat trace with a mean of 78 mmHg and a difference of only 10 mmHg between the top and the bottom. | The machine supplies the mean arterial pressure (MAP). The small difference is all that her own heart is adding.
+find: Her right groin | Two thick tubes and a thin third one, all secured, with the skin around them dry. | Drainage and return for the circuit, and the thin one carrying blood down the leg that the return tube would otherwise starve.
+find: Her right leg | Warm, with the same color as the left and a tissue oxygen reading within a fifth of it. | The distal perfusion catheter is working. This comparison is made every hour, because the leg is lost quietly.
+find: Her chest film | More water than yesterday, in both lungs. | The pressure in a left ventricle that cannot empty is being passed backwards into her lungs. This is the finding that drives the next decision.
+find: Her pupils and her sedation windows | Equal, reacting, and she moves all four limbs when the sedation is lightened. | The neurological examination is the one that cannot be replaced by a number, and the sedation window exists so that it can be done.
+find: The circuit | Blood leaving the oxygenator is bright red, the pressures across it are steady, the lines are not chattering. | A chattering line means the drainage cannula is sucking against an empty vein, and that is usually a sign that she needs volume.
+
+? A 29-year-old man collapses in cardiogenic shock three days after a flu-like illness. His angiogram is clean and his whole left ventricle moves poorly. What does the pattern suggest? | One region or all of it | g0@heart:normal=A healthy heart, to compare
++ Inflammation of the whole muscle || Each artery supplies its own region, so a weakness that involves the entire ventricle with clean arteries fits an illness spread through the muscle rather than a blocked vessel.
+- A blockage that opened by itself || The muscle supplied by that artery would still be stunned in its own region rather than everywhere.
+- A tear in one of his coronary arteries || That affects the region the torn artery supplies, and the angiogram would show it.
+- A long-standing weak heart that nobody noticed || Three days from well to shock is not the story of a slow illness, and the chambers would usually be enlarged.
+
+? A 35-year-old woman with this illness is on maximum dobutamine and norepinephrine with a rising lactate. Her team is discussing a machine outside the body. What is the argument for starting it now rather than tomorrow? | The cost of waiting | g0@heart:normal=A healthy heart, to compare
++ Organs already failing recover less well || Outcomes fall sharply once the kidneys and the liver have been starved, so the machine is started while there is still something to protect.
+- The machine works better in the morning || Nothing about the machine depends on the hour, only on the state of the patient.
+- Waiting would let her heart recover by itself || Her lactate is rising on full support, which is the opposite of recovery.
+- Tomorrow the bleeding risk would be higher || The bleeding risk comes with the machine whenever it is started.
+
+# The circuit
+
+## Where the blood goes | heart/twoflowsmeet/1=Out, through and back
+Two thick tubes sit in the vessels of her right groin. One of them, the drainage cannula, reaches up the large vein into the right atrium and takes the blood that is coming back from her body. The other, the return cannula, sits in the femoral artery and sends blood back up toward her heart.
+
+Between the two stands a pump and an oxygenator. The pump is a rotor, like the one in a permanent heart pump, and the oxygenator is a box of thousands of hollow fibers with gas inside them and blood outside. Oxygen goes in through the wall of each fiber and carbon dioxide comes out.
+
+table: Part of the circuit | What it does | What is watched
+row: The drainage cannula | Takes blood from the right atrium | Chattering of the line means it is sucking against an empty vein
+row: The pump | Sets the flow, measured in liters a minute | The flow, and how hard it has to work for it
+row: The oxygenator | Adds oxygen and removes carbon dioxide | The gas flow sets the carbon dioxide, the oxygen percentage sets the oxygen
+row: The return cannula | Sends blood back up the aorta, against the direction her heart pumps | The pressure in the line, and the leg below it
+row: The distal perfusion catheter | A thin tube pointing down her leg from the same artery | The color, warmth and tissue oxygen of that leg
+
+num: 25.4 of 100 falling to 9.7 of 100 | is how often the leg below the cannula was starved of blood without and with that thin catheter | Her return cannula almost fills the artery it sits in, so very little blood gets past it. The catheter is recommended at the moment of cannulation rather than when the leg has already turned white | elsova21
+
+## Two pumps facing each other | heart/twoflowsmeet/2=Where the flows meet
+Here is the part that makes this machine different from every other one. Her own heart pushes blood up the aorta from the inside. The circuit pushes blood up the aorta from the groin, in the opposite direction. Somewhere in her aorta the two flows meet, and the place where they meet is called the mixing zone.
+
+Where that zone sits depends on how strong her heart is. Tonight her ejection fraction is 10% and her pulse pressure is 10 mmHg, so her heart contributes very little and the circuit's blood reaches almost to the arch. As her heart recovers, the zone is pushed further down the aorta, which is good news and a new danger at the same time.
+
+warn: Blood from her own heart goes through her own lungs, and her lungs are full of water. If her heart recovers while her lungs are still bad, the blood reaching her head and her right arm comes from her heart and can be poorly oxygenated, while her legs are supplied by the machine and look perfect. That is why the oxygen probe belongs on her right hand and the blood gases are taken from her right arm [elsova21].
+
+## The two dials, and what each one changes | heart/twoflowsmeet/3=Gas and speed
+Almost everything about this machine is set with two controls, and mixing them up is the commonest confusion at the bedside.
+
+table: The control | What it changes | What it does not change
+row: Pump speed, in revolutions a minute | The flow, in liters a minute, and with it the blood pressure and the oxygen delivered to her organs | It has little effect on her carbon dioxide
+row: Sweep gas, in liters a minute | How much carbon dioxide leaves her blood, because fresh gas carries it away from the other side of the fibers | It barely changes her oxygen
+row: Oxygen percentage in that gas | How fully the blood leaving the oxygenator is loaded with oxygen | Nothing about her carbon dioxide
+
+why: Carbon dioxide crosses the fibers about twenty times more readily than oxygen, so a small gas flow clears it easily while oxygen loading depends on how much blood passes the fibers and how much oxygen the gas holds. That is the reason the sweep gas is the carbon dioxide dial and the pump is the oxygen dial.
+
+warn: Both a very low carbon dioxide and a very high oxygen in the blood leaving the oxygenator are known to worsen outcomes, and both happen easily, because a box of fibers clears carbon dioxide far better than any pair of lungs. Her sweep gas is raised in steps, and a blood gas is taken after every change of the machine's settings rather than once a shift [elsova21].
+
+## What her numbers mean on support | g7p=Her numbers now
+table: Measured | In her | What it says
+row: Pump flow | 4.2 liters a minute | The machine is doing nearly all of the work of her circulation
+row: Mean arterial pressure (MAP) | 78 mmHg | Good, and it is the machine's pressure rather than hers
+row: Pulse pressure | 10 mmHg, an almost flat arterial line | The difference between the top and bottom of her own beat, and the best bedside measure of how much her heart is still doing
+row: Central venous pressure (CVP) | 10 mmHg | Reasonable drainage into the circuit
+row: Pulmonary artery occlusion pressure (PAOP) | 18 mmHg | High, and this is the warning number on this page
+row: Oxygen in the returning blood (SvO2) | 68% | The supply is meeting the demand at last
+row: Lactate | 9.2 falling to 3.4 mmol/L | The single best sign that the machine is working, because it measures the organs and not the pump
+
+sum: Her body surface | 5 feet 6 inches and 150 pounds gives about 1.76 m² | A flow of 4.2 liters a minute is therefore about 2.4 liters for each square meter, which is a normal cardiac index provided by a machine
+sum: What her own heart adds | A pulse pressure of 10 mmHg with an ejection fraction of 10% | Almost nothing, and that is why her aortic valve opens only every few beats
+
+? A 44-year-old man on this machine has a saturation of 99% on his left foot and 82% on his right hand, and his heart has begun to beat more strongly. What does this mean? | Two circulations, one body | g0@heart:normal=A healthy heart, to compare
++ His own heart is supplying his head || Blood from his own heart passes his own sick lungs and reaches the upper body, while the machine supplies the lower body, so the head and the right arm can be blue while the legs are pink.
+- The probe on his hand is faulty || Two probes that disagree in this pattern, in a patient whose heart is recovering, describe a known and dangerous situation rather than a fault.
+- The machine flow is too high || A high flow would supply more of him, not less, and would not darken the blood reaching his head.
+- He has a clot in the arm with the low reading || A clot would make the reading unobtainable rather than steadily low, and the pattern here is upper body against lower body.
+
+? A 52-year-old woman is being cannulated in the groin for this machine. The return cannula nearly fills her femoral artery. What else belongs at the same moment? | The leg below the tube | g0@heart:normal=A healthy heart, to compare
++ A thin catheter pointing down the leg || The guideline asks for the distal perfusion catheter at the time of cannulation, because a leg starved from the first hour can be lost before anybody notices.
+- A pressure bandage over the groin || That would reduce what little flow reaches the leg.
+- A second arterial line in the same leg || It measures without delivering anything, and this leg needs blood rather than monitoring.
+- Nothing, as long as the foot is checked every hour || By the time the foot changes, muscle has already been damaged, which is why the catheter is placed in advance.
+
+# The full left heart
+
+## The chamber that cannot empty | heart/twoflowsmeet/4=The full left heart
+The machine drains blood from the right side of her heart, which is the good half of the arrangement. The trouble is at the other end. All of that blood is returned into her aorta, and her left ventricle, which can manage only 10% of its contents with each beat, now has to push against a pressure the machine is holding up.
+
+So blood arrives in her left ventricle from her lungs, and almost none leaves it. The chamber fills and stretches. The pressure inside it rises, and that pressure is passed backwards through the left atrium into her lungs. Her pulmonary artery occlusion pressure of 18 mmHg and the worsening water on her chest film are the measurements of that backwards pressure.
+
+why: This is the one harm the machine creates all by itself, and it is not rare. The same flow that is saving her organs is loading the chamber that is trying to recover, and a chamber under that much tension recovers less well than one that is allowed to rest.
+
+## Reading the signs early | heart/twoflowsmeet/5=Signs to act on
+The guideline sets out the findings that say the chamber needs letting out, and it grades each one, because a mild sign is watched while a severe one is acted on at once. Her own readings are put beside them here.
+
+table: Sign | Mild | Moderate | Severe, act now | In her
+row: The arterial line | Slightly weak beat | Clearly weak beat | Almost pulseless | 10 mmHg, a clearly weak beat
+row: The aortic valve on the echo | Opens every 2 beats | Opens every 3 to 4 beats | Never opens | Opens every few beats
+row: Left ventricle stretched, and smoke inside it | Mild | Moderate | Severe | Both present, moderate
+row: Central venous pressure (CVP) | 8 to 12 mmHg | 12 to 16 mmHg | Over 20 mmHg | 10 mmHg
+row: Pulmonary artery occlusion pressure (PAOP) | 13 to 18 mmHg | 18 to 25 mmHg | Over 25 mmHg | 18 mmHg
+row: Oxygen in the blood returning to the heart | 75 to 55% | 55 to 45% | Under 45% | 68%
+
+sum: Where she sits | Three findings in the moderate column and none in the severe one, with a chest film that is getting wetter | She is not an emergency this minute, and she is on the way to one, which is why the chamber is unloaded today rather than tomorrow [elsova21]
+
+warn: Standing blood in a chamber that never empties forms clot, and a clot in the left ventricle or in the root of the aorta on this machine is a catastrophe. That is why the list above is acted on rather than watched.
+
+## What the echo is asked every day | g6p=How her body reacts
+The machine gives numbers continuously, and almost none of them say what her left ventricle is doing, so the echocardiogram is the instrument that answers that question and it is repeated rather than done once.
+
+Four things are looked for each time. Whether the aortic valve opens, and on how many beats out of ten. How stretched the left ventricle and the left atrium are compared with yesterday. Whether there is the swirling haze of slow blood, which the reports call a smoke-like effect, in the chamber or above the valve. And whether the ventricle is beginning to move better, which is the first sign that she is recovering.
+
+why: The guideline asks for serial echocardiography rather than a single study for exactly this reason: every decision on this machine, from unloading the chamber to lowering the flow to taking her off it, is a decision about a ventricle that cannot be judged from the monitor [elsova21].
+
+tip: Ask for the echo to be repeated after every change of the machine's flow, not only in the morning, because the flow is the thing that changes the load on that chamber.
+
+## Letting the chamber out | heart/twoflowsmeet/6=Letting it out
+There are gentle ways and firm ways to take the load off, and they are tried roughly in that order, from the ones that cost nothing to the ones that need another catheter.
+
+- <b>Lower the machine flow a little.</b> Less blood is pushed against the valve, so her ventricle can open it more easily, and this costs only a small amount of support.
+- <b>A small amount of a medicine that makes the heart squeeze.</b> A ventricle that empties a little more keeps its own valve open.
+- <b>Take water off</b>, with a diuretic or with dialysis, so that less volume arrives in the chamber in the first place.
+- <b>A balloon pump in the aorta</b>, which lowers the pressure the ventricle has to beat against in the moment it is trying to open.
+- <b>A catheter pump across the aortic valve</b>, which takes blood directly out of the ventricle and moves it into the aorta. It is the most direct answer and the most invasive of the common ones.
+- <b>A drain placed in the chamber surgically</b>, used when the others cannot be done or do not work.
+
+num: an odds ratio of 0.54 | for death, in 3,930 patients, when the left ventricle was unloaded in some way compared with not unloading it | Taking the load off the preload side, with a catheter pump or a drain, did better in that analysis than lowering the afterload with a balloon pump. None of the studies in it was randomized | ecmovent20
+
+>> From the flu to the wet lungs | The order of events | g2@heart:normal=A healthy heart, to compare
+
+? A 47-year-old man on this machine has a pulse pressure of 4 mmHg, an aortic valve that never opens, and smoke in his left ventricle. What should happen? | A chamber with no way out | g0@heart:normal=A healthy heart, to compare
++ Unload the left ventricle now || Those three findings together are the guideline's trigger, because standing blood clots and the pressure is already being passed back to the lungs.
+- Raise the machine flow to improve his perfusion || More flow pushes harder against a valve that is already shut and makes the problem worse.
+- Watch him and repeat the echo tomorrow || A clot in the ventricle or the aortic root can form overnight, and the lungs are already filling.
+- Give him a large fluid bolus || More volume arrives in a chamber that cannot empty.
+
+? A 59-year-old woman on this machine is improving and her team lowers the pump flow. Her pulse pressure rises from 8 to 28 mmHg. What does that say? | What a pulse pressure tells you | g0@heart:normal=A healthy heart, to compare
++ Her own heart is ejecting more || The pulse pressure on this machine is the bedside measure of what the heart itself contributes, and a rising one is the first sign of recovery.
+- The machine is pumping harder || The machine produces steady flow with very little pulse, so its pulse does not rise with its speed.
+- Her blood pressure is too high || The mean arterial pressure (MAP) is the number watched for that, and a widening pulse pressure is a different measurement entirely.
+- Her arterial line needs flushing || A damped line lowers the pulse pressure rather than raising it.
+
+# What can go wrong
+
+## Bleeding and clotting at once | heart/twoflowsmeet/7=Clot and bleed
+Every surface in the circuit is foreign to her blood, so clot forms on it continuously, and heparin runs to hold that back. At the same time the pump destroys platelets and the long von Willebrand chains, exactly as a permanent heart pump does, so she bleeds from the cannula sites and anywhere else that is raw.
+
+table: Her number | What it says
+row: Anti-Xa 0.35 IU/mL | The strength of her heparin, measured in a way that is not disturbed by the inflammation in her blood
+row: Platelets 96,000 per mm³ | Falling, partly used up on the circuit and partly destroyed by the pump
+row: LDH 410 U/L | Mildly raised, which goes with red cells being broken in the pump
+row: Plasma free hemoglobin 18 mg/dL | Mildly raised, the same message read directly. A sharp rise suggests a clot in the oxygenator or a kinked line
+row: Fibrinogen and D-dimer | Followed daily, because a clotting oxygenator announces itself in them before the gas exchange fails
+
+num: 23.4 of 100 against 9.6 of 100 | had moderate or severe bleeding in a randomized trial of this machine in shock after a heart attack, compared with treatment without it | Vascular complications needing an operation were 11.0 of 100 against 3.8 of 100, and 30-day death did not differ. This is the cost side of the machine, measured | machine23
+
+## The leg, the brain and the infection | heart/twoflowsmeet/8=The leg and the brain
+table: Problem | How it shows | What is done
+row: The leg below the cannula | Cooler, paler, less tissue oxygen than the other side | The distal perfusion catheter, checked and flushed. A difference of more than a fifth between the legs is a warning
+row: A stroke, bleeding or clotting | A pupil that has changed, a new weakness, no waking between sedation breaks | Regular neurological checks in the windows when sedation is light, and a scan at the first suspicion
+row: Infection at the cannula sites | Fever that will not settle, redness where the tubes enter | Cultures and a plan. These patients are on a machine, so an ordinary infection becomes an emergency
+row: A clotting oxygenator | Rising pressure across it, falling oxygen leaving it, a climbing LDH | The whole circuit is changed, which takes minutes and is practiced in advance
+row: Air in the circuit | An alarm and a stopped pump | Clamp, hand-crank if the circuit allows it, call the perfusionist. Nobody does this alone
+
+num: 15.1 of 100 | of patients on this machine in a registry had a complication in the brain, a stroke, a bleed or a seizure | Clot forms on every foreign surface while the pump destroys the chains of protein that stop bleeding, so both directions are possible in the same patient on the same day | elsova21
+num: more than 10 of 100 | of circuits form enough clot in the oxygenator to matter, while clot in the pump head is rarer, under 4 of 100 | This is the reason the pressure across the box, the gas leaving it and the LDH are followed, and the reason a spare circuit is kept in the room | elsova21
+
+warn: If the return line comes apart from the cannula, the first move is to clamp the line, not to look for help. Blood leaves at the pump's flow rate, which is four liters a minute.
+
+## What is known before the machine starts | heart/twoflowsmeet/9=Before it starts
+Teams look at what was true before the machine was started, because those things predict survival better than anything that happens afterwards. The largest study of them took 3,846 patients from the international registry of these machines and found that 1,601 of them, 42 of every 100, were alive when they left the hospital [myosave15].
+
+table: What it found | Which way it pointed | Where she stands
+row: Acute myocarditis as the cause | Toward surviving | This is her cause
+row: Younger age and lower weight | Toward surviving | She is 38 and weighs 150 pounds
+row: A refractory dangerous rhythm as the reason | Toward surviving | She had two episodes
+row: Kidney failure and failing organs before the machine | Toward dying | Her creatinine is 1.6 mg/dL, raised but new
+row: A cardiac arrest before the machine | Toward dying | She had none
+row: A low pulse pressure before the machine | Toward dying | Hers was very low
+
+num: 42 of 100 | of those 3,846 patients left the hospital alive | Those numbers describe a mixed group, most of them in shock after a heart attack or after heart surgery, which is a harder group than a young woman with inflamed muscle | myosave15
+num: an area under the curve of 0.68 | is how well that score separated survivors from the rest, where 0.5 is a coin and 1.0 is perfect | It is useful for comparing groups and for talking with a family, and it is not accurate enough to decide about one person | myosave15
+
+why: Look at her row by row and the picture is encouraging: the cause, the age, the weight and the rhythm all point one way, and only the kidney and the low pulse pressure point the other, both of which are consequences of the shock that is now being treated rather than diseases of their own.
+
+? A 31-year-old man on this machine has a sudden rise in the pressure across the oxygenator, a falling oxygen in the blood leaving it and an LDH that has doubled. What is happening? | The box is clotting | g0@heart:normal=A healthy heart, to compare
++ Clot is forming in the oxygenator || Rising resistance across the box with worse gas exchange and more destroyed red cells is the picture of a clotting oxygenator, and the circuit is changed.
+- He is bleeding somewhere || Bleeding lowers the hemoglobin and does not raise the pressure across the box.
+- His lungs have got worse || His lungs are not in this circuit. The box is doing the gas exchange.
+- The sweep gas has been turned down || That raises the carbon dioxide and leaves the pressure across the box and the LDH untouched.
+
+# Coming off
+
+## Is her heart coming back? | g9p=What is done
+The machine buys time, and the question each morning is whether the muscle underneath it is using that time. Three things are watched, and all three are simple.
+
+- <b>The pulse pressure.</b> It was 10 mmHg on the first day. A rising pulse pressure means the ventricle is opening the aortic valve again.
+- <b>The aortic valve on the echo.</b> From opening every few beats, to opening with every beat.
+- <b>The ejection fraction and the speed of the valve ring.</b> Measured at a lower flow, because at full flow the ventricle looks worse than it is.
+
+The trial is done deliberately: the flow is brought down in steps while the echo runs and the blood pressure, the lactate and the oxygen in the returning blood are watched. If the measurements hold at a low flow for long enough, the cannulas can come out.
+
+why: In her illness this question has a good answer more often than in most. Inflamed muscle is not dead muscle, and in fulminant myocarditis a heart can go from an ejection fraction of 10% to near normal in a week or two, which is the whole reason for accepting the risks of the machine in a woman of 38 [myoaha20].
+
+## What the trial showed about the machine itself | g10p=What to watch
+It would be wrong to leave the impression that this machine saves everybody it is put on. The one large randomized trial in shock after a heart attack found no difference in death at 30 days: 47.8 of 100 against 49.0 of 100, with more bleeding and more vascular complications in the group that got the machine [machine23].
+
+That trial does not settle her case, because she does not have what its patients had. Her muscle is inflamed and can recover completely, while theirs was infarcted. It does settle something else: the machine is not a treatment on its own. It is time, bought at a price, and it only helps if there is something to wait for.
+
+tip: That is why the first question before cannulating anybody is not "can we?" but "what are we waiting for?" Recovery of an inflamed heart, a transplant, a permanent pump, or an operation that will fix the cause. Without one of those, the machine only lengthens the dying.
+
+## If her heart does not come back | g5p=Recovery or bridge
+Most hearts in her illness do recover, and hers is already showing a pulse pressure that is climbing. Some do not, and the plan has to exist before that becomes clear, because this machine cannot be a home.
+
+- <b>A permanent pump</b> inside the chest, which takes over for the left ventricle for years.
+- <b>A transplant</b>, for which a listing assessment is begun while she is on support.
+- <b>Neither</b>, if her brain or her other organs have been damaged beyond recovery, in which case the support is withdrawn, and that conversation belongs with her family early rather than late.
+
+tip: This is why the phrase bridge to decision exists. The machine is started when the chance of recovery is real and the answer is not yet known, and the days it buys are used to find the answer rather than to wait for one.
+
+## Telling it to the next person | g9=Her heart, 3D
+how: Say the reason and the plan in one sentence: fulminant myocarditis after influenza B, on peripheral venoarterial support as a bridge to her own recovery.
+how: Give the numbers that matter today: pump flow 4.2 liters a minute, mean arterial pressure (MAP) 78 mmHg, pulse pressure 10 mmHg, lactate down from 9.2 to 3.4 mmol/L.
+how: Name the danger that is being acted on: a pulmonary artery occlusion pressure (PAOP) of 18 mmHg with smoke in the left ventricle, so unloading is being arranged.
+how: Say where the lines are and what protects the leg: both cannulas in the right groin, with a distal perfusion catheter to the right leg.
+how: Name the two checks that must not be skipped: the oxygen probe on the right hand, and a neurological examination in every sedation window.
+
+? A 42-year-old woman with fulminant myocarditis is on this machine. Her team is asked why they accepted the bleeding risk when the large trial showed no survival benefit. What is the answer? | When the trial does not apply | g0@heart:normal=A healthy heart, to compare
++ Her muscle can recover completely || That trial was done in shock after a heart attack, where the muscle is dead, and inflamed muscle is a different problem with a real chance of full recovery.
+- The trial was too small to show a benefit || It randomized 417 patients and was clear about what it found in its own population.
+- Bleeding risk does not apply to younger patients || Bleeding was commoner with the machine in every group, and youth does not remove it.
+- Her case is an emergency, so evidence does not apply || Evidence applies most in emergencies. What differs here is the illness, not the urgency.
+
+# Remember
+
+## The six things | g7=Her heart, 3D
+table: The point | Why it matters
+row: The machine replaces the circulation, not the cure | It buys time for recovery, a transplant, a permanent pump or an operation. Without one of those it only lengthens the dying
+row: The flow goes the wrong way up the aorta | Her heart and the circuit meet in a mixing zone, which moves down the aorta as her heart recovers
+row: The upper body is the one at risk | Blood from her own heart passes her own sick lungs, so the probe belongs on the right hand and the gases come from the right arm [elsova21]
+row: The left ventricle can fill and not empty | An almost pulseless line, an aortic valve that stops opening and smoke in the chamber are the signs to act on [elsova21]
+row: Unloading is associated with better survival | An odds ratio of 0.54 across 3,930 patients, from studies that were not randomized [ecmovent20]
+row: The machine has its own price | Moderate or severe bleeding in 23.4 of 100 against 9.6, and vascular complications in 11.0 against 3.8 [machine23]
+
+tip: The pulse pressure is the cheapest number at this bedside. It says how much of the circulation is still hers, it warns about the chamber that cannot empty, and it is the first sign that she is coming back.
+
+## Where to go next | g0=At the bedside
+The simulator runs her with the circuit in place, the flat arterial trace and the worsening lungs: <a href="/heart/?case=ecmo">open her case</a>.
+
+The skill lesson on this machine walks through the circuit itself, step by step, and is the better place to start if the tubing is new to you: <a href="/institution/case.html?case=skill-vaecmo">the machine outside the body</a>. The case of the blue head and pink legs takes the danger of two circulations and follows it to its end.
+
+? Her pulse pressure is 10 mmHg, her pulmonary artery occlusion pressure (PAOP) is 18 mmHg, there is smoke in her left ventricle and her chest film is getting wetter. What does she need? | Your patient | g0@heart:normal=A healthy heart, to compare
++ The left ventricle unloaded || The chamber is filling and not emptying, which is the one harm this machine creates itself, and those four findings together are the signal to act rather than watch.
+- More flow from the machine || More flow pushes harder against a valve that is barely opening and raises the pressure in the chamber further.
+- A bag of fluid to improve her drainage || The chamber is overfull already, and volume adds to what cannot leave it.
+- Her heparin stopped for the night || Standing blood in that chamber is exactly what clots, so less anticoagulation is the wrong direction.
+
+=== heart:harlequin | 45
+
+# Four days in
+@patient
+
+## The morning her face turned gray | g1p=What went wrong
+For four days she has been held up by a machine, and this morning the nurse walking past the end of the bed stops for a reason that has nothing to do with any alarm. Her feet are rosy. Her face, her lips and her ears are gray, and the probe on her right hand reads 79%.
+
+Nothing has broken. The pump is turning at the same speed it turned yesterday, the oxygenator is working, and the blood leaving it has a partial pressure of oxygen of 410 mmHg, which is as good as blood can be. The machine is not the problem. The problem is that her heart has started working again.
+
+why: This pattern has a name that comes from the painted half-faces of an old stage costume: harlequin syndrome, also called differential hypoxemia or north-south syndrome. It is the signature complication of a machine that returns blood to a leg artery, and it appears exactly when the news about the heart is good.
+
+## Yesterday flat, today a strong pulse | g4=Her heart, 3D
+table: Measured | Yesterday | This morning | What the change means
+row: Blood pressure | 78/70 mmHg, almost flat | 112/66 mmHg with a strong wave | Her own heart is opening her aortic valve and ejecting with every beat
+row: Pulse pressure | 8 mmHg | 46 mmHg | The difference between the top and bottom numbers is the part of the circulation that is hers
+row: Ejection fraction (EF) on the echo | 15% | 48% | The inflamed muscle is recovering, which is what everyone hoped for
+row: Machine flow | 3.0 L/min | 3.0 L/min | Unchanged, and now it is a smaller share of the whole circulation
+row: Oxygen on her right hand (SpO2) | 99% | 79% | The blood arriving at her right arm is no longer the machine's blood
+
+sum: What the machine alone provides | 3.0 liters a minute across a body surface of 1.82 m² | A cardiac index of 1.6 liters a minute for each square meter, which would not be enough on its own. The rest now comes from her own heart, which is why her pressure is good
+
+why: Fulminant myocarditis is the one cause of this kind of shock where a ventricle can go from 15% to near normal within days [myoaha20], so the recovery itself is not a surprise. What surprises people is that recovery can hurt, and it hurts through her lungs.
+
+## Her lungs did not recover with her heart | g1p=What went wrong
+Her chest film is white. Influenza damaged her lungs at the same time as her heart, and while she lay still with a machine doing the work, fluid and collapse filled them.
+
+For four days that did not matter, because almost no blood was passing through them. Her heart was ejecting so little that nearly all of her circulation came from the oxygenator, which does not need her lungs at all. Now her recovering ventricle pushes blood through those white lungs, and what comes out the other side is poorly oxygenated blood. The gas from her right wrist says it plainly: a partial pressure of oxygen of 44 mmHg, in a woman whose circuit blood measures 410 mmHg.
+
+warn: Two bloods of completely different quality are circulating in the same body at the same time. Every number you read depends on where you read it, and the only numbers that matter are the ones from the top half.
+
+## What you find | g0=At the bedside;g6=Her heart, 3D
+find: Her face, lips and ears | Gray, while her legs and feet are warm and pink. | The upper body is supplied by her own heart through her own bad lungs. The lower body is supplied by the oxygenator.
+find: The probe on her right hand | 79%, where the same probe on her foot reads 99%. | The right arm comes from the first branch off the arch, so it is the earliest and most honest report on what her brain is receiving.
+find: Her arterial line | 112/66 mmHg with a strong, clearly drawn wave, where yesterday it was 78/70 mmHg and nearly flat. | The returning pulse is the measure of her recovery and the cause of her problem in the same tracing.
+find: The gas from her right wrist | A partial pressure of oxygen of 44 mmHg, with a pH of 7.36. | Taken from the right radial artery on purpose, because a gas from a leg line would have read beautifully and told nobody anything.
+find: The tissue oxygen probes on her forehead | 41% on the right, 47% on the left, where 60 to 80% is usual. | Her brain is being supplied with the poor blood, and this is the number that turns the finding into an emergency.
+find: The chest film | White in both lungs, with the cannula tips where they should be. | The cause of the poor blood. The cannulas are not misplaced, which is the other thing this film rules out.
+
+? A 41-year-old man has been on this machine for three days after a heart attack. His arterial line, which was almost flat, now shows a pulse pressure of 40 mmHg and his right-hand oxygen reading has fallen from 99% to 84%. What has happened? | A recovery with a cost | g0@heart:normal=A healthy heart, to compare
++ His heart is ejecting again through sick lungs || A returning pulse means his own ventricle is pushing blood up the aorta, and if his lungs cannot oxygenate it, the upper body receives that poor blood.
+- The oxygenator is failing || A failing oxygenator would lower the oxygen everywhere, not only in the top half, and the gas after the box answers it in two minutes.
+- The probe has slipped || A steady fall that arrives together with a returning pulse is a physiological change, and the reading from the other side of the body settles it.
+- A clot has formed in the arm that reads low || A clot takes the reading away rather than lowering it steadily, and it would not explain gray lips.
+
+? Her feet read 99% on the same machine, at the same moment her right hand reads 79%. Which reading should be acted on? | Where to believe the number | g0@heart:normal=A healthy heart, to compare
++ The right hand || Blood reaching the right arm comes from the same first branch of the arch that supplies the brain, so it reports what the brain is getting.
+- The feet, because they are further from the heart || Distance is not the point. The feet are supplied by the machine, so they read the oxygenator rather than her.
+- Both, averaged || An average of two separate circulations describes neither of them, and it hides the one that is starving.
+- Neither, since only a blood gas counts || A gas is better, and it is drawn from the right arm for exactly the same reason, so the principle is identical.
+
+# Two circulations
+
+## Where the two flows meet | g3p=Day one on the machine
+Her circuit returns blood into the artery at the top of her right leg, so that blood travels upward against the natural direction of flow in the aorta. Her own heart ejects downward from the valve. The two meet somewhere, and that somewhere is called the mixing point.
+
+Its position is decided by the strength of her heart against the flow of the pump, and it moves. Four days ago, with an ejection fraction of 15% and a flat trace, the mixing point lay high: machine blood filled the arch and every branch coming off it, and she was pink all over. This morning, with an ejection fraction of 48% and a pulse pressure of 46 mmHg, her own ejection has pushed that point far down the aorta, past the vessels to the arms and the head.
+
+tip: Read the mixing point off the body rather than off a screen. The line between gray and pink skin is roughly where it sits, and the line moves as the heart changes. That is why this problem announces itself first on a face and not on a monitor.
+
+## The map of her body this morning | g6p=What you find
+table: Part of her | Supplied by | Reading there now
+row: Brain, face and right arm | Her own heart, through her own white lungs | Oxygen on the finger clip (SpO2) 79%, tissue oxygen on the forehead 41 and 47%
+row: Left arm | Whichever flow reaches the left arm branch, which can change hour to hour | Unreliable, which is why it is not used for decisions
+row: Chest, belly and legs | The oxygenator, through the leg cannula | Oxygen on the foot probe 99%
+row: Heart muscle itself | Her own heart, through her own lungs, because the coronary arteries leave the aorta first of all | No probe can read it, and it is the one that worries most
+
+warn: Her coronary arteries fill from the very root of the aorta, closer to the valve than any other branch, so the muscle that is recovering from myocarditis is being fed the worst blood in her body. A heart asked to recover on a partial pressure of oxygen of 44 mmHg may stop recovering.
+
+## How little of the machine's blood reaches her head | g2p=Her heart as a pump
+It is tempting to think that some of the good blood must reach the top. With a cannula in the groin, almost none does.
+
+num: 0.11 liters a minute | of the machine's blood reached the first branch off the arch when the cannula tip sat in the iliac artery, the abdominal aorta or the descending aorta, even with the machine doing 90% of the work | With the tip advanced to the arch itself the same model delivered 0.5 liters a minute there. It is a computer model of flow rather than a measurement in patients, and it explains what the bedside shows | tipflow23
+num: a partial pressure of oxygen of 410 mmHg | in the blood leaving her oxygenator, against 44 mmHg in the blood at her right wrist | The quality of the machine's blood is not the question. Where it goes is the question | elsova21
+
+## What her brain is actually receiving | g5p=If it is missed
+Oxygen travels in the blood almost entirely on hemoglobin, so the amount arriving anywhere is the hemoglobin multiplied by how full it is. Her hemoglobin is 9.1 g/dL, low after four days on a circuit, and the blood reaching her head is 79% full.
+
+sum: Oxygen in the blood reaching her brain | 1.34 × 9.1 g/dL × 0.79 | About 9.6 mL of oxygen in every 100 mL of blood
+sum: Oxygen in the blood of a healthy adult | 1.34 × 14 g/dL × 0.98 | About 18.4 mL in every 100 mL, so her brain is receiving roughly half of the usual amount in each milliliter that arrives
+
+why: This is why the forehead probes read 41 and 47%. It also shows a second handle on the problem that has nothing to do with the circuit: at a saturation she cannot quickly change, more hemoglobin still means more oxygen delivered with every beat.
+
+>> From the flu to the gray face | How it happened | g0@heart:normal=A healthy heart, to compare
+
+? A 52-year-old woman on this machine has a mixing point in the middle of her aorta. Which part of her receives the worst blood? | Which branch comes first | g0@heart:normal=A healthy heart, to compare
++ The heart || The coronary arteries leave the aorta at its very root, nearer the valve than any other branch, so they receive her own blood before anything else does.
+- The legs and the feet || They lie below the mixing point, so they are supplied by the machine's own blood.
+- Both of the kidneys || Their arteries leave well below the arch, so they are usually on the machine's side of the mixing point.
+- The left arm and hand || It sits near the mixing point and can receive either blood, which makes it unreliable rather than worst.
+
+? Her hemoglobin is 9.1 g/dL and the blood reaching her head is 79% full of oxygen. Why does the hemoglobin matter here? | What carries the oxygen | g0@heart:normal=A healthy heart, to compare
++ It sets how much oxygen each beat delivers || Almost all oxygen travels on hemoglobin, so at a saturation that cannot be raised quickly, the amount carried still depends on how much hemoglobin there is.
+- It changes how full the blood becomes in the lungs || The percentage full is set by the lungs and is not changed by the amount of hemoglobin.
+- It decides the reading on the finger probe || The probe reports the percentage full, whatever the hemoglobin happens to be.
+- It does not matter while a machine is running || The machine supplies the lower half, and her brain is living on her own blood and her own hemoglobin.
+
+# Proving it
+
+## The four samples that settle it | g6p=The samples
+One round of measurements, taken from the right places, turns a gray face into a diagnosis.
+
+table: Where it is taken | In her | What it proves
+row: Blood gas from the right radial artery | Partial pressure of oxygen 44 mmHg, pH 7.36 | The blood going to her brain is poor. This is the sample that counts
+row: Blood gas from the tubing after the oxygenator | Partial pressure of oxygen 410 mmHg | The machine and the oxygenator are working perfectly
+row: Oxygen on the finger clip (SpO2), right hand against foot | 79% against 99% | The split between the two circulations, seen in one minute without a needle
+row: Tissue oxygen on the forehead | 41% right, 47% left, where 60 to 80% is usual | The organ that matters is short, which is what makes this urgent rather than interesting
+row: The chest film | White lungs, cannulas in place | The cause is her lungs, and the cannulas have not moved
+
+why: The guideline asks for the right radial artery and right upper body oximetry to be used routinely on this machine, precisely so that this situation is found in its first hour rather than after a day of good-looking numbers from a foot [elsova21].
+
+## The impostor: drainage, not oxygen | g3=Her heart, 3D
+Not every difference between the top and the bottom of a patient on this machine is a difference in oxygen.
+
+If the drainage cannula sits so that it takes blood mostly from one territory, the return of blood from the head and arms can become sluggish while the legs drain well. The face then looks dark and congested rather than gray, the upper body swells, and a probe on the hand can read poorly because the blood there is standing still rather than because it is short of oxygen. This pattern has been described as differential venous drainage, and the reason it matters is that the treatment is different: the cannula is repositioned, and raising the machine's flow or converting the circuit does not help [drainmim25].
+
+tip: The two are told apart by a blood gas from the right arm. In harlequin syndrome the partial pressure of oxygen there is genuinely low, as hers is at 44 mmHg. In a drainage problem the arterial gas can be acceptable while the face looks terrible and the veins of the neck and arm are full.
+
+@alike A gray upper half on this machine | g0@heart:normal=A healthy heart, to compare
+dx: ! Harlequin syndrome, the recovering heart pushing poor blood up the aorta | A returning pulse pressure, white lungs, and a partial pressure of oxygen from the right wrist that is low while the gas after the oxygenator is high | This is hers, and it is the one that is missed for hours because the foot probe looks perfect
+dx: ! A failing oxygenator | Everything falls together, top and bottom, and the gas taken after the box is no longer good | The circuit is changed, and a spare is kept in the room for this
+dx: ! The arterial cannula has moved or kinked | The machine's flow falls or the pressure in the line climbs, and the pink half shrinks rather than the gray half growing | The numbers on the pump say this before any probe does
+dx: Differential venous drainage | A dark, swollen, congested face with full neck veins, and a gas from the right arm better than the face suggests | The cannula is repositioned, and raising the flow does nothing for it
+dx: A probe that has slipped or a cold finger | One reading changes while the blood gas and the color of the skin stay as they were | Worth ten seconds of checking before anything else is done
+dx: Severe anemia without any split | Both halves read the same percentage, and the oxygen carried is low everywhere because the hemoglobin is low | Her hemoglobin of 9.1 g/dL makes this a second problem rather than the explanation
+settle: A blood gas from the right radial artery, a blood gas from the tubing after the oxygenator, and a look at the machine's own flow and pressures. Those three answer all six.
+trap: Judging any of it from a probe on a foot or on the left hand. Both sit on the wrong side of the mixing point or on the line itself, and both will look reassuring while the brain is starving.
+
+? A 45-year-old man on this machine has a gray, swollen face with full neck veins, and his right radial gas shows a partial pressure of oxygen of 88 mmHg. What fits best? | Reading the right sample | g0@heart:normal=A healthy heart, to compare
++ His upper body drains poorly || An arterial gas that is acceptable with a congested, swollen face points to blood that cannot get away rather than blood that is short of oxygen.
+- Harlequin syndrome || In that syndrome the right arm gas is genuinely low, and 88 mmHg is not.
+- The oxygenator has clotted || Then the gas taken after the box would be poor and every part of him would suffer.
+- He needs a higher machine flow || More flow does not clear blood that cannot drain, and the cannula position is what is looked at.
+
+# Fixing it
+
+## First, make her own blood better | g8p=Oxygen and PEEP
+The blood reaching her brain is her own, so the first move is to improve what her own lungs are doing with it. The oxygen on the ventilator is raised and the positive end-expiratory pressure (PEEP) is taken to 12 cmH2O, which holds open the small air sacs that four still days and influenza have collapsed.
+
+num: a lung protective setting with a relatively high PEEP | is what the guideline advises for patients on this machine, with small breaths and a pressure that keeps the sacs open | It also warns that the very high filling pressures of a loaded left ventricle will make the lungs wetter whatever the ventilator does, so the two problems are treated together | elsova21
+
+why: This step is first because it is free and because it treats the cause. Everything else on this page moves the machine around the problem, while this one makes the blood that is already reaching her brain carry more oxygen.
+
+warn: The oxygen is raised here because her own lungs are failing, not because the machine needs it. The same guideline warns against leaving the circuit's own oxygen at maximum once the gas after the oxygenator is already good, because a very high oxygen in that blood has its own harms [elsova21].
+
+## Second, more flow from the machine | g9p=More flow
+The flow is raised from 3.0 to 4.5 liters a minute. More flow coming up the aorta pushes the mixing point further toward the head, so more of the arch branches are supplied by the oxygenator.
+
+It helps, and it is the weakest of the three moves, for two reasons. Her own heart is stronger every day, so it will push the mixing point back down; and from a cannula in the groin, very little of the machine's blood reaches the first branch off the arch even at high support [tipflow23].
+
+warn: Raising flow also raises the pressure her recovering ventricle must push against, which is the opposite of what a ventricle recovering from myocarditis needs. This is a step to buy an hour with, not a plan for the week.
+
+## Third, change the shape of the circuit | g10p=What is done
+If the lungs cannot be fixed quickly and her heart is already doing most of the work, the circuit itself is changed so that oxygenated blood is returned to the right side of her heart instead of, or as well as, her leg artery.
+
+- <b>Venovenous support</b>, if her heart no longer needs help. Blood is drained from a vein and returned to a vein, her own heart pumps all of it, and her lungs are bypassed rather than her circulation. Her ejection fraction of 48% makes this realistic.
+- <b>Venoarterial-venous support</b>, which keeps the leg return and adds a third cannula returning blood into the upper vein near the heart. The upper body then receives oxygenated blood through her own heart, and this has been used successfully for exactly this problem [vavharl24].
+- <b>Moving the return higher</b>, to the artery under the collarbone, so that the machine's blood enters the aorta closer to the arch [tipflow23].
+
+tip: The order of the three moves is the order of their cost. Ventilator and oxygen in minutes, flow in minutes, a new cannula in an hour with a surgeon. Start the first while you arrange the third.
+
+? A 39-year-old woman on this machine has a right radial partial pressure of oxygen of 40 mmHg, white lungs and an ejection fraction that has recovered to 50%. Her team raises the machine's flow and she improves for an hour, then goes gray again. What is the reason? | Why flow is a short answer | g0@heart:normal=A healthy heart, to compare
++ Her heart pushes the point back down || The position of that point is a contest between her output and the pump's, and every day her side of the contest gets stronger.
+- The oxygenator is tiring || An oxygenator that is failing shows it in the gas taken after the box and affects the lower half too.
+- The flow was not raised enough || Even at high support a groin cannula delivers very little to the first branch off the arch, so more of the same has little left to give.
+- Her hemoglobin has fallen further || That would lower oxygen delivery steadily rather than produce an hour of improvement followed by a relapse.
+
+? A 47-year-old man develops this problem with an ejection fraction that has recovered to 55% and lungs that remain white. Which change fits him best? | Matching the circuit to the patient | g0@heart:normal=A healthy heart, to compare
++ Drain from a vein and return to a vein || His heart no longer needs mechanical help, so the machine can be left to do what his lungs cannot, which removes the two-circulation problem entirely.
+- Keep the present circuit and raise the oxygen on the circuit || His circuit blood is already fully oxygenated, and none of it is reaching his head.
+- Add a medicine that makes his heart eject harder || That pushes more of his poor blood upward and makes the gray half grayer.
+- Lower the machine's flow to let his heart take over || Lowering flow moves the mixing point further down and starves his upper body faster.
+
+# What not to do
+
+## Four ways this is missed | g11p=What to watch
+err: Reading the oxygen from a foot or a left-hand probe | Both sit below or astride the mixing point, so they report the oxygenator rather than the patient, and they will read 99% while the brain is starving | Put the probe on the right hand, take the gases from the right radial artery, and compare the two sides every shift
+err: Giving a medicine that makes the heart squeeze harder because the pressure looks low | A stronger ejection sends more of the poorly oxygenated blood up the aorta and pushes the mixing point further from the head, so the gray half grows | Treat the lungs and the circuit. If the pressure genuinely needs support, say out loud which half of the body you are treating
+err: Turning the circuit's oxygen to maximum and stopping there | The circuit blood was already at a partial pressure of 410 mmHg. Nothing in that dial reaches her head, and very high oxygen in that blood has harms of its own | Raise the oxygen and the pressure on the ventilator, which is where her own blood is made
+err: Accepting a hemoglobin of 9.1 g/dL without thinking about it | At a saturation of 79% that cannot be raised quickly, the hemoglobin is the other half of the arithmetic of what her brain receives | Decide deliberately whether this patient, with an organ living on 79% blood, is one of the few for whom a transfusion is worth its risks
+
+## The sign that she is getting better | g9=Her heart, 3D
+When it works, the numbers move in an order that is worth recognizing, because the first one moves within minutes and the last takes a day.
+
+- The oxygen on her right hand climbs from 79% toward 95%, usually within minutes of the ventilator change or the new cannula.
+- The forehead probes follow it, from 41 and 47% back toward 60 to 80%, which is the sign that the organ that mattered has been reached.
+- The gray leaves her lips and face, and the line across her skin disappears.
+- Her chest film clears over a day or two, and only then can the circuit be simplified again.
+
+why: The order matters because the first two can be read at the bedside in the minutes after a change, so you are never left waiting for a blood gas to know whether what you did worked.
+
+## Tell it in one minute | g6=Her heart, 3D
+how: Name the situation in a sentence: four days on venoarterial support for fulminant myocarditis after influenza, now with harlequin syndrome because her heart has recovered and her lungs have not.
+how: Give the three numbers that prove it: right radial partial pressure of oxygen 44 mmHg, gas after the oxygenator 410 mmHg, right hand 79% against 99% on the foot.
+how: Say why it is urgent rather than interesting: tissue oxygen on the forehead 41 and 47%, and her coronary arteries are filling from the same poor blood.
+how: Say what has been done: oxygen raised and positive end-expiratory pressure (PEEP) 12 cmH2O, flow 3.0 up to 4.5 liters a minute, surgeon asked about a change of circuit.
+how: Say what is being watched and by whom: the right hand probe and the forehead probes continuously, a right radial gas after every change, and nobody is to report an oxygen reading from her foot.
+
+? A 33-year-old woman with this problem is given dobutamine because her blood pressure has drifted down. Twenty minutes later her right hand reads 71%, down from 80%. Why? | When helping hurts | g0@heart:normal=A healthy heart, to compare
++ A stronger ejection sends more poor blood upward || The medicine makes her own ventricle eject harder, which pushes the mixing point further from the head and gives the upper body a larger share of her own badly oxygenated blood.
+- The medicine lowers the oxygen in her blood || It has no direct effect on how the lungs load oxygen onto hemoglobin.
+- Her oxygenator has been overwhelmed || The oxygenator is untouched by the medicine, and the gas taken after it would show that.
+- The probe reads low when the heart rate rises || A faster heart rate does not produce a fall of nine points in a reading that was steady.
+
+# Remember
+
+## The six things | g4=Her heart, 3D
+table: The point | Why it matters
+row: Recovery is what causes it | A returning pulse pressure on this machine is good news and a warning on the same tracing
+row: The mixing point decides everything | Where her flow meets the machine's flow is where her body divides into two circulations
+row: The top half is the half at risk | Brain, face, right arm and the coronary arteries are supplied by her own heart through her own lungs
+row: Measure in the right places | Right radial gas, right hand probe, forehead probes, and a gas taken after the oxygenator to clear the machine [elsova21]
+row: A groin cannula delivers almost nothing to the arch | 0.11 liters a minute even at 90% support in a flow model, against 0.5 with the tip at the arch [tipflow23]
+row: Fix the lungs, then the flow, then the circuit | Ventilator and oxygen first, more flow to buy an hour, then venovenous or a third cannula [vavharl24]
+
+tip: If you remember one sentence from this case, make it this one: on a machine that returns blood to a leg, believe the right hand and never the foot.
+
+## Where to go next | g0=At the bedside
+Her case runs in the simulator with the split readings, the white lungs and the three treatments: <a href="/heart/?case=harlequin">open her case</a>.
+
+The case of the woman whose heart was at its worst on the same machine shows the other end of this illness, when nothing is ejecting at all and the danger is a left ventricle that fills and cannot empty: <a href="/heart/?case=ecmo">the machine at full support</a>. If the tubing itself is new to you, the skill lesson takes the circuit apart piece by piece: <a href="/institution/case.html?case=skill-vaecmo">the parts of the circuit</a>.
+
+? Her right hand now reads 96%, her forehead probes read 64 and 66%, and her lips are pink again. Which change did the work? | Reading the result | g0@heart:normal=A healthy heart, to compare
++ Her own lungs are loading oxygen better || The blood reaching her head comes from her own heart through her own lungs, so a normal reading there means her lungs, helped by the ventilator, are doing their job.
+- The oxygenator is working better || It was already producing blood at 410 mmHg, and none of that blood was reaching her head.
+- Her heart has weakened again || A weaker heart would move the mixing point upward, which hides the problem rather than solving it, and would cost her the recovery.
+- The foot probe has been moved to her hand || The foot read 99% throughout, so a moved probe would not explain the forehead probes changing.
+
+=== heart:ecpr | 45
+
+# Still in VF
+@patient
+
+## Twenty-two minutes on the floor of a classroom | g1p=What went wrong
+He went down in front of his class, and almost everything after that went right. A colleague started compressions inside a minute, the school's defibrillator delivered the first shock at six minutes, and the paramedics took over with a mechanical compression device that never tires and never pauses.
+
+Three shocks, three doses of epinephrine and 300 mg of amiodarone later, the monitor still shows coarse ventricular fibrillation. This is the situation the word refractory describes: a rhythm that should respond to a shock and does not, in a patient whose resuscitation has been done well.
+
+why: Refractory means that the usual sequence has been completed properly and has failed, not that anything has been done badly. That distinction matters, because the next decisions on this page are only justified in a patient whose brain has been supplied throughout, and his has.
+
+## What says his brain is still alive | g7p=What you find
+table: Measured | In him | What it says
+row: End-tidal carbon dioxide | 19 mmHg during compressions | Carbon dioxide is only delivered to the lungs if blood is moving, so this number is a live report on the quality of the compressions and on his circulation
+row: His pupils | 3 mm and reacting | The brainstem is being supplied
+row: His arms | He moves them during good compressions | Blood is reaching his brain well enough for him to respond, which is uncommon and a strong sign
+row: The blood gas during compressions | pH 7.08, carbon dioxide 52 mmHg, lactate 11.4 mmol/L | The acid of twenty minutes without a circulation. It describes the time that has passed rather than his chances
+row: Potassium | 4.6 mEq/L | Normal, which removes one of the reversible causes of a rhythm that will not convert
+
+num: 10 mmHg or less | of end-tidal carbon dioxide after twenty minutes of advanced life support separated those who died from those who survived in an early study: survivors averaged 32.8 mmHg and the rest averaged 4.4 mmHg | His 19 mmHg sits between those two numbers, so it argues for continuing rather than for stopping. It is one number in one moment, and it is never used alone to end a resuscitation | etco97
+
+tip: Watch the end-tidal carbon dioxide as a quality meter during compressions. It falls when the person compressing tires and rises the instant the circulation returns, often before any pulse can be felt.
+
+## What you find | g0=At the bedside;g7=His heart, 3D
+find: The rhythm strip | Coarse ventricular fibrillation, still, after three shocks. | Coarse rather than fine fibrillation means the muscle still has energy in it. It is the pattern that answers a shock, and his has not.
+find: The ultrasound in the ten seconds of a pulse check | A quivering ventricle, no fluid around the heart, and both femoral vessels clearly seen. | Three answers at once: the heart is fibrillating rather than standing still, there is nothing to drain, and the vessels that a circuit would use are good ones.
+find: The end-tidal carbon dioxide trace | A steady 19 mmHg with the mechanical device running. | Compressions are producing real flow. It is also the number that will jump if his circulation ever comes back.
+find: His pupils and his arms | Pupils 3 mm and reacting, and he moves his arms when compressions are good. | The reason this resuscitation is not being stopped. Signs of life during compressions are among the strongest arguments for going further.
+find: The clock on the wall | Twenty-two minutes since he collapsed, six minutes to the first shock, no pause longer than ten seconds. | The clock is part of the examination here. Every decision ahead is judged against how long his brain has been running on compressions alone.
+find: His groins | Both femoral vessels easy to see on the ultrasound, with no scars and no previous lines. | Whether a circuit can be placed quickly is decided here, and it is being asked now rather than in twenty minutes.
+
+? A 48-year-old woman is in ventricular fibrillation that has resisted four shocks. Her end-tidal carbon dioxide reads 8 mmHg after twenty minutes, her pupils are fixed and wide and she makes no movement. How does this change the thinking? | Reading the signs of life | g0@heart:normal=A healthy heart, to compare
++ It argues against going further || Those three findings together say that very little blood has been reaching her brain, and the measures that follow only help a brain that has been supplied.
+- It means the compressions are too slow || A single low reading can mean poor compressions, and together with fixed pupils and no movement it describes the patient rather than the technique.
+- It calls for more epinephrine || More epinephrine raises the pressure in the vessels without changing what those three findings say.
+- It makes no difference to what happens next || These numbers are among the few that genuinely change what is offered, which is why they are measured.
+
+? His potassium comes back at 4.6 mEq/L during the resuscitation. Why was it measured? | The reversible causes | g0@heart:normal=A healthy heart, to compare
++ A high potassium can hold a rhythm in fibrillation || It is one of the reversible causes that must be excluded, and it has a treatment of its own that works within minutes.
+- It decides the dose of amiodarone || The dose of amiodarone in an arrest is fixed and does not depend on the potassium.
+- A normal potassium proves the cause is a blocked artery || It removes one cause without proving another, and his artery is found later on the angiogram.
+- It predicts whether the next shock will work || No blood test predicts that. The rhythm and the time without a circulation do.
+
+# Who is it for?
+
+## The question behind the question | g3p=The first ten minutes
+Putting a patient on a heart and lung machine during compressions is not a decision about a machine. It is a decision about whether there is a brain left to save and a heart problem that can be fixed, and it has to be made in minutes by people who are already busy.
+
+Most systems that do this well use a short list of conditions, and he meets all of them.
+
+table: The usual condition | Why it is asked | In him
+row: The arrest was seen or heard by someone | Because the clock starts at the collapse, not at the call | It happened in front of his class
+row: Compressions began almost at once | Because the brain lives on what those compressions deliver | Within one minute, by a colleague
+row: A rhythm that can be shocked | Because those rhythms carry the best chance and usually mean a blocked artery | Coarse ventricular fibrillation throughout
+row: Age and health before the arrest | Because the machine can only give back the life that was there | 52 years old, working, with untreated high cholesterol
+row: Signs of life during compressions | Because they show the brain is being supplied | Pupils reacting, arms moving, end-tidal carbon dioxide 19 mmHg
+row: Time from collapse to the circuit running | Because every minute lowers the chance | Twenty-two minutes now, with a team that can cannulate in the room
+
+warn: The list is not a formality. In the trials, the patients who did well were those reached quickly, and a program that cannot get the flow running inside about an hour of the collapse does not reproduce those results.
+
+## What the trials actually showed | g4=His heart, 3D
+This treatment has been tested three times in people whose arrest happened outside hospital, and the three results are not the same. They are worth knowing together, because each one answers a slightly different question.
+
+num: 6 of 14 against 1 of 15 | survived to leave hospital with early machine support against standard advanced life support, in fibrillation that had resisted three shocks | The trial was stopped early for benefit, it was small, and it came from one experienced center with a practiced team. It is the strongest result and the least easily copied | arrest20
+num: 31.5 against 22.0 of 100 | were alive with good brain function at 180 days with a bundle of fast transport, the machine and immediate angiography | The difference was not statistically convincing at 180 days, although at 30 days it was, and bleeding was commoner, 31 against 15 of 100 | pragueec22
+num: 20 against 16 of 100 | were alive with good brain function at 30 days, with the machine against standard care, in a trial spread over several hospitals | The odds were 1.4 with a range from 0.5 to 3.5, which includes no difference at all. The authors and everyone since have pointed at the time it took to get the circuit running | inception23
+
+why: Put together, the three say something more useful than any one of them. This treatment can work, it works where a practiced team gets flow going fast, and it does not work simply because a hospital owns the equipment. That is why the lists above exist.
+
+## The clock, and what it costs | g6p=How his body reacts
+- Every minute of fibrillation without a circulation lowers the chance of leaving hospital, which is why the first shock at six minutes mattered so much.
+- Compressions deliver perhaps a quarter to a third of a normal blood flow to the brain, so time on compressions is not the same as time on a circulation.
+- The cannulation itself takes a practiced team about fifteen to twenty minutes from decision to flow, and it is done while compressions continue.
+- Bleeding is the price that showed up clearly in the trials: nearly twice as common with the invasive strategy [pragueec22].
+
+tip: If your hospital offers this, learn the phone number and the inclusion list before you need them. The decision is made in the first ten minutes of an arrest, and a team that has to look things up has already missed the window.
+
+? A 61-year-old man collapses alone at home and is found by a neighbor at an unknown time, in a rhythm that cannot be shocked, with an end-tidal carbon dioxide of 7 mmHg. Why is the machine not offered? | What the lists are for | g0@heart:normal=A healthy heart, to compare
++ Nothing says his brain has been supplied || An unwitnessed collapse, a rhythm that will not answer a shock and a very low carbon dioxide together describe a brain that has been without flow for an unknown time.
+- His age rules him out || Sixty-one is within the range used in the trials, so age is not the reason here.
+- The machine only works for fibrillation || The rhythm matters because of what it says about the cause and the chance, rather than because the circuit cannot run.
+- A neighbor cannot give consent || Consent is not the obstacle in an arrest, and emergency treatment proceeds without it.
+
+? The three trials of this treatment reached different conclusions. What is the most useful thing to take from them? | Reading trials that disagree | g0@heart:normal=A healthy heart, to compare
++ Speed and practice decide whether it helps || The trial with the fastest, most practiced single team found a large benefit, and the trials spread across more hospitals, where flow started later, found little.
+- The treatment does not work || One trial that was stopped early for benefit and another positive at 30 days make that conclusion too strong.
+- Only the largest trial counts || The largest was the bundle trial, and size alone does not settle a question where the speed of delivery differs so much between them.
+- They disagree because the patients differed in age || The age ranges were broadly similar, and the timing of the circuit was the obvious difference.
+
+# Change the shock
+
+## Why a fourth identical shock is a weak plan | g8p=Pads front to back
+Three shocks have been delivered through pads in the same two places, with the same current taking the same path through his chest. A fourth one does the same thing again, and the fibrillation has already shown what it does with that.
+
+Two changes are available, both of them free and both of them tested in the same trial. The first is to move the pads so that the current crosses the heart along a different line, front to back instead of across the chest. The second is to deliver two shocks in quick succession from two sets of pads, which is called double sequential defibrillation.
+
+num: 30.4 against 13.3 of 100 | survived to leave hospital with the two-shock method against the standard one, in fibrillation that had resisted three shocks | 405 patients, decided by chance in groups of paramedic services. Good brain function followed the same pattern, 2.21 times as likely | dosevf22
+num: 21.7 against 13.3 of 100 | survived with the pads simply moved front to back, against the standard position | The simpler change, needing no second defibrillator, and it is the one to reach for first in a room with one machine | dosevf22
+
+## How the pads are moved | g8p=The new pad position
+how: Stop nothing. The change is made while compressions continue, and the pause for the shock itself stays under ten seconds.
+how: Place one pad on the front of the chest, to the left of the breastbone, and the second on the back between the shoulder blades, so the current crosses the heart from front to back.
+how: Press firmly and use gel pads that are properly stuck down, because air under a pad wastes current that never reaches the muscle.
+how: If a second defibrillator and a second person are there, keep the first set of pads in place, add the second set front to back, and deliver the two shocks one immediately after the other.
+how: Charge during compressions, clear for the shock, resume compressions at once, and do not stop to check a pulse unless the monitor or the end-tidal carbon dioxide says something has changed.
+
+warn: Two shocks from two machines is not the same as two machines wired together. Each defibrillator is charged and fired by its own operator, one immediately after the other, and nobody improvises with cables.
+
+## The medicines, and what they can still do | g2p=His heart as a pump
+He has had three doses of epinephrine and 300 mg of amiodarone, which is the complete sequence for this rhythm, and he is still fibrillating.
+
+table: Medicine | What the evidence says | What it means here
+row: Epinephrine | More patients regain a circulation, with no clear gain in survival with good brain function | It keeps the coronary arteries supplied during compressions, and it is not going to convert this rhythm by itself
+row: Amiodarone 300 mg | More patients reach hospital alive than with placebo, without a clear difference in survival to discharge | It has been given once, correctly. A second dose of 150 mg is allowed and is not the answer to the next ten minutes
+row: Magnesium | No benefit in fibrillation with a normal rhythm interval beforehand | Reserved for the twisting form of ventricular tachycardia, which this is not
+row: Calcium and bicarbonate | No benefit when given routinely | Only for a specific cause, such as a high potassium or an overdose, and his potassium is 4.6 mEq/L
+
+why: Once the medicines have been given properly and the rhythm has not moved, the remaining levers are mechanical rather than chemical: a different shock path, and a circulation supplied by a machine while the blocked artery is opened.
+
+? A 55-year-old woman is in ventricular fibrillation after three shocks from pads on her chest and side. One defibrillator is in the room. What is the first change to make? | One machine, one change | g0@heart:normal=A healthy heart, to compare
++ Move the pads front to back || Changing the path of the current raised survival from 13.3 to 21.7 of 100 in the trial, it needs no second machine, and it can be done during compressions.
+- Give a third dose of amiodarone || The sequence allows a second dose of 150 mg rather than a third, and no dose of it is likely to change the next ten minutes.
+- Shock at a higher energy setting || Most modern machines are already delivering their maximum by the third shock.
+- Wait two minutes and shock again in the same position || That repeats what has already failed three times.
+
+# On the machine
+
+## Two cannulas, while compressions continue | g9p=Cannulation
+The decision is made, and from here two things happen at once. The compressions do not stop, and a team places a drainage cannula in the femoral vein and a return cannula in the femoral artery, guided by the ultrasound that already showed both vessels clearly.
+
+Everything about this is harder than an ordinary cannulation. The vessels are not pulsating, the patient is moving with every compression, and the ultrasound picture jumps in time with the device. A practiced team still does it in about fifteen to twenty minutes from the decision to flow, which is the number that separated the trials that worked from the ones that did not.
+
+warn: The femoral artery is entered under ultrasound and nowhere else. A puncture above the inguinal ligament bleeds into the abdomen where no pressure can reach it, and this patient will be fully anticoagulated within minutes.
+
+## The moment the flow starts | g9p=The flow starts
+table: What happens | Why
+row: Compressions stop | The pump is now producing the circulation, and a machine flow of about 3 liters a minute for each square meter of his body replaces what compressions were delivering
+row: The arterial trace goes flat | There is flow without a pulse, because the rotor turns continuously and his heart is still fibrillating
+row: The end-tidal carbon dioxide rises | Blood is moving properly through his lungs again, and this is the first sign at the bedside that the circuit is working
+row: The acid begins to clear | His pH of 7.08 and lactate of 11.4 mmol/L improve over hours, not minutes, and they are followed rather than corrected with medicines
+row: The fibrillation continues | The machine replaces his circulation. It does nothing at all to his rhythm, and his heart goes on fibrillating until the cause is fixed
+
+sum: The flow he needs | About 3 liters a minute for each square meter across a body surface of 2.13 m² | Roughly 6 liters a minute, which is a full circulation rather than the partial one compressions were giving him
+
+why: This is the single most important idea in this case. The machine buys a circulation and buys time, and it treats nothing. The fibrillating heart, the closed artery and the swollen brain are all still exactly as they were, and the next hour is spent on the artery.
+
+## What the first days look like | g5p=Days two to five
+Once the circuit is running and the artery has been dealt with, the work becomes the work of every patient on this machine, with one addition: a brain that has been without a normal circulation for almost half an hour.
+
+- The temperature is controlled deliberately, and fever is prevented, because a brain that has been injured does worse when it is hot.
+- The sedation is lifted in windows so that somebody can examine him, and the examination is repeated day after day rather than trusted once.
+- The left ventricle is watched for the problem this machine creates in anyone: a chamber that fills and cannot empty.
+- Decisions about his brain are deliberately left until several days have passed, because early examinations after an arrest are unreliable and the machine and the sedation both cloud them.
+
+tip: Families ask on the first day whether he will wake up. The honest answer is that nobody can tell on the first day, that the machine is doing the work of the heart while the question is answered, and that the answer takes days rather than hours.
+
+? A 58-year-old man is placed on this machine during compressions for fibrillation that resisted five shocks. The flow is running at 4.5 liters a minute, and his monitor still shows fibrillation. What does that mean? | What the machine does not do | g0@heart:normal=A healthy heart, to compare
++ It is expected, and the cause still needs treating || The circuit replaces the circulation and has no effect on the rhythm, so the fibrillation continues until the reason for it is fixed.
+- The circuit has been placed wrongly || A wrongly placed circuit shows itself in the flow and the pressures, not in the rhythm on the screen.
+- He should be shocked immediately at maximum energy || Shocking before the cause is addressed repeats what already failed five times.
+- The machine is failing to oxygenate him || That question is answered by a blood gas from the circuit, and it is a separate matter from the rhythm.
+
+? Why does the end-tidal carbon dioxide rise sharply in the minute after the circuit starts? | The first sign it is working | g0@heart:normal=A healthy heart, to compare
++ Blood is reaching his lungs properly again || Carbon dioxide arrives at the lungs only as fast as blood delivers it, so better flow means more of it exhaled.
+- His breathing rate has been increased || The ventilator has not changed, and a faster rate would lower the reading rather than raise it.
+- The acid in his blood is being blown off || The acid clears over hours, which is too slow to explain a change within a minute.
+- The sensor reads differently once compressions stop || The sensor measures exhaled gas in the same way whether or not anyone is compressing the chest.
+
+# The artery
+
+## What the angiogram shows | g10p=The artery is opened
+On the machine, with a circulation and without compressions, he is taken to the catheter laboratory. The dye shows his left anterior descending artery closed at its origin, which means the whole front wall of his heart and a good part of the septum have had no supply since he hit the floor.
+
+That single picture explains everything about this case. A large area of muscle starved of blood is the classic producer of fibrillation that will not stop, and it also explains why three shocks did nothing: a shock can reset a rhythm, and it cannot feed muscle. A stent is placed, the artery opens, and only then is he shocked again.
+
+why: The order is the lesson. Shock after the artery is open, not before, because the muscle needs a reason to hold a rhythm. The same principle runs through the trials that produced the best results, where everyone reaching hospital on the machine went straight to the catheter laboratory [arrest20].
+
+## After the shock works | g11p=What to watch
+The rhythm converts and holds. The circuit stays, at first carrying most of his circulation, then less of it as his stunned muscle recovers over the following days.
+
+- <b>His blood pressure</b> is kept at a normal mean rather than a high one. In a trial of 789 patients after an arrest, aiming for a mean arterial pressure (MAP) of 77 mmHg against 63 mmHg made no difference to death or to brain injury [boxbp22].
+- <b>His oxygen</b> is kept in a normal range rather than a generous one, for the same reason and from the same trial [boxox22].
+- <b>His temperature</b> is controlled and fever is prevented.
+- <b>His left ventricle</b> is watched for the chamber that fills and cannot empty, which is this machine's own complication in every patient.
+- <b>His brain</b> is examined every day in a sedation window, and no conclusion about it is drawn in the first days.
+
+## Tell it in one minute | g7=His heart, 3D
+A handover in this case is mostly a clock and an order of events, because what was done and when is what the next team needs.
+
+how: Give the story as a clock: witnessed arrest in a classroom, compressions within one minute, first shock at six minutes, fibrillation through three shocks, three doses of epinephrine and 300 mg of amiodarone.
+how: Give the three findings that justified what followed: end-tidal carbon dioxide 19 mmHg, pupils reacting, movement during compressions.
+how: Say what was done and in what order: pads moved front to back and shocked again, cannulated during compressions, then the catheter laboratory.
+how: Name the cause in one phrase: left anterior descending artery closed at its origin, stented, and the rhythm converted after it was open.
+how: Say what is being watched now: the flow and the left ventricle on the circuit, a normal mean arterial pressure (MAP) rather than a high one, fever prevented, and a neurological examination each day in a sedation window.
+
+>> From the classroom floor to the stent | How it went | g0@heart:normal=A healthy heart, to compare
+
+? A 49-year-old woman reaches the catheter laboratory on this machine after an arrest, with a blocked artery found on the angiogram. Her team wants to shock her again first. What is the better order? | Why the artery comes first | g0@heart:normal=A healthy heart, to compare
++ Open the artery, then shock || A shock can reset the rhythm but cannot feed muscle, so muscle that is still starved is likely to fibrillate again within moments.
+- Shock first, because a rhythm is more urgent || She has a circulation from the machine, which is exactly what removes the urgency and allows the cause to be treated first.
+- Shock first, since the artery will open by itself || Arteries closed at their origin do not usually open by themselves, and waiting costs muscle.
+- Neither, because the rhythm will convert when the acid clears || Correcting the acid does not open an artery, and the fibrillation here is caused by starved muscle.
+
+? After his rhythm converts, his mean arterial pressure (MAP) is 72 mmHg on the circuit. Should it be driven higher? | What the trial answered | g0@heart:normal=A healthy heart, to compare
++ No, a normal mean is the target || Aiming for 77 rather than 63 mmHg made no difference to death or brain injury in 789 patients after an arrest, so a normal pressure is enough.
+- Yes, a higher pressure protects the injured brain || That was the idea the trial tested, and it did not find it.
+- Yes, because the circuit needs a high pressure || The circuit sets the flow itself and does not require a high pressure to run.
+- Only if his pupils are unequal || Unequal pupils call for a scan and a neurological opinion rather than a different pressure target.
+
+# Remember
+
+## The six things | g2=His heart, 3D
+table: The point | Why it matters
+row: Refractory means done properly and still failing | Three shocks, epinephrine and amiodarone given correctly, and a rhythm that has not moved
+row: The signs of life during compressions decide | End-tidal carbon dioxide 19 mmHg, reacting pupils and movement are what justify everything that follows [etco97]
+row: Change the shock before repeating it | Pads front to back raised survival from 13.3 to 21.7 of 100, and two shocks together to 30.4 [dosevf22]
+row: The machine buys a circulation, not a cure | The fibrillation, the closed artery and the injured brain are all unchanged when the flow starts
+row: Speed and practice decide whether it helps | A fast single-center team found 6 of 14 against 1 of 15 [arrest20]; slower programs found much less [inception23]
+row: The artery comes before the next shock | His left anterior descending artery was closed at its origin, and the rhythm converted once it was stented
+
+tip: The one sentence worth carrying out of this case: on a machine during an arrest, nothing has been treated yet. Everything that saves him happens after the flow starts.
+
+## Where to go next | g0=At the bedside
+His case runs in the simulator with the refractory rhythm, the cannulation during compressions and the angiogram: <a href="/heart/?case=ecpr">open his case</a>.
+
+The EKG lesson on this rhythm shows how fibrillation is recognized and how coarse differs from fine: <a href="/institution/case.html?case=ekg-vf">ventricular fibrillation</a>. For the days that follow, when the same machine is carrying a heart that is expected to recover, see the case of the nurse with inflamed muscle: <a href="/heart/?case=ecmo">four days on the circuit</a>.
+
+? A hospital wants to begin offering this treatment. Which single thing matters most to whether it will help patients? | What the evidence asks for | g0@heart:normal=A healthy heart, to compare
++ How fast a practiced team gets the flow running || The trials differ mainly in that, and the fastest, most practiced program produced much the largest benefit.
+- Owning the newest circuit and pump || Equipment was broadly similar across the trials, and results were not.
+- The number of intensive care beds available || Beds matter afterwards, and the difference between the trials appeared in the first hour.
+- Whether the hospital can offer a transplant || Transplant is a separate pathway, and almost none of these patients need one.
+
 === heart:protamine | 45
 
 # Three minutes in

@@ -2574,3 +2574,30 @@ rifpve21 | Rifampin for a staphylococcus on an artificial valve, 180 people in t
 pvlirish19 | Closing leaks beside artificial valves by catheter, 21 patients and the size of the problem (Ir J Med Sci 2019) | https://pubmed.ncbi.nlm.nih.gov/30209725/
 pvlreg22 | What predicts success after catheter closure of a leak beside a valve, 216 patients in 24 centers (Circ Cardiovasc Interv 2022) | https://pubmed.ncbi.nlm.nih.gov/36256693/
 pvlmayo17 | Catheter or surgical treatment of a leak beside a mitral valve, 381 people (JACC Cardiovasc Interv 2017) | https://pubmed.ncbi.nlm.nih.gov/28982558/
+vadecho15 | Echo with a continuous-flow heart pump, including ramp studies (JACC Heart Fail 2015) | https://pubmed.ncbi.nlm.nih.gov/26071617/
+vadva22 | Ventricular rhythms after a heart pump is implanted, a review (Cardiology 2022) | https://pubmed.ncbi.nlm.nih.gov/35483328/
+vadcompl19 | Heart pumps and their complications, a review for emergency clinicians (2019) | https://pubmed.ncbi.nlm.nih.gov/31072684/
+tipflow23 | Where the return cannula tip sits and how much reaches the arch, a flow model (2023) | https://pubmed.ncbi.nlm.nih.gov/36459331/
+vavharl24 | Harlequin syndrome treated by changing to a three-cannula circuit, a case report (2024) | https://pubmed.ncbi.nlm.nih.gov/37272740/
+drainmim25 | Differential venous drainage, the look-alike of differential oxygenation (2025) | https://pubmed.ncbi.nlm.nih.gov/40130555/
+pragueec22 | Prague trial of fast transport, the machine and immediate angiography in refractory arrest (JAMA 2022) | https://pubmed.ncbi.nlm.nih.gov/35191923/
+inception23 | INCEPTION trial of early extracorporeal CPR in refractory arrest outside hospital (N Engl J Med 2023) | https://pubmed.ncbi.nlm.nih.gov/36720132/
+elsova21 | ELSO interim guideline for venoarterial extracorporeal life support in adults (2021) | https://www.elso.org/Portals/0/files/pdf/ELSO_Interim_Guidelines_for_Venoarterial.2.pdf
+ecmovent20 | Unloading the left ventricle during venoarterial ECMO, 3,930 patients in 16 studies (2020) | https://pubmed.ncbi.nlm.nih.gov/32057479/
+triluminate23 | TRILUMINATE Pivotal trial, a clip for severe tricuspid regurgitation in 350 patients (N Engl J Med 2023) | https://pubmed.ncbi.nlm.nih.gov/36876753/
+triscend25 | TRISCEND II trial, a tricuspid valve placed by catheter in 400 patients (N Engl J Med 2025) | https://pubmed.ncbi.nlm.nih.gov/39475399/
+isotvs17 | Operations on the tricuspid valve alone in US hospitals, 5,005 cases from 2004 to 2013 (J Am Coll Cardiol 2017) | https://pubmed.ncbi.nlm.nih.gov/29241483/
+jonesrev15 | Revision of the Jones criteria for acute rheumatic fever, American Heart Association 2015 | https://pubmed.ncbi.nlm.nih.gov/25908771/
+rfprevent09 | Prevention of rheumatic fever and treatment of strep throat, American Heart Association 2009 | https://pubmed.ncbi.nlm.nih.gov/19246689/
+rhdburden17 | Rheumatic heart disease worldwide from 1990 to 2015 (N Engl J Med 2017) | https://pubmed.ncbi.nlm.nih.gov/28834488/
+myxseries01 | Left atrial myxoma, 112 consecutive patients over forty years (Medicine 2001) | https://pubmed.ncbi.nlm.nih.gov/11388092/
+cardiactumor20 | Cardiac tumors, a state-of-the-art review (JACC CardioOncology 2020) | https://pubmed.ncbi.nlm.nih.gov/34396236/
+carneycx11 | Carney complex, a review (2011) | https://pubmed.ncbi.nlm.nih.gov/21536508/
+copetrial05 | COPE trial, colchicine for a first attack of pericarditis in 120 patients (Circulation 2005) | https://pubmed.ncbi.nlm.nih.gov/16186437/
+poorprog07 | Warning signs in acute pericarditis, 453 patients (Circulation 2007) | https://pubmed.ncbi.nlm.nih.gov/17502574/
+myoperi13 | Pericarditis with and without involvement of the muscle, 486 patients (Circulation 2013) | https://pubmed.ncbi.nlm.nih.gov/23709669/
+peritriage04 | Treating low-risk pericarditis at home, 300 patients (J Am Coll Cardiol 2004) | https://pubmed.ncbi.nlm.nih.gov/15028364/
+uremrev16 | Pericarditis and pericardial effusions in end-stage kidney disease, a review (Semin Dial 2016) | https://pubmed.ncbi.nlm.nih.gov/27228946/
+dialysispred84 | Daily intensive dialysis for uremic pericarditis, 97 patients (Am J Med 1984) | https://pubmed.ncbi.nlm.nih.gov/6691360/
+indoperi83 | Indomethacin or placebo in uremic pericarditis, 24 patients (Kidney Int 1983) | https://pubmed.ncbi.nlm.nih.gov/6363798/
+effkidney20 | Pericardial effusion in 2,820 candidates for a kidney transplant (Am J Cardiol 2020) | https://pubmed.ncbi.nlm.nih.gov/32773224/
