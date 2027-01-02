@@ -22934,4 +22934,465 @@ S.push({id: 'twoflowsmeet', sim: 'heart', lv: 'Organ', title: 'Two flows meet: a
   }
 });
 
+
+// ------------------------------------------------------------------------------------
+// heart/dryinlet: a heart pump that empties the left ventricle after two days of fluid loss (case lvadsuction)
+// ------------------------------------------------------------------------------------
+S.push({id: 'dryinlet', sim: 'heart', lv: 'Organ', title: 'Dry inlet: a heart pump that runs out of blood to move',
+  zin: 'myo-ap', zout: 'organ',
+  kw: /LVAD|assist device|heart pump|suction|low flow|pulsatility|inflow cannula|inlet|ramp study|pump speed|dehydrat|hypovol|driveline|extra beats|torsemide/i,
+  src: [['Guideline for mechanical circulatory support (ISHLT 2023)', P('37245143')],
+    ['Echocardiography in patients with these pumps (ASE 2015)', P('26239899')],
+    ['The ramp test: setting the speed under echo', P('23040584')],
+    ['Ventricular arrhythmias in patients with a left ventricular assist device', P('31773322')],
+    ['Clot in the pump: what power and LDH show', P('24283197')],
+    ['Resuscitation with mechanical circulatory support (AHA statement)', P('28533303')],
+  ],
+  steps: [
+    {t: 'Two days of losing fluid', d: '<b>What you see:</b> his body as a container of water, and three ways out of it. He vomits, he has diarrhea, and every morning he still takes his water tablet, which tells the kidneys to pour out salt and water on top of that. The level falls, and the first place to run low is the blood in his veins.<br><b>Why it matters:</b> a healthy heart answers a dry day by beating faster and squeezing harder. His left ventricle cannot, and the pump attached to it has no sense of thirst: it turns at the speed it was set to. So a stomach bug that would only tire another man brings him in with an alarm sounding. The water tablet turned a two-day illness into a pump problem, and it is the first thing to change.<br><b>Numbers:</b> two days of vomiting and diarrhea. Torsemide 40 mg, still taken. Sodium 132 mEq/L, potassium 3.1 mEq/L. Hemoglobin 14.9 g/dL, which fits concentrated blood and argues against bleeding.'},
+    {t: 'What the bedside shows', d: '<b>What you see:</b> four findings from the first five minutes. The cuff and the Doppler probe give a single pressure, because there is no pulse to find. The veins of his neck lie flat even when he lies down. The pressures measured on the right side of his heart are low. And the screen of his controller shows what it has been recording all day.<br><b>Why it matters:</b> no pulse is normal for a man on this pump and should frighten nobody. What is not normal is that single pressure being 60 where 70 to 90 is the aim, and flat neck veins in a man whose heart failure usually keeps them full. Together with a dry tongue they say the tank is empty. The controller agrees: less flow, a lower pulsatility index, which falls when the chamber is not filling around the pump, and a count of suction events.<br><b>Numbers:</b> Doppler mean 60 mmHg (aim 70 to 90). Heart rate 104 with extra beats. CVP 3 mmHg, PAOP 5 mmHg. Flow 2.6 L/min (his usual 4 to 5), pulsatility index 1.6, power normal, 41 suction events in 24 hours.'},
+    {t: 'The chamber runs dry', d: '<b>What you see:</b> his heart cut open along its length, with the metal inlet of the pump in the tip of the left ventricle. Less blood comes back from the lungs with each beat, but the rotor below turns as fast as it did last week. It takes out more than arrives, and the chamber shrinks around the inlet.<br><b>Why it matters:</b> this pump does not push blood forward in strokes. It lowers the pressure at its inlet and takes whatever is there. While the chamber is full, the flow follows what the body sends back. When the return falls, the same speed empties the chamber, and the flow on the screen falls because there is nothing left to move. That is why a low flow alarm is first of all a statement about filling, not about the machine.<br><b>Numbers:</b> flow 2.6 L/min over a body surface of 2.08 m²: a cardiac index of about 1.25 (usual 2.5 to 4.0). SvO2 50%. Left ventricle 3.4 cm across on the echo.'},
+    {t: 'The wall is pulled onto the inlet', d: '<b>What you see:</b> the mouth of the inlet, close up. Blood streams toward it from all sides. As the chamber empties, the wall between the ventricles is drawn toward the place of lowest pressure, which is that mouth, until muscle lies against metal and covers part of the opening. The flow stops for a moment. The controller notices, drops its speed briefly so that the wall can fall away, and starts again.<br><b>Why it matters:</b> this is a suction event, the one failure that belongs to the machine and the chamber together. Each event is a moment of almost no flow to the body, and each one is counted. The number on the screen is the diagnosis written down: the pump has been asking for blood that the chamber could not give. On the echo it looks like a small left ventricle with the septum bowed toward the inlet.<br><b>Numbers:</b> 41 suction events in 24 hours. Pulsatility index 1.6. Left ventricle 3.4 cm across, septum bowed toward the inlet.'},
+    {t: 'The extra beats the touch sets off', d: '<b>What you see:</b> the same place at the moment of contact. Where the inlet touches muscle, the muscle fires, and an early wide beat spreads from that spot across both ventricles. On the strip these beats come singly and in short runs.<br><b>Why it matters:</b> heart muscle answers a mechanical touch with a beat, just as it does when the tip of a catheter brushes it. So these beats are a symptom of the empty chamber and not a disease of the rhythm, and a rhythm medicine would lower his pressure and leave the cause untouched. They matter all the same. A run can become ventricular tachycardia, and a man on a pump can look calm in it, because the pump keeps some flow going. His low potassium makes the muscle more irritable still.<br><b>Numbers:</b> heart rate 104 with runs of extra beats. Potassium 3.1 mEq/L. After the fluid they stop, with no medicine given for them.'},
+    {t: 'What low flow costs', d: '<b>What you see:</b> the two organs that report first. His kidneys, which are offered 2.6 liters a minute where they are used to 4 or 5, and filter less. And his brain when he stands up: blood settles in the legs, even less returns to the chamber, the alarm sounds and the room turns.<br><b>Why it matters:</b> the kidney numbers tell how long this has gone on and what kind of injury it is. Urea rising far more than creatinine is the mark of a kidney that is short of blood and not of a damaged one, and it recovers when the flow returns. Dizziness on standing is often the first sign that the chamber is running dry, which is why the rule for home is simple: when the alarm sounds, sit or lie down, drink if you can, and call.<br><b>Numbers:</b> creatinine 1.9 mg/dL (his usual 1.1). BUN 48 mg/dL, more than 20 times the creatinine. Doppler mean 60 mmHg. The alarm sounds each time he stands.'},
+    {t: 'Empty or full: the question that decides', d: '<b>What you see:</b> the same alarm in two patients. On the left, his: a small left ventricle, flat neck veins, low pressures on the right side. On the right, the look-alike: a left ventricle just as empty, but behind a swollen right ventricle that cannot pass the blood on, with neck veins standing full. Fluid squeezing the heart from outside gives the same picture.<br><b>Why it matters:</b> in both, too little blood reaches the pump. In the first the whole body is short of volume, and fluid is the treatment. In the second the blood is there but cannot get through the right side of the heart, and fluid makes it worse. The neck veins and the CVP tell them apart in seconds, and the echo confirms it. Bleeding belongs on the empty side too, and in a man on warfarin it is always asked about.<br><b>Numbers:</b> CVP 3 mmHg, PAOP 5 mmHg, lung artery 18/8: empty on both sides. Hemoglobin 14.9 g/dL. INR 3.8, high after two days of illness, so it is rechecked.'},
+    {t: 'Power and LDH: not a clot', d: '<b>What you see:</b> two rotors. His spins freely, and the power it draws is normal and steady. The other has clot caught on it: it has to fight to turn, so the power climbs, and red cells are ground up in the gap, which shows in the blood as a rising LDH and in the urine as a dark color.<br><b>Why it matters:</b> a clot in the pump also sets off a low flow alarm, and it is the cause nobody wants to miss, because its treatment is the opposite of giving fluid and waiting. Two numbers separate them at the bedside. Power says how hard the motor is working, and LDH says whether cells are being broken. Both are normal in him. A pump center answers the question fully with a ramp study: the speed is raised in steps under echo while the size of the chamber and the opening of the aortic valve are watched.<br><b>Numbers:</b> power normal and steady. LDH 240 U/L (normal). Pulsatility index 1.6, low because the chamber is not filling.'},
+    {t: 'Five hundred milliliters', d: '<b>What you see:</b> a bag of balanced salt solution running in, 250 to 500 mL at a time. The chamber fills, the wall moves away from the inlet, and the extra beats stop by themselves.<br><b>Why it matters:</b> the answer to each portion is read from the same places as the diagnosis. The flow and the pulsatility index rise and stay up. The urine comes back. And the neck veins begin to fill, which is the signal to stop, because beyond that point the fluid loads a right ventricle that has no pump of its own. Potassium and magnesium are replaced at the same time, and the water tablet is held.<br><b>Numbers:</b> heart rate 104 to 92. Pressure 66/56 to 78/66. CVP 3 to 6, PAOP 5 to 9 mmHg. Cardiac index 1.25 to 2.2. SvO2 50% to 60%.'},
+    {t: 'Slowing the rotor', d: '<b>What you see:</b> the speed turned down a little while the echo runs. The septum comes back to the middle, the left ventricle keeps a cushion of blood around the inlet, and the aortic valve opens every few beats.<br><b>Why it matters:</b> the right speed is not the fastest one. It is the speed at which the chamber stays open around the inlet, the septum sits in the middle so that the right ventricle keeps its shape, and the aortic valve still opens now and then so that it does not stiffen shut. A speed that suited him when he was full of fluid was too fast for him dry, and a little margin protects him the next time he is ill. He goes home with the water tablet held, the potassium replaced, the INR rechecked and a written plan for sick days.<br><b>Numbers:</b> heart rate 86, pressure 86/72. CVP 7, PAOP 11 mmHg. Cardiac index 2.5, SvO2 66%. No more extra beats.'},
+  ],
+  draw(G) { const c = G.ctx, T = G.TAU, D = this.D = this.D || {step: -1, at: 0};
+    if (D.step !== G.step) { D.step = G.step; D.at = G.t; }
+    const since = G.t - D.at, n = G.step, sh = (a, b) => G.narrow ? b : a,
+      cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), lp = (a, b, u) => a + (b - a) * u,
+      hs = i => { const v = Math.sin(i * 127.1 + 11.7) * 43758.5; return v - Math.floor(v); },
+      ease = u => { const x = cl(u); return x * x * (3 - 2 * x); };
+    G.bg('#0e141a', '#040607');
+    const wt = '#e8eef4', g1 = '#5fe08a', rd = '#ff7a6a', am = '#ffd9a0', bl = '#9fd8ff', vi = '#c9a1e8',
+      MUS = '#b4666f', WALL = '#9d4750', PLA = '#9fb3c6', SKN = '#e8bfa0', NO = '#8ef0bc',
+      DRG = '#ffc46b', LIV = '#8e3f33';
+    const F = v => G.clean && v < 20 ? Math.round(v * 1.9) : v;
+    const TS = G.ts || 1, FIT2 = (t, fs, w) => Math.max(9, Math.min(fs, (w - 16) / (String(t).length * .6 * TS)));
+    const PX = sh(8, 630), PW = sh(244, 344), PY = sh(16, 252), PB = sh(452, 252);
+    const panel = (x, y, w, lines, ttl, col) => { const cn = G.clean, L = cn ? lines.slice(0, 1) : lines,
+      lh = cn ? 34 : 22, h = (cn ? 16 : 22) + L.length * lh + (ttl ? (cn ? 38 : 16) : 0),
+      fsL = L.reduce((m, [s]) => Math.min(m, FIT2(s, cn ? 23 : 13, w - 12)), 99),
+      fsT = ttl ? FIT2(ttl, cn ? 26 : 12, w - 12) : 0;
+      c.fillStyle = 'rgba(8,10,18,.92)'; c.beginPath(); c.roundRect(x, y, w, h, 10); c.fill(); G.taken(x, y, w, h);
+      c.strokeStyle = G.rgba(col, .5); c.lineWidth = 1.5; c.stroke();
+      if (ttl) G.text(x + 12, y + (cn ? 34 : 22), ttl, {al: 'left', fs: fsT, col: col, raw: 1});
+      L.forEach(([s, cc], i) => G.text(x + 12, y + (ttl ? (cn ? 80 : 48) : (cn ? 38 : 26)) + i * lh, s,
+        {al: 'left', fs: fsL, col: cc || wt, raw: 1})); };
+    const tagt = (px, py, t, col, al, fs) => { const f = (fs || 12) * (G.clean ? 1.9 : 1),
+      bw = t.length * f * TS * .58 + 14, bh = f * TS * 1.2 + 8,
+      bx = al === 'right' ? px - bw + 7 : al === 'left' ? px - 7 : px - bw / 2;
+      c.fillStyle = 'rgba(6,8,16,.9)'; c.beginPath(); c.roundRect(bx, py - bh + 6, bw, bh, 6); c.fill();
+      G.text(px, py, t, {al: al, fs: f, col: col, raw: 1}); };
+    const arw = (x1, y1, x2, y2, col, w = 3) => { const a = Math.atan2(y2 - y1, x2 - x1), h = 7 + w;
+      c.strokeStyle = col; c.lineWidth = w; c.lineCap = 'round'; c.beginPath(); c.moveTo(x1, y1);
+      c.lineTo(x2 - Math.cos(a) * h * .6, y2 - Math.sin(a) * h * .6); c.stroke();
+      c.fillStyle = col; c.beginPath(); c.moveTo(x2, y2);
+      c.lineTo(x2 - Math.cos(a - .42) * h, y2 - Math.sin(a - .42) * h);
+      c.lineTo(x2 - Math.cos(a + .42) * h, y2 - Math.sin(a + .42) * h); c.closePath(); c.fill(); };
+    const rbc = (px, py, r, a) => { c.fillStyle = '#ff9e9e'; c.beginPath();
+      c.ellipse(px, py, r, r * .66, a || 0, 0, T); c.fill();
+      c.fillStyle = 'rgba(150,36,46,.45)'; c.beginPath(); c.ellipse(px, py, r * .45, r * .3, a || 0, 0, T); c.fill(); };
+    const dot = (px, py, r, col) => { c.fillStyle = col; c.beginPath(); c.arc(px, py, r, 0, T); c.fill(); };
+
+    // ---- a smooth curve through points, a vessel, a place along a route ---------------
+    const crv = (pts, closed) => { const nn = pts.length; c.beginPath();
+      for (let i = 0; i < (closed ? nn : nn - 1); i++) { const p1 = pts[i], p2 = pts[(i + 1) % nn],
+        p0 = closed || i > 0 ? pts[(i - 1 + nn) % nn] : p1, p3 = closed || i < nn - 2 ? pts[(i + 2) % nn] : p2;
+        if (!i) c.moveTo(p1[0], p1[1]);
+        c.bezierCurveTo(p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6,
+          p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6, p2[0], p2[1]); }
+      if (closed) c.closePath(); };
+    const along = (pts, p) => { const L = []; let tot = 0;
+      for (let i = 1; i < pts.length; i++) { const d = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+        L.push(d); tot += d; }
+      let d = cl(p) * tot;
+      for (let i = 0; i < L.length; i++) { if (d <= L[i] || i === L.length - 1) { const f = L[i] ? cl(d / L[i]) : 0;
+        return [lp(pts[i][0], pts[i + 1][0], f), lp(pts[i][1], pts[i + 1][1], f)]; } d -= L[i]; }
+      return pts[0]; };
+    const rbc2 = (px, py, r, a, col) => { c.fillStyle = col; c.beginPath();
+      c.ellipse(px, py, r, r * .66, a || 0, 0, T); c.fill();
+      c.fillStyle = 'rgba(30,10,30,.35)'; c.beginPath(); c.ellipse(px, py, r * .45, r * .3, a || 0, 0, T); c.fill(); };
+    const beat = (u, per2) => { const ph = (u % per2) / per2; return ph < .4 ? ease(ph / .4) : 1 - ease(cl((ph - .4) / .5)); };
+    // ---- colors and small tools of this scene ---------------------------------------
+    const OX = '#ff5d55', DE = '#6f80ea', OWN = '#e2686a', TUB = '#d5dee8', GAS = '#9ff0dc', IMM = '#b79cf0', H2O = '#8fc7ff',
+      SK2 = '#4a3d38', SKL = 'rgba(232,191,160,.55)';
+    const hx = h => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
+    const mixc = (a, b, u) => { const A = hx(a), B = hx(b), v = cl(u);
+      return 'rgb(' + A.map((q, i) => Math.round(lp(q, B[i], v))).join(',') + ')'; };
+    const dense = (pts, m) => { const out = [], nn = pts.length;
+      for (let i = 0; i < nn - 1; i++) { const p1 = pts[i], p2 = pts[i + 1], p0 = i > 0 ? pts[i - 1] : p1, p3 = i < nn - 2 ? pts[i + 2] : p2,
+        a = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6], b = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
+        for (let j = 0; j < m; j++) { const u = j / m, v = 1 - u;
+          out.push([v * v * v * p1[0] + 3 * v * v * u * a[0] + 3 * v * u * u * b[0] + u * u * u * p2[0],
+            v * v * v * p1[1] + 3 * v * v * u * a[1] + 3 * v * u * u * b[1] + u * u * u * p2[1]]); } }
+      out.push(pts[nn - 1]); return out; };
+    const pipe = (pts, w, wall, lum) => { c.lineCap = 'round'; c.lineJoin = 'round';
+      c.strokeStyle = wall; c.lineWidth = w + 5; crv(pts); c.stroke();
+      c.strokeStyle = lum; c.lineWidth = w; crv(pts); c.stroke(); };
+    const flow = (pts, nn, sp, r, col, u, rev) => { for (let i = 0; i < nn; i++) { const p = (u * sp + i / nn) % 1,
+      q = along(pts, rev ? 1 - p : p); rbc2(q[0], q[1], r, i * 1.7, col); } };
+    const box = (x, y, w, h, col) => { c.fillStyle = 'rgba(10,14,22,.9)'; c.beginPath(); c.roundRect(x, y, w, h, 12); c.fill();
+      c.strokeStyle = G.rgba(col || PLA, .45); c.lineWidth = 1.5; c.stroke(); };
+    const ttl = (x, y, w, t, col, fs) => G.text(x + 12, y + sh(22, 34), t, {al: 'left', fs: FIT2(t, G.clean ? 26 : (fs || 13), w - 8), col: col, raw: 1});
+
+    // ---- a person from the front; o.water fills the body with a level ---------------------------
+    const figure = (x, y, k, o) => { o = o || {}; const P2 = (a, b) => [x + a * k, y + b * k],
+      half = [[13, 62], [40, 72], [72, 88], [66, 130], [54, 236], [66, 300], [68, 360], [52, 440], [48, 500], [36, 548], [42, 572], [12, 572],
+        [16, 546], [14, 440], [5, 326]],
+      body = half.map(p => P2(p[0], p[1])).concat(half.slice().reverse().map(p => P2(-p[0], p[1])));
+      c.lineCap = 'round'; c.lineJoin = 'round';
+      if (!o.noarms) [1, -1].forEach(s => { const A = [P2(s * 72, 98), P2(s * 90, 200), P2(s * 100, 300)], hc = (s < 0 && o.rhand) || SK2;
+        c.strokeStyle = SKL; c.lineWidth = 25 * k + 3; crv(A); c.stroke();
+        c.fillStyle = SKL; c.beginPath(); c.ellipse(x + s * 103 * k, y + 326 * k, 13 * k + 1.5, 19 * k + 1.5, 0, 0, T); c.fill();
+        c.strokeStyle = SK2; c.lineWidth = 25 * k; crv(A); c.stroke();
+        c.fillStyle = hc; c.beginPath(); c.ellipse(x + s * 103 * k, y + 326 * k, 13 * k, 19 * k, 0, 0, T); c.fill(); });
+      c.fillStyle = SK2; crv(body, 1); c.fill(); c.strokeStyle = SKL; c.lineWidth = 1.5; c.stroke();
+      if (o.water != null) { c.save(); crv(body, 1); c.clip(); const wy = y + (572 - 500 * o.water) * k, wg = c.createLinearGradient(0, wy, 0, y + 572 * k);
+        wg.addColorStop(0, 'rgba(120,190,255,.75)'); wg.addColorStop(1, 'rgba(60,120,210,.55)'); c.fillStyle = wg; c.fillRect(x - 80 * k, wy, 160 * k, y + 580 * k - wy);
+        c.strokeStyle = 'rgba(220,240,255,.9)'; c.lineWidth = 2; c.beginPath(); for (let q = -80; q <= 80; q += 8) c.lineTo(x + q * k, wy + Math.sin(q * .2 + (o.u || 0) * 2) * 2); c.stroke(); c.restore();
+        c.strokeStyle = SKL; c.lineWidth = 1.5; crv(body, 1); c.stroke(); }
+      c.fillStyle = o.face || SK2; c.beginPath(); c.ellipse(x, y + 32 * k, 25 * k, 31 * k, 0, 0, T); c.fill(); c.stroke();
+      c.strokeStyle = 'rgba(232,191,160,.3)'; c.lineWidth = 1.5; [1, -1].forEach(s => { c.beginPath(); c.arc(x + s * 33 * k, y + 436 * k, 13 * k, .15 * Math.PI, .85 * Math.PI); c.stroke();
+        c.beginPath(); c.moveTo(x + s * 5 * k, y + 326 * k); c.quadraticCurveTo(x + s * 30 * k, y + 318 * k, x + s * 62 * k, y + 292 * k); c.stroke(); });
+      if (o.feet) [1, -1].forEach(s => { c.fillStyle = o.feet; c.beginPath(); c.ellipse(x + s * 27 * k, y + 562 * k, 15 * k, 11 * k, 0, 0, T); c.fill(); }); };
+
+    const knob = (cx, cy, r, v, col) => { const a0 = Math.PI * .75, a1 = a0 + Math.PI * 1.5 * cl(v);
+      c.lineCap = 'round'; c.strokeStyle = 'rgba(160,175,190,.3)'; c.lineWidth = 6; c.beginPath(); c.arc(cx, cy, r, a0, a0 + Math.PI * 1.5); c.stroke();
+      c.strokeStyle = col; c.beginPath(); c.arc(cx, cy, r, a0, a1); c.stroke();
+      c.fillStyle = '#1c2530'; c.beginPath(); c.arc(cx, cy, r - 10, 0, T); c.fill(); c.strokeStyle = TUB; c.lineWidth = 2; c.stroke();
+      c.strokeStyle = col; c.lineWidth = 4; c.beginPath(); c.moveTo(cx + Math.cos(a1) * (r - 26), cy + Math.sin(a1) * (r - 26));
+      c.lineTo(cx + Math.cos(a1) * (r - 13), cy + Math.sin(a1) * (r - 13)); c.stroke(); };
+
+    const gauge = (x, y, w, v, lo, hi, mx, col) => { c.fillStyle = 'rgba(160,175,190,.22)'; c.beginPath(); c.roundRect(x, y, w, 16, 8); c.fill();
+      c.fillStyle = G.rgba(g1, .55); c.fillRect(x + w * lo / mx, y, w * (hi - lo) / mx, 16);
+      const px = x + w * v / mx; c.fillStyle = col; c.beginPath(); c.moveTo(px, y - 4); c.lineTo(px - 9, y - 20); c.lineTo(px + 9, y - 20); c.closePath(); c.fill();
+      c.fillRect(px - 2, y - 4, 4, 24); return px; };
+
+    const GRF = '#d8cfae', MET = '#cfd8e2';
+    // ---- his heart in long section with the pump: inlet in the tip of the left ventricle -----------
+    //      o.fill 0..1 how full the left ventricle is, o.suck 0..1 wall on the inlet, o.rv 0..1 swollen right ventricle,
+    //      o.spin rotor speed, o.spark 0..1 an early beat starting at the inlet
+    const vadheart = (x, y, k, o) => { o = o || {}; const fl = cl(o.fill == null ? 1 : o.fill), sk = cl(o.suck || 0), u = o.u || 0, rvb = o.rv || 0,
+      M = (a, b) => [x + a * k, y + b * k], WL = lp(11, 33, fl), WR = lp(30, 40, fl) + 24 * rvb, bow = sk * 15 + (1 - fl) * 6 + rvb * 12,
+      Sx = f => lp(-6, 30, Math.pow(f, 1.4)) + bow * Math.sin(Math.PI * Math.min(1, f * 1.12)), Yf = f => -100 + 250 * f,
+      LVr = f => Sx(f) + 9 + 2 * WL * Math.sqrt(Math.max(0, 1 - Math.pow(f, 2.4))),
+      RVl = f => Sx(f) - 9 - 2 * WR * Math.sqrt(Math.max(0, 1 - Math.pow(f / .86, 2))), NF = 16;
+      c.lineCap = 'round'; c.lineJoin = 'round';
+      // the great veins and the lung artery, behind the atria
+      pipe([M(-12, -106), M(-24, -178), M(-62, -214), M(-112, -222)], 22 * k, '#2c2556', '#5148a0');
+      pipe([M(-70, -240), M(-66, -196), M(-58, -160)], 17 * k, '#2c2556', '#463c8c');
+      pipe([M(-88, -122), M(-116, -84), M(-124, -34)], 15 * k, '#2c2556', '#463c8c');
+      [[-178, -168], [-116, -132]].forEach(q => pipe([M(176, q[0]), M(140, q[0] + 6), M(100, q[1])], 11 * k, '#7d2724', '#d0554f'));
+      // the aorta and the graft that joins it
+      const AO = [M(12, -96), M(8, -170), M(26, -214), M(62, -234)], GR = [M(92, 214), M(138, 172), M(158, 40), M(152, -110), M(120, -196), M(70, -230)];
+      c.strokeStyle = '#7d2724'; c.lineWidth = 31 * k; crv(AO); c.stroke(); c.strokeStyle = '#c45a52'; c.lineWidth = 24 * k; crv(AO); c.stroke();
+      c.strokeStyle = '#857c66'; c.lineWidth = 19 * k; crv(GR); c.stroke(); c.strokeStyle = GRF; c.lineWidth = 15 * k; crv(GR); c.stroke();
+      for (let i = 1; i < 40; i++) { const a = along(GR, i / 40), b = along(GR, i / 40 + .004), an = Math.atan2(b[1] - a[1], b[0] - a[0]) + 1.57;
+        c.strokeStyle = 'rgba(110,100,78,.55)'; c.lineWidth = 1.2; c.beginPath();
+        c.moveTo(a[0] - Math.cos(an) * 7 * k, a[1] - Math.sin(an) * 7 * k); c.lineTo(a[0] + Math.cos(an) * 7 * k, a[1] + Math.sin(an) * 7 * k); c.stroke(); }
+      // atria
+      [[-54 - 10 * rvb, -144, 46 + 10 * rvb, 40, '#3b2458'], [60, -144, 46, 40, '#a32a33']].forEach(a => { const q = M(a[0], a[1]);
+        c.fillStyle = WALL; c.beginPath(); c.ellipse(q[0], q[1], a[2] * k, a[3] * k, 0, 0, T); c.fill(); c.strokeStyle = 'rgba(30,8,12,.6)'; c.lineWidth = 1.5; c.stroke();
+        c.fillStyle = a[4]; c.beginPath(); c.ellipse(q[0], q[1], (a[2] - 7) * k, (a[3] - 7) * k, 0, 0, T); c.fill(); });
+      // the muscle of both ventricles, then the two chambers
+      const OUT = [], RVC = [], LVC = [];
+      for (let i = 0; i <= NF; i++) { const f = i / NF * .86; OUT.push(M(RVl(f) - 9, Yf(f))); RVC.push(M(RVl(f), Yf(f))); }
+      OUT.push(M(Sx(1) - 4, Yf(1) + 6)); OUT.push(M(Sx(1) + 12, Yf(1) + 19));
+      for (let i = NF; i >= 0; i--) { const f = i / NF; OUT.push(M(LVr(f) + 17, Yf(f))); }
+      for (let i = NF; i >= 0; i--) { const f = i / NF * .86; RVC.push(M(Sx(f) - 9, Yf(f))); }
+      for (let i = 0; i <= NF; i++) { const f = i / NF; LVC.push(M(Sx(f) + 9, Yf(f))); }
+      for (let i = NF; i >= 0; i--) { const f = i / NF; LVC.push(M(LVr(f), Yf(f))); }
+      const mg = c.createLinearGradient(x - 110 * k, 0, x + 130 * k, 0); mg.addColorStop(0, '#9d4750'); mg.addColorStop(.5, '#b4666f'); mg.addColorStop(1, '#a3525b');
+      c.fillStyle = mg; crv(OUT); c.closePath(); c.fill(); c.strokeStyle = 'rgba(30,8,12,.75)'; c.lineWidth = 2; c.stroke();
+      c.fillStyle = '#3b2458'; crv(RVC); c.closePath(); c.fill(); c.strokeStyle = 'rgba(20,8,30,.7)'; c.lineWidth = 1.5; c.stroke();
+      const lg = c.createLinearGradient(0, y - 100 * k, 0, y + 150 * k); lg.addColorStop(0, '#a32a33'); lg.addColorStop(1, '#6e1820');
+      c.fillStyle = lg; crv(LVC); c.closePath(); c.fill(); c.strokeStyle = 'rgba(30,6,10,.7)'; c.lineWidth = 1.5; c.stroke();
+      // the plane of the valves
+      c.strokeStyle = 'rgba(230,217,200,.9)'; c.lineWidth = 4 * k; c.beginPath(); c.moveTo(...M(RVl(0) - 9, -100)); c.lineTo(...M(LVr(0) + 17, -100)); c.stroke();
+      c.strokeStyle = '#fff2dc'; c.lineWidth = 2.5 * k;
+      [[RVl(0) + 14, Sx(0) - 14], [Sx(0) + 24, LVr(0) - 6]].forEach(v => { const mid = (v[0] + v[1]) / 2; c.beginPath(); c.moveTo(...M(v[0], -100)); c.lineTo(...M(mid - 6, -78));
+        c.moveTo(...M(v[1], -100)); c.lineTo(...M(mid + 6, -78)); c.stroke(); });
+      // blood arriving in the left ventricle
+      const nin = Math.round(2 + 7 * (o.ret == null ? fl : o.ret));
+      for (let i = 0; i < nin; i++) { const p = (u * .3 + i / nin) % 1, q = M(lp(56, 48, p) + Math.sin(i * 2.3) * WL * .5, lp(-136, 70, p)); rbc2(q[0], q[1], 3.6 * k, i, '#ffb0a8'); }
+      // the inlet: a metal tube through the tip, its mouth inside the chamber
+      const tip = M(50, 104), can = c.createLinearGradient(x + 42 * k, 0, x + 58 * k, 0); can.addColorStop(0, '#6f7a84'); can.addColorStop(.4, '#eef3f7'); can.addColorStop(1, '#5a646e');
+      c.fillStyle = can; c.fillRect(x + 42 * k, y + 104 * k, 16 * k, 100 * k); c.strokeStyle = '#2c333c'; c.lineWidth = 1; c.strokeRect(x + 42 * k, y + 104 * k, 16 * k, 100 * k);
+      c.fillStyle = '#1a0a0e'; c.beginPath(); c.ellipse(tip[0], tip[1], 8 * k, 3.5 * k, 0, 0, T); c.fill();
+      c.fillStyle = '#e6d9c8'; c.beginPath(); c.ellipse(x + 50 * k, y + 166 * k, 17 * k, 6 * k, 0, 0, T); c.fill();
+      if (sk > 0) { c.fillStyle = '#b4666f'; c.beginPath(); c.ellipse(x + lp(26, 43, sk) * k, y + 100 * k, 15 * k, 30 * k, .12, 0, T); c.fill();
+        c.strokeStyle = 'rgba(30,8,12,.7)'; c.lineWidth = 1.5; c.stroke(); }
+      // the pump below the tip
+      const pc = M(54, 216), pg = c.createLinearGradient(pc[0] - 40 * k, 0, pc[0] + 40 * k, 0); pg.addColorStop(0, '#5a646e'); pg.addColorStop(.45, '#e8eef2'); pg.addColorStop(1, '#6f7a84');
+      c.fillStyle = pg; c.beginPath(); c.ellipse(pc[0], pc[1], 42 * k, 22 * k, 0, 0, T); c.fill(); c.strokeStyle = '#2c333c'; c.lineWidth = 1.5; c.stroke();
+      c.strokeStyle = '#39424c'; c.lineWidth = 2.5 * k; for (let v = 0; v < 4; v++) { const a = u * 9 * (o.spin == null ? 1 : o.spin) + v * T / 4; c.beginPath(); c.moveTo(pc[0], pc[1]);
+        c.lineTo(pc[0] + Math.cos(a) * 26 * k, pc[1] + Math.sin(a) * 12 * k); c.stroke(); }
+      // what the pump moves: down the inlet, up the graft
+      const q = cl(fl * 1.1) * (1 - sk), nf = Math.round(1 + 9 * q);
+      for (let i = 0; i < nf; i++) { const p = (u * (.15 + .3 * q) + i / nf) % 1, a = along(GR, p); rbc2(a[0], a[1], 3.4 * k, i, '#e0423c'); }
+      for (let i = 0; i < Math.round(4 * q); i++) { const p = (u * .5 + i / 4) % 1; dot(x + 50 * k, y + (108 + p * 90) * k, 2.6 * k, '#e0423c'); }
+      if (o.eject) for (let i = 0; i < 4; i++) { const e = along(AO, cl(o.eject * (.45 + i * .16))); rbc2(e[0], e[1], 3.6 * k, i, '#ffd0ca'); }
+      if (o.spark) { const s = o.spark, sp = M(44, 100); c.save(); crv(OUT); c.closePath(); c.clip();
+        for (let r = 0; r < 3; r++) { const rr = ((s + r / 3) % 1) * 170 * k; c.strokeStyle = 'rgba(255,225,120,' + (1 - rr / (170 * k)) * .8 + ')'; c.lineWidth = 3; c.beginPath(); c.arc(sp[0], sp[1], rr, 0, T); c.stroke(); }
+        c.restore(); c.fillStyle = '#ffe680'; c.beginPath(); for (let i = 0; i < 10; i++) { const a = i / 10 * T, rr = (i % 2 ? 5 : 12) * k; c.lineTo(sp[0] + Math.cos(a) * rr, sp[1] + Math.sin(a) * rr); } c.closePath(); c.fill(); }
+      return {tip: tip, pump: pc, sept: M(Sx(.45), Yf(.45)), lv: M((Sx(.4) + 9 + LVr(.4)) / 2, Yf(.4)), rv: M((RVl(.4) + Sx(.4) - 9) / 2, Yf(.4)), la: M(60, -144), ra: M(-54, -144),
+        lvw: (LVr(.4) - Sx(.4) - 9) * k, gr: M(158, 40), left: M(RVl(.45) - 9, Yf(.45)), right: M(LVr(.4) + 17, Yf(.4))}; };
+
+    // ---- the mouth of the inlet, close up: the wall drawn onto it --------------------------------------
+    const inletzoom = (x, y, w, h, s, u) => { c.save(); c.beginPath(); c.roundRect(x, y, w, h, 14); c.clip();
+      const bgq = c.createLinearGradient(0, y, 0, y + h); bgq.addColorStop(0, '#8a2029'); bgq.addColorStop(1, '#5a141c'); c.fillStyle = bgq; c.fillRect(x, y, w, h);
+      const cx = x + w * .54, my = y + h * .56, tw = w * .2, flowing = 1 - cl((s - .75) / .2);
+      // cells drawn toward the mouth
+      for (let i = 0; i < 46; i++) { const a = -Math.PI * (.08 + .84 * hs(i * 3.1)), p = 1 - ((u * (.1 + .25 * flowing) + hs(i * 1.7)) % 1), d = 20 + p * w * .62,
+        px = cx + Math.cos(a) * d * 1.05, py = my - 6 + Math.sin(a) * d; rbc2(px, py, 6 + p * 2, a, G.rgba('#ff8f86', .35 + .6 * (1 - p))); }
+      // the free wall on the right, the wall between the ventricles on the left
+      const wallR = [[x + w + 10, y - 10], [cx + tw * .5 + lp(w * .26, w * .1, s), y + h * .2], [cx + tw * .5 + lp(w * .2, w * .05, s), my], [cx + tw * .5 + 6, y + h * .8], [cx + tw * .5 + 2, y + h + 10], [x + w + 10, y + h + 10]],
+        wallL = [[x - 10, y - 10], [cx - tw * .5 - lp(w * .3, w * .06, s), y + h * .12], [cx - tw * .5 - lp(w * .22, -w * .2, s), my - h * .1 - s * h * .04],
+          [cx - tw * .5 - lp(w * .16, -w * .04, s), my + h * .06], [cx - tw * .5 - 4, y + h * .8], [cx - tw * .5 - 2, y + h + 10], [x - 10, y + h + 10]];
+      const tube = () => { const tg = c.createLinearGradient(cx - tw / 2, 0, cx + tw / 2, 0); tg.addColorStop(0, '#5a646e'); tg.addColorStop(.38, '#f2f6f9'); tg.addColorStop(1, '#4e5862');
+        c.fillStyle = tg; c.fillRect(cx - tw / 2, my, tw, y + h - my + 4); c.strokeStyle = '#242a32'; c.lineWidth = 2; c.strokeRect(cx - tw / 2, my, tw, y + h - my + 4);
+        c.fillStyle = '#12060a'; c.beginPath(); c.ellipse(cx, my, tw / 2 - 2, tw * .16, 0, 0, T); c.fill();
+        for (let i = 0; i < Math.round(5 * flowing); i++) { const p = (u * .6 + i / 5) % 1; rbc2(cx + Math.sin(i * 2) * tw * .2, my + 12 + p * (h * .44), 6, i, '#e0423c'); } };
+      const wall = P => { const g = c.createLinearGradient(x, 0, x + w, 0); g.addColorStop(0, '#9d4750'); g.addColorStop(.5, '#bd707a'); g.addColorStop(1, '#9d4750');
+        c.fillStyle = g; crv(P); c.closePath(); c.fill(); c.strokeStyle = 'rgba(30,8,12,.8)'; c.lineWidth = 2.5; c.stroke(); };
+      wall(wallR); tube(); wall(wallL);
+      c.strokeStyle = 'rgba(70,24,30,.3)'; c.lineWidth = 1.5; for (let i = 0; i < 9; i++) { const yy = y + h * (.06 + i * .11); c.beginPath(); c.moveTo(x, yy); c.quadraticCurveTo(x + w * .08, yy + 14, x + w * .16, yy + 6); c.stroke();
+        c.beginPath(); c.moveTo(x + w, yy); c.quadraticCurveTo(x + w * .94, yy + 14, x + w * .88, yy + 6); c.stroke(); }
+      c.restore(); c.strokeStyle = 'rgba(200,210,225,.45)'; c.lineWidth = 2; c.beginPath(); c.roundRect(x, y, w, h, 14); c.stroke();
+      return {cx: cx, my: my, tw: tw}; };
+
+    // ---- the screen of his controller ------------------------------------------------------------------------
+    const ctrl2 = (x, y, w, h, R, alarm, u) => { c.fillStyle = '#1b222c'; c.beginPath(); c.roundRect(x, y, w, h, 14); c.fill(); c.strokeStyle = '#aab4c4'; c.lineWidth = 2; c.stroke();
+      c.fillStyle = '#07120f'; c.beginPath(); c.roundRect(x + 8, y + 8, w - 16, h - 16, 8); c.fill();
+      const ah = sh(30, 40), bl2 = Math.sin(u * 6) > 0, rh = (h - 24 - ah) / R.length,
+        fL = R.reduce((m, q) => Math.min(m, FIT2(q[0], G.clean ? 18 : 12.5, (w - 32) * .62)), 99), fV = R.reduce((m, q) => Math.min(m, FIT2(q[1], G.clean ? 24 : 19, (w - 32) * .48)), 99);
+      if (alarm) { c.fillStyle = G.rgba(rd, bl2 ? .95 : .4); c.beginPath(); c.roundRect(x + 14, y + 14, w - 28, ah, 6); c.fill();
+        G.text(x + w / 2, y + 14 + ah * .72, alarm, {al: 'center', fs: FIT2(alarm, G.clean ? 22 : 15, w - 40), col: '#fff', raw: 1}); }
+      R.forEach((q, i) => { const yy = y + 18 + ah + rh * i + rh * .66;
+        G.text(x + 18, yy, q[0], {al: 'left', fs: fL, col: PLA, raw: 1}); G.text(x + w - 18, yy, q[1], {al: 'right', fs: fV, col: q[2], raw: 1}); }); };
+
+    // ---- head and neck from the front, with the veins of the neck flat or full --------------------------------
+    const neckfig = (x, y, w, h, full, u) => { c.save(); c.beginPath(); c.rect(x, y, w, h); c.clip();
+      const k = h / 150, fx = x + w / 2, fy = y + 6; figure(fx, fy, k, {noarms: 1});
+      [1, -1].forEach(s => { const P = [[fx + s * 15 * k, fy + 58 * k], [fx + s * 19 * k, fy + 76 * k], [fx + s * 34 * k, fy + 96 * k]];
+        if (full) { c.strokeStyle = '#7d8cff'; c.lineWidth = (6 + 2 * Math.sin(u * 6)) * k; crv(P); c.stroke(); }
+        else { c.strokeStyle = 'rgba(125,140,255,.55)'; c.lineWidth = 1.6; c.setLineDash([4, 4]); crv(P); c.stroke(); c.setLineDash([]); } });
+      c.restore(); };
+
+    // ---- a kidney ------------------------------------------------------------------------------------------------
+    const kidney = (x, y, k, s, pale) => { const P = [[0, -70], [34, -52], [46, 0], [34, 52], [0, 70], [-22, 40], [-10, 0], [-22, -40]].map(p => [x + s * p[0] * k, y + p[1] * k]);
+      c.fillStyle = mixc('#a8483e', '#b9a39a', pale); crv(P, 1); c.fill(); c.strokeStyle = 'rgba(30,8,12,.7)'; c.lineWidth = 2; c.stroke();
+      c.fillStyle = mixc('#c9695c', '#cbbab2', pale); for (let i = 0; i < 5; i++) { const a = (i - 2) * .5; c.beginPath(); c.ellipse(x + s * (14 + Math.cos(a) * 8) * k, y + Math.sin(a) * 50 * k, 9 * k, 11 * k, a * s, 0, T); c.fill(); }
+      c.fillStyle = '#e6d3a8'; c.beginPath(); c.ellipse(x - s * 12 * k, y, 9 * k, 20 * k, 0, 0, T); c.fill(); };
+
+    // ---- a bag of fluid with its drip chamber -----------------------------------------------------------------------
+    const bag = (x, y, k, lvl, u) => { c.fillStyle = 'rgba(200,225,245,.16)'; c.strokeStyle = 'rgba(200,225,245,.8)'; c.lineWidth = 2; c.beginPath(); c.roundRect(x - 34 * k, y, 68 * k, 110 * k, 12 * k); c.fill(); c.stroke();
+      c.save(); c.clip(); c.fillStyle = 'rgba(143,199,255,.6)'; c.fillRect(x - 34 * k, y + 110 * k * (1 - lvl), 68 * k, 110 * k); c.restore();
+      c.strokeStyle = 'rgba(200,225,245,.8)'; c.beginPath(); c.moveTo(x, y - 10 * k); c.lineTo(x, y); c.stroke(); c.beginPath(); c.arc(x, y - 16 * k, 6 * k, 0, T); c.stroke();
+      c.beginPath(); c.roundRect(x - 7 * k, y + 116 * k, 14 * k, 30 * k, 4); c.stroke();
+      const dp = (u * 1.6) % 1; dot(x, y + (120 + dp * 20) * k, 3 * k, H2O); };
+
+    // ---- a rotor seen from above: free, or with clot caught on it -----------------------------------------------------
+    const rotor = (x, y, r, clot, u) => { const g = c.createRadialGradient(x - r * .3, y - r * .3, r * .1, x, y, r); g.addColorStop(0, '#eef3f7'); g.addColorStop(1, '#5a646e');
+      c.fillStyle = g; c.beginPath(); c.arc(x, y, r, 0, T); c.fill(); c.strokeStyle = '#2c333c'; c.lineWidth = 2; c.stroke();
+      c.fillStyle = '#6e1820'; c.beginPath(); c.arc(x, y, r * .82, 0, T); c.fill();
+      const a0 = clot ? u * 1.5 + Math.sin(u * 7) * .25 : u * 8;
+      for (let v = 0; v < 5; v++) { const a = a0 + v * T / 5; c.fillStyle = '#cfd8e2'; c.beginPath(); c.moveTo(x + Math.cos(a) * r * .18, y + Math.sin(a) * r * .18);
+        c.quadraticCurveTo(x + Math.cos(a + .5) * r * .5, y + Math.sin(a + .5) * r * .5, x + Math.cos(a + .9) * r * .76, y + Math.sin(a + .9) * r * .76);
+        c.quadraticCurveTo(x + Math.cos(a + .2) * r * .5, y + Math.sin(a + .2) * r * .5, x + Math.cos(a) * r * .18, y + Math.sin(a) * r * .18); c.fill(); }
+      dot(x, y, r * .16, '#8fa1b5');
+      if (clot) { for (let i = 0; i < 9; i++) { const a = a0 + 1 + hs(i) * 1.6, rr = r * (.3 + hs(i * 3.3) * .4); c.fillStyle = i % 2 ? '#2a060c' : '#4a0e16'; c.beginPath();
+          c.ellipse(x + Math.cos(a) * rr, y + Math.sin(a) * rr, r * .17, r * .12, a, 0, T); c.fill(); }
+        for (let i = 0; i < 8; i++) { const p = (u * .5 + i / 8) % 1, a = i * 2.1; dot(x + Math.cos(a) * r * (.85 + p * .5), y + Math.sin(a) * r * (.85 + p * .5), 2.4, G.rgba(rd, 1 - p)); } } };
+    let rows = [];
+    const tile = (x, y, w, h, lab, val, sub, col) => { box(x, y, w, h, col);
+      G.text(x + w / 2, y + sh(24, 34), lab, {al: 'center', fs: FIT2(lab, G.clean ? 21 : 12, w - 4), col: col, raw: 1});
+      G.text(x + w / 2, y + h * sh(.6, .74), val, {al: 'center', fs: FIT2(val, G.clean ? 30 : 26, w - 4), col: wt, raw: 1});
+      if (!G.clean && sub) G.text(x + w / 2, y + h - 14, sub, {al: 'center', fs: FIT2(sub, 10.5, w - 4), col: PLA, raw: 1}); };
+    const bar = (x, y, w, v, lab, col) => { G.text(x, y, lab, {al: 'left', fs: FIT2(lab, G.clean ? 22 : 12, w + 8), col: wt, raw: 1});
+      const by = y + sh(10, 18); c.fillStyle = 'rgba(160,175,190,.2)'; c.beginPath(); c.roundRect(x, by, w, 14, 7); c.fill();
+      c.fillStyle = col; c.beginPath(); c.roundRect(x, by, Math.max(14, w * cl(v)), 14, 7); c.fill(); };
+
+    if (n === 0) {                                                                         // two days of losing fluid
+      const cyc = since % 9.5, lvl = lp(.9, .7, ease(cl(cyc / 5)));
+      figure(430, 14, 1, {water: lvl, u: since});
+      [[[412, 60], [300, 60], sh('vomiting, two days', 'vomiting'), am, sh(64, 90)],
+        [[404, 236], [300, 222], sh('torsemide 40 mg, still taken', 'water tablet'), DRG, sh(226, 250)],
+        [[420, 330], [300, 348], sh('diarrhea, two days', 'diarrhea'), rd, sh(352, 380)]].forEach((L, i) => { arw(L[0][0], L[0][1], L[1][0], L[1][1], L[3], 3.5);
+        for (let d = 0; d < 4; d++) { const p = (since * .5 + d / 4 + i * .2) % 1; dot(lp(L[0][0], L[1][0] - 24, p), lp(L[0][1], L[1][1], p) + p * p * 16, 3.5, G.rgba(H2O, 1 - p * .6)); }
+        tagt(sh(288, 164), L[4], L[2], L[3], sh('right', 'center'), 12); });
+      if (!G.clean) { const vl = lp(.72, .22, ease(cl(cyc / 5))); c.fillStyle = 'rgba(160,175,190,.18)'; c.beginPath(); c.roundRect(24, 48, 40, 140, 10); c.fill();
+        c.save(); c.clip(); c.fillStyle = '#5a6ad0'; c.fillRect(24, 48 + 140 * (1 - vl), 40, 140); c.restore();
+        c.strokeStyle = 'rgba(200,210,225,.6)'; c.lineWidth = 1.5; c.beginPath(); c.roundRect(24, 48, 40, 140, 10); c.stroke();
+        tagt(14, 36, 'blood in his veins', bl, 'left', 11); G.text(44, 206, 'CVP 3', {al: 'center', fs: 12, col: am, raw: 1}); }
+      panel(PX, PB, PW, [[sh('a stomach bug, two days', 'fluid lost'), wt], [sh('the water tablet still works', 'tablet still on'), DRG],
+        [sh('the veins run low first', 'veins run low'), am]], sh('Three ways out', 'Three ways out'), bl);
+      rows = [['58 years old, a heart pump for 14 months', vi], ['Two days of vomiting and diarrhea', am],
+        ['Torsemide 40 mg, still taken', DRG], ['Sodium 132, potassium 3.1 mEq/L', rd]];
+    }
+
+    if (n === 1) {                                                                         // what the bedside shows
+      const TL = [[12, 16], [312, 16], [12, 232], [312, 232]], tw = 288, thh = 204,
+        t1 = [sh('Doppler: one pressure, no pulse', 'mean 60'), sh('Neck veins: flat, even lying down', 'flat veins'), sh('Right side of the heart: low', 'CVP 3')];
+      t1.forEach((t, i) => { box(TL[i][0], TL[i][1], tw, thh, [rd, am, am][i]); ttl(TL[i][0], TL[i][1], tw, t, [rd, am, am][i], 13); });
+      const gx = gauge(36, sh(140, 150), 240, 60, 70, 90, 120, rd);
+      if (!G.clean) { G.text(gx, 110, '60 mmHg', {al: 'center', fs: 14, col: rd, raw: 1}); G.text(36 + 240 * 80 / 120, 180, 'aim 70 to 90', {al: 'center', fs: 11.5, col: g1, raw: 1});
+        G.text(36, 202, '0', {al: 'center', fs: 10.5, col: PLA, raw: 1}); G.text(276, 202, '120', {al: 'center', fs: 10.5, col: PLA, raw: 1}); }
+      neckfig(366, sh(50, 62), 180, 158, 0, since);
+      if (!G.clean) G.text(560, 150, 'flat', {al: 'center', fs: 12, col: am, raw: 1});
+      const g1x = gauge(36, 232 + sh(96, 124), 240, 3, 2, 8, 20, am);
+      if (!G.clean) { G.text(36, 232 + 66, 'CVP 3 mmHg (usual 2 to 8)', {al: 'left', fs: 12, col: wt, raw: 1});
+        gauge(36, 232 + 172, 240, 5, 6, 12, 20, am); G.text(36, 232 + 142, 'PAOP 5 mmHg (usual 6 to 12)', {al: 'left', fs: 12, col: wt, raw: 1}); }
+      ctrl2(312, 232, 288, 204, [[sh('Flow, L/min', 'flow'), '2.6', rd], [sh('Pulsatility index', 'pulsatility'), '1.6', am], [sh('Power', 'power'), 'normal', g1],
+        [sh('Suction events', 'suction'), '41', rd]], 'LOW FLOW', since);
+      panel(PX, PB, PW, [[sh('no pulse is normal for him', 'tank is empty'), g1], [sh('a mean of 60 is not', 'mean of 60'), rd],
+        [sh('flat veins: the tank is empty', 'flat veins'), am]], sh('Five minutes at the bedside', 'At the bedside'), am);
+      rows = [['Doppler mean 60 mmHg (aim 70 to 90)', rd], ['CVP 3, PAOP 5 mmHg: flat neck veins', am],
+        ['Flow 2.6 L/min, pulsatility index 1.6', rd], ['41 suction events in 24 hours, power normal', wt]];
+    }
+
+    if (n === 2) {                                                                         // the chamber runs dry
+      const cyc = since % 9.5, f2 = lp(1, .14, ease(cl(cyc / 4))), s2 = cl((cyc - 3.4) / 1) * .55;
+      vadheart(sh(262, 250), sh(252, 262), sh(1, .96), {fill: f2, suck: s2, u: since, ret: f2 * .8});
+      knob(520, sh(84, 96), sh(42, 46), .7, bl);
+      if (!G.clean) G.text(520, 150, 'rotor speed: unchanged', {al: 'center', fs: 11.5, col: bl, raw: 1});
+      bar(448, sh(210, 220), 144, .25 + .7 * f2, sh('blood coming back', 'return'), OX);
+      bar(448, sh(276, 310), 144, .2 + .75 * f2, sh('flow through the pump', 'flow'), rd);
+      tagt(sh(14, 110), sh(40, 56), sh('left ventricle now 3.4 cm across', 'runs dry'), am, sh('left', 'center'), 12);
+      panel(PX, PB, PW, [[sh('it takes what is there', 'same speed'), wt], [sh('less comes back, same speed', 'less comes back'), am],
+        [sh('so the chamber empties', 'chamber empties'), rd]], sh('Same speed, less to take', 'Runs dry'), rd);
+      rows = [['Flow 2.6 L/min: cardiac index about 1.25', rd], ['Usual cardiac index 2.5 to 4.0', wt],
+        ['SvO₂ 50%', am], ['Left ventricle 3.4 cm across on the echo', am]];
+    }
+
+    if (n === 3) {                                                                         // the wall on the inlet
+      const cyc = since % 6, s3 = cyc < 3.4 ? ease(cl(cyc / 3)) : 1 - ease(cl((cyc - 4.8) / 1)), touch = s3 > .9;
+      const Z = inletzoom(12, 16, sh(384, 390), sh(424, 440), s3, since);
+      tagt(sh(Z.cx, Z.cx), sh(424, 430), sh('the inlet of the pump', 'the inlet'), MET, 'center', 12);
+      tagt(sh(24, 104), sh(50, 176), sh('wall between the ventricles', 'the wall'), am, sh('left', 'center'), 12);
+      if (!G.clean) tagt(Z.cx + 6, Z.my - 84, touch ? 'the wall covers the mouth: flow stops' : 'lowest pressure: at the mouth', touch ? rd : bl, 'center', 12);
+      else tagt(290, 70, touch ? 'flow stops' : 'suction', touch ? rd : bl, 'center', 12);
+      tile(408, 16, 192, sh(124, 130), sh('suction events', 'suction'), '41', 'in 24 hours', rd);
+      const bx4 = 408, by4 = sh(152, 158), bh4 = sh(150, 130); box(bx4, by4, 192, bh4, bl); ttl(bx4, by4, 192, sh('controller speed', 'speed'), bl, 12.5);
+      c.strokeStyle = bl; c.lineWidth = 2.5; c.lineJoin = 'round'; c.beginPath();
+      for (let i = 0; i <= 168; i += 2) { const tt = since - (168 - i) / 28, cq = ((tt % 6) + 6) % 6, dip = cq > 3.1 && cq < 4.9 ? Math.sin((cq - 3.1) / 1.8 * Math.PI) : 0,
+        py = by4 + bh4 * .5 + dip * bh4 * .3; if (i) c.lineTo(bx4 + 12 + i, py); else c.moveTo(bx4 + 12 + i, py); }
+      c.stroke();
+      tile(408, sh(316, 300), 192, sh(124, 140), sh('pulsatility index', 'pulsatility'), '1.6', 'low: not filling', am);
+      panel(PX, PB, PW, [[sh('the wall moves to the mouth', 'wall on inlet'), am], [sh('the pump slows, then restarts', 'pump slows'), bl],
+        [sh('every event is counted', 'each is counted'), rd]], sh('A suction event', 'Suction event'), rd);
+      rows = [['41 suction events in 24 hours', rd], ['Pulsatility index 1.6', am],
+        ['Septum bowed toward the inlet', am], ['Left ventricle 3.4 cm across', wt]];
+    }
+
+    if (n === 4) {                                                                         // the extra beats
+      vadheart(sh(262, 250), sh(252, 262), sh(.98, .96), {fill: .16, suck: .7, u: since, spark: (since * .9) % 1 + .001});
+      tagt(sh(14, 118), sh(40, 56), sh('metal touches muscle: a beat starts', 'early beat'), am, sh('left', 'center'), 12);
+      tile(440, 16, 160, sh(124, 130), 'potassium', '3.1', 'mEq/L: low', am);
+      const by5 = sh(154, 160); box(440, by5, 160, sh(150, 170), g1); ttl(440, by5, 160, sh('What stops them', 'the cure'), g1, 12.5);
+      [[rd, sh('a rhythm medicine', 'medicine'), 0], [g1, sh('filling the chamber', 'fluid'), 1]].forEach((q, i) => { const yy = by5 + sh(62, 84) + i * sh(44, 52);
+        c.strokeStyle = q[0]; c.lineWidth = 3.5; c.lineCap = 'round'; c.beginPath();
+        if (q[2]) { c.moveTo(452, yy - 6); c.lineTo(458, yy); c.lineTo(468, yy - 13); } else { c.moveTo(452, yy - 12); c.lineTo(466, yy + 1); c.moveTo(466, yy - 12); c.lineTo(452, yy + 1); }
+        c.stroke(); G.text(476, yy, q[1], {al: 'left', fs: Math.min(FIT2(sh('a rhythm medicine', 'medicine'), G.clean ? 20 : 12.5, 124), FIT2(sh('filling the chamber', 'fluid'), G.clean ? 20 : 12.5, 124)), col: wt, raw: 1}); });
+      panel(PX, PB, PW, [[sh('a symptom of the empty chamber', 'from the touch'), am], [sh('a run can turn into VT', 'can become VT'), rd],
+        [sh('low potassium adds to it', 'low potassium'), wt]], sh('Beats from a touch', 'Extra beats'), am);
+      rows = [['Heart rate 104 with runs of extra beats', rd], ['Potassium 3.1 mEq/L', am],
+        ['No rhythm medicine: the chamber is filled', g1], ['Check for VT with every alarm', wt]];
+    }
+
+    if (n === 5) {                                                                         // what low flow costs
+      const ky = sh(0, 36);
+      pipe([[180, 44 + ky], [180, 270 + ky]], 16, '#7a3a44', '#c45a52');
+      [[-1, 110], [1, 250]].forEach(q => { pipe([[180, 140 + ky], [180 + q[0] * 30, 146 + ky], [q[1] - q[0] * 10, 150 + ky]], 5, '#7a3a44', '#c45a52');
+        c.strokeStyle = '#e6d3a8'; c.lineWidth = 4; crv([[q[1] - q[0] * 16, 160 + ky], [q[1] - q[0] * 30, 220 + ky], [q[1] - q[0] * 44, 280 + ky]]); c.stroke();
+        kidney(q[1], 150 + ky, sh(1.25, 1.1), q[0], .62);
+        for (let i = 0; i < 2; i++) { const p = (since * .18 + i / 2) % 1; rbc2(lp(180, q[1] - q[0] * 10, p), lp(140, 150, p) + ky, 3, i, '#ffd0ca'); } });
+      flow([[180, 44 + ky], [180, 270 + ky]], 5, .12, 3.4, '#ffd0ca', since);
+      tagt(sh(180, 180), sh(34, 56), sh('kidneys: offered 2.6 L/min, not 4 to 5', 'less blood'), am, 'center', 12);
+      tile(12, sh(300, 318), 170, sh(112, 118), 'creatinine', '1.9', 'mg/dL, his usual 1.1', rd);
+      tile(194, sh(300, 318), 170, sh(112, 118), 'BUN', '48', 'mg/dL: over 20 times creatinine', am);
+      const up = (since % 5) / 5, rise = ease(cl(up / .3)), fy = 30, fk = .72;
+      figure(490, fy, fk, {});
+      [1, -1].forEach(s => { for (let i = 0; i < 4; i++) { const p = (since * .3 + i / 4) % 1; dot(490 + s * 30 * fk, fy + (330 + p * 210) * fk, 3.2, G.rgba(OX, .9 - p * .4)); }
+        arw(490 + s * 52, fy + 300 * fk, 490 + s * 52, fy + 420 * fk, G.rgba(OX, .5 + .4 * rise), 3); });
+      for (let i = 0; i < 5; i++) { const a = since * 2 + i * 1.26; dot(490 + Math.cos(a) * 40, fy + 24 + Math.sin(a) * 14, 3.2, G.rgba(am, .85)); }
+      tagt(sh(465, 455), sh(470, 520), sh('dizzy when he stands: the alarm sounds', 'dizzy standing'), rd, 'center', 12);
+      panel(PX, PB, PW, [[sh('kidneys filter less', 'kidneys, brain'), am], [sh('standing: even less comes back', 'worse standing'), rd],
+        [sh('sit or lie down, drink, call', 'sit down, call'), g1]], sh('What low flow costs', 'Low flow costs'), rd);
+      rows = [['Creatinine 1.9 mg/dL (his usual 1.1)', rd], ['BUN 48 mg/dL: a kidney short of blood', am],
+        ['Doppler mean 60 mmHg', rd], ['Alarm and dizziness each time he stands', wt]];
+    }
+
+    if (n === 6) {                                                                         // empty or full
+      [[12, g1, {fill: .16, suck: .5}, 0, sh('CVP 3: give fluid', 'CVP 3: fluid'), sh('his heart', 'his')],
+        [312, rd, {fill: .2, suck: .3, rv: 1}, 1, sh('CVP high: no fluid', 'CVP high: none'), sh('the look-alike', 'look-alike')]].forEach(q => { const x0 = q[0];
+        box(x0, 16, 288, 420, q[1]); const bl2 = Math.sin(since * 6) > 0;
+        c.fillStyle = G.rgba(rd, bl2 ? .9 : .4); c.beginPath(); c.roundRect(x0 + 150, sh(26, 66), 126, sh(28, 38), 6); c.fill();
+        G.text(x0 + 213, sh(26, 66) + sh(20, 28), 'LOW FLOW', {al: 'center', fs: FIT2('LOW FLOW', G.clean ? 20 : 13, 122), col: '#fff', raw: 1});
+        G.text(x0 + 12, sh(46, 52), q[5], {al: 'left', fs: G.clean ? FIT2('look-alike', 21, 266) : FIT2('the look-alike', 13, 134), col: q[1], raw: 1});
+        vadheart(x0 + 150 + (q[3] ? 14 : 0), 252, .6, Object.assign({u: since}, q[2]));
+        neckfig(x0 + 10, sh(70, 74), 78, 82, q[3], since);
+        if (!G.clean) G.text(x0 + 49, 166, q[3] ? 'full veins' : 'flat veins', {al: 'center', fs: 11, col: q[3] ? '#7d8cff' : am, raw: 1});
+        G.text(x0 + 144, 424, q[4], {al: 'center', fs: FIT2(q[4], G.clean ? 22 : 14, 276), col: q[1], raw: 1}); });
+      panel(PX, PB, PW, [[sh('his: empty everywhere', 'his: empty'), g1], [sh('look-alike: right side full', 'other: full'), rd],
+        [sh('neck veins and CVP decide', 'veins decide'), wt]], sh('Same alarm, opposite treatment', 'Empty or full'), wt);
+      rows = [['CVP 3, PAOP 5 mmHg, lung artery 18/8', g1], ['Flat neck veins: empty, so fluid', g1],
+        ['Full neck veins would mean no fluid', rd], ['Hemoglobin 14.9 g/dL, INR 3.8', am]];
+    }
+
+    if (n === 7) {                                                                         // power and LDH
+      [[12, g1, 0, sh('His rotor: spins freely', 'his rotor'), [4, sh('power: normal and steady', 'power')], [4.4, sh('LDH 240 U/L: normal', 'LDH 240')]],
+        [312, rd, 1, sh('A rotor with clot on it', 'with clot'), [8.4, sh('power: climbing', 'power')], [8.8, sh('LDH: rising', 'LDH')]]].forEach(q => { const x0 = q[0];
+        box(x0, 16, 288, 420, q[1]); ttl(x0, 16, 288, q[3], q[1], 13); rotor(x0 + 144, sh(146, 146), sh(84, 72), q[2], since);
+        [q[4], q[5]].forEach((gq, i) => { const gy = sh(300, 312) + i * sh(76, 88);
+          G.text(x0 + 24, gy - sh(26, 40), gq[1], {al: 'left', fs: FIT2(gq[1], G.clean ? 21 : 12.5, 240), col: q[2] ? rd : wt, raw: 1});
+          gauge(x0 + 24, gy, 240, gq[0], 3, 5.5, 10, q[2] ? rd : g1); }); });
+      panel(PX, PB, PW, [[sh('power: how hard it works', 'both normal'), wt], [sh('LDH: red cells being broken', 'LDH: cells'), am],
+        [sh('both normal in him: no clot', 'no clot'), g1]], sh('Two numbers tell them apart', 'Not a clot'), g1);
+      rows = [['Power normal and steady', g1], ['LDH 240 U/L (normal)', g1],
+        ['Pulsatility index 1.6: not filling', am], ['A clot: high power, rising LDH, dark urine', rd]];
+    }
+
+    if (n === 8 || n === 9) {                                                              // fluid, then a slower rotor
+      const cyc = since % 9.5, g8 = ease(cl(cyc / (n === 8 ? 4.2 : 3.5))), per9 = 60 / 86, j9 = Math.floor(since / per9), ph9 = (since % per9) / per9;
+      if (n === 8) bag(56, 24, 1.1, 1 - g8 * .8, since);
+      const H = vadheart(sh(250, 240), sh(252, 262), sh(.98, .96), n === 8 ? {fill: lp(.16, .62, g8), suck: lp(.6, 0, cl(g8 * 1.6)), u: since}
+        : {fill: lp(.6, .78, g8), u: since, spin: lp(1, .78, g8), eject: j9 % 4 === 3 ? ph9 : 0});
+      if (n === 8) { c.strokeStyle = 'rgba(143,199,255,.85)'; c.lineWidth = 3; crv([[56, 186], [64, 250], [110, 150], H.ra]); c.stroke();
+        for (let i = 0; i < 4; i++) { const q = along([[56, 186], [64, 250], [110, 150], H.ra], (since * .3 + i / 4) % 1); dot(q[0], q[1], 3.2, H2O); } }
+      else { knob(512, sh(76, 86), sh(40, 44), lp(.72, .55, g8), bl); if (!G.clean) G.text(512, 138, 'speed: a little lower', {al: 'center', fs: 11.5, col: bl, raw: 1}); }
+      const TB = n === 8 ? sh([['HR', '104 → 92'], ['BP', '66/56 → 78/66'], ['CVP', '3 → 6'], ['PAOP', '5 → 9'], ['index', '1.25 → 2.2'], ['SvO₂', '50% → 60%']], [['CVP 3 → 6'], ['index 2.2'], ['SvO₂ 60%']])
+        : sh([['HR', '86'], ['BP', '86/72'], ['CVP', '7'], ['PAOP', '11'], ['index', '2.5'], ['SvO₂', '66%']], [['CVP 7'], ['index 2.5'], ['SvO₂ 66%']]),
+        ty = n === 8 ? 16 : sh(156, 176), thh = n === 8 ? sh(300, 290) : sh(280, 250), rh = (thh - sh(20, 16)) / TB.length;
+      box(424, ty, 176, thh, g1);
+      const fT = G.clean ? TB.reduce((m, r) => Math.min(m, FIT2(r[0], 22, 176)), 99) : 13;
+      TB.forEach((r, i) => { const yy = ty + sh(10, 8) + rh * i + rh * .64;
+        if (G.clean) G.text(512, yy, r[0], {al: 'center', fs: fT, col: g1, raw: 1});
+        else { G.text(438, yy, r[0], {al: 'left', fs: 12.5, col: PLA, raw: 1}); G.text(588, yy, r[1], {al: 'right', fs: 13, col: g8 > .6 ? g1 : wt, raw: 1}); } });
+      if (n === 8) { tagt(sh(14, 80), sh(214, 250), sh('250 to 500 mL', '500 mL'), H2O, sh('left', 'center'), 12);
+        tagt(sh(370, 300), sh(520, 560), sh('the wall lets go of the inlet', 'chamber fills'), g1, 'center', 12);
+        panel(PX, PB, PW, [[sh('flow and pulsatility come up', 'watch the veins'), g1], [sh('the extra beats stop', 'beats stop'), g1],
+          [sh('stop when the neck veins fill', 'watch the veins'), am]], sh('Fluid, and where to stop', 'Fluid'), H2O);
+        rows = [['Rate 104 to 92, pressure 66/56 to 78/66', g1], ['CVP 3 to 6, PAOP 5 to 9 mmHg', g1],
+          ['Cardiac index 1.25 to 2.2, SvO₂ 50% to 60%', g1], ['Extra beats gone, water tablet held', am]]; }
+      else { tagt(sh(10, 124), sh(36, 560), sh('septum in the middle', 'septum back'), g1, sh('left', 'center'), 12);
+        tagt(sh(392, 424), sh(520, 560), sh('the aortic valve opens every few beats', 'valve opens'), am, 'center', 12);
+        panel(PX, PB, PW, [[sh('not the fastest one', 'not the fastest'), wt], [sh('room around the inlet', 'room at inlet'), g1],
+          [sh('home: a plan for sick days', 'sick-day plan'), am]], sh('The right speed', 'Right speed'), bl);
+        rows = [['Heart rate 86, pressure 86/72', g1], ['CVP 7, PAOP 11 mmHg', g1],
+          ['Cardiac index 2.5, SvO₂ 66%', g1], ['Septum midline, aortic valve opens', wt]]; }
+    }
+
+    const hr = n === 8 ? 92 : n === 9 ? 86 : 104, per = 60 / hr, beats = [], Mi = Math.floor((G.t - D.at) / per);
+    for (let kk = 0; kk < 40; kk++) { const ix = Mi - kk, tt = D.at + ix * per, m7 = ((ix % 7) + 7) % 7; if (tt <= 0) continue;
+      if (n < 8 && m7 < 2) beats.push({t: tt - per * .26, wide: 1}); else beats.push({t: tt, p: 1}); }
+    G.ecg(620, 44, 356, 180, beats, n === 8 ? 'Sinus rhythm 92' : n === 9 ? 'Sinus rhythm 86' : 'Sinus 104 with extra beats');
+    G.readout(620, 262, 356, G.clean ? rows.slice(0, 3) : rows, 15);
+  }
+});
+
 })();
