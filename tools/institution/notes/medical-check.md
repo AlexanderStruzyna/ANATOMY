@@ -1069,3 +1069,19 @@ No clinician has reviewed these pages. Points without a source that was read:
 - Preventive tablets against Pneumocystis and viruses: general practice under such medicines, no dose named.
 - Fever of 100.4 °F (38 °C), two pounds in a day or five in a week as limits for a call.
 - "People on ECMO stand at the top of the list in the United States": status 1 for venoarterial ECMO, may be reviewed after seven days.
+
+## heart:flash (69-year-old woman, retired bus driver, flash pulmonary edema from very high blood pressure), PR 776, 2027-01-02
+- Body size 5 ft 6 in, 200 lb (91 kg), BMI 32, body surface 2.06 m²: ours, because the story gives none. Cardiac output of 4.7 and 5.6 L/min and strokes of 40 and 61 mL follow from it.
+- BiPAP 12/6 cmH2O: our choice within the range of the 3CPO trial.
+- Nitroglycerin from 100 micrograms a minute, raised every few minutes up to 200: from the trial of 2026 (64 people). The US label starts at 5 micrograms a minute. High doses are not in the label. Is this what you would teach?
+- Bolus of "about 1 mg": mean of 872 micrograms in 25 people (2021).
+- "One tablet brings 32 micrograms a minute": 0.4 mg, 40% bioavailability (label), spread over five minutes. Rough estimate.
+- 212/118 to 152/84 within the hour is a fall of 28%. The guideline of 2025 says up to 25% in the first hour. The lesson says so and lowers the drip there.
+- No routine furosemide: review of 2025. Opinions differ, and many hospitals give 40 mg.
+- Morphine: MIMO trial (111 people, stopped early).
+- Carvedilol again "on the next day, in her old dose": ours. Please check.
+- The story says that both kidney arteries are narrow. Degree of narrowing is not given and not stated.
+- Result after the stents (134/78 with two medicines, creatinine 1.5): agreed with the animations, not in the simulator's data.
+- ACE inhibitor: rise of creatinine of up to 30% accepted, no source cited in the lesson.
+- "180/120" table for home: after the guideline of 2025 in plain words.
+- Kidney function from creatinine by CKD-EPI 2021: 28 and 37 mL a minute.
