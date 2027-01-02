@@ -249,7 +249,7 @@ digoxin:{who:'86-year-old woman, retired piano teacher, with AF and heart failur
  ex:'HR 58 with grouped beats, BP 104/62, dry mucous membranes. Mild confusion. Mild ankle edema.',
  labs:'Digoxin level 3.4 ng/mL (therapeutic 0.5 to 0.9 for heart failure), potassium 3.1 mEq/L, magnesium 1.5 mg/dL, creatinine 1.9 mg/dL (baseline 1.3), BUN 52 mg/dL.',
  img:'EKG: scooped ("reverse tick") ST depression in the lateral leads, sinus rhythm with Wenckebach block (the PR interval grows until a beat drops, ventricular rate about 58 a minute), frequent PVCs on the monitor. Bidirectional VT would be a pathognomonic, dangerous rhythm.'},
-pah:{who:'42-year-old woman, flight attendant, with systemic sclerosis',
+pah:{who:'42-year-old woman, 5\'7" (170 cm), 168 lb (76 kg), flight attendant, with systemic sclerosis',
  story:'A year of increasing breathlessness, now unable to finish a flight shift. Fainted on the jet bridge this week. Ankles swollen.',
  hx:'Limited cutaneous systemic sclerosis (CREST) for 10 years: Raynaud, skin thickening of the fingers, telangiectasias. Used appetite suppressants in her 20s. Diagnosed with pulmonary arterial hypertension 2 years ago but missed follow-up.',
  ex:'HR 108, BP 90/60, SpO2 88% at rest. Loud P2, left parasternal heave, pansystolic murmur of TR, raised JVP with large V waves, pulsatile liver, ascites, ankle edema. Tight shiny skin on the fingers, digital ulcer.',
