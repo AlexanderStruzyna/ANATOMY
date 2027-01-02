@@ -415,12 +415,12 @@ export const SCEN = [
  tx:[{label:'IM epinephrine and fluids', set:{rhythm:'stach', hr:108, vit:{hr:108, sbp:104, dbp:60, spo2:95, cvp:6, ci:3.0, svr:900, rr:20}, vis:{dil:[0, 0, 0, 0]}}, note:'Vessels tighten, leak slows and the ventricles refill.'}]},
 
 {id:'flash', g:'Pericardium, valves and muscle', title:'Hypertensive emergency with flash pulmonary edema', rhythm:'stach', hr:118,
- vit:V({hr:118, sbp:212, dbp:118, spo2:84, cvp:12, pas:58, pad:30, paop:32, ci:2.3, svr:2300, svo2:56, rr:34}), lead:'V5', mods:{lvh:true}, vis:{sept:0.25, dil:[0, 0, 0.1, 0.02]}, view:'4ch',
+ vit:V({hr:118, sbp:212, dbp:118, spo2:84, cvp:12, pas:58, pad:30, paop:32, ci:2.3, co:4.7, svr:2300, svo2:56, rr:34}), lead:'V5', mods:{lvh:true}, vis:{sept:0.25, dil:[0, 0, 0.1, 0.02]}, view:'4ch',
  sum:'A sudden rise in afterload: a stiff, thick-walled LV cannot empty against the high pressure, LA and pulmonary capillary pressures jump and fluid floods the alveoli within minutes (SCAPE). The patient is usually not fluid overloaded but fluid is redistributed.',
  find:['Severe hypertension, frothy sputum, crackles to the apices, hypoxia', 'LVH on EKG, high PAOP', 'Often normal or preserved EF'],
  mgmt:['Sit upright, CPAP or BiPAP', 'High-dose nitroglycerin (bolus 400 to 1000 mcg, then 100 mcg/min or more) to drop preload and afterload fast', 'Loop diuretic once BP is falling, especially if fluid overloaded', 'Lower BP by up to 25% in the first hour'],
  watch:['Morphine is not recommended (more intubations)', 'Avoid fluids and beta-blockers while in pulmonary edema'],
- tx:[{label:'BiPAP and high-dose nitroglycerin', set:{rhythm:'nsr', hr:92, vit:{hr:92, sbp:152, dbp:84, spo2:95, cvp:8, pas:38, pad:18, paop:17, ci:2.7, rr:20}, vis:{dil:[0, 0, 0.04, 0]}}, note:'Afterload and preload fall, the LV empties and the lungs dry in minutes.'}]},
+ tx:[{label:'BiPAP and high-dose nitroglycerin', set:{rhythm:'nsr', hr:92, vit:{hr:92, sbp:152, dbp:84, spo2:95, cvp:8, pas:38, pad:18, paop:17, ci:2.7, co:5.6, rr:20}, vis:{dil:[0, 0, 0.04, 0]}}, note:'Afterload and preload fall, the LV empties and the lungs dry in minutes.'}]},
 
 {id:'myocarditis', g:'Pericardium, valves and muscle', title:'Fulminant myocarditis', rhythm:'stach', hr:128,
  vit:V({hr:128, sbp:80, dbp:56, spo2:92, cvp:14, pas:40, pad:24, paop:24, ci:1.6, co:3.2, svo2:46, rr:28}), lead:'V4', st:'myoc', mods:{lowVolt:true}, vis:{kin:{lad:0.25, lcx:0.25, rca:0.3}, inf:{lad:0.35, lcx:0.35, rca:0.35}, dil:[0.02, 0.05, 0.04, 0.08]},

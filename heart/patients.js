@@ -291,7 +291,7 @@ anaphylaxis:{who:'35-year-old man, software tester, during a cefazolin infusion'
  ex:'Flushed with hives over the chest and face, lip and tongue swelling, hoarse voice, audible stridor. RR 32, SpO2 88%, diffuse wheeze. HR 138, BP 72/34, warm peripheries, collapsing IVC.',
  labs:'Serum tryptase drawn 1 hour after onset: 48 mcg/L (baseline later 4.2), confirming mast cell activation. Lactate 3.4 mmol/L.',
  img:'Not needed to diagnose: treat on clinical grounds. Monitor: sinus tachycardia 138. Bedside echo: small, hyperdynamic LV, empty IVC.'},
-flash:{who:'69-year-old woman, retired bus driver, with renal artery stenosis',
+flash:{who:'69-year-old woman, 5\'6" (168 cm), 200 lb (91 kg), retired bus driver, with renal artery stenosis',
  story:'Woke at 3 a.m. gasping and frightened, unable to breathe lying down. Coughing frothy pink sputum. Ran out of her blood pressure medicines 4 days ago.',
  hx:'Long-standing hypertension (amlodipine, carvedilol, hydralazine, chlorthalidone), type 2 diabetes, chronic kidney disease, two previous episodes of flash pulmonary edema (a clue to bilateral renal artery stenosis). EF 55% a year ago.',
  ex:'Sitting bolt upright, sweaty, speaking in single words. HR 118, BP 212/118, RR 34, SpO2 84%. Crackles to the apices, wheeze (cardiac asthma). S4 gallop. JVP only mildly raised, minimal edema (redistribution, not overload). Renal bruit on the left.',
